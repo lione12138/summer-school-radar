@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-27",
+  "generated": "2026-11-30",
   "review_queue": [
     {
       "title": "8th Summer School on Theory, Mechanisms and Hierarchical Modelling of Climate Dynamics: Global Waves, Local Extremes",
@@ -178,7 +178,7 @@
         "validation_warnings": [
           "index_or_listing_page"
         ],
-        "chinese_summary": "该页面为Tinbergen Institute的截止日期索引页；其中提到EEA学生第一轮录取截止日期为2026年12月1日。",
+        "chinese_summary": "该页面为Tinbergen Institute的截止日期页面，列出EEA学生第一轮录取截止日期为2026年12月1日。",
         "extracted_deadline": "2026-12-01",
         "extracted_fee": "",
         "extracted_funding": "",
@@ -190,8 +190,8 @@
       }
     },
     {
-      "title": "Grants & Awards",
-      "url": "https://www.archaeological.org/programs/professionals/grants-awards/",
+      "title": "Scholarships & Travel Grants",
+      "url": "https://www.archaeological.org/grant/waldbaum-scholarship/",
       "organizer": "Archaeological Institute of America",
       "source_layer": "discovery",
       "location": "global",
@@ -200,16 +200,27 @@
         "end": null,
         "duration_days": null
       },
-      "deadline": "2027-06-30",
+      "deadline": "2027-03-01",
       "deadline_status": "open",
       "financial_access_status": "funded",
       "fee": "",
       "fee_eur": null,
       "topics": [
+        "remote sensing",
+        "GIS",
+        "ecology",
         "artificial intelligence",
-        "architecture",
+        "mathematics",
+        "applied mathematics",
+        "public health",
+        "cognitive science",
+        "marine biology",
+        "geography",
+        "anthropology",
         "history",
-        "archaeology"
+        "philosophy",
+        "archaeology",
+        "literature"
       ],
       "needs_review": [
         "duration is uncertain"
@@ -225,85 +236,41 @@
         "support_scope": "",
         "accommodation": "unknown",
         "meals": "unknown",
-        "travel_support": "unknown",
+        "travel_support": "offered",
         "cost_status": "unknown",
         "fee_options": []
       },
-      "benefit_facts": [],
+      "benefit_facts": [
+        {
+          "benefit": "travel",
+          "status": "covered",
+          "evidence": "Archaeological Field School Scholarships - Archaeological Institute of America Login or Register Contact Donate Archaeological Institute of America Who We Are Mission History Governance Policies Programs & Services Professionals Annual Meeting Fieldwork Grants & Awards Careers American Journal of Archaeology AIA Societies Find a Society Society Grants & Awards Resources Society News For the Public International Archaeology Day Interactive Digs National Lecture Program Events Calendar Site Preservation Archaeology Magazine AIA Tours Media Education Intro to Archaeology Lesson Plans Archaeologists in Classrooms Unearth a Story Summer Reading Resources Multimedia Fairs Join Become a Member Member Benefits Archaeology Archive Member Login/Renew Give Dollars at Work Why I Give Ways to Give Scholarships & Travel Grants Archaeological Field School Scholarships Archaeological Institute of America Deadline: March 1, 2027 Announced: In April Amount: $2,000 per winner Purpose: These scholarships support students participating in archaeological fieldwork for the first time.",
+          "source_url": "https://www.archaeological.org/grant/waldbaum-scholarship/"
+        }
+      ],
       "topic_evidence": {
+        "remote sensing": "lleley is a junior at Boston University studying Archaeology and Remote Sensing. She will attend the Belize Valley Archeological Reconnaissance Project. Read about Elisha Valleley",
+        "GIS": "dents are trained in a variety of excavation techniques, such as GIS mapping and materials processing. Skye is especially excited to document a set of Etruscan tombs lo",
+        "ecology": "dkey (Purdue University West Lafayette; Zooarchaeology and Field Ecology Program Eagle Lake, CA), Mahmoud Samori (Columbia University, Stabiae Field School), Ann Vassar (Ce",
         "artificial intelligence": "erved, including rights for text and data mining and training of artificial intelligence or similar technologies. | Privacy Policy | Website by Yelling Mule , ongoing development by Castle",
-        "architecture": ". Kress Grants for Research and Publication in Classical Art and Architecture - On Hiatus Deadline: December 15, 2025 These grants fund publication preparation, or research lead",
+        "mathematics": "June. At Brown, she studied Biological Anthropology and Applied Mathematics-Biology. She’s especially excited to be working in the Caribbean: her home region. Read about Madel",
+        "applied mathematics": "ool this June. At Brown, she studied Biological Anthropology and Applied Mathematics-Biology. She’s especially excited to be working in the Caribbean: her home region. Read about Madel",
+        "public health": "er is a junior at Boston University, studying Health Science and Public Health, with a minor in Anthropology. She plans to attend the Apollonia Project in Bulgaria (deferred to 2",
+        "cognitive science": "ccalaueate at the University of California, Santa Cruz, studying Cognitive Science and Anthropology. She plans to attend the Roca dels Bous Project in Spain. Read about Lindsay Alaha",
+        "marine biology": "Obolensky Field School Scholarship Audrey Urbach is a third-year marine biology major with a minor in cultural anthropology at Northeastern University. This May, she will be parti",
+        "geography": "a Senior at Texas State University, majoring in Anthropology and Geography. She plans to attend the Aditu Arkeologia Field School in Spain. Read about Veronica Flores-Guillen",
+        "anthropology": "cum laude from Colorado College, earning a Bachelor’s degree in Anthropology and Classics. She is joining the Astypalaia Bioarchaeology field school which studies the human rem",
         "history": "ct Donate Archaeological Institute of America Who We Are Mission History Governance Policies Programs & Services Professionals Annual Meeting Fieldwork Grants & Awards Care",
-        "archaeology": "al Meeting Fieldwork Grants & Awards Careers American Journal of Archaeology AIA Societies Find a Society Society Grants & Awards Resources Society News For the Public Internat"
+        "philosophy": "versity of Houston studying Anthropology, Classical Studies, and Philosophy. She is eager to broaden her global perspective through the Antiochia ad Cragum Archaeological Rese",
+        "archaeology": "al Meeting Fieldwork Grants & Awards Careers American Journal of Archaeology AIA Societies Find a Society Society Grants & Awards Resources Society News For the Public Internat",
+        "literature": "is a junior at Davidson College studying Classical Languages and Literature, and this summer he will be attending the Cosa Excavations in Ansedonia, Italy. He is excited to le"
       },
       "evidence": {
-        "deadline": "Deadline: June 30, 2027 (other dates listed: 2023-11-01, 2025-12-15, 2026-09-15)",
+        "deadline": "Deadline: March 1, 2027",
         "duration": "",
         "fee": "",
-        "funding": "Fellowships, Grants, Scholarships, and Awards - Archaeological Institute of America Login or Register Contact Donate Archaeological Institute of America Who We Are Mission History Governance Policies Programs & Services Professionals Annual Meeting Fieldwork Grants & Awards Careers American Journal of Archaeology AIA Societies Find a Society Society Grants & Awards Resources Society News For the Public International Archaeology Day Interactive Digs National Lecture Program Events Calendar Site Preservation Archaeology Magazine AIA Tours Media Education Intro to Archaeology Lesson Plans Archaeologists in Classrooms Unearth a Story Summer Reading Resources Multimedia Fairs Join Become a Member Member Benefits Archaeology Archive Member Login/Renew Give Dollars at Work Why I Give Ways to Give Grants & Awards Professionals Annual Meeting Fieldwork Grants & Awards AIA Fellowship Guidelines Application: AIA Fellowships Nomination Form: Pomerance Award Awards Ceremony Sitting Down with our Award Winners Follow-Ups for Fellowship, Grant, & Scholarship Winners Research Grant Final Report Form AIA Fellowships Report Form AIA Awards Citation Form Non-AIA Grants Careers American Journal of Archaeology Research Opportunities Network (RON) Beta Tester Sign Up The AIA’s mission includes supporting and promoting archaeological research and its dissemination.",
-        "mode": "in-person) Contact Donate Cart Account Archaeological Insti"
-      },
-      "ai_advisory": {
-        "available": false
-      }
-    },
-    {
-      "title": "Una Europa Summer School 2026 for doctoral researchers: Sustainability for All",
-      "url": "https://www.una-europa.eu/calendar/una-europa-summer-school-2026-sustainability-for-all",
-      "organizer": "Una Europa",
-      "source_layer": "discovery",
-      "location": "global",
-      "dates": {
-        "start": null,
-        "end": null,
-        "duration_days": null
-      },
-      "deadline": "2027-01-28",
-      "deadline_status": "open",
-      "financial_access_status": "low-fee",
-      "fee": "no tuition fee",
-      "fee_eur": 0.0,
-      "topics": [
-        "sustainability",
-        "climate",
-        "climate change",
-        "artificial intelligence",
-        "data science",
-        "design"
-      ],
-      "needs_review": [
-        "duration is uncertain"
-      ],
-      "confidence": 0.75,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.75,
-      "financial_terms": {
-        "participation_fee": "no tuition fee",
-        "fee_eur": 0.0,
-        "fee_status": "stated",
-        "support_status": "unknown",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "free",
-        "fee_options": []
-      },
-      "benefit_facts": [],
-      "topic_evidence": {
-        "climate": "rrying out research on topics related to sustainability, such as climate change, poverty, food systems, and clean energy access. Don’t miss this opportunity to dive deep in",
-        "climate change": "rrying out research on topics related to sustainability, such as climate change, poverty, food systems, and clean energy access. Don’t miss this opportunity to dive deep into sust",
-        "sustainability": "ew on Google Maps Contact Aifric O’Sullivan Associate Professor, Sustainability Summer School coordinator aifric.osullivan@ucd.ie Participation Interested? Submit your application",
-        "artificial intelligence": "e same week: in One Health, Sustainability, and Data Science and Artificial Intelligence. If selected as a participant for one of these Summer Schools, you will have a unique opportunity t",
-        "data science": "mer Schools in the same week: in One Health, Sustainability, and Data Science and Artificial Intelligence. If selected as a participant for one of these Summer Schools, you will",
-        "design": "f robust data to assess real-world sustainability challenges and design actionable impact pathways. Participants will engage in case studies on scaling sustainability rese"
-      },
-      "evidence": {
-        "deadline": "Deadline 28 Jan 2027 (other dates listed: 2026-12-17)",
-        "duration": "",
-        "fee": "no tuition fee",
-        "funding": "",
-        "mode": "in-person programme, there will be a compulsory online part"
+        "funding": "Archaeological Field School Scholarships - Archaeological Institute of America Login or Register Contact Donate Archaeological Institute of America Who We Are Mission History Governance Policies Programs & Services Professionals Annual Meeting Fieldwork Grants & Awards Careers American Journal of Archaeology AIA Societies Find a Society Society Grants & Awards Resources Society News For the Public International Archaeology Day Interactive Digs National Lecture Program Events Calendar Site Preservation Archaeology Magazine AIA Tours Media Education Intro to Archaeology Lesson Plans Archaeologists in Classrooms Unearth a Story Summer Reading Resources Multimedia Fairs Join Become a Member Member Benefits Archaeology Archive Member Login/Renew Give Dollars at Work Why I Give Ways to Give Scholarships & Travel Grants Archaeological Field School Scholarships Archaeological Institute of America Deadline: March 1, 2027 Announced: In April Amount: $2,000 per winner Purpose: These scholarships support students participating in archaeological fieldwork for the first time.",
+        "mode": "Field School Scholarships - Archaeological Institute of Americ"
       },
       "ai_advisory": {
         "available": false
@@ -752,6 +719,77 @@
       }
     },
     {
+      "title": "Data science for life scientists",
+      "url": "https://www.ebi.ac.uk/training/events/data-science-life-scientists-2027/",
+      "organizer": "EMBL-EBI Training",
+      "source_layer": "1",
+      "location": "United Kingdom",
+      "dates": {
+        "start": "2027-06-14",
+        "end": "2027-06-18",
+        "duration_days": 5
+      },
+      "deadline": null,
+      "deadline_status": "uncertain",
+      "financial_access_status": "funded",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [
+        "data science",
+        "AI",
+        "artificial intelligence",
+        "machine learning",
+        "deep learning",
+        "bioinformatics",
+        "literature"
+      ],
+      "needs_review": [
+        "application deadline is uncertain"
+      ],
+      "confidence": 0.75,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.75,
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "offered",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "offered",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [
+        {
+          "benefit": "travel",
+          "status": "covered",
+          "evidence": "travel grants, and financial assistance.",
+          "source_url": "https://www.ebi.ac.uk/training/events/data-science-life-scientists-2027/"
+        }
+      ],
+      "topic_evidence": {
+        "AI": "n programming and machine learning, deep learning and generative AI. Using Python, you will learn practical principles and tools for collecting, manipulating, analysin",
+        "artificial intelligence": "an introduction to deep learning and sessions on how generative Artificial Intelligence (AI) can support research and coding. The course combines lectures with practical exercises, allowi",
+        "machine learning": "ing Course at EMBL-EBI Data science for life scientists Hands-on machine learning for biological data 2027 Course overview Programme How to apply Fees and additional information Com",
+        "deep learning": "d in research, with a focus on programming and machine learning, deep learning and generative AI. Using Python, you will learn practical principles and tools for collecting, mani",
+        "data science": "Data science for life scientists | EMBL-EBI Training Course at EMBL-EBI Data science for life scientists Hands-o",
+        "bioinformatics": "covered in the 2027 course. Apply now 14 – 18 June 2027 European Bioinformatics Institute United Kingdom £975.00 (academia) / £1,275.00 (industry) Contact Charlotte Courtney Open",
+        "literature": "the following data types and applications: Genomics (Bio)Imaging Literature processing Transcriptomics During the application process, you will be asked to indicate two prefer"
+      },
+      "evidence": {
+        "deadline": "",
+        "duration": "14 – 18 June 2027",
+        "fee": "",
+        "funding": "For full details, please refer to our dedicated support page for information on available fee waivers, travel grants, and financial assistance.",
+        "mode": "venue] Day two – Tuesday 15 June 2026 | Machine learnin"
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
       "title": "ELLIS Winter School at Unit Jena",
       "url": "https://ellis.eu/events/ellis-winter-school-at-unit-jena-2027",
       "organizer": "ELLIS",
@@ -1152,7 +1190,7 @@
         "natural language processing": "e. In Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing (pp. 30632–30647). What it adds: An application beyond traditional dynamic time-course data, combin",
         "speech processing": "rg/10.1017/S1366728921000523 Tuesday | Orthography and bilingual speech processing Prepare for Wednesday’s class: Costa, A., Santesteban, M., & Caño, A. (2005). On the facilitatory e",
         "phonetics": "| Rowena Garcia & Jens Roeser (Hybrid) 11:15-13:15 Experimental phonetics (Intermediate) | Brechtje Post Discourse and argumentation in conflict resolution (Advanced) | Sara",
-        "phonology": "sner (Hybrid) 14:15-16:15 Understanding L2 Speech through Formal Phonology (Intermediate) | Chao Zhou (Hybrid) Arguing to know. The epistemic function of argumentation. (Inte",
+        "phonology": "hmid (Hybrid) 14:15-16:15 Understanding L2 Speech through Formal Phonology (Intermediate) | Chao Zhou (Hybrid) Arguing to know. The epistemic function of argumentation. (Inte",
         "syntax": "prerequisites: Participants should have a basic understanding of syntax and sign language linguistics. Students without prior knowledge of sign language linguistics are ex",
         "semantics": "the topic. Course prerequisites: Familiarity with compositional semantics – working through a book like Semantics in Generative Grammar by Irene Heim & Angelika Kratzer, Wil",
         "morphology": "j, Christian Lehmann, Joachim Mugdan & Stavros Skopeteas (eds.), Morphology: A Handbook on Inflection and Word Formation, Volume II . Berlin: Mouton de Gruyter. Whole paper. Z",
@@ -1597,125 +1635,6 @@
           "fee": "REGISTRATION – XIII Lisbon Summer School for the Study of Culture Skip to content XIII Lisbon Summer School for the Study of Culture PROGRAM MASTER CLASSES KEYNOTE SPEAKERS VENUES ABOUT REGISTRATION REGISTRATION FEES Participants with paper – 300€ for the entire week (includes lectures, master classes, doctoral sessions, lunches and closing dinner) Participants without paper – 60€ per day (lunches and closing dinner not included) FEE WAIVERS For | For students from institutions affiliated with t",
           "funding": ""
         }
-      }
-    },
-    {
-      "title": "LOT – Netherlands Graduate School of Linguistics",
-      "url": "https://lotschool.nl/",
-      "organizer": "LOT – Netherlands Graduate School of Linguistics",
-      "source_layer": "1.5",
-      "location": "Europe",
-      "dates": {
-        "start": "2027-01-11",
-        "end": "2027-01-22",
-        "duration_days": 12
-      },
-      "deadline": null,
-      "deadline_status": "uncertain",
-      "financial_access_status": "unresolved",
-      "fee": "",
-      "fee_eur": null,
-      "topics": [
-        "linguistics"
-      ],
-      "needs_review": [
-        "application deadline is uncertain",
-        "in-person status is uncertain",
-        "funding is not explicit and fee is uncertain"
-      ],
-      "confidence": 0.25,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.25,
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "unknown",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "benefit_facts": [],
-      "topic_evidence": {
-        "linguistics": "LOT – Netherlands Graduate School of Linguistics LOT – Netherlands Graduate School of Linguistics Landelijke Onderzoekschool Taalwetenschap"
-      },
-      "evidence": {
-        "deadline": "",
-        "duration": "January 11, 2027 - January 22, 2027",
-        "fee": "",
-        "funding": "",
-        "mode": ""
-      },
-      "ai_advisory": {
-        "available": false
-      }
-    },
-    {
-      "title": "Data science for life scientists",
-      "url": "https://www.ebi.ac.uk/training/events/data-science-life-scientists-2027/",
-      "organizer": "EMBL-EBI Training",
-      "source_layer": "1",
-      "location": "United Kingdom",
-      "dates": {
-        "start": "2027-06-14",
-        "end": "2027-06-18",
-        "duration_days": 5
-      },
-      "deadline": null,
-      "deadline_status": "uncertain",
-      "financial_access_status": "unresolved",
-      "fee": "",
-      "fee_eur": null,
-      "topics": [
-        "data science",
-        "AI",
-        "artificial intelligence",
-        "machine learning",
-        "deep learning",
-        "bioinformatics",
-        "literature"
-      ],
-      "needs_review": [
-        "application deadline is uncertain",
-        "funding is not explicit and fee is uncertain"
-      ],
-      "confidence": 0.5,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.5,
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "unknown",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "benefit_facts": [],
-      "topic_evidence": {
-        "AI": "n programming and machine learning, deep learning and generative AI. Using Python, you will learn practical principles and tools for collecting, manipulating, analysin",
-        "artificial intelligence": "an introduction to deep learning and sessions on how generative Artificial Intelligence (AI) can support research and coding. The course combines lectures with practical exercises, allowi",
-        "machine learning": "ing Course at EMBL-EBI Data science for life scientists Hands-on machine learning for biological data 2027 Course overview Programme How to apply Fees and additional information Com",
-        "deep learning": "d in research, with a focus on programming and machine learning, deep learning and generative AI. Using Python, you will learn practical principles and tools for collecting, mani",
-        "data science": "Data science for life scientists | EMBL-EBI Training Course at EMBL-EBI Data science for life scientists Hands-o",
-        "bioinformatics": "st Applications open 30 November 2026 14 – 18 June 2027 European Bioinformatics Institute United Kingdom £975.00 (academia) / £1,275.00 (industry) Contact Charlotte Courtney Open",
-        "literature": "the following data types and applications: Genomics (Bio)Imaging Literature processing Transcriptomics During the application process, you will be asked to indicate two prefer"
-      },
-      "evidence": {
-        "deadline": "",
-        "duration": "14 – 18 June 2027",
-        "fee": "",
-        "funding": "",
-        "mode": "onsite or virtually. Please read our dedicated support p"
-      },
-      "ai_advisory": {
-        "available": false
       }
     },
     {
