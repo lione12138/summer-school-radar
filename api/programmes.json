@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated": "2026-11-29",
+  "generated": "2026-11-30",
   "programmes": [
     {
       "id": "programme:1e2301271be1d280",
@@ -1343,17 +1343,17 @@
       "id": "programme:403e68ad316bb3ff",
       "slug": "city-wide-inclusive-sanitation-87e363cb",
       "title": "City-Wide Inclusive Sanitation",
-      "title_zh": "全市包容性环境卫生",
+      "title_zh": "全城包容性环境卫生",
       "organizer": "IHE Delft",
       "organizer_zh": "IHE Delft",
       "summary": "This course aims to enhance understanding and application of the City-Wide Inclusive Sanitation (CWIS) approach in addressing urban sanitation challenges, promoting a paradigm shift towards sustainable sanitation service provision.",
-      "summary_zh": "本课程旨在加深对全市包容性环境卫生（CWIS）方法的理解与应用，以应对城市环境卫生挑战，推动向可持续环境卫生服务提供的范式转变。",
+      "summary_zh": "本课程旨在加深对全城包容性环境卫生（CWIS）方法的理解与应用，以应对城市环境卫生挑战，推动向可持续环境卫生服务供给的模式转变。",
       "topics": [],
       "editions": [
         {
           "id": "ihe-delft:edition:7415606A-115B-11F1-BB1B-0050561F03F5",
           "title": "City-Wide Inclusive Sanitation",
-          "title_zh": "全市包容性环境卫生",
+          "title_zh": "全城包容性环境卫生",
           "detail_path": "opportunities/ihe-delft-edition-7415606a-115b-11f1-bb1b-0050561f03f5-31d9b11a.html",
           "official_url": "https://www.un-ihe.org/short-courses",
           "location": "Delft, Netherlands",
@@ -1372,7 +1372,7 @@
           "primary_topics": [],
           "secondary_topics": [],
           "summary": "This course aims to enhance understanding and application of the City-Wide Inclusive Sanitation (CWIS) approach in addressing urban sanitation challenges, promoting a paradigm shift towards sustainable sanitation service provision.",
-          "summary_zh": "本课程旨在加深对全市包容性环境卫生（CWIS）方法的理解与应用，以应对城市环境卫生挑战，推动向可持续环境卫生服务提供的范式转变。",
+          "summary_zh": "本课程旨在加深对全城包容性环境卫生（CWIS）方法的理解与应用，以应对城市环境卫生挑战，推动向可持续环境卫生服务供给的模式转变。",
           "sessions": []
         }
       ],
@@ -1380,7 +1380,7 @@
       "latest_edition": {
         "id": "ihe-delft:edition:7415606A-115B-11F1-BB1B-0050561F03F5",
         "title": "City-Wide Inclusive Sanitation",
-        "title_zh": "全市包容性环境卫生",
+        "title_zh": "全城包容性环境卫生",
         "detail_path": "opportunities/ihe-delft-edition-7415606a-115b-11f1-bb1b-0050561f03f5-31d9b11a.html",
         "official_url": "https://www.un-ihe.org/short-courses",
         "location": "Delft, Netherlands",
@@ -1399,7 +1399,7 @@
         "primary_topics": [],
         "secondary_topics": [],
         "summary": "This course aims to enhance understanding and application of the City-Wide Inclusive Sanitation (CWIS) approach in addressing urban sanitation challenges, promoting a paradigm shift towards sustainable sanitation service provision.",
-        "summary_zh": "本课程旨在加深对全市包容性环境卫生（CWIS）方法的理解与应用，以应对城市环境卫生挑战，推动向可持续环境卫生服务提供的范式转变。",
+        "summary_zh": "本课程旨在加深对全城包容性环境卫生（CWIS）方法的理解与应用，以应对城市环境卫生挑战，推动向可持续环境卫生服务供给的模式转变。",
         "sessions": []
       },
       "primary_topics": []
@@ -2779,71 +2779,6 @@
       ]
     },
     {
-      "id": "programme:54ec82e1ae607b7a",
-      "slug": "imaging-based-spatial-omics-518e6630",
-      "title": "Imaging-based spatial-omics",
-      "title_zh": "基于成像的空间组学",
-      "organizer": "EMBL Practical Courses",
-      "organizer_zh": "EMBL Practical Courses",
-      "summary": "Imaging-based spatial-omics – Course and Conference Office European Molecular Biology Laboratory Home Directory Search Edit EMBO Practical Course Imaging-based spatial-omics Overview Speakers Practical information Sponsors Media kit Overview Applications for this event are not op",
-      "summary_zh": "基于成像的空间组学——课程与会议办公室 欧洲分子生物学实验室 主页 目录 搜索 编辑 EMBO 实践课程 基于成像的空间组学 概览 讲者 实用信息 赞助商 媒体资料包 概览 本次活动申请未开放",
-      "topics": [],
-      "editions": [
-        {
-          "id": "edition:71783f1c83838f35",
-          "title": "Imaging-based spatial-omics",
-          "title_zh": "基于成像的空间组学",
-          "detail_path": "opportunities/imaging-based-spatial-omics-0fabf33d.html",
-          "official_url": "https://www.embl.org/about/info/course-and-conference-office/events/iso27-01/",
-          "location": "EMBL Heidelberg",
-          "location_zh": "EMBL Heidelberg",
-          "start_date": "2027-08-29",
-          "end_date": "2027-09-03",
-          "deadline": null,
-          "deadline_status": "closed",
-          "duration_days": 6,
-          "mode": "in-person",
-          "financial_summary": "Registration-fee scholarship for selected participants · fee otherwise not stated",
-          "financial_summary_zh": "入选者可获注册费奖学金 · 其他参与者费用未说明",
-          "funding_available": true,
-          "fee_eur": null,
-          "topics": [],
-          "primary_topics": [],
-          "secondary_topics": [],
-          "summary": "Imaging-based spatial-omics – Course and Conference Office European Molecular Biology Laboratory Home Directory Search Edit EMBO Practical Course Imaging-based spatial-omics Overview Speakers Practical information Sponsors Media kit Overview Applications for this event are not op",
-          "summary_zh": "基于成像的空间组学——课程与会议办公室 欧洲分子生物学实验室 主页 目录 搜索 编辑 EMBO 实践课程 基于成像的空间组学 概览 讲者 实用信息 赞助商 媒体资料包 概览 本次活动申请未开放",
-          "sessions": []
-        }
-      ],
-      "edition_count": 1,
-      "latest_edition": {
-        "id": "edition:71783f1c83838f35",
-        "title": "Imaging-based spatial-omics",
-        "title_zh": "基于成像的空间组学",
-        "detail_path": "opportunities/imaging-based-spatial-omics-0fabf33d.html",
-        "official_url": "https://www.embl.org/about/info/course-and-conference-office/events/iso27-01/",
-        "location": "EMBL Heidelberg",
-        "location_zh": "EMBL Heidelberg",
-        "start_date": "2027-08-29",
-        "end_date": "2027-09-03",
-        "deadline": null,
-        "deadline_status": "closed",
-        "duration_days": 6,
-        "mode": "in-person",
-        "financial_summary": "Registration-fee scholarship for selected participants · fee otherwise not stated",
-        "financial_summary_zh": "入选者可获注册费奖学金 · 其他参与者费用未说明",
-        "funding_available": true,
-        "fee_eur": null,
-        "topics": [],
-        "primary_topics": [],
-        "secondary_topics": [],
-        "summary": "Imaging-based spatial-omics – Course and Conference Office European Molecular Biology Laboratory Home Directory Search Edit EMBO Practical Course Imaging-based spatial-omics Overview Speakers Practical information Sponsors Media kit Overview Applications for this event are not op",
-        "summary_zh": "基于成像的空间组学——课程与会议办公室 欧洲分子生物学实验室 主页 目录 搜索 编辑 EMBO 实践课程 基于成像的空间组学 概览 讲者 实用信息 赞助商 媒体资料包 概览 本次活动申请未开放",
-        "sessions": []
-      },
-      "primary_topics": []
-    },
-    {
       "id": "imiscoe-phd-school",
       "slug": "imiscoe-phd-school-regional-migration-studies-dynamics-of--fcee1b77",
       "title": "IMISCOE PhD School — Regional Migration Studies: Dynamics of Human Mobility, Governance and Socioeconomic Transformations",
@@ -4045,7 +3980,7 @@
       "organizer": "IHE Delft",
       "organizer_zh": "IHE Delft",
       "summary": "Surface water quality is under increasing pressure from physical, chemical and biological pollutants, making treatment essential to ensure safe and reliable water supplies. This course provides an understanding of the key principles and processes involved in surface water treatme",
-      "summary_zh": "地表水水质正日益受到物理、化学和生物污染物的压力，因此处理对于确保安全可靠的水供应至关重要。本课程帮助学员理解地表水处理所涉及的关键原理和过程。",
+      "summary_zh": "地表水水质正日益受到物理、化学和生物污染物的压力，因此处理对于确保安全可靠的水供应至关重要。本课程帮助学员理解地表水处理的关键原理和工艺。",
       "topics": [
         "water quality",
         "design"
@@ -4079,7 +4014,7 @@
           ],
           "secondary_topics": [],
           "summary": "Surface water quality is under increasing pressure from physical, chemical and biological pollutants, making treatment essential to ensure safe and reliable water supplies. This course provides an understanding of the key principles and processes involved in surface water treatme",
-          "summary_zh": "地表水水质正日益受到物理、化学和生物污染物的压力，因此处理对于确保安全可靠的水供应至关重要。本课程帮助学员理解地表水处理所涉及的关键原理和过程。",
+          "summary_zh": "地表水水质正日益受到物理、化学和生物污染物的压力，因此处理对于确保安全可靠的水供应至关重要。本课程帮助学员理解地表水处理的关键原理和工艺。",
           "sessions": []
         }
       ],
@@ -4112,7 +4047,7 @@
         ],
         "secondary_topics": [],
         "summary": "Surface water quality is under increasing pressure from physical, chemical and biological pollutants, making treatment essential to ensure safe and reliable water supplies. This course provides an understanding of the key principles and processes involved in surface water treatme",
-        "summary_zh": "地表水水质正日益受到物理、化学和生物污染物的压力，因此处理对于确保安全可靠的水供应至关重要。本课程帮助学员理解地表水处理所涉及的关键原理和过程。",
+        "summary_zh": "地表水水质正日益受到物理、化学和生物污染物的压力，因此处理对于确保安全可靠的水供应至关重要。本课程帮助学员理解地表水处理的关键原理和工艺。",
         "sessions": []
       },
       "primary_topics": [
@@ -4801,11 +4736,11 @@
       "id": "programme:8750854b0d569859",
       "slug": "winter-school-on-biological-physics-9f8ff781",
       "title": "Winter School on Biological Physics",
-      "title_zh": "生物物理冬季学校",
+      "title_zh": "生物物理学冬季学校",
       "organizer": "International Centre for Theoretical Sciences (ICTS-TIFR)",
-      "organizer_zh": "国际理论科学中心（ICTS-TIFR）",
+      "organizer_zh": "International Centre for Theoretical Sciences (ICTS-TIFR)",
       "summary": "Winter School on Biological Physics ORGANIZERS Vijay Balasubramaniam (University of Pennsylvania, Philadelphia, USA) , Sanjay Jain (University of Delhi and Santa Fe Institute) , Vijaykumar Krishnamurthy (ICTS-TIFR, Bengaluru, India) and Mukund Thattai (NCBS, Bengaluru, India) DAT",
-      "summary_zh": "生物物理冬季学校 组织者：Vijay Balasubramaniam（宾夕法尼亚大学，美国费城）、Sanjay Jain（德里大学和圣塔菲研究所）、Vijaykumar Krishnamurthy（ICTS-TIFR，印度班加罗尔）和 Mukund Thattai（NCBS，印度班加罗尔）DAT",
+      "summary_zh": "生物物理学冬季学校 组织者：Vijay Balasubramaniam（University of Pennsylvania, Philadelphia, USA）、Sanjay Jain（University of Delhi and Santa Fe Institute）、Vijaykumar Krishnamurthy（ICTS-TIFR, Bengaluru, India）和 Mukund Thattai（NCBS, Bengaluru, India）DAT",
       "topics": [
         "physics",
         "astrophysics",
@@ -4820,11 +4755,11 @@
         {
           "id": "icts:/program/wsbp:2026-12-21",
           "title": "Winter School on Biological Physics",
-          "title_zh": "生物物理冬季学校",
+          "title_zh": "生物物理学冬季学校",
           "detail_path": "opportunities/icts-program-wsbp-2026-12-21-6d7024e2.html",
           "official_url": "https://www.icts.res.in/program/wsbp",
-          "location": "Madhava Lecture Hall, Bengaluru",
-          "location_zh": "Madhava Lecture Hall，班加罗尔",
+          "location": "Ramanujan Lecture Hall, ICTS Bengaluru",
+          "location_zh": "Ramanujan Lecture Hall, ICTS Bengaluru",
           "start_date": "2026-12-21",
           "end_date": "2027-01-01",
           "deadline": "2026-08-31",
@@ -4858,7 +4793,7 @@
             "engineering"
           ],
           "summary": "Winter School on Biological Physics ORGANIZERS Vijay Balasubramaniam (University of Pennsylvania, Philadelphia, USA) , Sanjay Jain (University of Delhi and Santa Fe Institute) , Vijaykumar Krishnamurthy (ICTS-TIFR, Bengaluru, India) and Mukund Thattai (NCBS, Bengaluru, India) DAT",
-          "summary_zh": "生物物理冬季学校 组织者：Vijay Balasubramaniam（宾夕法尼亚大学，美国费城）、Sanjay Jain（德里大学和圣塔菲研究所）、Vijaykumar Krishnamurthy（ICTS-TIFR，印度班加罗尔）和 Mukund Thattai（NCBS，印度班加罗尔）DAT",
+          "summary_zh": "生物物理学冬季学校 组织者：Vijay Balasubramaniam（University of Pennsylvania, Philadelphia, USA）、Sanjay Jain（University of Delhi and Santa Fe Institute）、Vijaykumar Krishnamurthy（ICTS-TIFR, Bengaluru, India）和 Mukund Thattai（NCBS, Bengaluru, India）DAT",
           "sessions": []
         }
       ],
@@ -4866,11 +4801,11 @@
       "latest_edition": {
         "id": "icts:/program/wsbp:2026-12-21",
         "title": "Winter School on Biological Physics",
-        "title_zh": "生物物理冬季学校",
+        "title_zh": "生物物理学冬季学校",
         "detail_path": "opportunities/icts-program-wsbp-2026-12-21-6d7024e2.html",
         "official_url": "https://www.icts.res.in/program/wsbp",
-        "location": "Madhava Lecture Hall, Bengaluru",
-        "location_zh": "Madhava Lecture Hall，班加罗尔",
+        "location": "Ramanujan Lecture Hall, ICTS Bengaluru",
+        "location_zh": "Ramanujan Lecture Hall, ICTS Bengaluru",
         "start_date": "2026-12-21",
         "end_date": "2027-01-01",
         "deadline": "2026-08-31",
@@ -4904,7 +4839,7 @@
           "engineering"
         ],
         "summary": "Winter School on Biological Physics ORGANIZERS Vijay Balasubramaniam (University of Pennsylvania, Philadelphia, USA) , Sanjay Jain (University of Delhi and Santa Fe Institute) , Vijaykumar Krishnamurthy (ICTS-TIFR, Bengaluru, India) and Mukund Thattai (NCBS, Bengaluru, India) DAT",
-        "summary_zh": "生物物理冬季学校 组织者：Vijay Balasubramaniam（宾夕法尼亚大学，美国费城）、Sanjay Jain（德里大学和圣塔菲研究所）、Vijaykumar Krishnamurthy（ICTS-TIFR，印度班加罗尔）和 Mukund Thattai（NCBS，印度班加罗尔）DAT",
+        "summary_zh": "生物物理学冬季学校 组织者：Vijay Balasubramaniam（University of Pennsylvania, Philadelphia, USA）、Sanjay Jain（University of Delhi and Santa Fe Institute）、Vijaykumar Krishnamurthy（ICTS-TIFR, Bengaluru, India）和 Mukund Thattai（NCBS, Bengaluru, India）DAT",
         "sessions": []
       },
       "primary_topics": [

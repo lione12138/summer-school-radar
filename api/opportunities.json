@@ -3,7 +3,7 @@
   "_license_url": "https://creativecommons.org/licenses/by/4.0/",
   "_attribution": "Summa",
   "_canonical": "https://lione12138.github.io/summer-school-radar/",
-  "generated": "2026-11-29",
+  "generated": "2026-11-30",
   "upcoming_calls": [
     {
       "title": "Aalto International Summer Research Programme 2027",
@@ -364,69 +364,6 @@
       "summary_zh": "复杂系统物理学春季学院旨在通过为期4周的密集课程，让学生接触研究前沿的一系列专题。",
       "eligibility": "The Spring College is part of the PCS Master programme and it is open to qualified Master and PhD students, and to young researchers.",
       "eligibility_zh": "春季学院是PCS硕士项目的一部分，面向符合条件的硕士生、博士生和年轻研究人员开放。",
-      "sessions": []
-    },
-    {
-      "id": "opportunities/imaging-based-spatial-omics-0fabf33d",
-      "edition_id": "edition:71783f1c83838f35",
-      "programme_id": "programme:54ec82e1ae607b7a",
-      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/imaging-based-spatial-omics-518e6630.html",
-      "programme_language_urls": {
-        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/imaging-based-spatial-omics-518e6630.html",
-        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/imaging-based-spatial-omics-518e6630.html",
-        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/imaging-based-spatial-omics-518e6630.html"
-      },
-      "url": "https://lione12138.github.io/summer-school-radar/opportunities/imaging-based-spatial-omics-0fabf33d.html",
-      "language_urls": {
-        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/imaging-based-spatial-omics-0fabf33d.html",
-        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/imaging-based-spatial-omics-0fabf33d.html",
-        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/imaging-based-spatial-omics-0fabf33d.html"
-      },
-      "official_url": "https://www.embl.org/about/info/course-and-conference-office/events/iso27-01/",
-      "title": "Imaging-based spatial-omics",
-      "title_zh": "基于成像的空间组学",
-      "type": "practical course",
-      "organizer": "EMBL Practical Courses",
-      "organizer_zh": "EMBL Practical Courses",
-      "location": "EMBL Heidelberg",
-      "location_zh": "EMBL Heidelberg",
-      "mode": "in-person",
-      "start_date": "2027-08-29",
-      "end_date": "2027-09-03",
-      "duration_days": 6,
-      "flexible_research_dates": false,
-      "application_deadline": null,
-      "application_status": "closed",
-      "directory_tier": "programme-library",
-      "financial_summary": "Registration-fee scholarship for selected participants · fee otherwise not stated",
-      "fee": "",
-      "fee_eur": null,
-      "funding_available": true,
-      "funding_type": [
-        "travel grant",
-        "fee waiver",
-        "financial support"
-      ],
-      "funding_scope": "registration fee covered",
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "offered",
-        "support_scope": "registration fee covered",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "topics": [],
-      "primary_topics": [],
-      "secondary_topics": [],
-      "summary": "Imaging-based spatial-omics – Course and Conference Office European Molecular Biology Laboratory Home Directory Search Edit EMBO Practical Course Imaging-based spatial-omics Overview Speakers Practical information Sponsors Media kit Overview Applications for this event are not op",
-      "summary_zh": "基于成像的空间组学——课程与会议办公室 欧洲分子生物学实验室 主页 目录 搜索 编辑 EMBO 实践课程 基于成像的空间组学 概览 讲者 实用信息 赞助商 媒体资料包 概览 本次活动申请未开放",
-      "eligibility": "PhD students, postdocs and staff",
-      "eligibility_zh": "博士生、博士后及工作人员",
       "sessions": []
     },
     {
@@ -1808,7 +1745,7 @@
       "summary": "This course explores how water, energy, and food resources are used and interconnected within a river basin context. It combines theory with practical applications from real-world river basins and uses modelling tools to illustrate key concepts and their interactions.",
       "summary_zh": "本课程探讨在流域背景下水资源、能源和粮食资源如何被使用及其相互联系。课程将理论与来自真实流域的实际应用相结合，并使用建模工具说明关键概念及其相互作用。",
       "eligibility": "The course is designed for professionals representing science, policy and practice domains related to water, food, energy and environment. The course is suitable for junior to mid-career professionals, MSc students and P",
-      "eligibility_zh": "本课程面向代表与水、粮食、能源和环境相关科学、政策和实践领域的专业人士。课程适合初级至职业中期专业人士、理学硕士学生和P",
+      "eligibility_zh": "本课程面向代表与水、粮食、能源和环境相关的科学、政策和实践领域的专业人士。课程适合初级至职业中期专业人士、MSc学生和P",
       "sessions": []
     },
     {
@@ -2048,7 +1985,7 @@
       },
       "official_url": "https://www.un-ihe.org/short-courses",
       "title": "City-Wide Inclusive Sanitation",
-      "title_zh": "全市包容性环境卫生",
+      "title_zh": "全城包容性环境卫生",
       "type": "short course",
       "organizer": "IHE Delft",
       "organizer_zh": "IHE Delft",
@@ -2090,9 +2027,9 @@
       "primary_topics": [],
       "secondary_topics": [],
       "summary": "This course aims to enhance understanding and application of the City-Wide Inclusive Sanitation (CWIS) approach in addressing urban sanitation challenges, promoting a paradigm shift towards sustainable sanitation service provision.",
-      "summary_zh": "本课程旨在加深对全市包容性环境卫生（CWIS）方法的理解与应用，以应对城市环境卫生挑战，推动向可持续环境卫生服务提供的范式转变。",
+      "summary_zh": "本课程旨在加深对全城包容性环境卫生（CWIS）方法的理解与应用，以应对城市环境卫生挑战，推动向可持续环境卫生服务供给的模式转变。",
       "eligibility": "Professionals working or aspiring to work in the urban sanitation sector, particularly those involved in projects promoting the Citywide Inclusive Sanitation (CWIS) approach. The course is also relevant for organizations",
-      "eligibility_zh": "在城市环境卫生领域工作或有意从事该领域工作的专业人士，尤其是参与推广全市包容性环境卫生（CWIS）方法项目的人员。本课程也适合相关组织",
+      "eligibility_zh": "在城市环境卫生领域工作或有意从事该领域的专业人士，尤其是参与推广全城包容性环境卫生（CWIS）方法项目的人员。本课程也适合相关组织",
       "sessions": []
     },
     {
@@ -2158,7 +2095,7 @@
       "primary_topics": [],
       "secondary_topics": [],
       "summary": "Surface water quality is under increasing pressure from physical, chemical and biological pollutants, making treatment essential to ensure safe and reliable water supplies. This course provides an understanding of the key principles and processes involved in surface water treatme",
-      "summary_zh": "地表水水质正日益受到物理、化学和生物污染物的压力，因此处理对于确保安全可靠的水供应至关重要。本课程帮助学员理解地表水处理所涉及的关键原理和过程。",
+      "summary_zh": "地表水水质正日益受到物理、化学和生物污染物的压力，因此处理对于确保安全可靠的水供应至关重要。本课程帮助学员理解地表水处理的关键原理和工艺。",
       "eligibility": "The course is particularly attractive to professionals and students seeking to strengthen their expertise in drinking water treatment processes and play a role in addressing today’s global water challenges.",
       "eligibility_zh": "本课程尤其适合希望加强饮用水处理工艺专业知识、并在应对当今全球水资源挑战中发挥作用的专业人士和学生。",
       "sessions": []
@@ -2499,6 +2436,86 @@
       "summary_zh": "区域移民研究的研究培训，通过区域与比较视角考察人口流动、治理与社会经济转型。",
       "eligibility": "The PhD School welcomes applications from doctoral researchers working on migration and human mobility from the disciplines of social sciences and all geographical areas.",
       "eligibility_zh": "该博士学校欢迎社会科学各学科、研究移民与人口流动的博士生申请，不限地理区域。",
+      "sessions": []
+    },
+    {
+      "id": "icts:/program/wsbp:2026-12-21",
+      "edition_id": "icts:/program/wsbp:2026-12-21",
+      "programme_id": "programme:8750854b0d569859",
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/winter-school-on-biological-physics-9f8ff781.html",
+      "programme_language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/winter-school-on-biological-physics-9f8ff781.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/winter-school-on-biological-physics-9f8ff781.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/winter-school-on-biological-physics-9f8ff781.html"
+      },
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/icts-program-wsbp-2026-12-21-6d7024e2.html",
+      "language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/icts-program-wsbp-2026-12-21-6d7024e2.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/icts-program-wsbp-2026-12-21-6d7024e2.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/icts-program-wsbp-2026-12-21-6d7024e2.html"
+      },
+      "official_url": "https://www.icts.res.in/program/wsbp",
+      "title": "Winter School on Biological Physics",
+      "title_zh": "生物物理学冬季学校",
+      "type": "winter school",
+      "organizer": "International Centre for Theoretical Sciences (ICTS-TIFR)",
+      "organizer_zh": "International Centre for Theoretical Sciences (ICTS-TIFR)",
+      "location": "Ramanujan Lecture Hall, ICTS Bengaluru",
+      "location_zh": "Ramanujan Lecture Hall, ICTS Bengaluru",
+      "mode": "in-person",
+      "start_date": "2026-12-21",
+      "end_date": "2027-01-01",
+      "duration_days": 12,
+      "flexible_research_dates": false,
+      "application_deadline": "2026-08-31",
+      "application_status": "closed",
+      "directory_tier": "programme-library",
+      "financial_summary": "Fee not stated · There may be limited travel support for participants from India.",
+      "fee": "",
+      "fee_eur": null,
+      "funding_available": true,
+      "funding_type": [
+        "travel grant"
+      ],
+      "funding_scope": "There may be limited travel support for participants from India.",
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "conditional",
+        "support_scope": "There may be limited travel support for participants from India.",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "conditional",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "topics": [
+        "physics",
+        "astrophysics",
+        "cosmology",
+        "condensed matter",
+        "particle physics",
+        "mathematics",
+        "dynamical systems",
+        "engineering"
+      ],
+      "primary_topics": [
+        "physics"
+      ],
+      "secondary_topics": [
+        "astrophysics",
+        "cosmology",
+        "condensed matter",
+        "particle physics",
+        "mathematics",
+        "dynamical systems",
+        "engineering"
+      ],
+      "summary": "Winter School on Biological Physics ORGANIZERS Vijay Balasubramaniam (University of Pennsylvania, Philadelphia, USA) , Sanjay Jain (University of Delhi and Santa Fe Institute) , Vijaykumar Krishnamurthy (ICTS-TIFR, Bengaluru, India) and Mukund Thattai (NCBS, Bengaluru, India) DAT",
+      "summary_zh": "生物物理学冬季学校 组织者：Vijay Balasubramaniam（University of Pennsylvania, Philadelphia, USA）、Sanjay Jain（University of Delhi and Santa Fe Institute）、Vijaykumar Krishnamurthy（ICTS-TIFR, Bengaluru, India）和 Mukund Thattai（NCBS, Bengaluru, India）DAT",
+      "eligibility": "criteria: This winter School invites PhD students and postdoctoral researchers",
+      "eligibility_zh": "标准：本次冬季学校面向博士生和博士后研究人员",
       "sessions": []
     },
     {
