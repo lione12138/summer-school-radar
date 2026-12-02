@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated": "2026-11-30",
+  "generated": "2026-12-02",
   "programmes": [
     {
       "id": "programme:1e2301271be1d280",
@@ -270,6 +270,115 @@
       ]
     },
     {
+      "id": "programme:7fa541d083604305",
+      "slug": "data-science-for-life-scientists-04fa94a4",
+      "title": "Data science for life scientists",
+      "title_zh": "面向生命科学家的数据科学",
+      "organizer": "EMBL-EBI Training",
+      "organizer_zh": "EMBL-EBI Training",
+      "summary": "Data science for life scientists | EMBL-EBI Training EMBL-EBI Training Live training Course at EMBL-EBI Data science for life scientists Login Register John doe My learning My playlists My account Contact us Logout Course at EMBL-EBI Data science for life scientists Hands-on mach",
+      "summary_zh": "面向生命科学家的数据科学 | EMBL-EBI Training EMBL-EBI Training 在 EMBL-EBI 举办的线下培训课程 面向生命科学家的数据科学 登录 注册 John doe 我的学习 我的播放列表 我的账户 联系我们 退出 在 EMBL-EBI 举办的课程 面向生命科学家的数据科学 动手实践机器",
+      "topics": [
+        "data science",
+        "AI",
+        "artificial intelligence",
+        "machine learning",
+        "deep learning",
+        "bioinformatics",
+        "literature"
+      ],
+      "primary_topics": [
+        "data science"
+      ],
+      "editions": [
+        {
+          "id": "edition:704cc43e62fcda45",
+          "title": "Data science for life scientists",
+          "title_zh": "面向生命科学家的数据科学",
+          "detail_path": "opportunities/data-science-for-life-scientists-2ca81ccf.html",
+          "official_url": "https://www.ebi.ac.uk/training/events/data-science-life-scientists-2027/",
+          "location": "United Kingdom",
+          "location_zh": "英国",
+          "start_date": "2027-06-14",
+          "end_date": "2027-06-18",
+          "deadline": "2027-02-28",
+          "deadline_status": "open",
+          "duration_days": 5,
+          "mode": "in-person",
+          "financial_summary": "travel grant, fee waiver · amount not stated",
+          "financial_summary_zh": "差旅资助、费用减免 · 金额未说明",
+          "funding_available": true,
+          "fee_eur": null,
+          "topics": [
+            "data science",
+            "AI",
+            "artificial intelligence",
+            "machine learning",
+            "deep learning",
+            "bioinformatics",
+            "literature"
+          ],
+          "primary_topics": [
+            "data science"
+          ],
+          "secondary_topics": [
+            "AI",
+            "artificial intelligence",
+            "machine learning",
+            "deep learning",
+            "bioinformatics",
+            "literature"
+          ],
+          "summary": "Data science for life scientists | EMBL-EBI Training EMBL-EBI Training Live training Course at EMBL-EBI Data science for life scientists Login Register John doe My learning My playlists My account Contact us Logout Course at EMBL-EBI Data science for life scientists Hands-on mach",
+          "summary_zh": "面向生命科学家的数据科学 | EMBL-EBI Training EMBL-EBI Training 在 EMBL-EBI 举办的线下培训课程 面向生命科学家的数据科学 登录 注册 John doe 我的学习 我的播放列表 我的账户 联系我们 退出 在 EMBL-EBI 举办的课程 面向生命科学家的数据科学 动手实践机器",
+          "sessions": []
+        }
+      ],
+      "edition_count": 1,
+      "latest_edition": {
+        "id": "edition:704cc43e62fcda45",
+        "title": "Data science for life scientists",
+        "title_zh": "面向生命科学家的数据科学",
+        "detail_path": "opportunities/data-science-for-life-scientists-2ca81ccf.html",
+        "official_url": "https://www.ebi.ac.uk/training/events/data-science-life-scientists-2027/",
+        "location": "United Kingdom",
+        "location_zh": "英国",
+        "start_date": "2027-06-14",
+        "end_date": "2027-06-18",
+        "deadline": "2027-02-28",
+        "deadline_status": "open",
+        "duration_days": 5,
+        "mode": "in-person",
+        "financial_summary": "travel grant, fee waiver · amount not stated",
+        "financial_summary_zh": "差旅资助、费用减免 · 金额未说明",
+        "funding_available": true,
+        "fee_eur": null,
+        "topics": [
+          "data science",
+          "AI",
+          "artificial intelligence",
+          "machine learning",
+          "deep learning",
+          "bioinformatics",
+          "literature"
+        ],
+        "primary_topics": [
+          "data science"
+        ],
+        "secondary_topics": [
+          "AI",
+          "artificial intelligence",
+          "machine learning",
+          "deep learning",
+          "bioinformatics",
+          "literature"
+        ],
+        "summary": "Data science for life scientists | EMBL-EBI Training EMBL-EBI Training Live training Course at EMBL-EBI Data science for life scientists Login Register John doe My learning My playlists My account Contact us Logout Course at EMBL-EBI Data science for life scientists Hands-on mach",
+        "summary_zh": "面向生命科学家的数据科学 | EMBL-EBI Training EMBL-EBI Training 在 EMBL-EBI 举办的线下培训课程 面向生命科学家的数据科学 登录 注册 John doe 我的学习 我的播放列表 我的账户 联系我们 退出 在 EMBL-EBI 举办的课程 面向生命科学家的数据科学 动手实践机器",
+        "sessions": []
+      }
+    },
+    {
       "id": "programme:59f0e91b39117381",
       "slug": "ellis-winter-school-at-unit-trento-bb3afd56",
       "title": "ELLIS Winter School at Unit Trento",
@@ -504,83 +613,6 @@
         "data analysis",
         "bioinformatics",
         "design"
-      ]
-    },
-    {
-      "id": "programme:74280eccf50ca905",
-      "slug": "perimeter-undergraduate-summer-school-28ca08b8",
-      "title": "Perimeter Undergraduate Summer School",
-      "title_zh": "Perimeter Institute 本科生暑期学校",
-      "organizer": "Perimeter Institute",
-      "organizer_zh": "Perimeter Institute",
-      "summary": "Perimeter Institute's two-week undergraduate school covers modern theoretical physics through short courses, independent study and collaborative problem solving.",
-      "summary_zh": "Perimeter Institute 在加拿大滑铁卢举办为期两周的本科生暑期学校。参与者通过短课、自主学习和小组解题接触现代理论物理课题。",
-      "topics": [
-        "physics"
-      ],
-      "editions": [
-        {
-          "id": "edition:679c254e979b78a3",
-          "title": "Perimeter Undergraduate Summer School",
-          "title_zh": "Perimeter Institute 本科生暑期学校",
-          "detail_path": "opportunities/perimeter-undergraduate-summer-school-05e10293.html",
-          "official_url": "https://academicjobsonline.org/ajo/jobs/33186",
-          "location": "Waterloo, Ontario, Canada",
-          "location_zh": "加拿大安大略省滑铁卢",
-          "start_date": "2027-06-14",
-          "end_date": "2027-06-25",
-          "deadline": "2027-01-17",
-          "deadline_status": "open",
-          "duration_days": 12,
-          "mode": "in-person",
-          "financial_summary": "Fee EUR 0 · Travel support, accommodation and meals for successful applicants.",
-          "financial_summary_zh": "差旅资助、住宿支持、餐食支持 · 金额未说明",
-          "funding_available": true,
-          "fee_eur": 0.0,
-          "topics": [
-            "physics"
-          ],
-          "primary_topics": [
-            "physics"
-          ],
-          "secondary_topics": [],
-          "summary": "Perimeter Institute's two-week undergraduate school covers modern theoretical physics through short courses, independent study and collaborative problem solving.",
-          "summary_zh": "Perimeter Institute 在加拿大滑铁卢举办为期两周的本科生暑期学校。参与者通过短课、自主学习和小组解题接触现代理论物理课题。",
-          "sessions": []
-        }
-      ],
-      "edition_count": 1,
-      "latest_edition": {
-        "id": "edition:679c254e979b78a3",
-        "title": "Perimeter Undergraduate Summer School",
-        "title_zh": "Perimeter Institute 本科生暑期学校",
-        "detail_path": "opportunities/perimeter-undergraduate-summer-school-05e10293.html",
-        "official_url": "https://academicjobsonline.org/ajo/jobs/33186",
-        "location": "Waterloo, Ontario, Canada",
-        "location_zh": "加拿大安大略省滑铁卢",
-        "start_date": "2027-06-14",
-        "end_date": "2027-06-25",
-        "deadline": "2027-01-17",
-        "deadline_status": "open",
-        "duration_days": 12,
-        "mode": "in-person",
-        "financial_summary": "Fee EUR 0 · Travel support, accommodation and meals for successful applicants.",
-        "financial_summary_zh": "差旅资助、住宿支持、餐食支持 · 金额未说明",
-        "funding_available": true,
-        "fee_eur": 0.0,
-        "topics": [
-          "physics"
-        ],
-        "primary_topics": [
-          "physics"
-        ],
-        "secondary_topics": [],
-        "summary": "Perimeter Institute's two-week undergraduate school covers modern theoretical physics through short courses, independent study and collaborative problem solving.",
-        "summary_zh": "Perimeter Institute 在加拿大滑铁卢举办为期两周的本科生暑期学校。参与者通过短课、自主学习和小组解题接触现代理论物理课题。",
-        "sessions": []
-      },
-      "primary_topics": [
-        "physics"
       ]
     },
     {
@@ -2955,6 +2987,89 @@
         "design",
         "social science"
       ]
+    },
+    {
+      "id": "polito-iam-winter-school",
+      "slug": "international-winter-school-on-additive-manufacturing-from-c28f1262",
+      "title": "International Winter School on Additive Manufacturing — From Theory to Practice",
+      "title_zh": "增材制造国际冬季学校——从理论到实践",
+      "organizer": "IAM at Politecnico di Torino",
+      "organizer_zh": "IAM at Politecnico di Torino",
+      "summary": "A two-week international programme for PhD candidates combining lectures, hands-on laboratories, a team project, technical visits and direct contact with academic and industrial experts.",
+      "summary_zh": "为期两周的国际项目，面向博士研究生，结合讲座、动手实验室、团队项目、技术参观以及与学术和工业专家的直接交流。",
+      "topics": [
+        "engineering",
+        "design"
+      ],
+      "primary_topics": [
+        "engineering",
+        "design"
+      ],
+      "editions": [
+        {
+          "id": "polito-iam-winter-school:2027",
+          "title": "International Winter School on Additive Manufacturing — From Theory to Practice",
+          "title_zh": "增材制造国际冬季学校——从理论到实践",
+          "detail_path": "opportunities/polito-iam-winter-school-2027-321cc19b.html",
+          "official_url": "https://iam.polito.it/apply/",
+          "location": "Turin, Italy",
+          "location_zh": "意大利都灵",
+          "start_date": "2027-01-18",
+          "end_date": "2027-01-29",
+          "deadline": "2026-11-30",
+          "deadline_status": "closed",
+          "duration_days": 12,
+          "mode": "in-person",
+          "financial_summary": "The €150 fee includes lectures, laboratories, teaching materials, listed lunches and technical visit",
+          "financial_summary_zh": "费用：The €150 fee includes lectures, laboratories, teaching materials, listed lunches and technical visit",
+          "funding_available": null,
+          "fee_eur": 150.0,
+          "topics": [
+            "engineering",
+            "design"
+          ],
+          "primary_topics": [
+            "engineering",
+            "design"
+          ],
+          "secondary_topics": [],
+          "summary": "A two-week international programme for PhD candidates combining lectures, hands-on laboratories, a team project, technical visits and direct contact with academic and industrial experts.",
+          "summary_zh": "为期两周的国际项目，面向博士研究生，结合讲座、动手实验室、团队项目、技术参观以及与学术和工业专家的直接交流。",
+          "sessions": []
+        }
+      ],
+      "edition_count": 1,
+      "latest_edition": {
+        "id": "polito-iam-winter-school:2027",
+        "title": "International Winter School on Additive Manufacturing — From Theory to Practice",
+        "title_zh": "增材制造国际冬季学校——从理论到实践",
+        "detail_path": "opportunities/polito-iam-winter-school-2027-321cc19b.html",
+        "official_url": "https://iam.polito.it/apply/",
+        "location": "Turin, Italy",
+        "location_zh": "意大利都灵",
+        "start_date": "2027-01-18",
+        "end_date": "2027-01-29",
+        "deadline": "2026-11-30",
+        "deadline_status": "closed",
+        "duration_days": 12,
+        "mode": "in-person",
+        "financial_summary": "The €150 fee includes lectures, laboratories, teaching materials, listed lunches and technical visit",
+        "financial_summary_zh": "费用：The €150 fee includes lectures, laboratories, teaching materials, listed lunches and technical visit",
+        "funding_available": null,
+        "fee_eur": 150.0,
+        "topics": [
+          "engineering",
+          "design"
+        ],
+        "primary_topics": [
+          "engineering",
+          "design"
+        ],
+        "secondary_topics": [],
+        "summary": "A two-week international programme for PhD candidates combining lectures, hands-on laboratories, a team project, technical visits and direct contact with academic and industrial experts.",
+        "summary_zh": "为期两周的国际项目，面向博士研究生，结合讲座、动手实验室、团队项目、技术参观以及与学术和工业专家的直接交流。",
+        "sessions": []
+      }
     },
     {
       "id": "ncts-qft-school",

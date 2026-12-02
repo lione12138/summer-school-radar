@@ -3,7 +3,7 @@
   "_license_url": "https://creativecommons.org/licenses/by/4.0/",
   "_attribution": "Summa",
   "_canonical": "https://lione12138.github.io/summer-school-radar/",
-  "generated": "2026-11-30",
+  "generated": "2026-12-02",
   "upcoming_calls": [
     {
       "title": "Aalto International Summer Research Programme 2027",
@@ -84,70 +84,82 @@
       "sessions": []
     },
     {
-      "id": "opportunities/perimeter-undergraduate-summer-school-05e10293",
-      "edition_id": "edition:679c254e979b78a3",
-      "programme_id": "programme:74280eccf50ca905",
-      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/perimeter-undergraduate-summer-school-28ca08b8.html",
+      "id": "opportunities/data-science-for-life-scientists-2ca81ccf",
+      "edition_id": "edition:704cc43e62fcda45",
+      "programme_id": "programme:7fa541d083604305",
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/data-science-for-life-scientists-04fa94a4.html",
       "programme_language_urls": {
-        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/perimeter-undergraduate-summer-school-28ca08b8.html",
-        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/perimeter-undergraduate-summer-school-28ca08b8.html",
-        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/perimeter-undergraduate-summer-school-28ca08b8.html"
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/data-science-for-life-scientists-04fa94a4.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/data-science-for-life-scientists-04fa94a4.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/data-science-for-life-scientists-04fa94a4.html"
       },
-      "url": "https://lione12138.github.io/summer-school-radar/opportunities/perimeter-undergraduate-summer-school-05e10293.html",
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/data-science-for-life-scientists-2ca81ccf.html",
       "language_urls": {
-        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/perimeter-undergraduate-summer-school-05e10293.html",
-        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/perimeter-undergraduate-summer-school-05e10293.html",
-        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/perimeter-undergraduate-summer-school-05e10293.html"
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/data-science-for-life-scientists-2ca81ccf.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/data-science-for-life-scientists-2ca81ccf.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/data-science-for-life-scientists-2ca81ccf.html"
       },
-      "official_url": "https://academicjobsonline.org/ajo/jobs/33186",
-      "title": "Perimeter Undergraduate Summer School",
-      "title_zh": "Perimeter Institute 本科生暑期学校",
-      "type": "summer school",
-      "organizer": "Perimeter Institute",
-      "organizer_zh": "Perimeter Institute",
-      "location": "Waterloo, Ontario, Canada",
-      "location_zh": "加拿大安大略省滑铁卢",
+      "official_url": "https://www.ebi.ac.uk/training/events/data-science-life-scientists-2027/",
+      "title": "Data science for life scientists",
+      "title_zh": "面向生命科学家的数据科学",
+      "type": "training course",
+      "organizer": "EMBL-EBI Training",
+      "organizer_zh": "EMBL-EBI Training",
+      "location": "United Kingdom",
+      "location_zh": "英国",
       "mode": "in-person",
       "start_date": "2027-06-14",
-      "end_date": "2027-06-25",
-      "duration_days": 12,
+      "end_date": "2027-06-18",
+      "duration_days": 5,
       "flexible_research_dates": false,
-      "application_deadline": "2027-01-17",
+      "application_deadline": "2027-02-28",
       "application_status": "open",
       "directory_tier": "funded-or-low-fee",
-      "financial_summary": "Fee EUR 0 · Travel support, accommodation and meals for successful applicants.",
-      "fee": "Free summer school",
-      "fee_eur": 0.0,
+      "financial_summary": "travel grant, fee waiver · amount not stated",
+      "fee": "",
+      "fee_eur": null,
       "funding_available": true,
       "funding_type": [
-        "travel support",
-        "accommodation",
-        "meals"
+        "travel grant",
+        "fee waiver"
       ],
-      "funding_scope": "Travel support, accommodation and meals for successful applicants.",
+      "funding_scope": "",
       "financial_terms": {
-        "participation_fee": "Free summer school",
-        "fee_eur": 0.0,
-        "fee_status": "stated",
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
         "support_status": "offered",
-        "support_scope": "Travel support, accommodation and meals for successful applicants.",
+        "support_scope": "",
         "accommodation": "unknown",
         "meals": "unknown",
         "travel_support": "offered",
-        "cost_status": "free",
+        "cost_status": "unknown",
         "fee_options": []
       },
       "topics": [
-        "physics"
+        "data science",
+        "AI",
+        "artificial intelligence",
+        "machine learning",
+        "deep learning",
+        "bioinformatics",
+        "literature"
       ],
       "primary_topics": [
-        "physics"
+        "data science"
       ],
-      "secondary_topics": [],
-      "summary": "Perimeter Institute's two-week undergraduate school covers modern theoretical physics through short courses, independent study and collaborative problem solving.",
-      "summary_zh": "Perimeter Institute 在加拿大滑铁卢举办为期两周的本科生暑期学校。参与者通过短课、自主学习和小组解题接触现代理论物理课题。",
-      "eligibility": "",
-      "eligibility_zh": "",
+      "secondary_topics": [
+        "AI",
+        "artificial intelligence",
+        "machine learning",
+        "deep learning",
+        "bioinformatics",
+        "literature"
+      ],
+      "summary": "Data science for life scientists | EMBL-EBI Training EMBL-EBI Training Live training Course at EMBL-EBI Data science for life scientists Login Register John doe My learning My playlists My account Contact us Logout Course at EMBL-EBI Data science for life scientists Hands-on mach",
+      "summary_zh": "面向生命科学家的数据科学 | EMBL-EBI Training EMBL-EBI Training 在 EMBL-EBI 举办的线下培训课程 面向生命科学家的数据科学 登录 注册 John doe 我的学习 我的播放列表 我的账户 联系我们 退出 在 EMBL-EBI 举办的课程 面向生命科学家的数据科学 动手实践机器",
+      "eligibility": "PhD student or an early-career researcher ready to start analysing data relevant to your research",
+      "eligibility_zh": "博士生或准备开始分析与其研究相关数据的早期职业研究人员",
       "sessions": []
     },
     {
@@ -816,6 +828,71 @@
       "sessions": []
     },
     {
+      "id": "polito-iam-winter-school:2027",
+      "edition_id": "polito-iam-winter-school:2027",
+      "programme_id": "polito-iam-winter-school",
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/international-winter-school-on-additive-manufacturing-from-c28f1262.html",
+      "programme_language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/international-winter-school-on-additive-manufacturing-from-c28f1262.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/international-winter-school-on-additive-manufacturing-from-c28f1262.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/international-winter-school-on-additive-manufacturing-from-c28f1262.html"
+      },
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/polito-iam-winter-school-2027-321cc19b.html",
+      "language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/polito-iam-winter-school-2027-321cc19b.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/polito-iam-winter-school-2027-321cc19b.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/polito-iam-winter-school-2027-321cc19b.html"
+      },
+      "official_url": "https://iam.polito.it/apply/",
+      "title": "International Winter School on Additive Manufacturing — From Theory to Practice",
+      "title_zh": "增材制造国际冬季学校——从理论到实践",
+      "type": "winter school",
+      "organizer": "IAM at Politecnico di Torino",
+      "organizer_zh": "IAM at Politecnico di Torino",
+      "location": "Turin, Italy",
+      "location_zh": "意大利都灵",
+      "mode": "in-person",
+      "start_date": "2027-01-18",
+      "end_date": "2027-01-29",
+      "duration_days": 12,
+      "flexible_research_dates": false,
+      "application_deadline": "2026-11-30",
+      "application_status": "closed",
+      "directory_tier": "programme-library",
+      "financial_summary": "The €150 fee includes lectures, laboratories, teaching materials, listed lunches and technical visit",
+      "fee": "The €150 fee includes lectures, laboratories, teaching materials, listed lunches and technical visit",
+      "fee_eur": 150.0,
+      "funding_available": null,
+      "funding_type": [],
+      "funding_scope": "",
+      "financial_terms": {
+        "participation_fee": "The €150 fee includes lectures, laboratories, teaching materials, listed lunches and technical visit",
+        "fee_eur": 150.0,
+        "fee_status": "stated",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "paid",
+        "fee_options": []
+      },
+      "topics": [
+        "engineering",
+        "design"
+      ],
+      "primary_topics": [
+        "engineering",
+        "design"
+      ],
+      "secondary_topics": [],
+      "summary": "A two-week international programme for PhD candidates combining lectures, hands-on laboratories, a team project, technical visits and direct contact with academic and industrial experts.",
+      "summary_zh": "为期两周的国际项目，面向博士研究生，结合讲座、动手实验室、团队项目、技术参观以及与学术和工业专家的直接交流。",
+      "eligibility": "PhD candidates worldwide in additive manufacturing, materials, engineering, design, automation and related fields",
+      "eligibility_zh": "全球增材制造、材料、工程、设计、自动化及相关领域的博士研究生",
+      "sessions": []
+    },
+    {
       "id": "ansto-hzb-aonsa-neutron-school:2026",
       "edition_id": "ansto-hzb-aonsa-neutron-school:2026",
       "programme_id": "ansto-hzb-aonsa-neutron-school",
@@ -1102,81 +1179,6 @@
       "summary_zh": "生物表面与界面：跨学科的应用、挑战与机遇。您的浏览器不支持或已禁用 JavaScript。菜单 关于 讲者 日程 注册 联系 地点 EMBO|FEBS Lecture Course 生物表面与界面：应用",
       "eligibility": "POSTDOCS (double occupancy) EUR 840 ACADEMIC (double occupancy) EUR 1000 ACADEMIC (single occupancy)* EUR 1550 INDUSTRY (double occupancy) EUR 1000 INDUSTRY (single oc",
       "eligibility_zh": "博士后（双人间）840 欧元；学术人员（双人间）1000 欧元；学术人员（单人间）* 1550 欧元；产业界（双人间）1000 欧元；产业界（单人间）",
-      "sessions": []
-    },
-    {
-      "id": "opportunities/biological-organization-and-the-evolution-of-form-07f772dc",
-      "edition_id": "edition:fd42c9aa98d9e3ad",
-      "programme_id": "programme:eec7bec64ec8ab42",
-      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/biological-organization-and-the-evolution-of-form-a9c6f263.html",
-      "programme_language_urls": {
-        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/biological-organization-and-the-evolution-of-form-a9c6f263.html",
-        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/biological-organization-and-the-evolution-of-form-a9c6f263.html",
-        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/biological-organization-and-the-evolution-of-form-a9c6f263.html"
-      },
-      "url": "https://lione12138.github.io/summer-school-radar/opportunities/biological-organization-and-the-evolution-of-form-07f772dc.html",
-      "language_urls": {
-        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/biological-organization-and-the-evolution-of-form-07f772dc.html",
-        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/biological-organization-and-the-evolution-of-form-07f772dc.html",
-        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/biological-organization-and-the-evolution-of-form-07f772dc.html"
-      },
-      "official_url": "https://meetings.embo.org/event/27-bio-organization",
-      "title": "Biological organization and the evolution of form",
-      "title_zh": "生物组织与形态演化",
-      "type": "summer school",
-      "organizer": "FEBS Advanced Courses",
-      "organizer_zh": "FEBS Advanced Courses",
-      "location": "Europe",
-      "location_zh": "欧洲",
-      "mode": "in-person",
-      "start_date": "2027-08-22",
-      "end_date": "2027-08-27",
-      "duration_days": 6,
-      "flexible_research_dates": false,
-      "application_deadline": "2027-03-15",
-      "application_status": "open",
-      "directory_tier": "verified-self-funded",
-      "financial_summary": "Fee about EUR 870",
-      "fee": "EUR 870",
-      "fee_eur": 870.0,
-      "funding_available": null,
-      "funding_type": [],
-      "funding_scope": "",
-      "financial_terms": {
-        "participation_fee": "EUR 870",
-        "fee_eur": 870.0,
-        "fee_status": "stated",
-        "support_status": "unknown",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "paid",
-        "fee_options": [
-          {
-            "amount": 870.0,
-            "currency": "EUR",
-            "conditions": ""
-          }
-        ]
-      },
-      "topics": [
-        "AI",
-        "machine learning",
-        "physics",
-        "mechanics"
-      ],
-      "primary_topics": [
-        "AI",
-        "machine learning",
-        "physics",
-        "mechanics"
-      ],
-      "secondary_topics": [],
-      "summary": "Biological organization and the evolution of form Your browser does not support or is disabling JavaScript. MENU About Speakers Programme Registration Contact Location EMBO|FEBS Lecture Course Biological organization and the evolution of form 22 – 27 August 2027 | Venice, Italy C",
-      "summary_zh": "生物组织与形态演化 您的浏览器不支持或已禁用 JavaScript。菜单 关于 讲者 日程 注册 联系 地点 EMBO|FEBS Lecture Course 生物组织与形态演化 2027年8月22日至27日 | 意大利威尼斯 C",
-      "eligibility": "PhD students and postdoctoral researchers, both experimental and theoretical, who are interested in conceptual problems in development and evolution",
-      "eligibility_zh": "对发育与演化中的概念性问题感兴趣的博士生和博士后研究人员，包括实验与理论方向",
       "sessions": []
     },
     {
@@ -1680,75 +1682,6 @@
       "sessions": []
     },
     {
-      "id": "ihe-delft:edition:D92BB7F7-3F15-11F1-9A59-0050561F03F5",
-      "edition_id": "ihe-delft:edition:D92BB7F7-3F15-11F1-9A59-0050561F03F5",
-      "programme_id": "programme:f2c4545bf282b938",
-      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/water-energy-food-nexus-approaches-for-river-basin-managem-d2a49142.html",
-      "programme_language_urls": {
-        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/water-energy-food-nexus-approaches-for-river-basin-managem-d2a49142.html",
-        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/water-energy-food-nexus-approaches-for-river-basin-managem-d2a49142.html",
-        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/water-energy-food-nexus-approaches-for-river-basin-managem-d2a49142.html"
-      },
-      "url": "https://lione12138.github.io/summer-school-radar/opportunities/ihe-delft-edition-d92bb7f7-3f15-11f1-9a59-0050561f03f5-46057854.html",
-      "language_urls": {
-        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/ihe-delft-edition-d92bb7f7-3f15-11f1-9a59-0050561f03f5-46057854.html",
-        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/ihe-delft-edition-d92bb7f7-3f15-11f1-9a59-0050561f03f5-46057854.html",
-        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/ihe-delft-edition-d92bb7f7-3f15-11f1-9a59-0050561f03f5-46057854.html"
-      },
-      "official_url": "https://www.un-ihe.org/short-courses",
-      "title": "Water-Energy-Food Nexus: Approaches for River Basin Management",
-      "title_zh": "水-能源-粮食纽带：流域管理方法",
-      "type": "short course",
-      "organizer": "IHE Delft",
-      "organizer_zh": "IHE Delft",
-      "location": "Delft, Netherlands",
-      "location_zh": "荷兰代尔夫特",
-      "mode": "in-person",
-      "start_date": "2026-11-30",
-      "end_date": "2026-12-18",
-      "duration_days": 19,
-      "flexible_research_dates": false,
-      "application_deadline": "2026-10-30",
-      "application_status": "closed",
-      "directory_tier": "programme-library",
-      "financial_summary": "Fee EUR 2500 excl. VAT",
-      "fee": "EUR 2500 excl. VAT",
-      "fee_eur": 2500.0,
-      "funding_available": null,
-      "funding_type": [],
-      "funding_scope": "",
-      "financial_terms": {
-        "participation_fee": "EUR 2500 excl. VAT",
-        "fee_eur": 2500.0,
-        "fee_status": "stated",
-        "support_status": "unknown",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "paid",
-        "fee_options": [
-          {
-            "amount": 2500.0,
-            "currency": "EUR",
-            "conditions": "excl. VAT"
-          }
-        ]
-      },
-      "topics": [
-        "hydrology",
-        "water management",
-        "engineering"
-      ],
-      "primary_topics": [],
-      "secondary_topics": [],
-      "summary": "This course explores how water, energy, and food resources are used and interconnected within a river basin context. It combines theory with practical applications from real-world river basins and uses modelling tools to illustrate key concepts and their interactions.",
-      "summary_zh": "本课程探讨在流域背景下水资源、能源和粮食资源如何被使用及其相互联系。课程将理论与来自真实流域的实际应用相结合，并使用建模工具说明关键概念及其相互作用。",
-      "eligibility": "The course is designed for professionals representing science, policy and practice domains related to water, food, energy and environment. The course is suitable for junior to mid-career professionals, MSc students and P",
-      "eligibility_zh": "本课程面向代表与水、粮食、能源和环境相关的科学、政策和实践领域的专业人士。课程适合初级至职业中期专业人士、MSc学生和P",
-      "sessions": []
-    },
-    {
       "id": "berkeley-dl4sci:2026",
       "edition_id": "berkeley-dl4sci:2026",
       "programme_id": "berkeley-dl4sci",
@@ -1965,139 +1898,6 @@
       "summary_zh": "WELCOME-Courses-Cold Spring Harbor Asia REGISTRATION TRANSPORTATION PAST EVENTS LEADING STRAND stipends POLICIES ABOUT US Cold Spring Harbor Asia A Meeting of Minds Cold Spring Harbor Asia A Meeting of Minds Cold Spring Harbor Asia A Meeting of Minds Cold Spring Harbor Asia A Mee",
       "eligibility": "PhD students, post-doctoral fellows, research scientists, and early-career faculty members from diverse backgrounds who are interested in neuroscience",
       "eligibility_zh": "来自不同背景、对神经科学感兴趣的博士生、博士后研究员、研究科学家和早期职业教职人员",
-      "sessions": []
-    },
-    {
-      "id": "ihe-delft:edition:7415606A-115B-11F1-BB1B-0050561F03F5",
-      "edition_id": "ihe-delft:edition:7415606A-115B-11F1-BB1B-0050561F03F5",
-      "programme_id": "programme:403e68ad316bb3ff",
-      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/city-wide-inclusive-sanitation-87e363cb.html",
-      "programme_language_urls": {
-        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/city-wide-inclusive-sanitation-87e363cb.html",
-        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/city-wide-inclusive-sanitation-87e363cb.html",
-        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/city-wide-inclusive-sanitation-87e363cb.html"
-      },
-      "url": "https://lione12138.github.io/summer-school-radar/opportunities/ihe-delft-edition-7415606a-115b-11f1-bb1b-0050561f03f5-31d9b11a.html",
-      "language_urls": {
-        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/ihe-delft-edition-7415606a-115b-11f1-bb1b-0050561f03f5-31d9b11a.html",
-        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/ihe-delft-edition-7415606a-115b-11f1-bb1b-0050561f03f5-31d9b11a.html",
-        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/ihe-delft-edition-7415606a-115b-11f1-bb1b-0050561f03f5-31d9b11a.html"
-      },
-      "official_url": "https://www.un-ihe.org/short-courses",
-      "title": "City-Wide Inclusive Sanitation",
-      "title_zh": "全城包容性环境卫生",
-      "type": "short course",
-      "organizer": "IHE Delft",
-      "organizer_zh": "IHE Delft",
-      "location": "Delft, Netherlands",
-      "location_zh": "荷兰代尔夫特",
-      "mode": "in-person",
-      "start_date": "2026-11-30",
-      "end_date": "2026-12-18",
-      "duration_days": 19,
-      "flexible_research_dates": false,
-      "application_deadline": "2026-10-31",
-      "application_status": "closed",
-      "directory_tier": "programme-library",
-      "financial_summary": "Fee EUR 2500 excl. VAT",
-      "fee": "EUR 2500 excl. VAT",
-      "fee_eur": 2500.0,
-      "funding_available": null,
-      "funding_type": [],
-      "funding_scope": "",
-      "financial_terms": {
-        "participation_fee": "EUR 2500 excl. VAT",
-        "fee_eur": 2500.0,
-        "fee_status": "stated",
-        "support_status": "unknown",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "paid",
-        "fee_options": [
-          {
-            "amount": 2500.0,
-            "currency": "EUR",
-            "conditions": "excl. VAT"
-          }
-        ]
-      },
-      "topics": [],
-      "primary_topics": [],
-      "secondary_topics": [],
-      "summary": "This course aims to enhance understanding and application of the City-Wide Inclusive Sanitation (CWIS) approach in addressing urban sanitation challenges, promoting a paradigm shift towards sustainable sanitation service provision.",
-      "summary_zh": "本课程旨在加深对全城包容性环境卫生（CWIS）方法的理解与应用，以应对城市环境卫生挑战，推动向可持续环境卫生服务供给的模式转变。",
-      "eligibility": "Professionals working or aspiring to work in the urban sanitation sector, particularly those involved in projects promoting the Citywide Inclusive Sanitation (CWIS) approach. The course is also relevant for organizations",
-      "eligibility_zh": "在城市环境卫生领域工作或有意从事该领域的专业人士，尤其是参与推广全城包容性环境卫生（CWIS）方法项目的人员。本课程也适合相关组织",
-      "sessions": []
-    },
-    {
-      "id": "ihe-delft:edition:10180031-3F14-11F1-9A59-0050561F03F5",
-      "edition_id": "ihe-delft:edition:10180031-3F14-11F1-9A59-0050561F03F5",
-      "programme_id": "programme:74877aabb7876c4e",
-      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/surface-water-treatment-345bbf64.html",
-      "programme_language_urls": {
-        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/surface-water-treatment-345bbf64.html",
-        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/surface-water-treatment-345bbf64.html",
-        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/surface-water-treatment-345bbf64.html"
-      },
-      "url": "https://lione12138.github.io/summer-school-radar/opportunities/ihe-delft-edition-10180031-3f14-11f1-9a59-0050561f03f5-8c5a79d5.html",
-      "language_urls": {
-        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/ihe-delft-edition-10180031-3f14-11f1-9a59-0050561f03f5-8c5a79d5.html",
-        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/ihe-delft-edition-10180031-3f14-11f1-9a59-0050561f03f5-8c5a79d5.html",
-        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/ihe-delft-edition-10180031-3f14-11f1-9a59-0050561f03f5-8c5a79d5.html"
-      },
-      "official_url": "https://www.un-ihe.org/short-courses",
-      "title": "Surface Water Treatment",
-      "title_zh": "地表水处理",
-      "type": "short course",
-      "organizer": "IHE Delft",
-      "organizer_zh": "IHE Delft",
-      "location": "Delft, Netherlands",
-      "location_zh": "荷兰代尔夫特",
-      "mode": "in-person",
-      "start_date": "2026-11-30",
-      "end_date": "2026-12-18",
-      "duration_days": 19,
-      "flexible_research_dates": false,
-      "application_deadline": "2026-10-30",
-      "application_status": "closed",
-      "directory_tier": "programme-library",
-      "financial_summary": "Fee EUR 2600 excl. VAT",
-      "fee": "EUR 2600 excl. VAT",
-      "fee_eur": 2600.0,
-      "funding_available": null,
-      "funding_type": [],
-      "funding_scope": "",
-      "financial_terms": {
-        "participation_fee": "EUR 2600 excl. VAT",
-        "fee_eur": 2600.0,
-        "fee_status": "stated",
-        "support_status": "unknown",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "paid",
-        "fee_options": [
-          {
-            "amount": 2600.0,
-            "currency": "EUR",
-            "conditions": "excl. VAT"
-          }
-        ]
-      },
-      "topics": [
-        "water quality",
-        "design"
-      ],
-      "primary_topics": [],
-      "secondary_topics": [],
-      "summary": "Surface water quality is under increasing pressure from physical, chemical and biological pollutants, making treatment essential to ensure safe and reliable water supplies. This course provides an understanding of the key principles and processes involved in surface water treatme",
-      "summary_zh": "地表水水质正日益受到物理、化学和生物污染物的压力，因此处理对于确保安全可靠的水供应至关重要。本课程帮助学员理解地表水处理的关键原理和工艺。",
-      "eligibility": "The course is particularly attractive to professionals and students seeking to strengthen their expertise in drinking water treatment processes and play a role in addressing today’s global water challenges.",
-      "eligibility_zh": "本课程尤其适合希望加强饮用水处理工艺专业知识、并在应对当今全球水资源挑战中发挥作用的专业人士和学生。",
       "sessions": []
     },
     {
