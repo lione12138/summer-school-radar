@@ -287,9 +287,6 @@
         "bioinformatics",
         "literature"
       ],
-      "primary_topics": [
-        "data science"
-      ],
       "editions": [
         {
           "id": "edition:704cc43e62fcda45",
@@ -376,7 +373,10 @@
         "summary": "Data science for life scientists | EMBL-EBI Training EMBL-EBI Training Live training Course at EMBL-EBI Data science for life scientists Login Register John doe My learning My playlists My account Contact us Logout Course at EMBL-EBI Data science for life scientists Hands-on mach",
         "summary_zh": "面向生命科学家的数据科学 | EMBL-EBI Training EMBL-EBI Training 在 EMBL-EBI 举办的线下培训课程 面向生命科学家的数据科学 登录 注册 John doe 我的学习 我的播放列表 我的账户 联系我们 退出 在 EMBL-EBI 举办的课程 面向生命科学家的数据科学 动手实践机器",
         "sessions": []
-      }
+      },
+      "primary_topics": [
+        "data science"
+      ]
     },
     {
       "id": "programme:59f0e91b39117381",
@@ -3001,10 +3001,6 @@
         "engineering",
         "design"
       ],
-      "primary_topics": [
-        "engineering",
-        "design"
-      ],
       "editions": [
         {
           "id": "polito-iam-winter-school:2027",
@@ -3069,7 +3065,11 @@
         "summary": "A two-week international programme for PhD candidates combining lectures, hands-on laboratories, a team project, technical visits and direct contact with academic and industrial experts.",
         "summary_zh": "为期两周的国际项目，面向博士研究生，结合讲座、动手实验室、团队项目、技术参观以及与学术和工业专家的直接交流。",
         "sessions": []
-      }
+      },
+      "primary_topics": [
+        "engineering",
+        "design"
+      ]
     },
     {
       "id": "ncts-qft-school",
