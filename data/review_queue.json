@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-30",
+  "generated": "2026-12-02",
   "review_queue": [
     {
       "title": "8th Summer School on Theory, Mechanisms and Hierarchical Modelling of Climate Dynamics: Global Waves, Local Extremes",
@@ -123,24 +123,26 @@
       }
     },
     {
-      "title": "Deadlines",
-      "url": "https://tinbergen.nl/deadlines",
-      "organizer": "Tinbergen Institute",
-      "source_layer": "2",
-      "location": "Housing Student Council",
+      "title": "Grants & Awards",
+      "url": "https://www.archaeological.org/programs/professionals/grants-awards/",
+      "organizer": "Archaeological Institute of America",
+      "source_layer": "discovery",
+      "location": "global",
       "dates": {
         "start": null,
         "end": null,
         "duration_days": null
       },
-      "deadline": "2026-12-01",
+      "deadline": "2027-06-30",
       "deadline_status": "open",
       "financial_access_status": "funded",
       "fee": "",
       "fee_eur": null,
       "topics": [
-        "data science",
-        "economics"
+        "artificial intelligence",
+        "architecture",
+        "history",
+        "archaeology"
       ],
       "needs_review": [
         "duration is uncertain"
@@ -162,115 +164,17 @@
       },
       "benefit_facts": [],
       "topic_evidence": {
-        "data science": "cil All Placement Records PhD Vacancies Research Master Business Data Science Courses for external participants Summer School Tinbergen Institute Lectures PhD Vacancies When are",
-        "economics": "me | Graduate Education | Tinbergen Institute Research Master in Economics | Admissions | Deadlines Deadlines Graduate Education Tinbergen Institute Research Master in Econom"
-      },
-      "evidence": {
-        "deadline": "application deadlines? EEA students EEA students December 1, 2026",
-        "duration": "",
-        "fee": "",
-        "funding": "This round is highly recommended for students wishing to apply for scholarships offered by the Program and the University of Amsterdam February 1, 2027 : Deadline for the second admission round.",
-        "mode": ""
-      },
-      "ai_advisory": {
-        "available": true,
-        "validated_confidence": "low",
-        "validation_warnings": [
-          "index_or_listing_page"
-        ],
-        "chinese_summary": "该页面为Tinbergen Institute的截止日期页面，列出EEA学生第一轮录取截止日期为2026年12月1日。",
-        "extracted_deadline": "2026-12-01",
-        "extracted_fee": "",
-        "extracted_funding": "",
-        "evidence_fields": {
-          "deadline": "EEA students EEA students December 1, 2026 : Deadline for the first admission round.",
-          "fee": "",
-          "funding": ""
-        }
-      }
-    },
-    {
-      "title": "Scholarships & Travel Grants",
-      "url": "https://www.archaeological.org/grant/waldbaum-scholarship/",
-      "organizer": "Archaeological Institute of America",
-      "source_layer": "discovery",
-      "location": "global",
-      "dates": {
-        "start": null,
-        "end": null,
-        "duration_days": null
-      },
-      "deadline": "2027-03-01",
-      "deadline_status": "open",
-      "financial_access_status": "funded",
-      "fee": "",
-      "fee_eur": null,
-      "topics": [
-        "remote sensing",
-        "GIS",
-        "ecology",
-        "artificial intelligence",
-        "mathematics",
-        "applied mathematics",
-        "public health",
-        "cognitive science",
-        "marine biology",
-        "geography",
-        "anthropology",
-        "history",
-        "philosophy",
-        "archaeology",
-        "literature"
-      ],
-      "needs_review": [
-        "duration is uncertain"
-      ],
-      "confidence": 0.75,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.75,
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "offered",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "offered",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "benefit_facts": [
-        {
-          "benefit": "travel",
-          "status": "covered",
-          "evidence": "Archaeological Field School Scholarships - Archaeological Institute of America Login or Register Contact Donate Archaeological Institute of America Who We Are Mission History Governance Policies Programs & Services Professionals Annual Meeting Fieldwork Grants & Awards Careers American Journal of Archaeology AIA Societies Find a Society Society Grants & Awards Resources Society News For the Public International Archaeology Day Interactive Digs National Lecture Program Events Calendar Site Preservation Archaeology Magazine AIA Tours Media Education Intro to Archaeology Lesson Plans Archaeologists in Classrooms Unearth a Story Summer Reading Resources Multimedia Fairs Join Become a Member Member Benefits Archaeology Archive Member Login/Renew Give Dollars at Work Why I Give Ways to Give Scholarships & Travel Grants Archaeological Field School Scholarships Archaeological Institute of America Deadline: March 1, 2027 Announced: In April Amount: $2,000 per winner Purpose: These scholarships support students participating in archaeological fieldwork for the first time.",
-          "source_url": "https://www.archaeological.org/grant/waldbaum-scholarship/"
-        }
-      ],
-      "topic_evidence": {
-        "remote sensing": "lleley is a junior at Boston University studying Archaeology and Remote Sensing. She will attend the Belize Valley Archeological Reconnaissance Project. Read about Elisha Valleley",
-        "GIS": "dents are trained in a variety of excavation techniques, such as GIS mapping and materials processing. Skye is especially excited to document a set of Etruscan tombs lo",
-        "ecology": "dkey (Purdue University West Lafayette; Zooarchaeology and Field Ecology Program Eagle Lake, CA), Mahmoud Samori (Columbia University, Stabiae Field School), Ann Vassar (Ce",
         "artificial intelligence": "erved, including rights for text and data mining and training of artificial intelligence or similar technologies. | Privacy Policy | Website by Yelling Mule , ongoing development by Castle",
-        "mathematics": "June. At Brown, she studied Biological Anthropology and Applied Mathematics-Biology. She’s especially excited to be working in the Caribbean: her home region. Read about Madel",
-        "applied mathematics": "ool this June. At Brown, she studied Biological Anthropology and Applied Mathematics-Biology. She’s especially excited to be working in the Caribbean: her home region. Read about Madel",
-        "public health": "er is a junior at Boston University, studying Health Science and Public Health, with a minor in Anthropology. She plans to attend the Apollonia Project in Bulgaria (deferred to 2",
-        "cognitive science": "ccalaueate at the University of California, Santa Cruz, studying Cognitive Science and Anthropology. She plans to attend the Roca dels Bous Project in Spain. Read about Lindsay Alaha",
-        "marine biology": "Obolensky Field School Scholarship Audrey Urbach is a third-year marine biology major with a minor in cultural anthropology at Northeastern University. This May, she will be parti",
-        "geography": "a Senior at Texas State University, majoring in Anthropology and Geography. She plans to attend the Aditu Arkeologia Field School in Spain. Read about Veronica Flores-Guillen",
-        "anthropology": "cum laude from Colorado College, earning a Bachelor’s degree in Anthropology and Classics. She is joining the Astypalaia Bioarchaeology field school which studies the human rem",
+        "architecture": ". Kress Grants for Research and Publication in Classical Art and Architecture - On Hiatus Deadline: December 15, 2025 These grants fund publication preparation, or research lead",
         "history": "ct Donate Archaeological Institute of America Who We Are Mission History Governance Policies Programs & Services Professionals Annual Meeting Fieldwork Grants & Awards Care",
-        "philosophy": "versity of Houston studying Anthropology, Classical Studies, and Philosophy. She is eager to broaden her global perspective through the Antiochia ad Cragum Archaeological Rese",
-        "archaeology": "al Meeting Fieldwork Grants & Awards Careers American Journal of Archaeology AIA Societies Find a Society Society Grants & Awards Resources Society News For the Public Internat",
-        "literature": "is a junior at Davidson College studying Classical Languages and Literature, and this summer he will be attending the Cosa Excavations in Ansedonia, Italy. He is excited to le"
+        "archaeology": "al Meeting Fieldwork Grants & Awards Careers American Journal of Archaeology AIA Societies Find a Society Society Grants & Awards Resources Society News For the Public Internat"
       },
       "evidence": {
-        "deadline": "Deadline: March 1, 2027",
+        "deadline": "Deadline: June 30, 2027 (other dates listed: 2023-11-01, 2025-12-15, 2026-09-15)",
         "duration": "",
         "fee": "",
-        "funding": "Archaeological Field School Scholarships - Archaeological Institute of America Login or Register Contact Donate Archaeological Institute of America Who We Are Mission History Governance Policies Programs & Services Professionals Annual Meeting Fieldwork Grants & Awards Careers American Journal of Archaeology AIA Societies Find a Society Society Grants & Awards Resources Society News For the Public International Archaeology Day Interactive Digs National Lecture Program Events Calendar Site Preservation Archaeology Magazine AIA Tours Media Education Intro to Archaeology Lesson Plans Archaeologists in Classrooms Unearth a Story Summer Reading Resources Multimedia Fairs Join Become a Member Member Benefits Archaeology Archive Member Login/Renew Give Dollars at Work Why I Give Ways to Give Scholarships & Travel Grants Archaeological Field School Scholarships Archaeological Institute of America Deadline: March 1, 2027 Announced: In April Amount: $2,000 per winner Purpose: These scholarships support students participating in archaeological fieldwork for the first time.",
-        "mode": "Field School Scholarships - Archaeological Institute of Americ"
+        "funding": "Fellowships, Grants, Scholarships, and Awards - Archaeological Institute of America Login or Register Contact Donate Archaeological Institute of America Who We Are Mission History Governance Policies Programs & Services Professionals Annual Meeting Fieldwork Grants & Awards Careers American Journal of Archaeology AIA Societies Find a Society Society Grants & Awards Resources Society News For the Public International Archaeology Day Interactive Digs National Lecture Program Events Calendar Site Preservation Archaeology Magazine AIA Tours Media Education Intro to Archaeology Lesson Plans Archaeologists in Classrooms Unearth a Story Summer Reading Resources Multimedia Fairs Join Become a Member Member Benefits Archaeology Archive Member Login/Renew Give Dollars at Work Why I Give Ways to Give Grants & Awards Professionals Annual Meeting Fieldwork Grants & Awards AIA Fellowship Guidelines Application: AIA Fellowships Nomination Form: Pomerance Award Awards Ceremony Sitting Down with our Award Winners Follow-Ups for Fellowship, Grant, & Scholarship Winners Research Grant Final Report Form AIA Fellowships Report Form AIA Awards Citation Form Non-AIA Grants Careers American Journal of Archaeology Research Opportunities Network (RON) Beta Tester Sign Up The AIA’s mission includes supporting and promoting archaeological research and its dissemination.",
+        "mode": "in-person) Contact Donate Cart Account Archaeological Insti"
       },
       "ai_advisory": {
         "available": false
@@ -538,73 +442,64 @@
       }
     },
     {
-      "title": "Climate Modelling Summer School",
-      "url": "https://ncas.ac.uk/study-with-us/climate-modelling-summer-school/",
-      "organizer": "NCAS",
-      "source_layer": "1.5",
-      "location": "Cambridge, United Kingdom",
+      "title": "Up to €200,000 Creative Seasonal School Grant",
+      "url": "https://www.leadersoftoday.com/opportunities/eit-cc-seasonal-schools-2027",
+      "organizer": "Leaders of Today",
+      "source_layer": "discovery",
+      "location": "Global",
       "dates": {
-        "start": "2027-09-05",
-        "end": "2027-09-17",
-        "duration_days": 13
+        "start": null,
+        "end": null,
+        "duration_days": null
       },
-      "deadline": null,
-      "deadline_status": "uncertain",
-      "financial_access_status": "low-fee",
-      "fee": "£50",
-      "fee_eur": 60.0,
-      "topics": [
-        "climate",
-        "climate modelling",
-        "climate change",
-        "atmospheric science",
-        "design"
-      ],
+      "deadline": "2027-01-25",
+      "deadline_status": "open",
+      "financial_access_status": "funded",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [],
       "needs_review": [
-        "application deadline is uncertain"
+        "duration is uncertain"
       ],
       "confidence": 0.75,
       "confidence_kind": "heuristic_not_calibrated_probability",
       "field_completeness": 0.75,
       "financial_terms": {
-        "participation_fee": "£50",
-        "fee_eur": 60.0,
-        "fee_status": "stated",
-        "support_status": "unknown",
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "offered",
         "support_scope": "",
         "accommodation": "unknown",
         "meals": "unknown",
         "travel_support": "unknown",
-        "cost_status": "paid",
+        "cost_status": "unknown",
         "fee_options": []
       },
       "benefit_facts": [],
-      "topic_evidence": {
-        "climate": "Climate Modelling Summer School - NCAS Climate Modelling Summer School Dates 5-17 September 2027 Location C",
-        "climate change": "ng the Earth’s climate and assessing current and future risks of climate change. During the first week, you will be introduced to numerical methods used in climate models and supp",
-        "climate modelling": "Climate Modelling Summer School - NCAS Climate Modelling Summer School Dates 5-17 September 2027 Location Cambridge,",
-        "atmospheric science": "rt tuition from leading researchers from the National Centre for Atmospheric Science and the University of Reading. Climate models are important tools for understanding the Earth’s cli",
-        "design": "ientists, you will go through the entire process of experimental design to scientific analysis and presentation. If you want to become a climate modeller or work in the na"
-      },
+      "topic_evidence": {},
       "evidence": {
-        "deadline": "",
-        "duration": "5-17 September 2027",
-        "fee": "£50",
-        "funding": "",
-        "mode": "venue. In the unlikely event of the course being cancel"
+        "deadline": "Deadline Jan 25, 2027",
+        "duration": "",
+        "fee": "",
+        "funding": "Share Save EIT Culture & Creativity Grant Up to €200,000 Creative Seasonal School Grant Apply now → Jan 25, 2027 17:00 GMT+1 Opportunity type Grant Funding Fully Funded Location Global Deadline Jan 25, 2027 17:00 GMT+1 About this opportunity EIT Culture & Creativity, an EU-backed innovation community, is funding up to three partnerships between a university or training provider and a business to design and run in-person summer or winter schools on creative entrepreneurship for Bachelor students.",
+        "mode": "in-person summer or winter schools on creative entrepreneur"
       },
       "ai_advisory": {
         "available": true,
         "validated_confidence": "low",
-        "validation_warnings": [],
-        "chinese_summary": "NCAS气候建模暑期学校，面向英国及国际博士后研究人员和博士生，申请现已开放。课程涵盖气候模型科学原理、气候科学各领域联系、使用Julia模型运行和分析大气动力学模拟，以及气候模型的设计与实现。申请者需具备Python编程（含matplotlib和NumPy）及数学基础。",
-        "extracted_deadline": "",
-        "extracted_fee": "£50 administration fee (non-refundable); full course fee amount not stated",
-        "extracted_funding": "",
+        "validation_warnings": [
+          "deadline_context_weak",
+          "funding_context_weak"
+        ],
+        "chinese_summary": "EIT Culture & Creativity 2027季节性学校资助机会，最高20万欧元，申请截止2027年1月25日17:00 CET，面向由教育机构协调、含企业合作伙伴的2-3个独立法人组成的联合体。",
+        "extracted_deadline": "2027-01-25",
+        "extracted_fee": "",
+        "extracted_funding": "Grant of up to €200,000; partners must cover at least 20 percent of eligible costs from their own or other eligible sources",
         "evidence_fields": {
-          "deadline": "",
-          "fee": "In the event that a place can be filled by another student then the full fee (less the £50 administration fee) will be refunded once the replacement student has paid in full. | The remaining balance of the course fee will be refunded. | No refund is payable for a cancellation made within six weeks (twelve weeks for the Summer Training in Observations, Research and Modelling) immediately prior to the training course – in this event the full course fee will remain payable.",
-          "funding": ""
+          "deadline": "ebinar: 3 December 2026, 10:00 to 11:30 CET Applications close 25 January 2027, 17:00 CET Evaluation: January to February 2027 Results communicated: March 2027 Winter school projects: from 1 May 2027 to no later than 30 April 2028 Summer school projects: from 1 October 2027 to no later than 30 September 2028 More infor",
+          "fee": "",
+          "funding": "ebinar: 3 December 2026, 10:00 to 11:30 CET Applications close 25 January 2027, 17:00 CET Evaluation: January to February 2027 Results communicated: March 2027 Winter school projects: from 1 May 2027 to no later than 30 April 2028 Summer school projects: from 1 October 2027 to no later than 30 September 2028 More infor | sful undergraduate participants per school Partners cover at least 20 percent of eligible costs from their own or other eligible sources Other EIT Knowledge and Innovation Commu"
         }
       }
     },
@@ -713,77 +608,6 @@
         "fee": "",
         "funding": "",
         "mode": "Bioschemas courseMode: onsite, synchronous"
-      },
-      "ai_advisory": {
-        "available": false
-      }
-    },
-    {
-      "title": "Data science for life scientists",
-      "url": "https://www.ebi.ac.uk/training/events/data-science-life-scientists-2027/",
-      "organizer": "EMBL-EBI Training",
-      "source_layer": "1",
-      "location": "United Kingdom",
-      "dates": {
-        "start": "2027-06-14",
-        "end": "2027-06-18",
-        "duration_days": 5
-      },
-      "deadline": null,
-      "deadline_status": "uncertain",
-      "financial_access_status": "funded",
-      "fee": "",
-      "fee_eur": null,
-      "topics": [
-        "data science",
-        "AI",
-        "artificial intelligence",
-        "machine learning",
-        "deep learning",
-        "bioinformatics",
-        "literature"
-      ],
-      "needs_review": [
-        "application deadline is uncertain"
-      ],
-      "confidence": 0.75,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.75,
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "offered",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "offered",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "benefit_facts": [
-        {
-          "benefit": "travel",
-          "status": "covered",
-          "evidence": "travel grants, and financial assistance.",
-          "source_url": "https://www.ebi.ac.uk/training/events/data-science-life-scientists-2027/"
-        }
-      ],
-      "topic_evidence": {
-        "AI": "n programming and machine learning, deep learning and generative AI. Using Python, you will learn practical principles and tools for collecting, manipulating, analysin",
-        "artificial intelligence": "an introduction to deep learning and sessions on how generative Artificial Intelligence (AI) can support research and coding. The course combines lectures with practical exercises, allowi",
-        "machine learning": "ing Course at EMBL-EBI Data science for life scientists Hands-on machine learning for biological data 2027 Course overview Programme How to apply Fees and additional information Com",
-        "deep learning": "d in research, with a focus on programming and machine learning, deep learning and generative AI. Using Python, you will learn practical principles and tools for collecting, mani",
-        "data science": "Data science for life scientists | EMBL-EBI Training Course at EMBL-EBI Data science for life scientists Hands-o",
-        "bioinformatics": "covered in the 2027 course. Apply now 14 – 18 June 2027 European Bioinformatics Institute United Kingdom £975.00 (academia) / £1,275.00 (industry) Contact Charlotte Courtney Open",
-        "literature": "the following data types and applications: Genomics (Bio)Imaging Literature processing Transcriptomics During the application process, you will be asked to indicate two prefer"
-      },
-      "evidence": {
-        "deadline": "",
-        "duration": "14 – 18 June 2027",
-        "fee": "",
-        "funding": "For full details, please refer to our dedicated support page for information on available fee waivers, travel grants, and financial assistance.",
-        "mode": "venue] Day two – Tuesday 15 June 2026 | Machine learnin"
       },
       "ai_advisory": {
         "available": false
@@ -907,16 +731,14 @@
         "validated_confidence": "low",
         "validation_warnings": [
           "location_context_weak",
-          "eligibility_context_weak",
-          "fee_unknown",
-          "funding_unknown"
+          "eligibility_context_weak"
         ],
-        "chinese_summary": "Perimeter Institute 将于2027年6月14日至25日举办为期两周的本科生暑期学校，内容包括现代理论物理前沿课程、研究人员报告、小组讨论及协作解题等主动学习活动。申请已开放，截止日期为2027年1月17日。",
+        "chinese_summary": "Perimeter Institute 将于2027年6月14日至25日举办为期两周的本科生暑期学校，内容包括现代理论物理前沿课程、研究人员报告、小组讨论及小组协作解题等活动。申请现已开放，截止日期为2027年1月17日。",
         "extracted_deadline": "2027-01-17",
         "extracted_fee": "",
         "extracted_funding": "",
         "evidence_fields": {
-          "deadline": "ling the structure of quantum entanglement in many-body systems Perimeter Circle - Alumni Listings Perimeter Circle - Stay Connected Perimeter Circle Awards Perimeter Circle Awards Academic Leadership Excellence Award Industry Trailblazer Award Pathfinder Award Nominate Perimeter Circle Award Event Perimeter Circle: Alumni Stories Applications are now OPEN Deadline: Jan 17, 2027 Apply today!",
+          "deadline": "the structure of quantum entanglement in many-body systems Perimeter Circle - Alumni Listings Perimeter Circle - Stay Connected Perimeter Circle Awards Perimeter Circle Awards Academic Leadership Excellence Award Industry Trailblazer Award Pathfinder Award Nominate Perimeter Circle Award Event Perimeter Circle: Alumni Stories Applications are now OPEN Deadline: Jan 17, 2027 Apply today!",
           "fee": "",
           "funding": ""
         }
@@ -1514,6 +1336,119 @@
       }
     },
     {
+      "title": "15 University Research Programs for High School Students",
+      "url": "https://www.immerse.education/knowledge-base/15-university-research-programs-for-high-school-students",
+      "organizer": "Discovery: 15 University Research Programs for High School Students | Immerse Education",
+      "source_layer": "discovery",
+      "location": "Stanford, California (University-based research program)",
+      "dates": {
+        "start": null,
+        "end": null,
+        "duration_days": null
+      },
+      "deadline": null,
+      "deadline_status": "uncertain",
+      "financial_access_status": "funded",
+      "fee": "No tuition fee",
+      "fee_eur": 0.0,
+      "topics": [
+        "climate",
+        "environmental science",
+        "remote sensing",
+        "ecology",
+        "AI",
+        "artificial intelligence",
+        "data science",
+        "linguistics",
+        "data analysis",
+        "physics",
+        "astronomy",
+        "mathematics",
+        "chemistry",
+        "materials science",
+        "engineering",
+        "law",
+        "architecture",
+        "design",
+        "neuroscience",
+        "social science",
+        "economics",
+        "psychology",
+        "philosophy",
+        "literature"
+      ],
+      "needs_review": [
+        "application deadline is uncertain",
+        "duration is uncertain"
+      ],
+      "confidence": 0.5,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.5,
+      "financial_terms": {
+        "participation_fee": "No tuition fee",
+        "fee_eur": 0.0,
+        "fee_status": "stated",
+        "support_status": "offered",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "free",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {
+        "climate": "cer biology, artificial intelligence, public policy, psychology, climate science, economics, or another specialised field while learning how researchers approach complex qu",
+        "environmental science": "p working in fields such as biology, neuroscience, biochemistry, environmental science, and related disciplines. Throughout the summer, you’ll contribute to ongoing research while learni",
+        "remote sensing": "tion stands out for connecting data analysis with Earth science, remote sensing, environmental monitoring, and planetary research. Team meetings focus on analyzing data, developin",
+        "ecology": "e investigating a topic in fields such as biology, neuroscience, ecology, marine science, biochemistry, or environmental science. Alongside your project, you’ll learn how t",
+        "AI": "ridge. You can explore over 20 subjects, including Architecture, AI, Business Management, Computer Science, Economics, Medicine, Philosophy, and more. The courses are",
+        "artificial intelligence": "r on a topic that interests you. You might study cancer biology, artificial intelligence, public policy, psychology, climate science, economics, or another specialised field while learning",
+        "data science": "cago Data & Computing Summer Lab Location: University of Chicago Data Science Institute Cost: Paid program; participants receive a stipend of approximately $5,600 Acceptance rat",
+        "linguistics": "n combine areas such as neuroscience, data science, engineering, linguistics, computing, and social science. Most projects focus on computational research rather than laborator",
+        "data analysis": "for high school students, this option stands out for connecting data analysis with Earth science, remote sensing, environmental monitoring, and planetary research. Team meetings",
+        "physics": "he following subjects: English, Chemistry, Mathematics/Calculus, Physics, and Biology. International students may apply The Garcia Summer Research Program places you in a r",
+        "astronomy": "diverse array of fields, spanning everything from observational astronomy to digital research ethics. Join the Immerse Education 2027 Essay Competition Follow the instructio",
+        "mathematics": "in at least three of the following subjects: English, Chemistry, Mathematics/Calculus, Physics, and Biology. International students may apply The Garcia Summer Research Program",
+        "chemistry": "coursework in at least three of the following subjects: English, Chemistry, Mathematics/Calculus, Physics, and Biology. International students may apply The Garcia Summer Res",
+        "materials science": "you in a research team working on questions in polymer science, materials science, engineering, and related fields. You’ll help investigate a scientific problem alongside faculty me",
+        "engineering": "f conducting dissections in medicine, designing a robotic arm in engineering, participating in a moot court for law, or building creative writing portfolios and business case s",
+        "law": "a robotic arm in engineering, participating in a moot court for law, or building creative writing portfolios and business case studies. By the end of the program, you’",
+        "architecture": "xford and Cambridge. You can explore over 20 subjects, including Architecture, AI, Business Management, Computer Science, Economics, Medicine, Philosophy, and more. The courses",
+        "design": "rum. Throughout the programme, you’ll develop skills in research design, technical communication, and data analysis. The internship ends with a final paper, presentation,",
+        "neuroscience": "group for eight weeks. You’ll work on projects in areas such as neuroscience, cancer biology, stem cell research, genetics, bioengineering, immunology, and cardiovascular scien",
+        "social science": "oscience, data science, engineering, linguistics, computing, and social science. Most projects focus on computational research rather than laboratory experiments, so you’ll spend",
+        "economics": "ficial intelligence, public policy, psychology, climate science, economics, or another specialised field while learning how researchers approach complex questions. These expe",
+        "psychology": "ht study cancer biology, artificial intelligence, public policy, psychology, climate science, economics, or another specialised field while learning how researchers approach c",
+        "philosophy": "AI, Business Management, Computer Science, Economics, Medicine, Philosophy, and more. The courses are experiential and hands-on — you may find yourself conducting dissections",
+        "literature": ". Depending on your lab, you may analyze data, review scientific literature, assist with experiments, or contribute to ongoing investigations. Alongside research, you’ll atten"
+      },
+      "evidence": {
+        "deadline": "",
+        "duration": "",
+        "fee": "No tuition fee",
+        "funding": "Immerse Education’s Pre-University Summer School Location: Cambridge, London, Oxford, Singapore, Sydney, Tokyo, and Toronto Cost: Varies; summer school scholarship available through our bursary programme Application Deadline: Multiple summer cohorts; rolling admissions Program Dates: 2 weeks during the summer Eligibility: Students aged 13-18 currently enrolled in middle or high school; open to international students The Academic Insights Program lets high school students experience university life firsthand.",
+        "mode": "In-person Career Insights Gain industry exposure and profes"
+      },
+      "ai_advisory": {
+        "available": true,
+        "validated_confidence": "low",
+        "validation_warnings": [
+          "index_or_listing_page",
+          "conflicting_evidence"
+        ],
+        "chinese_summary": "",
+        "extracted_deadline": "",
+        "extracted_fee": "",
+        "extracted_funding": "",
+        "evidence_fields": {
+          "deadline": "",
+          "fee": "",
+          "funding": ""
+        }
+      }
+    },
+    {
       "title": "Digital Humanities Summer Institute",
       "url": "https://dhsi.org/scholarships/",
       "organizer": "Digital Humanities Summer Institute",
@@ -1571,70 +1506,6 @@
       },
       "ai_advisory": {
         "available": false
-      }
-    },
-    {
-      "title": "REGISTRATION – XIII Lisbon Summer School for the Study of Culture",
-      "url": "https://futuresummerschool.wordpress.com/registration/",
-      "organizer": "XIII Lisbon Summer School for the Study of Culture",
-      "source_layer": "discovery",
-      "location": "global",
-      "dates": {
-        "start": null,
-        "end": null,
-        "duration_days": null
-      },
-      "deadline": null,
-      "deadline_status": "uncertain",
-      "financial_access_status": "low-fee",
-      "fee": "no registration fee",
-      "fee_eur": 0.0,
-      "topics": [
-        "cultural studies"
-      ],
-      "needs_review": [
-        "application deadline is uncertain",
-        "duration is uncertain"
-      ],
-      "confidence": 0.5,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.5,
-      "financial_terms": {
-        "participation_fee": "no registration fee",
-        "fee_eur": 0.0,
-        "fee_status": "stated",
-        "support_status": "unknown",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "free",
-        "fee_options": []
-      },
-      "benefit_facts": [],
-      "topic_evidence": {
-        "cultural studies": "from institutions affiliated with the European Summer School in Cultural Studies (ESSCS), members of the Excellence Network in Cultural Studies and members of the Critical Humaniti"
-      },
-      "evidence": {
-        "deadline": "",
-        "duration": "",
-        "fee": "no registration fee",
-        "funding": "",
-        "mode": "VENUES ABOUT REGISTRATION REGISTRATION FEES Participant"
-      },
-      "ai_advisory": {
-        "available": true,
-        "validated_confidence": "low",
-        "validation_warnings": [],
-        "chinese_summary": "XIII Lisbon Summer School for the Study of Culture 的注册页面，列出参会费用：提交论文者整周300€（含讲座、大师课、博士课程、午餐和闭幕晚宴）；无论文者每天60€（不含午餐和闭幕晚宴）；ESSCS附属机构学生及特定网络成员80€。",
-        "extracted_deadline": "",
-        "extracted_fee": "Participants with paper: 300€ for the entire week (includes lectures, master classes, doctoral sessions, lunches and closing dinner); Participants without paper: 60€ per day (lunches and closing dinner not included); students from institutions affiliated with the European Summer School in Cultural Studies (ESSCS), members of the Excellence Network in Cultural Studies and members of the Critical Humanities Network: 80€",
-        "extracted_funding": "",
-        "evidence_fields": {
-          "deadline": "",
-          "fee": "REGISTRATION – XIII Lisbon Summer School for the Study of Culture Skip to content XIII Lisbon Summer School for the Study of Culture PROGRAM MASTER CLASSES KEYNOTE SPEAKERS VENUES ABOUT REGISTRATION REGISTRATION FEES Participants with paper – 300€ for the entire week (includes lectures, master classes, doctoral sessions, lunches and closing dinner) Participants without paper – 60€ per day (lunches and closing dinner not included) FEE WAIVERS For | For students from institutions affiliated with t",
-          "funding": ""
-        }
       }
     },
     {
