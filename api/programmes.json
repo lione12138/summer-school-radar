@@ -627,9 +627,6 @@
       "topics": [
         "physics"
       ],
-      "primary_topics": [
-        "physics"
-      ],
       "editions": [
         {
           "id": "edition:679c254e979b78a3",
@@ -690,7 +687,10 @@
         "summary": "Perimeter Institute's two-week undergraduate school covers modern theoretical physics through short courses, independent study and collaborative problem solving.",
         "summary_zh": "Perimeter Institute 在加拿大滑铁卢举办为期两周的本科生暑期学校。参与者通过短课、自主学习和小组解题接触现代理论物理课题。",
         "sessions": []
-      }
+      },
+      "primary_topics": [
+        "physics"
+      ]
     },
     {
       "id": "programme:518691c63eff4815",
