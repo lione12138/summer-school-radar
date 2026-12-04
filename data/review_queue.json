@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-02",
+  "generated": "2026-12-04",
   "review_queue": [
     {
       "title": "8th Summer School on Theory, Mechanisms and Hierarchical Modelling of Climate Dynamics: Global Waves, Local Extremes",
@@ -178,6 +178,75 @@
       },
       "ai_advisory": {
         "available": false
+      }
+    },
+    {
+      "title": "About RAS",
+      "url": "https://www.ieee-ras.org/2027-ieee-ras-summer-school-on-multi-robot-systems-in-prague/",
+      "organizer": "IEEE Robotics and Automation Society Website",
+      "source_layer": "discovery",
+      "location": "global",
+      "dates": {
+        "start": "2027-08-04",
+        "end": "2027-08-10",
+        "duration_days": 7
+      },
+      "deadline": "2026-12-31",
+      "deadline_status": "open",
+      "financial_access_status": "unresolved",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [
+        "machine learning",
+        "deep learning",
+        "robotics"
+      ],
+      "needs_review": [
+        "funding is not explicit and fee is uncertain"
+      ],
+      "confidence": 0.75,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.75,
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {
+        "machine learning": "s , Boston dynamics , control , Darpa , Darpa triage challenge , machine learning , navigation , robot , robotics , Search-and-rescue , sensor How DARPA Challenged Teams to Bring Ro",
+        "deep learning": "(HDVs), is expected to dominate future transportation. control , deep learning , sensor A Patch-Based Spatio-Temporal Graph Convolutional Network for Multistep Prediction of Key",
+        "robotics": "7 IEEE RAS Summer School on Multi-Robot Systems in Prague - IEEE Robotics and Automation Society Website Skip to content Home » RAS News » 2027 IEEE RAS Summer School on Mul"
+      },
+      "evidence": {
+        "deadline": "DEADLINE: December 31, 2026",
+        "duration": "August 4 – 10, 2027",
+        "fee": "",
+        "funding": "",
+        "mode": "in-person participation since the networking of students is"
+      },
+      "ai_advisory": {
+        "available": true,
+        "validated_confidence": "low",
+        "validation_warnings": [
+          "location_context_weak"
+        ],
+        "chinese_summary": "2027年IEEE RAS多机器人系统暑期学校将于2027年8月4日至10日在捷克布拉格举行，主要面向线下参与，也允许受旅行限制的学生线上参加。面向高年级本科生、硕士和博士研究生及研发专业人员，主题涵盖多机器人系统、群体机器人、无人机与地面机器人协作等。申请需通过表单提交简历和个人信息，2026年12月31日前申请可享早期注册折扣。",
+        "extracted_deadline": "2026-12-31",
+        "extracted_fee": "",
+        "extracted_funding": "",
+        "evidence_fields": {
+          "deadline": "Students can apply through this form: https://forms.gle/ CyoDKJKq4WyL5tm78 —————————— —————————— —————- 2027 IEEE RAS Summer School on Multi-Robot Systems WHERE: Prague, Czech Republic WHEN: August 4 – 10, 2027 DEADLINE: December 31, 2026 (for early registration discount) HOW TO APPLY: Submit CV and personal information through: https://forms.gle/ CyoDKJKq4WyL5tm78 Include also title and abstract of your short talk if you are interested in",
+          "fee": "",
+          "funding": ""
+        }
       }
     },
     {
@@ -442,68 +511,6 @@
       }
     },
     {
-      "title": "Up to €200,000 Creative Seasonal School Grant",
-      "url": "https://www.leadersoftoday.com/opportunities/eit-cc-seasonal-schools-2027",
-      "organizer": "Leaders of Today",
-      "source_layer": "discovery",
-      "location": "Global",
-      "dates": {
-        "start": null,
-        "end": null,
-        "duration_days": null
-      },
-      "deadline": "2027-01-25",
-      "deadline_status": "open",
-      "financial_access_status": "funded",
-      "fee": "",
-      "fee_eur": null,
-      "topics": [],
-      "needs_review": [
-        "duration is uncertain"
-      ],
-      "confidence": 0.75,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.75,
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "offered",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "benefit_facts": [],
-      "topic_evidence": {},
-      "evidence": {
-        "deadline": "Deadline Jan 25, 2027",
-        "duration": "",
-        "fee": "",
-        "funding": "Share Save EIT Culture & Creativity Grant Up to €200,000 Creative Seasonal School Grant Apply now → Jan 25, 2027 17:00 GMT+1 Opportunity type Grant Funding Fully Funded Location Global Deadline Jan 25, 2027 17:00 GMT+1 About this opportunity EIT Culture & Creativity, an EU-backed innovation community, is funding up to three partnerships between a university or training provider and a business to design and run in-person summer or winter schools on creative entrepreneurship for Bachelor students.",
-        "mode": "in-person summer or winter schools on creative entrepreneur"
-      },
-      "ai_advisory": {
-        "available": true,
-        "validated_confidence": "low",
-        "validation_warnings": [
-          "deadline_context_weak",
-          "funding_context_weak"
-        ],
-        "chinese_summary": "EIT Culture & Creativity 2027季节性学校资助机会，最高20万欧元，申请截止2027年1月25日17:00 CET，面向由教育机构协调、含企业合作伙伴的2-3个独立法人组成的联合体。",
-        "extracted_deadline": "2027-01-25",
-        "extracted_fee": "",
-        "extracted_funding": "Grant of up to €200,000; partners must cover at least 20 percent of eligible costs from their own or other eligible sources",
-        "evidence_fields": {
-          "deadline": "ebinar: 3 December 2026, 10:00 to 11:30 CET Applications close 25 January 2027, 17:00 CET Evaluation: January to February 2027 Results communicated: March 2027 Winter school projects: from 1 May 2027 to no later than 30 April 2028 Summer school projects: from 1 October 2027 to no later than 30 September 2028 More infor",
-          "fee": "",
-          "funding": "ebinar: 3 December 2026, 10:00 to 11:30 CET Applications close 25 January 2027, 17:00 CET Evaluation: January to February 2027 Results communicated: March 2027 Winter school projects: from 1 May 2027 to no later than 30 April 2028 Summer school projects: from 1 October 2027 to no later than 30 September 2028 More infor | sful undergraduate participants per school Partners cover at least 20 percent of eligible costs from their own or other eligible sources Other EIT Knowledge and Innovation Commu"
-        }
-      }
-    },
-    {
       "title": "Oxford Spring School in Advanced Research Methods 2027",
       "url": "https://web.cvent.com/event/d36404aa-8342-4105-8a2f-177855f2db17/register?rp=33182c4a-2476-43e3-8972-8929bbd1fb5d",
       "organizer": "Oxford Spring School",
@@ -551,7 +558,7 @@
         "duration": "5 April 2027 – 9 April 2027",
         "fee": "",
         "funding": "Personal Information - Oxford Spring School in Advanced Research Methods 2027 Skip to main content Oxford Spring School in Advanced Research Methods 2027 5 April 2027 – 9 April 2027 Manor Road Building Manor Road Oxford, OX1 3UQ Note that for Spring School 2027, bursaries are not available except for DPIR DPhil students , who have a separate bursary scheme and application process.",
-        "mode": "In-person course Online course Tell us about yourself Who y | in person at the University of Oxford or participate live o"
+        "mode": "In-person course Online course * Have you attended the Oxfo | in person at the University of Oxford or participate live o"
       },
       "ai_advisory": {
         "available": false
@@ -742,6 +749,63 @@
           "fee": "",
           "funding": ""
         }
+      }
+    },
+    {
+      "title": "Proteomics bioinformatics",
+      "url": "https://www.ebi.ac.uk/training/events/proteomics-bioinformatics-2027/",
+      "organizer": "EMBL-EBI Training",
+      "source_layer": "1",
+      "location": "United Kingdom",
+      "dates": {
+        "start": "2027-07-12",
+        "end": "2027-07-16",
+        "duration_days": 5
+      },
+      "deadline": null,
+      "deadline_status": "uncertain",
+      "financial_access_status": "unresolved",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [
+        "bioinformatics",
+        "data analysis",
+        "databases"
+      ],
+      "needs_review": [
+        "application deadline is uncertain",
+        "funding is not explicit and fee is uncertain"
+      ],
+      "confidence": 0.75,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.75,
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "conditional",
+        "support_scope": "registration fee covered",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {
+        "data analysis": "tical continued Lieven Clement 11:30 – 12:30 Scalable proteomics data analysis Yasset Perez-Riverol 12:30 – 13:30 Lunch break 13:30 – 15:30 ProteoGenomics – talk and practical Jy",
+        "databases": "tive approaches, proteomics data repositories, the use of public databases for protein analysis, annotation of subsequent protein lists, and incorporation of information from",
+        "bioinformatics": "Proteomics bioinformatics | EMBL-EBI Training Course at EMBL-EBI Proteomics bioinformatics 2027 Course overview Programme How"
+      },
+      "evidence": {
+        "deadline": "",
+        "duration": "12 – 16 July 2027",
+        "fee": "",
+        "funding": "Registration fee waivers A limited number of registration fee waivers are offered for this course.",
+        "mode": "onsite or virtually. Please read our dedicated support p"
+      },
+      "ai_advisory": {
+        "available": false
       }
     },
     {
@@ -1336,116 +1400,88 @@
       }
     },
     {
-      "title": "15 University Research Programs for High School Students",
-      "url": "https://www.immerse.education/knowledge-base/15-university-research-programs-for-high-school-students",
-      "organizer": "Discovery: 15 University Research Programs for High School Students | Immerse Education",
-      "source_layer": "discovery",
-      "location": "Stanford, California (University-based research program)",
+      "title": "Seventh Inria-DFKI European Science School on AI (IDESSAI 2026)",
+      "url": "https://idessai.eu/",
+      "organizer": "IDESSAI",
+      "source_layer": "1",
+      "location": "two parallel tracks",
       "dates": {
-        "start": null,
-        "end": null,
-        "duration_days": null
+        "start": "2027-09-06",
+        "end": "2027-09-10",
+        "duration_days": 5
       },
       "deadline": null,
       "deadline_status": "uncertain",
-      "financial_access_status": "funded",
-      "fee": "No tuition fee",
-      "fee_eur": 0.0,
+      "financial_access_status": "unresolved",
+      "fee": "",
+      "fee_eur": null,
       "topics": [
-        "climate",
-        "environmental science",
-        "remote sensing",
-        "ecology",
         "AI",
+        "climate",
+        "earth observation",
+        "satellite",
+        "sustainability",
         "artificial intelligence",
-        "data science",
-        "linguistics",
+        "machine learning",
+        "deep learning",
+        "scientific machine learning",
+        "computer vision",
+        "formal methods",
         "data analysis",
+        "data analytics",
+        "robotics",
         "physics",
-        "astronomy",
-        "mathematics",
-        "chemistry",
-        "materials science",
-        "engineering",
-        "law",
-        "architecture",
-        "design",
-        "neuroscience",
-        "social science",
-        "economics",
-        "psychology",
-        "philosophy",
-        "literature"
+        "optimization",
+        "agriculture"
       ],
       "needs_review": [
         "application deadline is uncertain",
-        "duration is uncertain"
+        "funding is not explicit and fee is uncertain"
       ],
       "confidence": 0.5,
       "confidence_kind": "heuristic_not_calibrated_probability",
       "field_completeness": 0.5,
       "financial_terms": {
-        "participation_fee": "No tuition fee",
-        "fee_eur": 0.0,
-        "fee_status": "stated",
-        "support_status": "offered",
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "unknown",
         "support_scope": "",
         "accommodation": "unknown",
         "meals": "unknown",
         "travel_support": "unknown",
-        "cost_status": "free",
+        "cost_status": "unknown",
         "fee_options": []
       },
       "benefit_facts": [],
       "topic_evidence": {
-        "climate": "cer biology, artificial intelligence, public policy, psychology, climate science, economics, or another specialised field while learning how researchers approach complex qu",
-        "environmental science": "p working in fields such as biology, neuroscience, biochemistry, environmental science, and related disciplines. Throughout the summer, you’ll contribute to ongoing research while learni",
-        "remote sensing": "tion stands out for connecting data analysis with Earth science, remote sensing, environmental monitoring, and planetary research. Team meetings focus on analyzing data, developin",
-        "ecology": "e investigating a topic in fields such as biology, neuroscience, ecology, marine science, biochemistry, or environmental science. Alongside your project, you’ll learn how t",
-        "AI": "ridge. You can explore over 20 subjects, including Architecture, AI, Business Management, Computer Science, Economics, Medicine, Philosophy, and more. The courses are",
-        "artificial intelligence": "r on a topic that interests you. You might study cancer biology, artificial intelligence, public policy, psychology, climate science, economics, or another specialised field while learning",
-        "data science": "cago Data & Computing Summer Lab Location: University of Chicago Data Science Institute Cost: Paid program; participants receive a stipend of approximately $5,600 Acceptance rat",
-        "linguistics": "n combine areas such as neuroscience, data science, engineering, linguistics, computing, and social science. Most projects focus on computational research rather than laborator",
-        "data analysis": "for high school students, this option stands out for connecting data analysis with Earth science, remote sensing, environmental monitoring, and planetary research. Team meetings",
-        "physics": "he following subjects: English, Chemistry, Mathematics/Calculus, Physics, and Biology. International students may apply The Garcia Summer Research Program places you in a r",
-        "astronomy": "diverse array of fields, spanning everything from observational astronomy to digital research ethics. Join the Immerse Education 2027 Essay Competition Follow the instructio",
-        "mathematics": "in at least three of the following subjects: English, Chemistry, Mathematics/Calculus, Physics, and Biology. International students may apply The Garcia Summer Research Program",
-        "chemistry": "coursework in at least three of the following subjects: English, Chemistry, Mathematics/Calculus, Physics, and Biology. International students may apply The Garcia Summer Res",
-        "materials science": "you in a research team working on questions in polymer science, materials science, engineering, and related fields. You’ll help investigate a scientific problem alongside faculty me",
-        "engineering": "f conducting dissections in medicine, designing a robotic arm in engineering, participating in a moot court for law, or building creative writing portfolios and business case s",
-        "law": "a robotic arm in engineering, participating in a moot court for law, or building creative writing portfolios and business case studies. By the end of the program, you’",
-        "architecture": "xford and Cambridge. You can explore over 20 subjects, including Architecture, AI, Business Management, Computer Science, Economics, Medicine, Philosophy, and more. The courses",
-        "design": "rum. Throughout the programme, you’ll develop skills in research design, technical communication, and data analysis. The internship ends with a final paper, presentation,",
-        "neuroscience": "group for eight weeks. You’ll work on projects in areas such as neuroscience, cancer biology, stem cell research, genetics, bioengineering, immunology, and cardiovascular scien",
-        "social science": "oscience, data science, engineering, linguistics, computing, and social science. Most projects focus on computational research rather than laboratory experiments, so you’ll spend",
-        "economics": "ficial intelligence, public policy, psychology, climate science, economics, or another specialised field while learning how researchers approach complex questions. These expe",
-        "psychology": "ht study cancer biology, artificial intelligence, public policy, psychology, climate science, economics, or another specialised field while learning how researchers approach c",
-        "philosophy": "AI, Business Management, Computer Science, Economics, Medicine, Philosophy, and more. The courses are experiential and hands-on — you may find yourself conducting dissections",
-        "literature": ". Depending on your lab, you may analyze data, review scientific literature, assist with experiments, or contribute to ongoing investigations. Alongside research, you’ll atten"
+        "climate": "arcus Voß (Birds on Mars) – Applying Artificial Intelligence for climate action Trusted AI Catuscia Palamidessi (Inria) & Sayan Biswas (Inria) – Privacy and fairness Vera S",
+        "earth observation": "on Bertrand Le Saux (ESA) – Next-Generation Machine Learning for Earth Observation Stefania Fresca (Politecnico di Milano) – Deep learning-based reduced order models for scientific a",
+        "satellite": ") & Dino Ienco (INRAe) – AI for Earth surface monitoring through satellite image time series data Olivier Bernard (Inria) – Hybrid modelling of artificial microbial ecosystem",
+        "sustainability": "gence: Towards safety and trust Sophie Quinton (Inria) – ICT and sustainability Marcus Voß (Birds on Mars) – Applying Artificial Intelligence for climate action Trusted AI Catusci",
+        "AI": "ce Skip to content Seventh Inria-DFKI European Science School on AI (IDESSAI 2026) Seventh Inria-DFKI European Science School on AI (IDESSAI 2027) The 7th Inria-DFKI E",
+        "artificial intelligence": "IDESSAI – The Inria-DFKI European Summer School on Artificial Intelligence Skip to content Seventh Inria-DFKI European Science School on AI (IDESSAI 2026) Seventh Inria-DFKI",
+        "machine learning": "es Stefan Feuerriegel (LMU Munich School of Management) – Causal Machine Learning for Reliable Decision-Making Marie-Jeanne Lesot (Sorbonne University) – eXplainable AI: some method",
+        "deep learning": "for Earth Observation Stefania Fresca (Politecnico di Milano) – Deep learning-based reduced order models for scientific applications Roland Lenain (INRAe) – Robotics for agricul",
+        "scientific machine learning": "(Inria) – Numerical schemes for hyperbolic equations enhanced by Scientific Machine Learning Tim Dahmen (DFKI) & Katja Schladitz (Fraunhofer Kaiserslautern) – Surrogate model for Monte-Carlo s",
+        "computer vision": "ntroduction to Soft Robotics Marie-Odile Berger (Inria) – AI for computer vision: using high level features for localization Melya Boukheddimi (DFKI) & Malte Wirkus (DFKI) – Smart",
+        "formal methods": "social computing and online advertising Caterina Urban (Inria) – Formal methods for machine learning Martin Georg Fränzle (University of Oldenburg) – AI components for high integr",
+        "data analysis": "ality in the automotive industry through the Virtual Measurement Data Analysis (VMDA) Xavier Hinaut (Inria) – BrainGPT: Tailoring Transformers into Cognitive Language Models Larg",
+        "data analytics": "éber H. Arcolezi (Inria) – An Introduction to Privacy-Preserving Data Analytics Twin AI Axel XU (NVIDIA) – NVIDIA: OmniVerse Daniel Porta (DFKI) – Digital Twins and Asset Administ",
+        "robotics": "Robots Justin Carpentier (Inria) – Computational Foundations of Robotics Simulation Sébastien Kleff (Inria) – Sensory data intergration Aditya Bhatt (DFKI) – New generation",
+        "physics": "r computer vision deep learning models Régis Duvigneau (Inria) – Physics-informed neural networks for simulation Shai Machnes (Qruise) & Anurag Saha Roy (Qruise) – Qruise:",
+        "optimization": "rth (DFKI Saarbrücken & Technische Hochschule Ingolstadt) – Code optimization via specialization Anne-Laure Ligozat (ENSIIE & LISN) – Carbon footprint of AI Danilo Carastan dos",
+        "agriculture": "f courses focused on two themes, Generative AI and Trusted AI in Agriculture , which are at the forefront of AI research and of high socio-economic relevance for Europe. On top"
       },
       "evidence": {
         "deadline": "",
-        "duration": "",
-        "fee": "No tuition fee",
-        "funding": "Immerse Education’s Pre-University Summer School Location: Cambridge, London, Oxford, Singapore, Sydney, Tokyo, and Toronto Cost: Varies; summer school scholarship available through our bursary programme Application Deadline: Multiple summer cohorts; rolling admissions Program Dates: 2 weeks during the summer Eligibility: Students aged 13-18 currently enrolled in middle or high school; open to international students The Academic Insights Program lets high school students experience university life firsthand.",
-        "mode": "In-person Career Insights Gain industry exposure and profes"
+        "duration": "September 6 to 10, 2027",
+        "fee": "",
+        "funding": "",
+        "mode": "in-person event held in Osnabrück, Germany, from September"
       },
       "ai_advisory": {
-        "available": true,
-        "validated_confidence": "low",
-        "validation_warnings": [
-          "index_or_listing_page",
-          "conflicting_evidence"
-        ],
-        "chinese_summary": "",
-        "extracted_deadline": "",
-        "extracted_fee": "",
-        "extracted_funding": "",
-        "evidence_fields": {
-          "deadline": "",
-          "fee": "",
-          "funding": ""
-        }
+        "available": false
       }
     },
     {
@@ -1503,6 +1539,67 @@
         "fee": "CAD 180",
         "funding": "Scholarships & Bursaries | Digital Humanities Summer Institute Digital Humanities Summer Institute Institut d'été sur les humanités numériques About Archive Course Offerings Registration & Fees Scholarships & Bursaries Sponsors & Partners Timetable Aligned Events Participant Guide Accommodations People Our Team Contact Rechercher : Rechercher x Scholarships & Bursaries Ray Siemens DHSI Bursaries In honour of DHSI Founder and Director Emeritus Ray Siemens we offer 4 bursaries, reserved for students.",
         "mode": ""
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
+      "title": "Summer Schools & Courses",
+      "url": "https://ceads.net/events/summer-courses/20252485.html",
+      "organizer": "CEADs",
+      "source_layer": "discovery",
+      "location": "To be determined",
+      "dates": {
+        "start": null,
+        "end": null,
+        "duration_days": null
+      },
+      "deadline": null,
+      "deadline_status": "uncertain",
+      "financial_access_status": "low-fee",
+      "fee": "No registration fee",
+      "fee_eur": 0.0,
+      "topics": [
+        "climate",
+        "climate change",
+        "data analysis",
+        "engineering",
+        "literature"
+      ],
+      "needs_review": [
+        "application deadline is uncertain",
+        "duration is uncertain"
+      ],
+      "confidence": 0.5,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.5,
+      "financial_terms": {
+        "participation_fee": "No registration fee",
+        "fee_eur": 0.0,
+        "fee_status": "stated",
+        "support_status": "not_offered",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "free",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {
+        "climate": "ng and carbon neutrality strategy and cultivate young talent for climate governance, the CEADs team has continued to build an academic exchange platform and has successfull",
+        "climate change": "of the Chinese Academy of Sciences, explained the development of climate change science. Professor Yim Jin-yue, Member of the European Academy of Sciences and Arts and Member of t",
+        "data analysis": "ns in emerging economies. The program strengthens cross-regional data analysis and policy simulation skills through comparative case studies and scenario modeling. Junior Scholar",
+        "engineering": "genda. Professor He Kebin, Academician of the Chinese Academy of Engineering and Director of the Carbon Neutrality Research Institute of Tsinghua University, spoke on strategie",
+        "literature": "e will be given to candidates with strong English communication, literature search, and writing skills. Personality requirements: academic curiosity, openness to diverse cultu"
+      },
+      "evidence": {
+        "deadline": "",
+        "duration": "",
+        "fee": "No registration fee",
+        "funding": "Participants are responsible for their own travel, accommodation, and meals. Questions may be sent to Ceads2025@163.com. Highlights from Previous Summer Schools Keynote Lectures CEADs",
+        "mode": "on-site participation only, with no online option Partici"
       },
       "ai_advisory": {
         "available": false
