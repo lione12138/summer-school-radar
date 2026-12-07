@@ -807,9 +807,6 @@
         "data analysis",
         "databases"
       ],
-      "primary_topics": [
-        "bioinformatics"
-      ],
       "editions": [
         {
           "id": "edition:8dae94d81fdcdf73",
@@ -880,7 +877,10 @@
         "summary": "Proteomics bioinformatics | EMBL-EBI Training EMBL-EBI Training Live training Course at EMBL-EBI Proteomics bioinformatics Login Register John doe My learning My playlists My account Contact us Logout Course at EMBL-EBI Proteomics bioinformatics 2027 Course overview Programme How",
         "summary_zh": "蛋白质组学生物信息学 | EMBL-EBI Training EMBL-EBI Training 在 EMBL-EBI 举办的线下培训课程 蛋白质组学生物信息学 登录 注册 John doe 我的学习 我的播放列表 我的账户 联系我们 退出 在 EMBL-EBI 举办的课程 蛋白质组学生物信息学 2027 课程概览 课程安排 如何",
         "sessions": []
-      }
+      },
+      "primary_topics": [
+        "bioinformatics"
+      ]
     },
     {
       "id": "viasm-iamp-probability-mathematical-physics",
@@ -4178,11 +4178,6 @@
         "food systems design",
         "sustainability"
       ],
-      "primary_topics": [
-        "sustainable food systems",
-        "food systems design",
-        "sustainability"
-      ],
       "editions": [
         {
           "id": "edition:736b6cbf96f90a6f",
@@ -4251,7 +4246,12 @@
         "summary": "An eight-day summer school on designing sustainable food systems at the Alpine Study Centre in Pieve Tesino, including lectures, field visits, accommodation, and partially covered dinners.",
         "summary_zh": "在意大利 Pieve Tesino 高山研究中心举办的八天可持续食物系统设计暑期学校，包括课程、田野参访、住宿和部分补贴的晚餐。",
         "sessions": []
-      }
+      },
+      "primary_topics": [
+        "sustainable food systems",
+        "food systems design",
+        "sustainability"
+      ]
     },
     {
       "id": "programme:74877aabb7876c4e",
