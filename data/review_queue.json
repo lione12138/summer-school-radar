@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-04",
+  "generated": "2026-12-07",
   "review_queue": [
     {
       "title": "8th Summer School on Theory, Mechanisms and Hierarchical Modelling of Climate Dynamics: Global Waves, Local Extremes",
@@ -120,133 +120,6 @@
       },
       "ai_advisory": {
         "available": false
-      }
-    },
-    {
-      "title": "Grants & Awards",
-      "url": "https://www.archaeological.org/programs/professionals/grants-awards/",
-      "organizer": "Archaeological Institute of America",
-      "source_layer": "discovery",
-      "location": "global",
-      "dates": {
-        "start": null,
-        "end": null,
-        "duration_days": null
-      },
-      "deadline": "2027-06-30",
-      "deadline_status": "open",
-      "financial_access_status": "funded",
-      "fee": "",
-      "fee_eur": null,
-      "topics": [
-        "artificial intelligence",
-        "architecture",
-        "history",
-        "archaeology"
-      ],
-      "needs_review": [
-        "duration is uncertain"
-      ],
-      "confidence": 0.75,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.75,
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "offered",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "benefit_facts": [],
-      "topic_evidence": {
-        "artificial intelligence": "erved, including rights for text and data mining and training of artificial intelligence or similar technologies. | Privacy Policy | Website by Yelling Mule , ongoing development by Castle",
-        "architecture": ". Kress Grants for Research and Publication in Classical Art and Architecture - On Hiatus Deadline: December 15, 2025 These grants fund publication preparation, or research lead",
-        "history": "ct Donate Archaeological Institute of America Who We Are Mission History Governance Policies Programs & Services Professionals Annual Meeting Fieldwork Grants & Awards Care",
-        "archaeology": "al Meeting Fieldwork Grants & Awards Careers American Journal of Archaeology AIA Societies Find a Society Society Grants & Awards Resources Society News For the Public Internat"
-      },
-      "evidence": {
-        "deadline": "Deadline: June 30, 2027 (other dates listed: 2023-11-01, 2025-12-15, 2026-09-15)",
-        "duration": "",
-        "fee": "",
-        "funding": "Fellowships, Grants, Scholarships, and Awards - Archaeological Institute of America Login or Register Contact Donate Archaeological Institute of America Who We Are Mission History Governance Policies Programs & Services Professionals Annual Meeting Fieldwork Grants & Awards Careers American Journal of Archaeology AIA Societies Find a Society Society Grants & Awards Resources Society News For the Public International Archaeology Day Interactive Digs National Lecture Program Events Calendar Site Preservation Archaeology Magazine AIA Tours Media Education Intro to Archaeology Lesson Plans Archaeologists in Classrooms Unearth a Story Summer Reading Resources Multimedia Fairs Join Become a Member Member Benefits Archaeology Archive Member Login/Renew Give Dollars at Work Why I Give Ways to Give Grants & Awards Professionals Annual Meeting Fieldwork Grants & Awards AIA Fellowship Guidelines Application: AIA Fellowships Nomination Form: Pomerance Award Awards Ceremony Sitting Down with our Award Winners Follow-Ups for Fellowship, Grant, & Scholarship Winners Research Grant Final Report Form AIA Fellowships Report Form AIA Awards Citation Form Non-AIA Grants Careers American Journal of Archaeology Research Opportunities Network (RON) Beta Tester Sign Up The AIA’s mission includes supporting and promoting archaeological research and its dissemination.",
-        "mode": "in-person) Contact Donate Cart Account Archaeological Insti"
-      },
-      "ai_advisory": {
-        "available": false
-      }
-    },
-    {
-      "title": "About RAS",
-      "url": "https://www.ieee-ras.org/2027-ieee-ras-summer-school-on-multi-robot-systems-in-prague/",
-      "organizer": "IEEE Robotics and Automation Society Website",
-      "source_layer": "discovery",
-      "location": "global",
-      "dates": {
-        "start": "2027-08-04",
-        "end": "2027-08-10",
-        "duration_days": 7
-      },
-      "deadline": "2026-12-31",
-      "deadline_status": "open",
-      "financial_access_status": "unresolved",
-      "fee": "",
-      "fee_eur": null,
-      "topics": [
-        "machine learning",
-        "deep learning",
-        "robotics"
-      ],
-      "needs_review": [
-        "funding is not explicit and fee is uncertain"
-      ],
-      "confidence": 0.75,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.75,
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "unknown",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "benefit_facts": [],
-      "topic_evidence": {
-        "machine learning": "s , Boston dynamics , control , Darpa , Darpa triage challenge , machine learning , navigation , robot , robotics , Search-and-rescue , sensor How DARPA Challenged Teams to Bring Ro",
-        "deep learning": "(HDVs), is expected to dominate future transportation. control , deep learning , sensor A Patch-Based Spatio-Temporal Graph Convolutional Network for Multistep Prediction of Key",
-        "robotics": "7 IEEE RAS Summer School on Multi-Robot Systems in Prague - IEEE Robotics and Automation Society Website Skip to content Home » RAS News » 2027 IEEE RAS Summer School on Mul"
-      },
-      "evidence": {
-        "deadline": "DEADLINE: December 31, 2026",
-        "duration": "August 4 – 10, 2027",
-        "fee": "",
-        "funding": "",
-        "mode": "in-person participation since the networking of students is"
-      },
-      "ai_advisory": {
-        "available": true,
-        "validated_confidence": "low",
-        "validation_warnings": [
-          "location_context_weak"
-        ],
-        "chinese_summary": "2027年IEEE RAS多机器人系统暑期学校将于2027年8月4日至10日在捷克布拉格举行，主要面向线下参与，也允许受旅行限制的学生线上参加。面向高年级本科生、硕士和博士研究生及研发专业人员，主题涵盖多机器人系统、群体机器人、无人机与地面机器人协作等。申请需通过表单提交简历和个人信息，2026年12月31日前申请可享早期注册折扣。",
-        "extracted_deadline": "2026-12-31",
-        "extracted_fee": "",
-        "extracted_funding": "",
-        "evidence_fields": {
-          "deadline": "Students can apply through this form: https://forms.gle/ CyoDKJKq4WyL5tm78 —————————— —————————— —————- 2027 IEEE RAS Summer School on Multi-Robot Systems WHERE: Prague, Czech Republic WHEN: August 4 – 10, 2027 DEADLINE: December 31, 2026 (for early registration discount) HOW TO APPLY: Submit CV and personal information through: https://forms.gle/ CyoDKJKq4WyL5tm78 Include also title and abstract of your short talk if you are interested in",
-          "fee": "",
-          "funding": ""
-        }
       }
     },
     {
@@ -749,63 +622,6 @@
           "fee": "",
           "funding": ""
         }
-      }
-    },
-    {
-      "title": "Proteomics bioinformatics",
-      "url": "https://www.ebi.ac.uk/training/events/proteomics-bioinformatics-2027/",
-      "organizer": "EMBL-EBI Training",
-      "source_layer": "1",
-      "location": "United Kingdom",
-      "dates": {
-        "start": "2027-07-12",
-        "end": "2027-07-16",
-        "duration_days": 5
-      },
-      "deadline": null,
-      "deadline_status": "uncertain",
-      "financial_access_status": "unresolved",
-      "fee": "",
-      "fee_eur": null,
-      "topics": [
-        "bioinformatics",
-        "data analysis",
-        "databases"
-      ],
-      "needs_review": [
-        "application deadline is uncertain",
-        "funding is not explicit and fee is uncertain"
-      ],
-      "confidence": 0.75,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.75,
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "conditional",
-        "support_scope": "registration fee covered",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "benefit_facts": [],
-      "topic_evidence": {
-        "data analysis": "tical continued Lieven Clement 11:30 – 12:30 Scalable proteomics data analysis Yasset Perez-Riverol 12:30 – 13:30 Lunch break 13:30 – 15:30 ProteoGenomics – talk and practical Jy",
-        "databases": "tive approaches, proteomics data repositories, the use of public databases for protein analysis, annotation of subsequent protein lists, and incorporation of information from",
-        "bioinformatics": "Proteomics bioinformatics | EMBL-EBI Training Course at EMBL-EBI Proteomics bioinformatics 2027 Course overview Programme How"
-      },
-      "evidence": {
-        "deadline": "",
-        "duration": "12 – 16 July 2027",
-        "fee": "",
-        "funding": "Registration fee waivers A limited number of registration fee waivers are offered for this course.",
-        "mode": "onsite or virtually. Please read our dedicated support p"
-      },
-      "ai_advisory": {
-        "available": false
       }
     },
     {
@@ -1545,61 +1361,164 @@
       }
     },
     {
-      "title": "Summer Schools & Courses",
-      "url": "https://ceads.net/events/summer-courses/20252485.html",
-      "organizer": "CEADs",
-      "source_layer": "discovery",
-      "location": "To be determined",
+      "title": "2027 PIMS-CRM Summer School in Probability (Montréal, Canada)",
+      "url": "https://www.slmath.org/summer-schools",
+      "organizer": "SLMath Summer Graduate Schools",
+      "source_layer": "1",
+      "location": "North America",
       "dates": {
-        "start": null,
-        "end": null,
-        "duration_days": null
+        "start": "2027-07-12",
+        "end": "2027-08-06",
+        "duration_days": 26
       },
       "deadline": null,
       "deadline_status": "uncertain",
-      "financial_access_status": "low-fee",
-      "fee": "No registration fee",
-      "fee_eur": 0.0,
+      "financial_access_status": "unresolved",
+      "fee": "",
+      "fee_eur": null,
       "topics": [
-        "climate",
-        "climate change",
-        "data analysis",
-        "engineering",
-        "literature"
+        "probability"
       ],
       "needs_review": [
         "application deadline is uncertain",
-        "duration is uncertain"
+        "in-person status is uncertain",
+        "funding is not explicit and fee is uncertain"
       ],
-      "confidence": 0.5,
+      "confidence": 0.25,
       "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.5,
+      "field_completeness": 0.25,
       "financial_terms": {
-        "participation_fee": "No registration fee",
-        "fee_eur": 0.0,
-        "fee_status": "stated",
-        "support_status": "not_offered",
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "unknown",
         "support_scope": "",
         "accommodation": "unknown",
         "meals": "unknown",
         "travel_support": "unknown",
-        "cost_status": "free",
+        "cost_status": "unknown",
         "fee_options": []
       },
       "benefit_facts": [],
       "topic_evidence": {
-        "climate": "ng and carbon neutrality strategy and cultivate young talent for climate governance, the CEADs team has continued to build an academic exchange platform and has successfull",
-        "climate change": "of the Chinese Academy of Sciences, explained the development of climate change science. Professor Yim Jin-yue, Member of the European Academy of Sciences and Arts and Member of t",
-        "data analysis": "ns in emerging economies. The program strengthens cross-regional data analysis and policy simulation skills through comparative case studies and scenario modeling. Junior Scholar",
-        "engineering": "genda. Professor He Kebin, Academician of the Chinese Academy of Engineering and Director of the Carbon Neutrality Research Institute of Tsinghua University, spoke on strategie",
-        "literature": "e will be given to candidates with strong English communication, literature search, and writing skills. Personality requirements: academic curiosity, openness to diverse cultu"
+        "probability": "2027 PIMS-CRM Summer School in Probability (Montréal, Canada) 2027 PIMS-CRM Summer School in Probability (Montréal, Canada)"
       },
       "evidence": {
         "deadline": "",
-        "duration": "",
-        "fee": "No registration fee",
-        "funding": "Participants are responsible for their own travel, accommodation, and meals. Questions may be sent to Ceads2025@163.com. Highlights from Previous Summer Schools Keynote Lectures CEADs",
-        "mode": "on-site participation only, with no online option Partici"
+        "duration": "12 July 2027 to 06 August 2027",
+        "fee": "",
+        "funding": "",
+        "mode": ""
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
+      "title": "SLMath-NITMB School on Mathematics of Ecological Systems (Chicago, IL)",
+      "url": "https://www.slmath.org/summer-schools",
+      "organizer": "SLMath Summer Graduate Schools",
+      "source_layer": "1",
+      "location": "North America",
+      "dates": {
+        "start": "2027-06-21",
+        "end": "2027-07-02",
+        "duration_days": 12
+      },
+      "deadline": null,
+      "deadline_status": "uncertain",
+      "financial_access_status": "unresolved",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [
+        "mathematics"
+      ],
+      "needs_review": [
+        "application deadline is uncertain",
+        "in-person status is uncertain",
+        "funding is not explicit and fee is uncertain"
+      ],
+      "confidence": 0.25,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.25,
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {
+        "mathematics": "SLMath-NITMB School on Mathematics of Ecological Systems (Chicago, IL) SLMath-NITMB School on Mathematics of Ecological Systems (Chica"
+      },
+      "evidence": {
+        "deadline": "",
+        "duration": "21 June 2027 to 02 July 2027",
+        "fee": "",
+        "funding": "",
+        "mode": ""
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
+      "title": "Surrogate Modeling and Design Optimization (UC Berkeley)",
+      "url": "https://www.slmath.org/summer-schools",
+      "organizer": "SLMath Summer Graduate Schools",
+      "source_layer": "1",
+      "location": "North America",
+      "dates": {
+        "start": "2027-07-12",
+        "end": "2027-07-23",
+        "duration_days": 12
+      },
+      "deadline": null,
+      "deadline_status": "uncertain",
+      "financial_access_status": "unresolved",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [
+        "optimization",
+        "design"
+      ],
+      "needs_review": [
+        "application deadline is uncertain",
+        "in-person status is uncertain",
+        "funding is not explicit and fee is uncertain"
+      ],
+      "confidence": 0.25,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.25,
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {
+        "optimization": "Surrogate Modeling and Design Optimization (UC Berkeley) Surrogate Modeling and Design Optimization (UC Berkeley)",
+        "design": "Surrogate Modeling and Design Optimization (UC Berkeley) Surrogate Modeling and Design Optimization (UC Berkeley)"
+      },
+      "evidence": {
+        "deadline": "",
+        "duration": "12 July 2027 to 23 July 2027",
+        "fee": "",
+        "funding": "",
+        "mode": ""
       },
       "ai_advisory": {
         "available": false
@@ -1723,7 +1642,7 @@
         "available": true,
         "validated_confidence": "low",
         "validation_warnings": [],
-        "chinese_summary": "DESY 2027年暑期学生项目，学生将在科研团队中参与独立研究、项目工作和讲座，每周工作39小时，并参观DESY校园内外的科研设施。项目提供每天28.50欧元的薪酬、至少部分差旅费报销以及项目期间免费住宿。",
+        "chinese_summary": "DESY 2027年暑期学生项目，学生将参与独立研究、项目工作和讲座，与资深科学家合作，并参观科研设施。学生每日获得28.50欧元薪酬，至少部分差旅费报销，项目期间免费提供DESY宿舍住宿。",
         "extracted_deadline": "",
         "extracted_fee": "",
         "extracted_funding": "Students receive a salary of 28.50 Euro per day and at least partial reimbursement of travel costs; DESY Hostel accommodation is provided free-of-cost during the full programme period.",
@@ -1872,6 +1791,406 @@
           "fee": "Facts & Figures Start date 5-7-2027 Duration 5 days Level Master | Professionals | PhD Location The Hague Course fee Master’s students in health related studies: free.",
           "funding": ""
         }
+      }
+    },
+    {
+      "title": "Ricci Flow and Ricci Solitons (SLMath)",
+      "url": "https://www.slmath.org/summer-schools",
+      "organizer": "SLMath Summer Graduate Schools",
+      "source_layer": "1",
+      "location": "North America",
+      "dates": {
+        "start": "2027-06-14",
+        "end": "2027-06-25",
+        "duration_days": 12
+      },
+      "deadline": null,
+      "deadline_status": "uncertain",
+      "financial_access_status": "unresolved",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [],
+      "needs_review": [
+        "application deadline is uncertain",
+        "in-person status is uncertain",
+        "funding is not explicit and fee is uncertain"
+      ],
+      "confidence": 0.25,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.25,
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {},
+      "evidence": {
+        "deadline": "",
+        "duration": "14 June 2027 to 25 June 2027",
+        "fee": "",
+        "funding": "",
+        "mode": ""
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
+      "title": "Séminaire de Mathématiques Supérieures 2027: Growth, Asymptotics and Extremality in Geometry (Montréal, Canada)",
+      "url": "https://www.slmath.org/summer-schools",
+      "organizer": "SLMath Summer Graduate Schools",
+      "source_layer": "1",
+      "location": "North America",
+      "dates": {
+        "start": "2027-06-14",
+        "end": "2027-06-25",
+        "duration_days": 12
+      },
+      "deadline": null,
+      "deadline_status": "uncertain",
+      "financial_access_status": "unresolved",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [],
+      "needs_review": [
+        "application deadline is uncertain",
+        "in-person status is uncertain",
+        "funding is not explicit and fee is uncertain"
+      ],
+      "confidence": 0.25,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.25,
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {},
+      "evidence": {
+        "deadline": "",
+        "duration": "14 June 2027 to 25 June 2027",
+        "fee": "",
+        "funding": "",
+        "mode": ""
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
+      "title": "Min-Max Methods in Geometry (UC Berkeley)",
+      "url": "https://www.slmath.org/summer-schools",
+      "organizer": "SLMath Summer Graduate Schools",
+      "source_layer": "1",
+      "location": "North America",
+      "dates": {
+        "start": "2027-06-21",
+        "end": "2027-07-02",
+        "duration_days": 12
+      },
+      "deadline": null,
+      "deadline_status": "uncertain",
+      "financial_access_status": "unresolved",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [],
+      "needs_review": [
+        "application deadline is uncertain",
+        "in-person status is uncertain",
+        "funding is not explicit and fee is uncertain"
+      ],
+      "confidence": 0.25,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.25,
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {},
+      "evidence": {
+        "deadline": "",
+        "duration": "21 June 2027 to 02 July 2027",
+        "fee": "",
+        "funding": "",
+        "mode": ""
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
+      "title": "Geometric Topology of Complex Surfaces (SLMath)",
+      "url": "https://www.slmath.org/summer-schools",
+      "organizer": "SLMath Summer Graduate Schools",
+      "source_layer": "1",
+      "location": "North America",
+      "dates": {
+        "start": "2027-06-28",
+        "end": "2027-07-09",
+        "duration_days": 12
+      },
+      "deadline": null,
+      "deadline_status": "uncertain",
+      "financial_access_status": "unresolved",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [],
+      "needs_review": [
+        "application deadline is uncertain",
+        "in-person status is uncertain",
+        "funding is not explicit and fee is uncertain"
+      ],
+      "confidence": 0.25,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.25,
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {},
+      "evidence": {
+        "deadline": "",
+        "duration": "28 June 2027 to 09 July 2027",
+        "fee": "",
+        "funding": "",
+        "mode": ""
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
+      "title": "Classification of Fusion Categories (SLMath)",
+      "url": "https://www.slmath.org/summer-schools",
+      "organizer": "SLMath Summer Graduate Schools",
+      "source_layer": "1",
+      "location": "North America",
+      "dates": {
+        "start": "2027-07-12",
+        "end": "2027-07-23",
+        "duration_days": 12
+      },
+      "deadline": null,
+      "deadline_status": "uncertain",
+      "financial_access_status": "unresolved",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [],
+      "needs_review": [
+        "application deadline is uncertain",
+        "in-person status is uncertain",
+        "funding is not explicit and fee is uncertain"
+      ],
+      "confidence": 0.25,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.25,
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {},
+      "evidence": {
+        "deadline": "",
+        "duration": "12 July 2027 to 23 July 2027",
+        "fee": "",
+        "funding": "",
+        "mode": ""
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
+      "title": "Modular Representation Theory and the Classification of Blocks (SLMath)",
+      "url": "https://www.slmath.org/summer-schools",
+      "organizer": "SLMath Summer Graduate Schools",
+      "source_layer": "1",
+      "location": "North America",
+      "dates": {
+        "start": "2027-07-26",
+        "end": "2027-08-06",
+        "duration_days": 12
+      },
+      "deadline": null,
+      "deadline_status": "uncertain",
+      "financial_access_status": "unresolved",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [],
+      "needs_review": [
+        "application deadline is uncertain",
+        "in-person status is uncertain",
+        "funding is not explicit and fee is uncertain"
+      ],
+      "confidence": 0.25,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.25,
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {},
+      "evidence": {
+        "deadline": "",
+        "duration": "26 July 2027 to 06 August 2027",
+        "fee": "",
+        "funding": "",
+        "mode": ""
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
+      "title": "Resolutions of Singularities (Kashiwa, Chiba, Japan)",
+      "url": "https://www.slmath.org/summer-schools",
+      "organizer": "SLMath Summer Graduate Schools",
+      "source_layer": "1",
+      "location": "North America",
+      "dates": {
+        "start": "2027-08-02",
+        "end": "2027-08-13",
+        "duration_days": 12
+      },
+      "deadline": null,
+      "deadline_status": "uncertain",
+      "financial_access_status": "unresolved",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [],
+      "needs_review": [
+        "application deadline is uncertain",
+        "in-person status is uncertain",
+        "funding is not explicit and fee is uncertain"
+      ],
+      "confidence": 0.25,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.25,
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {},
+      "evidence": {
+        "deadline": "",
+        "duration": "02 August 2027 to 13 August 2027",
+        "fee": "",
+        "funding": "",
+        "mode": ""
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
+      "title": "Tensors and Their Applications: Foundations and Recent Advances (Columbia University)",
+      "url": "https://www.slmath.org/summer-schools",
+      "organizer": "SLMath Summer Graduate Schools",
+      "source_layer": "1",
+      "location": "North America",
+      "dates": {
+        "start": "2027-06-01",
+        "end": "2027-06-11",
+        "duration_days": 11
+      },
+      "deadline": null,
+      "deadline_status": "uncertain",
+      "financial_access_status": "unresolved",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [],
+      "needs_review": [
+        "application deadline is uncertain",
+        "in-person status is uncertain",
+        "funding is not explicit and fee is uncertain"
+      ],
+      "confidence": 0.25,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.25,
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {},
+      "evidence": {
+        "deadline": "",
+        "duration": "01 June 2027 to 11 June 2027",
+        "fee": "",
+        "funding": "",
+        "mode": ""
+      },
+      "ai_advisory": {
+        "available": false
       }
     }
   ]
