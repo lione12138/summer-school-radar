@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-07",
+  "generated": "2026-12-09",
   "review_queue": [
     {
       "title": "8th Summer School on Theory, Mechanisms and Hierarchical Modelling of Climate Dynamics: Global Waves, Local Extremes",
@@ -120,6 +120,88 @@
       },
       "ai_advisory": {
         "available": false
+      }
+    },
+    {
+      "title": "Leibniz International Summer School 2027 in Germany (Fully Funded)",
+      "url": "https://www.careershelpdesk.com/leibniz-international-summer-school/",
+      "organizer": "Careers Help Desk",
+      "source_layer": "discovery",
+      "location": "global",
+      "dates": {
+        "start": "2027-08-23",
+        "end": "2027-08-27",
+        "duration_days": 5
+      },
+      "deadline": "2027-01-15",
+      "deadline_status": "open",
+      "financial_access_status": "funded",
+      "fee": "free of charge",
+      "fee_eur": 0.0,
+      "topics": [
+        "water management",
+        "climate",
+        "sustainability",
+        "AI",
+        "engineering",
+        "agriculture",
+        "political science",
+        "economics",
+        "area studies"
+      ],
+      "needs_review": [
+        "in-person status is uncertain"
+      ],
+      "confidence": 0.75,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.75,
+      "financial_terms": {
+        "participation_fee": "free of charge",
+        "fee_eur": 0.0,
+        "fee_status": "stated",
+        "support_status": "offered",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "free",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {
+        "water management": "al researcher studying agricultural irrigation could examine how water management decisions affect crop productivity, climate resilience and local biodiversity. The exposé could the",
+        "climate": "funded places for doctoral researchers working on biodiversity, climate, agriculture and food systems. Organised by the Leibniz Lab “Systemic Sustainability” (LL SYSTAIN)",
+        "sustainability": "culture and food systems. Organised by the Leibniz Lab “Systemic Sustainability” (LL SYSTAIN) and its partner institutions, including the German Institute for Global and Area Stud",
+        "AI": "s Enrolment certificate or institutional/supervisor confirmation AI tools declaration Explain whether and how AI tools were used English proficiency certificate Option",
+        "engineering": "e Agriculture Food systems Research from environmental sciences, engineering, economics, political science, social sciences and other relevant disciplines may qualify if it add",
+        "agriculture": "laces for doctoral researchers working on biodiversity, climate, agriculture and food systems. Organised by the Leibniz Lab “Systemic Sustainability” (LL SYSTAIN) and its partn",
+        "political science": "ms Research from environmental sciences, engineering, economics, political science, social sciences and other relevant disciplines may qualify if it addresses the required thematic c",
+        "economics": "Food systems Research from environmental sciences, engineering, economics, political science, social sciences and other relevant disciplines may qualify if it addresses the",
+        "area studies": "tner institutions, including the German Institute for Global and Area Studies (GIGA) , the programme will take place from 23 to 27 August 2027. The summer school will bring toge"
+      },
+      "evidence": {
+        "deadline": "application deadline is 15 January 2027",
+        "duration": "23 to 27 August 2027",
+        "fee": "free of charge",
+        "funding": "Leibniz International Summer School 2027 | Fully Funded Toggle Navigation Home Scholarships Asia China Japan South Korea Thailand Europe Germany France Italy Turkey UK US Canada By Category Summer & Exchange Programs Undergraduate Master’s PhD Postdoctoral Fellowships Higher Education Commission Research Jobs/Grants Foreign Jobs Research Grant Resources Tools Latest News Search for: Leibniz International Summer School 2027 in Germany (Fully Funded) Published by Muhammad Usman on December 9, 2026 December 9, 2026 Applications are open for the Leibniz International Summer School 2027 in Germany , offering fully funded places for doctoral researchers working on biodiversity, climate, agriculture and food systems.",
+        "mode": ""
+      },
+      "ai_advisory": {
+        "available": true,
+        "validated_confidence": "low",
+        "validation_warnings": [
+          "llm_chunk_truncated:6",
+          "llm_request_truncated:max_total_chars_per_llm_request"
+        ],
+        "chinese_summary": "莱布尼茨国际暑期学校2027面向博士研究人员，聚焦可持续发展研究与跨学科方法，活动时间为2027年8月23日至27日，申请截止日期为2027年1月15日。",
+        "extracted_deadline": "2027-01-15",
+        "extracted_fee": "",
+        "extracted_funding": "",
+        "evidence_fields": {
+          "deadline": "Apply Now Application deadline and important dates Activity Date Application deadline 15 January 2027 Notification of selection By 1 March 2027 Confirmation of participation By 15 March 2027 International summer school 23–27 August 2027 The announcement does not specify an exact application closing time or time zone.",
+          "fee": "",
+          "funding": ""
+        }
       }
     },
     {
@@ -284,7 +366,22 @@
         "mode": ""
       },
       "ai_advisory": {
-        "available": false
+        "available": true,
+        "validated_confidence": "low",
+        "validation_warnings": [
+          "start_date_value_not_in_evidence",
+          "end_date_value_not_in_evidence",
+          "application_deadline_value_not_in_evidence"
+        ],
+        "chinese_summary": "MiNaPOLL 2027冬季学校聚焦微塑料和纳米塑料污染新前沿，将于2027年2月23日至26日在意大利那不勒斯Stazione Zoologica Anton Dohrn举办。面向博士生、博士后和年轻研究人员，申请截止日期为2026年12月10日。课程结合理论讲座与实践环节，涵盖水生环境中微纳米塑料的分析与定量、对海洋生物的影响以及污染管理等内容。",
+        "extracted_deadline": "2026-12-10",
+        "extracted_fee": "",
+        "extracted_funding": "",
+        "evidence_fields": {
+          "deadline": "Home Formazione Advanced Courses & Summer schools MiNaPOLL Winter School 2027 MiNaPOLL Winter School 2027 on New Frontiers in Micro- and Nanoplastic Pollution From February 23rd to 26th 2027 Stazione Zoologica Anton Dohrn in the city of Naples (Italy) Who can apply: PhD students, post-docs, and young researchers Application deadline: December 10th 2026 SHORT DESCRIPTION Micro- and nanoplastics pollution is a hot topic in scientific research and",
+          "fee": "",
+          "funding": ""
+        }
       }
     },
     {
@@ -435,6 +532,83 @@
       },
       "ai_advisory": {
         "available": false
+      }
+    },
+    {
+      "title": "Registration update LOT Winter School 2027",
+      "url": "https://lotschool.nl/registration-update-lot-winter-school-2027/",
+      "organizer": "LOT – Netherlands Graduate School of Linguistics",
+      "source_layer": "1.5",
+      "location": "Europe",
+      "dates": {
+        "start": "2027-01-11",
+        "end": "2027-01-22",
+        "duration_days": 12
+      },
+      "deadline": null,
+      "deadline_status": "uncertain",
+      "financial_access_status": "low-fee",
+      "fee": "for enrollment is 50 EUR per course",
+      "fee_eur": 50.0,
+      "topics": [
+        "linguistics",
+        "phonology",
+        "psycholinguistics",
+        "data analysis"
+      ],
+      "needs_review": [
+        "application deadline is uncertain"
+      ],
+      "confidence": 0.75,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.75,
+      "financial_terms": {
+        "participation_fee": "for enrollment is 50 EUR per course",
+        "fee_eur": 50.0,
+        "fee_status": "stated",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "paid",
+        "fee_options": [
+          {
+            "amount": 50.0,
+            "currency": "EUR",
+            "conditions": "per course"
+          }
+        ]
+      },
+      "benefit_facts": [],
+      "topic_evidence": {
+        "linguistics": "te LOT Winter School 2027 | LOT – Netherlands Graduate School of Linguistics In-person registration for the LOT Winter School 2027 has now closed. However, registration to audi",
+        "phonology": ") | Ulrike Jessner-Schmid Understanding L2 Speech through Formal Phonology (Intermediate) | Chao Zhou Arguing to know. The epistemic function of argumentation. (Intermediate",
+        "psycholinguistics": "ntification and Structure (Advanced) | Rajesh Bhatt Diversifying psycholinguistics: Inclusive research practices and hands-on data analysis in R/RStudio (Intermediate) | Rowena Garci",
+        "data analysis": "ing psycholinguistics: Inclusive research practices and hands-on data analysis in R/RStudio (Intermediate) | Rowena Garcia & Jens Roeser Discourse and argumentation in conflict r"
+      },
+      "evidence": {
+        "deadline": "",
+        "duration": "January 11, 2027 - January 22, 2027",
+        "fee": "for enrollment is 50 EUR per course",
+        "funding": "",
+        "mode": "In-person registration for the LOT Winter School 2027 has n | In-person registration for the LOT Winter School 2027 is no"
+      },
+      "ai_advisory": {
+        "available": true,
+        "validated_confidence": "low",
+        "validation_warnings": [
+          "application_deadline_value_not_in_evidence"
+        ],
+        "chinese_summary": "LOT 2027冬季学校提供部分课程的在线旁听注册，在线旁听注册截止日期为1月4日23:59（CET），注册费为每门课50欧元；LOT博士生和RM学生不能注册在线课程。",
+        "extracted_deadline": "2027-01-04",
+        "extracted_fee": "50 euros per course for enrollment",
+        "extracted_funding": "",
+        "evidence_fields": {
+          "deadline": "Registration for online auditing closes on January 4th, 23:59 (CET) For more information on each course, and to register, click the link below: LOT Winter School 2027 Share this entry Share on Facebook Share on X Share on WhatsApp Share on LinkedIn https://lotschool.nl/wp-content/uploads/2026/09/alex-wong-l5Tzv1alcps-unsplash.jpg 608 1609 Jan Martin https://lotschool.nl/wp-content/uploads/2018/10/lot.png Jan Martin 2026-12-07 09:45:59 2026-12-07 | Registration for online auditing closes on Janua",
+          "fee": "The fee for enrollment is 50 euros per course.",
+          "funding": ""
+        }
       }
     },
     {
@@ -806,117 +980,16 @@
       "ai_advisory": {
         "available": true,
         "validated_confidence": "low",
-        "validation_warnings": [
-          "insufficient_evidence"
-        ],
-        "chinese_summary": "莱顿暑期学校（LOT）面向LOT附属机构的RMA学生及全球博士生开放；LOT附属RMA学生和博士生可能获得差旅及住宿报销（有条件限制），同时参加LOT暑期学校与LL者仅可就其中一个申请差旅/住宿报销。",
+        "validation_warnings": [],
+        "chinese_summary": "莱顿语言与语言学暑期学校（LOT）是一个暑期学校项目，主题为语言与语言学。课程可能以混合形式提供，学生需到校参加。关于该项目的具体日期、费用、申请截止日期和申请链接，现有证据未提供。",
         "extracted_deadline": "",
         "extracted_fee": "",
-        "extracted_funding": "LOT-affiliated RMA students and PhD candidates may be eligible for travel and accommodation reimbursements (conditions apply); students participating in both the LOT Summer School and the LL in the same summer may only apply for reimbursement of travel and/or accommodation costs for one of the two summer schools (conditions apply).",
+        "extracted_funding": "Reimbursement of travel and/or accommodation costs may be available for students participating in both the LOT Summer School and the LL in the same summer, but only for one of the two summer schools (conditions apply). PhD candidates are not eligible for this scheme.",
         "evidence_fields": {
           "deadline": "",
           "fee": "",
-          "funding": "If a student wishes to participate in both the LOT Summer School as well as the LL in the same summer, then the student may only apply for reimbursement of travel and/or accommodation costs for one of the two summer schools (conditions apply). | LOT-affiliated RMA students and PhD candidates may be eligible for travel and accommodation reimbursements (conditions apply)."
+          "funding": "If a student wishes to participate in both the LOT Summer School as well as the LL in the same summer, then the student may only apply for reimbursement of travel and/or accommodation costs for one of the two summer schools (conditions apply). | PhD candidates are not eligible for this scheme."
         }
-      }
-    },
-    {
-      "title": "LOT Winter School 2027",
-      "url": "https://lotschool.nl/events/lot-winter-school-2027/",
-      "organizer": "LOT – Netherlands Graduate School of Linguistics",
-      "source_layer": "1.5",
-      "location": "Europe",
-      "dates": {
-        "start": "2027-01-11",
-        "end": "2027-01-22",
-        "duration_days": 12
-      },
-      "deadline": null,
-      "deadline_status": "uncertain",
-      "financial_access_status": "unresolved",
-      "fee": "",
-      "fee_eur": null,
-      "topics": [
-        "sustainability",
-        "AI",
-        "machine learning",
-        "data science",
-        "linguistics",
-        "computational linguistics",
-        "natural language processing",
-        "speech processing",
-        "phonetics",
-        "phonology",
-        "syntax",
-        "semantics",
-        "morphology",
-        "corpus linguistics",
-        "psycholinguistics",
-        "language documentation",
-        "data analysis",
-        "statistics",
-        "cognitive science",
-        "design",
-        "neuroscience",
-        "psychology",
-        "history",
-        "literature"
-      ],
-      "needs_review": [
-        "application deadline is uncertain",
-        "funding is not explicit and fee is uncertain"
-      ],
-      "confidence": 0.5,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.5,
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "unknown",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "benefit_facts": [],
-      "topic_evidence": {
-        "sustainability": "ists’ discourse about the public controversy surrounding fashion sustainability. Topoi , 42 (2), 635-650. https://doi.org/10.1007/s11245-023-09909-2 Thursday | The roots of confli",
-        "AI": "/2020/file/92d1e1eb1cd6f9fba3227870bb6d7f07-Paper.pdf OR https://ai.meta.com/blog/wav2vec-unsupervised-speech-recognition-without-supervision/ OR https://ai.meta.com/b",
-        "machine learning": "ech Recognition via Large-Scale Weak Supervision. Proceedings of Machine Learning Research, 202, 28492–28518. https://proceedings.mlr.press/v202/radford23a/radford23a.pdf OR https:/",
-        "data science": "e sampling practices in psycholinguistics and apply reproducible data science methods to support more inclusive and robust research. Day-to-day programme: Before Monday Kidd, E.",
-        "linguistics": "27 LOT Winter School 2027 | LOT – Netherlands Graduate School of Linguistics Click here to register for the LOT Winter School 2027 Registration for the LOT Winter School 2027 i",
-        "computational linguistics": "uage Processing: An Introduction to Natural Language Processing, Computational Linguistics, and Speech Recognition, with Language Models (3rd ed.). https://web.stanford.edu/~jurafsky/slp3/16",
-        "natural language processing": "e. In Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing (pp. 30632–30647). What it adds: An application beyond traditional dynamic time-course data, combin",
-        "speech processing": "rg/10.1017/S1366728921000523 Tuesday | Orthography and bilingual speech processing Prepare for Wednesday’s class: Costa, A., Santesteban, M., & Caño, A. (2005). On the facilitatory e",
-        "phonetics": "| Rowena Garcia & Jens Roeser (Hybrid) 11:15-13:15 Experimental phonetics (Intermediate) | Brechtje Post Discourse and argumentation in conflict resolution (Advanced) | Sara",
-        "phonology": "hmid (Hybrid) 14:15-16:15 Understanding L2 Speech through Formal Phonology (Intermediate) | Chao Zhou (Hybrid) Arguing to know. The epistemic function of argumentation. (Inte",
-        "syntax": "prerequisites: Participants should have a basic understanding of syntax and sign language linguistics. Students without prior knowledge of sign language linguistics are ex",
-        "semantics": "the topic. Course prerequisites: Familiarity with compositional semantics – working through a book like Semantics in Generative Grammar by Irene Heim & Angelika Kratzer, Wil",
-        "morphology": "j, Christian Lehmann, Joachim Mugdan & Stavros Skopeteas (eds.), Morphology: A Handbook on Inflection and Word Formation, Volume II . Berlin: Mouton de Gruyter. Whole paper. Z",
-        "corpus linguistics": "odel. In M. Paquot & S. T. Gries (Eds.), A Practical Handbook of Corpus Linguistics . Springer. PDF link: https://quantling.org/~hbaayen/publications/BaayenLinke2020.pdf Korenar, M.,",
-        "psycholinguistics": "non-manuals in sign languages (Intermediate) | Marloes Oomen The Psycholinguistics of Bilingualism (Advanced) | Antje Stoehr 11:15-13:15 Computational Models of Early Language Develo",
-        "language documentation": "tic-phonetic information plays in acquisition, bilingualism, and language documentation. Each class will contain a practical component, addressing questions of design, procedure and analy",
-        "data analysis": "ing psycholinguistics: Inclusive research practices and hands-on data analysis in R/RStudio (Intermediate) | Rowena Garcia & Jens Roeser (Hybrid) 11:15-13:15 Experimental phoneti",
-        "statistics": "ariable selection for generalized additive models. Computational Statistics & Data Analysis, 55 , 2372–2387. What it adds: A more advanced treatment of penalisation, shrinkage",
-        "cognitive science": "e-specific patterns in co-speech gesture but not silent gesture. Cognitive Science, 42(3), 1001–1014. https://doi.org/10.1111/cogs.12502 Perniss, P., Özyürek, A., & Morgan, G. (2015)",
-        "design": "ou will review relevant research, identify an open question, and design a study that could address it. You are not expected to collect data. Develop a topic (see examples",
-        "neuroscience": "7FRF4YJDW Vallet, W., & Van Wassenhove, V. (2023). Can cognitive neuroscience solve the lab-dilemma by going wild?. Neuroscience & Biobehavioral Reviews , 155 , 105463. https://",
-        "psychology": "s in adolescents with specific language impairment. Frontiers in psychology , 5 , 75. https://doi.org/10.3389/fpsyg.2014.00175 Saffran, J. R. (2018). Statistical learning as a",
-        "history": "iterature, I would suggest Hoppmann, M. (2025). Landmarks in the History of Argumentation Theory. In S. Aikin, J. Casey, & K. Stevens (Eds.), The Routledge Handbook on Argu",
-        "literature": "children: discussing internal and external factors. Based on the literature read before the course, you will discuss how child internal and external factors influence language"
-      },
-      "evidence": {
-        "deadline": "",
-        "duration": "11 to 22 January 2027",
-        "fee": "",
-        "funding": "",
-        "mode": "hybrid form, and can be attended online,but you will not"
-      },
-      "ai_advisory": {
-        "available": false
       }
     },
     {
@@ -1415,6 +1488,152 @@
       }
     },
     {
+      "title": "Eastern European Machine Learning Summer School",
+      "url": "https://www.eeml.eu/",
+      "organizer": "EEML",
+      "source_layer": "2",
+      "location": "Europe",
+      "dates": {
+        "start": "2027-07-12",
+        "end": "2027-07-17",
+        "duration_days": 6
+      },
+      "deadline": null,
+      "deadline_status": "uncertain",
+      "financial_access_status": "unresolved",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [
+        "machine learning",
+        "artificial intelligence"
+      ],
+      "needs_review": [
+        "application deadline is uncertain",
+        "funding is not explicit and fee is uncertain"
+      ],
+      "confidence": 0.5,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.5,
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {
+        "artificial intelligence": "riel Marchidan, IasiAI, FeelIT Partners Romanian Association for Artificial Intelligence Sponsors If you are interested in sponsoring our school, please get in touch at contact at eeml dot",
+        "machine learning": "d Files Skip to main content Skip to navigation Eastern European Machine Learning Summer School 12-17 July 2027 , Brașov, Romania More information coming soon! Organising team (TBC)"
+      },
+      "evidence": {
+        "deadline": "",
+        "duration": "12-17 July 2027",
+        "fee": "",
+        "funding": "",
+        "mode": "Venue/Accommodation Registration Application EEML2025 P"
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
+      "title": "Exeter Machine Learning Summer School",
+      "url": "https://computerscience.exeter.ac.uk/machine-learning-summer-school/",
+      "organizer": "University of Exeter",
+      "source_layer": "2",
+      "location": "Streatham Campus, Stocker Rd, University of Exeter, Exeter, Devon, EX4 4PY",
+      "dates": {
+        "start": null,
+        "end": null,
+        "duration_days": null
+      },
+      "deadline": null,
+      "deadline_status": "uncertain",
+      "financial_access_status": "self-funded",
+      "fee": "£1,250 This covers tuition and access to all lectures and practical sessions only",
+      "fee_eur": 1500.0,
+      "topics": [
+        "machine learning",
+        "AI",
+        "artificial intelligence",
+        "data science",
+        "natural language processing",
+        "computer vision",
+        "data analysis",
+        "physics",
+        "mathematics",
+        "statistics",
+        "engineering",
+        "economics"
+      ],
+      "needs_review": [
+        "application deadline is uncertain",
+        "duration is uncertain",
+        "fee exceeds EUR 400 without explicit funding"
+      ],
+      "confidence": 0.5,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.5,
+      "financial_terms": {
+        "participation_fee": "£1,250 This covers tuition and access to all lectures and practical sessions only",
+        "fee_eur": 1500.0,
+        "fee_status": "stated",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "paid",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {
+        "AI": "er Science degrees Data Science degrees Artificial Intelligence (AI) degrees Accelerating Data Science and Artificial Intelligence (ADA) Google DeepMind Summer Interns",
+        "artificial intelligence": "About us Research Computer Science degrees Data Science degrees Artificial Intelligence (AI) degrees Accelerating Data Science and Artificial Intelligence (ADA) Google DeepMind Summer Int",
+        "machine learning": "Exeter Machine Learning Summer School | Computer Science | University of Exeter Computer Science Department of Computer Sci",
+        "data science": "t of Computer Science About us Research Computer Science degrees Data Science degrees Artificial Intelligence (AI) degrees Accelerating Data Science and Artificial Intelligence",
+        "natural language processing": "g Prompt Engineering Artificial Neural Networks Network Analysis Natural Language Processing Computer Vision Reinforcement Learning Large Language Models Generative AI Bayesian Statistics Ethi",
+        "computer vision": "ial Neural Networks Network Analysis Natural Language Processing Computer Vision Reinforcement Learning Large Language Models Generative AI Bayesian Statistics Ethical and Explaina",
+        "data analysis": "gh a mix of lectures and hands-on practical sessions, including: Data Analysis Supervised Learning Unsupervised Learning Prompt Engineering Artificial Neural Networks Network Ana",
+        "physics": "t subject including Computer Science, Data Science, Mathematics, Physics, Statistics, Economics, Engineering, or a related technical or scientific field prior exposure to m",
+        "mathematics": "in a relevant subject including Computer Science, Data Science, Mathematics, Physics, Statistics, Economics, Engineering, or a related technical or scientific field prior expo",
+        "statistics": "nforcement Learning Large Language Models Generative AI Bayesian Statistics Ethical and Explainable AI 2. Who is this for? The summer school is primarily aimed at UK-based und",
+        "engineering": ": Data Analysis Supervised Learning Unsupervised Learning Prompt Engineering Artificial Neural Networks Network Analysis Natural Language Processing Computer Vision Reinforceme",
+        "economics": "omputer Science, Data Science, Mathematics, Physics, Statistics, Economics, Engineering, or a related technical or scientific field prior exposure to machine learning concept"
+      },
+      "evidence": {
+        "deadline": "",
+        "duration": "",
+        "fee": "£1,250 This covers tuition and access to all lectures and practical sessions only",
+        "funding": "",
+        "mode": ""
+      },
+      "ai_advisory": {
+        "available": true,
+        "validated_confidence": "low",
+        "validation_warnings": [
+          "llm_chunk_truncated:6",
+          "llm_request_truncated:max_total_chars_per_llm_request",
+          "location_context_weak"
+        ],
+        "chinese_summary": "埃克塞特大学机器学习暑期学校，主要面向英国境内本科生及具有相关背景或兴趣的人士，费用为1250英镑，仅含学费及讲座和实践课程，住宿、餐饮和前往埃克塞特的交通需自理。",
+        "extracted_deadline": "",
+        "extracted_fee": "£1,250; covers tuition and access to all lectures and practical sessions only; accommodation, food, and travel to Exeter are not included",
+        "extracted_funding": "",
+        "evidence_fields": {
+          "deadline": "",
+          "fee": "To be eligible, you must: be aged 18 or over and based in the UK have prior programming experience, ideally in Python have a background or strong interest in a relevant subject including Computer Science, Data Science, Mathematics, Physics, Statistics, Economics, Engineering, or a related technical or scientific field prior exposure to machine learning concepts is helpful but not required Fees £1,250 This covers tuition and access to all | Accommodation, food, and travel to Exeter are not includ",
+          "funding": ""
+        }
+      }
+    },
+    {
       "title": "SLMath-NITMB School on Mathematics of Ecological Systems (Chicago, IL)",
       "url": "https://www.slmath.org/summer-schools",
       "organizer": "SLMath Summer Graduate Schools",
@@ -1650,85 +1869,6 @@
           "deadline": "",
           "fee": "",
           "funding": "The students will receive a salary of 28,50 Euro per day and at least partial reimbursement of travel costs. | They will get DESY Hostel accommodation provided free-of-cost during the full programme period."
-        }
-      }
-    },
-    {
-      "title": "Undergraduate Summer Research Program",
-      "url": "https://www.marquette.edu/biology/undergraduate-summer-research-program.php",
-      "organizer": "Discovery: Undergraduate Summer Research Program // Biological Sciences // Marquette University",
-      "source_layer": "discovery",
-      "location": "Department of Biological Sciences",
-      "dates": {
-        "start": null,
-        "end": null,
-        "duration_days": null
-      },
-      "deadline": null,
-      "deadline_status": "uncertain",
-      "financial_access_status": "self-funded",
-      "fee": "$4500",
-      "fee_eur": 4275.0,
-      "topics": [
-        "drought",
-        "ecology",
-        "chemistry",
-        "design",
-        "history",
-        "literature"
-      ],
-      "needs_review": [
-        "conditional support needs coverage and eligibility review",
-        "application deadline is uncertain",
-        "duration is uncertain",
-        "fee exceeds EUR 400 without explicit funding"
-      ],
-      "confidence": 0.5,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.5,
-      "financial_terms": {
-        "participation_fee": "$4500",
-        "fee_eur": 4275.0,
-        "fee_status": "stated",
-        "support_status": "conditional",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "paid",
-        "fee_options": []
-      },
-      "benefit_facts": [],
-      "topic_evidence": {
-        "drought": "ly, Marquette University. Mentor: Anita Manogaran Herbivores and Drought Influence Microbial Communities in Soil. Claire Kraft, Marquette University. Mentor: Nate Lemoine B",
-        "ecology": "genetics, neurobiology, invertebrate/vertebrate physiology, and ecology. Students in the SRP.... Develop essential written and verbal communication skills Participate in g",
-        "chemistry": "ments: Two semesters of biology courses Two semesters of general chemistry with laboratories One semester of calculus, one semester of organic chemistry, and additional advan",
-        "design": "ally read scientific literature, to formulate hypotheses, and to design and carry out experiments to test the validity of your hypotheses. In short, you will experience fi",
-        "history": "ble Moth & Butterfly Field Guides: Engaging Community in Natural History. Maggie Kemp, Marquette University. Mentor: Nate Lemoine Cloning of the MRPL-35 Gene under the cont",
-        "literature": "ng a research team, you will learn to critically read scientific literature, to formulate hypotheses, and to design and carry out experiments to test the validity of your hypo"
-      },
-      "evidence": {
-        "deadline": "",
-        "duration": "",
-        "fee": "$4500",
-        "funding": "In addition the MU Department of Biological Sciences offers competitive summer fellowships to undergraduate students pursuing majors in biological sciences, biochemistry and molecular biology, or environmental sciences.",
-        "mode": ""
-      },
-      "ai_advisory": {
-        "available": true,
-        "validated_confidence": "low",
-        "validation_warnings": [
-          "location_context_weak",
-          "funding_context_weak"
-        ],
-        "chinese_summary": "马凯特大学生物科学系本科生暑期研究项目，学生加入教师实验室开展科研项目，参与文献讨论、假设提出与实验设计，并在暑期结束时进行海报展示和研讨会汇报。",
-        "extracted_deadline": "",
-        "extracted_fee": "",
-        "extracted_funding": "Fellowships available to undergraduate students pursuing majors in biological sciences, biochemistry and molecular biology, or environmental sciences; students must first identify a faculty mentor who agrees to supervise their summer research project.",
-        "evidence_fields": {
-          "deadline": "",
-          "fee": "",
-          "funding": "ships to undergraduate students pursuing majors in biological sciences, biochemistry and molecular biology, or environmental sciences. | To be eligible for these fellowships, students must first identify a faculty mentor who agrees to supervise their summer research project."
         }
       }
     },
