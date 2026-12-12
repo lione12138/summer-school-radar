@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-11",
+  "generated": "2026-12-12",
   "programmes": [
     {
       "id": "programme:1e2301271be1d280",
@@ -1728,6 +1728,83 @@
       ]
     },
     {
+      "id": "programme:6b9218ccef1f44f2",
+      "slug": "coastal-processes-morphology-766be265",
+      "title": "Coastal Processes & Morphology",
+      "title_zh": "海岸过程与地貌动力学",
+      "organizer": "IHE Delft",
+      "organizer_zh": "IHE Delft",
+      "summary": "This course addresses the key hydrodynamic and morphodynamic processes that govern coastal change at different space-time scales. It covers aspects such as the cross-shore wave action balance, infragravity waves, cross-shore currents, longshore currents, rip currents, sediment tr",
+      "summary_zh": "本课程讲授在不同时空尺度上控制海岸变化的关键水动力与地貌动力过程，涵盖跨岸波作用平衡、次重力波、跨岸流、沿岸流、裂流、泥沙输运等方面",
+      "topics": [
+        "morphology"
+      ],
+      "primary_topics": [
+        "morphology"
+      ],
+      "editions": [
+        {
+          "id": "ihe-delft:edition:D12D7660-3F10-11F1-9A59-0050561F03F5",
+          "title": "Coastal Processes & Morphology",
+          "title_zh": "海岸过程与地貌动力学",
+          "detail_path": "opportunities/ihe-delft-edition-d12d7660-3f10-11f1-9a59-0050561f03f5-52c47542.html",
+          "official_url": "https://www.un-ihe.org/short-courses",
+          "location": "Delft, Netherlands",
+          "location_zh": "荷兰代尔夫特",
+          "start_date": "2027-01-11",
+          "end_date": "2027-01-29",
+          "deadline": "2026-12-11",
+          "deadline_status": "closed",
+          "duration_days": 19,
+          "mode": "in-person",
+          "financial_summary": "Fee EUR 2600 excl. VAT",
+          "financial_summary_zh": "费用 EUR 2600（未含增值税）",
+          "funding_available": null,
+          "fee_eur": 2600.0,
+          "topics": [
+            "morphology"
+          ],
+          "primary_topics": [
+            "morphology"
+          ],
+          "secondary_topics": [],
+          "summary": "This course addresses the key hydrodynamic and morphodynamic processes that govern coastal change at different space-time scales. It covers aspects such as the cross-shore wave action balance, infragravity waves, cross-shore currents, longshore currents, rip currents, sediment tr",
+          "summary_zh": "本课程讲授在不同时空尺度上控制海岸变化的关键水动力与地貌动力过程，涵盖跨岸波作用平衡、次重力波、跨岸流、沿岸流、裂流、泥沙输运等方面",
+          "sessions": []
+        }
+      ],
+      "edition_count": 1,
+      "latest_edition": {
+        "id": "ihe-delft:edition:D12D7660-3F10-11F1-9A59-0050561F03F5",
+        "title": "Coastal Processes & Morphology",
+        "title_zh": "海岸过程与地貌动力学",
+        "detail_path": "opportunities/ihe-delft-edition-d12d7660-3f10-11f1-9a59-0050561f03f5-52c47542.html",
+        "official_url": "https://www.un-ihe.org/short-courses",
+        "location": "Delft, Netherlands",
+        "location_zh": "荷兰代尔夫特",
+        "start_date": "2027-01-11",
+        "end_date": "2027-01-29",
+        "deadline": "2026-12-11",
+        "deadline_status": "closed",
+        "duration_days": 19,
+        "mode": "in-person",
+        "financial_summary": "Fee EUR 2600 excl. VAT",
+        "financial_summary_zh": "费用 EUR 2600（未含增值税）",
+        "funding_available": null,
+        "fee_eur": 2600.0,
+        "topics": [
+          "morphology"
+        ],
+        "primary_topics": [
+          "morphology"
+        ],
+        "secondary_topics": [],
+        "summary": "This course addresses the key hydrodynamic and morphodynamic processes that govern coastal change at different space-time scales. It covers aspects such as the cross-shore wave action balance, infragravity waves, cross-shore currents, longshore currents, rip currents, sediment tr",
+        "summary_zh": "本课程讲授在不同时空尺度上控制海岸变化的关键水动力与地貌动力过程，涵盖跨岸波作用平衡、次重力波、跨岸流、沿岸流、裂流、泥沙输运等方面",
+        "sessions": []
+      }
+    },
+    {
       "id": "csha-computational-cognitive-neuroscience",
       "slug": "computational-and-cognitive-neuroscience-csha-course-01cd14bb",
       "title": "Computational and Cognitive Neuroscience — CSHA Course",
@@ -2696,6 +2773,83 @@
       ]
     },
     {
+      "id": "programme:ff4c673430bbd813",
+      "slug": "groundwater-resources-and-treatment-3eb4cc66",
+      "title": "Groundwater Resources and Treatment",
+      "title_zh": "地下水资源与处理",
+      "organizer": "IHE Delft",
+      "organizer_zh": "IHE Delft",
+      "summary": "This course explores the most common and emerging pollutants found in groundwater, such as manganese, hydrogen sulfide and arsenic. It examines the various treatment methods used to remove these contaminants, ensuring groundwater is safe and suitable for human consumption.",
+      "summary_zh": "本课程探讨地下水中最常见及新出现的污染物，如锰、硫化氢和砷，并考察用于去除这些污染物的各种处理方法，以确保地下水安全且适合人类饮用。",
+      "topics": [
+        "groundwater"
+      ],
+      "primary_topics": [
+        "groundwater"
+      ],
+      "editions": [
+        {
+          "id": "ihe-delft:edition:0C1B6BF4-75FF-11F1-A7F4-0050561F03F5",
+          "title": "Groundwater Resources and Treatment",
+          "title_zh": "地下水资源与处理",
+          "detail_path": "opportunities/ihe-delft-edition-0c1b6bf4-75ff-11f1-a7f4-0050561f03f5-e436369b.html",
+          "official_url": "https://www.un-ihe.org/short-courses",
+          "location": "Delft, Netherlands",
+          "location_zh": "荷兰代尔夫特",
+          "start_date": "2027-01-11",
+          "end_date": "2027-01-29",
+          "deadline": "2026-12-11",
+          "deadline_status": "closed",
+          "duration_days": 19,
+          "mode": "in-person",
+          "financial_summary": "Fee EUR 2600 excl. VAT",
+          "financial_summary_zh": "费用 EUR 2600（未含增值税）",
+          "funding_available": null,
+          "fee_eur": 2600.0,
+          "topics": [
+            "groundwater"
+          ],
+          "primary_topics": [
+            "groundwater"
+          ],
+          "secondary_topics": [],
+          "summary": "This course explores the most common and emerging pollutants found in groundwater, such as manganese, hydrogen sulfide and arsenic. It examines the various treatment methods used to remove these contaminants, ensuring groundwater is safe and suitable for human consumption.",
+          "summary_zh": "本课程探讨地下水中最常见及新出现的污染物，如锰、硫化氢和砷，并考察用于去除这些污染物的各种处理方法，以确保地下水安全且适合人类饮用。",
+          "sessions": []
+        }
+      ],
+      "edition_count": 1,
+      "latest_edition": {
+        "id": "ihe-delft:edition:0C1B6BF4-75FF-11F1-A7F4-0050561F03F5",
+        "title": "Groundwater Resources and Treatment",
+        "title_zh": "地下水资源与处理",
+        "detail_path": "opportunities/ihe-delft-edition-0c1b6bf4-75ff-11f1-a7f4-0050561f03f5-e436369b.html",
+        "official_url": "https://www.un-ihe.org/short-courses",
+        "location": "Delft, Netherlands",
+        "location_zh": "荷兰代尔夫特",
+        "start_date": "2027-01-11",
+        "end_date": "2027-01-29",
+        "deadline": "2026-12-11",
+        "deadline_status": "closed",
+        "duration_days": 19,
+        "mode": "in-person",
+        "financial_summary": "Fee EUR 2600 excl. VAT",
+        "financial_summary_zh": "费用 EUR 2600（未含增值税）",
+        "funding_available": null,
+        "fee_eur": 2600.0,
+        "topics": [
+          "groundwater"
+        ],
+        "primary_topics": [
+          "groundwater"
+        ],
+        "secondary_topics": [],
+        "summary": "This course explores the most common and emerging pollutants found in groundwater, such as manganese, hydrogen sulfide and arsenic. It examines the various treatment methods used to remove these contaminants, ensuring groundwater is safe and suitable for human consumption.",
+        "summary_zh": "本课程探讨地下水中最常见及新出现的污染物，如锰、硫化氢和砷，并考察用于去除这些污染物的各种处理方法，以确保地下水安全且适合人类饮用。",
+        "sessions": []
+      }
+    },
+    {
       "id": "programme:18f99da411613a7b",
       "slug": "hydrodata-summer-school-about-hydrology-and-data-6e0533b3",
       "title": "HydRoData : Summer school about Hydrology and Data",
@@ -3392,6 +3546,160 @@
       ]
     },
     {
+      "id": "programme:76d68f64152ab9fb",
+      "slug": "on-site-sanitation-and-treatment-61d9ba09",
+      "title": "On-site Sanitation and Treatment",
+      "title_zh": "现场卫生与处理",
+      "organizer": "IHE Delft",
+      "organizer_zh": "IHE Delft",
+      "summary": "On-site sanitation is the most common form of sanitation around the world. In this course, you will explore these systems holistically, from the superstructure to treatment, gaining a full understanding of how they function and can be improved.",
+      "summary_zh": "现场卫生是全球最常见的卫生形式。在本课程中，您将从上部结构到处理环节全面探索这些系统，充分理解其运作方式及改进空间。",
+      "topics": [
+        "engineering"
+      ],
+      "primary_topics": [
+        "engineering"
+      ],
+      "editions": [
+        {
+          "id": "ihe-delft:edition:8578A6C2-3282-11F1-A0A9-0050561F03F5",
+          "title": "On-site Sanitation and Treatment",
+          "title_zh": "现场卫生与处理",
+          "detail_path": "opportunities/ihe-delft-edition-8578a6c2-3282-11f1-a0a9-0050561f03f5-bce745df.html",
+          "official_url": "https://www.un-ihe.org/short-courses",
+          "location": "Delft, Netherlands",
+          "location_zh": "荷兰代尔夫特",
+          "start_date": "2027-01-11",
+          "end_date": "2027-01-29",
+          "deadline": "2026-12-11",
+          "deadline_status": "closed",
+          "duration_days": 19,
+          "mode": "in-person",
+          "financial_summary": "Fee EUR 2600 excl. VAT",
+          "financial_summary_zh": "费用 EUR 2600（未含增值税）",
+          "funding_available": null,
+          "fee_eur": 2600.0,
+          "topics": [
+            "engineering"
+          ],
+          "primary_topics": [
+            "engineering"
+          ],
+          "secondary_topics": [],
+          "summary": "On-site sanitation is the most common form of sanitation around the world. In this course, you will explore these systems holistically, from the superstructure to treatment, gaining a full understanding of how they function and can be improved.",
+          "summary_zh": "现场卫生是全球最常见的卫生形式。在本课程中，您将从上部结构到处理环节全面探索这些系统，充分理解其运作方式及改进空间。",
+          "sessions": []
+        }
+      ],
+      "edition_count": 1,
+      "latest_edition": {
+        "id": "ihe-delft:edition:8578A6C2-3282-11F1-A0A9-0050561F03F5",
+        "title": "On-site Sanitation and Treatment",
+        "title_zh": "现场卫生与处理",
+        "detail_path": "opportunities/ihe-delft-edition-8578a6c2-3282-11f1-a0a9-0050561f03f5-bce745df.html",
+        "official_url": "https://www.un-ihe.org/short-courses",
+        "location": "Delft, Netherlands",
+        "location_zh": "荷兰代尔夫特",
+        "start_date": "2027-01-11",
+        "end_date": "2027-01-29",
+        "deadline": "2026-12-11",
+        "deadline_status": "closed",
+        "duration_days": 19,
+        "mode": "in-person",
+        "financial_summary": "Fee EUR 2600 excl. VAT",
+        "financial_summary_zh": "费用 EUR 2600（未含增值税）",
+        "funding_available": null,
+        "fee_eur": 2600.0,
+        "topics": [
+          "engineering"
+        ],
+        "primary_topics": [
+          "engineering"
+        ],
+        "secondary_topics": [],
+        "summary": "On-site sanitation is the most common form of sanitation around the world. In this course, you will explore these systems holistically, from the superstructure to treatment, gaining a full understanding of how they function and can be improved.",
+        "summary_zh": "现场卫生是全球最常见的卫生形式。在本课程中，您将从上部结构到处理环节全面探索这些系统，充分理解其运作方式及改进空间。",
+        "sessions": []
+      }
+    },
+    {
+      "id": "programme:92ddd6b1894d165b",
+      "slug": "organizing-water-7b6e565c",
+      "title": "Organizing Water",
+      "title_zh": "组织水资源管理",
+      "organizer": "IHE Delft",
+      "organizer_zh": "IHE Delft",
+      "summary": "Water and water-related challenges world-wide demand adequate management responses. This course focuses on how water management is organized in the Global South and the Global North, and what choices are made in that process. The course emphasizes the complexity of water manageme",
+      "summary_zh": "全球范围内的水资源及相关挑战需要适当的管理应对措施。本课程聚焦全球南方与全球北方在水资源管理上的组织方式，以及这一过程中所做的选择。课程强调水资源管理的复杂性",
+      "topics": [
+        "water management"
+      ],
+      "primary_topics": [
+        "water management"
+      ],
+      "editions": [
+        {
+          "id": "ihe-delft:edition:27FA04F3-3282-11F1-A0A9-0050561F03F5",
+          "title": "Organizing Water",
+          "title_zh": "组织水资源管理",
+          "detail_path": "opportunities/ihe-delft-edition-27fa04f3-3282-11f1-a0a9-0050561f03f5-8138ea53.html",
+          "official_url": "https://www.un-ihe.org/short-courses",
+          "location": "Delft, Netherlands",
+          "location_zh": "荷兰代尔夫特",
+          "start_date": "2027-01-11",
+          "end_date": "2027-01-29",
+          "deadline": "2026-12-11",
+          "deadline_status": "closed",
+          "duration_days": 19,
+          "mode": "in-person",
+          "financial_summary": "Fee EUR 2600 excl. VAT",
+          "financial_summary_zh": "费用 EUR 2600（未含增值税）",
+          "funding_available": null,
+          "fee_eur": 2600.0,
+          "topics": [
+            "water management"
+          ],
+          "primary_topics": [
+            "water management"
+          ],
+          "secondary_topics": [],
+          "summary": "Water and water-related challenges world-wide demand adequate management responses. This course focuses on how water management is organized in the Global South and the Global North, and what choices are made in that process. The course emphasizes the complexity of water manageme",
+          "summary_zh": "全球范围内的水资源及相关挑战需要适当的管理应对措施。本课程聚焦全球南方与全球北方在水资源管理上的组织方式，以及这一过程中所做的选择。课程强调水资源管理的复杂性",
+          "sessions": []
+        }
+      ],
+      "edition_count": 1,
+      "latest_edition": {
+        "id": "ihe-delft:edition:27FA04F3-3282-11F1-A0A9-0050561F03F5",
+        "title": "Organizing Water",
+        "title_zh": "组织水资源管理",
+        "detail_path": "opportunities/ihe-delft-edition-27fa04f3-3282-11f1-a0a9-0050561f03f5-8138ea53.html",
+        "official_url": "https://www.un-ihe.org/short-courses",
+        "location": "Delft, Netherlands",
+        "location_zh": "荷兰代尔夫特",
+        "start_date": "2027-01-11",
+        "end_date": "2027-01-29",
+        "deadline": "2026-12-11",
+        "deadline_status": "closed",
+        "duration_days": 19,
+        "mode": "in-person",
+        "financial_summary": "Fee EUR 2600 excl. VAT",
+        "financial_summary_zh": "费用 EUR 2600（未含增值税）",
+        "funding_available": null,
+        "fee_eur": 2600.0,
+        "topics": [
+          "water management"
+        ],
+        "primary_topics": [
+          "water management"
+        ],
+        "secondary_topics": [],
+        "summary": "Water and water-related challenges world-wide demand adequate management responses. This course focuses on how water management is organized in the Global South and the Global North, and what choices are made in that process. The course emphasizes the complexity of water manageme",
+        "summary_zh": "全球范围内的水资源及相关挑战需要适当的管理应对措施。本课程聚焦全球南方与全球北方在水资源管理上的组织方式，以及这一过程中所做的选择。课程强调水资源管理的复杂性",
+        "sessions": []
+      }
+    },
+    {
       "id": "programme:87a15dbd83b65288",
       "slug": "prob-ai-hub-winter-school-5b77f225",
       "title": "Prob_AI Hub Winter School",
@@ -3497,6 +3805,101 @@
         "machine learning",
         "neural processes"
       ]
+    },
+    {
+      "id": "programme:f02a6f72e3eb9d27",
+      "slug": "river-basin-modelling-59068445",
+      "title": "River Basin Modelling",
+      "title_zh": "流域建模",
+      "organizer": "IHE Delft",
+      "organizer_zh": "IHE Delft",
+      "summary": "You will learn different types of modelling approaches for supporting river basin planning and management. Model-based analyses are introduced, varying from water resources allocation, modelling of river systems and catchment, including surface water-groundwater interactions, and",
+      "summary_zh": "您将学习不同类型的建模方法，以支持流域规划与管理。课程介绍基于模型的分析，涵盖水资源配置、河流系统与集水区建模（包括地表水-地下水相互作用）等内容。",
+      "topics": [
+        "groundwater",
+        "water resources",
+        "water quality",
+        "GIS"
+      ],
+      "primary_topics": [
+        "groundwater",
+        "water resources",
+        "water quality",
+        "GIS"
+      ],
+      "editions": [
+        {
+          "id": "ihe-delft:edition:427F3F43-3F13-11F1-9A59-0050561F03F5",
+          "title": "River Basin Modelling",
+          "title_zh": "流域建模",
+          "detail_path": "opportunities/ihe-delft-edition-427f3f43-3f13-11f1-9a59-0050561f03f5-d3fe919a.html",
+          "official_url": "https://www.un-ihe.org/short-courses",
+          "location": "Delft, Netherlands",
+          "location_zh": "荷兰代尔夫特",
+          "start_date": "2027-01-11",
+          "end_date": "2027-01-29",
+          "deadline": "2026-12-11",
+          "deadline_status": "closed",
+          "duration_days": 19,
+          "mode": "in-person",
+          "financial_summary": "Fee EUR 2600 excl. VAT",
+          "financial_summary_zh": "费用 EUR 2600（未含增值税）",
+          "funding_available": null,
+          "fee_eur": 2600.0,
+          "topics": [
+            "groundwater",
+            "water resources",
+            "water quality",
+            "GIS"
+          ],
+          "primary_topics": [
+            "groundwater",
+            "water resources",
+            "water quality",
+            "GIS"
+          ],
+          "secondary_topics": [],
+          "summary": "You will learn different types of modelling approaches for supporting river basin planning and management. Model-based analyses are introduced, varying from water resources allocation, modelling of river systems and catchment, including surface water-groundwater interactions, and",
+          "summary_zh": "您将学习不同类型的建模方法，以支持流域规划与管理。课程介绍基于模型的分析，涵盖水资源配置、河流系统与集水区建模（包括地表水-地下水相互作用）等内容。",
+          "sessions": []
+        }
+      ],
+      "edition_count": 1,
+      "latest_edition": {
+        "id": "ihe-delft:edition:427F3F43-3F13-11F1-9A59-0050561F03F5",
+        "title": "River Basin Modelling",
+        "title_zh": "流域建模",
+        "detail_path": "opportunities/ihe-delft-edition-427f3f43-3f13-11f1-9a59-0050561f03f5-d3fe919a.html",
+        "official_url": "https://www.un-ihe.org/short-courses",
+        "location": "Delft, Netherlands",
+        "location_zh": "荷兰代尔夫特",
+        "start_date": "2027-01-11",
+        "end_date": "2027-01-29",
+        "deadline": "2026-12-11",
+        "deadline_status": "closed",
+        "duration_days": 19,
+        "mode": "in-person",
+        "financial_summary": "Fee EUR 2600 excl. VAT",
+        "financial_summary_zh": "费用 EUR 2600（未含增值税）",
+        "funding_available": null,
+        "fee_eur": 2600.0,
+        "topics": [
+          "groundwater",
+          "water resources",
+          "water quality",
+          "GIS"
+        ],
+        "primary_topics": [
+          "groundwater",
+          "water resources",
+          "water quality",
+          "GIS"
+        ],
+        "secondary_topics": [],
+        "summary": "You will learn different types of modelling approaches for supporting river basin planning and management. Model-based analyses are introduced, varying from water resources allocation, modelling of river systems and catchment, including surface water-groundwater interactions, and",
+        "summary_zh": "您将学习不同类型的建模方法，以支持流域规划与管理。课程介绍基于模型的分析，涵盖水资源配置、河流系统与集水区建模（包括地表水-地下水相互作用）等内容。",
+        "sessions": []
+      }
     },
     {
       "id": "programme:71652decb8975874",
@@ -4759,6 +5162,89 @@
       ]
     },
     {
+      "id": "programme:44c376c4a07f45fc",
+      "slug": "wastewater-treatment-processes-technologies-204e5b7d",
+      "title": "Wastewater Treatment Processes & Technologies",
+      "title_zh": "废水处理工艺与技术",
+      "organizer": "IHE Delft",
+      "organizer_zh": "IHE Delft",
+      "summary": "This course covers key wastewater treatment processes and technologies, enabling participants to design and optimize systems for effective and sustainable treatment.",
+      "summary_zh": "本课程涵盖关键废水处理工艺与技术，使学员能够设计和优化系统，实现有效且可持续的处理。",
+      "topics": [
+        "engineering",
+        "design"
+      ],
+      "primary_topics": [
+        "engineering",
+        "design"
+      ],
+      "editions": [
+        {
+          "id": "ihe-delft:edition:C51B289C-3280-11F1-A0A9-0050561F03F5",
+          "title": "Wastewater Treatment Processes & Technologies",
+          "title_zh": "废水处理工艺与技术",
+          "detail_path": "opportunities/ihe-delft-edition-c51b289c-3280-11f1-a0a9-0050561f03f5-3e5a3481.html",
+          "official_url": "https://www.un-ihe.org/short-courses",
+          "location": "Delft, Netherlands",
+          "location_zh": "荷兰代尔夫特",
+          "start_date": "2027-01-11",
+          "end_date": "2027-01-29",
+          "deadline": "2026-12-11",
+          "deadline_status": "closed",
+          "duration_days": 19,
+          "mode": "in-person",
+          "financial_summary": "Fee EUR 2600 excl. VAT",
+          "financial_summary_zh": "费用 EUR 2600（未含增值税）",
+          "funding_available": null,
+          "fee_eur": 2600.0,
+          "topics": [
+            "engineering",
+            "design"
+          ],
+          "primary_topics": [
+            "engineering",
+            "design"
+          ],
+          "secondary_topics": [],
+          "summary": "This course covers key wastewater treatment processes and technologies, enabling participants to design and optimize systems for effective and sustainable treatment.",
+          "summary_zh": "本课程涵盖关键废水处理工艺与技术，使学员能够设计和优化系统，实现有效且可持续的处理。",
+          "sessions": []
+        }
+      ],
+      "edition_count": 1,
+      "latest_edition": {
+        "id": "ihe-delft:edition:C51B289C-3280-11F1-A0A9-0050561F03F5",
+        "title": "Wastewater Treatment Processes & Technologies",
+        "title_zh": "废水处理工艺与技术",
+        "detail_path": "opportunities/ihe-delft-edition-c51b289c-3280-11f1-a0a9-0050561f03f5-3e5a3481.html",
+        "official_url": "https://www.un-ihe.org/short-courses",
+        "location": "Delft, Netherlands",
+        "location_zh": "荷兰代尔夫特",
+        "start_date": "2027-01-11",
+        "end_date": "2027-01-29",
+        "deadline": "2026-12-11",
+        "deadline_status": "closed",
+        "duration_days": 19,
+        "mode": "in-person",
+        "financial_summary": "Fee EUR 2600 excl. VAT",
+        "financial_summary_zh": "费用 EUR 2600（未含增值税）",
+        "funding_available": null,
+        "fee_eur": 2600.0,
+        "topics": [
+          "engineering",
+          "design"
+        ],
+        "primary_topics": [
+          "engineering",
+          "design"
+        ],
+        "secondary_topics": [],
+        "summary": "This course covers key wastewater treatment processes and technologies, enabling participants to design and optimize systems for effective and sustainable treatment.",
+        "summary_zh": "本课程涵盖关键废水处理工艺与技术，使学员能够设计和优化系统，实现有效且可持续的处理。",
+        "sessions": []
+      }
+    },
+    {
       "id": "programme:7a88df2ca1095426",
       "slug": "water-conflict-cooperation-and-diplomacy-245f06e3",
       "title": "Water Conflict, Cooperation and Diplomacy",
@@ -4834,6 +5320,95 @@
       "primary_topics": [
         "engineering"
       ]
+    },
+    {
+      "id": "programme:a62cfc76cf3b3c6e",
+      "slug": "water-quality-assessment-and-monitoring-0bb67e8f",
+      "title": "Water Quality Assessment and Monitoring",
+      "title_zh": "水质评估与监测",
+      "organizer": "IHE Delft",
+      "organizer_zh": "IHE Delft",
+      "summary": "This is a three weeks course covering the design and implementation of a monitoring network for surface- and groundwater bodies. The course consists of classroom, laboratory and field-based instructions designed to explain the theory and methodology of setting up a monitoring net",
+      "summary_zh": "为期三周的课程，涵盖地表水和地下水体监测网络的设计与实施。课程包括课堂、实验室和实地教学，旨在讲解建立监测网络的理论与方法。",
+      "topics": [
+        "groundwater",
+        "water quality",
+        "design"
+      ],
+      "primary_topics": [
+        "groundwater",
+        "water quality",
+        "design"
+      ],
+      "editions": [
+        {
+          "id": "ihe-delft:edition:8565C153-75FD-11F1-A7F4-0050561F03F5",
+          "title": "Water Quality Assessment and Monitoring",
+          "title_zh": "水质评估与监测",
+          "detail_path": "opportunities/ihe-delft-edition-8565c153-75fd-11f1-a7f4-0050561f03f5-906e73c8.html",
+          "official_url": "https://www.un-ihe.org/short-courses",
+          "location": "Delft, Netherlands",
+          "location_zh": "荷兰代尔夫特",
+          "start_date": "2027-01-11",
+          "end_date": "2027-01-29",
+          "deadline": "2026-12-11",
+          "deadline_status": "closed",
+          "duration_days": 19,
+          "mode": "in-person",
+          "financial_summary": "Fee EUR 2600 excl. VAT",
+          "financial_summary_zh": "费用 EUR 2600（未含增值税）",
+          "funding_available": null,
+          "fee_eur": 2600.0,
+          "topics": [
+            "groundwater",
+            "water quality",
+            "design"
+          ],
+          "primary_topics": [
+            "groundwater",
+            "water quality",
+            "design"
+          ],
+          "secondary_topics": [],
+          "summary": "This is a three weeks course covering the design and implementation of a monitoring network for surface- and groundwater bodies. The course consists of classroom, laboratory and field-based instructions designed to explain the theory and methodology of setting up a monitoring net",
+          "summary_zh": "为期三周的课程，涵盖地表水和地下水体监测网络的设计与实施。课程包括课堂、实验室和实地教学，旨在讲解建立监测网络的理论与方法。",
+          "sessions": []
+        }
+      ],
+      "edition_count": 1,
+      "latest_edition": {
+        "id": "ihe-delft:edition:8565C153-75FD-11F1-A7F4-0050561F03F5",
+        "title": "Water Quality Assessment and Monitoring",
+        "title_zh": "水质评估与监测",
+        "detail_path": "opportunities/ihe-delft-edition-8565c153-75fd-11f1-a7f4-0050561f03f5-906e73c8.html",
+        "official_url": "https://www.un-ihe.org/short-courses",
+        "location": "Delft, Netherlands",
+        "location_zh": "荷兰代尔夫特",
+        "start_date": "2027-01-11",
+        "end_date": "2027-01-29",
+        "deadline": "2026-12-11",
+        "deadline_status": "closed",
+        "duration_days": 19,
+        "mode": "in-person",
+        "financial_summary": "Fee EUR 2600 excl. VAT",
+        "financial_summary_zh": "费用 EUR 2600（未含增值税）",
+        "funding_available": null,
+        "fee_eur": 2600.0,
+        "topics": [
+          "groundwater",
+          "water quality",
+          "design"
+        ],
+        "primary_topics": [
+          "groundwater",
+          "water quality",
+          "design"
+        ],
+        "secondary_topics": [],
+        "summary": "This is a three weeks course covering the design and implementation of a monitoring network for surface- and groundwater bodies. The course consists of classroom, laboratory and field-based instructions designed to explain the theory and methodology of setting up a monitoring net",
+        "summary_zh": "为期三周的课程，涵盖地表水和地下水体监测网络的设计与实施。课程包括课堂、实验室和实地教学，旨在讲解建立监测网络的理论与方法。",
+        "sessions": []
+      }
     },
     {
       "id": "programme:f2c4545bf282b938",
