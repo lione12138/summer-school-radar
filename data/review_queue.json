@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-12",
+  "generated": "2026-12-14",
   "review_queue": [
     {
       "title": "8th Summer School on Theory, Mechanisms and Hierarchical Modelling of Climate Dynamics: Global Waves, Local Extremes",
@@ -180,14 +180,14 @@
         "validation_warnings": [
           "funding_context_weak"
         ],
-        "chinese_summary": "IAIFI暑期学校面向物理学与人工智能交叉领域的博士生和早期职业研究人员，申请截止日期为2027年2月8日，无注册费，IAIFI承担课程费用及每日午餐，住宿费在满足出勤条件后可报销，但差旅费需自理。",
+        "chinese_summary": "IAIFI暑期学校面向在物理与人工智能交叉领域工作的博士生和早期职业研究人员，申请截止日期为2027年2月8日，无注册费，IAIFI承担暑期学校费用（含每日午餐）并在出勤条件下报销宿舍住宿费用，但不提供差旅费用支持。",
         "extracted_deadline": "2027-02-08",
-        "extracted_fee": "No registration fee for the Summer School; IAIFI covers the cost of the Summer School including lunch each day; dorm accommodation costs reimbursed by IAIFI contingent upon attendance; students expected to cover travel costs and no support available for travel costs; staying for the IAIFI Summer Workshop is at own expense.",
-        "extracted_funding": "Dorm accommodation costs reimbursed by IAIFI contingent upon attendance; no support available for travel costs; students expected to cover travel costs.",
+        "extracted_fee": "No registration fee; IAIFI covers the cost of the Summer School including lunch each day; dorm accommodation costs reimbursed by IAIFI contingent upon attendance; students expected to cover travel costs and no support available for travel costs; optional stay for the IAIFI Summer Workshop at own expense",
+        "extracted_funding": "Dorm accommodation costs reimbursed by IAIFI contingent upon attendance; no support available for travel costs; students expected to cover travel costs; optional Workshop stay at own expense",
         "evidence_fields": {
           "deadline": "Apply Apply by February 8, 2027 Costs There is no registration fee for the Summer School.",
-          "fee": "Apply Apply by February 8, 2027 Costs There is no registration fee for the Summer School. | There is no registration fee for the Summer School. | Costs of dorm accommodations will be reimbursed by IAIFI, contingent upon attendance. | IAIFI is covering the cost of the Summer School, including lunch each day. | There is no support available for travel costs. | Students for the Summer School are expected to cover the cost of travel. | Students who wish to stay for the IAIFI Summer Workshop will be ",
-          "funding": "Costs of dorm accommodations will be reimbursed by IAIFI, contingent upon attendance. | There is no support available for travel costs. | Students for the Summer School are expected to cover the cost of travel."
+          "fee": "Apply Apply by February 8, 2027 Costs There is no registration fee for the Summer School. | There is no registration fee for the Summer School. | Students for the Summer School are expected to cover the cost of travel. | Costs of dorm accommodations will be reimbursed by IAIFI, contingent upon attendance. | IAIFI is covering the cost of the Summer School, including lunch each day. | There is no support available for travel costs. | Students who wish to stay for the IAIFI Summer Workshop will be ",
+          "funding": "Costs of dorm accommodations will be reimbursed by IAIFI, contingent upon attendance. | There is no support available for travel costs. | Students for the Summer School are expected to cover the cost of travel. | Students who wish to stay for the IAIFI Summer Workshop will be able to book the same rooms through the weekend and the Workshop if they choose (at their own expense)."
         }
       }
     },
@@ -448,54 +448,6 @@
           "fee": "",
           "funding": ""
         }
-      }
-    },
-    {
-      "title": "Advanced lipidomics technologies to study lipid biology",
-      "url": "https://advancedlipidomics2027.febsevents.org/",
-      "organizer": "FEBS Advanced Courses",
-      "source_layer": "1",
-      "location": "Europe",
-      "dates": {
-        "start": "2027-05-24",
-        "end": "2027-05-28",
-        "duration_days": 5
-      },
-      "deadline": "2027-02-15",
-      "deadline_status": "open",
-      "financial_access_status": "unresolved",
-      "fee": "",
-      "fee_eur": null,
-      "topics": [],
-      "needs_review": [
-        "funding is not explicit and fee is uncertain"
-      ],
-      "confidence": 0.75,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.75,
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "unknown",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "benefit_facts": [],
-      "topic_evidence": {},
-      "evidence": {
-        "deadline": "Apply by 15 February 2027 (other dates listed: 2026-11-01)",
-        "duration": "24 – 28 May 2027",
-        "fee": "",
-        "funding": "",
-        "mode": "Venue/Accommodation Travel Travel Grants Sponsorship Co"
-      },
-      "ai_advisory": {
-        "available": false
       }
     },
     {
@@ -1921,6 +1873,104 @@
         "fee": "",
         "funding": "",
         "mode": ""
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
+      "title": "Advanced lipidomics technologies to study lipid biology",
+      "url": "https://advancedlipidomics2027.febsevents.org/in-maintenance",
+      "organizer": "FEBS Advanced Courses",
+      "source_layer": "1",
+      "location": "Europe",
+      "dates": {
+        "start": "2027-05-24",
+        "end": "2027-05-28",
+        "duration_days": 5
+      },
+      "deadline": null,
+      "deadline_status": "uncertain",
+      "financial_access_status": "unresolved",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [],
+      "needs_review": [
+        "application deadline is uncertain",
+        "funding is not explicit and fee is uncertain"
+      ],
+      "confidence": 0.5,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.5,
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {},
+      "evidence": {
+        "deadline": "",
+        "duration": "24 – 28 May 2027",
+        "fee": "",
+        "funding": "",
+        "mode": "Venue/Accommodation Travel Travel Grants Sponsorship Co"
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
+      "title": "Monitoring, management and combating antimicrobial resistance",
+      "url": "https://antimicrobialresistance2027.febsevents.org/in-maintenance",
+      "organizer": "FEBS Advanced Courses",
+      "source_layer": "1",
+      "location": "Travel Grants",
+      "dates": {
+        "start": "2027-05-31",
+        "end": "2027-06-04",
+        "duration_days": 5
+      },
+      "deadline": null,
+      "deadline_status": "uncertain",
+      "financial_access_status": "unresolved",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [],
+      "needs_review": [
+        "application deadline is uncertain",
+        "funding is not explicit and fee is uncertain"
+      ],
+      "confidence": 0.5,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.5,
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {},
+      "evidence": {
+        "deadline": "",
+        "duration": "31 May – 4 June 2027",
+        "fee": "",
+        "funding": "",
+        "mode": "Venue/Accommodation Travel Location Travel Grants Spons"
       },
       "ai_advisory": {
         "available": false
