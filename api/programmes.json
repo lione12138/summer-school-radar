@@ -897,12 +897,6 @@
         "psycholinguistics",
         "data analysis"
       ],
-      "primary_topics": [
-        "linguistics",
-        "phonology",
-        "psycholinguistics",
-        "data analysis"
-      ],
       "editions": [
         {
           "id": "edition:ea297e7a7e93f460",
@@ -975,7 +969,13 @@
         "summary": "Registration update LOT Winter School 2027 | LOT – Netherlands Graduate School of Linguistics News & Events Education Graduate Programme in Linguistics in the Netherlands LOT Summer and Winter Schools Experimental Methods in Language Acquisition Research (EMLAR) The Leiden Summer",
         "summary_zh": "LOT Winter School 2027 注册更新 | LOT – Netherlands Graduate School of Linguistics 新闻与活动 教育 荷兰语言学研究生项目 LOT 暑期与冬季学校 语言习得研究实验方法（EMLAR） The Leiden Summer",
         "sessions": []
-      }
+      },
+      "primary_topics": [
+        "linguistics",
+        "phonology",
+        "psycholinguistics",
+        "data analysis"
+      ]
     },
     {
       "id": "viasm-iamp-probability-mathematical-physics",
@@ -1712,12 +1712,6 @@
         "natural language processing",
         "corpus linguistics"
       ],
-      "primary_topics": [
-        "linguistics",
-        "computational linguistics",
-        "natural language processing",
-        "corpus linguistics"
-      ],
       "editions": [
         {
           "id": "edition:b74ea802fe5c7519",
@@ -1790,7 +1784,13 @@
         "summary": "CL Fall School 21st of September – 2nd of October 2026 Organize your events Share: Veranstalter-Login Eigene Events erstellen! Demos ausprobieren CL Fall School 21st of September – 2nd of October 2026 Nürnberg Registration selected Info Location More events Contact de en fr Regis",
         "summary_zh": "CL Fall School 2026年9月21日至10月2日 组织您的活动 分享： Veranstalter-Login 创建自己的活动！ 试用演示 CL Fall School 2026年9月21日至10月2日 Nürnberg 报名已选定 信息 地点 更多活动 联系 de en fr Regis",
         "sessions": []
-      }
+      },
+      "primary_topics": [
+        "linguistics",
+        "computational linguistics",
+        "natural language processing",
+        "corpus linguistics"
+      ]
     },
     {
       "id": "programme:5fa7fffe5505e666",
@@ -3330,7 +3330,6 @@
       "summary": "Imaging-based spatial-omics – Course and Conference Office European Molecular Biology Laboratory Home Directory Search Edit EMBO Practical Course Imaging-based spatial-omics Overview Speakers Preliminary programme Practical information Sponsors Media kit Overview Course overview",
       "summary_zh": "基于成像的空间组学——课程与会议办公室 European Molecular Biology Laboratory 主页 目录 搜索 编辑 EMBO Practical Course 基于成像的空间组学 概览 讲者 初步日程 实用信息 赞助商 媒体资料包 概览 课程概览",
       "topics": [],
-      "primary_topics": [],
       "editions": [
         {
           "id": "edition:71783f1c83838f35",
@@ -3383,7 +3382,8 @@
         "summary": "Imaging-based spatial-omics – Course and Conference Office European Molecular Biology Laboratory Home Directory Search Edit EMBO Practical Course Imaging-based spatial-omics Overview Speakers Preliminary programme Practical information Sponsors Media kit Overview Course overview",
         "summary_zh": "基于成像的空间组学——课程与会议办公室 European Molecular Biology Laboratory 主页 目录 搜索 编辑 EMBO Practical Course 基于成像的空间组学 概览 讲者 初步日程 实用信息 赞助商 媒体资料包 概览 课程概览",
         "sessions": []
-      }
+      },
+      "primary_topics": []
     },
     {
       "id": "imiscoe-phd-school",
@@ -3656,7 +3656,6 @@
       "summary": "Microbial metagenomics: a 360º approach – Course and Conference Office European Molecular Biology Laboratory Home Directory Search Edit EMBO Practical Course Microbial metagenomics: a 360º approach Overview Speakers Preliminary programme Practical information Sponsors Media kit O",
       "summary_zh": "微生物宏基因组学：全方位方法——课程与会议办公室 European Molecular Biology Laboratory 主页 目录 搜索 编辑 EMBO Practical Course 微生物宏基因组学：全方位方法 概览 讲者 初步日程 实用信息 赞助商 媒体资料包 O",
       "topics": [],
-      "primary_topics": [],
       "editions": [
         {
           "id": "edition:33b420bb945f1302",
@@ -3709,7 +3708,8 @@
         "summary": "Microbial metagenomics: a 360º approach – Course and Conference Office European Molecular Biology Laboratory Home Directory Search Edit EMBO Practical Course Microbial metagenomics: a 360º approach Overview Speakers Preliminary programme Practical information Sponsors Media kit O",
         "summary_zh": "微生物宏基因组学：全方位方法——课程与会议办公室 European Molecular Biology Laboratory 主页 目录 搜索 编辑 EMBO Practical Course 微生物宏基因组学：全方位方法 概览 讲者 初步日程 实用信息 赞助商 媒体资料包 O",
         "sessions": []
-      }
+      },
+      "primary_topics": []
     },
     {
       "id": "ncts-qft-school",
@@ -5157,9 +5157,6 @@
         "satellite",
         "AI"
       ],
-      "primary_topics": [
-        "machine learning"
-      ],
       "editions": [
         {
           "id": "edition:d31fd98a1919cefb",
@@ -5230,7 +5227,10 @@
         "summary": "Training course: Data assimilation & Machine Learning (11-January 15, 2027): Overview · ECMWF Events (Indico) Help Log In Search Home About Forecasts Computing Research Learning Publications Training Workshops Seminars Training course: Data assimilation & Machine Learning Overvie",
         "summary_zh": "培训课程：数据同化与机器学习（2027年1月11日至15日）：概览 · ECMWF Events (Indico) 帮助 登录 搜索 首页 关于 预报 计算 研究 学习 出版物 培训 研讨会 讲座 培训课程：数据同化与机器学习 概览",
         "sessions": []
-      }
+      },
+      "primary_topics": [
+        "machine learning"
+      ]
     },
     {
       "id": "programme:7b9a68f3cc984b4a",
