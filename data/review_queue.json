@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-14",
+  "generated": "2026-12-16",
   "review_queue": [
     {
       "title": "8th Summer School on Theory, Mechanisms and Hierarchical Modelling of Climate Dynamics: Global Waves, Local Extremes",
@@ -424,7 +424,7 @@
       "benefit_facts": [],
       "topic_evidence": {
         "neuroscience": "Home - IBRO Grants & Training Browse our neuroscience-focused funding & training opportunities: benefit from IBRO’s support for career development and kn",
-        "psychology": "nce, Laboratory of Brain and Cognitive Development, Institute of Psychology, University of Lausanne, Lemanic Neuroscience Doctoral School… Read more 50 Reflections on Neurosci"
+        "psychology": "nce, Laboratory of Brain and Cognitive Development, Institute of Psychology, University of Lausanne, Lemanic Neuroscience Doctoral School… Read more Read more in our recent ne"
       },
       "evidence": {
         "deadline": "Deadline: 15 April 2027 (other dates listed: 2027-01-15)",
@@ -434,20 +434,103 @@
         "mode": ""
       },
       "ai_advisory": {
-        "available": true,
-        "validated_confidence": "low",
-        "validation_warnings": [
-          "index_or_listing_page"
-        ],
-        "chinese_summary": "",
-        "extracted_deadline": "",
-        "extracted_fee": "",
-        "extracted_funding": "",
-        "evidence_fields": {
-          "deadline": "",
-          "fee": "",
-          "funding": ""
-        }
+        "available": false
+      }
+    },
+    {
+      "title": "Advanced lipidomics technologies to study lipid biology",
+      "url": "https://advancedlipidomics2027.febsevents.org/",
+      "organizer": "FEBS Advanced Courses",
+      "source_layer": "1",
+      "location": "Europe",
+      "dates": {
+        "start": "2027-05-24",
+        "end": "2027-05-28",
+        "duration_days": 5
+      },
+      "deadline": "2027-02-15",
+      "deadline_status": "open",
+      "financial_access_status": "unresolved",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [],
+      "needs_review": [
+        "funding is not explicit and fee is uncertain"
+      ],
+      "confidence": 0.75,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.75,
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {},
+      "evidence": {
+        "deadline": "Apply by 15 February 2027 (other dates listed: 2026-11-01)",
+        "duration": "24 – 28 May 2027",
+        "fee": "",
+        "funding": "",
+        "mode": "Venue/Accommodation Travel Travel Grants Sponsorship Co"
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
+      "title": "PARP2027 – Decoding ADP-ribosylation: Mechanisms, networks and disease",
+      "url": "https://parp2027.febsevents.org/",
+      "organizer": "FEBS Advanced Courses",
+      "source_layer": "1",
+      "location": "Travel Grants",
+      "dates": {
+        "start": "2027-05-09",
+        "end": "2027-05-13",
+        "duration_days": 5
+      },
+      "deadline": "2027-01-31",
+      "deadline_status": "open",
+      "financial_access_status": "unresolved",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [],
+      "needs_review": [
+        "funding is not explicit and fee is uncertain"
+      ],
+      "confidence": 0.75,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.75,
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {},
+      "evidence": {
+        "deadline": "Deadlines FEBS Registration Grants 31 January 2027 (other dates listed: 2027-02-20)",
+        "duration": "May 9–13, 2027",
+        "fee": "",
+        "funding": "",
+        "mode": "Venue/Accommodation Travel Location Travel Grants Spons"
+      },
+      "ai_advisory": {
+        "available": false
       }
     },
     {
@@ -1305,6 +1388,95 @@
       }
     },
     {
+      "title": "Seventh Inria-DFKI European Science School on AI (IDESSAI 2026)",
+      "url": "https://idessai.eu/",
+      "organizer": "IDESSAI",
+      "source_layer": "1",
+      "location": "two parallel tracks",
+      "dates": {
+        "start": "2027-09-06",
+        "end": "2027-09-10",
+        "duration_days": 5
+      },
+      "deadline": null,
+      "deadline_status": "uncertain",
+      "financial_access_status": "unresolved",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [
+        "AI",
+        "climate",
+        "earth observation",
+        "satellite",
+        "sustainability",
+        "artificial intelligence",
+        "machine learning",
+        "deep learning",
+        "scientific machine learning",
+        "natural language processing",
+        "computer vision",
+        "formal methods",
+        "data analysis",
+        "data analytics",
+        "robotics",
+        "physics",
+        "optimization",
+        "design",
+        "agriculture"
+      ],
+      "needs_review": [
+        "application deadline is uncertain",
+        "funding is not explicit and fee is uncertain"
+      ],
+      "confidence": 0.5,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.5,
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {
+        "climate": "arcus Voß (Birds on Mars) – Applying Artificial Intelligence for climate action Trusted AI Catuscia Palamidessi (Inria) & Sayan Biswas (Inria) – Privacy and fairness Vera S",
+        "earth observation": "on Bertrand Le Saux (ESA) – Next-Generation Machine Learning for Earth Observation Stefania Fresca (Politecnico di Milano) – Deep learning-based reduced order models for scientific a",
+        "satellite": ") & Dino Ienco (INRAe) – AI for Earth surface monitoring through satellite image time series data Olivier Bernard (Inria) – Hybrid modelling of artificial microbial ecosystem",
+        "sustainability": "gence: Towards safety and trust Sophie Quinton (Inria) – ICT and sustainability Marcus Voß (Birds on Mars) – Applying Artificial Intelligence for climate action Trusted AI Catusci",
+        "AI": "ce Skip to content Seventh Inria-DFKI European Science School on AI (IDESSAI 2026) IDESSAI 2027 Seventh Inria-DFKI European Science School on AI The 7th Inria-DFKI Eur",
+        "artificial intelligence": "IDESSAI – The Inria-DFKI European Summer School on Artificial Intelligence Skip to content Seventh Inria-DFKI European Science School on AI (IDESSAI 2026) IDESSAI 2027 Sevent",
+        "machine learning": "rimarily designed for PhD students in all areas of AI, including machine learning, knowledge representation and reasoning, search and optimization, planning and scheduling, multi-ag",
+        "deep learning": "for Earth Observation Stefania Fresca (Politecnico di Milano) – Deep learning-based reduced order models for scientific applications Roland Lenain (INRAe) – Robotics for agricul",
+        "scientific machine learning": "(Inria) – Numerical schemes for hyperbolic equations enhanced by Scientific Machine Learning Tim Dahmen (DFKI) & Katja Schladitz (Fraunhofer Kaiserslautern) – Surrogate model for Monte-Carlo s",
+        "natural language processing": "and optimization, planning and scheduling, multi-agent systems, natural language processing, robotics, computer vision, and other areas. PhD students in other fields, MSc students, postdocs,",
+        "computer vision": "ing, multi-agent systems, natural language processing, robotics, computer vision, and other areas. PhD students in other fields, MSc students, postdocs, and researchers in academia",
+        "formal methods": "social computing and online advertising Caterina Urban (Inria) – Formal methods for machine learning Martin Georg Fränzle (University of Oldenburg) – AI components for high integr",
+        "data analysis": "ality in the automotive industry through the Virtual Measurement Data Analysis (VMDA) Xavier Hinaut (Inria) – BrainGPT: Tailoring Transformers into Cognitive Language Models Larg",
+        "data analytics": "éber H. Arcolezi (Inria) – An Introduction to Privacy-Preserving Data Analytics Twin AI Axel XU (NVIDIA) – NVIDIA: OmniVerse Daniel Porta (DFKI) – Digital Twins and Asset Administ",
+        "robotics": "nd scheduling, multi-agent systems, natural language processing, robotics, computer vision, and other areas. PhD students in other fields, MSc students, postdocs, and resear",
+        "physics": "r computer vision deep learning models Régis Duvigneau (Inria) – Physics-informed neural networks for simulation Shai Machnes (Qruise) & Anurag Saha Roy (Qruise) – Qruise:",
+        "optimization": "ine learning, knowledge representation and reasoning, search and optimization, planning and scheduling, multi-agent systems, natural language processing, robotics, computer visi",
+        "design": "is meant to be explainable from the outset. Explainability as a design goal rather than an afterthought is precisely the perspective the Trusted AI in Agriculture track p",
+        "agriculture": "f courses focused on two themes, Generative AI and Trusted AI in Agriculture , which are at the forefront of AI research and of high socio-economic relevance for Europe. On top"
+      },
+      "evidence": {
+        "deadline": "",
+        "duration": "September 6 to 10, 2027",
+        "fee": "",
+        "funding": "",
+        "mode": "in-person event held in Osnabrück, Germany, from September"
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
       "title": "Training course fees",
       "url": "https://www.ecmwf.int/en/learning/training/training-course-fees",
       "organizer": "ECMWF",
@@ -1360,91 +1532,6 @@
         "fee": "free of charge",
         "funding": "",
         "mode": ""
-      },
-      "ai_advisory": {
-        "available": false
-      }
-    },
-    {
-      "title": "Seventh Inria-DFKI European Science School on AI (IDESSAI 2026)",
-      "url": "https://idessai.eu/",
-      "organizer": "IDESSAI",
-      "source_layer": "1",
-      "location": "two parallel tracks",
-      "dates": {
-        "start": "2027-09-06",
-        "end": "2027-09-10",
-        "duration_days": 5
-      },
-      "deadline": null,
-      "deadline_status": "uncertain",
-      "financial_access_status": "unresolved",
-      "fee": "",
-      "fee_eur": null,
-      "topics": [
-        "AI",
-        "climate",
-        "earth observation",
-        "satellite",
-        "sustainability",
-        "artificial intelligence",
-        "machine learning",
-        "deep learning",
-        "scientific machine learning",
-        "computer vision",
-        "formal methods",
-        "data analysis",
-        "data analytics",
-        "robotics",
-        "physics",
-        "optimization",
-        "agriculture"
-      ],
-      "needs_review": [
-        "application deadline is uncertain",
-        "funding is not explicit and fee is uncertain"
-      ],
-      "confidence": 0.5,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.5,
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "unknown",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "benefit_facts": [],
-      "topic_evidence": {
-        "climate": "arcus Voß (Birds on Mars) – Applying Artificial Intelligence for climate action Trusted AI Catuscia Palamidessi (Inria) & Sayan Biswas (Inria) – Privacy and fairness Vera S",
-        "earth observation": "on Bertrand Le Saux (ESA) – Next-Generation Machine Learning for Earth Observation Stefania Fresca (Politecnico di Milano) – Deep learning-based reduced order models for scientific a",
-        "satellite": ") & Dino Ienco (INRAe) – AI for Earth surface monitoring through satellite image time series data Olivier Bernard (Inria) – Hybrid modelling of artificial microbial ecosystem",
-        "sustainability": "gence: Towards safety and trust Sophie Quinton (Inria) – ICT and sustainability Marcus Voß (Birds on Mars) – Applying Artificial Intelligence for climate action Trusted AI Catusci",
-        "AI": "ce Skip to content Seventh Inria-DFKI European Science School on AI (IDESSAI 2026) Seventh Inria-DFKI European Science School on AI (IDESSAI 2027) The 7th Inria-DFKI E",
-        "artificial intelligence": "IDESSAI – The Inria-DFKI European Summer School on Artificial Intelligence Skip to content Seventh Inria-DFKI European Science School on AI (IDESSAI 2026) Seventh Inria-DFKI",
-        "machine learning": "es Stefan Feuerriegel (LMU Munich School of Management) – Causal Machine Learning for Reliable Decision-Making Marie-Jeanne Lesot (Sorbonne University) – eXplainable AI: some method",
-        "deep learning": "for Earth Observation Stefania Fresca (Politecnico di Milano) – Deep learning-based reduced order models for scientific applications Roland Lenain (INRAe) – Robotics for agricul",
-        "scientific machine learning": "(Inria) – Numerical schemes for hyperbolic equations enhanced by Scientific Machine Learning Tim Dahmen (DFKI) & Katja Schladitz (Fraunhofer Kaiserslautern) – Surrogate model for Monte-Carlo s",
-        "computer vision": "ntroduction to Soft Robotics Marie-Odile Berger (Inria) – AI for computer vision: using high level features for localization Melya Boukheddimi (DFKI) & Malte Wirkus (DFKI) – Smart",
-        "formal methods": "social computing and online advertising Caterina Urban (Inria) – Formal methods for machine learning Martin Georg Fränzle (University of Oldenburg) – AI components for high integr",
-        "data analysis": "ality in the automotive industry through the Virtual Measurement Data Analysis (VMDA) Xavier Hinaut (Inria) – BrainGPT: Tailoring Transformers into Cognitive Language Models Larg",
-        "data analytics": "éber H. Arcolezi (Inria) – An Introduction to Privacy-Preserving Data Analytics Twin AI Axel XU (NVIDIA) – NVIDIA: OmniVerse Daniel Porta (DFKI) – Digital Twins and Asset Administ",
-        "robotics": "Robots Justin Carpentier (Inria) – Computational Foundations of Robotics Simulation Sébastien Kleff (Inria) – Sensory data intergration Aditya Bhatt (DFKI) – New generation",
-        "physics": "r computer vision deep learning models Régis Duvigneau (Inria) – Physics-informed neural networks for simulation Shai Machnes (Qruise) & Anurag Saha Roy (Qruise) – Qruise:",
-        "optimization": "rth (DFKI Saarbrücken & Technische Hochschule Ingolstadt) – Code optimization via specialization Anne-Laure Ligozat (ENSIIE & LISN) – Carbon footprint of AI Danilo Carastan dos",
-        "agriculture": "f courses focused on two themes, Generative AI and Trusted AI in Agriculture , which are at the forefront of AI research and of high socio-economic relevance for Europe. On top"
-      },
-      "evidence": {
-        "deadline": "",
-        "duration": "September 6 to 10, 2027",
-        "fee": "",
-        "funding": "",
-        "mode": "in-person event held in Osnabrück, Germany, from September"
       },
       "ai_advisory": {
         "available": false
@@ -1696,12 +1783,11 @@
         "validated_confidence": "low",
         "validation_warnings": [
           "llm_chunk_truncated:6",
-          "llm_request_truncated:max_total_chars_per_llm_request",
-          "location_context_weak"
+          "llm_request_truncated:max_total_chars_per_llm_request"
         ],
-        "chinese_summary": "埃克塞特大学机器学习暑期学校，面向英国境内18岁以上、具备编程基础（最好Python）并对机器学习相关领域有兴趣的人士，主要面向本科倒数第二年或最后一年学生，也欢迎毕业生、研究生和在职人士。费用1250英镑，仅含课程与讲座及实践环节，住宿、餐饮和前往埃克塞特的交通需自理。",
+        "chinese_summary": "埃克塞特大学机器学习暑期学校，主要面向英国境内本科生，也欢迎相关背景或对机器学习有浓厚兴趣的申请者。费用为1,250英镑，仅涵盖学费及所有讲座和实践课程；住宿、餐饮和前往埃克塞特的交通费用由参与者自行承担。",
         "extracted_deadline": "",
-        "extracted_fee": "£1,250 (covers tuition and access to all lectures and practical sessions only; accommodation, food, and travel to Exeter not included)",
+        "extracted_fee": "£1,250; covers tuition and access to all lectures and practical sessions only. Accommodation, food, and travel to Exeter are not included and are the responsibility of participants.",
         "extracted_funding": "",
         "evidence_fields": {
           "deadline": "",
@@ -1821,6 +1907,72 @@
       }
     },
     {
+      "title": "Learning and Sampling Molecular Landscapes: AI Meets Statistical Mechanics",
+      "url": "https://www.ipam.ucla.edu/programs/summer-schools/learning-and-sampling-molecular-landscapes/",
+      "organizer": "IPAM",
+      "source_layer": "1.5",
+      "location": "North America",
+      "dates": {
+        "start": "2027-08-30",
+        "end": "2027-09-03",
+        "duration_days": 5
+      },
+      "deadline": null,
+      "deadline_status": "uncertain",
+      "financial_access_status": "unresolved",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [
+        "AI",
+        "mechanics",
+        "artificial intelligence",
+        "machine learning",
+        "physics",
+        "mathematics",
+        "applied mathematics"
+      ],
+      "needs_review": [
+        "application deadline is uncertain",
+        "in-person status is uncertain",
+        "funding is not explicit and fee is uncertain"
+      ],
+      "confidence": 0.25,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.25,
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {
+        "AI": "Learning and Sampling Molecular Landscapes: AI Meets Statistical Mechanics Learning and Sampling Molecular Landscapes: AI Meets Statistical Mechan",
+        "artificial intelligence": "nics August 30 - September 3, 2027 Overview Overview Advances in artificial intelligence (AI) are transforming molecular simulation, opening new opportunities to explore rare events, chara",
+        "machine learning": "ecular kinetics, and reconstruct complex free energy landscapes. Machine learning methods are increasingly used to identify collective variables, accelerate molecular sampling, deve",
+        "physics": "te students and postdoctoral researchers from molecular science, physics, applied mathematics, and machine learning. Participants will gain both a rigorous theoretical foun",
+        "mathematics": "ostdoctoral researchers from molecular science, physics, applied mathematics, and machine learning. Participants will gain both a rigorous theoretical foundation and practical",
+        "applied mathematics": "ts and postdoctoral researchers from molecular science, physics, applied mathematics, and machine learning. Participants will gain both a rigorous theoretical foundation and practical",
+        "mechanics": "Learning and Sampling Molecular Landscapes: AI Meets Statistical Mechanics Learning and Sampling Molecular Landscapes: AI Meets Statistical Mechanics August 30 - September 3,"
+      },
+      "evidence": {
+        "deadline": "",
+        "duration": "August 30 - September 3, 2027",
+        "fee": "",
+        "funding": "",
+        "mode": ""
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
       "title": "Summer school: Mathematical applications to climate change",
       "url": "https://www.crmath.ca/en/activities/#/type/activity/id/4137",
       "organizer": "CRM Schools",
@@ -1879,14 +2031,14 @@
       }
     },
     {
-      "title": "Advanced lipidomics technologies to study lipid biology",
-      "url": "https://advancedlipidomics2027.febsevents.org/in-maintenance",
-      "organizer": "FEBS Advanced Courses",
-      "source_layer": "1",
-      "location": "Europe",
+      "title": "Current & Upcoming Summer Schools",
+      "url": "https://www.ipam.ucla.edu/programs/summer-schools/",
+      "organizer": "IPAM",
+      "source_layer": "1.5",
+      "location": "North America",
       "dates": {
-        "start": "2027-05-24",
-        "end": "2027-05-28",
+        "start": "2027-08-30",
+        "end": "2027-09-03",
         "duration_days": 5
       },
       "deadline": null,
@@ -1894,14 +2046,18 @@
       "financial_access_status": "unresolved",
       "fee": "",
       "fee_eur": null,
-      "topics": [],
+      "topics": [
+        "AI",
+        "mechanics"
+      ],
       "needs_review": [
         "application deadline is uncertain",
+        "in-person status is uncertain",
         "funding is not explicit and fee is uncertain"
       ],
-      "confidence": 0.5,
+      "confidence": 0.25,
       "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.5,
+      "field_completeness": 0.25,
       "financial_terms": {
         "participation_fee": "",
         "fee_eur": null,
@@ -1915,62 +2071,16 @@
         "fee_options": []
       },
       "benefit_facts": [],
-      "topic_evidence": {},
+      "topic_evidence": {
+        "AI": "oming Summer Schools Learning and Sampling Molecular Landscapes: AI Meets Statistical Mechanics Program Category: Summer Schools August 30 - September 3, 2027 Past Sum",
+        "mechanics": "Learning and Sampling Molecular Landscapes: AI Meets Statistical Mechanics Program Category: Summer Schools August 30 - September 3, 2027 Past Summer Schools Select a year to"
+      },
       "evidence": {
         "deadline": "",
-        "duration": "24 – 28 May 2027",
+        "duration": "August 30 - September 3, 2027",
         "fee": "",
         "funding": "",
-        "mode": "Venue/Accommodation Travel Travel Grants Sponsorship Co"
-      },
-      "ai_advisory": {
-        "available": false
-      }
-    },
-    {
-      "title": "Monitoring, management and combating antimicrobial resistance",
-      "url": "https://antimicrobialresistance2027.febsevents.org/in-maintenance",
-      "organizer": "FEBS Advanced Courses",
-      "source_layer": "1",
-      "location": "Travel Grants",
-      "dates": {
-        "start": "2027-05-31",
-        "end": "2027-06-04",
-        "duration_days": 5
-      },
-      "deadline": null,
-      "deadline_status": "uncertain",
-      "financial_access_status": "unresolved",
-      "fee": "",
-      "fee_eur": null,
-      "topics": [],
-      "needs_review": [
-        "application deadline is uncertain",
-        "funding is not explicit and fee is uncertain"
-      ],
-      "confidence": 0.5,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.5,
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "unknown",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "benefit_facts": [],
-      "topic_evidence": {},
-      "evidence": {
-        "deadline": "",
-        "duration": "31 May – 4 June 2027",
-        "fee": "",
-        "funding": "",
-        "mode": "Venue/Accommodation Travel Location Travel Grants Spons"
+        "mode": ""
       },
       "ai_advisory": {
         "available": false
