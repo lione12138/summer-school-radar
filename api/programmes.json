@@ -992,12 +992,6 @@
         "particle physics",
         "engineering"
       ],
-      "primary_topics": [
-        "data analysis",
-        "physics",
-        "particle physics",
-        "engineering"
-      ],
       "editions": [
         {
           "id": "edition:1ab0dbd29254c88d",
@@ -1070,7 +1064,13 @@
         "summary": "Summer Student Programme 2027 Deutsches Elektronen-Synchrotron DESY A Research Centre of the Helmholtz Association DESY Home Research News About DESY Career Contact Summer Student Summer Student Home About the Programme Conditions Activities Application Hamburg Zeuthen Code of co",
         "summary_zh": "2027年暑期学生项目 Deutsches Elektronen-Synchrotron DESY 亥姆霍兹联合会研究中心 DESY 首页 研究 新闻 关于DESY 职业 联系 暑期学生 暑期学生首页 项目介绍 条件 活动 申请 汉堡 Zeuthen 行为准则",
         "sessions": []
-      }
+      },
+      "primary_topics": [
+        "data analysis",
+        "physics",
+        "particle physics",
+        "engineering"
+      ]
     },
     {
       "id": "viasm-iamp-probability-mathematical-physics",
