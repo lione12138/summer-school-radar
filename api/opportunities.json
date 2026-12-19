@@ -3,7 +3,7 @@
   "_license_url": "https://creativecommons.org/licenses/by/4.0/",
   "_attribution": "Summa",
   "_canonical": "https://lione12138.github.io/summer-school-radar/",
-  "generated": "2026-12-18",
+  "generated": "2026-12-19",
   "upcoming_calls": [
     {
       "title": "Aalto International Summer Research Programme 2027",
@@ -159,6 +159,75 @@
       "sessions": []
     },
     {
+      "id": "opportunities/summer-student-programme-2027-b23e7976",
+      "edition_id": "edition:1ab0dbd29254c88d",
+      "programme_id": "programme:a9319e675af3dddc",
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/summer-student-programme-0c8867ad.html",
+      "programme_language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/summer-student-programme-0c8867ad.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/summer-student-programme-0c8867ad.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/summer-student-programme-0c8867ad.html"
+      },
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/summer-student-programme-2027-b23e7976.html",
+      "language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/summer-student-programme-2027-b23e7976.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/summer-student-programme-2027-b23e7976.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/summer-student-programme-2027-b23e7976.html"
+      },
+      "official_url": "https://summerstudents.desy.de/",
+      "title": "Summer Student Programme 2027",
+      "title_zh": "2027年暑期学生项目",
+      "type": "summer_research_programme",
+      "organizer": "DESY Summer Student",
+      "organizer_zh": "DESY Summer Student",
+      "location": "DESY sites in Hamburg and Zeuthen, Germany",
+      "location_zh": "德国汉堡和Zeuthen的DESY站点",
+      "mode": "in-person",
+      "start_date": "2027-07-20",
+      "end_date": "2027-09-09",
+      "duration_days": 52,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-01-31",
+      "application_status": "open",
+      "directory_tier": "funded-or-low-fee",
+      "financial_summary": "Fee about EUR 28",
+      "fee": "No participant fee is stated. Students receive a salary of 28.50 Euro per day, at least partial reimbursement of travel costs, and free DESY Hostel accommodation during the full programme period.",
+      "fee_eur": 28.5,
+      "funding_available": null,
+      "funding_type": [],
+      "funding_scope": "",
+      "financial_terms": {
+        "participation_fee": "No participant fee is stated. Students receive a salary of 28.50 Euro per day, at least partial reimbursement of travel costs, and free DESY Hostel accommodation during the full programme period.",
+        "fee_eur": 28.5,
+        "fee_status": "stated",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "paid",
+        "fee_options": []
+      },
+      "topics": [
+        "data analysis",
+        "physics",
+        "particle physics",
+        "engineering"
+      ],
+      "primary_topics": [
+        "data analysis",
+        "physics",
+        "particle physics",
+        "engineering"
+      ],
+      "secondary_topics": [],
+      "summary": "Summer Student Programme 2027 Deutsches Elektronen-Synchrotron DESY A Research Centre of the Helmholtz Association DESY Home Research News About DESY Career Contact Summer Student Summer Student Home About the Programme Conditions Activities Application Hamburg Zeuthen Code of co",
+      "summary_zh": "2027年暑期学生项目 Deutsches Elektronen-Synchrotron DESY 亥姆霍兹联合会研究中心 DESY 首页 研究 新闻 关于DESY 职业 联系 暑期学生 暑期学生首页 项目介绍 条件 活动 申请 汉堡 Zeuthen 行为准则",
+      "eligibility": "for the programme can be found in the conditions section",
+      "eligibility_zh": "项目资格条件见“条件”部分",
+      "sessions": []
+    },
+    {
       "id": "opportunities/data-science-for-life-scientists-2ca81ccf",
       "edition_id": "edition:704cc43e62fcda45",
       "programme_id": "programme:7fa541d083604305",
@@ -235,144 +304,6 @@
       "summary_zh": "面向生命科学家的数据科学 | EMBL-EBI Training EMBL-EBI Training 在 EMBL-EBI 举办的线下培训课程 面向生命科学家的数据科学 登录 注册 John doe 我的学习 我的播放列表 我的账户 联系我们 退出 在 EMBL-EBI 举办的课程 面向生命科学家的数据科学 动手实践机器",
       "eligibility": "PhD student or an early-career researcher ready to start analysing data relevant to your research",
       "eligibility_zh": "博士生或准备开始分析与其研究相关数据的早期职业研究人员",
-      "sessions": []
-    },
-    {
-      "id": "opportunities/perimeter-undergraduate-summer-school-05e10293",
-      "edition_id": "edition:679c254e979b78a3",
-      "programme_id": "programme:74280eccf50ca905",
-      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/perimeter-undergraduate-summer-school-28ca08b8.html",
-      "programme_language_urls": {
-        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/perimeter-undergraduate-summer-school-28ca08b8.html",
-        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/perimeter-undergraduate-summer-school-28ca08b8.html",
-        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/perimeter-undergraduate-summer-school-28ca08b8.html"
-      },
-      "url": "https://lione12138.github.io/summer-school-radar/opportunities/perimeter-undergraduate-summer-school-05e10293.html",
-      "language_urls": {
-        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/perimeter-undergraduate-summer-school-05e10293.html",
-        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/perimeter-undergraduate-summer-school-05e10293.html",
-        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/perimeter-undergraduate-summer-school-05e10293.html"
-      },
-      "official_url": "https://academicjobsonline.org/ajo/jobs/33186",
-      "title": "Perimeter Undergraduate Summer School",
-      "title_zh": "Perimeter Institute 本科生暑期学校",
-      "type": "summer school",
-      "organizer": "Perimeter Institute",
-      "organizer_zh": "Perimeter Institute",
-      "location": "Waterloo, Ontario, Canada",
-      "location_zh": "加拿大安大略省滑铁卢",
-      "mode": "in-person",
-      "start_date": "2027-06-14",
-      "end_date": "2027-06-25",
-      "duration_days": 12,
-      "flexible_research_dates": false,
-      "application_deadline": "2027-01-17",
-      "application_status": "open",
-      "directory_tier": "funded-or-low-fee",
-      "financial_summary": "Fee EUR 0 · Travel support, accommodation and meals for successful applicants.",
-      "fee": "Free summer school",
-      "fee_eur": 0.0,
-      "funding_available": true,
-      "funding_type": [
-        "travel support",
-        "accommodation",
-        "meals"
-      ],
-      "funding_scope": "Travel support, accommodation and meals for successful applicants.",
-      "financial_terms": {
-        "participation_fee": "Free summer school",
-        "fee_eur": 0.0,
-        "fee_status": "stated",
-        "support_status": "offered",
-        "support_scope": "Travel support, accommodation and meals for successful applicants.",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "offered",
-        "cost_status": "free",
-        "fee_options": []
-      },
-      "topics": [
-        "physics"
-      ],
-      "primary_topics": [
-        "physics"
-      ],
-      "secondary_topics": [],
-      "summary": "Perimeter Institute's two-week undergraduate school covers modern theoretical physics through short courses, independent study and collaborative problem solving.",
-      "summary_zh": "Perimeter Institute 在加拿大滑铁卢举办为期两周的本科生暑期学校。参与者通过短课、自主学习和小组解题接触现代理论物理课题。",
-      "eligibility": "",
-      "eligibility_zh": "",
-      "sessions": []
-    },
-    {
-      "id": "opportunities/proteomics-bioinformatics-d46864dc",
-      "edition_id": "edition:8dae94d81fdcdf73",
-      "programme_id": "programme:40a1c78f322a51bb",
-      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/proteomics-bioinformatics-25cdd575.html",
-      "programme_language_urls": {
-        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/proteomics-bioinformatics-25cdd575.html",
-        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/proteomics-bioinformatics-25cdd575.html",
-        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/proteomics-bioinformatics-25cdd575.html"
-      },
-      "url": "https://lione12138.github.io/summer-school-radar/opportunities/proteomics-bioinformatics-d46864dc.html",
-      "language_urls": {
-        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/proteomics-bioinformatics-d46864dc.html",
-        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/proteomics-bioinformatics-d46864dc.html",
-        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/proteomics-bioinformatics-d46864dc.html"
-      },
-      "official_url": "https://www.ebi.ac.uk/training/events/proteomics-bioinformatics-2027/",
-      "title": "Proteomics bioinformatics",
-      "title_zh": "蛋白质组学生物信息学",
-      "type": "training course",
-      "organizer": "EMBL-EBI Training",
-      "organizer_zh": "EMBL-EBI Training",
-      "location": "United Kingdom",
-      "location_zh": "英国",
-      "mode": "in-person",
-      "start_date": "2027-07-12",
-      "end_date": "2027-07-16",
-      "duration_days": 5,
-      "flexible_research_dates": false,
-      "application_deadline": "2027-03-14",
-      "application_status": "open",
-      "directory_tier": "funded-or-low-fee",
-      "financial_summary": "travel grant, fee waiver · amount not stated",
-      "fee": "",
-      "fee_eur": null,
-      "funding_available": true,
-      "funding_type": [
-        "travel grant",
-        "fee waiver"
-      ],
-      "funding_scope": "",
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "offered",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "offered",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "topics": [
-        "bioinformatics",
-        "data analysis",
-        "databases"
-      ],
-      "primary_topics": [
-        "bioinformatics"
-      ],
-      "secondary_topics": [
-        "data analysis",
-        "databases"
-      ],
-      "summary": "Proteomics bioinformatics | EMBL-EBI Training EMBL-EBI Training Live training Course at EMBL-EBI Proteomics bioinformatics Login Register John doe My learning My playlists My account Contact us Logout Course at EMBL-EBI Proteomics bioinformatics 2027 Course overview Programme How",
-      "summary_zh": "蛋白质组学生物信息学 | EMBL-EBI Training EMBL-EBI Training 在 EMBL-EBI 举办的线下培训课程 蛋白质组学生物信息学 登录 注册 John doe 我的学习 我的播放列表 我的账户 联系我们 退出 在 EMBL-EBI 举办的课程 蛋白质组学生物信息学 2027 课程概览 课程安排 如何",
-      "eligibility": "",
-      "eligibility_zh": "",
       "sessions": []
     },
     {
@@ -3134,86 +3065,6 @@
       "summary_zh": "生物物理学冬季学校 组织者：Vijay Balasubramaniam（University of Pennsylvania, Philadelphia, USA）、Sanjay Jain（University of Delhi and Santa Fe Institute）、Vijaykumar Krishnamurthy（ICTS-TIFR, Bengaluru, India）和 Mukund Thattai（NCBS, Bengaluru, India）DAT",
       "eligibility": "criteria: This winter School invites PhD students and postdoctoral researchers",
       "eligibility_zh": "标准：本次冬季学校面向博士生和博士后研究人员",
-      "sessions": []
-    },
-    {
-      "id": "opportunities/iahs-academy-2027-2df41880",
-      "edition_id": "edition:5b2622fab46bbe12",
-      "programme_id": "programme:a7de8577eaec8d69",
-      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/iahs-academy-fec0513d.html",
-      "programme_language_urls": {
-        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/iahs-academy-fec0513d.html",
-        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/iahs-academy-fec0513d.html",
-        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/iahs-academy-fec0513d.html"
-      },
-      "url": "https://lione12138.github.io/summer-school-radar/opportunities/iahs-academy-2027-2df41880.html",
-      "language_urls": {
-        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/iahs-academy-2027-2df41880.html",
-        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/iahs-academy-2027-2df41880.html",
-        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/iahs-academy-2027-2df41880.html"
-      },
-      "official_url": "https://iahs.info/News/news/iahs-academy-2027-closing-date/",
-      "title": "IAHS Academy 2027",
-      "title_zh": "IAHS Academy 2027",
-      "type": "short course",
-      "organizer": "IAHS",
-      "organizer_zh": "IAHS",
-      "location": "宁波东方理工大学 Eastern Institute of Technology, Ningbo (EIT)",
-      "location_zh": "宁波东方理工大学 Eastern Institute of Technology, Ningbo (EIT)",
-      "mode": "in-person",
-      "start_date": "2027-01-11",
-      "end_date": "2027-01-17",
-      "duration_days": 7,
-      "flexible_research_dates": false,
-      "application_deadline": "2026-09-30",
-      "application_status": "closed",
-      "directory_tier": "programme-library",
-      "financial_summary": "EUR 650 (general fee); EUR 350 for participants from Financially Disadvantaged Countries · SYSTA: accepted applicants who meet the award requirements may apply; not guaranteed.",
-      "fee": "EUR 650 (general fee); EUR 350 for participants from Financially Disadvantaged Countries",
-      "fee_eur": 650.0,
-      "funding_available": true,
-      "funding_type": [
-        "travel grant"
-      ],
-      "funding_scope": "SYSTA: accepted applicants who meet the award requirements may apply; not guaranteed.",
-      "financial_terms": {
-        "participation_fee": "EUR 650 (general fee); EUR 350 for participants from Financially Disadvantaged Countries",
-        "fee_eur": 650.0,
-        "fee_status": "stated",
-        "support_status": "conditional",
-        "support_scope": "SYSTA: accepted applicants who meet the award requirements may apply; not guaranteed.",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "paid",
-        "fee_options": [
-          {
-            "amount": 650.0,
-            "currency": "EUR",
-            "conditions": "(general fee)"
-          },
-          {
-            "amount": 350.0,
-            "currency": "EUR",
-            "conditions": "for participants from Financially Disadvantaged Countries"
-          }
-        ]
-      },
-      "topics": [
-        "hydrology",
-        "water resources",
-        "geoscience"
-      ],
-      "primary_topics": [
-        "hydrology",
-        "water resources",
-        "geoscience"
-      ],
-      "secondary_topics": [],
-      "summary": "Building on the success of the first IAHS Academy (Ningbo, January 2026), the second edition aims to further strengthen IAHS capacity-building activities by expanding the scientific offer, enlarging participation, and consolidating the Academy as a flagship global training initiative for early-career hydrologists.",
-      "summary_zh": "继首届IAHS Academy（宁波，2026年1月）成功举办后，第二届旨在进一步强化IAHS的能力建设活动，通过扩大科学内容、增加参与规模，并将该学院打造为面向早期职业水文学家的旗舰全球培训项目。",
-      "eligibility": "early-career hydrologists",
-      "eligibility_zh": "早期职业水文学家",
       "sessions": []
     },
     {

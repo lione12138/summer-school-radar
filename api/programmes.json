@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-18",
+  "generated": "2026-12-19",
   "programmes": [
     {
       "id": "programme:1e2301271be1d280",
@@ -976,6 +976,101 @@
         "psycholinguistics",
         "data analysis"
       ]
+    },
+    {
+      "id": "programme:a9319e675af3dddc",
+      "slug": "summer-student-programme-0c8867ad",
+      "title": "Summer Student Programme",
+      "title_zh": "暑期学生项目",
+      "organizer": "DESY Summer Student",
+      "organizer_zh": "DESY Summer Student",
+      "summary": "Summer Student Programme 2027 Deutsches Elektronen-Synchrotron DESY A Research Centre of the Helmholtz Association DESY Home Research News About DESY Career Contact Summer Student Summer Student Home About the Programme Conditions Activities Application Hamburg Zeuthen Code of co",
+      "summary_zh": "2027年暑期学生项目 Deutsches Elektronen-Synchrotron DESY 亥姆霍兹联合会研究中心 DESY 首页 研究 新闻 关于DESY 职业 联系 暑期学生 暑期学生首页 项目介绍 条件 活动 申请 汉堡 Zeuthen 行为准则",
+      "topics": [
+        "data analysis",
+        "physics",
+        "particle physics",
+        "engineering"
+      ],
+      "primary_topics": [
+        "data analysis",
+        "physics",
+        "particle physics",
+        "engineering"
+      ],
+      "editions": [
+        {
+          "id": "edition:1ab0dbd29254c88d",
+          "title": "Summer Student Programme 2027",
+          "title_zh": "2027年暑期学生项目",
+          "detail_path": "opportunities/summer-student-programme-2027-b23e7976.html",
+          "official_url": "https://summerstudents.desy.de/",
+          "location": "DESY sites in Hamburg and Zeuthen, Germany",
+          "location_zh": "德国汉堡和Zeuthen的DESY站点",
+          "start_date": "2027-07-20",
+          "end_date": "2027-09-09",
+          "deadline": "2027-01-31",
+          "deadline_status": "open",
+          "duration_days": 52,
+          "mode": "in-person",
+          "financial_summary": "Fee about EUR 28",
+          "financial_summary_zh": "费用约 EUR 28",
+          "funding_available": null,
+          "fee_eur": 28.5,
+          "topics": [
+            "data analysis",
+            "physics",
+            "particle physics",
+            "engineering"
+          ],
+          "primary_topics": [
+            "data analysis",
+            "physics",
+            "particle physics",
+            "engineering"
+          ],
+          "secondary_topics": [],
+          "summary": "Summer Student Programme 2027 Deutsches Elektronen-Synchrotron DESY A Research Centre of the Helmholtz Association DESY Home Research News About DESY Career Contact Summer Student Summer Student Home About the Programme Conditions Activities Application Hamburg Zeuthen Code of co",
+          "summary_zh": "2027年暑期学生项目 Deutsches Elektronen-Synchrotron DESY 亥姆霍兹联合会研究中心 DESY 首页 研究 新闻 关于DESY 职业 联系 暑期学生 暑期学生首页 项目介绍 条件 活动 申请 汉堡 Zeuthen 行为准则",
+          "sessions": []
+        }
+      ],
+      "edition_count": 1,
+      "latest_edition": {
+        "id": "edition:1ab0dbd29254c88d",
+        "title": "Summer Student Programme 2027",
+        "title_zh": "2027年暑期学生项目",
+        "detail_path": "opportunities/summer-student-programme-2027-b23e7976.html",
+        "official_url": "https://summerstudents.desy.de/",
+        "location": "DESY sites in Hamburg and Zeuthen, Germany",
+        "location_zh": "德国汉堡和Zeuthen的DESY站点",
+        "start_date": "2027-07-20",
+        "end_date": "2027-09-09",
+        "deadline": "2027-01-31",
+        "deadline_status": "open",
+        "duration_days": 52,
+        "mode": "in-person",
+        "financial_summary": "Fee about EUR 28",
+        "financial_summary_zh": "费用约 EUR 28",
+        "funding_available": null,
+        "fee_eur": 28.5,
+        "topics": [
+          "data analysis",
+          "physics",
+          "particle physics",
+          "engineering"
+        ],
+        "primary_topics": [
+          "data analysis",
+          "physics",
+          "particle physics",
+          "engineering"
+        ],
+        "secondary_topics": [],
+        "summary": "Summer Student Programme 2027 Deutsches Elektronen-Synchrotron DESY A Research Centre of the Helmholtz Association DESY Home Research News About DESY Career Contact Summer Student Summer Student Home About the Programme Conditions Activities Application Hamburg Zeuthen Code of co",
+        "summary_zh": "2027年暑期学生项目 Deutsches Elektronen-Synchrotron DESY 亥姆霍兹联合会研究中心 DESY 首页 研究 新闻 关于DESY 职业 联系 暑期学生 暑期学生首页 项目介绍 条件 活动 申请 汉堡 Zeuthen 行为准则",
+        "sessions": []
+      }
     },
     {
       "id": "viasm-iamp-probability-mathematical-physics",
