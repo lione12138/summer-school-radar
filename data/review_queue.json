@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-16",
+  "generated": "2026-12-19",
   "review_queue": [
     {
       "title": "8th Summer School on Theory, Mechanisms and Hierarchical Modelling of Climate Dynamics: Global Waves, Local Extremes",
@@ -59,12 +59,12 @@
         "validation_warnings": [
           "funding_context_weak"
         ],
-        "chinese_summary": "第八届气候动力学理论、机制与分层建模暑期学校，主题为全球波与局地极端事件，2027年7月12日至23日举办，无注册费，申请截止日期为2027年3月5日，并提供有限数量的资助名额。",
+        "chinese_summary": "第八届气候动力学理论、机制与分层建模暑期学校，主题为全球波动与局地极端事件，于2027年7月12日至23日举行。课程涵盖热带和温带波动、遥相关、极端事件及气候变化中的波动动力学，并包括分析工具实践培训和小组项目。申请截止日期为2027年3月5日，无注册费；有限数量的资助可用于支持入选参与者，优先考虑发展中国家的参与者。",
         "extracted_deadline": "2027-03-05",
         "extracted_fee": "There is no registration fee.",
         "extracted_funding": "A limited number of grants are available to support the attendance of selected participants, with priority given to participants from developing countries.",
         "evidence_fields": {
-          "deadline": "**DEADLINE: 05/03/2027** Organizers Simona Bordoni (University of Trento, Italy), Daniela Domeisen (University of Lausanne, Switzerland), Vera Melinda Galfi (VU Amsterdam, The Netherlands), Valerio Lembo (ISAC, Italy), Jacopo Riboldi (ETH Zurich, Switzerland), Local Organiser: Adria",
+          "deadline": "Poster **DEADLINE: 05/03/2027** Organizers Simona Bordoni (University of Trento, Italy), Daniela Domeisen (University of Lausanne, Switzerland), Vera Melinda Galfi (VU Amsterdam, The Netherlands), Valerio Lembo (ISAC, Italy), Jacopo Riboldi (ETH Zurich, Switzerland), Local Organiser",
           "fee": "There is no registration fee.",
           "funding": "Grants: A limited number of grants are available to support the attendance of selected participants, with priority given to participants from developing countries."
         }
@@ -124,7 +124,7 @@
     },
     {
       "title": "IAIFI Summer School",
-      "url": "https://iaifi.org/phd-summer-school.html",
+      "url": "https://iaifi.org/phd-summer-school",
       "organizer": "Discovery: IAIFI Summer School - NSF IAIFI",
       "source_layer": "discovery",
       "location": "global",
@@ -178,16 +178,17 @@
         "available": true,
         "validated_confidence": "low",
         "validation_warnings": [
-          "funding_context_weak"
+          "llm_chunk_truncated:6",
+          "conflicting_evidence"
         ],
-        "chinese_summary": "IAIFI暑期学校面向在物理与人工智能交叉领域工作的博士生和早期职业研究人员，申请截止日期为2027年2月8日，无注册费，IAIFI承担暑期学校费用（含每日午餐）并在出勤条件下报销宿舍住宿费用，但不提供差旅费用支持。",
+        "chinese_summary": "IAIFI 暑期学校面向从事物理与人工智能交叉研究的博士生和早期职业研究人员，申请截止日期为 2027 年 2 月 8 日。暑期学校不收取注册费，学生需自行承担差旅费用；IAIFI 将在出勤条件下报销宿舍住宿费用。课程包括基础讲座、实践性编程教程和黑客松项目。",
         "extracted_deadline": "2027-02-08",
-        "extracted_fee": "No registration fee; IAIFI covers the cost of the Summer School including lunch each day; dorm accommodation costs reimbursed by IAIFI contingent upon attendance; students expected to cover travel costs and no support available for travel costs; optional stay for the IAIFI Summer Workshop at own expense",
-        "extracted_funding": "Dorm accommodation costs reimbursed by IAIFI contingent upon attendance; no support available for travel costs; students expected to cover travel costs; optional Workshop stay at own expense",
+        "extracted_fee": "There is no registration fee for the Summer School. Students are expected to cover the cost of travel. Costs of dorm accommodations will be reimbursed by IAIFI, contingent upon attendance. Students who wish to stay for the IAIFI Summer Workshop may book the same rooms through the weekend and the Workshop at their own expense.",
+        "extracted_funding": "Costs of dorm accommodations will be reimbursed by IAIFI, contingent upon attendance. The page also asks whether funding is available to support attendance, but the evidence does not state an award amount or other funding conditions.",
         "evidence_fields": {
           "deadline": "Apply Apply by February 8, 2027 Costs There is no registration fee for the Summer School.",
-          "fee": "Apply Apply by February 8, 2027 Costs There is no registration fee for the Summer School. | There is no registration fee for the Summer School. | Students for the Summer School are expected to cover the cost of travel. | Costs of dorm accommodations will be reimbursed by IAIFI, contingent upon attendance. | IAIFI is covering the cost of the Summer School, including lunch each day. | There is no support available for travel costs. | Students who wish to stay for the IAIFI Summer Workshop will be ",
-          "funding": "Costs of dorm accommodations will be reimbursed by IAIFI, contingent upon attendance. | There is no support available for travel costs. | Students for the Summer School are expected to cover the cost of travel. | Students who wish to stay for the IAIFI Summer Workshop will be able to book the same rooms through the weekend and the Workshop if they choose (at their own expense)."
+          "fee": "Apply Apply by February 8, 2027 Costs There is no registration fee for the Summer School. | Students for the Summer School are expected to cover the cost of travel. | There is no registration fee for the Summer School. | Students who wish to stay for the IAIFI Summer Workshop will be able to book the same rooms through the weekend and the Workshop if they choose (at their own expense). | Costs of dorm accommodations will be reimbursed by IAIFI, contingent upon attendance.",
+          "funding": "Is there funding available to support my attendance at the Summer School? | Costs of dorm accommodations will be reimbursed by IAIFI, contingent upon attendance."
         }
       }
     },
@@ -302,7 +303,7 @@
       "benefit_facts": [],
       "topic_evidence": {
         "data analysis": "tical work on detectors or other experimental equipment, physics data analysis, software development, theory, and scientific computing. More details on the available activities c",
-        "physics": "apply online. Each summer DESY offers undergraduate students in physics or related disciplines (such as scientific computing and engineering) the opportunity to obtain fir",
+        "physics": "______________ Each summer DESY offers undergraduate students in physics or related disciplines (such as scientific computing and engineering) the opportunity to obtain fir",
         "particle physics": "s fields pursued at DESY: Photon science Accelerators Elementary particle physics Astroparticle physics Selected candidates will join in the day-to-day work of research groups at th",
         "engineering": "physics or related disciplines (such as scientific computing and engineering) the opportunity to obtain first-hand research experience at a large international laboratory. Stud"
       },
@@ -317,13 +318,13 @@
         "available": true,
         "validated_confidence": "low",
         "validation_warnings": [],
-        "chinese_summary": "DESY 2027年暑期学生项目，面向物理及相关学科（如科学计算和工程）的本科生，提供在汉堡或蔡特恩（柏林附近）大型国际实验室的科研实践机会。项目为期7.5周（2027年7月20日至9月9日），学生参与研究组日常工作，方向包括光子科学、加速器、基本粒子物理和天体粒子物理。申请截止日期为2027年1月31日。学生可获得每天28.50欧元的薪酬、至少部分差旅费报销以及项目期间免费住宿。",
+        "chinese_summary": "DESY 2027年暑期学生项目面向物理学及相关学科（如科学计算和工程）的本科生，提供在汉堡或蔡滕研究组参与日常科研的机会，研究领域包括光子科学、加速器、基本粒子物理和天体粒子物理。项目为期7.5周，时间为2027年7月20日至9月9日，每周工作39小时（含项目工作和讲座）。申请截止日期为2027年1月31日。学生可获得每天28.50欧元的薪酬、至少部分差旅费报销，以及项目期间免费住宿。",
         "extracted_deadline": "2027-01-31",
-        "extracted_fee": "",
-        "extracted_funding": "Students receive a salary of 28.50 Euro per day and at least partial reimbursement of travel costs; DESY Hostel accommodation is provided free-of-cost during the full programme period.",
+        "extracted_fee": "No participant fee is stated. Students receive a salary of 28.50 Euro per day, at least partial reimbursement of travel costs, and free DESY Hostel accommodation during the full programme period.",
+        "extracted_funding": "Students receive a salary of 28.50 Euro per day and at least partial reimbursement of travel costs; free DESY Hostel accommodation is provided during the full programme period.",
         "evidence_fields": {
           "deadline": "Application deadline: 31 January 2027.",
-          "fee": "",
+          "fee": "The students will receive a salary of 28,50 Euro per day and at least partial reimbursement of travel costs. | They will get DESY Hostel accommodation provided free-of-cost during the full programme period.",
           "funding": "The students will receive a salary of 28,50 Euro per day and at least partial reimbursement of travel costs. | They will get DESY Hostel accommodation provided free-of-cost during the full programme period."
         }
       }
@@ -377,61 +378,6 @@
         "fee": "",
         "funding": "",
         "mode": "venue for presenters to share emerging science, innovat"
-      },
-      "ai_advisory": {
-        "available": false
-      }
-    },
-    {
-      "title": "Join us at IBRO 2027 World Congress",
-      "url": "https://ibro.org/",
-      "organizer": "IBRO",
-      "source_layer": "2",
-      "location": "global",
-      "dates": {
-        "start": "2027-09-13",
-        "end": "2027-09-16",
-        "duration_days": 4
-      },
-      "deadline": "2027-04-15",
-      "deadline_status": "open",
-      "financial_access_status": "unresolved",
-      "fee": "",
-      "fee_eur": null,
-      "topics": [
-        "neuroscience",
-        "psychology"
-      ],
-      "needs_review": [
-        "in-person status is uncertain",
-        "funding is not explicit and fee is uncertain"
-      ],
-      "confidence": 0.5,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.5,
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "unknown",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "benefit_facts": [],
-      "topic_evidence": {
-        "neuroscience": "Home - IBRO Grants & Training Browse our neuroscience-focused funding & training opportunities: benefit from IBRO’s support for career development and kn",
-        "psychology": "nce, Laboratory of Brain and Cognitive Development, Institute of Psychology, University of Lausanne, Lemanic Neuroscience Doctoral School… Read more Read more in our recent ne"
-      },
-      "evidence": {
-        "deadline": "Deadline: 15 April 2027 (other dates listed: 2027-01-15)",
-        "duration": "13 Sep 2027 - 16 Sep 2027",
-        "fee": "",
-        "funding": "",
-        "mode": ""
       },
       "ai_advisory": {
         "available": false
@@ -826,77 +772,72 @@
       }
     },
     {
-      "title": "Perimeter Undergraduate Summer School",
-      "url": "https://perimeterinstitute.ca/training/undergraduate-summer-programs/undergraduate-summer-school",
-      "organizer": "Perimeter Institute",
+      "title": "Ongoing events",
+      "url": "https://www.ictp.it/",
+      "organizer": "EGU Training Schools",
       "source_layer": "1",
-      "location": "Waterloo, Ontario, Canada",
+      "location": "Europe",
       "dates": {
-        "start": "2027-06-14",
-        "end": "2027-06-25",
-        "duration_days": 12
+        "start": null,
+        "end": null,
+        "duration_days": null
       },
-      "deadline": null,
-      "deadline_status": "uncertain",
-      "financial_access_status": "funded",
-      "fee": "Free summer school",
-      "fee_eur": 0.0,
+      "deadline": "2027-04-30",
+      "deadline_status": "open",
+      "financial_access_status": "unresolved",
+      "fee": "",
+      "fee_eur": null,
       "topics": [
-        "physics"
+        "climate",
+        "AI",
+        "artificial intelligence",
+        "physics",
+        "cosmology",
+        "condensed matter",
+        "statistical physics",
+        "mathematics",
+        "design"
       ],
       "needs_review": [
-        "application deadline is uncertain",
-        "in-person status is uncertain"
+        "duration is uncertain",
+        "funding is not explicit and fee is uncertain"
       ],
-      "confidence": 0.25,
+      "confidence": 0.5,
       "confidence_kind": "heuristic_not_calibrated_probability",
       "field_completeness": 0.5,
       "financial_terms": {
-        "participation_fee": "Free summer school",
-        "fee_eur": 0.0,
-        "fee_status": "stated",
-        "support_status": "offered",
-        "support_scope": "Travel support, accommodation and meals for successful applicants.",
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "unknown",
+        "support_scope": "",
         "accommodation": "unknown",
         "meals": "unknown",
-        "travel_support": "offered",
-        "cost_status": "free",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
         "fee_options": []
       },
-      "benefit_facts": [
-        {
-          "benefit": "travel",
-          "status": "covered",
-          "evidence": "Travel support",
-          "source_url": "https://perimeterinstitute.ca/undergraduate-summer-programs"
-        }
-      ],
+      "benefit_facts": [],
       "topic_evidence": {
-        "physics": "pants will learn about cutting-edge topics in modern theoretical physics through courses and other special events such as presentations from researchers and panel discussio"
+        "climate": "damental interactions and the theory of neutrino oscillations to climate modeling. More recently, cross disciplinary research is paving the way for advances in quantum tech",
+        "AI": "Barbier to investigate the learning mechanisms behind generative AI Mathematics Quantitative Life Sciences home About ICTP DISCOVER ICTP is a unique institution that e",
+        "artificial intelligence": "earch is paving the way for advances in quantum technologies and artificial intelligence. High Energy, Cosmology and Astroparticle Physics Condensed Matter and Statistical Physics Mathemat",
+        "physics": "uth Ongoing events seminars 08 Dec 2026 02 Mar 2027 Earth System Physics ESP Seminar - Tuesdays 11:00 CET Hybrid seminars 04 Dec 2026 26 Feb 2027 Earth System Physics Curre",
+        "cosmology": "Doubles Its Impact Matching challenge has been met High Energy, Cosmology and Astroparticle Physics Condensed Matter and Statistical Physics Mathematics Earth System Physics",
+        "condensed matter": "ge has been met High Energy, Cosmology and Astroparticle Physics Condensed Matter and Statistical Physics Mathematics Earth System Physics Quantitative Life Sciences Science, Techno",
+        "statistical physics": "Energy, Cosmology and Astroparticle Physics Condensed Matter and Statistical Physics Mathematics Earth System Physics Quantitative Life Sciences Science, Technology and Innovation “All",
+        "mathematics": "d Astroparticle Physics Condensed Matter and Statistical Physics Mathematics Earth System Physics Quantitative Life Sciences Science, Technology and Innovation “Alla Ricerca” S",
+        "design": "10 Jan 2027 Event Joint IAEA–ICTP Advanced School on Integrated Design, Materials and Fuel… school 12 Apr 2027 16 Apr 2027 15 Jan 2027 Event Condensed Matter and Statisti"
       },
       "evidence": {
-        "deadline": "",
-        "duration": "June 14-25, 2027",
-        "fee": "There is no fee for the summer school.",
-        "funding": "Travel support, accommodation, and food are provided for successful applicants.",
-        "mode": ""
+        "deadline": "deadline: 30 April 2027",
+        "duration": "",
+        "fee": "",
+        "funding": "",
+        "mode": "Hybrid seminars 04 Dec 2026 26 Feb 2027 Earth System Phy"
       },
       "ai_advisory": {
-        "available": true,
-        "validated_confidence": "low",
-        "validation_warnings": [
-          "location_context_weak",
-          "eligibility_context_weak"
-        ],
-        "chinese_summary": "Perimeter Institute 将于2027年6月14日至25日举办为期两周的本科生暑期学校，内容包括现代理论物理前沿课程、研究人员报告、小组讨论及小组协作解题等活动。申请现已开放，截止日期为2027年1月17日。",
-        "extracted_deadline": "2027-01-17",
-        "extracted_fee": "",
-        "extracted_funding": "",
-        "evidence_fields": {
-          "deadline": "the structure of quantum entanglement in many-body systems Perimeter Circle - Alumni Listings Perimeter Circle - Stay Connected Perimeter Circle Awards Perimeter Circle Awards Academic Leadership Excellence Award Industry Trailblazer Award Pathfinder Award Nominate Perimeter Circle Award Event Perimeter Circle: Alumni Stories Applications are now OPEN Deadline: Jan 17, 2027 Apply today!",
-          "fee": "",
-          "funding": ""
-        }
+        "available": false
       }
     },
     {
@@ -953,6 +894,63 @@
         "fee": "",
         "funding": "Become a sponsor Help build the AI community Fund scholarships, programmes and open learning for Africa's AI community.",
         "mode": ""
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
+      "title": "Water Conflict, Cooperation and Diplomacy",
+      "url": "https://www.un-ihe.org/short-courses",
+      "organizer": "IHE Delft",
+      "source_layer": "1",
+      "location": "Delft, Netherlands",
+      "dates": {
+        "start": "2027-11-01",
+        "end": "2027-11-05",
+        "duration_days": 5
+      },
+      "deadline": null,
+      "deadline_status": "uncertain",
+      "financial_access_status": "self-funded",
+      "fee": "EUR 1885 excl. VAT",
+      "fee_eur": 1885.0,
+      "topics": [
+        "engineering"
+      ],
+      "needs_review": [
+        "application deadline is uncertain",
+        "fee exceeds EUR 400 without explicit funding"
+      ],
+      "confidence": 0.75,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.75,
+      "financial_terms": {
+        "participation_fee": "EUR 1885 excl. VAT",
+        "fee_eur": 1885.0,
+        "fee_status": "stated",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "paid",
+        "fee_options": [
+          {
+            "amount": 1885.0,
+            "currency": "EUR",
+            "conditions": "excl. VAT"
+          }
+        ]
+      },
+      "benefit_facts": [],
+      "topic_evidence": {},
+      "evidence": {
+        "deadline": "",
+        "duration": "IHE Delft course catalogue API: 2027-11-01 to 2027-11-05",
+        "fee": "",
+        "funding": "",
+        "mode": "IHE Delft delivery method: FTF"
       },
       "ai_advisory": {
         "available": false
@@ -1020,12 +1018,12 @@
         "validation_warnings": [
           "location_context_weak"
         ],
-        "chinese_summary": "博尔德凝聚态物质与材料物理暑期学校面向凝聚态物理、材料科学及相关领域的 advanced graduate students 和 postdocs，提供前沿专家培训。2027 年学校申请已开放，截止日期为 2027-01-15。学校由美国国家科学基金会支持，科罗拉多大学提供额外资助；缩短参会时间不提供差旅支持，美国境外大学的学生需自行承担机票。",
+        "chinese_summary": "博尔德凝聚态物质与材料物理暑期学校面向凝聚态物理、材料科学及相关领域的高年级研究生和博士后，提供前沿专业培训。2027年学校的电子申请已开放，申请截止日期为2027年1月15日；学校每年7月在科罗拉多州博尔德的CU物理系举行。",
         "extracted_deadline": "2027-01-15",
         "extracted_fee": "",
-        "extracted_funding": "The School is supported by the National Science Foundation, with additional funding provided by the University of Colorado. There will be no travel support for shorter attendance. The terms of the NSF grant require that students at universities outside the United States need to supply their own airfare.",
+        "extracted_funding": "The School is supported by the National Science Foundation, with additional funding provided by the University of Colorado. There will be no travel support for shorter attendance. Under the terms of the NSF grant, students at universities outside the United States must supply their own airfare.",
         "evidence_fields": {
-          "deadline": "Deadline: January 15, 2027 All students are strongly urged to plan on staying for the duration of the School. | Deadline: January 15, 2027 All students are s",
+          "deadline": "Deadline: January 15, 2027 All students are strongly urged to plan on staying for the duration of the School. | Deadline: January 15, 2027 A",
           "fee": "",
           "funding": "There will be no travel support for shorter attendance. | Please also note that the terms of our NSF grant require that students at universities outside the United States need to supply their own airfare. | The School is supported by the National Science Foundation, with additional funding provided by the University of Colorado, and meets annually during July at CU Physics Department, Boulder, Colorado."
         }
@@ -1652,6 +1650,61 @@
       }
     },
     {
+      "title": "Previous Summer School",
+      "url": "https://www.cs.cityu.edu.hk/~gtsc/",
+      "organizer": "Discovery: Summer School on Game Theory and Social Choice",
+      "source_layer": "discovery",
+      "location": "global",
+      "dates": {
+        "start": null,
+        "end": null,
+        "duration_days": null
+      },
+      "deadline": null,
+      "deadline_status": "uncertain",
+      "financial_access_status": "low-fee",
+      "fee": "no registration fee",
+      "fee_eur": 0.0,
+      "topics": [
+        "mathematics",
+        "economics"
+      ],
+      "needs_review": [
+        "application deadline is uncertain",
+        "duration is uncertain"
+      ],
+      "confidence": 0.5,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.5,
+      "financial_terms": {
+        "participation_fee": "no registration fee",
+        "fee_eur": 0.0,
+        "fee_status": "stated",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "free",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {
+        "mathematics": "er school are students within computer science, or students with mathematics or economics background interested in game theory and social choice. Keynote Speaker List: Xiaotie",
+        "economics": "tudents within computer science, or students with mathematics or economics background interested in game theory and social choice. Keynote Speaker List: Xiaotie Deng , Peking"
+      },
+      "evidence": {
+        "deadline": "",
+        "duration": "",
+        "fee": "no registration fee",
+        "funding": "",
+        "mode": "onsite sessions are hosted and sponsored by School of Ma"
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
       "title": "Eastern European Machine Learning Summer School",
       "url": "https://www.eeml.eu/",
       "organizer": "EEML",
@@ -1907,6 +1960,63 @@
       }
     },
     {
+      "title": "Methods for infectious disease modelling using genomics",
+      "url": "https://www.ebi.ac.uk/training/events/methods-infectious-disease-modelling-using-genomics-2027/",
+      "organizer": "EMBL-EBI Training",
+      "source_layer": "1",
+      "location": "United Kingdom",
+      "dates": {
+        "start": "2027-10-11",
+        "end": "2027-10-15",
+        "duration_days": 5
+      },
+      "deadline": null,
+      "deadline_status": "uncertain",
+      "financial_access_status": "unresolved",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [
+        "bioinformatics",
+        "public health",
+        "biostatistics"
+      ],
+      "needs_review": [
+        "application deadline is uncertain",
+        "funding is not explicit and fee is uncertain"
+      ],
+      "confidence": 0.5,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.5,
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {
+        "bioinformatics": "st Applications open 30 March 2027 11 – 15 October 2027 European Bioinformatics Institute United Kingdom £975.00 (academia) / £1,275.00 (industry) Contact Charlotte Courtney Open",
+        "public health": "carry out this type of research in policy making, charities, or public health settings. Basic knowledge of R, the command line, and biostatistics will be essential. We recommend",
+        "biostatistics": "lic health settings. Basic knowledge of R, the command line, and biostatistics will be essential. We recommend following these or other similar free tutorials prior to the course"
+      },
+      "evidence": {
+        "deadline": "",
+        "duration": "11 – 15 October 2027",
+        "fee": "",
+        "funding": "",
+        "mode": "onsite or virtually. Please read our dedicated support p"
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
       "title": "Learning and Sampling Molecular Landscapes: AI Meets Statistical Mechanics",
       "url": "https://www.ipam.ucla.edu/programs/summer-schools/learning-and-sampling-molecular-landscapes/",
       "organizer": "IPAM",
@@ -2022,6 +2132,64 @@
       "evidence": {
         "deadline": "",
         "duration": "August 9 - 13, 2027",
+        "fee": "",
+        "funding": "",
+        "mode": ""
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
+      "title": "Earth Observation for Natural Hazards Training Course",
+      "url": "https://eo4society.esa.int/event/earth-observation-for-natural-hazards-training-course/",
+      "organizer": "eo science for society",
+      "source_layer": "1",
+      "location": "Europe",
+      "dates": {
+        "start": "2027-04-26",
+        "end": "2027-04-30",
+        "duration_days": 5
+      },
+      "deadline": null,
+      "deadline_status": "uncertain",
+      "financial_access_status": "unresolved",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [
+        "earth observation",
+        "natural hazards",
+        "artificial intelligence"
+      ],
+      "needs_review": [
+        "application deadline is uncertain",
+        "in-person status is uncertain",
+        "funding is not explicit and fee is uncertain"
+      ],
+      "confidence": 0.25,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.25,
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {
+        "earth observation": "Earth Observation for Natural Hazards Training Course Earth Observation for Natural Hazards Training Course - eo scie",
+        "natural hazards": "Earth Observation for Natural Hazards Training Course Earth Observation for Natural Hazards Training Course - eo science for society Eart",
+        "artificial intelligence": "nts will work with optical and SAR data, explore applications of Artificial Intelligence, and examine real-world cases involving floods, landslides, earthquakes as well as cascading hazard"
+      },
+      "evidence": {
+        "deadline": "",
+        "duration": "April 26, 2027 - April 29, 2027",
         "fee": "",
         "funding": "",
         "mode": ""
