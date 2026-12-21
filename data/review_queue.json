@@ -1,26 +1,27 @@
 {
-  "generated": "2026-12-19",
+  "generated": "2026-12-21",
   "review_queue": [
     {
-      "title": "8th Summer School on Theory, Mechanisms and Hierarchical Modelling of Climate Dynamics: Global Waves, Local Extremes",
-      "url": "https://indico.ictp.it/event/11444",
-      "organizer": "Indico - Conferences and Events",
-      "source_layer": "1",
-      "location": "Europe",
+      "title": "Strengthening AI in Africa",
+      "url": "https://deeplearningindaba.com/",
+      "organizer": "Deep Learning Indaba",
+      "source_layer": "2",
+      "location": "Africa",
       "dates": {
-        "start": "2027-07-12",
-        "end": "2027-07-23",
-        "duration_days": 12
+        "start": "2027-07-11",
+        "end": "2027-07-16",
+        "duration_days": 6
       },
-      "deadline": "2027-03-05",
+      "deadline": "2027-01-10",
       "deadline_status": "open",
-      "financial_access_status": "low-fee",
-      "fee": "no registration fee",
-      "fee_eur": 0.0,
+      "financial_access_status": "funded",
+      "fee": "",
+      "fee_eur": null,
       "topics": [
-        "climate",
-        "climate change",
-        "climate extremes"
+        "AI",
+        "artificial intelligence",
+        "machine learning",
+        "deep learning"
       ],
       "needs_review": [
         "in-person status is uncertain"
@@ -29,45 +30,33 @@
       "confidence_kind": "heuristic_not_calibrated_probability",
       "field_completeness": 0.75,
       "financial_terms": {
-        "participation_fee": "no registration fee",
-        "fee_eur": 0.0,
-        "fee_status": "stated",
-        "support_status": "unknown",
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "offered",
         "support_scope": "",
         "accommodation": "unknown",
         "meals": "unknown",
         "travel_support": "unknown",
-        "cost_status": "free",
+        "cost_status": "unknown",
         "fee_options": []
       },
       "benefit_facts": [],
       "topic_evidence": {
-        "climate": "ummer School on Theory, Mechanisms and Hierarchical Modelling of Climate Dynamics: Global Waves, Local Extremes | (smr 4370) (12-23 July 2027) Europe/Rome English Administr",
-        "climate change": "-tropics, yet key questions about their dynamics and response to climate change remain open. The school will introduce the fundamentals of atmospheric wave dynamics and explore th",
-        "climate extremes": "es and tropical waves play a central role in shaping weather and climate extremes in the tropics and extra-tropics, yet key questions about their dynamics and response to climate ch"
+        "AI": "Home - Deep Learning Indaba Strengthening AI in Africa A pan-African movement building Africa's AI community through the annual Indaba, IndabaX",
+        "artificial intelligence": "July Our mission To support and strengthen machine learning and artificial intelligence in Africa, so that Africans are not only observers and receivers of the ongoing advances in AI, but",
+        "machine learning": "Johannesburg 11 to 16 July Our mission To support and strengthen machine learning and artificial intelligence in Africa, so that Africans are not only observers and receivers of the",
+        "deep learning": "Home - Deep Learning Indaba Strengthening AI in Africa A pan-African movement building Africa's AI community through the"
       },
       "evidence": {
-        "deadline": "application Deadline: 5 March 2027",
-        "duration": "12-23 July 2027",
-        "fee": "no registration fee",
-        "funding": "",
+        "deadline": "Applications open until 10 January",
+        "duration": "11 to 16 July 2027",
+        "fee": "",
+        "funding": "Become a sponsor Help build the AI community Fund scholarships, programmes and open learning for Africa's AI community.",
         "mode": ""
       },
       "ai_advisory": {
-        "available": true,
-        "validated_confidence": "low",
-        "validation_warnings": [
-          "funding_context_weak"
-        ],
-        "chinese_summary": "第八届气候动力学理论、机制与分层建模暑期学校，主题为全球波动与局地极端事件，于2027年7月12日至23日举行。课程涵盖热带和温带波动、遥相关、极端事件及气候变化中的波动动力学，并包括分析工具实践培训和小组项目。申请截止日期为2027年3月5日，无注册费；有限数量的资助可用于支持入选参与者，优先考虑发展中国家的参与者。",
-        "extracted_deadline": "2027-03-05",
-        "extracted_fee": "There is no registration fee.",
-        "extracted_funding": "A limited number of grants are available to support the attendance of selected participants, with priority given to participants from developing countries.",
-        "evidence_fields": {
-          "deadline": "Poster **DEADLINE: 05/03/2027** Organizers Simona Bordoni (University of Trento, Italy), Daniela Domeisen (University of Lausanne, Switzerland), Vera Melinda Galfi (VU Amsterdam, The Netherlands), Valerio Lembo (ISAC, Italy), Jacopo Riboldi (ETH Zurich, Switzerland), Local Organiser",
-          "fee": "There is no registration fee.",
-          "funding": "Grants: A limited number of grants are available to support the attendance of selected participants, with priority given to participants from developing countries."
-        }
+        "available": false
       }
     },
     {
@@ -179,16 +168,18 @@
         "validated_confidence": "low",
         "validation_warnings": [
           "llm_chunk_truncated:6",
+          "llm_request_truncated:max_total_chars_per_llm_request",
+          "funding_context_weak",
           "conflicting_evidence"
         ],
-        "chinese_summary": "IAIFI 暑期学校面向从事物理与人工智能交叉研究的博士生和早期职业研究人员，申请截止日期为 2027 年 2 月 8 日。暑期学校不收取注册费，学生需自行承担差旅费用；IAIFI 将在出勤条件下报销宿舍住宿费用。课程包括基础讲座、实践性编程教程和黑客松项目。",
+        "chinese_summary": "IAIFI暑期学校面向从事物理与人工智能交叉研究的博士生和早期职业研究人员，申请截止日期为2027年2月8日。暑期学校不收取注册费，IAIFI承担包括每日午餐在内的费用；住宿费用在满足出勤条件后可报销，但差旅费用需自行承担且不提供差旅资助。",
         "extracted_deadline": "2027-02-08",
-        "extracted_fee": "There is no registration fee for the Summer School. Students are expected to cover the cost of travel. Costs of dorm accommodations will be reimbursed by IAIFI, contingent upon attendance. Students who wish to stay for the IAIFI Summer Workshop may book the same rooms through the weekend and the Workshop at their own expense.",
-        "extracted_funding": "Costs of dorm accommodations will be reimbursed by IAIFI, contingent upon attendance. The page also asks whether funding is available to support attendance, but the evidence does not state an award amount or other funding conditions.",
+        "extracted_fee": "There is no registration fee for the Summer School. IAIFI covers the cost of the Summer School, including lunch each day. Students are expected to cover travel costs; there is no support available for travel costs. Dorm accommodation costs will be reimbursed by IAIFI, contingent upon attendance. Students who wish to stay for the IAIFI Summer Workshop may book the same rooms through the weekend and the Workshop at their own expense.",
+        "extracted_funding": "IAIFI covers the cost of the Summer School, including lunch each day. Dorm accommodation costs will be reimbursed by IAIFI, contingent upon attendance. There is no support available for travel costs.",
         "evidence_fields": {
           "deadline": "Apply Apply by February 8, 2027 Costs There is no registration fee for the Summer School.",
-          "fee": "Apply Apply by February 8, 2027 Costs There is no registration fee for the Summer School. | Students for the Summer School are expected to cover the cost of travel. | There is no registration fee for the Summer School. | Students who wish to stay for the IAIFI Summer Workshop will be able to book the same rooms through the weekend and the Workshop if they choose (at their own expense). | Costs of dorm accommodations will be reimbursed by IAIFI, contingent upon attendance.",
-          "funding": "Is there funding available to support my attendance at the Summer School? | Costs of dorm accommodations will be reimbursed by IAIFI, contingent upon attendance."
+          "fee": "Apply Apply by February 8, 2027 Costs There is no registration fee for the Summer School. | Students for the Summer School are expected to cover the cost of travel. | There is no registration fee for the Summer School. | Students who wish to stay for the IAIFI Summer Workshop will be able to book the same rooms through the weekend and the Workshop if they choose (at their own expense). | Costs of dorm accommodations will be reimbursed by IAIFI, contingent upon attendance. | IAIFI is covering the",
+          "funding": "Costs of dorm accommodations will be reimbursed by IAIFI, contingent upon attendance. | IAIFI is covering the cost of the Summer School, including lunch each day. | There is no support available for travel costs."
         }
       }
     },
@@ -827,7 +818,7 @@
         "condensed matter": "ge has been met High Energy, Cosmology and Astroparticle Physics Condensed Matter and Statistical Physics Mathematics Earth System Physics Quantitative Life Sciences Science, Techno",
         "statistical physics": "Energy, Cosmology and Astroparticle Physics Condensed Matter and Statistical Physics Mathematics Earth System Physics Quantitative Life Sciences Science, Technology and Innovation “All",
         "mathematics": "d Astroparticle Physics Condensed Matter and Statistical Physics Mathematics Earth System Physics Quantitative Life Sciences Science, Technology and Innovation “Alla Ricerca” S",
-        "design": "10 Jan 2027 Event Joint IAEA–ICTP Advanced School on Integrated Design, Materials and Fuel… school 12 Apr 2027 16 Apr 2027 15 Jan 2027 Event Condensed Matter and Statisti"
+        "design": "15 Jan 2027 Event Joint IAEA–ICTP Advanced School on Integrated Design, Materials and Fuel… school 12 Apr 2027 16 Apr 2027 15 Jan 2027 Event Joint ICTP-IAEA International"
       },
       "evidence": {
         "deadline": "deadline: 30 April 2027",
@@ -841,62 +832,77 @@
       }
     },
     {
-      "title": "Strengthening AI in Africa",
-      "url": "https://deeplearningindaba.com/",
-      "organizer": "Deep Learning Indaba",
-      "source_layer": "2",
-      "location": "Africa",
+      "title": "Perimeter Undergraduate Summer School",
+      "url": "https://perimeterinstitute.ca/training/undergraduate-summer-programs/undergraduate-summer-school",
+      "organizer": "Perimeter Institute",
+      "source_layer": "1",
+      "location": "Waterloo, Ontario, Canada",
       "dates": {
-        "start": "2027-07-11",
-        "end": "2027-07-16",
-        "duration_days": 6
+        "start": "2027-06-14",
+        "end": "2027-06-25",
+        "duration_days": 12
       },
       "deadline": null,
       "deadline_status": "uncertain",
       "financial_access_status": "funded",
-      "fee": "",
-      "fee_eur": null,
+      "fee": "Free summer school",
+      "fee_eur": 0.0,
       "topics": [
-        "AI",
-        "artificial intelligence",
-        "machine learning",
-        "deep learning"
+        "physics"
       ],
       "needs_review": [
         "application deadline is uncertain",
         "in-person status is uncertain"
       ],
-      "confidence": 0.5,
+      "confidence": 0.25,
       "confidence_kind": "heuristic_not_calibrated_probability",
       "field_completeness": 0.5,
       "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
+        "participation_fee": "Free summer school",
+        "fee_eur": 0.0,
+        "fee_status": "stated",
         "support_status": "offered",
-        "support_scope": "",
+        "support_scope": "Travel support, accommodation and meals for successful applicants.",
         "accommodation": "unknown",
         "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "unknown",
+        "travel_support": "offered",
+        "cost_status": "free",
         "fee_options": []
       },
-      "benefit_facts": [],
+      "benefit_facts": [
+        {
+          "benefit": "travel",
+          "status": "covered",
+          "evidence": "Travel support",
+          "source_url": "https://perimeterinstitute.ca/undergraduate-summer-programs"
+        }
+      ],
       "topic_evidence": {
-        "AI": "Home - Deep Learning Indaba Strengthening AI in Africa A pan-African movement building Africa's AI community through the annual Indaba, IndabaX",
-        "artificial intelligence": "July Our mission To support and strengthen machine learning and artificial intelligence in Africa, so that Africans are not only observers and receivers of the ongoing advances in AI, but",
-        "machine learning": "Johannesburg 11 to 16 July Our mission To support and strengthen machine learning and artificial intelligence in Africa, so that Africans are not only observers and receivers of the",
-        "deep learning": "Home - Deep Learning Indaba Strengthening AI in Africa A pan-African movement building Africa's AI community through the"
+        "physics": "pants will learn about cutting-edge topics in modern theoretical physics through courses and other special events such as presentations from researchers and panel discussio"
       },
       "evidence": {
         "deadline": "",
-        "duration": "11 to 16 July 2027",
-        "fee": "",
-        "funding": "Become a sponsor Help build the AI community Fund scholarships, programmes and open learning for Africa's AI community.",
+        "duration": "June 14-25, 2027",
+        "fee": "There is no fee for the summer school.",
+        "funding": "Travel support, accommodation, and food are provided for successful applicants.",
         "mode": ""
       },
       "ai_advisory": {
-        "available": false
+        "available": true,
+        "validated_confidence": "low",
+        "validation_warnings": [
+          "location_context_weak",
+          "eligibility_context_weak"
+        ],
+        "chinese_summary": "Perimeter Institute 将于2027年6月14日至25日举办为期两周的本科生暑期学校，面向本科生，内容包括现代理论物理前沿课程、研究人员报告、小组讨论、协作解题及其他主动学习活动。申请现已开放，截止日期为2027年1月17日。",
+        "extracted_deadline": "2027-01-17",
+        "extracted_fee": "",
+        "extracted_funding": "",
+        "evidence_fields": {
+          "deadline": "ticle physics William Witczak-Krempa: untangling the structure of quantum entanglement in many-body systems Perimeter Circle - Alumni Listings Perimeter Circle - Stay Connected Perimeter Circle Awards Perimeter Circle Awards Academic Leadership Excellence Award Industry Trailblazer Award Pathfinder Award Nominate Perimeter Circle Award Event Perimeter Circle: Alumni Stories Applications are now OPEN Deadline: Jan 17, 2027 Apply today!",
+          "fee": "",
+          "funding": ""
+        }
       }
     },
     {
@@ -1954,63 +1960,6 @@
         "fee": "",
         "funding": "",
         "mode": ""
-      },
-      "ai_advisory": {
-        "available": false
-      }
-    },
-    {
-      "title": "Methods for infectious disease modelling using genomics",
-      "url": "https://www.ebi.ac.uk/training/events/methods-infectious-disease-modelling-using-genomics-2027/",
-      "organizer": "EMBL-EBI Training",
-      "source_layer": "1",
-      "location": "United Kingdom",
-      "dates": {
-        "start": "2027-10-11",
-        "end": "2027-10-15",
-        "duration_days": 5
-      },
-      "deadline": null,
-      "deadline_status": "uncertain",
-      "financial_access_status": "unresolved",
-      "fee": "",
-      "fee_eur": null,
-      "topics": [
-        "bioinformatics",
-        "public health",
-        "biostatistics"
-      ],
-      "needs_review": [
-        "application deadline is uncertain",
-        "funding is not explicit and fee is uncertain"
-      ],
-      "confidence": 0.5,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.5,
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "unknown",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "benefit_facts": [],
-      "topic_evidence": {
-        "bioinformatics": "st Applications open 30 March 2027 11 – 15 October 2027 European Bioinformatics Institute United Kingdom £975.00 (academia) / £1,275.00 (industry) Contact Charlotte Courtney Open",
-        "public health": "carry out this type of research in policy making, charities, or public health settings. Basic knowledge of R, the command line, and biostatistics will be essential. We recommend",
-        "biostatistics": "lic health settings. Basic knowledge of R, the command line, and biostatistics will be essential. We recommend following these or other similar free tutorials prior to the course"
-      },
-      "evidence": {
-        "deadline": "",
-        "duration": "11 – 15 October 2027",
-        "fee": "",
-        "funding": "",
-        "mode": "onsite or virtually. Please read our dedicated support p"
       },
       "ai_advisory": {
         "available": false

@@ -481,6 +481,10 @@
       "detail_path": "opportunities/winter-school-on-federalism-and-governance-6159aa2e.html"
     },
     {
+      "id": "edition:5c42e9896c0ae30f",
+      "detail_path": "opportunities/inscri%C3%A7%C3%B5es-f5554a7b.html"
+    },
+    {
       "id": "edition:5d845c36180347f3",
       "detail_path": "opportunities/parp2027-decoding-adp-ribosylation-mechanisms-networks-and-disease-edeeb01c.html"
     },
@@ -567,6 +571,10 @@
     {
       "id": "edition:6f5e46dc8d60ebeb",
       "detail_path": "opportunities/international-arbitration-training-course-59bdec3c.html"
+    },
+    {
+      "id": "edition:71783f1c83838f35",
+      "detail_path": "opportunities/imaging-based-spatial-omics-0fabf33d.html"
     },
     {
       "id": "edition:719b47f6a91b306d",
@@ -663,6 +671,10 @@
     {
       "id": "edition:83534eb3c3bed0a8",
       "detail_path": "opportunities/call-for-proposals-28dc09a5.html"
+    },
+    {
+      "id": "edition:8506501a21783896",
+      "detail_path": "opportunities/xiii-lisbon-summer-school-for-the-study-of-culture-90df167b.html"
     },
     {
       "id": "edition:855c32f97e0d40e9",
@@ -875,6 +887,10 @@
     {
       "id": "edition:a40faead31d24d91",
       "detail_path": "opportunities/climate-change-ai-summer-school-2023-7cdbf6c1.html"
+    },
+    {
+      "id": "edition:a52a8817440560ea",
+      "detail_path": "opportunities/2027-dance-exchange-creative-aging-winter-institute-2245c2b1.html"
     },
     {
       "id": "edition:a674bed9ede56e34",
@@ -1571,7 +1587,7 @@
   "_canonical": "https://lione12138.github.io/summer-school-radar/",
   "_canary": "SSR-CANON-7q3v9x2k8m4w",
   "schema_version": 2,
-  "generated": "2026-12-19",
+  "generated": "2026-12-21",
   "opportunities": [
     {
       "title": "HZDR Summer Student Program 2027",
@@ -1655,7 +1671,7 @@
       "duration_evidence": "Every summer, for eight weeks between July and September, the HZDR welcomes international students to join our research teams.",
       "fee_evidence": "",
       "mode_evidence": "",
-      "extraction_confidence": 0.5,
+      "extraction_confidence": 0.65,
       "title_zh": "HZDR 2027年暑期学生项目",
       "organizer_zh": "Helmholtz-Zentrum Dresden-Rossendorf (HZDR)",
       "organizer_zh_curated": false,
@@ -2049,6 +2065,88 @@
       "is_new": false
     },
     {
+      "title": "Perimeter Undergraduate Summer School",
+      "type": "summer school",
+      "organizer": "Perimeter Institute",
+      "source_layer": "1",
+      "region_priority": "supplementary",
+      "location": "Waterloo, Ontario, Canada",
+      "mode": "in-person",
+      "start_date": "2027-06-14",
+      "end_date": "2027-06-25",
+      "duration_days": 12,
+      "deadline": "2027-01-17",
+      "deadline_status": "open",
+      "funding_available": true,
+      "funding_type": [
+        "travel support",
+        "accommodation",
+        "meals"
+      ],
+      "funding_evidence": "Travel support, accommodation, and food are provided for successful applicants.",
+      "topic_keywords": [
+        "physics"
+      ],
+      "eligibility": "",
+      "target_level": "uncertain",
+      "fee": "Free summer school",
+      "fee_eur": 0.0,
+      "application_link": "https://academicjobsonline.org/ajo/jobs/33186",
+      "source_url": "https://perimeterinstitute.ca/training/undergraduate-summer-programs/undergraduate-summer-school",
+      "summary": "Perimeter Institute's two-week undergraduate school covers modern theoretical physics through short courses, independent study and collaborative problem solving.",
+      "recommendation_reason": "funding evidence: travel support, accommodation, meals; deadline appears open; 12 days; trusted source layer 1",
+      "risk_points": "Funding may be competitive or partial. Fee noted: Free summer school.",
+      "sessions": [],
+      "application_opens": null,
+      "opening_evidence": "",
+      "flexible_research_dates": false,
+      "identity_key": "",
+      "discovery_verified": false,
+      "programme_key": "programme:74280eccf50ca905",
+      "evidence_sources": {
+        "fee": "https://perimeterinstitute.ca/undergraduate-summer-programs",
+        "fee_evidence": "https://perimeterinstitute.ca/undergraduate-summer-programs",
+        "funding_evidence": "https://perimeterinstitute.ca/undergraduate-summer-programs"
+      },
+      "source_conflicts": [],
+      "funding_scope": "Travel support, accommodation and meals for successful applicants.",
+      "financial_access_status": "funded",
+      "failed_hard_conditions": [],
+      "failed_recommendation_conditions": [],
+      "score": 72.0,
+      "score_explanation": [
+        "funding evidence: travel support, accommodation, meals",
+        "deadline appears open",
+        "12 days",
+        "trusted source layer 1",
+        "in-person",
+        "topics: physics"
+      ],
+      "first_seen": "2026-09-23",
+      "deadline_evidence": "ticle physics William Witczak-Krempa: untangling the structure of quantum entanglement in many-body systems Perimeter Circle - Alumni Listings Perimeter Circle - Stay Connected Perimeter Circle Awards Perimeter Circle Awards Academic Leadership Excellence Award Industry Trailblazer Award Pathfinder Award Nominate Perimeter Circle Award Event Perimeter Circle: Alumni Stories Applications are now OPEN Deadline: Jan 17, 2027 Apply today!",
+      "duration_evidence": "Perimeter Institute will host a two-week undergraduate school from June 14-25, 2027 . Perimeter Institute will host a two-week undergraduate school from June 14-25, 2027 .",
+      "fee_evidence": "There is no fee for the summer school.",
+      "mode_evidence": "Perimeter Institute will host a two-week undergraduate school from June 14-25, 2027 .",
+      "extraction_confidence": 0.35,
+      "title_zh": "Perimeter Institute 本科生暑期学校",
+      "organizer_zh": "Perimeter Institute",
+      "organizer_zh_curated": true,
+      "location_zh": "加拿大安大略省滑铁卢",
+      "summary_zh": "Perimeter Institute 在加拿大滑铁卢举办为期两周的本科生暑期学校。参与者通过短课、自主学习和小组解题接触现代理论物理课题。",
+      "eligibility_zh": "",
+      "recommendation_reason_zh": "资助证据：差旅支持、住宿、餐食；截止日期似乎开放；12天；可信来源第1层",
+      "risk_points_zh": "资助可能具有竞争性或仅部分覆盖。注明费用：免费暑期学校。",
+      "primary_topics": [
+        "physics"
+      ],
+      "secondary_topics": [],
+      "topic_evidence": {
+        "physics": "pants will learn about cutting-edge topics in modern theoretical physics through courses and other special events such as presentations from researchers and panel discussio"
+      },
+      "detail_sections": [],
+      "is_new": false
+    },
+    {
       "title": "AI for Water Systems",
       "type": "short course",
       "organizer": "IHE Delft",
@@ -2273,6 +2371,90 @@
       "primary_topics": [],
       "secondary_topics": [],
       "topic_evidence": {},
+      "detail_sections": [],
+      "is_new": false
+    },
+    {
+      "title": "Proteomics bioinformatics",
+      "type": "training course",
+      "organizer": "EMBL-EBI Training",
+      "source_layer": "1",
+      "region_priority": "unclassified",
+      "location": "United Kingdom",
+      "mode": "in-person",
+      "start_date": "2027-07-12",
+      "end_date": "2027-07-16",
+      "duration_days": 5,
+      "deadline": "2027-03-14",
+      "deadline_status": "open",
+      "funding_available": true,
+      "funding_type": [
+        "travel grant",
+        "fee waiver"
+      ],
+      "funding_evidence": "For full details, please refer to our dedicated support page for information on available fee waivers, travel grants, and financial assistance.",
+      "topic_keywords": [
+        "bioinformatics",
+        "data analysis",
+        "databases"
+      ],
+      "eligibility": "",
+      "target_level": "uncertain",
+      "fee": "",
+      "fee_eur": null,
+      "application_link": "https://www.ebi.ac.uk/training/events/proteomics-bioinformatics-2027/",
+      "source_url": "https://www.ebi.ac.uk/training/events/proteomics-bioinformatics-2027/",
+      "summary": "Proteomics bioinformatics | EMBL-EBI Training EMBL-EBI Training Live training Course at EMBL-EBI Proteomics bioinformatics Login Register John doe My learning My playlists My account Contact us Logout Course at EMBL-EBI Proteomics bioinformatics 2027 Course overview Programme How",
+      "recommendation_reason": "funding evidence: travel grant, fee waiver; deadline appears open; 5 days; trusted source layer 1",
+      "risk_points": "No major rule-based risk detected.",
+      "sessions": [],
+      "application_opens": null,
+      "opening_evidence": "",
+      "flexible_research_dates": false,
+      "identity_key": "",
+      "discovery_verified": false,
+      "programme_key": "",
+      "evidence_sources": {},
+      "source_conflicts": [],
+      "funding_scope": "",
+      "financial_access_status": "funded",
+      "failed_hard_conditions": [],
+      "failed_recommendation_conditions": [],
+      "score": 65.0,
+      "score_explanation": [
+        "funding evidence: travel grant, fee waiver",
+        "deadline appears open",
+        "5 days",
+        "trusted source layer 1",
+        "in-person",
+        "topics: bioinformatics, data analysis, databases"
+      ],
+      "first_seen": "2026-12-04",
+      "deadline_evidence": "Applications close 14 March 2027",
+      "duration_evidence": "12 – 16 July 2027",
+      "fee_evidence": "",
+      "mode_evidence": "Course at EMBL-EBI Proteomics bioinformatics Login Register John",
+      "extraction_confidence": 1.0,
+      "title_zh": "蛋白质组学生物信息学",
+      "organizer_zh": "EMBL-EBI Training",
+      "organizer_zh_curated": false,
+      "location_zh": "英国",
+      "summary_zh": "蛋白质组学生物信息学 | EMBL-EBI Training EMBL-EBI Training 在 EMBL-EBI 举办的线下培训课程 蛋白质组学生物信息学 登录 注册 John doe 我的学习 我的播放列表 我的账户 联系我们 退出 在 EMBL-EBI 举办的课程 蛋白质组学生物信息学 2027 课程概览 课程安排 如何",
+      "eligibility_zh": "",
+      "recommendation_reason_zh": "资助证据：差旅补助、费用减免；截止日期似乎仍开放；5天；可信来源第1层",
+      "risk_points_zh": "未发现重大基于规则的风险。",
+      "primary_topics": [
+        "bioinformatics"
+      ],
+      "secondary_topics": [
+        "data analysis",
+        "databases"
+      ],
+      "topic_evidence": {
+        "data analysis": "tical continued Lieven Clement 11:30 – 12:30 Scalable proteomics data analysis Yasset Perez-Riverol 12:30 – 13:30 Lunch break 13:30 – 15:30 ProteoGenomics – talk and practical Jy",
+        "databases": "tive approaches, proteomics data repositories, the use of public databases for protein analysis, annotation of subsequent protein lists, and incorporation of information from",
+        "bioinformatics": "Proteomics bioinformatics | EMBL-EBI Training Course at EMBL-EBI Proteomics bioinformatics 2027 Course overview Programme How"
+      },
       "detail_sections": [],
       "is_new": false
     },
@@ -2656,81 +2838,6 @@
         "neuroscience": "y Statistical physics of graphs and networks with application to neuroscience Nicolas Macris EPFL, Lausanne, Switzerland Recent developments on exact solutions of gradient flows",
         "economics": "2027. Many complex systems in physics, biology, engineering and economics are characterised by a large number of interacting degrees of freedom, giving rise to a non-trivial"
       },
-      "detail_sections": [],
-      "is_new": false
-    },
-    {
-      "title": "Imaging-based spatial-omics",
-      "type": "practical course",
-      "organizer": "EMBL Practical Courses",
-      "source_layer": "1",
-      "region_priority": "priority",
-      "location": "TBC Introduction to Material (15 minutes)",
-      "mode": "in-person",
-      "start_date": "2027-08-29",
-      "end_date": "2027-09-03",
-      "duration_days": 6,
-      "deadline": "2027-05-23",
-      "deadline_status": "closed",
-      "funding_available": true,
-      "funding_type": [
-        "travel grant",
-        "fee waiver",
-        "financial support"
-      ],
-      "funding_evidence": "Your place in the meeting is only confirmed by paying the registration fee, which is mandatory even when receiving a fee waiver.",
-      "topic_keywords": [],
-      "eligibility": "PhD students, postdocs and staff",
-      "target_level": "PhD, postdoc",
-      "fee": "",
-      "fee_eur": null,
-      "application_link": "https://www.embl.org/about/info/course-and-conference-office/events/iso27-01/",
-      "source_url": "https://www.embl.org/about/info/course-and-conference-office/events/iso27-01/",
-      "summary": "Imaging-based spatial-omics – Course and Conference Office European Molecular Biology Laboratory Home Directory Search Edit EMBO Practical Course Imaging-based spatial-omics Overview Speakers Preliminary programme Practical information Sponsors Media kit Overview Course overview",
-      "recommendation_reason": "funding evidence: travel grant, fee waiver, financial support; 6 days; priority region; trusted source layer 1",
-      "risk_points": "application deadline has passed",
-      "sessions": [],
-      "application_opens": null,
-      "opening_evidence": "",
-      "flexible_research_dates": false,
-      "identity_key": "",
-      "discovery_verified": false,
-      "programme_key": "",
-      "evidence_sources": {},
-      "source_conflicts": [],
-      "funding_scope": "registration fee covered",
-      "financial_access_status": "funded",
-      "failed_hard_conditions": [
-        "application deadline has passed"
-      ],
-      "failed_recommendation_conditions": [],
-      "score": 63.0,
-      "score_explanation": [
-        "funding evidence: travel grant, fee waiver, financial support",
-        "6 days",
-        "priority region",
-        "trusted source layer 1",
-        "in-person",
-        "target level: PhD, postdoc",
-        "near-match only: application deadline has passed"
-      ],
-      "first_seen": "2026-11-20",
-      "deadline_evidence": "Deadline(s): Application: 23 May 2027",
-      "duration_evidence": "29 Aug - 3 Sep 2027",
-      "fee_evidence": "",
-      "mode_evidence": "On-site information Here you will find useful information",
-      "extraction_confidence": 1.0,
-      "title_zh": "基于成像的空间组学",
-      "organizer_zh": "EMBL Practical Courses",
-      "organizer_zh_curated": false,
-      "location_zh": "待定 材料介绍（15分钟）",
-      "summary_zh": "基于成像的空间组学——课程与会议办公室 European Molecular Biology Laboratory 主页 目录 搜索 编辑 EMBO Practical Course 基于成像的空间组学 概览 讲者 初步日程 实用信息 赞助商 媒体资料包 概览 课程概览",
-      "eligibility_zh": "博士生、博士后及工作人员",
-      "recommendation_reason_zh": "资助证据：差旅补助、费用减免、财务支持；6天；优先地区；可信来源层级1",
-      "risk_points_zh": "申请截止日期已过",
-      "primary_topics": [],
-      "secondary_topics": [],
-      "topic_evidence": {},
       "detail_sections": [],
       "is_new": false
     },
@@ -5081,90 +5188,6 @@
       "is_new": false
     },
     {
-      "title": "8th Summer School on Theory, Mechanisms and Hierarchical Modelling of Climate Dynamics: Global Waves, Local Extremes",
-      "type": "summer school",
-      "organizer": "Indico - Conferences and Events",
-      "source_layer": "1",
-      "region_priority": "priority",
-      "location": "Europe",
-      "mode": "uncertain",
-      "start_date": "2027-07-12",
-      "end_date": "2027-07-23",
-      "duration_days": 12,
-      "deadline": "2027-03-05",
-      "deadline_status": "open",
-      "funding_available": null,
-      "funding_type": [],
-      "funding_evidence": "",
-      "topic_keywords": [
-        "climate",
-        "climate change",
-        "climate extremes"
-      ],
-      "eligibility": "",
-      "target_level": "uncertain",
-      "fee": "no registration fee",
-      "fee_eur": 0.0,
-      "application_link": "https://indico.ictp.it/event/11444",
-      "source_url": "https://indico.ictp.it/event/11444",
-      "summary": "8th Summer School on Theory, Mechanisms and Hierarchical Modelling of Climate Dynamics: Global Waves, Local Extremes | (smr 4370) (12-23 July 2027) Scientific Calendar Event GO TO SCIENTIFIC CALENDAR Europe/Rome English Administration Search Search in Conferences: Overview Scient",
-      "recommendation_reason": "low fee: approximately EUR 0; deadline appears open; 12 days; priority region",
-      "risk_points": "in-person status is uncertain",
-      "sessions": [],
-      "application_opens": null,
-      "opening_evidence": "",
-      "flexible_research_dates": false,
-      "identity_key": "",
-      "discovery_verified": false,
-      "programme_key": "",
-      "evidence_sources": {},
-      "source_conflicts": [],
-      "funding_scope": "",
-      "financial_access_status": "low-fee",
-      "failed_hard_conditions": [
-        "in-person status is uncertain"
-      ],
-      "failed_recommendation_conditions": [],
-      "score": 53.0,
-      "score_explanation": [
-        "low fee: approximately EUR 0",
-        "deadline appears open",
-        "12 days",
-        "priority region",
-        "trusted source layer 1",
-        "topics: climate, climate change, climate extremes",
-        "near-match only: in-person status is uncertain"
-      ],
-      "first_seen": "2026-11-06",
-      "deadline_evidence": "application Deadline: 5 March 2027",
-      "duration_evidence": "8th Summer School on Theory, Mechanisms and Hierarchical Modelling of Climate Dynamics: Global Waves, Local Extremes | (smr 4370) (12-23 July 2027) Scientific Calendar Event GO TO SCIENTIFIC CALENDAR Europe/Rome English Administration Search Search in Conferences: Overview Scientific Programme Programme Contribution List Author List Apply here Secretariat: smr4370@ictp.it Home 8th Summer School on Theory, Mechanisms and Hierarchical Modelling of 8th Summer School on Theory, Mechanisms and Hierarchical Modelling of Climate Dynamics: Global Waves, Local Extremes | (smr 4370) (12-23 July 2027) Scientific Calendar Event GO TO SCIENTIFIC CALENDAR Europe/Rome English Administration Search Search in Conferences: Overview Scientific Programme Programme Contribution List Author List Apply here Secretariat: smr4370@ictp.it Home 8th Summer School on Theory, Mechanisms and Hierarchical Modelling of",
-      "fee_evidence": "no registration fee",
-      "mode_evidence": "",
-      "extraction_confidence": 0.75,
-      "title_zh": "第八届气候动力学理论、机制与分层建模暑期学校：全球波与局地极端事件",
-      "organizer_zh": "Indico - Conferences and Events",
-      "organizer_zh_curated": false,
-      "location_zh": "欧洲",
-      "summary_zh": "第八届气候动力学理论、机制与分层建模暑期学校：全球波与局地极端事件 | (smr 4370)（2027年7月12日至23日）科学日历活动 前往科学日历 欧洲/罗马 英语 行政 搜索 在会议中搜索：概览 科学",
-      "eligibility_zh": "",
-      "recommendation_reason_zh": "费用低：约0欧元；截止日期似乎仍开放；为期12天；优先地区",
-      "risk_points_zh": "是否为线下形式尚不确定",
-      "primary_topics": [
-        "climate"
-      ],
-      "secondary_topics": [
-        "climate change",
-        "climate extremes"
-      ],
-      "topic_evidence": {
-        "climate": "ummer School on Theory, Mechanisms and Hierarchical Modelling of Climate Dynamics: Global Waves, Local Extremes | (smr 4370) (12-23 July 2027) Europe/Rome English Administr",
-        "climate change": "-tropics, yet key questions about their dynamics and response to climate change remain open. The school will introduce the fundamentals of atmospheric wave dynamics and explore th",
-        "climate extremes": "es and tropical waves play a central role in shaping weather and climate extremes in the tropics and extra-tropics, yet key questions about their dynamics and response to climate ch"
-      },
-      "detail_sections": [],
-      "is_new": false
-    },
-    {
       "title": "Physical virology: from form to function",
       "type": "advanced course",
       "organizer": "FEBS Advanced Courses",
@@ -5526,6 +5549,94 @@
       "primary_topics": [],
       "secondary_topics": [],
       "topic_evidence": {},
+      "detail_sections": [],
+      "is_new": false
+    },
+    {
+      "title": "Strengthening AI in Africa",
+      "type": "advanced course",
+      "organizer": "Deep Learning Indaba",
+      "source_layer": "2",
+      "region_priority": "supplementary",
+      "location": "Africa",
+      "mode": "uncertain",
+      "start_date": "2027-07-11",
+      "end_date": "2027-07-16",
+      "duration_days": 6,
+      "deadline": "2027-01-10",
+      "deadline_status": "open",
+      "funding_available": true,
+      "funding_type": [
+        "scholarship"
+      ],
+      "funding_evidence": "Become a sponsor Help build the AI community Fund scholarships, programmes and open learning for Africa's AI community.",
+      "topic_keywords": [
+        "AI",
+        "artificial intelligence",
+        "machine learning",
+        "deep learning"
+      ],
+      "eligibility": "PhD student Our sponsors and partners Thank you to the organisations who have supported us over many years",
+      "target_level": "PhD",
+      "fee": "",
+      "fee_eur": null,
+      "application_link": "https://deeplearningindaba.com/",
+      "source_url": "https://deeplearningindaba.com/",
+      "summary": "Home - Deep Learning Indaba Home Annual Indaba Deep Learning Indaba 2027, South Africa 2026 · Lagos 2025 · Kigali 2024 · Dakar 2023 · Accra 2022 · Tunis 2019 · Nairobi 2018 · Stellenbosch 2017 · Johannesburg Programmes IndabaX Mentorship Ideathon Awards Posters Sauti Yetu Blog Ab",
+      "recommendation_reason": "funding evidence: scholarship; deadline appears open; 6 days; target level: PhD",
+      "risk_points": "in-person status is uncertain",
+      "sessions": [],
+      "application_opens": null,
+      "opening_evidence": "",
+      "flexible_research_dates": false,
+      "identity_key": "",
+      "discovery_verified": false,
+      "programme_key": "",
+      "evidence_sources": {},
+      "source_conflicts": [],
+      "funding_scope": "",
+      "financial_access_status": "funded",
+      "failed_hard_conditions": [
+        "in-person status is uncertain"
+      ],
+      "failed_recommendation_conditions": [],
+      "score": 51.0,
+      "score_explanation": [
+        "funding evidence: scholarship",
+        "deadline appears open",
+        "6 days",
+        "target level: PhD",
+        "topics: AI, artificial intelligence, machine learning, deep learning",
+        "near-match only: in-person status is uncertain"
+      ],
+      "first_seen": "2026-06-12",
+      "deadline_evidence": "Applications open until 10 January",
+      "duration_evidence": "11 to 16 July 2027",
+      "fee_evidence": "",
+      "mode_evidence": "",
+      "extraction_confidence": 0.75,
+      "title_zh": "加强非洲人工智能",
+      "organizer_zh": "Deep Learning Indaba",
+      "organizer_zh_curated": false,
+      "location_zh": "非洲",
+      "summary_zh": "首页 - Deep Learning Indaba 首页 年度 Indaba Deep Learning Indaba 2027，南非 2026 · Lagos 2025 · Kigali 2024 · Dakar 2023 · Accra 2022 · Tunis 2019 · Nairobi 2018 · Stellenbosch 2017 · Johannesburg 项目 IndabaX 导师计划 Ideathon 奖项 海报 Sauti Yetu 博客 Ab",
+      "eligibility_zh": "博士生 我们的赞助商和合作伙伴 感谢多年来支持我们的组织",
+      "recommendation_reason_zh": "资助证据：奖学金；截止日期似乎仍开放；6天；目标层次：博士",
+      "risk_points_zh": "线下形式尚不确定",
+      "primary_topics": [
+        "AI"
+      ],
+      "secondary_topics": [
+        "artificial intelligence",
+        "machine learning",
+        "deep learning"
+      ],
+      "topic_evidence": {
+        "AI": "Home - Deep Learning Indaba Strengthening AI in Africa A pan-African movement building Africa's AI community through the annual Indaba, IndabaX",
+        "artificial intelligence": "July Our mission To support and strengthen machine learning and artificial intelligence in Africa, so that Africans are not only observers and receivers of the ongoing advances in AI, but",
+        "machine learning": "Johannesburg 11 to 16 July Our mission To support and strengthen machine learning and artificial intelligence in Africa, so that Africans are not only observers and receivers of the",
+        "deep learning": "Home - Deep Learning Indaba Strengthening AI in Africa A pan-African movement building Africa's AI community through the"
+      },
       "detail_sections": [],
       "is_new": false
     },
@@ -7544,7 +7655,7 @@
         "condensed matter": "ge has been met High Energy, Cosmology and Astroparticle Physics Condensed Matter and Statistical Physics Mathematics Earth System Physics Quantitative Life Sciences Science, Techno",
         "statistical physics": "Energy, Cosmology and Astroparticle Physics Condensed Matter and Statistical Physics Mathematics Earth System Physics Quantitative Life Sciences Science, Technology and Innovation “All",
         "mathematics": "d Astroparticle Physics Condensed Matter and Statistical Physics Mathematics Earth System Physics Quantitative Life Sciences Science, Technology and Innovation “Alla Ricerca” S",
-        "design": "10 Jan 2027 Event Joint IAEA–ICTP Advanced School on Integrated Design, Materials and Fuel… school 12 Apr 2027 16 Apr 2027 15 Jan 2027 Event Condensed Matter and Statisti"
+        "design": "15 Jan 2027 Event Joint IAEA–ICTP Advanced School on Integrated Design, Materials and Fuel… school 12 Apr 2027 16 Apr 2027 15 Jan 2027 Event Joint ICTP-IAEA International"
       },
       "detail_sections": [],
       "is_new": false
@@ -8794,94 +8905,6 @@
       "primary_topics": [],
       "secondary_topics": [],
       "topic_evidence": {},
-      "detail_sections": [],
-      "is_new": false
-    },
-    {
-      "title": "Strengthening AI in Africa",
-      "type": "advanced course",
-      "organizer": "Deep Learning Indaba",
-      "source_layer": "2",
-      "region_priority": "supplementary",
-      "location": "Africa",
-      "mode": "uncertain",
-      "start_date": "2027-07-11",
-      "end_date": "2027-07-16",
-      "duration_days": 6,
-      "deadline": null,
-      "deadline_status": "uncertain",
-      "funding_available": true,
-      "funding_type": [
-        "scholarship"
-      ],
-      "funding_evidence": "Become a sponsor Help build the AI community Fund scholarships, programmes and open learning for Africa's AI community.",
-      "topic_keywords": [
-        "AI",
-        "artificial intelligence",
-        "machine learning",
-        "deep learning"
-      ],
-      "eligibility": "PhD student Our sponsors and partners Thank you to the organisations who have supported us over many years",
-      "target_level": "PhD",
-      "fee": "",
-      "fee_eur": null,
-      "application_link": "https://deeplearningindaba.com/",
-      "source_url": "https://deeplearningindaba.com/",
-      "summary": "Home - Deep Learning Indaba Home Annual Indaba Deep Learning Indaba 2027, South Africa 2026 · Lagos 2025 · Kigali 2024 · Dakar 2023 · Accra 2022 · Tunis 2019 · Nairobi 2018 · Stellenbosch 2017 · Johannesburg Programmes IndabaX Mentorship Ideathon Awards Posters Sauti Yetu Blog Ab",
-      "recommendation_reason": "funding evidence: scholarship; 6 days; target level: PhD; topics: AI, artificial intelligence, machine learning, deep learning",
-      "risk_points": "application deadline is uncertain; in-person status is uncertain",
-      "sessions": [],
-      "application_opens": null,
-      "opening_evidence": "",
-      "flexible_research_dates": false,
-      "identity_key": "",
-      "discovery_verified": false,
-      "programme_key": "",
-      "evidence_sources": {},
-      "source_conflicts": [],
-      "funding_scope": "",
-      "financial_access_status": "funded",
-      "failed_hard_conditions": [
-        "application deadline is uncertain",
-        "in-person status is uncertain"
-      ],
-      "failed_recommendation_conditions": [],
-      "score": 32.0,
-      "score_explanation": [
-        "funding evidence: scholarship",
-        "6 days",
-        "target level: PhD",
-        "topics: AI, artificial intelligence, machine learning, deep learning",
-        "near-match only: application deadline is uncertain; in-person status is uncertain"
-      ],
-      "first_seen": "2026-06-12",
-      "deadline_evidence": "",
-      "duration_evidence": "11 to 16 July 2027",
-      "fee_evidence": "",
-      "mode_evidence": "",
-      "extraction_confidence": 0.5,
-      "title_zh": "加强非洲人工智能",
-      "organizer_zh": "Deep Learning Indaba",
-      "organizer_zh_curated": false,
-      "location_zh": "非洲",
-      "summary_zh": "首页 - Deep Learning Indaba 首页 年度 Indaba Deep Learning Indaba 2027，南非 2026 · 拉各斯 2025 · 基加利 2024 · 达喀尔 2023 · 阿克拉 2022 · 突尼斯 2019 · 内罗毕 2018 · 斯泰伦博斯 2017 · 约翰内斯堡 项目 IndabaX 导师计划 Ideathon 奖项 海报 Sauti Yetu 博客 Ab",
-      "eligibility_zh": "博士生 我们的赞助商和合作伙伴 感谢多年来支持我们的组织",
-      "recommendation_reason_zh": "资助证据：奖学金；6天；目标层次：博士；主题：AI、人工智能、机器学习、深度学习",
-      "risk_points_zh": "申请截止日期不确定；线下状态不确定",
-      "primary_topics": [
-        "AI"
-      ],
-      "secondary_topics": [
-        "artificial intelligence",
-        "machine learning",
-        "deep learning"
-      ],
-      "topic_evidence": {
-        "AI": "Home - Deep Learning Indaba Strengthening AI in Africa A pan-African movement building Africa's AI community through the annual Indaba, IndabaX",
-        "artificial intelligence": "July Our mission To support and strengthen machine learning and artificial intelligence in Africa, so that Africans are not only observers and receivers of the ongoing advances in AI, but",
-        "machine learning": "Johannesburg 11 to 16 July Our mission To support and strengthen machine learning and artificial intelligence in Africa, so that Africans are not only observers and receivers of the",
-        "deep learning": "Home - Deep Learning Indaba Strengthening AI in Africa A pan-African movement building Africa's AI community through the"
-      },
       "detail_sections": [],
       "is_new": false
     },
@@ -10325,7 +10348,7 @@
       "source_url": "https://www.icts.res.in/program/wsbp",
       "summary": "Winter School on Biological Physics ORGANIZERS Vijay Balasubramaniam (University of Pennsylvania, Philadelphia, USA) , Sanjay Jain (University of Delhi and Santa Fe Institute) , Vijaykumar Krishnamurthy (ICTS-TIFR, Bengaluru, India) and Mukund Thattai (NCBS, Bengaluru, India) DAT",
       "recommendation_reason": "12 days; trusted source layer 1; in-person; target level: PhD, postdoc",
-      "risk_points": "application deadline has passed; funding is not explicit and fee is uncertain",
+      "risk_points": "programme has already started; funding is not explicit and fee is uncertain",
       "sessions": [],
       "application_opens": null,
       "opening_evidence": "",
@@ -10338,7 +10361,7 @@
       "funding_scope": "There may be limited travel support for participants from India.",
       "financial_access_status": "unresolved",
       "failed_hard_conditions": [
-        "application deadline has passed"
+        "programme has already started"
       ],
       "failed_recommendation_conditions": [
         "funding is not explicit and fee is uncertain"
@@ -10350,7 +10373,7 @@
         "in-person",
         "target level: PhD, postdoc",
         "topics: physics, astrophysics, cosmology, condensed matter",
-        "near-match only: application deadline has passed; funding is not explicit and fee is uncertain"
+        "near-match only: programme has already started; funding is not explicit and fee is uncertain"
       ],
       "first_seen": "2026-09-23",
       "deadline_evidence": "APPLICATION DEADLINE 31 August 2026",
@@ -10358,14 +10381,14 @@
       "fee_evidence": "",
       "mode_evidence": "VENUE Ramanujan Lecture Hall, ICTS Bengaluru Biological",
       "extraction_confidence": 1.0,
-      "title_zh": "生物物理学冬季学校",
+      "title_zh": "生物物理冬季学校",
       "organizer_zh": "International Centre for Theoretical Sciences (ICTS-TIFR)",
       "organizer_zh_curated": false,
       "location_zh": "Ramanujan Lecture Hall, ICTS Bengaluru",
-      "summary_zh": "生物物理学冬季学校 组织者：Vijay Balasubramaniam（University of Pennsylvania, Philadelphia, USA）、Sanjay Jain（University of Delhi and Santa Fe Institute）、Vijaykumar Krishnamurthy（ICTS-TIFR, Bengaluru, India）和 Mukund Thattai（NCBS, Bengaluru, India）DAT",
-      "eligibility_zh": "标准：本次冬季学校面向博士生和博士后研究人员",
-      "recommendation_reason_zh": "为期12天；可信来源第1层；线下；目标人群：博士生、博士后",
-      "risk_points_zh": "申请截止日期已过；资助情况不明确，费用不确定",
+      "summary_zh": "生物物理冬季学校 组织者：Vijay Balasubramaniam（University of Pennsylvania, Philadelphia, USA）、Sanjay Jain（University of Delhi and Santa Fe Institute）、Vijaykumar Krishnamurthy（ICTS-TIFR, Bengaluru, India）和 Mukund Thattai（NCBS, Bengaluru, India） DAT",
+      "eligibility_zh": "条件：本次冬季学校面向博士生和博士后研究人员",
+      "recommendation_reason_zh": "为期12天；可信来源层级1；线下；目标层级：博士、博士后",
+      "risk_points_zh": "项目已经开始；资助情况未明确，费用不确定",
       "primary_topics": [
         "physics"
       ],
@@ -12309,7 +12332,7 @@
         "climate": "ummer School on Theory, Mechanisms and Hierarchical Modelling of Climate Dynamics: Global Waves, Local Extremes | (smr 4370) ICTP Giambiagi Lecture Hall (AGH) and Kastler L",
         "climate change": "7 27 Aug 2027 Application Closed school smr4363 Summer School in Climate Change and Infectious Diseases Modelling | (smr 4363) Medellin - Colombia Earth System Physics smr4363 Aug",
         "geophysics": "kshop on Open Hardware and Open Science in Engineering and Hydro-Geophysics: Technical Standards for Global Citizen Science | (smr 4394) ICTP Giambiagi Lecture Hall (AGH) Scie",
-        "AI": "36 Joint ICTP-IAEA School on Detector Signal Processing and Edge AI for Nuclear Instrumentation | (smr 4336) San Carlos de Bariloche - Argentina smr4336 cmsp 13 Jan 20",
+        "AI": "36 Joint ICTP-IAEA School on Detector Signal Processing and Edge AI for Nuclear Instrumentation | (smr 4336) San Carlos de Bariloche - Argentina smr4336 January 2027 J",
         "artificial intelligence": "un 2027 30 Mar 2027 workshop smr4364 Joint IAEA-ICTP Workshop on Artificial Intelligence and Machine Learning in Advancing Nuclear Engineering and Technology: from Theory to Practice | (sm",
         "machine learning": "ic activity smr4360 Youth in High-Dimensions: Recent Progress in Machine Learning, High-Dimensional Statistics and Inference | (smr 4360) ICTP Budinich Lecture Hall (LB) Quantitativ",
         "data science": "3 Aug 2027 Application Closed school smr4376 CODATA-RDA Research Data Science Summer School and Advanced Workshops | (smr 4376) ICTP Giambiagi Lecture Hall (AGH) smr4376 esp 26",
@@ -12329,7 +12352,7 @@
         "design": "Joint ICTP-MSA-COMSTECH-SESAME School on AI-Driven Biomaterials Design: from Characterization to Additive Manufacturing - Bringing Lab to Market | (smr 4343) Allan - Jord",
         "neuroscience": "r4404 Junior Scientists Workshop: Recent advances in Theoretical Neuroscience | (smr 4404) ICTP Euler Lecture Hall (LB) Quantitative Life Sciences smr4404 July 2027 July 14 esp",
         "theoretical neuroscience": "workshop smr4404 Junior Scientists Workshop: Recent advances in Theoretical Neuroscience | (smr 4404) ICTP Euler Lecture Hall (LB) Quantitative Life Sciences smr4404 July 2027 July 14 esp",
-        "archaeology": "00 07 Jun 2027 Hosted Activity Northern Adriatic Palaeolandscape Archaeology Workshop | (smr H743) Physical Organizers June 2027 June 14 qls 14 Jun 2027 17 Jun 2027 Application"
+        "archaeology": "00 07 Jun 2027 Hosted Activity Northern Adriatic Palaeolandscape Archaeology Workshop | (smr H743) Physical Organizers cmsp 07 Jun 2027 18 Jun 2027 Application Closed school sm"
       },
       "detail_sections": [],
       "is_new": false
@@ -13387,89 +13410,6 @@
       "primary_topics": [],
       "secondary_topics": [],
       "topic_evidence": {},
-      "detail_sections": [],
-      "is_new": false
-    },
-    {
-      "title": "Methods for infectious disease modelling using genomics",
-      "type": "training course",
-      "organizer": "EMBL-EBI Training",
-      "source_layer": "1",
-      "region_priority": "unclassified",
-      "location": "United Kingdom",
-      "mode": "in-person",
-      "start_date": "2027-10-11",
-      "end_date": "2027-10-15",
-      "duration_days": 5,
-      "deadline": null,
-      "deadline_status": "uncertain",
-      "funding_available": null,
-      "funding_type": [],
-      "funding_evidence": "",
-      "topic_keywords": [
-        "bioinformatics",
-        "public health",
-        "biostatistics"
-      ],
-      "eligibility": "",
-      "target_level": "uncertain",
-      "fee": "",
-      "fee_eur": null,
-      "application_link": "https://www.ebi.ac.uk/training/events/methods-infectious-disease-modelling-using-genomics-2027/",
-      "source_url": "https://www.ebi.ac.uk/training/events/methods-infectious-disease-modelling-using-genomics-2027/",
-      "summary": "Methods for infectious disease modelling using genomics | EMBL-EBI Training EMBL-EBI Training Live training Course at EMBL-EBI Methods for infectious disease modelling using genomics Login Register John doe My learning My playlists My account Contact us Logout Course at EMBL-EBI",
-      "recommendation_reason": "5 days; trusted source layer 1; in-person; topics: bioinformatics, public health, biostatistics",
-      "risk_points": "application deadline is uncertain; funding is not explicit and fee is uncertain",
-      "sessions": [],
-      "application_opens": null,
-      "opening_evidence": "",
-      "flexible_research_dates": false,
-      "identity_key": "",
-      "discovery_verified": false,
-      "programme_key": "",
-      "evidence_sources": {},
-      "source_conflicts": [],
-      "funding_scope": "",
-      "financial_access_status": "unresolved",
-      "failed_hard_conditions": [
-        "application deadline is uncertain"
-      ],
-      "failed_recommendation_conditions": [
-        "funding is not explicit and fee is uncertain"
-      ],
-      "score": 13.0,
-      "score_explanation": [
-        "5 days",
-        "trusted source layer 1",
-        "in-person",
-        "topics: bioinformatics, public health, biostatistics",
-        "near-match only: application deadline is uncertain; funding is not explicit and fee is uncertain"
-      ],
-      "first_seen": "2026-11-25",
-      "deadline_evidence": "",
-      "duration_evidence": "11 – 15 October 2027",
-      "fee_evidence": "",
-      "mode_evidence": "onsite or virtually. Please read our dedicated support p",
-      "extraction_confidence": 0.5,
-      "title_zh": "使用基因组学进行传染病建模的方法",
-      "organizer_zh": "EMBL-EBI Training",
-      "organizer_zh_curated": false,
-      "location_zh": "英国",
-      "summary_zh": "使用基因组学进行传染病建模的方法 | EMBL-EBI Training EMBL-EBI Training 在 EMBL-EBI 举办的线下培训课程 使用基因组学进行传染病建模的方法 登录 注册 John doe 我的学习 我的播放列表 我的账户 联系我们 退出登录 在 EMBL-EBI 举办的课程",
-      "eligibility_zh": "",
-      "recommendation_reason_zh": "为期5天；可信来源第1层；线下进行；主题：生物信息学、公共卫生、生物统计学",
-      "risk_points_zh": "申请截止日期不确定；资助情况不明确，费用不确定",
-      "primary_topics": [
-        "bioinformatics",
-        "public health",
-        "biostatistics"
-      ],
-      "secondary_topics": [],
-      "topic_evidence": {
-        "bioinformatics": "st Applications open 30 March 2027 11 – 15 October 2027 European Bioinformatics Institute United Kingdom £975.00 (academia) / £1,275.00 (industry) Contact Charlotte Courtney Open",
-        "public health": "carry out this type of research in policy making, charities, or public health settings. Basic knowledge of R, the command line, and biostatistics will be essential. We recommend",
-        "biostatistics": "lic health settings. Basic knowledge of R, the command line, and biostatistics will be essential. We recommend following these or other similar free tutorials prior to the course"
-      },
       "detail_sections": [],
       "is_new": false
     },
@@ -14681,7 +14621,7 @@
         "artificial intelligence": "nts will work with optical and SAR data, explore applications of Artificial Intelligence, and examine real-world cases involving floods, landslides, earthquakes as well as cascading hazard"
       },
       "detail_sections": [],
-      "is_new": true
+      "is_new": false
     },
     {
       "title": "MiNaPOLL Winter School 2027 on New Frontiers in Micro- and Nanoplastic Pollution",
@@ -16359,7 +16299,7 @@
       "fee_eur": null,
       "application_link": "https://www.isprs.org/resources/templates/summer-school-application-form/",
       "source_url": "https://www.isprs.org/resources/templates/summer-school-application-form/",
-      "summary": "Summer School Application Form December 19, 2026 | Home | Sitemap | The ISPRS Foundation | 𝕏 Login Home Society Society Overview & Organization Overview Organization Historical Background Centenary Video Interorganis. Activities Objectives and Activities Officers Council Commissi",
+      "summary": "Summer School Application Form December 21, 2026 | Home | Sitemap | The ISPRS Foundation | 𝕏 Login Home Society Society Overview & Organization Overview Organization Historical Background Centenary Video Interorganis. Activities Objectives and Activities Officers Council Commissi",
       "recommendation_reason": "6 days; trusted source layer 1; topics: remote sensing, geospatial, AI, philosophy; near-match only: application deadline is uncertain; online-only; funding is not explicit and fee is uncertain",
       "risk_points": "application deadline is uncertain; online-only; funding is not explicit and fee is uncertain",
       "sessions": [],
@@ -16397,7 +16337,7 @@
       "organizer_zh": "ISPRS",
       "organizer_zh_curated": false,
       "location_zh": "全球",
-      "summary_zh": "暑期学校申请表 2026年12月19日 | 首页 | 网站地图 | The ISPRS Foundation | 𝕏 登录 首页 学会 学会概览与组织 概览 组织 历史背景 百年视频 组织间活动 目标与活动 官员 理事会 委员会",
+      "summary_zh": "暑期学校申请表 2026年12月21日 | 首页 | 网站地图 | The ISPRS Foundation | 𝕏 登录 首页 学会 学会概览与组织 概览 组织 历史背景 百年视频 组织间活动 目标与活动 官员 理事会 委员会",
       "eligibility_zh": "",
       "recommendation_reason_zh": "6天；可信来源层级1；主题：遥感、地理空间、AI、哲学；仅为近似匹配：申请截止日期不确定；仅线上；资助情况不明确，费用不确定",
       "risk_points_zh": "申请截止日期不确定；仅线上；资助情况不明确，费用不确定",
@@ -16444,7 +16384,7 @@
       "fee_eur": null,
       "application_link": "https://www.isprs.org/society/awards/torlegard.aspx",
       "source_url": "https://www.isprs.org/society/awards/torlegard.aspx",
-      "summary": "ISPRS WEC Kennert Torlegård Travel Grant December 19, 2026 | Home | Sitemap | The ISPRS Foundation | 𝕏 Login Home Society Society Overview & Organization Overview Organization Historical Background Centenary Video Interorganis. Activities Objectives and Activities Officers Counci",
+      "summary": "ISPRS WEC Kennert Torlegård Travel Grant December 21, 2026 | Home | Sitemap | The ISPRS Foundation | 𝕏 Login Home Society Society Overview & Organization Overview Organization Historical Background Centenary Video Interorganis. Activities Objectives and Activities Officers Counci",
       "recommendation_reason": "6 days; trusted source layer 1; topics: remote sensing, geospatial, philosophy; near-match only: application deadline is uncertain; online-only; funding is not explicit and fee is uncertain",
       "risk_points": "application deadline is uncertain; online-only; funding is not explicit and fee is uncertain",
       "sessions": [],
@@ -16478,11 +16418,11 @@
       "fee_evidence": "",
       "mode_evidence": "Webinar Records Textbook Tutorial Slides Software/Hardwar",
       "extraction_confidence": 0.5,
-      "title_zh": "奖励契约",
+      "title_zh": "获奖证书",
       "organizer_zh": "ISPRS",
       "organizer_zh_curated": false,
       "location_zh": "全球",
-      "summary_zh": "ISPRS WEC Kennert Torlegård 旅行资助 2026年12月19日 | 首页 | 网站地图 | The ISPRS Foundation | 𝕏 登录 首页 学会 学会概览与组织 概览 组织 历史背景 百年视频 组织间活动 目标与活动 官员 理事会",
+      "summary_zh": "ISPRS WEC Kennert Torlegård 旅行资助 2026年12月21日 | 首页 | 网站地图 | The ISPRS Foundation | 𝕏 登录 首页 学会 学会概览与组织 概览 组织 历史背景 百年视频 组织间活动 目标与活动 官员 理事会",
       "eligibility_zh": "该奖项授予一名青年科学家，其资格由下文第四条所定义的选择委员会确定",
       "recommendation_reason_zh": "6天；可信来源层级1；主题：遥感、地理空间、哲学；仅为近似匹配：申请截止日期不确定；仅线上；资助情况不明确，费用不确定",
       "risk_points_zh": "申请截止日期不确定；仅线上；资助情况不明确，费用不确定",
@@ -16776,7 +16716,7 @@
       "fee_eur": null,
       "application_link": "https://isprs-archives.copernicus.org/articles/L-2-W2-2026/",
       "source_url": "https://isprs-archives.copernicus.org/articles/L-2-W2-2026/",
-      "summary": "ISPRS-Archives â Volume L-2/W2-2026, 2026 December 19, 2026 | Home | Sitemap | The ISPRS Foundation | ð Login Home Society Society Overview & Organization Overview Organization Historical Background Centenary Video Interorganis. Activities Objectives and Activities Officers",
+      "summary": "ISPRS-Archives â Volume L-2/W2-2026, 2026 December 21, 2026 | Home | Sitemap | The ISPRS Foundation | ð Login Home Society Society Overview & Organization Overview Organization Historical Background Centenary Video Interorganis. Activities Objectives and Activities Officers",
       "recommendation_reason": "trusted source layer 1; topics: climate, remote sensing, GIS, AI; near-match only: application deadline is uncertain; duration is uncertain; online-only; funding is not explicit and fee equivalence is uncertain",
       "risk_points": "application deadline is uncertain; duration is uncertain; online-only; funding is not explicit and fee equivalence is uncertain",
       "sessions": [],
@@ -16814,7 +16754,7 @@
       "organizer_zh": "1",
       "organizer_zh_curated": false,
       "location_zh": "全球",
-      "summary_zh": "ISPRS-Archives – 第 L-2/W2-2026 卷，2026 2026年12月19日 | 首页 | 网站地图 | The ISPRS Foundation | 登录 首页 学会 学会概览与组织 概览 组织 历史背景 百年视频 组织间活动 目标与活动 官员",
+      "summary_zh": "ISPRS-Archives – 第 L-2/W2-2026 卷，2026 2026年12月21日 | 首页 | 网站地图 | The ISPRS Foundation | 登录 首页 学会 学会概览与组织 概览 组织 历史背景 百年视频 跨组织活动 目标与活动 官员",
       "eligibility_zh": "",
       "recommendation_reason_zh": "可信来源第1层；主题：气候、遥感、GIS、AI；仅为近似匹配：申请截止日期不确定；时长不确定；仅线上；资助情况不明确，费用等价性不确定",
       "risk_points_zh": "申请截止日期不确定；时长不确定；仅线上；资助情况不明确，费用等价性不确定",
@@ -17058,13 +16998,13 @@
       "is_new": false
     },
     {
-      "title": "Summer School on Sport Governance and Ethics: Integrity in Practice, Spring 2027",
+      "title": "Summer School on Sport Governance and Ethics: Integrity in Practice",
       "type": "summer school",
       "organizer": "UNICRI AI Ethics Winter School",
       "source_layer": "AI",
       "region_priority": "global",
       "location": "Rome City Institute Campus, Rome, Italy",
-      "mode": "uncertain",
+      "mode": "in-person",
       "start_date": null,
       "end_date": null,
       "duration_days": null,
@@ -17073,16 +17013,18 @@
       "funding_available": null,
       "funding_type": [],
       "funding_evidence": "",
-      "topic_keywords": [],
-      "eligibility": "Graduate students in Sports Management, Law, Political Science, International Relations, Economics, Social Sciences, and other related fields. Participants who do not complete the course will not be entitled to the certificate award, refunds, or reductions in the registration fee.",
+      "topic_keywords": [
+        "AI governance"
+      ],
+      "eligibility": "Applicants must be enrolled in, or have completed, a first university degree programme (bachelor’s level or equivalent). The course is intended for university and post-graduate students in Sports Management, Law, Political Science, International Relations, Economics, Social Sciences, and other related fields. Professionals working in governmental bodies, local authorities, and international and non-governmental organizations who wish to deepen their understanding of sport governance, integrity,",
       "target_level": "uncertain",
       "fee": "",
       "fee_eur": null,
       "application_link": "https://unicri.org/training-summer-school-sport-governance-and-ethics-integrity-2026",
       "source_url": "https://unicri.org/training-summer-school-sport-governance-and-ethics-integrity-2026",
-      "summary": "联合国区域犯罪与司法研究所（UNICRI）与罗马城市学院合办的2027年春季“体育治理与伦理：实践中的诚信”暑期学校，地点为意大利罗马，具体日期和申请截止日期尚待公布。",
-      "recommendation_reason": "near-match only: application deadline is uncertain; duration is uncertain; in-person status is uncertain; funding is not explicit and fee is uncertain",
-      "risk_points": "application deadline is uncertain; duration is uncertain; in-person status is uncertain; funding is not explicit and fee is uncertain",
+      "summary": "联合国区域犯罪与司法研究所（UNICRI）与罗马城市学院合办的体育治理与伦理暑期学校，主题为实践中的诚信，计划于2027年春季在意大利罗马举行，具体日期待公布。课程面向体育管理、法律、政治学、国际关系、经济学、社会科学等相关领域的大学及研究生，以及希望深入了解体育治理、诚信和伦理挑战的政府、地方当局、国际组织和非政府组织专业人士。申请者须正在就读或已完成本科或同等学历。成功完成全部课程者可获联合国与罗马城市学院联合颁发的参与证书。",
+      "recommendation_reason": "in-person; topics: AI governance; near-match only: application deadline is uncertain; duration is uncertain; funding is not explicit and fee is uncertain",
+      "risk_points": "application deadline is uncertain; duration is uncertain; funding is not explicit and fee is uncertain",
       "sessions": [],
       "application_opens": null,
       "opening_evidence": "",
@@ -17096,33 +17038,38 @@
       "financial_access_status": "unresolved",
       "failed_hard_conditions": [
         "application deadline is uncertain",
-        "duration is uncertain",
-        "in-person status is uncertain"
+        "duration is uncertain"
       ],
       "failed_recommendation_conditions": [
         "funding is not explicit and fee is uncertain"
       ],
       "score": 0.0,
       "score_explanation": [
-        "near-match only: application deadline is uncertain; duration is uncertain; in-person status is uncertain; funding is not explicit and fee is uncertain"
+        "in-person",
+        "topics: AI governance",
+        "near-match only: application deadline is uncertain; duration is uncertain; funding is not explicit and fee is uncertain"
       ],
       "first_seen": null,
       "deadline_evidence": "",
       "duration_evidence": "",
       "fee_evidence": "",
-      "mode_evidence": "",
+      "mode_evidence": "Course Methodology and Attendance Classes take place at the Rome City Institute Campus in Rome (Italy), Monday to Friday from 9:30 am to 4:30 pm CEST.",
       "extraction_confidence": 0.35,
-      "title_zh": "体育治理与伦理暑期学校：实践中的诚信，2027年春季",
+      "title_zh": "体育治理与伦理暑期学校：实践中的诚信",
       "organizer_zh": "UNICRI AI Ethics Winter School",
       "organizer_zh_curated": false,
       "location_zh": "Rome City Institute Campus，意大利罗马",
-      "summary_zh": "联合国区域犯罪与司法研究所（UNICRI）与罗马城市学院合办的2027年春季“体育治理与伦理：实践中的诚信”暑期学校，地点为意大利罗马，具体日期和申请截止日期尚待公布。",
-      "eligibility_zh": "体育管理、法律、政治学、国际关系、经济学、社会科学及其他相关领域的研究生。未完成课程的参与者将无权获得证书，也不予退款或减免注册费。",
-      "recommendation_reason_zh": "仅为近似匹配：申请截止日期不确定；时长不确定；是否为线下形式不确定；资助情况不明确，费用不确定",
-      "risk_points_zh": "申请截止日期不确定；时长不确定；是否为线下形式不确定；资助情况不明确，费用不确定",
+      "summary_zh": "联合国区域犯罪与司法研究所（UNICRI）与罗马城市学院合办的体育治理与伦理暑期学校，主题为实践中的诚信，计划于2027年春季在意大利罗马举行，具体日期待公布。课程面向体育管理、法律、政治学、国际关系、经济学、社会科学等相关领域的大学及研究生，以及希望深入了解体育治理、诚信和伦理挑战的政府、地方当局、国际组织和非政府组织专业人士。申请者须正在就读或已完成本科或同等学历。成功完成全部课程者可获联合国与罗马城市学院联合颁发的参与证书。",
+      "eligibility_zh": "申请人须正在就读或已完成首个大学学位课程（学士学位或同等学历）。该课程面向体育管理、法律、政治学、国际关系、经济学、社会科学及其他相关领域的本科生和研究生。在政府机构、地方当局以及国际组织和非政府组织工作、希望加深对体育治理、诚信理解的专业人士",
+      "recommendation_reason_zh": "线下授课；主题：AI治理；仅为近似匹配：申请截止日期不确定；时长不确定；资助情况不明确，费用不确定",
+      "risk_points_zh": "申请截止日期不确定；时长不确定；资助情况不明确，费用不确定",
       "primary_topics": [],
-      "secondary_topics": [],
-      "topic_evidence": {},
+      "secondary_topics": [
+        "AI governance"
+      ],
+      "topic_evidence": {
+        "AI governance": "December 2026, Online Winter School on Artificial Intelligence (AI), Ethics and Human Rights, 14-18 December 2026, Hybrid Format: Rome (Italy) and online Summer Schoo"
+      },
       "detail_sections": [],
       "is_new": false
     },
@@ -17147,14 +17094,14 @@
         "climate modelling",
         "atmospheric science"
       ],
-      "eligibility": "Applicants select an application type: PhD or Masters Student, Early Career Researcher, or Other.",
-      "target_level": "PhD, early-career",
+      "eligibility": "",
+      "target_level": "uncertain",
       "fee": "",
       "fee_eur": null,
       "application_link": "https://docs.google.com/forms/d/e/1FAIpQLScyorKJs87xbxQPWgvvOr3PwztFiSv7GDshAARgSYiPyBi7qA/viewform",
       "source_url": "https://docs.google.com/forms/d/e/1FAIpQLScyorKJs87xbxQPWgvvOr3PwztFiSv7GDshAARgSYiPyBi7qA/viewform",
-      "summary": "该页面是NCAS 2026/27年度培训课程的申请表，申请人可选择博士或硕士学生、早期职业研究人员或其他身份，并申请所列的多个NCAS培训课程。",
-      "recommendation_reason": "target level: PhD, early-career; topics: climate, climate modelling, atmospheric science; near-match only: application deadline is uncertain; duration is uncertain; in-person status is uncertain; funding is not explicit and fee is uncertain",
+      "summary": "该页面是 NCAS 2026/27 课程申请表，可用于申请参加多项 NCAS 培训课程，包括科学计算、大气科学、观测研究与建模、UKCA、统一模型、大气雷达和气候建模暑期学校等。",
+      "recommendation_reason": "topics: climate, climate modelling, atmospheric science; near-match only: application deadline is uncertain; duration is uncertain; in-person status is uncertain; funding is not explicit and fee is uncertain",
       "risk_points": "application deadline is uncertain; duration is uncertain; in-person status is uncertain; funding is not explicit and fee is uncertain",
       "sessions": [],
       "application_opens": null,
@@ -17177,7 +17124,6 @@
       ],
       "score": 0.0,
       "score_explanation": [
-        "target level: PhD, early-career",
         "topics: climate, climate modelling, atmospheric science",
         "near-match only: application deadline is uncertain; duration is uncertain; in-person status is uncertain; funding is not explicit and fee is uncertain"
       ],
@@ -17187,14 +17133,14 @@
       "fee_evidence": "",
       "mode_evidence": "",
       "extraction_confidence": 0.35,
-      "title_zh": "NCAS Courses Application 2026/27",
+      "title_zh": "NCAS 课程申请 2026/27",
       "organizer_zh": "NCAS",
       "organizer_zh_curated": false,
       "location_zh": "不确定",
-      "summary_zh": "该页面是NCAS 2026/27年度培训课程的申请表，申请人可选择博士或硕士学生、早期职业研究人员或其他身份，并申请所列的多个NCAS培训课程。",
-      "eligibility_zh": "申请人需选择申请类型：PhD or Masters Student、Early Career Researcher 或 Other。",
-      "recommendation_reason_zh": "目标层级：博士、早期职业研究人员；主题：气候、气候建模、大气科学；仅为近似匹配：申请截止日期不确定；时长不确定；是否为线下形式不确定；资助情况未明确，费用不确定",
-      "risk_points_zh": "申请截止日期不确定；时长不确定；是否为线下形式不确定；资助情况未明确，费用不确定",
+      "summary_zh": "该页面是 NCAS 2026/27 课程申请表，可用于申请参加多项 NCAS 培训课程，包括科学计算、大气科学、观测研究与建模、UKCA、统一模型、大气雷达和气候建模暑期学校等。",
+      "eligibility_zh": "",
+      "recommendation_reason_zh": "主题：气候、气候建模、大气科学；仅为近似匹配：申请截止日期不确定；时长不确定；是否线下进行不确定；资助情况未明确，费用不确定",
+      "risk_points_zh": "申请截止日期不确定；时长不确定；是否线下进行不确定；资助情况未明确，费用不确定",
       "primary_topics": [
         "climate",
         "climate modelling",
@@ -18064,6 +18010,90 @@
       "primary_topics": [],
       "secondary_topics": [],
       "topic_evidence": {},
+      "detail_sections": [],
+      "is_new": false
+    },
+    {
+      "title": "Proteomics bioinformatics",
+      "type": "training course",
+      "organizer": "EMBL-EBI Training",
+      "source_layer": "1",
+      "region_priority": "unclassified",
+      "location": "United Kingdom",
+      "mode": "in-person",
+      "start_date": "2027-07-12",
+      "end_date": "2027-07-16",
+      "duration_days": 5,
+      "deadline": "2027-03-14",
+      "deadline_status": "open",
+      "funding_available": true,
+      "funding_type": [
+        "travel grant",
+        "fee waiver"
+      ],
+      "funding_evidence": "For full details, please refer to our dedicated support page for information on available fee waivers, travel grants, and financial assistance.",
+      "topic_keywords": [
+        "bioinformatics",
+        "data analysis",
+        "databases"
+      ],
+      "eligibility": "",
+      "target_level": "uncertain",
+      "fee": "",
+      "fee_eur": null,
+      "application_link": "https://www.ebi.ac.uk/training/events/proteomics-bioinformatics-2027/",
+      "source_url": "https://www.ebi.ac.uk/training/events/proteomics-bioinformatics-2027/",
+      "summary": "Proteomics bioinformatics | EMBL-EBI Training EMBL-EBI Training Live training Course at EMBL-EBI Proteomics bioinformatics Login Register John doe My learning My playlists My account Contact us Logout Course at EMBL-EBI Proteomics bioinformatics 2027 Course overview Programme How",
+      "recommendation_reason": "funding evidence: travel grant, fee waiver; deadline appears open; 5 days; trusted source layer 1",
+      "risk_points": "No major rule-based risk detected.",
+      "sessions": [],
+      "application_opens": null,
+      "opening_evidence": "",
+      "flexible_research_dates": false,
+      "identity_key": "",
+      "discovery_verified": false,
+      "programme_key": "",
+      "evidence_sources": {},
+      "source_conflicts": [],
+      "funding_scope": "",
+      "financial_access_status": "funded",
+      "failed_hard_conditions": [],
+      "failed_recommendation_conditions": [],
+      "score": 65.0,
+      "score_explanation": [
+        "funding evidence: travel grant, fee waiver",
+        "deadline appears open",
+        "5 days",
+        "trusted source layer 1",
+        "in-person",
+        "topics: bioinformatics, data analysis, databases"
+      ],
+      "first_seen": "2026-12-04",
+      "deadline_evidence": "Applications close 14 March 2027",
+      "duration_evidence": "12 – 16 July 2027",
+      "fee_evidence": "",
+      "mode_evidence": "Course at EMBL-EBI Proteomics bioinformatics Login Register John",
+      "extraction_confidence": 1.0,
+      "title_zh": "",
+      "organizer_zh": "",
+      "organizer_zh_curated": false,
+      "location_zh": "",
+      "summary_zh": "",
+      "eligibility_zh": "",
+      "recommendation_reason_zh": "",
+      "risk_points_zh": "",
+      "primary_topics": [
+        "bioinformatics"
+      ],
+      "secondary_topics": [
+        "data analysis",
+        "databases"
+      ],
+      "topic_evidence": {
+        "data analysis": "tical continued Lieven Clement 11:30 – 12:30 Scalable proteomics data analysis Yasset Perez-Riverol 12:30 – 13:30 Lunch break 13:30 – 15:30 ProteoGenomics – talk and practical Jy",
+        "databases": "tive approaches, proteomics data repositories, the use of public databases for protein analysis, annotation of subsequent protein lists, and incorporation of information from",
+        "bioinformatics": "Proteomics bioinformatics | EMBL-EBI Training Course at EMBL-EBI Proteomics bioinformatics 2027 Course overview Programme How"
+      },
       "detail_sections": [],
       "is_new": false
     },
@@ -21267,90 +21297,6 @@
       "is_new": false
     },
     {
-      "title": "8th Summer School on Theory, Mechanisms and Hierarchical Modelling of Climate Dynamics: Global Waves, Local Extremes",
-      "type": "summer school",
-      "organizer": "Indico - Conferences and Events",
-      "source_layer": "1",
-      "region_priority": "priority",
-      "location": "Europe",
-      "mode": "uncertain",
-      "start_date": "2027-07-12",
-      "end_date": "2027-07-23",
-      "duration_days": 12,
-      "deadline": "2027-03-05",
-      "deadline_status": "open",
-      "funding_available": null,
-      "funding_type": [],
-      "funding_evidence": "",
-      "topic_keywords": [
-        "climate",
-        "climate change",
-        "climate extremes"
-      ],
-      "eligibility": "",
-      "target_level": "uncertain",
-      "fee": "no registration fee",
-      "fee_eur": 0.0,
-      "application_link": "https://indico.ictp.it/event/11444",
-      "source_url": "https://indico.ictp.it/event/11444",
-      "summary": "8th Summer School on Theory, Mechanisms and Hierarchical Modelling of Climate Dynamics: Global Waves, Local Extremes | (smr 4370) (12-23 July 2027) Scientific Calendar Event GO TO SCIENTIFIC CALENDAR Europe/Rome English Administration Search Search in Conferences: Overview Scient",
-      "recommendation_reason": "low fee: approximately EUR 0; deadline appears open; 12 days; priority region",
-      "risk_points": "in-person status is uncertain",
-      "sessions": [],
-      "application_opens": null,
-      "opening_evidence": "",
-      "flexible_research_dates": false,
-      "identity_key": "",
-      "discovery_verified": false,
-      "programme_key": "",
-      "evidence_sources": {},
-      "source_conflicts": [],
-      "funding_scope": "",
-      "financial_access_status": "low-fee",
-      "failed_hard_conditions": [
-        "in-person status is uncertain"
-      ],
-      "failed_recommendation_conditions": [],
-      "score": 53.0,
-      "score_explanation": [
-        "low fee: approximately EUR 0",
-        "deadline appears open",
-        "12 days",
-        "priority region",
-        "trusted source layer 1",
-        "topics: climate, climate change, climate extremes",
-        "near-match only: in-person status is uncertain"
-      ],
-      "first_seen": "2026-11-06",
-      "deadline_evidence": "application Deadline: 5 March 2027",
-      "duration_evidence": "12-23 July 2027",
-      "fee_evidence": "no registration fee",
-      "mode_evidence": "",
-      "extraction_confidence": 0.75,
-      "title_zh": "",
-      "organizer_zh": "",
-      "organizer_zh_curated": false,
-      "location_zh": "",
-      "summary_zh": "",
-      "eligibility_zh": "",
-      "recommendation_reason_zh": "",
-      "risk_points_zh": "",
-      "primary_topics": [
-        "climate"
-      ],
-      "secondary_topics": [
-        "climate change",
-        "climate extremes"
-      ],
-      "topic_evidence": {
-        "climate": "ummer School on Theory, Mechanisms and Hierarchical Modelling of Climate Dynamics: Global Waves, Local Extremes | (smr 4370) (12-23 July 2027) Europe/Rome English Administr",
-        "climate change": "-tropics, yet key questions about their dynamics and response to climate change remain open. The school will introduce the fundamentals of atmospheric wave dynamics and explore th",
-        "climate extremes": "es and tropical waves play a central role in shaping weather and climate extremes in the tropics and extra-tropics, yet key questions about their dynamics and response to climate ch"
-      },
-      "detail_sections": [],
-      "is_new": false
-    },
-    {
       "title": "Physical virology: from form to function",
       "type": "advanced course",
       "organizer": "FEBS Advanced Courses",
@@ -21854,6 +21800,94 @@
       "primary_topics": [],
       "secondary_topics": [],
       "topic_evidence": {},
+      "detail_sections": [],
+      "is_new": false
+    },
+    {
+      "title": "Strengthening AI in Africa",
+      "type": "advanced course",
+      "organizer": "Deep Learning Indaba",
+      "source_layer": "2",
+      "region_priority": "supplementary",
+      "location": "Africa",
+      "mode": "uncertain",
+      "start_date": "2027-07-11",
+      "end_date": "2027-07-16",
+      "duration_days": 6,
+      "deadline": "2027-01-10",
+      "deadline_status": "open",
+      "funding_available": true,
+      "funding_type": [
+        "scholarship"
+      ],
+      "funding_evidence": "Become a sponsor Help build the AI community Fund scholarships, programmes and open learning for Africa's AI community.",
+      "topic_keywords": [
+        "AI",
+        "artificial intelligence",
+        "machine learning",
+        "deep learning"
+      ],
+      "eligibility": "PhD student Our sponsors and partners Thank you to the organisations who have supported us over many years",
+      "target_level": "PhD",
+      "fee": "",
+      "fee_eur": null,
+      "application_link": "https://deeplearningindaba.com/",
+      "source_url": "https://deeplearningindaba.com/",
+      "summary": "Home - Deep Learning Indaba Home Annual Indaba Deep Learning Indaba 2027, South Africa 2026 · Lagos 2025 · Kigali 2024 · Dakar 2023 · Accra 2022 · Tunis 2019 · Nairobi 2018 · Stellenbosch 2017 · Johannesburg Programmes IndabaX Mentorship Ideathon Awards Posters Sauti Yetu Blog Ab",
+      "recommendation_reason": "funding evidence: scholarship; deadline appears open; 6 days; target level: PhD",
+      "risk_points": "in-person status is uncertain",
+      "sessions": [],
+      "application_opens": null,
+      "opening_evidence": "",
+      "flexible_research_dates": false,
+      "identity_key": "",
+      "discovery_verified": false,
+      "programme_key": "",
+      "evidence_sources": {},
+      "source_conflicts": [],
+      "funding_scope": "",
+      "financial_access_status": "funded",
+      "failed_hard_conditions": [
+        "in-person status is uncertain"
+      ],
+      "failed_recommendation_conditions": [],
+      "score": 51.0,
+      "score_explanation": [
+        "funding evidence: scholarship",
+        "deadline appears open",
+        "6 days",
+        "target level: PhD",
+        "topics: AI, artificial intelligence, machine learning, deep learning",
+        "near-match only: in-person status is uncertain"
+      ],
+      "first_seen": "2026-06-12",
+      "deadline_evidence": "Applications open until 10 January",
+      "duration_evidence": "11 to 16 July 2027",
+      "fee_evidence": "",
+      "mode_evidence": "",
+      "extraction_confidence": 0.75,
+      "title_zh": "",
+      "organizer_zh": "",
+      "organizer_zh_curated": false,
+      "location_zh": "",
+      "summary_zh": "",
+      "eligibility_zh": "",
+      "recommendation_reason_zh": "",
+      "risk_points_zh": "",
+      "primary_topics": [
+        "AI"
+      ],
+      "secondary_topics": [
+        "artificial intelligence",
+        "machine learning",
+        "deep learning"
+      ],
+      "topic_evidence": {
+        "AI": "Home - Deep Learning Indaba Strengthening AI in Africa A pan-African movement building Africa's AI community through the annual Indaba, IndabaX",
+        "artificial intelligence": "July Our mission To support and strengthen machine learning and artificial intelligence in Africa, so that Africans are not only observers and receivers of the ongoing advances in AI, but",
+        "machine learning": "Johannesburg 11 to 16 July Our mission To support and strengthen machine learning and artificial intelligence in Africa, so that Africans are not only observers and receivers of the",
+        "deep learning": "Home - Deep Learning Indaba Strengthening AI in Africa A pan-African movement building Africa's AI community through the"
+      },
       "detail_sections": [],
       "is_new": false
     },
@@ -23005,7 +23039,7 @@
         "physics": "al Intelligence and Fundamental Interactions (IAIFI) is enabling physics discoveries and advancing foundational AI through the development of novel AI approaches that incor"
       },
       "detail_sections": [],
-      "is_new": true
+      "is_new": false
     },
     {
       "title": "Computational and Cognitive Neuroscience — CSHA Course 2026",
@@ -24098,7 +24132,7 @@
         "condensed matter": "ge has been met High Energy, Cosmology and Astroparticle Physics Condensed Matter and Statistical Physics Mathematics Earth System Physics Quantitative Life Sciences Science, Techno",
         "statistical physics": "Energy, Cosmology and Astroparticle Physics Condensed Matter and Statistical Physics Mathematics Earth System Physics Quantitative Life Sciences Science, Technology and Innovation “All",
         "mathematics": "d Astroparticle Physics Condensed Matter and Statistical Physics Mathematics Earth System Physics Quantitative Life Sciences Science, Technology and Innovation “Alla Ricerca” S",
-        "design": "10 Jan 2027 Event Joint IAEA–ICTP Advanced School on Integrated Design, Materials and Fuel… school 12 Apr 2027 16 Apr 2027 15 Jan 2027 Event Condensed Matter and Statisti"
+        "design": "15 Jan 2027 Event Joint IAEA–ICTP Advanced School on Integrated Design, Materials and Fuel… school 12 Apr 2027 16 Apr 2027 15 Jan 2027 Event Joint ICTP-IAEA International"
       },
       "detail_sections": [],
       "is_new": false
@@ -24591,6 +24625,90 @@
       "primary_topics": [],
       "secondary_topics": [],
       "topic_evidence": {},
+      "detail_sections": [],
+      "is_new": false
+    },
+    {
+      "title": "Perimeter Undergraduate Summer School",
+      "type": "summer school",
+      "organizer": "Perimeter Institute",
+      "source_layer": "1",
+      "region_priority": "supplementary",
+      "location": "Waterloo, Ontario, Canada",
+      "mode": "uncertain",
+      "start_date": "2027-06-14",
+      "end_date": "2027-06-25",
+      "duration_days": 12,
+      "deadline": null,
+      "deadline_status": "uncertain",
+      "funding_available": true,
+      "funding_type": [
+        "travel support",
+        "accommodation",
+        "meals"
+      ],
+      "funding_evidence": "Travel support, accommodation, and food are provided for successful applicants.",
+      "topic_keywords": [
+        "physics"
+      ],
+      "eligibility": "",
+      "target_level": "uncertain",
+      "fee": "Free summer school",
+      "fee_eur": 0.0,
+      "application_link": "https://academicjobsonline.org/ajo/jobs/33186",
+      "source_url": "https://perimeterinstitute.ca/training/undergraduate-summer-programs/undergraduate-summer-school",
+      "summary": "Perimeter Institute's two-week undergraduate school covers modern theoretical physics through short courses, independent study and collaborative problem solving.",
+      "recommendation_reason": "funding evidence: travel support, accommodation, meals; 12 days; trusted source layer 1; topics: physics",
+      "risk_points": "application deadline is uncertain; in-person status is uncertain",
+      "sessions": [],
+      "application_opens": null,
+      "opening_evidence": "",
+      "flexible_research_dates": false,
+      "identity_key": "",
+      "discovery_verified": false,
+      "programme_key": "programme:74280eccf50ca905",
+      "evidence_sources": {
+        "fee": "https://perimeterinstitute.ca/undergraduate-summer-programs",
+        "fee_evidence": "https://perimeterinstitute.ca/undergraduate-summer-programs",
+        "funding_evidence": "https://perimeterinstitute.ca/undergraduate-summer-programs"
+      },
+      "source_conflicts": [],
+      "funding_scope": "Travel support, accommodation and meals for successful applicants.",
+      "financial_access_status": "funded",
+      "failed_hard_conditions": [
+        "application deadline is uncertain",
+        "in-person status is uncertain"
+      ],
+      "failed_recommendation_conditions": [],
+      "score": 35.0,
+      "score_explanation": [
+        "funding evidence: travel support, accommodation, meals",
+        "12 days",
+        "trusted source layer 1",
+        "topics: physics",
+        "near-match only: application deadline is uncertain; in-person status is uncertain"
+      ],
+      "first_seen": "2026-09-23",
+      "deadline_evidence": "",
+      "duration_evidence": "June 14-25, 2027",
+      "fee_evidence": "There is no fee for the summer school.",
+      "mode_evidence": "",
+      "extraction_confidence": 0.25,
+      "title_zh": "Perimeter Institute 本科生暑期学校",
+      "organizer_zh": "Perimeter Institute",
+      "organizer_zh_curated": true,
+      "location_zh": "加拿大安大略省滑铁卢",
+      "summary_zh": "Perimeter Institute 在加拿大滑铁卢举办为期两周的本科生暑期学校。参与者通过短课、自主学习和小组解题接触现代理论物理课题。",
+      "eligibility_zh": "",
+      "recommendation_reason_zh": "",
+      "risk_points_zh": "",
+      "primary_topics": [
+        "physics"
+      ],
+      "secondary_topics": [],
+      "topic_evidence": {
+        "physics": "pants will learn about cutting-edge topics in modern theoretical physics through courses and other special events such as presentations from researchers and panel discussio"
+      },
       "detail_sections": [],
       "is_new": false
     },
@@ -25620,94 +25738,6 @@
       "primary_topics": [],
       "secondary_topics": [],
       "topic_evidence": {},
-      "detail_sections": [],
-      "is_new": false
-    },
-    {
-      "title": "Strengthening AI in Africa",
-      "type": "advanced course",
-      "organizer": "Deep Learning Indaba",
-      "source_layer": "2",
-      "region_priority": "supplementary",
-      "location": "Africa",
-      "mode": "uncertain",
-      "start_date": "2027-07-11",
-      "end_date": "2027-07-16",
-      "duration_days": 6,
-      "deadline": null,
-      "deadline_status": "uncertain",
-      "funding_available": true,
-      "funding_type": [
-        "scholarship"
-      ],
-      "funding_evidence": "Become a sponsor Help build the AI community Fund scholarships, programmes and open learning for Africa's AI community.",
-      "topic_keywords": [
-        "AI",
-        "artificial intelligence",
-        "machine learning",
-        "deep learning"
-      ],
-      "eligibility": "PhD student Our sponsors and partners Thank you to the organisations who have supported us over many years",
-      "target_level": "PhD",
-      "fee": "",
-      "fee_eur": null,
-      "application_link": "https://deeplearningindaba.com/",
-      "source_url": "https://deeplearningindaba.com/",
-      "summary": "Home - Deep Learning Indaba Home Annual Indaba Deep Learning Indaba 2027, South Africa 2026 · Lagos 2025 · Kigali 2024 · Dakar 2023 · Accra 2022 · Tunis 2019 · Nairobi 2018 · Stellenbosch 2017 · Johannesburg Programmes IndabaX Mentorship Ideathon Awards Posters Sauti Yetu Blog Ab",
-      "recommendation_reason": "funding evidence: scholarship; 6 days; target level: PhD; topics: AI, artificial intelligence, machine learning, deep learning",
-      "risk_points": "application deadline is uncertain; in-person status is uncertain",
-      "sessions": [],
-      "application_opens": null,
-      "opening_evidence": "",
-      "flexible_research_dates": false,
-      "identity_key": "",
-      "discovery_verified": false,
-      "programme_key": "",
-      "evidence_sources": {},
-      "source_conflicts": [],
-      "funding_scope": "",
-      "financial_access_status": "funded",
-      "failed_hard_conditions": [
-        "application deadline is uncertain",
-        "in-person status is uncertain"
-      ],
-      "failed_recommendation_conditions": [],
-      "score": 32.0,
-      "score_explanation": [
-        "funding evidence: scholarship",
-        "6 days",
-        "target level: PhD",
-        "topics: AI, artificial intelligence, machine learning, deep learning",
-        "near-match only: application deadline is uncertain; in-person status is uncertain"
-      ],
-      "first_seen": "2026-06-12",
-      "deadline_evidence": "",
-      "duration_evidence": "11 to 16 July 2027",
-      "fee_evidence": "",
-      "mode_evidence": "",
-      "extraction_confidence": 0.5,
-      "title_zh": "",
-      "organizer_zh": "",
-      "organizer_zh_curated": false,
-      "location_zh": "",
-      "summary_zh": "",
-      "eligibility_zh": "",
-      "recommendation_reason_zh": "",
-      "risk_points_zh": "",
-      "primary_topics": [
-        "AI"
-      ],
-      "secondary_topics": [
-        "artificial intelligence",
-        "machine learning",
-        "deep learning"
-      ],
-      "topic_evidence": {
-        "AI": "Home - Deep Learning Indaba Strengthening AI in Africa A pan-African movement building Africa's AI community through the annual Indaba, IndabaX",
-        "artificial intelligence": "July Our mission To support and strengthen machine learning and artificial intelligence in Africa, so that Africans are not only observers and receivers of the ongoing advances in AI, but",
-        "machine learning": "Johannesburg 11 to 16 July Our mission To support and strengthen machine learning and artificial intelligence in Africa, so that Africans are not only observers and receivers of the",
-        "deep learning": "Home - Deep Learning Indaba Strengthening AI in Africa A pan-African movement building Africa's AI community through the"
-      },
       "detail_sections": [],
       "is_new": false
     },
@@ -27182,7 +27212,7 @@
       "source_url": "https://www.icts.res.in/program/wsbp",
       "summary": "Winter School on Biological Physics ORGANIZERS Vijay Balasubramaniam (University of Pennsylvania, Philadelphia, USA) , Sanjay Jain (University of Delhi and Santa Fe Institute) , Vijaykumar Krishnamurthy (ICTS-TIFR, Bengaluru, India) and Mukund Thattai (NCBS, Bengaluru, India) DAT",
       "recommendation_reason": "12 days; trusted source layer 1; in-person; target level: PhD, postdoc",
-      "risk_points": "application deadline has passed; funding is not explicit and fee is uncertain",
+      "risk_points": "programme has already started; funding is not explicit and fee is uncertain",
       "sessions": [],
       "application_opens": null,
       "opening_evidence": "",
@@ -27195,7 +27225,7 @@
       "funding_scope": "There may be limited travel support for participants from India.",
       "financial_access_status": "unresolved",
       "failed_hard_conditions": [
-        "application deadline has passed"
+        "programme has already started"
       ],
       "failed_recommendation_conditions": [
         "funding is not explicit and fee is uncertain"
@@ -27207,7 +27237,7 @@
         "in-person",
         "target level: PhD, postdoc",
         "topics: physics, astrophysics, cosmology, condensed matter",
-        "near-match only: application deadline has passed; funding is not explicit and fee is uncertain"
+        "near-match only: programme has already started; funding is not explicit and fee is uncertain"
       ],
       "first_seen": "2026-09-23",
       "deadline_evidence": "APPLICATION DEADLINE 31 August 2026",
@@ -28067,90 +28097,6 @@
       "topic_evidence": {
         "mathematics": "er school are students within computer science, or students with mathematics or economics background interested in game theory and social choice. Keynote Speaker List: Xiaotie",
         "economics": "tudents within computer science, or students with mathematics or economics background interested in game theory and social choice. Keynote Speaker List: Xiaotie Deng , Peking"
-      },
-      "detail_sections": [],
-      "is_new": false
-    },
-    {
-      "title": "AI Winter School 2026",
-      "type": "winter school",
-      "organizer": "Leuphana University of Lüneburg",
-      "source_layer": "discovery",
-      "region_priority": "global",
-      "location": "global",
-      "mode": "in-person",
-      "start_date": "2026-12-01",
-      "end_date": "2026-12-04",
-      "duration_days": 4,
-      "deadline": null,
-      "deadline_status": "closed",
-      "funding_available": true,
-      "funding_type": [
-        "travel grant",
-        "scholarship"
-      ],
-      "funding_evidence": "Travel and accommodation have to be covered by participants themselves.",
-      "topic_keywords": [
-        "AI",
-        "artificial intelligence"
-      ],
-      "eligibility": "PhD Candidates | Leuphana Skip to main content University Study & Teaching Research Partners International Institutions de Switch language to Deutsch en Search Sea",
-      "target_level": "MSc, PhD",
-      "fee": "Participation is free",
-      "fee_eur": 0.0,
-      "application_link": "https://www.leuphana.de/en/graduate-school/events/ai-winter-school-2026.html",
-      "source_url": "https://www.leuphana.de/en/graduate-school/events/ai-winter-school-2026.html",
-      "summary": "AI Winter School 2026 for PhD Candidates | Leuphana Skip to main content University Study & Teaching Research Partners International Institutions de Switch language to Deutsch en Search Search Graduate School Search this section menu Search this section Search this section Clear",
-      "recommendation_reason": "low fee: approximately EUR 0; 4 days; in-person; target level: MSc, PhD",
-      "risk_points": "programme has already started; financial coverage evidence is contradictory",
-      "sessions": [],
-      "application_opens": null,
-      "opening_evidence": "",
-      "flexible_research_dates": false,
-      "identity_key": "",
-      "discovery_verified": false,
-      "programme_key": "",
-      "evidence_sources": {},
-      "source_conflicts": [],
-      "funding_scope": "",
-      "financial_access_status": "low-fee",
-      "failed_hard_conditions": [
-        "programme has already started",
-        "financial coverage evidence is contradictory"
-      ],
-      "failed_recommendation_conditions": [],
-      "score": 23.0,
-      "score_explanation": [
-        "low fee: approximately EUR 0",
-        "4 days",
-        "in-person",
-        "target level: MSc, PhD",
-        "topics: AI, artificial intelligence",
-        "near-match only: programme has already started; financial coverage evidence is contradictory"
-      ],
-      "first_seen": "2026-11-20",
-      "deadline_evidence": "",
-      "duration_evidence": "1 to 4 December 2026",
-      "fee_evidence": "Participation is free",
-      "mode_evidence": "will take place in 2028. Why hold a Winter School on generative AI? G",
-      "extraction_confidence": 0.75,
-      "title_zh": "",
-      "organizer_zh": "",
-      "organizer_zh_curated": false,
-      "location_zh": "",
-      "summary_zh": "",
-      "eligibility_zh": "",
-      "recommendation_reason_zh": "",
-      "risk_points_zh": "",
-      "primary_topics": [
-        "AI"
-      ],
-      "secondary_topics": [
-        "artificial intelligence"
-      ],
-      "topic_evidence": {
-        "AI": "AI Winter School 2026 for PhD Candidates | Leuphana AI Winter School 2026 ©Leuphana AI Campus AI Winte",
-        "artificial intelligence": "ter School for PhD candidates The AI Winter School on generative artificial intelligence took place at Leuphana University Lüneburg from 1 to 4 December 2026. It was entitled “Navigating G"
       },
       "detail_sections": [],
       "is_new": false
@@ -29029,7 +28975,7 @@
         "economics": "From strangers to a coherent team, from Electrical, Bioscience, Economics, AI experts to ESG consultants (for a period) and from drafting research proposals to designing pro"
       },
       "detail_sections": [],
-      "is_new": true
+      "is_new": false
     },
     {
       "title": "Important guidelines to the application:",
@@ -29302,7 +29248,7 @@
         "climate": "ummer School on Theory, Mechanisms and Hierarchical Modelling of Climate Dynamics: Global Waves, Local Extremes | (smr 4370) ICTP Giambiagi Lecture Hall (AGH) and Kastler L",
         "climate change": "7 27 Aug 2027 Application Closed school smr4363 Summer School in Climate Change and Infectious Diseases Modelling | (smr 4363) Medellin - Colombia Earth System Physics smr4363 Aug",
         "geophysics": "kshop on Open Hardware and Open Science in Engineering and Hydro-Geophysics: Technical Standards for Global Citizen Science | (smr 4394) ICTP Giambiagi Lecture Hall (AGH) Scie",
-        "AI": "36 Joint ICTP-IAEA School on Detector Signal Processing and Edge AI for Nuclear Instrumentation | (smr 4336) San Carlos de Bariloche - Argentina smr4336 cmsp 13 Jan 20",
+        "AI": "36 Joint ICTP-IAEA School on Detector Signal Processing and Edge AI for Nuclear Instrumentation | (smr 4336) San Carlos de Bariloche - Argentina smr4336 January 2027 J",
         "artificial intelligence": "un 2027 30 Mar 2027 workshop smr4364 Joint IAEA-ICTP Workshop on Artificial Intelligence and Machine Learning in Advancing Nuclear Engineering and Technology: from Theory to Practice | (sm",
         "machine learning": "ic activity smr4360 Youth in High-Dimensions: Recent Progress in Machine Learning, High-Dimensional Statistics and Inference | (smr 4360) ICTP Budinich Lecture Hall (LB) Quantitativ",
         "data science": "3 Aug 2027 Application Closed school smr4376 CODATA-RDA Research Data Science Summer School and Advanced Workshops | (smr 4376) ICTP Giambiagi Lecture Hall (AGH) smr4376 esp 26",
@@ -29322,7 +29268,7 @@
         "design": "Joint ICTP-MSA-COMSTECH-SESAME School on AI-Driven Biomaterials Design: from Characterization to Additive Manufacturing - Bringing Lab to Market | (smr 4343) Allan - Jord",
         "neuroscience": "r4404 Junior Scientists Workshop: Recent advances in Theoretical Neuroscience | (smr 4404) ICTP Euler Lecture Hall (LB) Quantitative Life Sciences smr4404 July 2027 July 14 esp",
         "theoretical neuroscience": "workshop smr4404 Junior Scientists Workshop: Recent advances in Theoretical Neuroscience | (smr 4404) ICTP Euler Lecture Hall (LB) Quantitative Life Sciences smr4404 July 2027 July 14 esp",
-        "archaeology": "00 07 Jun 2027 Hosted Activity Northern Adriatic Palaeolandscape Archaeology Workshop | (smr H743) Physical Organizers June 2027 June 14 qls 14 Jun 2027 17 Jun 2027 Application"
+        "archaeology": "00 07 Jun 2027 Hosted Activity Northern Adriatic Palaeolandscape Archaeology Workshop | (smr H743) Physical Organizers cmsp 07 Jun 2027 18 Jun 2027 Application Closed school sm"
       },
       "detail_sections": [],
       "is_new": false
@@ -30211,6 +30157,96 @@
       "is_new": false
     },
     {
+      "title": "XIII Lisbon Summer School for the Study of Culture",
+      "type": "summer school",
+      "organizer": "The Lisbon Consortium",
+      "source_layer": "discovery",
+      "region_priority": "global",
+      "location": "global",
+      "mode": "uncertain",
+      "start_date": "2023-07-03",
+      "end_date": "2023-07-08",
+      "duration_days": 6,
+      "deadline": null,
+      "deadline_status": "closed",
+      "funding_available": true,
+      "funding_type": [
+        "scholarship"
+      ],
+      "funding_evidence": "XIII Lisbon Summer School for the Study of Culture – The Lisbon Consortium Skip to content The Lisbon Consortium — Thinking ahead About About Team Faculty Partners Testimonials Media MA & PhD in Culture Studies MA Program PhD Program Opportunities Scholarships and Awards Internships Calls Activities and Events Extracurricular Seminars Diffractions – Graduate Journal Book Club CineMar Window on the World The Lisbon Summer School for the Study of Culture XVI Lisbon Summer School for the Study of Culture XV Lisbon Summer School for the Study of Culture XIV Lisbon Summer School for the Study of Culture XIII Lisbon Summer School for the Study of Culture XII Lisbon Summer School for the Study of Culture XI Lisbon Summer School for the Study of Culture X Lisbon Summer School for the Study of Culture IX Lisbon Summer School for the Study of Culture VIII Lisbon Summer School for the Study of Culture VII Lisbon Summer School for the Study of Culture VI Lisbon Summer School for the Study of Culture V Lisbon Summer School for the Study of Culture IV Lisbon Summer School for the Study of Culture III Lisbon Summer School for the Study of Culture II Lisbon Summer School for the Study of Culture I Lisbon Summer School for the Study of Culture Graduate Conference XIII Graduate Conference XII Graduate Conference XI Graduate Conference X Graduate Conference IX Graduate Conference VIII Graduate Conference VII Graduate Conference VI Graduate Conference V Graduate Conference IV Graduate Conference III Graduate Conference II Graduate Conference I Graduate Conference XIII Lisbon Summer School for the Study of Culture FUTURE/FUTURES 3-8 July 2023 For centuries thinking about the future was basically an optimist and progress driven endeavor, aimed at advancing towards the best of possible worlds through the improvement of science and technology.",
+      "topic_keywords": [
+        "anthropology",
+        "psychology",
+        "history",
+        "literature",
+        "cultural studies"
+      ],
+      "eligibility": "PhD in Culture Studies MA Program PhD Program Opportunities Scholarships and Awards Internships Calls Activities and Events Extracurricular Seminars Diffractions –",
+      "target_level": "MSc, PhD",
+      "fee": "no registration fee",
+      "fee_eur": 0.0,
+      "application_link": "https://lisbonconsortium.com/xiii-lisbon-summer-school-for-the-study-of-culture/",
+      "source_url": "https://lisbonconsortium.com/xiii-lisbon-summer-school-for-the-study-of-culture/",
+      "summary": "XIII Lisbon Summer School for the Study of Culture – The Lisbon Consortium Skip to content The Lisbon Consortium — Thinking ahead About About Team Faculty Partners Testimonials Media MA & PhD in Culture Studies MA Program PhD Program Opportunities Scholarships and Awards Internsh",
+      "recommendation_reason": "low fee: approximately EUR 0; 6 days; target level: MSc, PhD; topics: anthropology, psychology, history, literature",
+      "risk_points": "programme has already started; in-person status is uncertain",
+      "sessions": [],
+      "application_opens": null,
+      "opening_evidence": "",
+      "flexible_research_dates": false,
+      "identity_key": "",
+      "discovery_verified": false,
+      "programme_key": "",
+      "evidence_sources": {},
+      "source_conflicts": [],
+      "funding_scope": "",
+      "financial_access_status": "low-fee",
+      "failed_hard_conditions": [
+        "programme has already started",
+        "in-person status is uncertain"
+      ],
+      "failed_recommendation_conditions": [],
+      "score": 15.0,
+      "score_explanation": [
+        "low fee: approximately EUR 0",
+        "6 days",
+        "target level: MSc, PhD",
+        "topics: anthropology, psychology, history, literature",
+        "near-match only: programme has already started; in-person status is uncertain"
+      ],
+      "first_seen": "2026-12-21",
+      "deadline_evidence": "",
+      "duration_evidence": "3-8 July 2023",
+      "fee_evidence": "no registration fee",
+      "mode_evidence": "",
+      "extraction_confidence": 0.5,
+      "title_zh": "",
+      "organizer_zh": "",
+      "organizer_zh_curated": false,
+      "location_zh": "",
+      "summary_zh": "",
+      "eligibility_zh": "",
+      "recommendation_reason_zh": "",
+      "risk_points_zh": "",
+      "primary_topics": [
+        "anthropology",
+        "psychology",
+        "history",
+        "literature",
+        "cultural studies"
+      ],
+      "secondary_topics": [],
+      "topic_evidence": {
+        "anthropology": "to finance, from science fiction to organizational theory, from anthropology to psychoanalysis. The XIII Lisbon Summer School for the Study of Culture is dedicated to the study",
+        "psychology": "terary and translation studies, history, anthropology, media and psychology, among others. Paper proposals Proposals should be sent to lxsummerschool@gmail.com no later than F",
+        "history": "ies, film and the visual arts, literary and translation studies, history, anthropology, media and psychology, among others. Paper proposals Proposals should be sent to lxsu",
+        "literature": "ulture(s) in the future Imagining the future: representations in literature, cinema and the arts Space and/in time Science and technology: potential and risks for life in the",
+        "cultural studies": "from institutions affiliated with the European Summer School in Cultural Studies (ESSCS), members of the Excellence Network in Cultural Studies and members of the Critical Humaniti"
+      },
+      "detail_sections": [],
+      "is_new": true
+    },
+    {
       "title": "DSA Summer Schools",
       "type": "summer school",
       "organizer": "Data Science Africa (DSA)",
@@ -30380,89 +30416,6 @@
       "primary_topics": [],
       "secondary_topics": [],
       "topic_evidence": {},
-      "detail_sections": [],
-      "is_new": false
-    },
-    {
-      "title": "Methods for infectious disease modelling using genomics",
-      "type": "training course",
-      "organizer": "EMBL-EBI Training",
-      "source_layer": "1",
-      "region_priority": "unclassified",
-      "location": "United Kingdom",
-      "mode": "in-person",
-      "start_date": "2027-10-11",
-      "end_date": "2027-10-15",
-      "duration_days": 5,
-      "deadline": null,
-      "deadline_status": "uncertain",
-      "funding_available": null,
-      "funding_type": [],
-      "funding_evidence": "",
-      "topic_keywords": [
-        "bioinformatics",
-        "public health",
-        "biostatistics"
-      ],
-      "eligibility": "",
-      "target_level": "uncertain",
-      "fee": "",
-      "fee_eur": null,
-      "application_link": "https://www.ebi.ac.uk/training/events/methods-infectious-disease-modelling-using-genomics-2027/",
-      "source_url": "https://www.ebi.ac.uk/training/events/methods-infectious-disease-modelling-using-genomics-2027/",
-      "summary": "Methods for infectious disease modelling using genomics | EMBL-EBI Training EMBL-EBI Training Live training Course at EMBL-EBI Methods for infectious disease modelling using genomics Login Register John doe My learning My playlists My account Contact us Logout Course at EMBL-EBI",
-      "recommendation_reason": "5 days; trusted source layer 1; in-person; topics: bioinformatics, public health, biostatistics",
-      "risk_points": "application deadline is uncertain; funding is not explicit and fee is uncertain",
-      "sessions": [],
-      "application_opens": null,
-      "opening_evidence": "",
-      "flexible_research_dates": false,
-      "identity_key": "",
-      "discovery_verified": false,
-      "programme_key": "",
-      "evidence_sources": {},
-      "source_conflicts": [],
-      "funding_scope": "",
-      "financial_access_status": "unresolved",
-      "failed_hard_conditions": [
-        "application deadline is uncertain"
-      ],
-      "failed_recommendation_conditions": [
-        "funding is not explicit and fee is uncertain"
-      ],
-      "score": 13.0,
-      "score_explanation": [
-        "5 days",
-        "trusted source layer 1",
-        "in-person",
-        "topics: bioinformatics, public health, biostatistics",
-        "near-match only: application deadline is uncertain; funding is not explicit and fee is uncertain"
-      ],
-      "first_seen": "2026-11-25",
-      "deadline_evidence": "",
-      "duration_evidence": "11 – 15 October 2027",
-      "fee_evidence": "",
-      "mode_evidence": "onsite or virtually. Please read our dedicated support p",
-      "extraction_confidence": 0.5,
-      "title_zh": "",
-      "organizer_zh": "",
-      "organizer_zh_curated": false,
-      "location_zh": "",
-      "summary_zh": "",
-      "eligibility_zh": "",
-      "recommendation_reason_zh": "",
-      "risk_points_zh": "",
-      "primary_topics": [
-        "bioinformatics",
-        "public health",
-        "biostatistics"
-      ],
-      "secondary_topics": [],
-      "topic_evidence": {
-        "bioinformatics": "st Applications open 30 March 2027 11 – 15 October 2027 European Bioinformatics Institute United Kingdom £975.00 (academia) / £1,275.00 (industry) Contact Charlotte Courtney Open",
-        "public health": "carry out this type of research in policy making, charities, or public health settings. Basic knowledge of R, the command line, and biostatistics will be essential. We recommend",
-        "biostatistics": "lic health settings. Basic knowledge of R, the command line, and biostatistics will be essential. We recommend following these or other similar free tutorials prior to the course"
-      },
       "detail_sections": [],
       "is_new": false
     },
@@ -31931,7 +31884,7 @@
         "artificial intelligence": "nts will work with optical and SAR data, explore applications of Artificial Intelligence, and examine real-world cases involving floods, landslides, earthquakes as well as cascading hazard"
       },
       "detail_sections": [],
-      "is_new": true
+      "is_new": false
     },
     {
       "title": "MiNaPOLL Winter School 2027 on New Frontiers in Micro- and Nanoplastic Pollution",
@@ -33356,6 +33309,76 @@
       "is_new": false
     },
     {
+      "title": "2027 Dance Exchange Creative Aging Winter Institute",
+      "type": "winter institute",
+      "organizer": "Discovery: Clone of 2026 Winter Institute",
+      "source_layer": "discovery",
+      "region_priority": "global",
+      "location": "global",
+      "mode": "uncertain",
+      "start_date": "2027-01-15",
+      "end_date": "2027-01-17",
+      "duration_days": 3,
+      "deadline": "2026-11-16",
+      "deadline_status": "closed",
+      "funding_available": true,
+      "funding_type": [
+        "scholarship"
+      ],
+      "funding_evidence": "This full-tuition scholarship is awarded to an older adult who mirrors Shula's dedication to creative aging and/or who shares a connection to her Jewish identity.",
+      "topic_keywords": [],
+      "eligibility": "",
+      "target_level": "uncertain",
+      "fee": "",
+      "fee_eur": null,
+      "application_link": "https://pci.jotform.com/form/262745222357155",
+      "source_url": "https://pci.jotform.com/form/262745222357155",
+      "summary": "Clone of 2026 Winter Institute 2027 Dance Exchange Creative Aging Winter Institute January 15-17, 2027 Take a deep dive into intersection of the arts and aging during Dance Exchange’s 2027 Creative Aging Winter Institute. To register, please complete this form and submit your pay",
+      "recommendation_reason": "funding evidence: scholarship; near-match only: application deadline has passed; duration is below 4 days; in-person status is uncertain",
+      "risk_points": "application deadline has passed; duration is below 4 days; in-person status is uncertain",
+      "sessions": [],
+      "application_opens": null,
+      "opening_evidence": "",
+      "flexible_research_dates": false,
+      "identity_key": "",
+      "discovery_verified": false,
+      "programme_key": "",
+      "evidence_sources": {},
+      "source_conflicts": [],
+      "funding_scope": "",
+      "financial_access_status": "funded",
+      "failed_hard_conditions": [
+        "application deadline has passed",
+        "duration is below 4 days",
+        "in-person status is uncertain"
+      ],
+      "failed_recommendation_conditions": [],
+      "score": 2.5,
+      "score_explanation": [
+        "funding evidence: scholarship",
+        "near-match only: application deadline has passed; duration is below 4 days; in-person status is uncertain"
+      ],
+      "first_seen": "2026-12-21",
+      "deadline_evidence": "Registration deadline for scholarship applications is November 16, 2026",
+      "duration_evidence": "January 15-17, 2027",
+      "fee_evidence": "",
+      "mode_evidence": "",
+      "extraction_confidence": 0.75,
+      "title_zh": "",
+      "organizer_zh": "",
+      "organizer_zh_curated": false,
+      "location_zh": "",
+      "summary_zh": "",
+      "eligibility_zh": "",
+      "recommendation_reason_zh": "",
+      "risk_points_zh": "",
+      "primary_topics": [],
+      "secondary_topics": [],
+      "topic_evidence": {},
+      "detail_sections": [],
+      "is_new": true
+    },
+    {
       "title": "Application Process",
       "type": "training course",
       "organizer": "HIDA - Helmholtz Information and Data Science Academy",
@@ -33462,7 +33485,7 @@
       "fee_eur": null,
       "application_link": "https://www.isprs.org/resources/templates/summer-school-application-form/",
       "source_url": "https://www.isprs.org/resources/templates/summer-school-application-form/",
-      "summary": "Summer School Application Form December 19, 2026 | Home | Sitemap | The ISPRS Foundation | 𝕏 Login Home Society Society Overview & Organization Overview Organization Historical Background Centenary Video Interorganis. Activities Objectives and Activities Officers Council Commissi",
+      "summary": "Summer School Application Form December 21, 2026 | Home | Sitemap | The ISPRS Foundation | 𝕏 Login Home Society Society Overview & Organization Overview Organization Historical Background Centenary Video Interorganis. Activities Objectives and Activities Officers Council Commissi",
       "recommendation_reason": "6 days; trusted source layer 1; topics: remote sensing, geospatial, AI, philosophy; near-match only: application deadline is uncertain; online-only; funding is not explicit and fee is uncertain",
       "risk_points": "application deadline is uncertain; online-only; funding is not explicit and fee is uncertain",
       "sessions": [],
@@ -33547,7 +33570,7 @@
       "fee_eur": null,
       "application_link": "https://www.isprs.org/society/awards/torlegard.aspx",
       "source_url": "https://www.isprs.org/society/awards/torlegard.aspx",
-      "summary": "ISPRS WEC Kennert Torlegård Travel Grant December 19, 2026 | Home | Sitemap | The ISPRS Foundation | 𝕏 Login Home Society Society Overview & Organization Overview Organization Historical Background Centenary Video Interorganis. Activities Objectives and Activities Officers Counci",
+      "summary": "ISPRS WEC Kennert Torlegård Travel Grant December 21, 2026 | Home | Sitemap | The ISPRS Foundation | 𝕏 Login Home Society Society Overview & Organization Overview Organization Historical Background Centenary Video Interorganis. Activities Objectives and Activities Officers Counci",
       "recommendation_reason": "6 days; trusted source layer 1; topics: remote sensing, geospatial, philosophy; near-match only: application deadline is uncertain; online-only; funding is not explicit and fee is uncertain",
       "risk_points": "application deadline is uncertain; online-only; funding is not explicit and fee is uncertain",
       "sessions": [],
@@ -33690,9 +33713,9 @@
       "is_new": false
     },
     {
-      "title": "Curriculum",
+      "title": "Inscrições",
       "type": "summer school",
-      "organizer": "Discovery: Registration – Summer school \"Methods in language sciences\"",
+      "organizer": "School of Arts",
       "source_layer": "discovery",
       "region_priority": "global",
       "location": "global",
@@ -33701,24 +33724,24 @@
       "end_date": null,
       "duration_days": null,
       "deadline": null,
-      "deadline_status": "closed",
-      "funding_available": null,
-      "funding_type": [],
-      "funding_evidence": "",
-      "topic_keywords": [
-        "natural language processing",
-        "data analysis",
-        "statistics"
+      "deadline_status": "not_open",
+      "funding_available": true,
+      "funding_type": [
+        "fee waiver"
       ],
-      "eligibility": "PhD-students and post-docs affiliated with UGent, since their registration is sponsored by the Doctoral School",
+      "funding_evidence": "Registration fees Participants with paper [for the entire week - includes lectures, master classes, doctoral sessions, lunches and closing dinner] Early bird [March 6-31] – 350€ Regular [April 1 – June 1] – 450€ Participants without paper [per day - closing dinner not included] Early bird [until April 30] – 60€ Regular [May 1 – June 1] – 80€ Fee waivers For The Lisbon Consortium students, CECC and CITAR researchers, PhD students and MA poster presenters from the Católica School of Arts, there is no registration fee.",
+      "topic_keywords": [
+        "cultural studies"
+      ],
+      "eligibility": "master classes, doctoral sessions, lunches and closing dinner] Early bird [March 6-31] – 350€ Regular [April 1 – June 1] – 450€ Participants without paper [per day -",
       "target_level": "MSc, PhD",
-      "fee": "free of charge",
+      "fee": "no registration fee",
       "fee_eur": 0.0,
-      "application_link": "https://www.mils.ugent.be/registration/",
-      "source_url": "https://www.mils.ugent.be/registration/",
-      "summary": "Registration – Summer school \"Methods in language sciences\" ZOEK MENU Search Courses Programme Keynote Registration Practical information Previous editions Contact Summer school \"Methods in language sciences\" Home Registration Registration Registrations CLOSED! Curriculum Partici",
-      "recommendation_reason": "low fee: approximately EUR 0; target level: MSc, PhD; topics: natural language processing, data analysis, statistics; near-match only: application deadline has passed; duration is uncertain; in-person status is uncertain",
-      "risk_points": "application deadline has passed; duration is uncertain; in-person status is uncertain",
+      "application_link": "https://artes.porto.ucp.pt/en/art-center/summer-school/disobedience/registration",
+      "source_url": "https://artes.porto.ucp.pt/en/art-center/summer-school/disobedience/registration",
+      "summary": "Inscrições · Porto Summer School on Art & Cinema 2026 | School of Arts Menu Art Center Film Screenings Concerts Conferences Exhibitions Publications Residencies Summer School Serviço Educativo Academics Areas All Programs Academic Staff Visiting Artists Calendar 2026/27 Scolarshi",
+      "recommendation_reason": "low fee: approximately EUR 0; target level: MSc, PhD; topics: cultural studies; near-match only: applications are not open yet; duration is uncertain; in-person status is uncertain",
+      "risk_points": "applications are not open yet; duration is uncertain; in-person status is uncertain",
       "sessions": [],
       "application_opens": null,
       "opening_evidence": "",
@@ -33731,7 +33754,7 @@
       "funding_scope": "",
       "financial_access_status": "low-fee",
       "failed_hard_conditions": [
-        "application deadline has passed",
+        "applications are not open yet",
         "duration is uncertain",
         "in-person status is uncertain"
       ],
@@ -33740,13 +33763,13 @@
       "score_explanation": [
         "low fee: approximately EUR 0",
         "target level: MSc, PhD",
-        "topics: natural language processing, data analysis, statistics",
-        "near-match only: application deadline has passed; duration is uncertain; in-person status is uncertain"
+        "topics: cultural studies",
+        "near-match only: applications are not open yet; duration is uncertain; in-person status is uncertain"
       ],
-      "first_seen": "2026-12-19",
+      "first_seen": "2026-12-21",
       "deadline_evidence": "",
       "duration_evidence": "",
-      "fee_evidence": "free of charge",
+      "fee_evidence": "no registration fee",
       "mode_evidence": "",
       "extraction_confidence": 0.25,
       "title_zh": "",
@@ -33758,15 +33781,11 @@
       "recommendation_reason_zh": "",
       "risk_points_zh": "",
       "primary_topics": [
-        "natural language processing",
-        "data analysis",
-        "statistics"
+        "cultural studies"
       ],
       "secondary_topics": [],
       "topic_evidence": {
-        "natural language processing": "ith R + Module 2 Regression analysis with R NLP track = Module 3 Natural Language Processing + Module 13 Introduction to Python Fee UGent participants The summer school is free of charge for P",
-        "data analysis": "ction to statistics with R Expert track = Module 10 Multivariate data analysis with R + Module 2 Regression analysis with R NLP track = Module 3 Natural Language Processing + Mod",
-        "statistics": "e track = Module 1 Introduction to R + Module 12 Introduction to statistics with R Expert track = Module 10 Multivariate data analysis with R + Module 2 Regression analysis wi"
+        "cultural studies": "from institutions affiliated with the European Summer School in Cultural Studies (ESSCS), members of the European PhD-Net in Literary and Cultural Studies, and members of the Criti"
       },
       "detail_sections": [],
       "is_new": true
@@ -33961,7 +33980,7 @@
       "fee_eur": null,
       "application_link": "https://isprs-archives.copernicus.org/articles/L-2-W2-2026/",
       "source_url": "https://isprs-archives.copernicus.org/articles/L-2-W2-2026/",
-      "summary": "ISPRS-Archives â Volume L-2/W2-2026, 2026 December 19, 2026 | Home | Sitemap | The ISPRS Foundation | ð Login Home Society Society Overview & Organization Overview Organization Historical Background Centenary Video Interorganis. Activities Objectives and Activities Officers",
+      "summary": "ISPRS-Archives â Volume L-2/W2-2026, 2026 December 21, 2026 | Home | Sitemap | The ISPRS Foundation | ð Login Home Society Society Overview & Organization Overview Organization Historical Background Centenary Video Interorganis. Activities Objectives and Activities Officers",
       "recommendation_reason": "trusted source layer 1; topics: climate, remote sensing, GIS, AI; near-match only: application deadline is uncertain; duration is uncertain; online-only; funding is not explicit and fee equivalence is uncertain",
       "risk_points": "application deadline is uncertain; duration is uncertain; online-only; funding is not explicit and fee equivalence is uncertain",
       "sessions": [],
@@ -34102,158 +34121,6 @@
       },
       "detail_sections": [],
       "is_new": false
-    },
-    {
-      "title": "Fees and Funding",
-      "type": "short course",
-      "organizer": "Discovery: Fees and Funding | Faculty of Philosophy",
-      "source_layer": "discovery",
-      "region_priority": "global",
-      "location": "global",
-      "mode": "in-person",
-      "start_date": null,
-      "end_date": null,
-      "duration_days": null,
-      "deadline": "2022-12-01",
-      "deadline_status": "closed",
-      "funding_available": true,
-      "funding_type": [
-        "scholarship",
-        "bursary",
-        "stipend",
-        "financial support"
-      ],
-      "funding_evidence": "For advice on whether to apply you may contact the Director of Postgraduate Admissions, via the Postgraduate Administrator Grants from the University of Cambridge Vice-Chancellor’s Awards & Cambridge International Scholarships On behalf of the University, the Cambridge Trust offers the Vice-Chancellor's Awards (for UK and EU students) and the Cambridge International Scholarships (for international students) for those undertaking PhD studies.",
-      "topic_keywords": [
-        "philosophy"
-      ],
-      "eligibility": "PhD Students Open access at Cambridge Prospective Students Prospective Students overview Why Study Philosophy? Prospective Undergraduates Prospective Postgraduates",
-      "target_level": "MSc, PhD",
-      "fee": "£12,000",
-      "fee_eur": 14400.0,
-      "application_link": "https://www.phil.cam.ac.uk/fees-and-funding",
-      "source_url": "https://www.phil.cam.ac.uk/fees-and-funding",
-      "summary": "Fees and Funding | Faculty of Philosophy Skip to main content Faculty of Philosophy Menu Search Home About us People Job opportunities Research Prospective Students Current Students Events Library Contact Us More Home About us People Job opportunities Research Prospective Student",
-      "recommendation_reason": "in-person; target level: MSc, PhD; topics: philosophy; near-match only: application deadline has passed; duration is uncertain; fee exceeds EUR 400 without explicit funding",
-      "risk_points": "application deadline has passed; duration is uncertain; fee exceeds EUR 400 without explicit funding",
-      "sessions": [],
-      "application_opens": null,
-      "opening_evidence": "",
-      "flexible_research_dates": false,
-      "identity_key": "",
-      "discovery_verified": false,
-      "programme_key": "",
-      "evidence_sources": {},
-      "source_conflicts": [],
-      "funding_scope": "",
-      "financial_access_status": "self-funded",
-      "failed_hard_conditions": [
-        "application deadline has passed",
-        "duration is uncertain"
-      ],
-      "failed_recommendation_conditions": [
-        "fee exceeds EUR 400 without explicit funding"
-      ],
-      "score": 0.0,
-      "score_explanation": [
-        "in-person",
-        "target level: MSc, PhD",
-        "topics: philosophy",
-        "near-match only: application deadline has passed; duration is uncertain; fee exceeds EUR 400 without explicit funding"
-      ],
-      "first_seen": "2026-12-19",
-      "deadline_evidence": "application deadline of 1st December 2022",
-      "duration_evidence": "",
-      "fee_evidence": "£12,000",
-      "mode_evidence": "venue Cambridge CB3 9DA Email: philadmin@phil.cam.ac.uk",
-      "extraction_confidence": 0.75,
-      "title_zh": "",
-      "organizer_zh": "",
-      "organizer_zh_curated": false,
-      "location_zh": "",
-      "summary_zh": "",
-      "eligibility_zh": "",
-      "recommendation_reason_zh": "",
-      "risk_points_zh": "",
-      "primary_topics": [
-        "philosophy"
-      ],
-      "secondary_topics": [],
-      "topic_evidence": {
-        "philosophy": "Fees and Funding | Faculty of Philosophy Fees and Funding Postgraduate Students in Philosophy at Cambridge are funded from a considerable va"
-      },
-      "detail_sections": [],
-      "is_new": true
-    },
-    {
-      "title": "Useful Information",
-      "type": "summer school",
-      "organizer": "Discovery: Summer School of the Standing Group on Extremism and Democracy, University of Bologna, 6 – 10 July 2026",
-      "source_layer": "discovery",
-      "region_priority": "global",
-      "location": "global",
-      "mode": "uncertain",
-      "start_date": "2026-07-06",
-      "end_date": "2026-07-10",
-      "duration_days": 5,
-      "deadline": null,
-      "deadline_status": "closed",
-      "funding_available": null,
-      "funding_type": [],
-      "funding_evidence": "",
-      "topic_keywords": [],
-      "eligibility": "PhD students, our prizes recognise service and achievement across the profession",
-      "target_level": "PhD, early-career researcher",
-      "fee": "Faculty About Since 2018, the biennial Summer School on Concepts and Methods for Research on Far-Rig",
-      "fee_eur": null,
-      "application_link": "https://ecpr.eu/Events/353",
-      "source_url": "https://ecpr.eu/Events/353",
-      "summary": "Summer School of the Standing Group on Extremism and Democracy, University of Bologna, 6 – 10 July 2026 You are currently browsing offline My ECPR My Profile My Account My Invoices My Event Applications My Funding Applications My Prizes My Groups My Agreements My Events Help Cent",
-      "recommendation_reason": "5 days; target level: PhD, early-career researcher; near-match only: programme has already started; in-person status is uncertain; funding is not explicit and fee equivalence is uncertain",
-      "risk_points": "programme has already started; in-person status is uncertain; funding is not explicit and fee equivalence is uncertain",
-      "sessions": [],
-      "application_opens": null,
-      "opening_evidence": "",
-      "flexible_research_dates": false,
-      "identity_key": "",
-      "discovery_verified": false,
-      "programme_key": "",
-      "evidence_sources": {},
-      "source_conflicts": [],
-      "funding_scope": "",
-      "financial_access_status": "unresolved",
-      "failed_hard_conditions": [
-        "programme has already started",
-        "in-person status is uncertain"
-      ],
-      "failed_recommendation_conditions": [
-        "funding is not explicit and fee equivalence is uncertain"
-      ],
-      "score": 0.0,
-      "score_explanation": [
-        "5 days",
-        "target level: PhD, early-career researcher",
-        "near-match only: programme has already started; in-person status is uncertain; funding is not explicit and fee equivalence is uncertain"
-      ],
-      "first_seen": "2026-12-19",
-      "deadline_evidence": "",
-      "duration_evidence": "6 – 10 July 2026",
-      "fee_evidence": "Faculty About Since 2018, the biennial Summer School on Concepts and Methods for Research on Far-Rig",
-      "mode_evidence": "",
-      "extraction_confidence": 0.25,
-      "title_zh": "",
-      "organizer_zh": "",
-      "organizer_zh_curated": false,
-      "location_zh": "",
-      "summary_zh": "",
-      "eligibility_zh": "",
-      "recommendation_reason_zh": "",
-      "risk_points_zh": "",
-      "primary_topics": [],
-      "secondary_topics": [],
-      "topic_evidence": {},
-      "detail_sections": [],
-      "is_new": true
     }
   ]
 }
