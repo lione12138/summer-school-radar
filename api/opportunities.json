@@ -3,7 +3,7 @@
   "_license_url": "https://creativecommons.org/licenses/by/4.0/",
   "_attribution": "Summa",
   "_canonical": "https://lione12138.github.io/summer-school-radar/",
-  "generated": "2026-12-20",
+  "generated": "2026-12-21",
   "upcoming_calls": [
     {
       "title": "Aalto International Summer Research Programme 2027",
@@ -307,6 +307,144 @@
       "sessions": []
     },
     {
+      "id": "opportunities/perimeter-undergraduate-summer-school-05e10293",
+      "edition_id": "edition:679c254e979b78a3",
+      "programme_id": "programme:74280eccf50ca905",
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/perimeter-undergraduate-summer-school-28ca08b8.html",
+      "programme_language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/perimeter-undergraduate-summer-school-28ca08b8.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/perimeter-undergraduate-summer-school-28ca08b8.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/perimeter-undergraduate-summer-school-28ca08b8.html"
+      },
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/perimeter-undergraduate-summer-school-05e10293.html",
+      "language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/perimeter-undergraduate-summer-school-05e10293.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/perimeter-undergraduate-summer-school-05e10293.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/perimeter-undergraduate-summer-school-05e10293.html"
+      },
+      "official_url": "https://academicjobsonline.org/ajo/jobs/33186",
+      "title": "Perimeter Undergraduate Summer School",
+      "title_zh": "Perimeter Institute 本科生暑期学校",
+      "type": "summer school",
+      "organizer": "Perimeter Institute",
+      "organizer_zh": "Perimeter Institute",
+      "location": "Waterloo, Ontario, Canada",
+      "location_zh": "加拿大安大略省滑铁卢",
+      "mode": "in-person",
+      "start_date": "2027-06-14",
+      "end_date": "2027-06-25",
+      "duration_days": 12,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-01-17",
+      "application_status": "open",
+      "directory_tier": "funded-or-low-fee",
+      "financial_summary": "Fee EUR 0 · Travel support, accommodation and meals for successful applicants.",
+      "fee": "Free summer school",
+      "fee_eur": 0.0,
+      "funding_available": true,
+      "funding_type": [
+        "travel support",
+        "accommodation",
+        "meals"
+      ],
+      "funding_scope": "Travel support, accommodation and meals for successful applicants.",
+      "financial_terms": {
+        "participation_fee": "Free summer school",
+        "fee_eur": 0.0,
+        "fee_status": "stated",
+        "support_status": "offered",
+        "support_scope": "Travel support, accommodation and meals for successful applicants.",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "offered",
+        "cost_status": "free",
+        "fee_options": []
+      },
+      "topics": [
+        "physics"
+      ],
+      "primary_topics": [
+        "physics"
+      ],
+      "secondary_topics": [],
+      "summary": "Perimeter Institute's two-week undergraduate school covers modern theoretical physics through short courses, independent study and collaborative problem solving.",
+      "summary_zh": "Perimeter Institute 在加拿大滑铁卢举办为期两周的本科生暑期学校。参与者通过短课、自主学习和小组解题接触现代理论物理课题。",
+      "eligibility": "",
+      "eligibility_zh": "",
+      "sessions": []
+    },
+    {
+      "id": "opportunities/proteomics-bioinformatics-d46864dc",
+      "edition_id": "edition:8dae94d81fdcdf73",
+      "programme_id": "programme:40a1c78f322a51bb",
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/proteomics-bioinformatics-25cdd575.html",
+      "programme_language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/proteomics-bioinformatics-25cdd575.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/proteomics-bioinformatics-25cdd575.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/proteomics-bioinformatics-25cdd575.html"
+      },
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/proteomics-bioinformatics-d46864dc.html",
+      "language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/proteomics-bioinformatics-d46864dc.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/proteomics-bioinformatics-d46864dc.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/proteomics-bioinformatics-d46864dc.html"
+      },
+      "official_url": "https://www.ebi.ac.uk/training/events/proteomics-bioinformatics-2027/",
+      "title": "Proteomics bioinformatics",
+      "title_zh": "蛋白质组学生物信息学",
+      "type": "training course",
+      "organizer": "EMBL-EBI Training",
+      "organizer_zh": "EMBL-EBI Training",
+      "location": "United Kingdom",
+      "location_zh": "英国",
+      "mode": "in-person",
+      "start_date": "2027-07-12",
+      "end_date": "2027-07-16",
+      "duration_days": 5,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-03-14",
+      "application_status": "open",
+      "directory_tier": "funded-or-low-fee",
+      "financial_summary": "travel grant, fee waiver · amount not stated",
+      "fee": "",
+      "fee_eur": null,
+      "funding_available": true,
+      "funding_type": [
+        "travel grant",
+        "fee waiver"
+      ],
+      "funding_scope": "",
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "offered",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "offered",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "topics": [
+        "bioinformatics",
+        "data analysis",
+        "databases"
+      ],
+      "primary_topics": [
+        "bioinformatics"
+      ],
+      "secondary_topics": [
+        "data analysis",
+        "databases"
+      ],
+      "summary": "Proteomics bioinformatics | EMBL-EBI Training EMBL-EBI Training Live training Course at EMBL-EBI Proteomics bioinformatics Login Register John doe My learning My playlists My account Contact us Logout Course at EMBL-EBI Proteomics bioinformatics 2027 Course overview Programme How",
+      "summary_zh": "蛋白质组学生物信息学 | EMBL-EBI Training EMBL-EBI Training 在 EMBL-EBI 举办的线下培训课程 蛋白质组学生物信息学 登录 注册 John doe 我的学习 我的播放列表 我的账户 联系我们 退出 在 EMBL-EBI 举办的课程 蛋白质组学生物信息学 2027 课程概览 课程安排 如何",
+      "eligibility": "",
+      "eligibility_zh": "",
+      "sessions": []
+    },
+    {
       "id": "opportunities/introduction-to-metabolomics-analysis-ca5054c1",
       "edition_id": "edition:95fe8f3c01e7aa23",
       "programme_id": "programme:6cf4be91ec7187f3",
@@ -583,69 +721,6 @@
       "summary_zh": "复杂系统物理学春季学院旨在通过为期4周的密集课程，让学生接触研究前沿的一系列专题。",
       "eligibility": "The Spring College is part of the PCS Master programme and it is open to qualified Master and PhD students, and to young researchers.",
       "eligibility_zh": "春季学院是PCS硕士项目的一部分，面向符合条件的硕士生、博士生和年轻研究人员开放。",
-      "sessions": []
-    },
-    {
-      "id": "opportunities/imaging-based-spatial-omics-0fabf33d",
-      "edition_id": "edition:71783f1c83838f35",
-      "programme_id": "programme:54ec82e1ae607b7a",
-      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/imaging-based-spatial-omics-518e6630.html",
-      "programme_language_urls": {
-        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/imaging-based-spatial-omics-518e6630.html",
-        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/imaging-based-spatial-omics-518e6630.html",
-        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/imaging-based-spatial-omics-518e6630.html"
-      },
-      "url": "https://lione12138.github.io/summer-school-radar/opportunities/imaging-based-spatial-omics-0fabf33d.html",
-      "language_urls": {
-        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/imaging-based-spatial-omics-0fabf33d.html",
-        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/imaging-based-spatial-omics-0fabf33d.html",
-        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/imaging-based-spatial-omics-0fabf33d.html"
-      },
-      "official_url": "https://www.embl.org/about/info/course-and-conference-office/events/iso27-01/",
-      "title": "Imaging-based spatial-omics",
-      "title_zh": "基于成像的空间组学",
-      "type": "practical course",
-      "organizer": "EMBL Practical Courses",
-      "organizer_zh": "EMBL Practical Courses",
-      "location": "TBC Introduction to Material (15 minutes)",
-      "location_zh": "待定 材料介绍（15分钟）",
-      "mode": "in-person",
-      "start_date": "2027-08-29",
-      "end_date": "2027-09-03",
-      "duration_days": 6,
-      "flexible_research_dates": false,
-      "application_deadline": "2027-05-23",
-      "application_status": "closed",
-      "directory_tier": "programme-library",
-      "financial_summary": "Registration-fee scholarship for selected participants · fee otherwise not stated",
-      "fee": "",
-      "fee_eur": null,
-      "funding_available": true,
-      "funding_type": [
-        "travel grant",
-        "fee waiver",
-        "financial support"
-      ],
-      "funding_scope": "registration fee covered",
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "offered",
-        "support_scope": "registration fee covered",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "topics": [],
-      "primary_topics": [],
-      "secondary_topics": [],
-      "summary": "Imaging-based spatial-omics – Course and Conference Office European Molecular Biology Laboratory Home Directory Search Edit EMBO Practical Course Imaging-based spatial-omics Overview Speakers Preliminary programme Practical information Sponsors Media kit Overview Course overview",
-      "summary_zh": "基于成像的空间组学——课程与会议办公室 European Molecular Biology Laboratory 主页 目录 搜索 编辑 EMBO Practical Course 基于成像的空间组学 概览 讲者 初步日程 实用信息 赞助商 媒体资料包 概览 课程概览",
-      "eligibility": "PhD students, postdocs and staff",
-      "eligibility_zh": "博士生、博士后及工作人员",
       "sessions": []
     },
     {
@@ -3005,7 +3080,7 @@
       },
       "official_url": "https://www.icts.res.in/program/wsbp",
       "title": "Winter School on Biological Physics",
-      "title_zh": "生物物理学冬季学校",
+      "title_zh": "生物物理冬季学校",
       "type": "winter school",
       "organizer": "International Centre for Theoretical Sciences (ICTS-TIFR)",
       "organizer_zh": "International Centre for Theoretical Sciences (ICTS-TIFR)",
@@ -3062,9 +3137,9 @@
         "engineering"
       ],
       "summary": "Winter School on Biological Physics ORGANIZERS Vijay Balasubramaniam (University of Pennsylvania, Philadelphia, USA) , Sanjay Jain (University of Delhi and Santa Fe Institute) , Vijaykumar Krishnamurthy (ICTS-TIFR, Bengaluru, India) and Mukund Thattai (NCBS, Bengaluru, India) DAT",
-      "summary_zh": "生物物理学冬季学校 组织者：Vijay Balasubramaniam（University of Pennsylvania, Philadelphia, USA）、Sanjay Jain（University of Delhi and Santa Fe Institute）、Vijaykumar Krishnamurthy（ICTS-TIFR, Bengaluru, India）和 Mukund Thattai（NCBS, Bengaluru, India）DAT",
+      "summary_zh": "生物物理冬季学校 组织者：Vijay Balasubramaniam（University of Pennsylvania, Philadelphia, USA）、Sanjay Jain（University of Delhi and Santa Fe Institute）、Vijaykumar Krishnamurthy（ICTS-TIFR, Bengaluru, India）和 Mukund Thattai（NCBS, Bengaluru, India） DAT",
       "eligibility": "criteria: This winter School invites PhD students and postdoctoral researchers",
-      "eligibility_zh": "标准：本次冬季学校面向博士生和博士后研究人员",
+      "eligibility_zh": "条件：本次冬季学校面向博士生和博士后研究人员",
       "sessions": []
     },
     {
