@@ -4,6 +4,7 @@ import json
 from datetime import date
 from typing import Any
 
+from .programme_catalog import catalogue_deadline_status
 from .site_assets import render_template
 from .site_components import bilingual
 from .site_layout import footer_section, site_nav
@@ -135,8 +136,11 @@ def _edition_card(edition: dict[str, Any]) -> str:
 
 
 def _edition_status(edition: dict[str, Any]) -> tuple[str, str, str]:
-    if str(edition.get("deadline_status")) == "open":
+    status = catalogue_deadline_status(edition)
+    if status == "open":
         return "programme.open", "Applications open", "申请开放"
+    if status == "uncertain":
+        return "programme.uncertain", "Application status unconfirmed", "申请状态待核实"
     start = _parse_date(edition.get("start_date"))
     end = _parse_date(edition.get("end_date")) or start
     today = date.today()

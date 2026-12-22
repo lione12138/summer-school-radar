@@ -6,9 +6,4 @@
   {% if rows %}
   {% include "home/opportunity_table.html" %}
   {% endif %}
-  {% if curated_rows %}
-  {% with rows=curated_rows, qualified=false, curated=true, table_class="curated-table" %}
-  {% include "home/opportunity_table.html" %}
-  {% endwith %}
-  {% endif %}
 </section>

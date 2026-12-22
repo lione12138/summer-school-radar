@@ -50,3 +50,29 @@ discovery record that must remain unpublished without an audit. Two listing
 cases test ICTP/GFZ links within the production eight-link budget. The committed
 before/after results compare identical supplied pages and source configuration;
 they do not claim whole-web recall. See `docs/COVERAGE_AUDIT_2026-10-21.md`.
+
+## December 2026 payment and registration replay
+
+Run `python benchmarks/participation.py` from the repository root with the package
+installed. The offline test suite checks the same metrics at **2026-12-22**.
+Six hand-labelled cases use short reconstructed excerpts based on the linked
+official pages and a synthetic course heading. The ELLIS case exercises its
+collector with a frozen registration page. There are four separate scores,
+each initially 6/6:
+
+- Participant fee in EUR, excluding pay, cancellation charges and grant ceilings.
+- Support status, distinguishing conditional awards from confirmed benefits.
+- Public tier, including withheld listings under the configured price caps.
+- In-person deadline or closure, independent of remote participation.
+
+Seven selected title and URL pairs come from the 2026-12-21 Brave results.
+Four are labelled for follow-up and three are negative controls. The archived
+results omit search snippets. Replaying title and URL alone retains **3/4**
+targets and admits **0/3** controls. IAIFI lacks an institutional or year signal
+in those two fields and remains a visible replay miss. The live run did retain
+IAIFI with richer input. A follow-up label says nothing about publishability.
+
+This fixed sample measures specific regression risks. It cannot estimate
+whole-web recall, model-audit precision, or the production publication rate.
+The runner does not require network access or API credentials and does not
+modify the September or October baselines.

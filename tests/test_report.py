@@ -130,14 +130,16 @@ def test_report_escapes_collection_notes() -> None:
 
 
 def test_report_does_not_describe_multi_session_window_as_continuous_duration() -> None:
-    candidate = apply_hard_filters(sample_candidate(PROFILE), PROFILE)
-    candidate.start_date = date(2026, 6, 29)
-    candidate.end_date = date(2026, 8, 14)
+    candidate = sample_candidate(PROFILE)
+    year = date.today().year + 1
+    candidate.start_date = date(year, 6, 29)
+    candidate.end_date = date(year, 8, 14)
     candidate.duration_days = 12
     candidate.sessions = [
-        ProgrammeSession("Pre-sessional 1", date(2026, 6, 29), date(2026, 7, 3)),
-        ProgrammeSession("Session 1", date(2026, 7, 6), date(2026, 7, 17)),
+        ProgrammeSession("Pre-sessional 1", date(year, 6, 29), date(year, 7, 3)),
+        ProgrammeSession("Session 1", date(year, 7, 6), date(year, 7, 17)),
     ]
+    apply_hard_filters(candidate, PROFILE)
 
     markdown = render_report(rank_candidates([candidate]), [])
 

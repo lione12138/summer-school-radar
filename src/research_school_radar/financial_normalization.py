@@ -9,7 +9,7 @@ from dataclasses import asdict, dataclass
 import re
 from typing import TYPE_CHECKING
 
-from .fee_extraction import _parse_amount
+from .fee_extraction import _fee_currency, _labelled_prices, _parse_amount
 from .financial_evidence import benefit_facts, benefit_status
 
 if TYPE_CHECKING:
@@ -43,7 +43,12 @@ class FinancialTerms:
 _CONDITIONAL = re.compile(
     r"\b(?:may|might|possible|possibly|limited|competitive|selected participants|"
     r"eligible|not guaranteed|subject to|if they meet|depending on financial need|"
-    r"demonstrating financial need|needs?[- ]based|will (?:also )?be considered)\b|可能な場合", re.I,
+    r"demonstrating financial need|needs?[- ]based|will (?:also )?be considered|"
+    r"on merit and need|awarded on merit|apply for (?:a )?(?:grant|scholarship))\b|可能な場合", re.I,
+)
+_SUPPORT_REFERRAL = re.compile(
+    r"\b(?:see|refer to|visit|consult)\b[^.]{0,100}\b(?:support page|funding page|"
+    r"website|information on (?:available )?(?:waivers?|fee waivers?|grants?|scholarships?))\b", re.I,
 )
 
 _CURRENCY = r'EUR|USD|GBP|CHF|CNY|RMB|JPY|INR|KRW|SGD|AUD|CAD'
@@ -55,6 +60,14 @@ _MONEY = re.compile(
 
 def fee_options(fee: str) -> tuple[FeeOption, ...]:
     """Parse only the participant fee field, never amounts from award evidence."""
+    prices = _labelled_prices(fee)
+    if prices:
+        return tuple(
+            FeeOption(amount, currency, label.casefold())
+            for label, token in prices[1]
+            if (currency := _fee_currency(token))
+            and (amount := _parse_amount(re.sub(r"^[^\d]+", "", token))) is not None
+        )
     matches = list(_MONEY.finditer(fee))
     options = []
     for index, match in enumerate(matches):
@@ -77,6 +90,8 @@ def financial_terms(candidate: Candidate) -> FinancialTerms:
         status = 'unknown'
     elif _CONDITIONAL.search(support):
         status = 'conditional'
+    elif _SUPPORT_REFERRAL.search(candidate.funding_evidence):
+        status = 'unknown'
     else:
         status = 'offered'
     fee_status = 'stated' if candidate.fee or candidate.fee_eur is not None else 'unknown'
@@ -91,16 +106,22 @@ def financial_terms(candidate: Candidate) -> FinancialTerms:
     accommodation = benefit_status(facts, 'accommodation')
     meals = benefit_status(facts, 'meals')
     travel = benefit_status(facts, 'travel')
-    if accommodation == meals == 'covered' and candidate.funding_available is True:
+    # A separately guaranteed housing benefit can coexist with competitive
+    # travel support. A limitation applying to the entire award still wins.
+    if (accommodation == 'covered' and travel == 'conditional' and candidate.funding_available is True
+            and any(fact.benefit == "accommodation"
+                    and not _CONDITIONAL.search(fact.evidence) for fact in facts)
+            and not re.search(r"\b(?:limited (?:awards|grants|places)|limited number|"
+                              r"only (?:selected|eligible)|competitive (?:awards|grants))\b", support, re.I)):
         status = 'offered'
     if candidate.funding_available is True and facts and all(fact.status in {'not_covered', 'unknown'} for fact in facts):
         status = 'conflicting' if any(fact.status == 'not_covered' for fact in facts) else 'unknown'
     if 'conflicting' in {accommodation, meals, travel}:
         status = 'unknown'
-    if candidate.funding_available is not True:
+    if candidate.funding_available is not True or (status == 'unknown' and _SUPPORT_REFERRAL.search(candidate.funding_evidence)):
         accommodation = meals = travel = 'unknown'
     if travel == 'covered':
-        travel = 'offered'
+        travel = 'conditional' if status == 'conditional' else 'offered'
     return FinancialTerms(
         candidate.fee, candidate.fee_eur, fee_status, status, candidate.funding_scope,
         'included' if re.search(r'accommodation', included_text, re.I) else accommodation,

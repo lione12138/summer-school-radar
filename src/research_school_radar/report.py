@@ -6,7 +6,7 @@ from pathlib import Path
 from .atomic_io import write_text_atomic
 from .models import Candidate
 from .programme_sessions import programme_duration_label
-from .publication import is_high_quality
+from .publication import public_tier
 from .urls import markdown_link, markdown_text
 from .utils import format_duration, topics_label
 
@@ -15,7 +15,7 @@ def _high_quality(candidates: list[Candidate]) -> list[Candidate]:
     return [
         item
         for item in candidates
-        if is_high_quality(item)
+        if public_tier(item) == "self-funded"
     ]
 
 
@@ -31,7 +31,8 @@ def write_report(candidates: list[Candidate], output_dir: Path, errors: list[str
 
 
 def render_report(candidates: list[Candidate], errors: list[str]) -> str:
-    full = [item for item in candidates if item.fully_qualified][:10]
+    full = [item for item in candidates if public_tier(item) in {"funded", "low-fee"}][:10]
+    competitive = [c for c in candidates if public_tier(c) == "competitive"][:10]
     high = _high_quality(candidates)[:10]
     lines = [f"# Summa Report - {date.today().isoformat()}", ""]
 
@@ -45,10 +46,13 @@ def render_report(candidates: list[Candidate], errors: list[str]) -> str:
         lines.extend(_qualified_table(full))
     else:
         lines.extend(["**No funded or low-fee recommendations found.**", ""])
+    if competitive:
+        lines.extend(["", "## Competitive Funding", ""])
+        lines.extend(_near_table(competitive))
     if high:
         lines.extend(["", "## Officially Verified Self-Funded Schools", ""])
         lines.extend(_near_table(high))
-    if not full and not high:
+    if not full and not high and not competitive:
         lines.append("No open opportunities were found in the latest scan.")
 
     lines.append("")
@@ -74,7 +78,7 @@ def update_readme(readme_path: Path, candidates: list[Candidate]) -> bool:
 
 
 def render_readme_section(candidates: list[Candidate]) -> str:
-    full = [item for item in candidates if item.fully_qualified][:10]
+    full = [item for item in candidates if public_tier(item) in {"funded", "low-fee"}][:10]
     high = _high_quality(candidates)[:8]
     lines = [
         f"_Last scan: {date.today().isoformat()} · "

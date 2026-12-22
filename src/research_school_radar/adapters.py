@@ -34,6 +34,7 @@ from .asia_adapters import astroai, viasm, camp
 from .csha_adapter import csha_course
 from .ggi_adapter import ggi_school
 from .seasonal_adapters import aalto_asci, sfi_csss, ncas_storm, hzdr_summer
+from .summer_call_adapters import iaifi_school, oist_ocnc, whoi_gfd
 from .coverage_adapters import myclimate, imiscoe, princeton_climate, polito_iam, comade, ictp_college
 
 
@@ -362,6 +363,9 @@ def _iso_or_none(value: Any) -> date | None:
 
 
 _ADAPTERS: dict[str, Callable[[Page], dict[str, Any]]] = {
+    "iaifi.org": iaifi_school,
+    "oist.jp": oist_ocnc,
+    "gfd.whoi.edu": whoi_gfd,
     "aalto.fi": aalto_asci,
     "hzdr.de": hzdr_summer,
     "ncas.ac.uk": ncas_storm,

@@ -11,17 +11,25 @@ class BenefitFact:
 
 
 _BENEFITS = {
-    'accommodation': r'\baccommodation\b|\blodging\b',
+    'accommodation': r'\baccommodations?\b|\blodging\b',
     'meals': r'\bmeals\b|\bfull board\b',
     'travel': r'\btravel\b|\bairfare\b|国内旅費',
 }
 _NEGATIVE = re.compile(
     r'\b(?:not|never)\s+(?:be\s+)?(?:covered|provided|reimbursed|included|available)|'
     r'\bno\s+(?:travel\s+)?(?:support|funding)|'
-    r'\b(?:paid|covered)\s+(?:for\s+)?by\s+(?:the\s+)?participants', re.I,
+    r'\b(?:paid|covered)\s+(?:for\s+)?by\s+(?:the\s+)?participants|'
+    r'\b(?:at (?:an? )?(?:extra|additional) cost|for (?:an? )?(?:extra )?fee)\b', re.I,
 )
-_POSITIVE = re.compile(r'\bcover(?:ed|s)?\b|\breimburs\w+|\b(?:support|assistance|grants?)\b|補助', re.I)
-_CONDITIONAL = re.compile(r'\bmay|\bmight|\bpossible|\blimited|\bselected|\beligible|\bcompetitive|\bif\b|可能', re.I)
+_POSITIVE = re.compile(
+    r'\bcover(?:ed|s)?\b|\breimburs\w+|\b(?:support|assistance|grants?)\b|補助|'
+    r'\b(?:travel|airfare) funding is subject to\b|\ballowance for (?:domestic )?travel\b|'
+    r'\b(?:meals?|food|accommodation) (?:are|is|will be) provided\b|'
+    r'\baccommodation (?:at [\w -]{2,50} will be provided|provided free[ -]of[ -](?:charge|cost))\b', re.I,
+)
+_CONDITIONAL = re.compile(
+    r'\b(?:may|might|possible|limited|selected|eligible|competitive|if|subject to|depending on)\b|可能', re.I,
+)
 
 
 def benefit_facts(text: str) -> tuple[BenefitFact, ...]:

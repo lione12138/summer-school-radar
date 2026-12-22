@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from datetime import date
 from typing import Any
 
+from .programme_catalog import catalogue_deadline_status
 from .site_assets import render_template
 from .site_components import bilingual
 from .site_layout import footer_section, site_nav
@@ -168,10 +169,7 @@ def render_topic_page(
         nav=site_nav(home="../index.html", root="../"),
         bilingual_title=bilingual(facet.title, facet.title_zh),
         description=bilingual(facet.description, facet.description_zh),
-        count=bilingual(
-            f"{len(programmes)} verified recurring programme{'s' if len(programmes) != 1 else ''}",
-            f"共 {len(programmes)} 个已核实周期项目",
-        ),
+        count=_topic_counts(programmes),
         cards="".join(_programme_card(programme) for programme in programmes),
         footer=footer_section(date.today().isoformat(), root="../"),
     )
@@ -182,15 +180,37 @@ def render_topic_links(pages: list[tuple[TopicFacet, list[dict[str, Any]]]]) -> 
         {
             "href": f"topics/{facet.key}.html",
             "title": bilingual(facet.title, facet.title_zh),
-            "count": bilingual(f"{len(programmes)} programmes", f"{len(programmes)} 个项目"),
+            "count": _topic_counts(programmes),
         }
         for facet, programmes in pages
     ]
     return render_template("home/topic_links.html", links=links) if links else ""
 
 
+def _programme_status(programme: dict[str, Any]) -> str:
+    editions = programme.get("editions") or [programme.get("latest_edition") or {}]
+    statuses = {catalogue_deadline_status(edition) for edition in editions}
+    if "open" in statuses:
+        return "open"
+    return "uncertain" if "uncertain" in statuses else "closed"
+
+
+def _topic_counts(programmes: list[dict[str, Any]]) -> str:
+    # Count distinct programmes, even when several editions remain open.
+    statuses = [_programme_status(programme) for programme in programmes]
+    opened, archived, uncertain = (statuses.count(state) for state in ("open", "closed", "uncertain"))
+    return bilingual(
+        f"{opened} open · {archived} archived" + (f" · {uncertain} unconfirmed" if uncertain else ""),
+        f"开放 {opened} · 历史 {archived}" + (f" · 待核实 {uncertain}" if uncertain else ""),
+    )
+
+
 def _programme_card(programme: dict[str, Any]) -> str:
-    latest = programme.get("latest_edition") or {}
+    status = {
+        "open": ("Applications open", "申请开放"),
+        "closed": ("Programme library", "周期项目库"),
+        "uncertain": ("Application status unconfirmed", "申请状态待核实"),
+    }[_programme_status(programme)]
     return render_template(
         "topic/programme_card.html",
         href=f"../programmes/{programme['slug']}.html",
@@ -207,10 +227,7 @@ def _programme_card(programme: dict[str, Any]) -> str:
             f"{programme.get('edition_count', 0)} verified edition(s)",
             f"已核实 {programme.get('edition_count', 0)} 届",
         ),
-        latest_status=bilingual(
-            "Applications open" if latest.get("deadline_status") == "open" else "Programme library",
-            "申请开放" if latest.get("deadline_status") == "open" else "周期项目库",
-        ),
+        latest_status=bilingual(*status),
     )
 
 

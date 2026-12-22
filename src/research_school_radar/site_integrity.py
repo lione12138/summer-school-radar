@@ -138,6 +138,55 @@ def _validate_public_api(site_dir: Path) -> list[str]:
     for item in opportunities.get("opportunities", []) if opportunities else []:
         if isinstance(item, dict) and item.get("programme_id") not in known_programmes:
             errors.append(f"opportunity references unknown programme: {item.get('programme_id')}")
+    if opportunities and programmes:
+        errors.extend(_validate_open_calls(site_dir, opportunities, programmes))
+    return errors
+
+
+def _validate_open_calls(site_dir: Path, api: dict, catalogue: dict) -> list[str]:
+    """Validate static release artifacts using their build date, even on a later CI run."""
+    errors = []
+    as_of = api.get("generated") or ""
+    current = {}
+    for item in api.get("opportunities", []):
+        if not isinstance(item, dict) or item.get("application_status") != "open":
+            continue
+        identity = item.get("edition_id")
+        deadline = item.get("application_deadline")
+        if identity in current or not identity or (deadline and deadline < as_of):
+            errors.append(f"duplicate or stale open edition: {identity}")
+        current[identity] = item.get("funding_tier")
+    for programme in catalogue.get("programmes", []):
+        if not isinstance(programme, dict):
+            continue
+        for edition in programme.get("editions", []):
+            if edition.get("deadline_status") != "open":
+                continue
+            if edition.get("id") not in current or (edition.get("deadline") or as_of) < as_of:
+                errors.append(f"stale programme status: {edition.get('id')}")
+    for lang in ("en", "zh"):
+        path = site_dir / lang / "index.html"
+        if not path.is_file():
+            continue
+        soup = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser")
+        seen = set()
+        for row in soup.select(".opportunity-tier tr[data-status]"):
+            identity = row.get("data-edition")
+            if (identity in seen or identity not in current or row.get("data-deadline") != "open"
+                    or row.get("data-funding") != current.get(identity)):
+                errors.append(f"duplicate, stale or mismatched {lang} card: {identity}")
+            seen.add(identity)
+    for filename, tier in (("feed.xml", None), ("feed-funded.xml", "funded"), ("feed-competitive.xml", "competitive")):
+        try:
+            feed = ElementTree.parse(site_dir / filename)
+        except (OSError, ElementTree.ParseError) as exc:
+            errors.append(f"missing or invalid {filename}: {exc}")
+            continue
+        for entry in feed.findall("channel/item"):
+            identity = entry.findtext("{urn:summa:edition}id")
+            actual = current.get(identity)
+            if not actual or actual == "unresolved" or (tier and actual != tier):
+                errors.append(f"unauthorized edition in {filename}: {identity}")
     return errors
 
 

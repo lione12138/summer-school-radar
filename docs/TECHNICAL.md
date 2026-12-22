@@ -81,7 +81,11 @@ An opportunity is treated as fully qualified only when all hard conditions are s
 - in-person or substantially on-site, not online-only
 - the programme is genuine short-form research training; topic tags are optional classification metadata
 
-The public model has two independent gates. Deadline, duration, in-person mode, meaningful title, and a safe official link are fail-closed publication conditions. Financial accessibility is the stricter recommendation condition: funded or no-more-than-EUR-400 records receive the recommendation label, while clearly priced self-funded schools may appear in a separate directory only when total and per-day caps pass. A current official programme with no stated fee/funding may appear in the plainly labelled ordinary directory, without an affordability recommendation. Known expensive courses cannot use that tier. Verified programmes whose applications are closed may appear only in the recurring-programme library and never enter current counts or RSS; each library card labels the event itself as upcoming, ongoing, or past.
+A publication decision combines deadline, duration, on-site participation, URL, title, evidence and review checks. The public_tier function assigns at most one category per open edition. Guaranteed benefits, competitive support, low fees, verified self-funding and unstated costs appear separately. For competitive funding and self-funded entries with known costs, apply both EUR 1,500 total and EUR 150 per day limits before any award. The public API retains directory_tier for compatibility and adds funding_tier for the precise category.
+
+Confirmed editorial entries pass the same checks after the AI stage. Their details and history appear in the public APIs while they remain separate from both scanner and display snapshots. A status refresh evaluates documented opening windows and expires old deadlines. Historical pages with no new confirmation use a pending-verification label while a future deadline remains. Publication validation checks cards and all three XML channels against open API editions.
+
+Discovery shares 24 queries across rotating groups and up to four empty-source recovery requests. Autumn recovery targets the following summer, January through June targets the current year and July through September overlaps both. A maximum of eight official-resolution queries and 40 new pages still applies. Private discovery reports record per-URL outcomes. The December replay in benchmarks/participation.py measures fee, funding, deadline and search retention on frozen examples.
 
 Temporal validation is independent of extracted deadline status. A programme whose relevant start date has arrived is closed even if a page supplies a later date labelled as a deadline; a deadline later than the programme start is itself a hard validation failure. For multi-session programmes, the relevant start is the latest selectable session start.
 
@@ -357,10 +361,10 @@ AI output is integrated through `ai_home.py`:
   `opportunity` or `application`; legacy unclassified outputs, fee pages,
   funding pages, and indexes cannot create standalone opportunities.
 - The merged copies are run through `apply_hard_filters` and `rank_candidates`
-  before rendering the existing three homepage tables.
+  before rendering the homepage tiers.
 
-AI output never mutates the scanner's original `Candidate` objects and does not
-affect Markdown reports, RSS inclusion, scan state, or curated data. The public
+AI output leaves original scanner fields, scan state and editorial data intact.
+RSS and Markdown keep deterministic content and require an approved edition, tier and deadline match. The public
 homepage can reflect AI-filled evidence, but qualification remains a result of
 the same deterministic hard filters. The manual curation path is:
 

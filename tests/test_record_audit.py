@@ -348,7 +348,7 @@ def test_deterministic_record_audit_catches_cross_field_and_navigation_errors() 
     assert {"end_date", "deadline", "location", "summary"} <= fields
 
 
-def test_site_record_audit_gate_removes_only_homepage_copy(tmp_path) -> None:
+def test_site_record_audit_gate_suppresses_home_and_feed_but_retains_raw_record(tmp_path) -> None:
     candidate = _candidate()
     audit_item = {
         "audit_key": audit_key(candidate),
@@ -363,4 +363,4 @@ def test_site_record_audit_gate_removes_only_homepage_copy(tmp_path) -> None:
 
     assert payload["opportunities"] == []
     assert len(payload["scanner_opportunities"]) == 1
-    assert "Example AI Summer School" in (tmp_path / "feed.xml").read_text(encoding="utf-8")
+    assert "Example AI Summer School" not in (tmp_path / "feed.xml").read_text(encoding="utf-8")

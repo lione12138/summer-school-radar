@@ -22,13 +22,16 @@ from .utils import clean_space, evidence_window, first_match, sanitize_location
 
 
 FUNDING_PATTERNS = {
+    "salary": r"\b(?:students?|participants?|fellows?) (?:will )?receive (?:an? )?(?:daily |monthly )?salary\b",
     "travel grant": (
         r"travel grant[s]?|travel bursar(?:y|ies)|travel support"
+        r"|reimbursement of (?:their )?travel (?:costs?|expenses?)"
         r"|travel(?:\s*(?:&|and)\s*subsistence|\s+costs?)?[^.\n]{0,30}"
         r"(?:covered|reimbursed|claimed back)"
         r"|covers?[^.\n]{0,20}(?:travel costs?|airfare|flights?)"
     ),
     "scholarship": r"scholarship[s]?",
+    "registration grant": r"\bregistration grants?\s+(?:is|are) available\b",
     "bursary": r"bursar(?:y|ies)",
     # "fellowship" alone is ambiguous (membership grade such as "IEEE Fellow",
     # or a separate research-fellowship job), so require a funding cue.
@@ -49,12 +52,12 @@ FUNDING_PATTERNS = {
     "accommodation support": (
         r"accommodation support|covered accommodation|accommodation is covered|free accommodation"
         r"|(?:accommodation|board and lodging|board|lodging|meals?)\s+"
-        r"(?:is|are|will be)?\s*(?:provided\s+free of charge|covered)"
+        r"(?:is|are|will be)?\s*(?:provided\s+free[ -]of[ -](?:charge|cost)|covered)"
         r"|(?:covers?|reimburses?)\s+(?:accommodation|board|lodging|subsistence|meals)"
     ),
     "financial support": (
         r"(?:financial|funding) support\s+(?:(?:is|will be)\s+)?(?:available|offered|provided)"
-        r"|funding (?:is )?available"
+        r"|funding (?:is )?available|financial assistance is available to a limited number"
         r"|fully funded|all costs?[^.\n]{0,15}covered"
     ),
 }
@@ -143,6 +146,17 @@ _STRONG_CLOSED_PATTERNS = [
     r"application(?:s)?\s+(?:period|window)[^.]{0,20}(?:closed|ended|over)",
     r"(?<!early\s)registration\s+is\s+closed",
 ]
+_ONSITE_CLOSED = re.compile(
+    r"\b(?:in[- ]person|on[- ]?site|physical)\s+(?:registration|applications?)\b"
+    r"[^.!?]{0,90}?\b(?:is|are|have|has|now)\s+(?:now\s+)?(?:been\s+)?closed\b", re.I,
+)
+
+
+def onsite_registration_closed(text: str) -> bool:
+    """An open remote stream cannot reopen a closed physical registration."""
+    return bool(_ONSITE_CLOSED.search(text))
+
+
 _WEAK_CLOSED_PATTERNS = [
     # Require an application/registration context: a bare "deadline has passed"
     # may be an early-bird or abstract deadline while the school is still open.
@@ -170,7 +184,7 @@ _APPLICATIONS_OPEN_PATTERNS = [
 
 
 def _applications_closed(text: str) -> bool:
-    if any(re.search(p, text, flags=re.IGNORECASE) for p in _STRONG_CLOSED_PATTERNS):
+    if onsite_registration_closed(text) or any(re.search(p, text, flags=re.IGNORECASE) for p in _STRONG_CLOSED_PATTERNS):
         return True
     if any(re.search(p, text, flags=re.IGNORECASE) for p in _WEAK_CLOSED_PATTERNS):
         return not any(re.search(p, text, flags=re.IGNORECASE) for p in _APPLICATIONS_OPEN_PATTERNS)
@@ -190,6 +204,7 @@ IN_PERSON_PATTERNS = [
     r"hosted in",
     r"will be hosted at",
     r"will (?:take place|be held) in (?!an? (?:online|virtual))",
+    r"(?:takes?|will take) place at (?:the )?[^.]{1,50}\bsites? in [A-Z]",
     r"course at (?:EMBL|the European Bioinformatics Institute)",
 ]
 def extract_candidate(page: Page, profile: dict, *, as_of: date | None = None) -> Candidate | None:
@@ -326,6 +341,13 @@ def extract_candidate(page: Page, profile: dict, *, as_of: date | None = None) -
     else:
         fee = _extract_fee(text)
         fee_eur = _fee_to_eur(fee, profile)
+    onsite_closed = _ONSITE_CLOSED.search(text)
+    if onsite_closed:
+        # Continued registration and ticket prices on an online-only update
+        # belong to a different participation channel. Keep the closure proof.
+        deadline, deadline_evidence = None, onsite_closed[0]
+        if re.search(r"\b(?:online|virtual)\b", text[onsite_closed.end():onsite_closed.end() + 220], re.I):
+            mode, fee, fee_eur = "online", "", None
     # _extract_location already sanitizes, but an override (e.g. a JSON-LD
     # location) bypasses it. Never use the raw override as its own fallback:
     # doing so resurrects placeholders such as "No location set".
@@ -355,6 +377,11 @@ def extract_candidate(page: Page, profile: dict, *, as_of: date | None = None) -
         ]
     )
 
+    status = overrides.get("deadline_status") or _deadline_status_from_text(text, deadline, as_of=as_of)
+    if onsite_closed:
+        status = "closed"
+    elif overrides.get("application_opens") and overrides["application_opens"] > (as_of or date.today()):
+        status = "not_open"
     return Candidate(
         title=str(overrides.get("title") or title),
         application_opens=overrides.get("application_opens"),
@@ -370,7 +397,7 @@ def extract_candidate(page: Page, profile: dict, *, as_of: date | None = None) -
         end_date=end,
         duration_days=duration_days,
         deadline=deadline,
-        deadline_status="not_open" if overrides.get("application_opens") and overrides["application_opens"] > (as_of or date.today()) else overrides.get("deadline_status") or _deadline_status_from_text(text, deadline, as_of=as_of),
+        deadline_status=status,
         funding_available=funding_available,
         funding_type=funding_types,
         funding_evidence=funding_evidence,
@@ -384,7 +411,7 @@ def extract_candidate(page: Page, profile: dict, *, as_of: date | None = None) -
         fee_eur=fee_eur,
         application_link=str(overrides.get("application_link") or page.url),
         source_url=page.url,
-        summary=str(overrides.get("summary") or _summary(text)),
+        summary=str(overrides.get("summary") or _summary(text, page.html)),
         recommendation_reason="",
         risk_points="",
         source_conflicts=list(overrides.get("source_conflicts", [])),
@@ -464,6 +491,21 @@ def _funding_offer_evidence(text: str) -> str:
     if board:
         travel = re.search(r'It is possible to ask for financial support to cover travel[^.]*\.', text, re.I)
         return ' '.join(part for part in (board[0], travel[0] if travel else '') if part)
+    # A grant limit often sits one sentence before a list of benefits or an
+    # award ceiling. Keep both together instead of presenting a universal offer.
+    limited = re.search(
+        r"\b(?:Financial assistance is available to a limited number of participants|"
+        r"A limited number of [^.\n]{0,65}registration grants? (?:is|are) available)"
+        r"[^.\n]{0,170}\.?(?:\s+(?:For full details|These funds)[^.\n]{0,220}\.?)?", text, re.I,
+    )
+    if limited:
+        return clean_space(limited[0])
+    salary = re.search(FUNDING_PATTERNS["salary"], text, re.I)
+    if salary and not NEGATION_BEFORE.search(text[max(0, salary.start() - 40):salary.start()]):
+        preceding = text[max(0, salary.start() - 160):salary.start()]
+        lodging = re.search(r"[^.]{0,90}accommodation provided free[ -]of[ -](?:charge|cost)[^.]*\.", preceding, re.I)
+        statement = _sentence_window(text, salary.start(), salary.end())
+        return clean_space(f"{lodging[0]} {statement}") if lodging else statement
     scope_match = REGISTRATION_FEE_COVERAGE_RE.search(text)
     if scope_match:
         return _sentence_window(text, scope_match.start(), scope_match.end())
@@ -478,7 +520,9 @@ def _funding_offer_evidence(text: str) -> str:
 
 def _sentence_window(text: str, start: int, end: int) -> str:
     sentence_start = max(text.rfind(".", 0, start), text.rfind("\n", 0, start)) + 1
-    period = text.find(".", end)
+    # Decimal fractions in salary and scholarship amounts are not sentence ends.
+    sentence_break = re.search(r"\.(?!\d)", text[end:])
+    period = end + sentence_break.start() if sentence_break else -1
     newline = text.find("\n", end)
     candidates = [value for value in (period, newline) if value >= 0]
     sentence_end = min(candidates) + 1 if candidates else min(len(text), end + 180)
@@ -713,5 +757,26 @@ def _region_priority(region: str, profile: dict) -> str:
     return "unclassified"
 
 
-def _summary(text: str) -> str:
-    return clean_space(text[:280])
+def _summary(text: str, html: str = "") -> str:
+    from .detail_content import has_navigation
+    if html:
+        from bs4 import BeautifulSoup
+        soup = BeautifulSoup(html, "html.parser")
+        main = soup.select_one("main, article, [role=main]") or soup
+        body = clean_space(text)
+        paragraphs = []
+        for node in main.select("p"):
+            if node.find_parent(["nav", "footer", "header", "aside", "form"]):
+                continue
+            paragraph = clean_space(node.get_text(" ", strip=True))
+            if len(paragraph) < 70 or has_navigation(paragraph):
+                continue
+            if paragraph not in body or paragraph in paragraphs:
+                continue
+            paragraphs.append(paragraph)
+            if sum(map(len, paragraphs)) >= 320:
+                break
+        if paragraphs:
+            summary = " ".join(paragraphs)
+            return summary[:650].rsplit(" ", 1)[0] + "…" if len(summary) > 650 else summary
+    return "" if has_navigation(text[:280]) else clean_space(text[:280])

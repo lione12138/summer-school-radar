@@ -135,7 +135,7 @@ def _rewrite_local_paths(soup: BeautifulSoup, root_prefix: str) -> None:
                 normalized.startswith("assets/")
                 or normalized
                 in {
-                    "feed.xml",
+                    "feed.xml", "feed-funded.xml", "feed-competitive.xml",
                     "sources.json",
                     "og-image.png",
                     "favicon.svg",

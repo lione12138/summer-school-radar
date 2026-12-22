@@ -1,0 +1,55 @@
+{
+  "as_of": "2026-12-22",
+  "kind": "synthetic excerpts based on reviewed official pages",
+  "cases": [
+    {
+      "id": "desy",
+      "url": "https://summerstudents.desy.de/",
+      "body": "20 July 2027 to 9 September 2027. Apply by 31 January 2027. Students will receive a salary of 28,50 Euro per day.",
+      "expected": {"fee_eur": null, "support": "offered", "tier": "funded", "onsite": "2027-01-31"}
+    },
+    {
+      "id": "ncas",
+      "url": "https://ncas.ac.uk/study-with-us/climate-modelling-summer-school/",
+      "body": "5–17 September 2027. Apply by 4 June 2027. Full price: £3300 Educational Price: £2200. Cancellation fee: £50.",
+      "expected": {"fee_eur": 3960, "support": "unknown", "tier": "withheld", "onsite": "2027-06-04"}
+    },
+    {
+      "id": "embl",
+      "url": "https://www.ebi.ac.uk/training/events/data-science-life-scientists-2027/",
+      "body": "14–18 June 2027. Apply by 28 February 2027. Academia £975 Industry £1,275. Financial assistance is available to a limited number of participants. For full details see our support page on fee waivers.",
+      "expected": {"fee_eur": 1170, "support": "conditional", "tier": "withheld", "onsite": "2027-02-28"}
+    },
+    {
+      "id": "febs",
+      "url": "https://meetings.embo.org/event/27-physical-virology",
+      "body": "13–18 June 2027. Apply by 15 February 2027. Students/postdocs EUR 850 Academic EUR 1400 Industry EUR 1800. A limited number of registration grants are available. These funds cover up to EUR 800.",
+      "expected": {"fee_eur": 850, "support": "conditional", "tier": "competitive", "onsite": "2027-02-15"}
+    },
+    {
+      "id": "lot",
+      "url": "https://lotschool.nl/registration-update-lot-winter-school-2027/",
+      "body": "11–22 January 2027. In-person registration has now closed. Online attendance remains open. Registration fee: EUR 50 per course.",
+      "expected": {"fee_eur": null, "support": "unknown", "tier": "withheld", "onsite": "closed"}
+    },
+    {
+      "id": "ellis",
+      "url": "https://elias-ai.eu/event/eliasws2027/",
+      "listing": "25/01/27 - 29/01/27",
+      "body": "Late registration €650 December 16, 2026 – January 4, 2027 Virtual participation €200 Registration until January 24, 2027",
+      "expected": {"fee_eur": 650, "support": "unknown", "tier": "self-funded", "onsite": "2027-01-04"}
+    }
+  ],
+  "discovery": {
+    "captured": "2026-12-21",
+    "results": [
+      {"target": true, "url": "https://www.broadinstitute.org/bsrp/broad-summer-research-program-bsrp", "title": "Broad Summer Research Program (BSRP) | Broad Institute"},
+      {"target": true, "url": "https://summerprogram.unl.edu/", "title": "Summer Research Program | Nebraska"},
+      {"target": true, "url": "https://www.politics.ox.ac.uk/news/oxford-spring-school-2027-applications-now-open", "title": "Oxford Spring School 2027 – applications now open | DPIR"},
+      {"target": true, "url": "https://iaifi.org/phd-summer-school", "title": "IAIFI Summer School - NSF IAIFI"},
+      {"target": false, "url": "https://math.asu.edu/rmmcss2025", "title": "RMMC Summer School 2025 | School of Mathematical and Statistical Sciences"},
+      {"target": false, "url": "https://www.utoledo.edu/nsm/sgce/scholarships.html", "title": "Student Award, Fellowship, Grant and Scholarship Opportunities"},
+      {"target": false, "url": "https://global.sjtu.edu.cn/en/study-sjtu/prospective/scholarships/62", "title": "Study@SJTU - Shanghai Jiao Tong University"}
+    ]
+  }
+}

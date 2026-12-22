@@ -7,6 +7,24 @@ from .models import Candidate
 
 
 TOPIC_ZH = {
+    "natural sciences": "自然科学",
+    "life sciences": "生命科学",
+    "medicine": "医学",
+    "psychology": "心理学",
+    "geophysical fluid dynamics": "地球物理流体力学",
+    "applied mathematics": "应用数学",
+    "philosophy": "哲学",
+    "bioinformatics": "生物信息学",
+    "green chemistry": "绿色化学",
+    "digital agriculture": "数字农业",
+    "crop modeling": "作物建模",
+    "chemical engineering": "化学工程",
+    "multimodal learning": "多模态学习",
+    "scientific computing": "科学计算",
+    "virology": "病毒学",
+    "biophysics": "生物物理学",
+    "structural biology": "结构生物学",
+    "imaging": "成像技术",
     "AI": "人工智能",
     "AI governance": "人工智能治理",
     "mathematical physics": "数学物理",
@@ -121,6 +139,8 @@ MODE_ZH = {
 }
 
 FUNDING_TYPE_ZH = {
+    "salary": "薪资",
+    "registration grant": "注册费补助",
     "accommodation support": "住宿资助",
     "travel support": "差旅资助",
     "registration fee waiver": "注册费减免",
@@ -139,6 +159,9 @@ FUNDING_TYPE_ZH = {
 }
 
 STATUS_ZH = {
+    "Funding offered": "提供资助",
+    "Competitive funding": "竞争性资助",
+    "Low fee": "低费用",
     "Fully qualified": "完全符合",
     "High quality": "高质量",
     "Funded / low fee": "资助或低费用",
@@ -229,6 +252,8 @@ def duration_zh(candidate: Candidate) -> str:
 
 
 def financial_summary_zh(candidate: Candidate) -> str:
+    if candidate.financial_note_zh:
+        return candidate.financial_note_zh
     from .financial_normalization import registration_only_free
     if registration_only_free(candidate):
         return '注册费：免费 · 住宿、餐饮和差旅支持：官网未说明'

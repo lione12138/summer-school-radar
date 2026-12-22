@@ -12,29 +12,27 @@ from .candidate_io import CANDIDATE_SNAPSHOT_SCHEMA_VERSION, candidate_to_dict
 from .llm_client import BaseLLMClient
 from .localization_audit import warn_localization_issues
 from .models import Candidate
+from .curated import call_key, reviewed_candidates
+from .detail_content import has_navigation
 from .programme_catalog import (
     build_programme_catalog,
     edition_identity,
     programme_lookup,
     programme_path,
 )
-from .publication import is_archive_candidate, is_display_candidate, is_high_quality, is_public_candidate
+from .publication import approved_scanner_records, is_archive_candidate, is_display_candidate, is_upcoming_candidate
 from .record_audit import filter_display_candidates_by_audit
 from .review import build_review_queue
 from .site_assets import read_static_asset, write_static_assets
 from .site_components import (
     duration_label as _duration,
-    is_online_only as _is_online_only,
     public_location as _public_location,
 )
 from .site_detail import render_opportunity_detail
 from .site_feed import render_feed
-from .site_home_page import (
-    _curated_duration,
-    _curated_financial_summary,
-    _parse_iso_date,
-    render_site,
-)
+from .site_filters import canonical_topics
+from .site_history import refresh_retained_editions
+from .site_home_page import render_site
 from .site_localized_build import sitemap_pages, write_localized_site
 from .site_language_selector import render_language_selector
 from .site_paths import candidate_detail_filename
@@ -173,6 +171,25 @@ def write_site(
             ensure_ascii=False,
         ),
     )
+    # Curated entries stay outside the versioned scanner/AI snapshots. Render
+    # their own checked evidence only after advisory processing is complete.
+    feed_records = approved_scanner_records(scanner_candidates, public_candidates)
+    current_calls = {call_key(c) for c in homepage_candidates
+                     if is_display_candidate(c) or is_archive_candidate(c) or is_upcoming_candidate(c)}
+    withdrawn_ids = {item["id"] for item in withdrawals}
+    for reviewed in reviewed_candidates(curated, profile):
+        key = call_key(reviewed)
+        if key in current_calls or edition_identity(reviewed) in withdrawn_ids:
+            continue
+        current_calls.add(key)
+        homepage_candidates.append(reviewed)
+        if is_display_candidate(reviewed):
+            feed_records.append(reviewed)
+    for item in homepage_candidates:
+        item.topic_keywords = canonical_topics(item.topic_keywords)
+        if has_navigation(item.summary) or has_navigation(item.summary_zh):
+            item.summary = item.title
+            item.summary_zh = item.title_zh
     detail_candidates = [
         candidate
         for candidate in homepage_candidates
@@ -194,6 +211,7 @@ def write_site(
     programmes = [item for item in catalogue.get("programmes", []) if isinstance(item, dict)]
     programme_by_edition = programme_lookup(catalogue)
     programme_hrefs = {edition_id: programme_path(programme) for edition_id, programme in programme_by_edition.items()}
+    retained_archive_rows = refresh_retained_editions(output_dir, programmes, detail_candidates)
 
     programme_dir = output_dir / "programmes"
     programme_dir.mkdir(parents=True, exist_ok=True)
@@ -242,23 +260,13 @@ def write_site(
         public_api_dir / "programmes.json",
         json.dumps(catalogue, indent=2, ensure_ascii=False),
     )
-    write_text_atomic(
-        output_dir / "feed.xml",
-        render_feed(
-            scanner_candidates,
-            curated,
-            site_config or {},
-            is_public_candidate=is_public_candidate,
-            is_online_only=_is_online_only,
-            is_high_quality=is_high_quality,
-            duration=_duration,
-            public_location=_public_location,
-            curated_duration=_curated_duration,
-            parse_iso_date=_parse_iso_date,
-            curated_financial_summary=_curated_financial_summary,
-            topics_label=topics_label,
-        ),
-    )
+    for tier in ("", "funded", "competitive"):
+        filename = f"feed-{tier}.xml" if tier else "feed.xml"
+        write_text_atomic(
+            output_dir / filename,
+            render_feed(feed_records, site_config or {}, tier=tier, duration=_duration,
+                        public_location=_public_location, topics_label=topics_label),
+        )
     write_text_atomic(output_dir / "robots.txt", robots_txt())
     write_text_atomic(output_dir / "favicon.svg", favicon_svg())
     _copy_og_image(output_dir)
@@ -269,9 +277,9 @@ def write_site(
         homepage_candidates,
         errors + _manual_source_notes(sources),
         site_config or {},
-        curated,
         tracked_sources=tracked_sources,
         programme_hrefs=programme_hrefs,
+        retained_archive_rows=retained_archive_rows,
         topic_links_html=render_topic_links(topic_pages),
         scan_manifest=scan_manifest,
     )

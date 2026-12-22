@@ -47,7 +47,12 @@
       display: grid; grid-template-columns: 1fr; gap: 12px;
       margin: 0; padding: 0; border: 0; box-shadow: none; background: transparent;
     }
-    .filter-group { gap: 5px; }
+    .filter-group { gap: 5px; min-width: 0; }
+    .filters .filter-group[hidden] { display: none; }
+    .filter-extra { grid-column: 1 / -1; min-width: 0; font-size: 13px; }
+    .filter-extra summary { cursor: pointer; font-weight: 600; color: var(--accent-ink); }
+    .filter-extra .filter-group, .filter-extra a, .filter-extra small { display: grid; margin-top: 10px; }
+    .filter-extra small { line-height: 1.55; color: var(--muted); }
     .filter-group label {
       position: static; width: auto; height: auto; overflow: visible; clip: auto;
       color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: .04em;
@@ -174,6 +179,7 @@
       .filters { grid-template-columns: 1fr; gap: 8px; }
       .filters .filter-group:first-child { grid-column: auto; }
       .filter-sidebar:not(.is-open) .filters .filter-group:not(:first-child),
+      .filter-sidebar:not(.is-open) .filter-extra,
       .filter-sidebar:not(.is-open) .filter-reset { display: none; }
       .filter-sidebar:not(.is-open) .filters .count { grid-row: 2; }
       table.opportunity-table tr {

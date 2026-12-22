@@ -880,12 +880,24 @@ sources:
     keywords: [glaciology, ice sheets, cryosphere, climate, summer school]
     notes: Utrecht University's Karthaus course on ice sheets and climate; a flagship funded cryosphere school.
   - name: WHOI GFD Program
-    url: https://gfd.whoi.edu/
+    url: https://gfd.whoi.edu/gfd-fellowships/
     layer: 1.5
     region: North America
-    source_type: research_institute
+    source_type: research_training_provider
+    evidence_urls:
+      application: https://gfd.whoi.edu/gfd-fellowships/application-materials/
     keywords: [geophysical fluid dynamics, oceanography, climate, summer school]
-    notes: Woods Hole Geophysical Fluid Dynamics summer program; a classic funded ten-week school in ocean and climate fluid dynamics.
+    notes: WHOI's eight-week graduate research fellowship. Check the linked annual programme flyer for exact dates, the stipend and travel terms.
+    notes_zh: 伍兹霍尔海洋研究所的八周研究生科研项目。具体日期、津贴和差旅支持以当年项目简章为准。
+  - name: IAIFI Summer School
+    url: https://iaifi.org/phd-summer-school
+    layer: 1.5
+    region: North America
+    source_type: research_training_provider
+    programme_key: iaifi-summer-school
+    keywords: [artificial intelligence, physics, summer school]
+    notes: IAIFI's recurring summer school in physics and AI. Costs and housing for the separate workshop are outside the school.
+    notes_zh: IAIFI 举办的物理学与人工智能暑期学校。独立研讨会的费用和住宿安排与暑校分开核实。
   - name: NCEO
     url: https://www.nceo.ac.uk/training/
     layer: 1.5
@@ -1152,12 +1164,14 @@ sources:
     keywords: [machine learning, deep learning, AI, summer school]
     notes: Mila - Quebec AI Institute (Montreal); hosts ML summer schools and training programmes.
   - name: OIST OCNC
-    url: https://groups.oist.jp/ocnc
+    url: https://www.oist.jp/conference/OCNC-2027
     layer: 1.5
     region: East Asia
-    source_type: summer_school
+    source_type: research_training_provider
+    programme_key: oist-ocnc
     keywords: [computational neuroscience, neural computation, neuroscience, summer course]
-    notes: Okinawa Computational Neuroscience Course (OCNC); a flagship funded comp-neuro summer course.
+    notes: OIST Computational Neuroscience Course. The 2027 tuition includes room and board. Travel support is restricted to students and postdocs at Japanese J-PEAKS partner institutions.
+    notes_zh: 冲绳科学技术大学院大学计算神经科学课程。2027 年学费含食宿，差旅支持仅面向日本国内 J-PEAKS 合作机构的学生和博士后。
   - name: MBL Courses
     url: https://www.mbl.edu/education/courses
     layer: 1.5

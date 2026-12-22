@@ -1,0 +1,83 @@
+from datetime import date, timedelta
+import json
+from pathlib import Path
+
+from research_school_radar import cli
+from research_school_radar.empty_source_recovery import budgeted_pages, discovery_round, grouped_queries, recovery_queries
+from research_school_radar.models import Page, Source
+from research_school_radar.search import SearchResult
+from research_school_radar.utils import load_yaml
+
+
+def test_january_scheduled_scans_rotate_groups_and_empty_hosts():
+    groups = load_yaml(Path("config/queries.yaml"))["queries"]
+    sources = [Source(str(n), f"https://school-{n}.edu/", "1", "Europe", "university") for n in range(84)]
+    sources.append(Source("mirror", "https://www.school-0.edu/news", "1", "Europe", "university"))
+    state = {"mode": "full", "source_health": [
+        {"name": s.name, "consecutive_empty_scans": 5} for s in sources
+    ]}
+    visited, queries = set(), set()
+    assert all("2027" in q for _, q in recovery_queries(sources, state, today=date(2026, 12, 31)))
+    for offset in range(49):
+        day = date(2027, 1, 1) + timedelta(days=offset)
+        if day.weekday() not in (0, 2, 4):
+            continue
+        refresh = {"mode": "status-refresh", "source_scan": state}
+        n = discovery_round(refresh)
+        recovery = recovery_queries(sources, refresh, today=day)
+        assert len(recovery) == 4
+        assert all("2027" in q and "2028" not in q for _, q in recovery)
+        visited.update(source.name for source, _ in recovery)
+        assert len(visited) == n * 4
+        plan = grouped_queries(groups, today=day, round_number=n, limit=20)
+        assert len(set(plan)) == 20
+        assert all(any(q.startswith(f"site:{domain} ") for q in plan)
+                   for domain in ("study.eu", "summerschoolsineurope.eu"))
+        queries.update(plan)
+        if n == 2:
+            assert len(queries) == sum(map(len, groups.values()))
+        if n == 13:
+            assert day == date(2027, 1, 29) and len(visited) == 52
+        state["ai"] = {"broad_discovery": {"query_round": n}}
+    assert len(visited) == 84
+
+
+def test_small_budgets_rotate_even_when_families_outnumber_slots():
+    groups = {"a": ["first", "last"], "b": ["second"]}
+    assert [grouped_queries(groups, today=date(2027, 1, 1), round_number=n, limit=1)
+            for n in (1, 2, 3)] == [["first"], ["second"], ["last"]]
+
+
+def test_page_budget_includes_top_hits_from_late_recovery_and_resolution_queries():
+    hits = [SearchResult("University summer school", f"https://school.edu/{q}/{i}", "", str(q))
+            for q in range(32) for i in range(5)]
+    selected = budgeted_pages(hits)
+    assert len(selected) == 40
+    assert selected[:32] == hits[::5]
+
+
+def test_private_discovery_report_distinguishes_misses_from_rejections(monkeypatch, tmp_path):
+    config_dir = tmp_path / "config"
+    config_dir.mkdir()
+    (config_dir / "profile.yaml").write_text("{}", encoding="utf-8")
+    (config_dir / "queries.yaml").write_text("queries: {quality: [test]}", encoding="utf-8")
+    url = "https://school.edu/events"
+    source = Source("School", url, "1", "Europe", "university")
+    monkeypatch.setattr(cli, "_load_sources", lambda *_: [source])
+    monkeypatch.setattr(cli, "collect_sources", lambda *_a, **_k: ([Page(url, "", "", "", source, date.today())], []))
+    hits = [SearchResult("University summer school", url + suffix, "Application", "test")
+            for suffix in ("", "/unreachable", "/listing")]
+    monkeypatch.setattr(cli, "run_discovery_queries", lambda _: (hits, []))
+
+    def fake_fetch(source):
+        if source.url.endswith("/unreachable"):
+            raise ValueError("offline fixture")
+        return Page(source.url, "", "", "", source, date.today())
+
+    monkeypatch.setattr(cli, "fetch_discovery_page", fake_fetch)
+    cli.run_scan(config_dir, tmp_path / "data", tmp_path / "reports", tmp_path / "site",
+                 include_discovery=True, generate_site=False, update_readme_latest=False)
+    report = json.loads(next((tmp_path / "reports").glob("*.discovery.json")).read_text(encoding="utf-8"))
+    assert [item["outcome"] for item in report["outcomes"]] == [
+        "known_source_page", "fetch_failed", "no_extraction",
+    ]

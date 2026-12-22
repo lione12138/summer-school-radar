@@ -27,8 +27,11 @@ _ZH_EDITION_RE = re.compile(r"第\s*\d+\s*届")
 def build_programme_catalog(
     candidates: list[Candidate],
     previous_payload: dict[str, Any] | None = None,
+    *,
+    as_of: date | None = None,
 ) -> dict[str, Any]:
     """Merge current public editions into a durable programme catalogue."""
+    today = as_of or date.today()
     programmes: dict[str, dict[str, Any]] = {}
     previous = previous_payload.get("programmes", []) if isinstance(previous_payload, dict) else []
     if isinstance(previous, list):
@@ -36,6 +39,10 @@ def build_programme_catalog(
             if not isinstance(raw, dict) or not str(raw.get("id", "")).strip():
                 continue
             record = _clean_previous_programme(raw)
+            for edition in record["editions"]:
+                # Only the current public candidate pass can confirm an open call.
+                # It replaces this provisional history entry in _merge_candidate.
+                edition["deadline_status"] = catalogue_deadline_status(edition, as_of=today, retained=True)
             programmes[record["id"]] = record
 
     _repair_previous_programmes(programmes)
@@ -73,6 +80,8 @@ def build_programme_catalog(
         editions = _dedupe_editions(record.get("editions", []))
         if not editions:
             continue
+        for edition in editions:
+            edition["deadline_status"] = catalogue_deadline_status(edition, as_of=today)
         editions.sort(key=_edition_sort_key, reverse=True)
         record["editions"] = editions
         record["edition_count"] = len(editions)
@@ -84,9 +93,34 @@ def build_programme_catalog(
     result.sort(key=_programme_sort_key)
     return {
         "schema_version": PROGRAMME_CATALOG_SCHEMA_VERSION,
-        "generated": date.today().isoformat(),
+        "generated": today.isoformat(),
         "programmes": result,
     }
+
+
+def catalogue_deadline_status(
+    edition: dict[str, Any], *, as_of: date | None = None, retained: bool = False,
+) -> str:
+    """Never infer open applications from a future event or an old snapshot."""
+    today = as_of or date.today()
+    deadline = _catalogue_date(edition.get("deadline"))
+    starts = [
+        start for session in edition.get("sessions", [])
+        if isinstance(session, dict) and (start := _catalogue_date(session.get("start_date")))
+    ]
+    # As for Candidate.status_reference_start, use the last selectable block.
+    start = max(starts) if starts else _catalogue_date(edition.get("start_date") or edition.get("end_date"))
+    status = str(edition.get("deadline_status"))
+    if status == "closed" or (deadline and deadline < today) or (start and start <= today):
+        return "closed"
+    return "open" if status == "open" and not retained else "uncertain"
+
+
+def _catalogue_date(value: Any) -> date | None:
+    try:
+        return date.fromisoformat(str(value)) if value else None
+    except ValueError:
+        return None
 
 
 def _same_edition(programme: dict, edition: dict, candidate: Candidate) -> bool:
@@ -321,8 +355,7 @@ def _edition_sort_key(edition: dict[str, Any]) -> tuple[str, str]:
 
 
 def _programme_sort_key(programme: dict[str, Any]) -> tuple[int, str, str]:
-    edition = programme.get("latest_edition") or {}
-    is_open = str(edition.get("deadline_status")) == "open"
+    is_open = any(item.get("deadline_status") == "open" for item in programme.get("editions", []))
     return (0 if is_open else 1, str(programme.get("title", "")).casefold(), str(programme["id"]))
 
 

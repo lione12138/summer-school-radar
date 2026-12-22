@@ -4,29 +4,26 @@ from datetime import date
 from typing import Any
 from urllib.parse import quote
 
-from .localization import financial_summary_zh, region_zh, topic_zh, topics_label_zh
+from .localization import financial_summary_zh, topics_label_zh
 from .financial_normalization import financial_terms
 from .models import Candidate
+from .curated import reviewed_candidates
 from .programme_catalog import edition_identity
 from .publication import (
     is_archive_candidate,
-    is_competitive_funding_candidate,
     is_upcoming_candidate,
-    is_found_opportunity,
-    is_public_candidate,
-    is_verified_self_funded,
+    public_tier,
 )
 from .site_assets import render_template
 from .site_components import (
     bilingual as _bilingual,
     candidate_deadline_cell as _candidate_deadline_cell,
-    deadline_cell as _deadline_cell,
     duration_cell as _duration_cell,
     financial_summary_short as _financial_summary_short,
     public_location as _public_location,
     public_location_zh as _public_location_zh,
 )
-from .site_filters import render_filters, render_pagination
+from .site_filters import canonical_topics, filter_values, render_filters, render_pagination
 from .site_freshness import site_freshness
 from .site_home import (
     about_section as _about_section,
@@ -44,7 +41,7 @@ from .site_seo import (
     seo_head,
 )
 from .urls import safe_external_url
-from .utils import format_duration, topics_label
+from .utils import topics_label
 
 
 def _collection_note_zh(note: str) -> str:
@@ -156,32 +153,23 @@ def render_site(
     programme_hrefs: dict[str, str] | None = None,
     topic_links_html: str = "",
     scan_manifest: dict[str, Any] | None = None,
+    retained_archive_rows: list[str] | None = None,
 ) -> str:
-    curated = curated or []
-    competitive = [item for item in candidates if is_competitive_funding_candidate(item)]
-    competitive_ids = {id(item) for item in competitive}
-    full = [
-        item for item in candidates
-        if item.fully_qualified and is_public_candidate(item) and id(item) not in competitive_ids
-    ]
-    funded = [item for item in full if financial_terms(item).support_status == "offered"]
-    low_fee = [item for item in full if item not in funded]
-    # A separate, plainly labelled directory tier can include transparent
-    # self-funded schools without describing them as Summa recommendations.
-    near = _limit_by_organizer(
-        _interleave_by_organizer([item for item in candidates if is_verified_self_funded(item) and id(item) not in competitive_ids]),
-        per_organizer=2,
-    )
-    regular = _limit_by_organizer(
-        _interleave_by_organizer([item for item in candidates if is_found_opportunity(item)]),
-        per_organizer=2,
-        total=12,
-    )
-    archive = _limit_by_organizer(
-        _interleave_by_organizer([item for item in candidates if is_archive_candidate(item)]),
-        per_organizer=2,
-        total=12,
-    )
+    if curated:
+        candidates = [*candidates, *reviewed_candidates(curated)]
+    groups: dict[str, list[Candidate]] = {}
+    for item in candidates:
+        if tier := public_tier(item):
+            groups.setdefault(tier, []).append(item)
+    for group in groups.values():
+        group.sort(key=lambda c: c.deadline or date.max)
+    funded = groups.get("funded", [])
+    competitive = groups.get("competitive", [])
+    low_fee = groups.get("low-fee", [])
+    full = funded + low_fee
+    near = _limit_by_organizer(_interleave_by_organizer(groups.get("self-funded", [])), per_organizer=2)
+    regular = _limit_by_organizer(_interleave_by_organizer(groups.get("unresolved", [])), per_organizer=2, total=12)
+    archive = _interleave_by_organizer([item for item in candidates if is_archive_candidate(item)])
     # Count only opportunities that could actually be surfaced, so the
     # "tracking N" figure matches the page.
     tracked_total = len(full) + len(competitive) + len(near) + len(regular)
@@ -190,21 +178,18 @@ def render_site(
     source_scanned = (
         freshness.source_scan_date.isoformat() if freshness.source_scan_date else "Not available"
     )
-    curated_rows: dict[str, list[str]] = {}
-    for item in curated:
-        attrs = _curated_row_attrs(item)
-        curated_rows.setdefault(attrs["data-funding"], []).append(_curated_row(item, attrs))
     funded_rows = "".join(_candidate_row(c, "funded", index=i) for i, c in enumerate(funded, 1))
     competitive_rows = "".join(_candidate_row(c, "competitive") for c in competitive)
     low_fee_rows = "".join(_qualified_row(i, c) for i, c in enumerate(low_fee, 1))
     near_rows = "".join(_near_row(candidate) for candidate in near)
     regular_rows = "".join(_found_row(candidate) for candidate in regular)
     programme_hrefs = programme_hrefs or {}
-    archive_rows = "".join(
+    archive_rows = [
         _archive_row(candidate, programme_hrefs.get(edition_identity(candidate), "")) for candidate in archive
-    )
+    ]
+    archive_rows.extend(retained_archive_rows or [])
     public_notes = [{"en": error, "zh": _collection_note_zh(error)} for error in _public_collection_notes(errors)[:12]]
-    filters = render_filters([*full, *competitive, *near, *regular], curated)
+    filters = render_filters([*full, *competitive, *near, *regular])
     analytics = _analytics_snippet(site_config or {})
     coverage_warning = ""
     if freshness.persistent_failure_count:
@@ -215,14 +200,11 @@ def render_site(
             message_zh=f"来源覆盖不完整：{count} 个来源已连续至少 5 次扫描失败。详情见“来源与覆盖”。",
         )
     tiers = (
-        ("funded", funded_rows, "".join(curated_rows.get("funded", []))),
-        ("competitive", competitive_rows, "".join(curated_rows.get("competitive", []))),
-        ("qualified", low_fee_rows, "".join(curated_rows.get("low-fee", []))),
-        ("high", near_rows, "".join(curated_rows.get("self-funded", []))),
-        ("found", regular_rows, "".join(curated_rows.get("unresolved", []))),
+        ("funded", funded_rows), ("competitive", competitive_rows), ("qualified", low_fee_rows),
+        ("high", near_rows), ("found", regular_rows),
     )
-    sections = "".join(_opportunity_section(rows, tier, reviewed) for tier, rows, reviewed in tiers if rows or reviewed)
-    opportunity_count = tracked_total + len(curated)
+    sections = "".join(_opportunity_section(rows, tier) for tier, rows in tiers if rows)
+    opportunity_count = tracked_total
     if not sections:
         sections = _empty_opportunities_block(tracked_total, tracked_sources)
     return render_template(
@@ -255,9 +237,10 @@ def render_site(
         ),
         filters=filters,
         opportunity_sections=sections,
-        archive_section=_archive_section(archive_rows, len(archive)) if archive_rows else "",
+        archive_section=_archive_section("".join(archive_rows), len(archive_rows)) if archive_rows else "",
         topic_links=topic_links_html,
-        upcoming_section=render_template("home/upcoming.html", candidates=[c for c in candidates if is_upcoming_candidate(c)]),
+        upcoming_section=render_template("home/upcoming.html", candidates=sorted(
+            (c for c in candidates if is_upcoming_candidate(c)), key=lambda c: c.application_opens or date.max)),
         pagination=render_pagination(),
         notes_section=_notes_section(public_notes) if public_notes else "",
         subscribe_section=_subscribe_section(site_config or {}),
@@ -319,7 +302,7 @@ def _limit_by_organizer(
     return selected
 
 
-def _opportunity_section(rows: str, tier: str, curated_rows: str = "") -> str:
+def _opportunity_section(rows: str, tier: str) -> str:
     variants = {
         "funded": {
             "title_key": "tier.funded", "title": "Funded Recommendations",
@@ -355,7 +338,6 @@ def _opportunity_section(rows: str, tier: str, curated_rows: str = "") -> str:
         "home/opportunity_section.html",
         rows=rows,
         qualified=tier in {"funded", "qualified"},
-        curated_rows=curated_rows,
         **variants[tier],
     )
 
@@ -366,37 +348,6 @@ def _notes_section(notes: list[dict[str, str]]) -> str:
 
 def _qualified_row(index: int, candidate: Candidate) -> str:
     return _candidate_row(candidate, "qualified", index=index)
-
-
-def _curated_row(item: dict[str, Any], attrs: dict[str, str]) -> str:
-    funding = item.get("funding", {})
-    if not isinstance(funding, dict):
-        funding = {}
-    topics = _list_value(item.get("topics"))
-    organizer = str(item.get("organizer", "uncertain"))
-    location = _public_location(str(item.get("location", "uncertain")))
-    notes = str(item.get("notes") or item.get("status") or "confirmed")
-    official_url = safe_external_url(item.get("url"))
-    return render_template(
-        "home/curated_row.html",
-        attrs=attrs,
-        official_url=official_url,
-        title=_bilingual(str(item.get("title", "Untitled opportunity")), str(item.get("title_zh", ""))),
-        organizer=_bilingual(organizer, str(item.get("organizer_zh", ""))),
-        location=_bilingual(location, str(item.get("location_zh", "")) or region_zh(location)),
-        duration=_bilingual(_curated_duration(item), _curated_duration_zh(item)),
-        deadline=_deadline_cell(
-            _parse_iso_date(item.get("application_deadline")),
-            str(item.get("title", "Untitled opportunity")),
-            official_url,
-        ),
-        funding=_bilingual(
-            _curated_financial_summary(item, funding),
-            _curated_financial_summary_zh(item, funding),
-        ),
-        topics=_bilingual(topics_label(topics) or "Research training", topics_label_zh(topics) or "科研训练"),
-        notes=_bilingual(notes, str(item.get("notes_zh", ""))),
-    )
 
 
 def _near_row(candidate: Candidate) -> str:
@@ -477,40 +428,6 @@ def _evidence_text(evidence: str) -> str:
     return text[:297].rstrip() + "..." if len(text) > 300 else text
 
 
-def _curated_financial_summary(item: dict[str, Any], funding: dict[str, Any]) -> str:
-    funding_types = ", ".join(_list_value(funding.get("type")))
-    if funding.get("available") is True or funding_types:
-        amount = str(funding.get("amount") or "amount not stated")
-        return f"{funding_types or 'Funding available'} · {amount} · Apply on official page"
-    fee = str(item.get("fee") or "").strip()
-    fee_eur = item.get("fee_eur")
-    if fee_eur is not None:
-        return f"Fee about EUR {float(fee_eur):.0f} · Apply on official page"
-    return fee or "Funding or fee not stated"
-
-
-def _curated_financial_summary_zh(item: dict[str, Any], funding: dict[str, Any]) -> str:
-    if funding.get("available") is True:
-        kinds = "、".join(topic_zh(value) for value in _list_value(funding.get("type")))
-        return f"提供资助：{kinds}" if kinds else "提供资助"
-    fee = str(item.get("fee") or "").strip()
-    fee_eur = item.get("fee_eur")
-    if fee_eur is not None:
-        return f"费用约 {float(fee_eur):.0f} 欧元"
-    return f"费用：{fee}" if fee else "资助或费用未说明"
-
-
-def _parse_iso_date(value: Any) -> date | None:
-    if isinstance(value, date):
-        return value
-    if not value:
-        return None
-    try:
-        return date.fromisoformat(str(value))
-    except ValueError:
-        return None
-
-
 def _row_attrs(candidate: Candidate, status: str | None = None) -> dict[str, str]:
     status = status or ("qualified" if candidate.fully_qualified else "found")
     status_labels = {
@@ -526,8 +443,8 @@ def _row_attrs(candidate: Candidate, status: str | None = None) -> dict[str, str
         status_en, status_cn = "Free registration", "免费注册"
     if status == "high-quality" and financial_terms(candidate).fee_status == "provisional":
         status_en, status_cn = "Self-funded · fee provisional", "自费 · 价格待确认"
-    funding = "competitive" if status == "competitive" else candidate.financial_access_status
-    topics = "|".join(topic.lower() for topic in candidate.topic_keywords)
+    funding = public_tier(candidate) or candidate.financial_access_status
+    topics = "|".join(topic.lower() for topic in canonical_topics(candidate.topic_keywords))
     searchable = " ".join(
         [
             candidate.title,
@@ -538,6 +455,9 @@ def _row_attrs(candidate: Candidate, status: str | None = None) -> dict[str, str
             candidate.location_zh,
             candidate.type,
             ", ".join(candidate.topic_keywords),
+            topics_label_zh(candidate.topic_keywords, limit=len(candidate.topic_keywords)),
+            candidate.eligibility,
+            candidate.summary,
             candidate.summary_zh,
             candidate.eligibility_zh,
             candidate.recommendation_reason_zh,
@@ -546,6 +466,8 @@ def _row_attrs(candidate: Candidate, status: str | None = None) -> dict[str, str
     attrs = {
         "data-programme-kind": "summer-research" if candidate.type == "summer_research_programme" else "research-school",
         "data-status": status,
+        "data-edition": edition_identity(candidate),
+        **{f"data-{key}": value for key, value in filter_values(candidate).items()},
         "data-status-label-en": status_en,
         "data-status-label-zh": status_cn,
         "data-region": candidate.region_priority,
@@ -557,105 +479,6 @@ def _row_attrs(candidate: Candidate, status: str | None = None) -> dict[str, str
         "data-search": searchable,
     }
     return attrs
-
-
-def _curated_row_attrs(item: dict[str, Any]) -> dict[str, str]:
-    funding = item.get("funding", {})
-    if not isinstance(funding, dict):
-        funding = {}
-    topics = [topic.lower() for topic in _list_value(item.get("topics"))]
-    fee_eur = item.get("fee_eur")
-    if funding.get("available") is True:
-        funding_value = "competitive" if funding.get("competitive") is True else "funded"
-    elif fee_eur is not None and float(fee_eur) <= 400:
-        funding_value = "low-fee"
-    elif funding.get("available") is False and fee_eur is not None:
-        funding_value = "self-funded"
-    else:
-        funding_value = "unresolved"
-    deadline_date = _parse_iso_date(item.get("application_deadline"))
-    if deadline_date is None:
-        deadline = "uncertain"
-    else:
-        deadline = "open" if deadline_date >= date.today() else "closed"
-    searchable = " ".join(
-        [
-            str(item.get("title", "")),
-            str(item.get("title_zh", "")),
-            str(item.get("organizer", "")),
-            str(item.get("organizer_zh", "")),
-            str(item.get("location", "")),
-            str(item.get("location_zh", "")),
-            str(item.get("type", "")),
-            ", ".join(_list_value(item.get("topics"))),
-            ", ".join(topic_zh(topic) for topic in _list_value(item.get("topics"))),
-            str(item.get("notes_zh", "")),
-        ]
-    ).lower()
-    attrs = {
-        "data-programme-kind": "summer-research" if item.get("type") == "summer_research_programme" else "research-school",
-        "data-status": "curated",
-        "data-status-label-en": "Curated",
-        "data-status-label-zh": "人工精选",
-        "data-region": _region_priority_from_region(str(item.get("region", ""))),
-        "data-funding": funding_value,
-        "data-deadline": deadline,
-        "data-topics": "|".join(topics),
-        "data-new": "false",
-        "data-search": searchable,
-    }
-    return attrs
-
-
-def _curated_duration(item: dict[str, Any]) -> str:
-    days = item.get("duration_days")
-    return format_duration(
-        _parse_iso_date(item.get("start_date")),
-        _parse_iso_date(item.get("end_date")),
-        int(days) if isinstance(days, (int, float)) else None,
-    )
-
-
-def _curated_duration_zh(item: dict[str, Any]) -> str:
-    start = _parse_iso_date(item.get("start_date"))
-    end = _parse_iso_date(item.get("end_date"))
-    days = item.get("duration_days")
-    if start and end:
-        duration = f"{start.year}年{start.month}月{start.day}日—{end.month}月{end.day}日"
-        if isinstance(days, (int, float)):
-            duration += f" · {int(days)} 天"
-        return duration
-    if isinstance(days, (int, float)):
-        return f"{int(days)} 天"
-    return "日期待确认"
-
-
-def _list_value(value: Any) -> list[str]:
-    if isinstance(value, list):
-        return [str(item) for item in value if str(item).strip()]
-    if isinstance(value, str) and value.strip():
-        return [item.strip() for item in value.split(",") if item.strip()]
-    return []
-
-
-def _region_priority_from_region(region: str) -> str:
-    priority = {"uk", "continental europe", "east asia", "southeast asia"}
-    supplementary = {
-        "north america",
-        "australia and new zealand",
-        "south asia",
-        "middle east",
-        "africa",
-        "latin america",
-    }
-    lowered = region.lower()
-    if lowered in priority:
-        return "priority"
-    if lowered in supplementary:
-        return "supplementary"
-    if lowered == "global":
-        return "global"
-    return "unclassified"
 
 
 def _analytics_snippet(site_config: dict[str, Any]) -> str:

@@ -53,24 +53,28 @@ def render_opportunity_detail(
         summary = f"A {candidate.type or 'research training opportunity'} from {candidate.organizer}."
     eligibility = (
         candidate.eligibility.strip()
-        or "Check the official programme page for eligibility and application requirements."
+        or "No specific eligibility criteria were confirmed in the available evidence."
     )
     qualification = candidate.recommendation_reason.strip() or (
         "Official dates, funding or fee information, organizer, and programme location are shown with source evidence where available."
     )
     evidence_items = [
-        {"label": label, "title": title, "text": text.strip()}
-        for label, title, text in (
-            ("detail.deadline", "Application deadline", candidate.deadline_evidence),
-            ("table.duration", "Duration", candidate.duration_evidence),
-            ("detail.fee.evidence", "Fee evidence", candidate.fee_evidence),
-            ("detail.funding.evidence", "Funding evidence", candidate.funding_evidence),
+        {"label": label, "title": title, "text": text.strip(),
+         "url": safe_external_url(candidate.evidence_sources.get(key + "_evidence")
+                                  or candidate.evidence_sources.get(key))}
+        for key, label, title, text in (
+            ("deadline", "detail.deadline", "Application deadline", candidate.deadline_evidence),
+            ("duration", "table.duration", "Duration", candidate.duration_evidence),
+            ("fee", "detail.fee.evidence", "Fee evidence", candidate.fee_evidence),
+            ("funding", "detail.funding.evidence", "Funding evidence", candidate.funding_evidence),
         )
         if text.strip()
     ]
     calendar = deadline_cell(candidate.deadline, candidate.title, official, show_date=False) if candidate.deadline else ""
     canonical = SITE_URL + candidate_detail_href(candidate)
     archived = is_archive_candidate(candidate)
+    if not candidate.recommendation_reason:
+        qualification = financial_summary_short(candidate)
     meta_description = seo_description(
         f"{candidate.title}. {summary} Dates: {duration}; location: {location}; "
         f"funding or fee: {financial_summary_short(candidate)}."
@@ -104,8 +108,11 @@ def render_opportunity_detail(
         deadline=bilingual(deadline, deadline_cn),
         mode=bilingual(candidate.mode or "Mode uncertain", mode_zh(candidate.mode)),
         summary=bilingual(summary, candidate.summary_zh),
-        eligibility=bilingual(eligibility, candidate.eligibility_zh),
-        qualification=bilingual(qualification, candidate.recommendation_reason_zh),
+        eligibility=bilingual(eligibility, candidate.eligibility_zh or (
+            "" if candidate.eligibility.strip() else "现有官方资料中未核实到具体资格限制。")),
+        qualification=(bilingual("Applications have closed for this edition.", "本届申请已截止，仅供查阅。")
+                       if archived else bilingual(qualification, candidate.recommendation_reason_zh
+                                                  or financial_summary_zh(candidate))),
         qualification_class="" if archived else "qualified",
         evidence_items=evidence_items,
         detail_sections=[dict(section, paragraphs=list(zip(section['text'].split('\n\n'),

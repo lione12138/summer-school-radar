@@ -8,10 +8,8 @@ from .financial_normalization import financial_terms
 from .programme_catalog import edition_identity, programme_path
 from .publication import (
     is_archive_candidate,
-    is_competitive_funding_candidate,
+    public_tier,
     is_upcoming_candidate,
-    is_found_opportunity,
-    is_verified_self_funded,
 )
 from .site_components import financial_summary_short, public_location
 from .site_paths import candidate_detail_href
@@ -56,18 +54,13 @@ def public_api_payload(
 
 def _public_record(candidate: Candidate, programme: dict[str, Any] | None) -> dict[str, Any]:
     archived = is_archive_candidate(candidate)
-    if archived:
-        tier = "programme-library"
-    elif is_competitive_funding_candidate(candidate):
-        tier = "competitive-funding"
-    elif candidate.fully_qualified:
-        tier = "funded-or-low-fee"
-    elif is_verified_self_funded(candidate):
-        tier = "verified-self-funded"
-    elif is_found_opportunity(candidate):
-        tier = "official-listing"
-    else:  # Defensive fallback; callers should pass public records only.
-        tier = "unclassified"
+    current = public_tier(candidate)
+    # Keep the original broad API category for consumers of schema v1.
+    tier = "programme-library" if archived else {
+        "funded": "funded-or-low-fee", "low-fee": "funded-or-low-fee",
+        "competitive": "competitive-funding", "self-funded": "verified-self-funded",
+        "unresolved": "official-listing",
+    }.get(current, "unclassified")
     detail_path = candidate_detail_href(candidate)
     public_id = candidate.identity_key or detail_path.removesuffix(".html")
     programme_url = SITE_URL + programme_path(programme) if programme else None
@@ -95,6 +88,7 @@ def _public_record(candidate: Candidate, programme: dict[str, Any] | None) -> di
         "application_deadline": _iso(candidate.deadline),
         "application_status": "closed" if archived else candidate.deadline_status,
         "directory_tier": tier,
+        "funding_tier": current or None,
         "financial_summary": financial_summary_short(candidate),
         "fee": candidate.fee,
         "fee_eur": candidate.fee_eur,

@@ -95,6 +95,7 @@ class Candidate:
     # applies, e.g. a scholarship that covers each selected participant's
     # applicable registration fee.
     funding_scope: str = ""
+    financial_note_zh: str = ""
     financial_access_status: str = "unresolved"
     failed_hard_conditions: list[str] = field(default_factory=list)
     # Recommendation conditions are stricter than safe public-listing

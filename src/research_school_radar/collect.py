@@ -59,6 +59,10 @@ def fetch_source(
         # Playwright is not installed: fall back to a plain request. JS-rendered
         # pages will yield little, but the scan still runs.
     headers = dict(_HEADERS)
+    if source.programme_key == "oist-ocnc":
+        # OIST serves the course announcement to the scanner's own HTTP
+        # identity. A browser-like request can receive a JS challenge instead.
+        headers = {"User-Agent": user_agent}
     request_get = requests.get
     if source.tls_trust == "system":
         from .tls_transport import get_with_system_trust

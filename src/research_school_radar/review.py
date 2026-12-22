@@ -32,6 +32,7 @@ FIELD_NAMES = {
     "funding_available",
     "funding_type",
     "funding_scope",
+    "financial_note_zh",
     "funding_evidence",
     "topic_keywords",
     "primary_topics",

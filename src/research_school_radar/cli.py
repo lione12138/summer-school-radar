@@ -21,17 +21,21 @@ from .ai_pipeline import (
 from .api_sources import CollectorOutcome, collect_api_candidates
 from .atomic_io import write_text_atomic
 from .ai_home import merge_ai_for_homepage
-from .candidate_io import candidate_from_mapping, coerce_date
+from .candidate_io import candidate_from_mapping
 from .collect import DEFAULT_MAX_WORKERS, collect_sources, fetch_source
 from .discovery_filter import aggregator_discovery_leads, filter_discovery_results
 from .discovery_input import fetch_discovery_page
+from .empty_source_recovery import (
+    DISCOVERY_BUDGET, budgeted_pages, discovery_round, grouped_queries, recovery_queries, same_host_results,
+)
+from .discovery_outcomes import discovery_outcomes
 from .extract import extract_candidate, sample_candidate
 from .filter import apply_hard_filters
 from .http_cache import HttpCache
 from .models import Candidate, Page, Source
 from .parse import candidate_links, looks_like_opportunity
 from .programme_evidence import extract_with_programme_evidence
-from .publication import is_archive_candidate, is_display_candidate
+from .publication import approved_scanner_records, is_archive_candidate, is_display_candidate
 from .rank import rank_candidates
 from .record_audit import filter_display_candidates_by_audit
 from .report import update_readme, write_report
@@ -133,7 +137,7 @@ def run_scan(
         enable_semantic = True
     profile = load_yaml(config_dir / "profile.yaml")
     site_config = _load_optional_yaml(config_dir / "site.yaml")
-    curated = _load_curated_opportunities(data_dir / "opportunities.yml")
+    curated = _refresh_curated_deadline_statuses(_load_curated_opportunities(data_dir / "opportunities.yml"))
     overrides = load_overrides(data_dir / "overrides.yml")
     errors: list[str] = []
     semantic_pages: list[Page] = []
@@ -220,12 +224,13 @@ def run_scan(
 
         if include_discovery:
             query_config = load_yaml(config_dir / "queries.yaml")
-            queries = [q.replace("{year}", str(date.today().year)).replace("{next_year}", str(date.today().year + 1))
-                       for q in _flatten_queries(query_config.get("queries", {}))][:24]
-            from .empty_source_recovery import recovery_queries, same_host_results
-            recovery_plan = recovery_queries(sources, previous_manifest)
-            # Share the existing 24-query budget; recovery never promotes a domain.
-            queries = queries[:24 - len(recovery_plan)]
+            search_date = date.today()
+            discovery_stats["query_round"] = discovery_round(previous_manifest)
+            recovery_plan = recovery_queries(sources, previous_manifest, today=search_date)
+            queries = grouped_queries(
+                query_config.get("queries", {}), today=search_date,
+                round_number=discovery_stats["query_round"], limit=DISCOVERY_BUDGET - len(recovery_plan),
+            )
             search_results, search_errors = run_discovery_queries(queries)
             recovery_result_count = 0
             for recovery_source, recovery_query in recovery_plan:
@@ -237,26 +242,33 @@ def run_scan(
                 queries.append(recovery_query)
             discovery_stats["empty_source_recovery_queries"] = len(recovery_plan)
             discovery_stats["empty_source_recovery_results"] = recovery_result_count
-            leads = aggregator_discovery_leads(search_results)
+            leads = aggregator_discovery_leads(search_results, today=search_date)
             resolution_queries = official_resolution_queries(leads)
-            resolved_results, resolution_errors = run_discovery_queries(resolution_queries)
+            resolved_results, resolution_errors = run_discovery_queries(resolution_queries) if resolution_queries else ([], [])
             discovery_stats["aggregator_leads"] = len(leads)
             discovery_stats["official_resolution_queries"] = len(resolution_queries)
             discovery_stats["official_resolution_results"] = len(resolved_results)
             search_results.extend(resolved_results)
+            search_errors = list(dict.fromkeys([*search_errors, *resolution_errors]))
             discovery_stats["queries"] = len(queries)
             discovery_stats["results"] = len(search_results)
             discovery_stats["unique_results"] = len({result.url for result in search_results if result.url})
-            filtered_discovery = filter_discovery_results(search_results)
-            write_text_atomic(reports_dir / f"{date.today().isoformat()}.discovery.json", json.dumps({
-                "generated": date.today().isoformat(), "queries": queries,
-                "search_errors": [*search_errors, *resolution_errors],
+            filtered_discovery = filter_discovery_results(search_results, today=search_date)
+            discovery_report = {
+                "generated": search_date.isoformat(), "queries": queries,
+                "resolution_queries": resolution_queries, "search_errors": search_errors,
                 "results": [{"url": r.url, "title": r.title, "query": r.query} for r in search_results],
                 "accepted_urls": [r.url for r in filtered_discovery.accepted],
                 "rejected_counts": filtered_discovery.rejected,
-            }, ensure_ascii=False, indent=2))
+            }
+            # Preserve the provider capture even when later fetch or AI stages fail.
+            discovery_path = reports_dir / f"{search_date.isoformat()}.discovery.json"
+            write_text_atomic(discovery_path, json.dumps(discovery_report, ensure_ascii=False, indent=2))
             known_urls = {page.url.rstrip("/") for page in semantic_pages}
-            search_results = [r for r in filtered_discovery.accepted if r.url.rstrip("/") not in known_urls][:40]
+            unseen = [r for r in filtered_discovery.accepted if r.url.rstrip("/") not in known_urls]
+            search_results = budgeted_pages(unseen)
+            discovery_stats["already_known"] = len(filtered_discovery.accepted) - len(unseen)
+            discovery_stats["page_budget_skipped"] = len(unseen) - len(search_results)
             discovery_stats["results_accepted"] = len(search_results)
             discovery_stats["results_rejected"] = sum(filtered_discovery.rejected.values())
             discovery_stats.update(
@@ -265,7 +277,7 @@ def run_scan(
                     for reason, count in filtered_discovery.rejected.items()
                 }
             )
-            errors.extend([*search_errors, *resolution_errors])
+            errors.extend(search_errors)
             discovery_sources = [
                 Source(
                     name=f"Discovery: {result.title}",
@@ -386,16 +398,23 @@ def run_scan(
             cache=cache,
         )
     update_seen(data_dir / "seen.json", ranked)
+    approved_display = filter_display_candidates_by_audit(
+        merge_ai_for_homepage(ranked, ai_items, profile), record_audit_items)
     if include_discovery:
-        approved_display = filter_display_candidates_by_audit(
-            merge_ai_for_homepage(ranked, ai_items, profile), record_audit_items)
         discovery_stats["candidates_audit_verified"] = sum(
             c.source_layer == "discovery" and c.discovery_verified for c in approved_display)
         discovery_stats["candidates_published"] = sum(
             c.source_layer == "discovery" and is_display_candidate(c) for c in approved_display)
+        if not offline_sample:
+            discovery_report["outcomes"] = discovery_outcomes(
+                discovery_report["accepted_urls"], known_urls, search_results, discovery_pages,
+                discovery_candidates, discovery_ranked, record_audit_items, approved_display,
+            )
+            write_text_atomic(discovery_path, json.dumps(discovery_report, ensure_ascii=False, indent=2))
     write_review_queue(data_dir / "review_queue.json", ranked, ai_items=ai_items)
-    report_path = write_report(ranked, reports_dir, errors)
-    if update_readme_latest and not offline_sample and update_readme(ROOT / "README.md", ranked):
+    report_records = approved_scanner_records(ranked, approved_display)
+    report_path = write_report(report_records, reports_dir, errors)
+    if update_readme_latest and not offline_sample and update_readme(ROOT / "README.md", report_records):
         print("Updated README latest-scan section")
     manifest = full_scan_manifest(
         coverage=coverage,
@@ -410,7 +429,7 @@ def run_scan(
         source_health=source_health,
     )
     quality = build_scan_quality(
-        ranked, filter_display_candidates_by_audit(merge_ai_for_homepage(ranked, ai_items, profile), record_audit_items),
+        ranked, approved_display,
         sources, semantic_pages, extracted=candidates,
     )
     manifest["quality"] = quality
@@ -570,14 +589,6 @@ def _load_all_sources(path: Path) -> list[dict]:
     return [source for source in sources if isinstance(source, dict)]
 
 
-def _flatten_queries(groups: dict) -> list[str]:
-    queries: list[str] = []
-    for value in groups.values():
-        if isinstance(value, list):
-            queries.extend(str(item) for item in value)
-    return queries
-
-
 def _load_optional_yaml(path: Path) -> dict:
     if not path.exists():
         return {}
@@ -628,8 +639,8 @@ def _refresh_generated_candidates(candidates: list[Candidate], profile: dict[str
     return rank_candidates(refreshed, profile=profile)
 
 
-def _refresh_candidate_deadline_status(candidate: Candidate) -> None:
-    today = date.today()
+def _refresh_candidate_deadline_status(candidate: Candidate, *, as_of: date | None = None) -> None:
+    today = as_of or date.today()
     event_start = candidate.status_reference_start
     if event_start is not None and event_start <= today:
         candidate.deadline_status = "closed"
@@ -637,26 +648,21 @@ def _refresh_candidate_deadline_status(candidate: Candidate) -> None:
     if candidate.deadline is not None:
         if candidate.deadline < today:
             candidate.deadline_status = "closed"
-        elif candidate.deadline_status not in {"closed", "not_open"}:
+        elif candidate.deadline_status == "closed":
+            return
+        elif candidate.application_opens and today < candidate.application_opens:
+            candidate.deadline_status = "not_open"
+        elif candidate.deadline_status != "not_open" or (
+            candidate.application_opens and candidate.opening_evidence.strip()
+            and candidate.application_opens <= today <= candidate.deadline
+        ):
             candidate.deadline_status = "open"
         return
 
 
 def _refresh_curated_deadline_statuses(items: list[dict]) -> list[dict]:
-    refreshed: list[dict] = []
-    today = date.today()
-    for item in items:
-        updated = dict(item)
-        deadline = coerce_date(item.get("application_deadline") or item.get("deadline"))
-        current = str(item.get("deadline_status", "")).strip().lower()
-        if deadline is not None and deadline < today:
-            updated["deadline_status"] = "closed"
-        elif deadline is not None and current not in {"closed", "not_open"}:
-            updated["deadline_status"] = "open"
-        elif not current:
-            updated["deadline_status"] = "uncertain"
-        refreshed.append(updated)
-    return refreshed
+    from .curated import curated_status
+    return [dict(item, deadline_status=curated_status(item)) for item in items]
 
 
 def _load_existing_site_sources(

@@ -11,4 +11,9 @@
   <p class="library-count" id="library-count" aria-live="polite"><span data-i18n="library.count">Showing verified recurring programmes</span> · {{ count }}</p>
   <p class="filter-empty" id="library-empty" hidden data-i18n="library.empty">No past editions match your search.</p>
   <div class="library-grid">{{ rows|safe }}</div>
+  <nav class="pagination" id="library-pagination" aria-labelledby="library-count" hidden>
+    <button class="pagination-step" type="button" id="library-previous" data-i18n="pagination.previous">Previous</button>
+    <span id="library-page"></span>
+    <button class="pagination-step" type="button" id="library-next" data-i18n="pagination.next">Next</button>
+  </nav>
 </section>

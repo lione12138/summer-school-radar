@@ -6,61 +6,41 @@ from html import escape
 from typing import Any, Callable
 
 from .models import Candidate
+from .programme_catalog import edition_identity
+from .publication import public_tier
 from .site_seo import CANARY, SITE_URL
 from .urls import safe_external_url
 
 
 def render_feed(
     candidates: list[Candidate],
-    curated: list[dict[str, Any]] | None,
     site_config: dict[str, Any] | None = None,
     *,
-    is_public_candidate: Callable[[Candidate], bool],
-    is_online_only: Callable[[Candidate], bool],
-    is_high_quality: Callable[[Candidate], bool],
+    tier: str = "",
     duration: Callable[[Candidate], str],
     public_location: Callable[[str], str],
-    curated_duration: Callable[[dict[str, Any]], str],
-    parse_iso_date: Callable[[Any], date | None],
-    curated_financial_summary: Callable[[dict[str, Any], dict[str, Any]], str],
     topics_label: Callable[[list[str]], str],
 ) -> str:
     """An RSS 2.0 feed so people can subscribe instead of visiting the page."""
     configured_site_url = safe_external_url((site_config or {}).get("site_url"))
     site_url = (configured_site_url or SITE_URL).rstrip("/") + "/"
-    feed_url = site_url + "feed.xml"
-    qualified = [
-        item
-        for item in candidates
-        if item.fully_qualified and is_public_candidate(item) and not is_online_only(item)
-    ]
-    near = [item for item in candidates if is_high_quality(item)]
-    scanner_items = [
+    feed_url = site_url + (f"feed-{tier}.xml" if tier else "feed.xml")
+    title = {"funded": "Funding offered", "competitive": "Competitive funding"}.get(tier, "Research training opportunities")
+    included = {tier} if tier else {"funded", "low-fee", "competitive", "self-funded"}
+    items = _dedupe_feed_items([
         _candidate_feed_item(item, duration, public_location, topics_label)
-        for item in (qualified + near)[:40]
-    ]
-    curated_items = [
-        _curated_feed_item(
-            item,
-            curated_duration,
-            public_location,
-            parse_iso_date,
-            curated_financial_summary,
-        )
-        for item in (curated or [])
-    ]
-    items = _dedupe_feed_items([*curated_items, *scanner_items])[:40]
+        for item in candidates if public_tier(item) in included
+    ])[:40]
     item_xml = "".join(_feed_item_xml(item, site_url) for item in items)
     built = format_datetime(datetime.now(timezone.utc))
     return (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n'
+        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:summa="urn:summa:edition">\n'
         "  <channel>\n"
-        "    <title>Summa · Research training opportunities</title>\n"
+        f"    <title>Summa · {title}</title>\n"
         f"    <link>{escape(site_url)}</link>\n"
         f'    <atom:link href="{escape(feed_url)}" rel="self" type="application/rss+xml"/>\n'
-        "    <description>Funded and accessible research-training recommendations, plus "
-        "clearly separated officially verified self-funded schools.</description>\n"
+        f"    <description>{title} from Summa. Check each programme for eligibility and costs.</description>\n"
         "    <language>en</language>\n"
         f"    <copyright>Data CC BY 4.0 — reuse with attribution and a link back to {escape(site_url)}</copyright>\n"
         "    <generator>Summa</generator>\n"
@@ -94,37 +74,12 @@ def _candidate_feed_item(
         "title": f"{candidate.title} — {candidate.organizer}",
         "link": safe_external_url(candidate.application_link or candidate.source_url),
         "guid": candidate.identity_key or safe_external_url(candidate.source_url),
-        "tag": "Funded / low fee" if candidate.fully_qualified else "Verified self-funded",
+        "edition": edition_identity(candidate),
+        "tag": {
+            "funded": "Funding offered", "competitive": "Competitive funding",
+            "low-fee": "Low fee", "self-funded": "Verified self-funded",
+        }[public_tier(candidate)],
         "date": candidate.first_seen or date.today(),
-        "summary": ". ".join(part for part in parts if part),
-    }
-
-
-def _curated_feed_item(
-    item: dict[str, Any],
-    curated_duration: Callable[[dict[str, Any]], str],
-    public_location: Callable[[str], str],
-    parse_iso_date: Callable[[Any], date | None],
-    curated_financial_summary: Callable[[dict[str, Any], dict[str, Any]], str],
-) -> dict[str, Any]:
-    funding = item.get("funding", {})
-    if not isinstance(funding, dict):
-        funding = {}
-    url = safe_external_url(item.get("url"))
-    title = str(item.get("title", "Untitled opportunity"))
-    parts = [f"Dates: {curated_duration(item)}"]
-    location = str(item.get("location", "")).strip()
-    if location:
-        parts.append(f"Location: {public_location(location)}")
-    deadline = parse_iso_date(item.get("application_deadline"))
-    parts.append(f"Deadline: {deadline.isoformat() if deadline else 'uncertain'}")
-    parts.append(curated_financial_summary(item, funding))
-    return {
-        "title": f"{title} — {item.get('organizer', 'uncertain')} (curated)",
-        "link": url,
-        "guid": url or title,
-        "tag": "Curated",
-        "date": date.today(),
         "summary": ". ".join(part for part in parts if part),
     }
 
@@ -154,6 +109,7 @@ def _feed_item_xml(item: dict[str, Any], site_url: str) -> str:
         f"      <title>{escape(item['title'])}</title>\n"
         f"      <link>{escape(link)}</link>\n"
         f'      <guid isPermaLink="false">{escape(guid)}</guid>\n'
+        f"      <summa:id>{escape(item['edition'])}</summa:id>\n"
         f"      <category>{escape(item['tag'])}</category>\n"
         f"      <pubDate>{pub_date}</pubDate>\n"
         f"      <description>{escape(item['summary'])}</description>\n"

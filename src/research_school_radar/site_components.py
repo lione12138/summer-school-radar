@@ -5,7 +5,7 @@ from datetime import date
 from .localization import date_zh, duration_zh, region_zh
 from .models import Candidate
 from .financial_normalization import financial_terms
-from .publication import is_archive_candidate, is_found_opportunity, is_high_quality
+from .publication import is_archive_candidate, public_tier
 from .programme_sessions import (
     programme_duration_label,
     programme_duration_label_zh,
@@ -116,16 +116,21 @@ def financial_summary_short(candidate: Candidate) -> str:
 
 
 def candidate_status(candidate: Candidate) -> tuple[str, str]:
-    if candidate.fully_qualified:
+    tier = public_tier(candidate)
+    if tier == "competitive":
+        return "Competitive funding", "competitive"
+    if tier == "funded":
+        return "Funding offered", "qualified"
+    if tier == "low-fee":
         from .financial_normalization import registration_only_free
         if registration_only_free(candidate):
             return "Free registration", "qualified"
-        return "Funded / low fee", "qualified"
-    if is_high_quality(candidate):
+        return "Low fee", "qualified"
+    if tier == "self-funded":
         if financial_terms(candidate).fee_status == "provisional":
             return "Self-funded · fee provisional", "high-quality"
         return "Verified self-funded", "high-quality"
-    if is_found_opportunity(candidate):
+    if tier == "unresolved":
         return "Official listing", "found"
     if is_archive_candidate(candidate):
         start = candidate.start_date

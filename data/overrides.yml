@@ -28,6 +28,25 @@ overrides:
       location: Waterloo, Ontario, Canada
       location_zh: 加拿大安大略省滑铁卢
       application_link: https://academicjobsonline.org/ajo/jobs/33186
+      target_level: undergraduate
+      eligibility: Applicants should plan to start graduate study in physics in 2028 or later and know classical and quantum mechanics before the school begins.
+      eligibility_zh: 适合计划于 2028 年或以后开始攻读物理学研究生课程的本科生。开课前须具备经典力学和量子力学基础。
+      detail_sections:
+      - heading: Research talks and group work
+        heading_zh: 两周内如何学习
+        text: Participants attend short classes in theoretical physics, hear from researchers and solve problems together. Individual study and panel discussions complement the classes.
+        text_zh: 两周课程围绕现代理论物理中的研究问题展开。除短课外，还可以听研究人员介绍工作，参加专题讨论，并与同组同学一道尝试解题。项目也留有个人学习时间，便于消化课程内容。
+        source_url: https://perimeterinstitute.ca/training/undergraduate-summer-programs/undergraduate-summer-school
+      - heading: The school and the separate internship
+        heading_zh: 暑校与研究实习的区别
+        text: The summer school runs from 14 to 25 June. A subset of participants may also take a paid PSI Start internship of up to 15 weeks. The placement is a separate part of the summer programme.
+        text_zh: 暑校于 6 月 14 日至 25 日在滑铁卢举行。部分学生还有机会参加最长 15 周的 PSI Start 带薪实习。官网将两项安排放在同一个申请页面，获得暑校录取并不代表同时获得实习名额。
+        source_url: https://academicjobsonline.org/ajo/jobs/33186
+      - heading: Documents and references
+        heading_zh: 申请材料与推荐信
+        text: Upload a CV, a statement of interest of up to two pages and your university transcript. Arrange for two or three referees to submit their letters through the application portal.
+        text_zh: 上传个人简历、两页以内的兴趣陈述和大学成绩单。另请两至三位推荐人通过申请系统直接提交推荐信。申请页面同时介绍带薪实习，实习时长不计入两周暑校。
+        source_url: https://academicjobsonline.org/ajo/jobs/33186
       summary: Perimeter Institute's two-week undergraduate school covers modern theoretical physics through short courses, independent study and collaborative problem solving.
       summary_zh: Perimeter Institute 在加拿大滑铁卢举办为期两周的本科生暑期学校。参与者通过短课、自主学习和小组解题接触现代理论物理课题。
       fee: Free summer school
@@ -304,6 +323,8 @@ overrides:
     status: update
     fields:
       organizer: "International Research Laboratory France-Vietnam in Mathematics and its Applications, University of Tours; Vietnam Institute for Advanced Study in Mathematics (VIASM)"
+      location: VIASM, Hanoi, Vietnam
+      location_zh: 越南河内，越南数学高等研究院（VIASM）
       organizer_zh: "法国图尔大学法越数学及其应用国际研究实验室；越南数学高等研究院（VIASM）"
       fee: "Free registration"
       fee_evidence: "Registration is free but compulsory."
@@ -612,3 +633,205 @@ overrides:
       eligibility: Students and early-career scientists in mathematics, physics, engineering and related backgrounds;
         up to 50 participants selected on merit.
       eligibility_zh: 面向数学、物理、工程及相关背景的学生和青年科研人员，按择优原则录取，最多 50 人。
+
+  # 2026-12-22: official on-site deadlines and participant costs.
+  - url: https://lotschool.nl/registration-update-lot-winter-school-2027/
+    status: exclude
+    note: In-person registration closed on or before Dec 7. Only online auditing remains.
+  - url: https://www.ebi.ac.uk/training/events/data-science-life-scientists-2027/
+    edition_year: 2027
+    status: update
+    fields:
+      fee: GBP 975 (academia); GBP 1275 (industry)
+      fee_eur: 1170
+      fee_evidence: Academia £975.00, Industry £1,275.00
+      funding_available: true
+      funding_type:
+      - fee waiver
+      - travel grant
+      funding_evidence: Financial assistance is available to a limited number of participants attending this course.
+      funding_scope: Limited fee waivers and travel grants, not guaranteed.
+  - url: https://www.ebi.ac.uk/training/events/proteomics-bioinformatics-2027/
+    edition_year: 2027
+    status: update
+    fields:
+      fee: GBP 975 (academia); GBP 1275 (industry)
+      fee_eur: 1170
+      fee_evidence: Academia £975.00, Industry £1,275.00
+      funding_available: true
+      funding_type:
+      - fee waiver
+      - travel grant
+      funding_evidence: Financial assistance is available to a limited number of participants attending this course.
+      funding_scope: Limited fee waivers and travel grants, not guaranteed.
+  - url: https://www.ebi.ac.uk/training/events/introduction-metabolomics-analysis-2027/
+    edition_year: 2027
+    status: update
+    fields:
+      fee: GBP 975 (academia); GBP 1275 (industry)
+      fee_eur: 1170
+      fee_evidence: Academia £975.00, Industry £1,275.00
+      funding_available: true
+      funding_type:
+      - fee waiver
+      - travel grant
+      funding_evidence: Financial assistance is available to a limited number of participants attending this course.
+      funding_scope: Limited fee waivers and travel grants, not guaranteed.
+  - url: https://summerstudents.desy.de/
+    edition_year: 2027
+    status: update
+    fields:
+      target_level: undergraduate, master
+      title_zh: DESY 2027 年暑期学生研究项目
+      location_zh: 德国汉堡或措伊滕（Zeuthen）
+      mode: in-person
+      mode_evidence: DESY sites in Hamburg and Zeuthen.
+      fee: ''
+      fee_eur: null
+      fee_evidence: ''
+      funding_available: true
+      funding_type:
+      - salary
+      - accommodation support
+      - travel grant
+      funding_scope: EUR 28.50 per day in salary, free DESY hostel accommodation and at least partial travel reimbursement.
+      financial_note_zh: 日薪 €28.50，免费住宿，差旅至少部分报销
+      funding_evidence: DESY Hostel accommodation provided free-of-cost. Salary of 28,50 Euro per day and at least partial reimbursement of travel costs
+      summary: Join a research group in Hamburg or Zeuthen for hands-on work with detectors, data analysis, theory
+        or scientific computing. The programme includes lectures and laboratory visits.
+      summary_zh: 在汉堡或措伊滕加入 DESY 课题组，参与探测器实验、物理数据分析、理论研究或科学计算。项目涵盖光子科学、加速器、粒子与天体粒子物理，并安排讲座和实验设施参观。
+      eligibility: By summer 2027, applicants should have completed three years in physics, related natural sciences
+        or computing. Enrolment throughout the programme and full attendance are required. Applicants who already
+        hold a master’s degree by that summer are ineligible.
+      eligibility_zh: 面向截至 2027 年夏季已完成至少三年全日制学习的物理、相关自然科学或计算专业学生，主要为本科高年级和在读硕士。须全程保持在校注册并参加完整项目，届时已取得硕士学位者不符合要求。院校限制见官方资格说明。
+      application_link: https://summerstudents.desy.de/application/
+      topic_keywords:
+      - physics
+      - particle physics
+      - data analysis
+      - scientific computing
+      detail_sections:
+      - heading: Research placements and financial support
+        heading_zh: 研究岗位与生活支持
+        text: The research topic determines the site. DESY pays EUR 28.50 a day, provides free housing and reimburses at least part of the travel costs.
+        text_zh: 课题决定你将前往汉堡还是措伊滕的研究组。项目期间 DESY 提供免费宿舍，每天向学生支付 28.50 欧元，并至少报销部分差旅支出。制定预算时请预留未报销的交通开支。
+        source_url: https://summerstudents.desy.de/
+      - heading: Preparing the application
+        heading_zh: 申请材料与研究方向
+        text: Rank three research areas and enter a motivation statement of up to 1,000 characters. Obtain your referee’s
+          consent before providing contact details. Prepare a combined PDF containing a current CV and academic records,
+          then check whether any additional documents apply to you.
+        text_zh: 按偏好填写三个研究方向，并提交不超过 1,000 字符的动机说明。提前征得推荐人同意后填写其姓名和邮箱。将最新简历（建议 1 至 2 页）与成绩证明合并为一份 PDF，另按本人情况核对补充材料。
+        source_url: https://summerstudents.desy.de/application/
+      - heading: Participation conditions
+        heading_zh: 参加条件与工作语言
+        text: Good English and basic computing skills are expected. Check restrictions on previous participation and
+          current university affiliation before applying.
+        text_zh: 须具备英语工作能力及基本计算机技能。学生必须在项目全程保持注册，往届 DESY 暑期学生不应重复申请。官网另列有在读院校限制，申请前请核对。
+        source_url: https://summerstudents.desy.de/conditions/
+  - url: https://ellis.eu/events/ellis-winter-school-at-unit-trento-2027
+    edition_year: 2027
+    status: update
+    fields:
+      target_level: phd, postdoc
+      title_zh: ELIAS–ELLIS 2027 多模态学习冬校
+      type: winter school
+      location: Brunico, Italy
+      location_zh: 意大利布鲁尼科
+      mode: in-person
+      deadline: '2027-01-04'
+      deadline_evidence: Late registration €650 December 16, 2026 – January 4, 2027
+      application_link: https://elias-ai.eu/event/eliasws2027/
+      fee: EUR 650
+      fee_eur: 650
+      fee_evidence: Late registration €650
+      funding_available: null
+      funding_type: []
+      funding_scope: ''
+      funding_evidence: ''
+      topic_keywords:
+      - machine learning
+      - multimodal learning
+      - robotics
+      - sustainability
+      summary: The Brunico winter school combines lectures, practical training, poster sessions and discussions on
+        multimodal learning, foundation models, robotics and sustainability.
+      summary_zh: 在意大利布鲁尼科参加五天线下课程，通过讲座、动手训练与海报交流学习多模态模型、具身智能和机器人技术，讨论这些方法在可持续发展研究中的应用。
+      eligibility: Priority goes to doctoral and postdoctoral researchers. The school also welcomes ELLIS members
+        and invited participants from academia and industry. Some places are reserved for local doctoral students
+        and CVPL affiliates.
+      eligibility_zh: 优先录取博士生和博士后，面向 ELLIS 成员及受邀的学术界、产业界参与者。部分名额保留给当地博士生和 CVPL 关联学生。
+      evidence_sources:
+        fee: https://elias-ai.eu/event/eliasws2027/
+        deadline: https://elias-ai.eu/event/eliasws2027/
+      detail_sections:
+      - heading: Training and poster feedback
+        heading_zh: 授课主题与海报交流
+        text: Sessions cover generative models, self-supervised learning and robotic applications. Posters and discussions account for about 30% of the academic programme.
+        text_zh: 学员将学习生成式模型、基础模型、自监督训练和多模态表示，讨论在机器人及可持续发展研究中的应用。海报展示与讨论约占学术日程的三成，参加者可以从同行交流中获得研究反馈。
+        source_url: https://elias-ai.eu/event/eliasws2027/
+      - heading: Who receives priority
+        heading_zh: 名额分配与举办地点
+        text: The school takes place in Brunico, Italy. Doctoral and postdoctoral applicants receive priority. Some places are reserved for local doctoral students and students affiliated with CVPL.
+        text_zh: 项目由 ELLIS 特伦托团队参与组织，实际授课地点在意大利布鲁尼科。博士生和博士后优先，另有部分名额留给当地博士生及意大利计算机视觉、模式识别与机器学习协会相关学生。
+        source_url: https://elias-ai.eu/event/eliasws2027/
+      - heading: On-site registration
+        heading_zh: 线下报名与线上报名的区别
+        text: The early rate ended on 15 December 2026. The current on-site fee is EUR 650 through 4 January. The
+          later 24 January deadline and EUR 200 rate are for virtual attendance only.
+        text_zh: 线下早鸟价已于 2026 年 12 月 15 日结束。线下常规报名费为 650 欧元，截止到 2027 年 1 月 4 日。1 月 24 日的截止日期和 200 欧元的价格仅适用于线上参与。
+        source_url: https://elias-ai.eu/event/eliasws2027/
+  - url: https://meetings.embo.org/event/27-physical-virology
+    edition_year: 2027
+    status: update
+    fields:
+      location: Sant Feliu de Guíxols, Spain
+      location_zh: 西班牙圣费柳-德吉绍尔斯
+      fee: EUR 850 (students/postdocs); EUR 1400 (academic); EUR 1800 (industry)
+      fee_eur: 850
+      fee_evidence: STUDENTS/POSTDOCS EUR 850, ACADEMIC EUR 1400, INDUSTRY EUR 1800
+      funding_available: true
+      funding_type:
+      - registration grant
+      funding_scope: Competitive FEBS registration grants of up to EUR 800 for early-career scientists.
+      funding_evidence: A limited number of FEBS Registration Grants are available to support the participation of
+        early-career scientists in this course.
+      financial_note_zh: 学生及博士后 €850，其他学术人员 €1,400，企业人员 €1,800。可竞争最高 €800 的注册费补助
+      topic_keywords:
+      - virology
+      - biophysics
+      - structural biology
+      - imaging
+      summary: This residential course explores how physical structure influences viral function. Participants discuss
+        research across virology, biophysics, imaging, structural biology and computation.
+      summary_zh: 课程围绕病毒的形态与功能展开，结合生物物理、结构生物学、成像和计算分析开展跨学科讨论。参加者需提交研究摘要，可与同领域青年研究人员及资深科学家交流。
+      eligibility: Primarily for PhD students and postdoctoral researchers. FEBS registration support for early-career
+        scientists is limited and subject to selection.
+      eligibility_zh: 主要面向博士生和博士后。FEBS 注册费资助面向符合条件的青年科研人员，名额有限，须另行评选。
+      detail_sections:
+      - heading: Scientific programme
+        heading_zh: 课程主题及展示机会
+        text: The course links viral mechanics with imaging and computation. Lectures alternate with poster sessions, selected participant talks and a final round table.
+        text_zh: 课程从病毒结构与力学问题出发，讨论成像、计算分析和数学建模等研究方法。除听课外，参加者可以通过海报和讲者交流环节介绍自己的工作，部分学员还有机会作口头报告。
+        source_url: https://meetings.embo.org/event/27-physical-virology
+      - heading: Application and funding request
+        heading_zh: 如何申请和争取资助
+        text: Submit a research abstract and a motivation statement of up to 350 words by 15 February. Include a short
+          explanation of financial need if requesting support. Apply for the relevant grant before assuming that any
+          fee will be waived.
+        text_zh: 2 月 15 日前提交研究摘要和不超过 350 词的动机说明。申请经济支持时还须简述资金需求。注册费补助按申请材料和需求评选，每人最高 800 欧元，未获资助时需按对应身份缴纳原价。
+        source_url: https://meetings.embo.org/event/27-physical-virology
+      - heading: Accommodation and meals
+        heading_zh: 住宿、餐食及交通
+        text: The fee covers five nights, meals and coffee breaks. Students and postdocs share rooms. A single room upgrade depends on availability and costs extra, as do airport transfers.
+        text_zh: 注册费包含五晚住宿和全餐，并提供每日茶歇、欢迎活动与结业晚餐。学生及博士后安排合住房间，单人间升级视房源而定，需另付费用。机场接送也需单独付费。
+        source_url: https://meetings.embo.org/event/27-physical-virology
+  - identity_key: hzdr-summer-student:2027
+    fields:
+      summary: Work on a supervised research project for eight weeks between July and September. HZDR researchers guide the project, with additional lectures and laboratory visits.
+      summary_zh: 在 7 至 9 月间参与为期八周的暑期研究。研究人员为学员安排课题并全程指导，另有专题讲座和实验室参观，方便了解其他研究团队的工作。
+      financial_note_zh: 每月发放薪资以补贴在德累斯顿的日常开支，金额未公布。
+      topic_keywords: [natural sciences, life sciences, medicine, engineering]
+  - identity_key: aalto-asci-summer-research:2027
+    fields:
+      title_zh: 阿尔托大学国际暑期研究项目（2027）

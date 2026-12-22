@@ -66,7 +66,7 @@ def is_public_candidate(candidate: Candidate) -> bool:
     # affordability is intentionally handled by the separate public tier below.
     if candidate.failed_hard_conditions:
         return False
-    if candidate.deadline_status != "open":
+    if candidate.deadline_status != "open" or not (candidate.deadline or candidate.deadline_evidence.strip()):
         return False
     if candidate.duration_days is None or candidate.mode not in {"in-person", "hybrid"}:
         return False
@@ -116,7 +116,7 @@ def is_found_opportunity(candidate: Candidate) -> bool:
         return False
     if not has_meaningful_title(candidate.title) or candidate.failed_hard_conditions:
         return False
-    if candidate.deadline_status != "open":
+    if candidate.deadline_status != "open" or not (candidate.deadline or candidate.deadline_evidence.strip()):
         return False
     if candidate.duration_days is None or candidate.duration_days < DISPLAY_MIN_DURATION_DAYS:
         return False
@@ -139,11 +139,42 @@ def is_competitive_funding_candidate(candidate: Candidate) -> bool:
     )
 
 
+def public_tier(candidate: Candidate) -> str:
+    """One current tier across cards, details, reports and subscriptions."""
+    if financial_terms(candidate).support_status == "conditional":
+        return "competitive" if is_competitive_funding_candidate(candidate) else ""
+    if candidate.fully_qualified and is_public_candidate(candidate):
+        return "funded" if recommendation_funding(candidate) else "low-fee"
+    if is_verified_self_funded(candidate):
+        return "self-funded"
+    if is_found_opportunity(candidate):
+        return "unresolved"
+    return ""
+
+
 def is_display_candidate(candidate: Candidate) -> bool:
-    """Whether a current candidate receives a public card/detail page."""
-    return (
-        candidate.fully_qualified and is_public_candidate(candidate)
-    ) or is_competitive_funding_candidate(candidate) or is_verified_self_funded(candidate) or is_found_opportunity(candidate)
+    return bool(public_tier(candidate))
+
+
+def approved_scanner_records(scanner: list[Candidate], display: list[Candidate]) -> list[Candidate]:
+    """Only share the decision by edition. Never copy advisory content into RSS or reports."""
+    from dataclasses import replace
+    from .programme_catalog import edition_identity
+
+    allowed = {
+        edition_identity(c): (tier, c.deadline)
+        for c in display if (tier := public_tier(c)) and tier != "unresolved"
+    }
+    records = []
+    for raw in scanner:
+        identity = edition_identity(raw)
+        if identity not in allowed:
+            continue
+        # A discovery's verified state lives only on its audited display copy.
+        item = replace(raw, discovery_verified=True) if raw.source_layer == "discovery" else raw
+        if (public_tier(item), item.deadline) == allowed[identity]:
+            records.append(item)
+    return records
 
 
 def is_archive_candidate(candidate: Candidate) -> bool:

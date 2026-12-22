@@ -21,13 +21,78 @@ SUPPORTED_FEE_CURRENCIES = {
 }
 
 
+_PRICE = r"(?:EUR|USD|GBP|CHF|CNY|RMB|JPY|INR|KRW|SGD|AUD|CAD|€|\$|£)\s?\d+(?:[.,]\d+)*"
+_ACADEMIC_PRICES = re.compile(
+    rf"\b(?:(?P<student>students?\s*/\s*post-?docs?)\s*:?\s*(?P<student_price>{_PRICE})\s+)?"
+    rf"(?P<academic>academia|academic)\s*:?\s*(?P<academic_price>{_PRICE})\s+"
+    rf"industry\*?\s*:?\s*(?P<industry_price>{_PRICE})", re.I,
+)
+_EDUCATIONAL_PRICES = re.compile(
+    rf"\bfull (?:academic )?price\s*:\s*(?P<full>{_PRICE})\s+"
+    rf"educational (?:discounted )?price\s*:\s*(?P<education>{_PRICE})", re.I,
+)
+_OTHER_PAYMENT = re.compile(
+    r"\b(?:salar(?:y|ies)|stipends?|wages?|reimbursements?|cancell?ations?|refunds?|"
+    r"administrati(?:on|ve) (?:fees?|charges?)|processing fee|penalt(?:y|ies)|"
+    r"(?:registration|travel) grants?|scholarships?|bursar(?:y|ies)|funds (?:will )?cover)\b", re.I,
+)
+_PARTICIPATION_CHARGE = re.compile(
+    rf"(?:\b(?:course|registration|participation|tuition|programme) |^|[.;!]\s*)"
+    rf"fees?\s*(?:is|of|:|-)?\s*(?:{_PRICE}|\d+(?:[.,]\d+)*\s?(?:EUR|USD|GBP|€|\$|£))", re.I,
+)
+
+
+def _labelled_prices(text: str) -> tuple[str, list[tuple[str, str]]] | None:
+    """Preserve adjacent ticket prices and their audiences in the same record."""
+    match = _ACADEMIC_PRICES.search(text)
+    if match:
+        prices = [(match["academic"], match["academic_price"]), ("industry", match["industry_price"])]
+        if match["student"]:
+            prices.insert(0, (match["student"], match["student_price"]))
+        return match[0], prices
+    match = _EDUCATIONAL_PRICES.search(text)
+    if match:
+        return match[0], [("full", match["full"]), ("educational", match["education"])]
+    return None
+
+
+def _non_fee_payment(text: str) -> bool:
+    """A salary, award or cancellation charge alone cannot substantiate tuition."""
+    return bool(_OTHER_PAYMENT.search(text)) and not _PARTICIPATION_CHARGE.search(text)
+
+
+def _without_other_payments(text: str) -> str:
+    if not _OTHER_PAYMENT.search(text):
+        return text
+    # Remove whole non-price clauses before the looser table and student
+    # matchers can strip the words explaining who pays whom.
+    clauses = re.split(r"(?<=[.!?;])\s+|\n+", text)
+    return " ".join(clause for clause in clauses if not _non_fee_payment(clause))
+
+
+def fee_conflicts_with_evidence(fee: str, evidence: str) -> bool:
+    """Reject a bare amount taken only from a non-tuition clause by the model."""
+    if _non_fee_payment(fee) or _non_fee_payment(evidence):
+        return True
+    if not _OTHER_PAYMENT.search(evidence):
+        return False
+    retained = _without_other_payments(evidence)
+    numbers = re.findall(r"\d+(?:[.,]\d+)*", fee)
+    allowed = {_parse_amount(n) for n in re.findall(r"\d+(?:[.,]\d+)*", retained)}
+    return any(_parse_amount(n) not in allowed for n in numbers)
+
+
 def _extract_fee(text: str) -> str:
     # Normalize a common spelled-out currency before applying the existing
     # amount grammars (for example, "1,000 Euro").
     text = re.sub(r"\beuros?\b", "EUR", text, flags=re.IGNORECASE)
+    prices = _labelled_prices(text)
+    if prices:
+        return prices[0]
     free = _free_participation_fee(text)
     if free:
         return free
+    text = _without_other_payments(text)
     contribution = first_match(
         text,
         [
@@ -80,6 +145,10 @@ def _free_participation_fee(text: str) -> str:
         return explicit
     for match in re.finditer(r"\bfree of charge\b", text, flags=re.IGNORECASE):
         context = text[max(0, match.start() - 100):min(len(text), match.end() + 100)]
+        if re.search(r"\b(?:accommodation|housing|lodging|meals?|lunch|dinner)\s+"
+                     r"(?:(?:is|are|will be|provided|offered)\s+)*$",
+                     text[max(0, match.start() - 60):match.start()], re.I):
+            continue
         if re.search(r"\b(account|profile|membership|sign[ -]?up|login|website access)\b", context, re.IGNORECASE):
             continue
         if re.search(
@@ -147,6 +216,13 @@ def _fee_to_eur(fee: str, profile: dict) -> float | None:
     fee = re.sub(r"\beuros?\b", "EUR", fee, flags=re.IGNORECASE)
     if re.search(r"\bfree of charge\b|\bno (?:registration|participation|tuition|course) fees?\b|\bparticipation is free\b", fee, re.IGNORECASE):
         return 0.0
+    prices = _labelled_prices(fee)
+    if prices:
+        # Use the explicitly named student/academic price when available.
+        # A separate educational discount does not replace the full price.
+        fee = prices[1][0][1]
+    else:
+        fee = _without_other_payments(fee)
 
     currency = _fee_currency(fee)
     if currency is None:

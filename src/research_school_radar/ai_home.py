@@ -5,7 +5,8 @@ import re
 from datetime import date
 from typing import Any, Sequence
 
-from .extract import _fee_to_eur
+from .extract import onsite_registration_closed
+from .fee_extraction import _fee_to_eur, fee_conflicts_with_evidence
 from .filter import apply_hard_filters
 from .models import Candidate
 from .topic_taxonomy import classify_topics
@@ -134,7 +135,9 @@ def _enrich_candidate(candidate: Candidate, item: dict[str, Any], profile: dict[
     status = _trusted_status(item)
     if accepted_only_registration and status == "open":
         status = "uncertain"
-    if deadline is not None and (candidate.deadline is None or candidate.deadline_status == "uncertain"):
+    if candidate.deadline_status != "closed" and deadline is not None and (
+        candidate.deadline is None or candidate.deadline_status == "uncertain"
+    ):
         candidate.deadline = deadline
         candidate.deadline_evidence = _evidence(item, "application_deadline")
     confirmed_application_period = (
@@ -145,26 +148,22 @@ def _enrich_candidate(candidate: Candidate, item: dict[str, Any], profile: dict[
         and candidate.deadline >= date.today()
         and candidate.deadline_status in {"open", "not_open"}
     )
-    if status in {"closed", "not_open"} and not confirmed_application_period:
+    if status == "closed" and _onsite_closed_in_evidence(item):
+        candidate.deadline_status = "closed"
+    elif status in {"closed", "not_open"} and not confirmed_application_period:
         candidate.deadline_status = status
-    elif candidate.deadline_status == "uncertain" and status == "open":
-        candidate.deadline_status = "open"
     elif candidate.deadline is not None and candidate.deadline < date.today():
         candidate.deadline_status = "closed"
+    elif candidate.deadline_status == "uncertain" and status == "open" and candidate.deadline is not None:
+        candidate.deadline_status = "open"
 
-    fee = _trusted_text(item, "fee")
-    ai_fee_display = _compact_value(_raw_value(extraction.get("fee"))) if fee else ""
-    ai_fee_eur = (
-        _fee_to_eur(ai_fee_display, profile)
-        if fee and not _has_warning(item, "fee_tiers_incomplete")
-        else None
-    )
+    ai_fee_display, ai_fee_eur = _trusted_participant_fee(item, profile)
     false_zero_contradiction = candidate.fee_eur == 0 and ai_fee_eur is not None and ai_fee_eur > 0
-    if fee and (not candidate.fee or false_zero_contradiction):
+    if ai_fee_display and (not candidate.fee or false_zero_contradiction):
         candidate.fee = ai_fee_display
     if ai_fee_eur is not None and (candidate.fee_eur is None or false_zero_contradiction):
         candidate.fee_eur = ai_fee_eur
-    if fee and not candidate.fee_evidence:
+    if ai_fee_display and (not candidate.fee_evidence or false_zero_contradiction):
         candidate.fee_evidence = _evidence(item, "fee")
 
     funding = _trusted_text(item, "funding")
@@ -236,11 +235,9 @@ def _candidate_from_ai(item: dict[str, Any], profile: dict[str, Any]) -> Candida
     if mode not in {"in-person", "hybrid", "online"}:
         mode = "uncertain"
 
-    fee = _trusted_text(item, "fee")
-    fee_display = _compact_value(_raw_value(extraction.get("fee"))) if fee else ""
-    fee_eur = None if _has_warning(item, "fee_tiers_incomplete") else _fee_to_eur(fee_display, profile)
+    fee_display, fee_eur = _trusted_participant_fee(item, profile)
     funding = _trusted_text(item, "funding")
-    funding_available = True if funding and _FUNDING_RE.search(funding) else None
+    funding_available = True if funding and _FUNDING_RE.search(funding) and not _VAGUE_FUNDING_RE.search(funding) else None
     eligibility = _trusted_text(item, "eligibility")
     application_url = _trusted_text(item, "application_url")
     if not application_url.startswith(("https://", "http://")):
@@ -260,7 +257,7 @@ def _candidate_from_ai(item: dict[str, Any], profile: dict[str, Any]) -> Candida
         end_date=end,
         duration_days=duration,
         deadline=deadline,
-        deadline_status=status if status in {"open", "not_open"} else ("open" if deadline else "uncertain"),
+        deadline_status=status if status == "not_open" or deadline is not None else "uncertain",
         funding_available=funding_available,
         funding_type=_funding_types(funding) if funding_available else [],
         funding_evidence=_evidence(item, "funding") if funding_available else "",
@@ -276,7 +273,7 @@ def _candidate_from_ai(item: dict[str, Any], profile: dict[str, Any]) -> Candida
         risk_points="AI-assisted extraction; verify all details on the official page.",
         deadline_evidence=_evidence(item, "application_deadline"),
         duration_evidence=_joined_evidence(item, ("start_date", "end_date")),
-        fee_evidence=_evidence(item, "fee"),
+        fee_evidence=_evidence(item, "fee") if fee_display else "",
         mode_evidence=_evidence(item, "mode"),
         extraction_confidence=_confidence_number(item),
     )
@@ -284,7 +281,26 @@ def _candidate_from_ai(item: dict[str, Any], profile: dict[str, Any]) -> Candida
     return apply_hard_filters(candidate, profile)
 
 
+def _trusted_participant_fee(item: dict[str, Any], profile: dict) -> tuple[str, float | None]:
+    fee = _trusted_text(item, "fee")
+    # An amount alone does not prove a charge. Check the source as well as
+    # the model value in case only a bare number survived the extraction.
+    if not fee or fee_conflicts_with_evidence(fee, _evidence(item, "fee")):
+        return "", None
+    return fee, None if _has_warning(item, "fee_tiers_incomplete") else _fee_to_eur(fee, profile)
+
+
+def _onsite_closed_in_evidence(item: dict[str, Any]) -> bool:
+    return any(
+        onsite_registration_closed(_evidence(item, field))
+        for field in ("application_deadline", "registration_status", "mode")
+        if _trusted_text(item, field)
+    )
+
+
 def _trusted_status(item: dict[str, Any]) -> str:
+    if _onsite_closed_in_evidence(item):
+        return "closed"
     status = _trusted_text(item, "registration_status").lower()
     if status == "not_yet_open":
         return "not_open"

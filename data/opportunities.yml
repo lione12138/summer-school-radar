@@ -28,6 +28,15 @@
 #     notes: Funding is competitive.
 opportunities:
   - title: "AIT International Training on Climate-Resilient Digital Agriculture (2027)"
+    first_seen: 2026-11-26
+    programme_key: ait-climate-resilient-digital-agriculture
+    target_level: master, phd
+    application_link: https://docs.google.com/forms/d/e/1FAIpQLScAw98EPuFxLiKFux_sWCeu5Q72l9kvQSn6jTJLi5P2T8iQ6Q/viewform
+    deadline_evidence: "Application deadline, 15 February 2027"
+    duration_evidence: 15 – 26 March 2027
+    eligibility_zh: 面向研究生、研究人员、教师和农业从业者等。
+    fee_evidence: "USD 1,350 including accommodation, meals, local transport and field visits."
+    financial_summary_zh: "自费 1,350 美元，含住宿、餐食、当地交通和实地参访，无奖学金。"
     title_zh: "AIT 气候韧性数字农业国际培训（2027）"
     type: short course
     organizer: Asian Institute of Technology
@@ -45,7 +54,7 @@ opportunities:
       available: false
       evidence: The official application form states that AIT provides no scholarships or financial assistance for this training.
       url: https://docs.google.com/forms/d/e/1FAIpQLScAw98EPuFxLiKFux_sWCeu5Q72l9kvQSn6jTJLi5P2T8iQ6Q/viewform
-    fee: USD 1,350
+    fee: USD 1,350 includes accommodation, meals, local transport and field visits
     fee_eur: 1282.5
     topics: [digital agriculture, climate change, crop modeling]
     eligibility: Open to graduate students, researchers, faculty and agricultural practitioners, among others.
@@ -53,6 +62,13 @@ opportunities:
     notes: "Self-funded, USD 1,350. The fee includes campus accommodation, meals, local transport and field visits. AIT's official page links to the registration form. The course includes practical exercises and field demonstrations."
     notes_zh: "自费 1,350 美元，含校内住宿、餐食、当地交通和实地参访。面向研究生、研究人员、教师和农业从业者等，包含实践操作与田间演示。报名表见官网。"
   - title: ACS Green and Sustainable Chemistry Summer School 2027
+    first_seen: 2026-11-26
+    programme_key: acs-green-chemistry-summer-school
+    target_level: master, phd, postdoc
+    deadline_evidence: "December 15, 2026, 11:59 p.m. EST"
+    duration_evidence: July 23–30, 2027
+    eligibility_zh: 面向就读或任职于美洲或加勒比地区机构的相关研究生和博士后，需推荐信。
+    financial_summary_zh: 录取者可获符合规定的差旅、住宿、餐食及项目费用支持。
     title_zh: "ACS 绿色与可持续化学暑期学校（2027）"
     type: summer school
     organizer: ACS Green Chemistry Institute
@@ -75,3 +91,167 @@ opportunities:
     status: confirmed
     notes: "For graduate students and postdocs at institutions in North, Central or South America or the Caribbean. A nomination letter is required. ACS covers eligible travel and programme costs, including campus accommodation and meals."
     notes_zh: "面向就读或任职于北美、中美、南美或加勒比地区机构的相关研究生和博士后，需推荐信。ACS 承担符合条件的差旅和项目费用，包括校内住宿和餐食。"
+
+  - title: Geophysical Fluid Dynamics Summer Program Fellowships 2027
+    title_zh: WHOI 地球物理流体力学暑期研究项目（2027）
+    programme_key: whoi-gfd-summer-program
+    target_level: master, phd
+    type: summer_research_programme
+    organizer: Woods Hole Oceanographic Institution (WHOI)
+    organizer_zh: 伍兹霍尔海洋研究所（WHOI）
+    url: https://gfd.whoi.edu/gfd-fellowships/
+    application_link: https://apply.whoi.edu/apply/?sr=9d5b8c4c-32e5-4e4c-8fba-f4af832f8edf
+    application_info_url: https://gfd.whoi.edu/gfd-fellowships/application-materials/
+    location: Woods Hole, Massachusetts, USA
+    location_zh: 美国马萨诸塞州伍兹霍尔
+    region: North America
+    mode: in-person
+    mode_evidence: Fellows will be expected to attend the full eight weeks of the Program
+    start_date: 2027-06-21
+    end_date: 2027-08-13
+    duration_days: 54
+    duration_evidence: June 21 to August 13, 2027
+    duration_url: https://gfd.whoi.edu/wp-content/uploads/sites/18/2026/11/flyer_gfd_27.pdf
+    application_deadline: 2027-02-05
+    deadline_status: open
+    deadline_evidence: 'Completed applications will be accepted until February 5, 11:59PM ET.'
+    funding:
+      available: true
+      type: [stipend, travel support]
+      evidence: 'receive stipends of $9,500 and an allowance for travel expenses within the United States.'
+      scope: 'Each GFD Fellow receives a USD 9,500 stipend and an allowance for US domestic travel.'
+      url: https://gfd.whoi.edu/wp-content/uploads/sites/18/2026/11/flyer_gfd_27.pdf
+    financial_summary_zh: 每位入选者获 9,500 美元津贴和美国境内差旅补助。官网未承诺国际机票报销。
+    topics: [geophysical fluid dynamics, oceanography, applied mathematics]
+    eligibility: Graduate students worldwide studying rotating, stratified fluids. Fellows must attend all eight weeks at 40 hours per week.
+    eligibility_zh: 面向全球对旋转分层流体非线性动力学感兴趣的研究生。入选者须参加全部八周研究，每周投入 40 小时。
+    summary: The 2027 lectures explore particle transport in environmental flows. Fellows choose a supervised research project, work with experiments, simulations or mathematical models, then present their results and write a report.
+    summary_zh: 本届围绕环境流动中的流体与颗粒相互作用及输运展开。学员在首周讲座后选择课题，在导师指导下进行实验、数值模拟或数学建模，最后汇报成果并提交研究报告。
+    first_seen: 2026-12-22
+    status: confirmed
+    notes: Up to 12 graduate fellows receive USD 9,500 each plus US domestic travel support. Apply by 11:59 pm Eastern time with a CV, at least three recommendations and two one-page statements.
+    notes_zh: 全球研究生可申请，最多录取 12 人。每人获 9,500 美元及美国境内差旅补助。美国东部时间 2 月 5 日 23:59 前提交简历、至少三封推荐信和两份各不超过一页的陈述。
+
+  - title: IAIFI Summer School 2027
+    title_zh: IAIFI 人工智能与基础物理暑期学校（2027）
+    programme_key: iaifi-summer-school
+    target_level: phd
+    type: summer school
+    organizer: Institute for Artificial Intelligence and Fundamental Interactions (IAIFI)
+    url: https://iaifi.org/phd-summer-school
+    application_link: https://app.smartsheet.com/b/form/01a2424bc24c71c5b55ab1d79fc6fe3c
+    location: Boston and Cambridge, Massachusetts, USA
+    location_zh: 美国马萨诸塞州波士顿及剑桥
+    region: North America
+    mode: in-person
+    mode_evidence: Boston/Cambridge, MA
+    start_date: 2027-08-02
+    end_date: 2027-08-06
+    duration_days: 5
+    duration_evidence: August 2–6, 2027
+    application_deadline: 2027-02-08
+    deadline_status: open
+    deadline_evidence: Apply by February 8, 2027
+    funding:
+      available: true
+      type: [accommodation, meals]
+      evidence: Costs of dorm accommodations will be reimbursed by IAIFI, contingent upon attendance.
+      scope: Daily lunch and at least one dinner are provided. Dorm costs are reimbursed after attendance. Travel is at the student's expense.
+      url: https://iaifi.org/phd-summer-school#costs
+    fee: Free registration
+    fee_eur: 0
+    fee_evidence: no registration fee
+    financial_summary_zh: 免注册费，出席后可报销暑校期间宿舍费。每天提供午餐，另有至少一顿晚餐。差旅自理。
+    topics: [artificial intelligence, physics, machine learning]
+    eligibility: PhD students and early-career researchers whose work connects physics and AI.
+    eligibility_zh: 面向从事物理学与人工智能交叉研究的博士生和早期职业研究人员。
+    summary: Participants connect physics principles with AI methods through lectures, programming tutorials and a team hackathon. The subsequent IAIFI workshop is a separate event.
+    summary_zh: 课程从物理原理出发介绍人工智能研究方法，配合编程实践和团队编程挑战。随后举办的 IAIFI 研讨会为独立活动，需另行安排。
+    first_seen: 2026-12-22
+    status: confirmed
+    notes: For PhD students and early-career researchers in physics and AI. Registration is free. IAIFI provides lunches and reimburses dorm costs upon attendance. Travel and accommodation for the separate workshop are at your expense.
+    notes_zh: 面向物理与人工智能交叉方向的博士生和早期研究人员。免注册费，提供午餐，实际出席后报销暑校宿舍费。差旅及后续独立研讨会的住宿自理。
+
+  - title: Qualia Structure Summer School 2027
+    title_zh: OIST 主观体验结构暑期学校（Qualia Structure，2027）
+    programme_key: oist-qualia-structure-summer-school
+    target_level: undergraduate, master, phd, postdoc
+    type: summer school
+    organizer: Embodied Cognitive Science Unit, Okinawa Institute of Science and Technology (OIST)
+    organizer_zh: 冲绳科学技术大学院大学（OIST）具身认知科学研究组
+    url: https://qstr2027.qstr.workers.dev/
+    announcement_url: https://www.oist.jp/news-center/news/ecsu/2026/12/8/applications-open-2027-qualia-structure-summer-school
+    application_link: https://docs.google.com/forms/d/e/1FAIpQLSckuDWH5LyZsktEWcuJMXUom059Fe4i25y0sdjYjaGfMunm9Q/viewform
+    location: OIST, Okinawa, Japan
+    location_zh: 日本冲绳 OIST 校区
+    region: East Asia
+    mode: in-person
+    mode_evidence: OIST, Okinawa, Japan
+    start_date: 2027-09-19
+    end_date: 2027-10-01
+    duration_days: 13
+    duration_evidence: 19 Sep – 1 Oct 2027
+    application_opens: 2026-12-01
+    opening_evidence: Applications open Dec 1, 2026
+    application_deadline: 2027-01-14
+    deadline_status: open
+    deadline_evidence: the application period has been extended to January 14, 2027.
+    funding:
+      available: true
+      type: [accommodation]
+      evidence: Accommodation at OIST will be provided. Travel funding is subject to availability.
+      scope: OIST provides accommodation. Travel support depends on remaining funds and is announced with admissions decisions.
+      url: https://www.oist.jp/news-center/news/ecsu/2026/12/8/applications-open-2027-qualia-structure-summer-school
+    financial_summary_zh: 提供 OIST 住宿。差旅资助视经费而定，随录取结果通知。官网未明确注册费。
+    topics: [neuroscience, psychology, philosophy, mathematics]
+    eligibility: Applicants at all career stages, from high school students to senior faculty, may apply across disciplines.
+    eligibility_zh: 主办方 12 月 21 日更新说明，向各学科、各阶段申请人开放，包括高中生、本科生、研究生、博士后和教师。
+    summary: Participants explore mathematical and philosophical approaches to consciousness in tutorials on qualia, information integration, phenomenology and sheaf theory. Small teams then carry out a mentored research project.
+    summary_zh: 首周通过感质结构、整合信息理论、现象学与层论等专题学习如何研究意识体验。次周自由组队，在教师指导下完成研究项目。
+    first_seen: 2026-12-22
+    status: confirmed
+    notes: OIST provides accommodation. Travel support depends on funding. The organiser extended the original 24 December deadline to 14 January, 11:59 pm Honolulu time. Submit a statement of up to 300 words, a 3–5 minute video, a CV of up to two pages and tutorial preferences.
+    notes_zh: 提供住宿，差旅资助视经费而定。原 12 月 24 日截止，现延至檀香山时间 1 月 14 日 23:59。需提交不超过 300 词的陈述、3 至 5 分钟视频、两页以内简历和选课意向。
+
+  - title: OIST Computational Neuroscience Course (OCNC 2027)
+    title_zh: OIST 计算神经科学课程（OCNC 2027）
+    programme_key: oist-ocnc
+    type: short course
+    organizer: Okinawa Institute of Science and Technology (OIST)
+    organizer_zh: 冲绳科学技术大学院大学（OIST）
+    url: https://www.oist.jp/conference/OCNC-2027
+    application_link: https://www.oist.jp/conference/OCNC-2027
+    location: OIST Seaside House, Okinawa, Japan
+    location_zh: 日本冲绳 OIST Seaside House
+    region: East Asia
+    mode: in-person
+    mode_evidence: OIST Seaside House
+    start_date: 2027-07-05
+    end_date: 2027-07-22
+    duration_days: 18
+    duration_evidence: July 5 - 22, 2027
+    application_opens: 2027-01-01
+    opening_evidence: January 1 - 31, 2027, link will appear on January 1.
+    application_deadline: 2027-01-31
+    deadline_status: not_open
+    deadline_evidence: January 1 - 31, 2027
+    funding:
+      available: true
+      competitive: true
+      type: [travel support]
+      evidence: Travel support is restricted to students and postdocs at J-PEAKS partner institutions in Japan.
+      scope: Only students and postdocs affiliated with domestic J-PEAKS partner institutions can receive travel support.
+      url: https://www.oist.jp/conference/OCNC-2027
+    fee: JPY 160,000
+    fee_eur: 960
+    fee_evidence: 160,000JPY includes full board accommodation.
+    financial_summary_zh: 学费 160,000 日元，含食宿。官网仅列日本国内 J-PEAKS 合作机构的学生和博士后可获差旅支持。
+    topics: [computational neuroscience, neuroscience, data analysis]
+    eligibility: The announcement does not list general entry restrictions. Participants propose their own modelling or data analysis project.
+    eligibility_zh: 公告未列出一般入学限制。学员须自行提出建模或数据分析项目，差旅支持另有身份限制。
+    summary: Lectures introduce neural modelling, followed by software tutorials and individual guidance on participant-led projects. Tools include Python, NEURON, Brian, STEPS and DeepLabCut.
+    summary_zh: 课程介绍神经系统建模方法，并安排 Python、NEURON、Brian、STEPS 和 DeepLabCut 等工具实操。学员自行提出建模或数据分析课题，接受一对一指导。
+    first_seen: 2026-12-22
+    status: confirmed
+    notes: Application link due 1 January. Tuition of JPY 160,000 includes accommodation and meals. The travel benefit is restricted to students and postdocs at Japanese J-PEAKS partner institutions. Arrive 4 July and leave 23 July.
+    notes_zh: 1 月 1 日公布申请链接。学费 160,000 日元含食宿，差旅支持限日本国内 J-PEAKS 合作机构的学生及博士后。7 月 4 日抵达，7 月 23 日离开。

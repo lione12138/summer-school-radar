@@ -5,16 +5,16 @@
   </div>
   <section class="filters" id="opportunity-filters">
     <div class="filter-group">
+      <label for="filter-search" data-i18n="filter.search">Search</label>
+      <input id="filter-search" type="search" placeholder="Title, organizer, location" data-i18n-placeholder="filter.search.placeholder">
+    </div>
+    <div class="filter-group">
       <label for="filter-kind"><span class="lang-en" lang="en">Programme type</span><span class="lang-zh" lang="zh">项目类型</span></label>
       <select id="filter-kind">
         <option value="" data-label-en="All programme types" data-label-zh="所有项目类型">All programme types</option>
         <option value="research-school" data-label-en="Research schools and courses" data-label-zh="科研学校与短期课程">Research schools and courses</option>
         <option value="summer-research" data-label-en="Summer research programmes" data-label-zh="暑期科研项目">Summer research programmes</option>
       </select>
-    </div>
-    <div class="filter-group">
-      <label for="filter-search" data-i18n="filter.search">Search</label>
-      <input id="filter-search" type="search" placeholder="Title, organizer, location" data-i18n-placeholder="filter.search.placeholder">
     </div>
     <div class="filter-group">
       <label for="filter-topic" data-i18n="filter.topic">Topic</label>
@@ -43,7 +43,28 @@
         <option value="true" data-i18n="filter.new.today">New today</option>
       </select>
     </div>
+    <details id="filter-extra" class="filter-extra">
+      <summary data-i18n="filter.extra">Location, stage, deadline and support</summary>
+      {% for name, en, zh, choices in options %}
+      <div class="filter-group"{% if not choices %} hidden{% endif %}>
+        <label for="filter-{{ name }}"><span class="lang-en">{{ en }}</span><span class="lang-zh">{{ zh }}</span></label>
+        <select id="filter-{{ name }}">
+          <option value="" data-label-en="All" data-label-zh="不限">All</option>
+          {% for value, english, chinese in choices %}
+          <option value="{{ value }}" data-label-en="{{ english }}" data-label-zh="{{ chinese }}">{{ english }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      {% endfor %}
+      <small data-i18n="filter.scope">Only explicitly listed stages and support types are matched. Check the conditions for each award.</small>
+    </details>
     <button class="filter-reset" id="filter-reset" type="button" data-i18n="filter.reset">Clear filters</button>
     <div class="count" id="filter-count" aria-live="polite"></div>
+    <details class="filter-extra">
+      <summary data-i18n="filter.rss">RSS subscriptions</summary>
+      <a href="feed-funded.xml" data-i18n="tier.funded">Funding offered</a>
+      <a href="feed-competitive.xml" data-i18n="tier.competitive">Competitive funding</a>
+      <a href="feed.xml" data-i18n="filter.rss.all">All subscription categories</a>
+    </details>
   </section>
 </aside>

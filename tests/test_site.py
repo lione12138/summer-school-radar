@@ -73,7 +73,7 @@ def test_listed_opportunities_are_interleaved_by_organizer() -> None:
     assert [candidate.title for candidate in interleaved] == ["A1", "B1", "C1", "A2", "A3"]
 
 
-def test_recurring_programme_library_is_separate_and_capped_by_organizer(tmp_path) -> None:
+def test_recurring_programme_library_is_separate_and_searches_all_organizers(tmp_path) -> None:
     candidates = []
     for index, organizer in enumerate(("Large Catalogue", "Large Catalogue", "Large Catalogue", "AI Society"), start=1):
         candidate = sample_candidate(PROFILE)
@@ -95,7 +95,7 @@ def test_recurring_programme_library_is_separate_and_capped_by_organizer(tmp_pat
     assert "Ongoing · applications closed" in html
     assert "Recurring Research School 1" in html
     assert "Recurring Research School 2" in html
-    assert "Recurring Research School 3" not in html
+    assert "Recurring Research School 3" in html
     assert "Recurring Research School 4" in html
     assert 'data-status="qualified"' not in html
     detail_pages = list((tmp_path / "opportunities").glob("*.html"))
@@ -243,14 +243,14 @@ def test_rss_feed_includes_curated_records(tmp_path) -> None:
     import xml.etree.ElementTree as ET
 
     curated = [{
-        "title": "Maintainer Reviewed School",
+        "title": "Maintainer Reviewed School", "mode": "in-person", "status": "confirmed",
         "organizer": "Example Institute",
         "url": "https://example.org/curated-school",
         "location": "Germany",
         "start_date": "2027-08-01",
         "end_date": "2027-08-08",
         "application_deadline": "2027-04-01",
-        "funding": {"available": True},
+        "funding": {"available": True, "evidence": "Accommodation is provided."},
         "topics": ["hydrology"],
     }]
 
@@ -260,7 +260,7 @@ def test_rss_feed_includes_curated_records(tmp_path) -> None:
     items = feed.find("channel").findall("item")
     assert len(items) == 1
     assert "Maintainer Reviewed School" in items[0].findtext("title")
-    assert items[0].findtext("category") == "Curated"
+    assert items[0].findtext("category") == "Funding offered"
     index = (tmp_path / "en" / "index.html").read_text(encoding="utf-8")
     assert "1 total · 15 per page" in index
     assert '<h3 data-i18n="empty.title">' not in index
@@ -464,7 +464,7 @@ def test_opportunity_browser_uses_sidebar_and_fifteen_item_pages(tmp_path) -> No
 
 def test_site_renders_curated_opportunities_and_keeps_unresolved_items_internal(tmp_path) -> None:
     reviewed = {
-        "title": "Reviewed Social Science School",
+        "title": "Reviewed Social Science School", "mode": "in-person", "status": "confirmed",
         "organizer": "Example University",
         "url": "https://example.org/reviewed",
         "location": "Netherlands",
@@ -1124,7 +1124,9 @@ def test_home_orders_funding_tiers_for_scanned_and_reviewed_programmes():
     apply_hard_filters(expensive, PROFILE)
     reviewed = {
         "title": "Reviewed Self-Funded School", "url": "https://example.org/self-funded",
-        "fee_eur": 1282.5, "funding": {"available": False},
+        "status": "confirmed", "mode": "in-person", "organizer": "Institute", "location": "Paris",
+        "start_date": date.today() + timedelta(days=30), "end_date": date.today() + timedelta(days=40),
+        "fee": "EUR 1282.50", "fee_eur": 1282.5, "funding": {"available": False},
         "application_deadline": (date.today() + timedelta(days=10)).isoformat(),
     }
 

@@ -42,7 +42,9 @@ After field completion, a separate whole-record DeepSeek audit checks organizer
 roles, locations, dates/status, fees/funding, eligibility, summaries, topics,
 and multi-session consistency. Model-generated rejections require official
 evidence IDs, while deterministic contradictions can fail closed independently.
-Only homepage copies are suppressed; scanner and RSS records remain deterministic.
+Rejected editions stay out of public recommendations, including RSS and Markdown.
+Scanner fields remain isolated from advisory edits. The public API exposes the
+specific `funding_tier` alongside its broader `directory_tier`.
 
 ## Latest Scan Results
 
@@ -50,16 +52,18 @@ Date-sensitive results belong on the [live Summa site](https://lione12138.github
 
 ## Upcoming Research Training Opportunities
 
-The generated website publishes verified scanner results and keeps unresolved records in internal audit artifacts:
+The website combines scanner results with records verified by maintainers. The homepage orders current calls by financial access. Check the conditions on each official page before applying.
 
-- **Funded and accessible recommendations**: open, on-site programmes with explicit participant support or a confirmed total fee no higher than approximately EUR 400.
+- **[Funded recommendations](https://lione12138.github.io/summer-school-radar/feed-funded.xml)** cover programmes with specific support for admitted participants. A salary or accommodation benefit may leave other costs to the applicant.
+- **[Competitive funding](https://lione12138.github.io/summer-school-radar/feed-competitive.xml)** covers support subject to selection or further eligibility. The published price is the cost before the award.
+- **Low-fee and free programmes** have a confirmed fee up to about EUR 400. Free registration alone says nothing about travel or accommodation.
 - **Officially verified self-funded schools**: open programmes whose official dates, location and fee are clear, shown separately and never described as funded recommendations. The directory excludes very high total or daily fees.
 - **More official programmes**: open official programmes that pass every hard safety and format rule but have no confirmed fee or funding evidence. They are ordinary directory entries, not affordability recommendations, and known expensive courses cannot enter through this tier.
 - **Recurring programme library**: verified closed calls grouped into durable programmes, while every edition keeps its own dates, status, fee/funding evidence, official link, and permanent Summa detail page; excluded from open-opportunity counts and RSS.
 - **Internal review records**: records with an uncertain deadline or mode, unsafe title/link, excessive known fee, or another failed public condition. They remain in build/repository audit artifacts but are not deployed to GitHub Pages.
 - **Sources & Coverage**: the configured trusted source registry, including disabled sources and notes.
 
-The site includes filters for keyword, status, topic, financial access, and deadline status. On desktop they stay in a left sidebar; on mobile search remains visible and the additional filters collapse behind a compact control. Matching records are paginated at 15 per page. Rows with a known application deadline include an **Add to calendar** menu (Google Calendar, Outlook, or a downloadable `.ics` file).
+Use the filters to narrow results by country, study stage, deadline month, support type and subject. Only explicitly tagged options are matched. Bookmark the filtered URL or subscribe to the [main RSS channel](https://lione12138.github.io/summer-school-radar/feed.xml) or one of the two funding channels above. Known deadlines include Google Calendar, Outlook and downloadable calendar links. History search covers retained closed editions and displays 15 results at a time.
 
 English and Simplified Chinese have crawlable, single-language URL trees under `/en/` and `/zh/`, with reciprocal `hreflang` links. The root `/` is a lightweight `x-default` language selector, so search snippets do not concatenate two complete language versions. Topic landing pages are generated only when at least two distinct programmes match a maintained theme, avoiding empty or one-record SEO pages.
 
@@ -82,7 +86,7 @@ reports/YYYY-MM-DD.semantic.json
 reports/YYYY-MM-DD.ai.json
 ```
 
-## What Counts As Fully Qualified?
+## Funded and Low-Fee Eligibility
 
 An opportunity must satisfy all hard conditions:
 
@@ -90,7 +94,7 @@ An opportunity must satisfy all hard conditions:
 |---|---|
 | Deadline | Application is still open or deadline has not passed |
 | Duration | At least 4 days |
-| Financial access | Explicit funding is available, or the confirmed total fee is no more than approximately EUR 400 |
+| Financial access | Explicit support for admitted participants or a confirmed fee up to approximately EUR 400. Competitive awards have a separate category. |
 | Mode | In-person or substantially on-site, not online-only |
 | Research scope | Any academic discipline, provided the programme is genuine short-form research training rather than an excluded degree, admissions, conference-workshop, tourism, or generic study-abroad offer |
 

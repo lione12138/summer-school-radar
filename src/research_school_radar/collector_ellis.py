@@ -93,11 +93,42 @@ _REGISTRATION_UNTIL_NO_YEAR = re.compile(
     rf"(?:registration|applications?)\s+(?:opens?\s+)?until\s+({_NO_YEAR_DATE})\b(?!\s*,?\s*20\d{{2}})",
     flags=re.IGNORECASE,
 )
+_REGISTRATION_DATE = rf"{_NO_YEAR_DATE},?\s+20\d{{2}}"
+_PHYSICAL_REGISTRATION = re.compile(
+    rf"\b(?:late|regular|in[- ]person|on[- ]?site) registration\s*:?\s*"
+    rf"(?:€|EUR)\s*(?P<fee>\d+(?:[.,]\d{{1,2}})?)\s+"
+    rf"(?:until|through|{_REGISTRATION_DATE}\s*(?:[-–—]|to))\s*(?P<deadline>{_REGISTRATION_DATE})",
+    re.I,
+)
+_VIRTUAL_TICKET = re.compile(
+    r"\b(?:virtual|online)\s+(?:participation|attendance|ticket)\b"
+    r"(?:\s*:?\s*(?:€|EUR)\s*\d+(?:[.,]\d{1,2})?)?"
+    rf"(?:\s+(?:registration )?(?:until|through|deadline:?)\s+{_REGISTRATION_DATE})?",
+    re.I,
+)
+
+
+def _physical_registration(text: str) -> tuple[date, float, str] | None:
+    """Read the price and deadline from a single non-virtual ticket row."""
+    offers = []
+    for match in _PHYSICAL_REGISTRATION.finditer(clean_space(text)):
+        try:
+            deadline = date_parser.parse(match["deadline"]).date()
+        except (ValueError, OverflowError):
+            continue
+        amount = _parse_number(match["fee"])
+        if amount is not None:
+            offers.append((deadline, amount, match[0]))
+    return max(offers, default=None)
 
 
 def _deadline_with_year(text: str, event_start: date | None) -> date | None:
     """The deadline from a detail page. ELLIS writes deadlines without a year
     (e.g. "Registration deadline: May 24"); infer the year from the event."""
+    physical = _physical_registration(text)
+    if physical:
+        return physical[0]
+    text = _VIRTUAL_TICKET.sub("", text)
     full = _extract_deadline(text)
     if full is not None:
         return full
@@ -150,21 +181,32 @@ def _enrich_ellis_deadlines(candidates: list[Candidate], *, http_cache: HttpCach
     )
     for candidate in upcoming:
         page_data = rendered.get(candidate.application_link, {})
-        texts = [str(page_data.get("text", ""))]
+        pages = {candidate.application_link: str(page_data.get("text", ""))}
         for url in _candidate_follow_up_urls(page_data):
             first_hop = follow_up_data.get(url, {})
             if first_hop:
-                texts.append(str(first_hop.get("text", "")))
+                pages[url] = str(first_hop.get("text", ""))
             for registration_url in _candidate_registration_urls(first_hop):
                 if registration_url in registration_data:
-                    texts.append(str(registration_data[registration_url].get("text", "")))
-        text = " ".join(texts)
-        deadline = _deadline_with_year(text, candidate.start_date)
+                    pages[registration_url] = str(registration_data[registration_url].get("text", ""))
+        text = " ".join(pages.values())
+        # Keep the evidence page alongside its offer. A separate virtual
+        # ticket can remain available after physical registration closes.
+        physical = next(((url, offer) for url, body in pages.items()
+                         if (offer := _physical_registration(body))), None)
+        if physical:
+            url, (deadline, fee_eur, evidence) = physical
+            fee = f"EUR {fee_eur:g} (in-person)"
+            candidate.deadline_evidence = candidate.fee_evidence = evidence
+            candidate.evidence_sources.update(deadline_evidence=url, fee_evidence=url)
+        else:
+            deadline = _deadline_with_year(text, candidate.start_date)
+            fee, fee_eur = _ellis_fee_from_text(text)
         if deadline is not None:
             candidate.deadline = deadline
             candidate.deadline_status = _deadline_status(deadline)
-            candidate.deadline_evidence = f"ELLIS detail/registration page: registration deadline {deadline.isoformat()}"
-        fee, fee_eur = _ellis_fee_from_text(text)
+            if not physical:
+                candidate.deadline_evidence = f"ELLIS detail/registration page: registration deadline {deadline.isoformat()}"
         if fee_eur is not None:
             candidate.fee = fee
             candidate.fee_eur = fee_eur
@@ -289,6 +331,10 @@ def _is_external_event_homepage(href: str) -> bool:
 
 def _ellis_fee_from_text(text: str) -> tuple[str, float | None]:
     """Read the ELLIS registration-fee table, preferring the academic column."""
+    physical = _physical_registration(text)
+    if physical:
+        return f"EUR {physical[1]:g} (in-person)", physical[1]
+    text = _VIRTUAL_TICKET.sub("", text)
     if re.search(
         r"\bfee\s*[:\-]?\s*(?:none|no fee|free)\b|\bno\s+(?:tuition|registration|participation|course)\s+fee\b",
         text,
@@ -365,11 +411,10 @@ def _parse_number(value: str) -> float | None:
 
 
 def _ellis_location(card: Any) -> str:
-    # The location is a small italic span next to the date span; the date span
-    # contains "/", the location does not.
+    # Bilingual place names such as Brunico/Bruneck also contain a slash.
     for span in card.select("span.italic"):
         value = clean_space(span.get_text(" "))
-        if value and "/" not in value and not value[0].isdigit():
+        if value and not value[0].isdigit() and not _ELLIS_DATE.search(value):
             return value
     return "Europe"
 
@@ -392,7 +437,7 @@ def _ellis_candidate(
 
     return Candidate(
         title=title,
-        type="summer school",
+        type="winter school" if "winter school" in title.lower() else "summer school",
         organizer="ELLIS",
         source_layer="1",
         region_priority=_region_priority("continental Europe", profile),
