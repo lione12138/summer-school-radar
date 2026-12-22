@@ -204,6 +204,9 @@ def render_site(
         ("high", near_rows), ("found", regular_rows),
     )
     sections = "".join(_opportunity_section(rows, tier) for tier, rows in tiers if rows)
+    upcoming = sorted(
+        (c for c in candidates if is_upcoming_candidate(c)), key=lambda c: c.application_opens or date.max
+    )
     opportunity_count = tracked_total
     if not sections:
         sections = _empty_opportunities_block(tracked_total, tracked_sources)
@@ -220,6 +223,10 @@ def render_site(
         ),
         jsonld=jsonld_block((funded + competitive + low_fee + near + regular)[:36], public_location=_public_location),
         nav=_site_nav(),
+        open_count=tracked_total,
+        archive_count=len(archive_rows),
+        upcoming_count=len(upcoming),
+        failure_count=freshness.persistent_failure_count,
         full_count=len(full),
         near_count=len(near),
         regular_count=len(regular),
@@ -239,8 +246,7 @@ def render_site(
         opportunity_sections=sections,
         archive_section=_archive_section("".join(archive_rows), len(archive_rows)) if archive_rows else "",
         topic_links=topic_links_html,
-        upcoming_section=render_template("home/upcoming.html", candidates=sorted(
-            (c for c in candidates if is_upcoming_candidate(c)), key=lambda c: c.application_opens or date.max)),
+        upcoming_section=render_template("home/upcoming.html", candidates=upcoming),
         pagination=render_pagination(),
         notes_section=_notes_section(public_notes) if public_notes else "",
         subscribe_section=_subscribe_section(site_config or {}),

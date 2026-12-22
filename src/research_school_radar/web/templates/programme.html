@@ -8,15 +8,16 @@
 {{ jsonld|safe }}
   <script src="../assets/js/i18n-boot.js"></script>
   <link rel="stylesheet" href="../assets/css/base.css">
-  <link rel="stylesheet" href="../assets/css/opportunities.css">
   <link rel="stylesheet" href="../assets/css/programme.css">
 </head>
 <body class="programme-page" data-page-title-en="{{ title }} — Programme history · Summa" data-page-title-zh="{{ title_zh }} — 历届项目 · Summa">
   {{ nav|safe }}
   <main class="wrap programme-main">
-    <a class="detail-back" href="../index.html#programme-library" data-i18n="programme.back">&larr; Back to programme library</a>
+    <div class="programme-path">
+      <a class="detail-back" href="../index.html#programme-library" data-i18n="programme.back">&larr; Back to programme library</a>
+      <span data-i18n="programme.label">Recurring programme</span>
+    </div>
     <header class="programme-hero">
-      <span class="eyebrow" data-i18n="programme.label">Recurring programme</span>
       <h1>{{ bilingual_title|safe }}</h1>
       <p class="programme-org">{{ organizer|safe }}</p>
       <p class="lead">{{ summary|safe }}</p>

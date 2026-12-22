@@ -8,15 +8,16 @@
 {{ jsonld|safe }}
   <script src="../assets/js/i18n-boot.js"></script>
   <link rel="stylesheet" href="../assets/css/base.css">
-  <link rel="stylesheet" href="../assets/css/opportunities.css">
   <link rel="stylesheet" href="../assets/css/programme.css">
 </head>
 <body class="topic-page" data-page-title-en="{{ title }} · Summa" data-page-title-zh="{{ title_zh }} · Summa">
   {{ nav|safe }}
   <main class="wrap programme-main">
-    <a class="detail-back" href="../index.html#topics" data-i18n="topics.back">&larr; Browse all opportunities</a>
+    <div class="programme-path">
+      <a class="detail-back" href="../index.html#topics" data-i18n="topics.back">&larr; Browse all opportunities</a>
+      <span data-i18n="topics.label">Topic guide</span>
+    </div>
     <header class="programme-hero">
-      <span class="eyebrow" data-i18n="topics.label">Topic guide</span>
       <h1>{{ bilingual_title|safe }}</h1>
       <p class="lead">{{ description|safe }}</p>
       <div class="programme-meta"><span>{{ count|safe }}</span></div>

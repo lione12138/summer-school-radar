@@ -72,6 +72,8 @@ research_school_radar = [
   "web/templates/topic/*.html",
   "web/static/*.svg",
   "web/static/css/*.css",
+  "web/static/fonts/*.woff2",
+  "web/static/fonts/*-OFL.txt",
   "web/static/js/*.js",
 ]
 

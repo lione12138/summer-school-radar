@@ -1,62 +1,209 @@
-.detail-header { background: var(--panel-2); padding: 32px 0; border-bottom: 1px solid var(--line); }
-    .detail-back { display: inline-block; margin-bottom: 14px; color: var(--accent-ink); font-size: 13px; font-weight: 650; text-decoration: none; }
-    .status-badge { display: inline-flex; padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 650; background: var(--good-soft); color: var(--good); }
-    .status-badge.high-quality { background: var(--accent-soft); color: var(--accent-ink); }
-    .status-badge.found { background: var(--warn-soft); color: var(--warn); }
-    .detail-header h1 { margin: 12px 0 6px; font-size: clamp(30px, 4vw, 40px); line-height: 1.22; letter-spacing: -.02em; }
-    .detail-org { margin: 0; color: var(--muted); font-size: 16px; }
-    .detail-facts { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 14px; font-size: 13px; font-weight: 600; }
-    .detail-main { padding: 40px 0 64px; }
-    .detail-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 32px; align-items: start; }
-    .detail-stack { display: grid; gap: 24px; }
-    .detail-panel, .decision-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
-    .detail-panel h2, .decision-card h2 { margin: 0 0 10px; font-size: 24px; }
-    .detail-panel p { margin: 0; color: var(--muted); }
-    .detail-panel ul { margin: 8px 0 0; padding-left: 20px; color: var(--muted); }
-    .detail-panel.qualified { background: var(--good-soft); }
-    .detail-panel .source-link { display: inline-block; margin-top: 12px; font-weight: 650; text-decoration: none; }
-    .decision-card { position: sticky; top: 80px; box-shadow: var(--shadow); display: grid; gap: 12px; }
-    .decision-card .eyebrow { color: var(--muted); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }
-    .decision-card .decision-value { margin: -4px 0 2px; color: var(--accent-ink); font-size: 20px; font-weight: 650; }
-    .decision-card .deadline-value { margin: -4px 0 2px; font-size: 20px; font-weight: 650; }
-    .decision-card .detail-actions { display: grid; gap: 10px; margin-top: 4px; }
-    .decision-card .note { color: var(--muted); font-size: 11px; }
-    .mobile-actions { display: none; }
-    footer.site { border-top: 1px solid var(--line); background: var(--panel); margin-top: 0; }
-    footer.site .cols { display: flex; flex-wrap: wrap; gap: 26px 56px; padding: 34px 0 8px; }
-    footer.site .brandcol { max-width: 330px; }
-    footer.site .brandcol p { color: var(--muted); font-size: 13px; }
-    footer.site .col h4 { margin: 0 0 9px; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; }
-    footer.site .col a { display: block; padding: 3px 0; color: var(--ink); font-size: 14px; text-decoration: none; }
-    footer.site .legal { margin-top: 16px; padding: 16px 0 30px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
-    @media (max-width: 800px) {
-      body.detail-page { padding-bottom: 76px; }
-      .detail-header { padding: 18px 0 20px; }
-      .detail-header h1 { font-size: 30px; }
-      .detail-facts { gap: 7px 16px; }
-      .detail-main { padding: 16px 0 24px; }
-      .detail-grid { grid-template-columns: 1fr; gap: 14px; }
-      .decision-card { position: static; grid-row: 1; padding: 16px; box-shadow: none; }
-      .decision-card .detail-actions, .decision-card .note { display: none; }
-      .detail-stack { gap: 12px; }
-      .detail-panel { padding: 16px; }
-      .detail-panel h2, .decision-card h2 { font-size: 20px; }
-      .mobile-actions {
-        position: fixed; z-index: 60; left: 0; right: 0; bottom: 0; display: flex; gap: 12px;
-        padding: 16px; border-top: 1px solid var(--line); background: var(--panel);
-      }
-      .mobile-actions .button.primary { flex: 1; }
-    }
+.detail-header {
+  background: var(--panel);
+  padding: 12px 0 24px;
+  border-bottom: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.detail-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 16px;
+}
+.detail-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: .875rem;
+  font-weight: 600;
+  color: var(--accent-ink);
+  text-decoration: none;
+}
+.detail-back:hover { text-decoration: underline; }
+.detail-header h1 {
+  max-width: 58rem;
+  margin: 12px 0 8px;
+  font: 700 clamp(1.875rem, 3.2vw, 2.75rem)/1.2 var(--serif);
+  text-wrap: balance;
+}
+.detail-org { margin: 0; color: var(--muted); }
+.detail-facts {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 16px;
+  font-size: .9375rem;
+  font-variant-numeric: tabular-nums;
+}
+.status-badge {
+  display: inline-block;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: .875rem;
+  font-weight: 700;
+}
+.status-badge.competitive { color: var(--warn); background: var(--warn-soft); }
+.status-badge.found, .status-badge.high-quality {
+  color: var(--muted);
+  background: var(--panel-2);
+}
 
-.detail-panel > summary { cursor: pointer; font-size: 16px; font-weight: 650; }
-.detail-panel[open] > summary { margin-bottom: 12px; }
-.evidence-item { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 8px; }
-.evidence-item summary { cursor: pointer; padding: 8px 0; font-weight: 600; }
-.evidence-item blockquote { margin: 8px 0 0; padding: 0 0 0 14px; border-left: 3px solid var(--line); color: var(--muted); font-size: 13px; overflow-wrap: anywhere; white-space: pre-line; }
-.funding-context { font-size: 12px; }
-.detail-stack, .decision-card { min-width: 0; overflow-wrap: anywhere; }
-@media (max-width: 800px) {
-  .mobile-actions { padding-bottom: max(12px, env(safe-area-inset-bottom)); align-items: center; }
-  .mobile-actions .cal { flex: 0 1 auto; }
-  .mobile-actions .cal-menu { bottom: calc(100% + 10px); top: auto; right: 0; left: auto; }
+/* Indexed editions can still use the older byline with two line breaks. */
+.detail-header .detail-back + br { display: none; }
+.detail-header .wrap > .detail-back { margin-right: 16px; }
+.detail-header .wrap > .status-badge { display: table; margin-top: 8px; }
+/* Legacy pages also repeat the application deadline without its label. */
+.detail-header .wrap > .status-badge ~ .detail-facts > span:nth-child(2):nth-last-child(2) {
+  display: none;
+}
+
+.detail-main { padding: 32px 0 64px; }
+.detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(20rem, 31%, 24rem);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+  overflow-wrap: anywhere;
+}
+.detail-stack {
+  grid-row: 1;
+  grid-column: 1;
+  min-width: 0;
+  max-width: 74ch;
+  line-height: 1.75;
+}
+.detail-panel { margin: 0; }
+.detail-panel + .detail-panel { margin-top: 28px; }
+.detail-panel h2, .decision-card h2 {
+  margin: 0 0 8px;
+  font: 700 1.5rem/1.35 var(--serif);
+  text-wrap: balance;
+}
+.detail-panel p { margin: 0; text-wrap: pretty; }
+.detail-panel p + p { margin-top: 12px; }
+.detail-panel .source-link, .funding-context {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent-ink);
+  font-size: .875rem;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+.detail-panel .source-link:hover, .funding-context:hover { color: var(--signal); }
+.detail-panel > summary, .evidence-item summary, .decision-card .session-list summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--accent-ink);
+  min-height: 44px;
+  padding: 8px 0;
+}
+.detail-panel > summary:hover, .evidence-item summary:hover, .decision-card .session-list summary:hover {
+  text-decoration: underline;
+}
+details.detail-panel {
+  border-block: 1px solid var(--line);
+  padding: 4px 0;
+}
+.detail-panel[open] > summary { margin-bottom: 4px; }
+.detail-panel[open] > p { margin-bottom: 12px; }
+.evidence-item { border-top: 1px solid var(--line); margin-top: 12px; }
+.evidence-item blockquote {
+  margin: 0;
+  padding: 12px 16px;
+  background: var(--panel-2);
+  border-radius: 4px;
+  font-size: .9375rem;
+  line-height: 1.65;
+  white-space: pre-line;
+}
+
+/* The application deadline belongs to the snapshot, apart from attendance dates. */
+.decision-card {
+  grid-column: 2;
+  display: grid;
+  min-width: 0;
+  gap: 12px;
+  padding: 20px 24px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.decision-card h2 {
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+  font-size: 1.375rem;
+}
+.decision-card p, .decision-facts, .decision-facts dd { margin: 0; }
+.decision-facts dd { margin-top: 4px; font-size: .9375rem; }
+.decision-facts dt, .decision-card .eyebrow {
+  font-size: .8125rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.decision-facts dt:not(:first-child) { margin-top: 16px; }
+.decision-card .deadline-value {
+  font-weight: 700;
+  font-size: 1.375rem;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.decision-card:has(.cal) .deadline-value { color: var(--signal); }
+.decision-card .decision-value { font-size: 1rem; font-weight: 600; line-height: 1.6; }
+.decision-card .session-list { margin: 0; }
+.decision-card .session-list ul { margin: 0; padding-left: 20px; font-size: .9375rem; }
+.decision-card .detail-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.decision-card .detail-actions > * { flex: 1 1 auto; margin: 0; }
+.decision-card .cal > summary, .mobile-actions .cal > summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  font-size: .875rem;
+}
+.decision-card .cal-menu { right: 0; left: auto; }
+.decision-card .note { font-size: .8125rem; color: var(--muted); }
+.mobile-actions { display: none; }
+
+@media (min-width: 52em) and (min-height: 48em) {
+  .decision-card { position: sticky; top: 88px; }
+  .decision-card .cal-menu { bottom: calc(100% + 8px); top: auto; }
+  .decision-card:has(.session-list[open]) { position: static; }
+}
+
+@media (max-width: 52em) {
+  body.detail-page { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+  .detail-page :focus { scroll-margin-bottom: calc(84px + env(safe-area-inset-bottom)); }
+  .detail-header { padding: 4px 0 16px; }
+  .detail-header h1 { margin-top: 8px; font-size: clamp(1.625rem, 6vw, 2rem); }
+  .detail-org { font-size: .9375rem; }
+  .detail-facts { gap: 8px 12px; font-size: .875rem; margin-top: 12px; }
+  .detail-main { padding: 20px 0 40px; }
+  .detail-grid { display: flex; flex-direction: column; gap: 24px; }
+  .decision-card { width: 100%; order: -1; position: static; padding: 16px; gap: 8px; }
+  .decision-card h2 { padding-bottom: 8px; }
+  .decision-facts dt:not(:first-child) { margin-top: 12px; }
+  .decision-card .detail-actions { display: none; }
+  .detail-panel h2, .decision-card h2 { font-size: 1.25rem; }
+  .detail-panel + .detail-panel { margin-top: 20px; }
+  .mobile-actions:not(:empty) {
+    position: fixed;
+    z-index: 45;
+    inset: auto 0 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    background: var(--panel);
+  }
+  .mobile-actions .button.primary { flex: 1; white-space: normal; text-align: center; }
+  .mobile-actions .cal { flex: 0 1 auto; margin: 0; }
+  .mobile-actions .cal-menu { bottom: calc(100% + 8px); top: auto; right: 0; left: auto; }
 }

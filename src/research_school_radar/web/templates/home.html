@@ -14,24 +14,33 @@
 </head>
 <body class="home-page" data-page-title-en="{{ page_title }}" data-page-title-zh="Summa · 有资助暑校、冬校与科研训练">
   {{ nav|safe }}
+  {% from "components/icons.html" import icon %}
   <header class="hero" id="top">
     <div class="wrap">
-      <p class="kicker" data-i18n="hero.kicker">Deadline status refreshed daily &middot; Free &amp; open source</p>
-      <h1 data-i18n="hero.title">Find research training worth applying for</h1>
-      <p class="subtitle" data-i18n="hero.subtitle">Funded and low-fee opportunities from trusted academic sources. Every deadline and funding claim stays traceable to the official page.</p>
+      <div class="hero-copy">
+        <h1 data-i18n="hero.title">Find your next research school</h1>
+        <p class="subtitle" data-i18n="hero.subtitle">Check dates, costs and eligibility before applying.</p>
+        <div class="scan-summary">
+          <a href="sources.html">{{ icon("globe") }} <strong>{{ tracked_sources }}</strong> <span data-i18n="stat.sources">Trusted sources</span></a>
+          <span><span data-i18n="stat.scanned">Sources last scanned</span> <time>{{ source_scanned }}</time></span>
+          {% if failure_count %}<a class="coverage-link" href="#coverage-note">{{ icon("alert") }} {{ failure_count }} <span data-i18n="browse.failures">sources unavailable</span></a>{% endif %}
+        </div>
+      </div>
     </div>
   </header>
   <main class="wrap">
-    <p class="scan-summary"><a href="sources.html"><strong>{{ tracked_sources }}</strong> <span data-i18n="stat.sources">Trusted sources</span></a><span><span data-i18n="stat.scanned">Sources last scanned</span>: <time>{{ source_scanned }}</time></span></p>
     {{ freshness_warning|safe }}
-    {{ coverage_warning|safe }}
-    {{ topic_links|safe }}
-    <nav class="browse-switch" data-i18n-aria-label="browse.label" aria-label="Browse opportunities">
-      <a href="#opportunities" data-view="open" aria-current="true" data-i18n="browse.open">Open applications</a>
-      {% if archive_section %}<a href="#programme-library" data-view="library" data-i18n="browse.library">Past editions</a>{% endif %}
-    </nav>
+    <div class="directory-bar">
+      <nav class="browse-switch" data-i18n-aria-label="browse.label" aria-label="Browse opportunities">
+        <a href="#opportunities" data-view="open" aria-current="true"><span class="short-label" aria-hidden="true" data-i18n="browse.short.open">Open</span><span class="full-label" data-i18n="browse.open">Open applications</span> <span class="view-count">{{ open_count }}</span></a>
+        {% if upcoming_count %}<a href="#upcoming-calls" data-view="upcoming"><span class="short-label" aria-hidden="true" data-i18n="browse.short.upcoming">Soon</span><span class="full-label" data-i18n="browse.upcoming">Opening soon</span> <span class="view-count">{{ upcoming_count }}</span></a>{% endif %}
+        {% if archive_section %}<a href="#programme-library" data-view="library"><span class="short-label" aria-hidden="true" data-i18n="browse.short.library">Past</span><span class="full-label" data-i18n="browse.library">Past editions</span> <span class="view-count">{{ archive_count }}</span></a>{% endif %}
+        {% if topic_links %}<a href="#topics" data-view="topics"><span class="short-label" aria-hidden="true" data-i18n="browse.short.topics">Subjects</span><span class="full-label" data-i18n="browse.topics">By subject</span></a>{% endif %}
+      </nav>
+      <span class="refreshed"><span data-i18n="browse.refreshed">Deadlines updated</span> <time>{{ updated }}</time></span>
+    </div>
     <section id="opportunities" class="anchor">
-      <div class="opportunity-list-head"><h2 data-i18n="opportunities.title">Open opportunities</h2><p>{{ opportunity_total|safe }}</p></div>
+      <div class="opportunity-list-head sr-only"><h2 data-i18n="opportunities.title">Open opportunities</h2><p>{{ opportunity_total|safe }}</p></div>
       <div class="opportunity-browser">
         {{ filters|safe }}
         <div class="opportunity-results">
@@ -42,6 +51,8 @@
     </section>
     {{ upcoming_section|safe }}
     {{ archive_section|safe }}
+    {{ topic_links|safe }}
+    {% if coverage_warning %}<aside id="coverage-note"><a href="sources.html">{{ coverage_warning|safe }}</a></aside>{% endif %}
     <details class="home-information">
       <summary data-i18n="home.information">Sources, methodology & frequently asked questions</summary>
       <details class="hero-disclaimer">

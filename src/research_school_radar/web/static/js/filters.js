@@ -27,7 +27,13 @@
     const extended = ["country", "level", "month", "benefit"];
     const filterControls = Object.keys(params).map(key => controls[key]);
     const openSection = document.getElementById("opportunities");
-    const upcoming = document.getElementById("upcoming-calls");
+    const views = {
+      open: openSection, upcoming: document.getElementById("upcoming-calls"),
+      topics: document.getElementById("topics"), library: document.getElementById("programme-library")
+    };
+    function hashView(hash) {
+      return Object.keys(views).find(key => views[key] && '#' + views[key].id === hash);
+    }
     const library = document.getElementById("programme-library");
     const librarySearch = document.getElementById("library-search");
     const libraryCards = Array.from(document.querySelectorAll(".library-card"));
@@ -47,18 +53,18 @@
       else url.searchParams.delete("library-q");
       if (libraryPage > 1) url.searchParams.set("library-page", String(libraryPage));
       else url.searchParams.delete("library-page");
-      if (activeView === "library") url.searchParams.set("view", "library");
+      if (activeView !== "open") url.searchParams.set("view", activeView);
       else url.searchParams.delete("view");
       if (currentPage > 1) url.searchParams.set("page", String(currentPage));
       else url.searchParams.delete("page");
-      if (push) url.hash = activeView === "library" ? "programme-library" : "opportunities";
+      if (push) url.hash = views[activeView].id;
       if (url.href !== location.href) history[push ? "pushState" : "replaceState"]({}, "", url);
     }
     function setView(view) {
-      activeView = view === "library" && library ? "library" : "open";
-      openSection.hidden = activeView !== "open";
-      if (upcoming) upcoming.hidden = activeView !== "open";
-      if (library) library.hidden = activeView !== "library";
+      activeView = Object.hasOwn(views, view) && views[view] ? view : "open";
+      for (const [key, section] of Object.entries(views)) {
+        if (section) section.hidden = key !== activeView;
+      }
       for (const link of switches) {
         if (link.dataset.view === activeView) link.setAttribute("aria-current", "true");
         else link.removeAttribute("aria-current");
@@ -76,7 +82,7 @@
       if (librarySearch) librarySearch.value = url.searchParams.get("library-q") || "";
       libraryPage = Math.max(1, Number.parseInt(url.searchParams.get("library-page"), 10) || 1);
       currentPage = Math.max(1, Number.parseInt(url.searchParams.get("page"), 10) || 1);
-      setView(url.searchParams.get("view") || (url.hash === "#programme-library" ? "library" : "open"));
+      setView(hashView(url.hash) || url.searchParams.get("view") || "open");
       applyFilters();
       applyLibrarySearch();
     }
@@ -120,6 +126,7 @@
       const first = matching.length ? start + 1 : 0;
       const last = Math.min(start + pageSize, matching.length);
       controls.count.textContent = isChinese() ? `显示 ${first}–${last} / ${matching.length} 条` : `Showing ${first}–${last} of ${matching.length}`;
+      controls.sidebar.classList.toggle("has-filters", filterControls.some(control => control.value));
       controls.empty.hidden = matching.length !== 0 || rows.length === 0;
       updatePagination(totalPages);
     }
@@ -143,7 +150,7 @@
       document.getElementById("library-next").disabled = libraryPage >= pages;
     }
     for (const control of filterControls) control.addEventListener("input", () => { applyFilters(true); writeUrl(); });
-    controls.reset.addEventListener("click", () => { for (const control of filterControls) control.value = ""; applyFilters(true); writeUrl(); });
+    controls.reset.addEventListener("click", () => { for (const control of filterControls) control.value = ""; applyFilters(true); writeUrl(); controls.search.focus(); });
     controls.mobileToggle.addEventListener("click", () => {
       const expanded = controls.sidebar.classList.toggle("is-open");
       controls.mobileToggle.setAttribute("aria-expanded", String(expanded));
@@ -151,7 +158,7 @@
     function goToPage(page) {
       currentPage = page;
       applyFilters(); writeUrl();
-      document.querySelector(".opportunity-list-head").scrollIntoView({block: "start"});
+      openSection.scrollIntoView({block: "start"});
     }
     controls.paginationPages.addEventListener("click", event => {
       const button = event.target.closest("button[data-page]");
@@ -160,6 +167,7 @@
     controls.previous.addEventListener("click", () => { if (currentPage > 1) goToPage(currentPage - 1); });
     controls.next.addEventListener("click", () => { if (currentPage < Math.ceil(rows.filter(matches).length / pageSize)) goToPage(currentPage + 1); });
     for (const link of switches) link.addEventListener("click", event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault(); setView(link.dataset.view); writeUrl(true);
     });
     if (librarySearch) {
@@ -176,9 +184,8 @@
     }
     window.addEventListener("popstate", readUrl);
     window.addEventListener("hashchange", () => {
-      if (location.hash === "#programme-library" || location.hash === "#opportunities") {
-        setView(location.hash === "#programme-library" ? "library" : "open"); writeUrl();
-      }
+      const view = hashView(location.hash);
+      if (view) { setView(view); writeUrl(); }
     });
     document.addEventListener("summa:languagechange", () => { applyFilters(); applyLibrarySearch(); });
     controls.sidebar.hidden = rows.length === 0;

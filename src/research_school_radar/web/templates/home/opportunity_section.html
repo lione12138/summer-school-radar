@@ -1,6 +1,7 @@
+{% from "components/icons.html" import icon %}
 <section class="opportunity-tier">
   <div class="tier-head">
-    <h2 data-i18n="{{ title_key }}">{{ title }}</h2>
+    <div class="tier-label">{{ icon("bookmark") }}<h2 data-i18n="{{ title_key }}">{{ title }}</h2></div>
     {% if lead %}<p data-i18n="{{ lead_key }}">{{ lead }}</p>{% endif %}
   </div>
   {% if rows %}

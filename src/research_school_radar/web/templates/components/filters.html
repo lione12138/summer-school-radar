@@ -1,12 +1,13 @@
+{% from "components/icons.html" import icon %}
 <aside class="filter-sidebar" aria-label="Opportunity filters" data-i18n-aria-label="filter.title">
   <div class="filter-sidebar-head">
-    <h3 data-i18n="filter.title">Filter opportunities</h3>
-    <button class="filter-mobile-toggle" id="filter-mobile-toggle" type="button" aria-expanded="false" aria-controls="opportunity-filters" data-i18n="filter.toggle">More filters</button>
+    <h3>{{ icon("filter") }}<span data-i18n="filter.title">Filter opportunities</span></h3>
+    <button class="filter-mobile-toggle" id="filter-mobile-toggle" type="button" aria-expanded="false" aria-controls="opportunity-filters">{{ icon("filter") }}<span data-i18n="filter.toggle">More filters</span><span data-i18n="filter.collapse">Hide filters</span></button>
   </div>
   <section class="filters" id="opportunity-filters">
     <div class="filter-group">
       <label for="filter-search" data-i18n="filter.search">Search</label>
-      <input id="filter-search" type="search" placeholder="Title, organizer, location" data-i18n-placeholder="filter.search.placeholder">
+      {{ icon("search") }}<input id="filter-search" type="search" placeholder="Title, organizer, location" data-i18n-placeholder="filter.search.placeholder">
     </div>
     <div class="filter-group">
       <label for="filter-kind"><span class="lang-en" lang="en">Programme type</span><span class="lang-zh" lang="zh">项目类型</span></label>

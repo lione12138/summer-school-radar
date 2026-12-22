@@ -9,38 +9,50 @@
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/sources.css">
 </head>
-<body data-page-title-en="Sources &amp; Coverage · Summa" data-page-title-zh="来源与覆盖范围 · Summa">
+<body class="sources-page" data-page-title-en="Sources &amp; Coverage · Summa" data-page-title-zh="来源与覆盖范围 · Summa">
   {{ nav|safe }}
-  <header class="hero">
-    <div class="wrap">
-      <h1 data-i18n="sources.title">Sources &amp; Coverage</h1>
-      <p data-i18n="sources.lead">The radar scans a trusted source registry rather than crawling the open web. This page lists the configured sources, including disabled sources kept for transparency.</p>
-      <a class="pill" href="index.html" data-i18n="sources.back">Back to radar</a>
-      <a class="pill" href="sources.json" data-i18n="sources.json">Source JSON</a>
-      <span class="pill">{{ enabled_count|safe }}</span>
-      <span class="pill">{{ disabled_count|safe }}</span>
-      <span class="pill">{{ source_scan_date|safe }}</span>
+  <header class="source-intro wrap">
+    <div class="source-links">
+      <a class="source-back" href="index.html">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12H4m7-7-7 7 7 7"/></svg>
+        <span data-i18n="sources.back">Back to opportunities</span>
+      </a>
+      <a href="sources.json" data-i18n="sources.json">Source JSON</a>
+    </div>
+    <h1 data-i18n="sources.title">Sources &amp; Coverage</h1>
+    <p data-i18n="sources.lead">Official academic sources checked by Summa. See their coverage, latest successful scan and any collection issues.</p>
+    <div class="source-meta">
+      <span>{{ enabled_count|safe }}</span>
+      <span>{{ disabled_count|safe }}</span>
+      <span>{{ source_scan_date|safe }}</span>
+      {% if manual_section %}<a href="#manual-sources" data-i18n="sources.direct">Sources to Check Directly</a>{% endif %}
     </div>
   </header>
   <main class="wrap">
-    <h2 data-i18n="sources.configured">Configured Sources</h2>
-    <div class="source-filters">
-      <label for="source-search" data-i18n="sources.search">Search sources</label>
-      <input id="source-search" type="search" data-i18n-placeholder="sources.search.placeholder" placeholder="Source, region, topic">
-      <label for="source-state" data-i18n="sources.health">Fetch health</label>
-      <select id="source-state">
-        <option value="" data-i18n="sources.all">All sources</option>
-        <option value="attention" data-i18n="sources.attention">Needs attention</option>
-        <option value="healthy" data-i18n="sources.healthy">Fetch succeeded</option>
-        <option value="disabled" data-i18n="sources.disabled">Disabled</option>
-      </select>
+    <div class="source-heading">
+      <h2 id="source-title" data-i18n="sources.configured">Configured Sources</h2>
+      <p id="source-count" role="status" aria-live="polite"></p>
+    </div>
+    <div class="source-filters" role="search" aria-labelledby="source-title">
+      <div>
+        <label for="source-search" data-i18n="sources.search">Search sources</label>
+        <input id="source-search" type="search" data-i18n-placeholder="sources.search.placeholder" placeholder="Source, region, topic">
+      </div>
+      <div>
+        <label for="source-state" data-i18n="sources.health">Fetch health</label>
+        <select id="source-state">
+          <option value="" data-i18n="sources.all">All sources</option>
+          <option value="attention" data-i18n="sources.attention">Needs attention</option>
+          <option value="healthy" data-i18n="sources.healthy">Fetch succeeded</option>
+          <option value="disabled" data-i18n="sources.disabled">Disabled</option>
+        </select>
+      </div>
       <button type="button" id="source-reset" data-i18n="filter.reset">Clear filters</button>
     </div>
-    <p id="source-count" aria-live="polite"></p>
     <p id="source-empty" hidden data-i18n="sources.empty">No sources match these filters.</p>
-    <div class="table-wrap registry-table">
-      <table>
-        <thead><tr><th data-i18n="sources.source">Source</th><th data-i18n="sources.status">Status</th><th data-i18n="sources.health">Fetch health</th><th data-i18n="sources.last_success">Last success</th><th data-i18n="sources.details">Coverage details</th></tr></thead>
+    <div class="registry-table">
+      <table aria-labelledby="source-title">
+        <thead><tr><th scope="col" data-i18n="sources.source">Source</th><th scope="col" data-i18n="sources.status">Status</th><th scope="col" data-i18n="sources.health">Fetch health</th><th scope="col" data-i18n="sources.last_success">Last success</th><th scope="col" data-i18n="sources.details">Coverage details</th></tr></thead>
         <tbody>{{ rows|safe }}</tbody>
       </table>
     </div>

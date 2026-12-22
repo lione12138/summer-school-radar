@@ -1,9 +1,19 @@
 (function(){
     var I18N = {
+      "browse.short.topics": {en:"Subjects", zh:"学科浏览"},
+      "browse.short.library": {en:"Past", zh:"历届项目"},
+      "browse.short.upcoming": {en:"Soon", zh:"即将开放"},
+      "browse.short.open": {en:"Open", zh:"可申请"},
+      "nav.theme": {en:"Dark mode", zh:"深色模式"},
+      "browse.upcoming": {en:"Opening soon", zh:"即将开放"},
+      "browse.topics": {en:"Subjects", zh:"学科浏览"},
+      "browse.failures": {en:"sources unavailable", zh:"个来源连续访问失败"},
+      "browse.refreshed": {en:"Deadlines updated", zh:"截止状态更新"},
+      "filter.collapse": {en:"Hide filters", zh:"收起筛选"},
       "nav.menu": {en:"Menu", zh:"菜单"},
       "browse.label": {en:"Browse opportunities", zh:"浏览项目"},
-      "browse.open": {en:"Open applications", zh:"当前可申请"},
-      "browse.library": {en:"Past editions", zh:"历届项目库"},
+      "browse.open": {en:"Open applications", zh:"可申请"},
+      "browse.library": {en:"Past editions", zh:"历届项目"},
       "home.information": {en:"Sources, methodology & frequently asked questions", zh:"来源、筛选方法与常见问题"},
       "action.edition": {en:"Edition details", zh:"本届详情"},
       "library.search": {en:"Search past editions", zh:"搜索历届项目"},
@@ -21,13 +31,13 @@
       "sources.empty": {en:"No sources match these filters.", zh:"没有符合条件的来源。"},
       "sources.candidates": {en:"Scanner records", zh:"扫描记录"},
       "sources.public_open": {en:"Open listings (last scan)", zh:"开放条目（上次扫描）"},
-      "nav.opportunities": {en:"Opportunities", zh:"机会"},
+      "nav.opportunities": {en:"Opportunities", zh:"项目"},
       "nav.how": {en:"How it works", zh:"工作原理"},
       "nav.about": {en:"About", zh:"关于"},
       "nav.sources": {en:"Sources", zh:"来源"},
       "hero.kicker": {en:"All disciplines · Free & open source", zh:"不限学科 · 免费开源"},
-      "hero.title": {en:"Find your next research school", zh:"寻找下一站科研训练"},
-      "hero.subtitle": {en:"Funded and low-fee research training from official academic sources. Check dates, costs and eligibility before applying.", zh:"汇总官方学术来源的资助与低费用科研训练。申请前核对日期、费用和资格要求。"},
+      "hero.title": {en:"Find your next research school", zh:"全球科研暑校与短期项目"},
+      "hero.subtitle": {en:"Check dates, costs and eligibility before applying.", zh:"比较线下科研项目的资助、费用和申请条件。"},
       "hero.disclaimer.summary": {en:"Before applying: verify the official page", zh:"申请前请注意：务必到官网核验"},
       "hero.disclaimer": {en:"Use this as a starting point, not the only source. Information is collected from official university and organization pages, but automated extraction can still be wrong. Always verify deadlines, fees, funding, and eligibility on the official page. High-quality official sources that cannot be collected automatically are listed in Collection Notes. Wishing everyone admission to a programme they are excited about.", zh:"请把这里当作基础信息入口，而不是唯一信息来源。本站信息来自各大组织和学校官网，但自动收集和解析仍可能因为技术问题出错；申请前请务必到官网核对截止日期、费用、资助和资格要求。少数质量很高但暂时无法自动收集的官网已列在采集说明里。祝大家都能录到心仪的项目。"},
       "cta.email": {en:"Get email alerts", zh:"邮件订阅"},
@@ -204,7 +214,7 @@
       "faq.4.a": {en:"The radar only reads a curated registry of trusted academic sources. It does not crawl the open web.", zh:"它只读取人工维护的可信学术来源列表，不做开放网络泛爬。"},
       "faq.5.q": {en:"Can I suggest a source?", zh:"我可以建议来源吗？"},
       "faq.5.a": {en:"Yes. Open an issue on GitHub with the source and its events page, and it can be added to the registry.", zh:"可以。在 GitHub issue 里提交来源和活动页面，维护者可以把它加入来源列表。"},
-      "foot.opportunities": {en:"Opportunities", zh:"机会"},
+      "foot.opportunities": {en:"Opportunities", zh:"项目"},
       "foot.sources": {en:"Sources & coverage", zh:"来源与覆盖"},
       "foot.api": {en:"Public opportunity API", zh:"公开项目 API"},
       "foot.how": {en:"How it works", zh:"工作原理"},
@@ -246,7 +256,11 @@
     }
     function applyTheme(t){
       document.documentElement.setAttribute('data-theme', t);
-      var b=document.getElementById('theme-toggle'); if(b) b.textContent = (t==='dark')?'\u2600':'\u263E';
+    var b=document.getElementById('theme-toggle');
+    if(b) {
+      b.setAttribute('aria-pressed', String(t==='dark'));
+      if (!b.querySelector('svg')) b.textContent = t==='dark' ? '\u2600' : '\u263E';
+    }
       try{localStorage.setItem('summa-theme', t);}catch(e){}
     }
     applyLang(document.documentElement.getAttribute('lang')||'en');

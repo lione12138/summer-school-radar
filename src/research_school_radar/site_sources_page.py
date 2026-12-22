@@ -120,12 +120,12 @@ def _source_row(source: dict[str, Any]) -> str:
     )
 
 
-def _health_fields(source: dict[str, Any]) -> tuple[str, str, int | str]:
+def _health_fields(source: dict[str, Any]) -> tuple[str, str | None, int | str]:
     health = source.get("health")
     if not isinstance(health, dict):
-        return bilingual("Not scanned yet", "尚未扫描"), bilingual("Never", "从未"), "—"
+        return bilingual("Not scanned yet", "尚未扫描"), None, "—"
     failures = int(health.get("consecutive_failures", 0) or 0)
-    last_success = str(health.get("last_success") or "Never")
+    last_success = str(health["last_success"]) if health.get("last_success") else None
     if failures == 0 and str(health.get("status")) == "healthy":
         label_en = "Fetch succeeded"
         label_zh = "抓取成功"

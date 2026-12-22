@@ -1,8 +1,8 @@
 <tr class="source-row" data-source-state="{{ source_state }}">
-  <td class="source-name">{% if url %}<a href="{{ url }}" target="_blank" rel="noopener">{{ name }}</a>{% else %}{{ name }}{% endif %}</td>
+  <th scope="row" class="source-name" translate="no">{% if url %}<a href="{{ url }}" target="_blank" rel="noopener">{{ name }}</a>{% else %}{{ name }}{% endif %}</th>
   <td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="{{ status_class }}">{{ status|safe }}</span></td>
-  <td><span class="mobile-label" data-i18n="sources.health">Fetch health</span>{{ health|safe }}</td>
-  <td><span class="mobile-label" data-i18n="sources.last_success">Last success</span>{{ last_success }}</td>
+  <td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span>{{ health|safe }}</td>
+  <td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span>{% if last_success %}{{ last_success }}{% else %}{% with en="Never", zh="从未" %}{% include "components/bilingual.html" %}{% endwith %}{% endif %}</td>
   <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
     <dt data-i18n="sources.failures">Failures</dt><dd>{{ failures }}</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>{{ extraction_health|safe }}</dd>

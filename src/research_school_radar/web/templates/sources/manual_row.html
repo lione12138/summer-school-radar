@@ -1,6 +1,6 @@
 <tr>
-  <td>{% if url %}<a href="{{ url }}" target="_blank" rel="noopener">{{ name }}</a>{% else %}{{ name }}{% endif %}</td>
-  <td>{{ region|safe }}</td>
-  <td>{{ keywords|safe }}</td>
-  <td>{{ notes|safe }}</td>
+  <th scope="row" class="source-name" translate="no">{% if url %}<a href="{{ url }}" target="_blank" rel="noopener">{{ name }}</a>{% else %}{{ name }}{% endif %}</th>
+  <td><span class="mobile-label" data-i18n="sources.region">Region</span>{{ region|safe }}</td>
+  <td><span class="mobile-label" data-i18n="sources.keywords">Keywords</span>{{ keywords|safe }}</td>
+  <td><span class="mobile-label" data-i18n="sources.reason">Why it is not fetched automatically</span>{{ notes|safe }}</td>
 </tr>

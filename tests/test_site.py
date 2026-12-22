@@ -163,7 +163,7 @@ def test_site_shows_evidence_tooltip_and_confidence_data(tmp_path) -> None:
     assert 'class="conf"' not in html
     # ...but the confidence is still available in the row data and JSON.
     assert "data-confidence=" in html
-    assert '<td title=' in html  # evidence hover tooltip
+    assert BeautifulSoup(html, "html.parser").select_one("tr[data-edition] td[title]")["title"].strip()
 
 
 def test_events_without_verified_deadlines_are_not_public(tmp_path) -> None:
@@ -993,7 +993,7 @@ def test_topic_display_is_capped_at_four_terms(tmp_path) -> None:
     ranked = rank_candidates([candidate])
     html = write_site(ranked, [], tmp_path).read_text(encoding="utf-8")
     assert "one, two, three, four" in html
-    assert "five" not in html.split("<td>one, two, three, four</td>")[0][-200:]
+    assert BeautifulSoup(html, "html.parser").select_one("td.call-topics").get_text(strip=True) == "one, two, three, four"
     # The filter attribute keeps every topic so filtering still works.
     assert "five|six" in html
     markdown = render_report(ranked, [])

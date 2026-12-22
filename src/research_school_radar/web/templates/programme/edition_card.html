@@ -1,6 +1,6 @@
 <article class="edition-card">
-  <span class="library-status" data-i18n="{{ status_key }}">{{ status|safe }}</span>
   <h3>{{ title|safe }}</h3>
+  <span class="library-status" data-i18n="{{ status_key }}">{{ status|safe }}</span>
   <div class="edition-facts"><span>{{ dates|safe }}</span><span>{{ location|safe }}</span>{% if deadline %}<span>{{ deadline|safe }}</span>{% endif %}{% if sessions %}<span>{{ sessions|safe }}</span>{% endif %}</div>
   <p>{{ funding|safe }}</p>
   <div class="card-actions">

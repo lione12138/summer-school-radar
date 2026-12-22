@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 from urllib.parse import unquote
@@ -18,6 +19,21 @@ from .site_paths import candidate_detail_href
 from .site_programme import _edition_dates, _edition_status
 from .urls import safe_external_url
 from .utils import DISPLAY_MIN_DURATION_DAYS
+
+
+def archive_display_copy(candidate: Candidate) -> Candidate:
+    """Keep old timetable and capacity fragments out of the archive's decision fields."""
+    changes = {}
+    if re.fullmatch(r"\s*\d{1,2}:\d{2}\s*[-–—]\s*\d{1,2}:\d{2}\s*", candidate.location or ""):
+        changes["location"] = "Location uncertain"
+        if not candidate.location_zh or candidate.location_zh.strip() == candidate.location.strip():
+            changes["location_zh"] = "地点待确认"
+    if candidate.fee_eur is None and re.fullmatch(
+        r"\s*(?:the (?:course|school) is )?limited to \d+ (?:participants|students|places)\.?\s*",
+        candidate.fee or "", re.I,
+    ):
+        changes["fee"] = ""
+    return replace(candidate, **changes) if changes else candidate
 
 
 def refresh_retained_editions(

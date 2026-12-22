@@ -6,20 +6,29 @@
   <title>{{ page_title }}</title>
 {{ seo_head|safe }}
   <link rel="alternate" type="application/rss+xml" title="Summa" href="feed.xml">
+  <script src="assets/js/theme-boot.js"></script>
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/language-selector.css">
   <script type="application/ld+json">{{ jsonld|safe }}</script>
 </head>
 <body class="language-selector-page">
   <main class="language-selector" aria-labelledby="product-name">
-    <div class="selector-mark" aria-hidden="true">S</div>
-    <p class="selector-kicker">Research training, carefully verified</p>
-    <h1 id="product-name">Summa</h1>
-    <p class="selector-lead">Find funded and affordable summer schools, winter schools, and short research-training programmes.</p>
-    <p class="selector-lead zh-copy" lang="zh-Hans">查找经过核实的有资助、低费用暑校、冬校与短期科研训练项目。</p>
+    <h1 id="product-name">{% include "components/radar_icon.html" %} Summa</h1>
     <nav class="language-options" aria-label="Choose a language / 选择语言">
-      <a href="en/" lang="en"><strong>English</strong><span>Browse opportunities</span></a>
-      <a href="zh/" lang="zh-Hans"><strong>中文</strong><span>浏览项目</span></a>
+      <a href="en/" lang="en" hreflang="en" aria-labelledby="english browse-en" aria-describedby="lead-en">
+        <strong id="english">English</strong>
+        <span id="lead-en" class="selector-lead">Find funded and affordable summer schools, winter schools, and short research-training programmes.</span>
+        <span id="browse-en" class="selector-action">Browse opportunities
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+        </span>
+      </a>
+      <a href="zh/" lang="zh-Hans" hreflang="zh-Hans" aria-labelledby="chinese browse-zh" aria-describedby="lead-zh">
+        <strong id="chinese">中文</strong>
+        <span id="lead-zh" class="selector-lead">查找经过核实的有资助、低费用暑校、冬校与短期科研训练项目。</span>
+        <span id="browse-zh" class="selector-action">浏览项目
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+        </span>
+      </a>
     </nav>
   </main>
 </body>

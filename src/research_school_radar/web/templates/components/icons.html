@@ -1,0 +1,17 @@
+{% macro icon(name) -%}
+<svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  {% if name == "calendar" %}<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-9 3v5m-2.5-2.5h5"/>
+  {% elif name == "date" %}<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/>
+  {% elif name == "pin" %}<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/>
+  {% elif name == "cost" %}<path d="M20 8V6H5a2 2 0 0 1 0-4h13v4M3 4v14a2 2 0 0 0 2 2h15v-4M21 11h-5a2.5 2.5 0 0 0 0 5h5Z"/>
+  {% elif name == "external" %}<path d="M14 4h6v6m0-6L10 14m0-9H4v15h15v-6"/>
+  {% elif name == "search" %}<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>
+  {% elif name == "filter" %}<path d="M3 7h5m4 0h9m-18 10h10m4 0h4"/><circle cx="10" cy="7" r="2.5"/><circle cx="15" cy="17" r="2.5"/>
+  {% elif name == "menu" %}<path d="M3 6h18M3 12h18M3 18h18"/>
+  {% elif name == "arrow" %}<path d="M3 12h17m-6-6 6 6-6 6"/>
+  {% elif name == "globe" %}<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>
+  {% elif name == "alert" %}<circle cx="12" cy="12" r="9"/><path d="M12 7v6m0 4h.01"/>
+  {% elif name == "bookmark" %}<path d="M6 3h12v18l-6-4-6 4Z" fill="currentColor" stroke="none"/>
+  {% endif %}
+</svg>
+{%- endmacro %}

@@ -38,6 +38,9 @@ def localization_issues(html: str, dictionary_source: str = "") -> list[str]:
         text = " ".join(element.get_text(" ", strip=True).split())
         if not text or not _ASCII_WORD_RE.search(text):
             continue
+        # Official source names are data, even when used as accessible table row headers.
+        if element.name == "th" and element.get("scope") == "row" and element.get("translate") == "no":
+            continue
         if text in _ALLOWED_LITERAL_TEXT:
             continue
         if element.has_attr("data-i18n") or element.has_attr("data-label-zh"):

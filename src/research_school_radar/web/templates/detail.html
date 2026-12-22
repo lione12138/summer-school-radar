@@ -8,27 +8,44 @@
 {{ jsonld|safe }}
   <script src="../assets/js/i18n-boot.js"></script>
   <link rel="stylesheet" href="../assets/css/base.css">
-  <link rel="stylesheet" href="../assets/css/opportunities.css">
   <link rel="stylesheet" href="../assets/css/detail.css">
 </head>
 <body class="detail-page" data-page-title-en="{{ title }} · Summa" data-page-title-zh="{{ title_zh }} · Summa">
   {{ nav|safe }}
   <header class="detail-header">
     <div class="wrap">
-      <a class="detail-back" href="../index.html#opportunities" data-i18n="detail.back">&larr; Back to opportunities</a><br>
-      {% if programme_href %}<a class="detail-back" href="{{ programme_href }}" data-i18n="programme.view">View programme</a><br>{% endif %}
-      <span class="status-badge {{ status_class }}">{{ status|safe }}</span>
+      <div class="detail-links">
+        <a class="detail-back" href="../index.html#opportunities" data-i18n="detail.back">&larr; Back to opportunities</a>
+        {% if programme_href %}<a class="detail-back" href="{{ programme_href }}" data-i18n="programme.view">View programme</a>{% endif %}
+      </div>
       <h1>{{ bilingual_title|safe }}</h1>
       <p class="detail-org">{{ organization|safe }}</p>
       <div class="detail-facts">
+        <span class="status-badge {{ status_class }}">{{ status|safe }}</span>
         <span>{{ duration|safe }}</span>
-        <span>{{ deadline|safe }}</span>
         <span>{{ mode|safe }}</span>
       </div>
     </div>
   </header>
   <main class="detail-main">
     <div class="wrap detail-grid">
+      <aside class="decision-card" aria-labelledby="snapshot-title">
+        <h2 id="snapshot-title" data-i18n="detail.snapshot">Application snapshot</h2>
+        <dl class="decision-facts">
+          <dt data-i18n="detail.deadline">Application deadline</dt>
+          <dd class="deadline-value">{{ deadline|safe }}</dd>
+          <dt data-i18n="detail.funding">Funding / fee</dt>
+          <dd class="decision-value">{{ financial_summary|safe }}</dd>
+          <dt data-i18n="table.location">Location</dt>
+          <dd>{{ location|safe }}</dd>
+          <dt data-i18n="table.topic">Topic</dt>
+          <dd>{{ topics|safe }}</dd>
+        </dl>
+        {{ session_schedule|safe }}
+        <a class="funding-context" href="#overview" data-i18n="detail.coverage">See the overview for coverage and eligibility</a>
+        <div class="detail-actions">{% if official_url %}<a class="button primary" href="{{ official_url }}" target="_blank" rel="noopener" data-i18n="action.official.open">Open official page</a>{% endif %}{{ calendar|safe }}</div>
+        <span class="note" data-i18n="detail.verify">Always verify eligibility, fees, funding, and dates on the official page.</span>
+      </aside>
       <div class="detail-stack">
         <section class="detail-panel anchor" id="overview"><h2 data-i18n="detail.overview">Overview</h2><p>{{ summary|safe }}</p></section>
         <section class="detail-panel"><h2 data-i18n="detail.eligibility">Who should apply</h2><p>{{ eligibility|safe }}</p></section>
@@ -57,18 +74,6 @@
           {% endif %}
         </section>
       </div>
-      <aside class="decision-card">
-        <h2 data-i18n="detail.snapshot">Application snapshot</h2>
-        <span class="eyebrow" data-i18n="detail.funding">Funding / fee</span>
-        <p class="decision-value">{{ financial_summary|safe }}</p>
-        <a class="funding-context" href="#overview" data-i18n="detail.coverage">See the overview for coverage and eligibility</a>
-        <span class="eyebrow" data-i18n="detail.deadline">Application deadline</span>
-        <p class="deadline-value">{{ deadline|safe }}</p>
-        {{ session_schedule|safe }}
-        <p class="muted">{{ mode|safe }} &middot; {{ location|safe }}<br>{{ topics|safe }}</p>
-        <div class="detail-actions">{% if official_url %}<a class="button primary" href="{{ official_url }}" target="_blank" rel="noopener" data-i18n="action.official.open">Open official page</a>{% endif %}{{ calendar|safe }}</div>
-        <span class="note" data-i18n="detail.verify">Always verify eligibility, fees, funding, and dates on the official page.</span>
-      </aside>
     </div>
   </main>
   <div class="mobile-actions">{% if official_url %}<a class="button primary" href="{{ official_url }}" target="_blank" rel="noopener" data-i18n="action.official.open">Open official page</a>{% endif %}{{ calendar|safe }}</div>

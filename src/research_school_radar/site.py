@@ -31,7 +31,7 @@ from .site_components import (
 from .site_detail import render_opportunity_detail
 from .site_feed import render_feed
 from .site_filters import canonical_topics
-from .site_history import refresh_retained_editions
+from .site_history import archive_display_copy, refresh_retained_editions
 from .site_home_page import render_site
 from .site_localized_build import sitemap_pages, write_localized_site
 from .site_language_selector import render_language_selector
@@ -185,6 +185,9 @@ def write_site(
         homepage_candidates.append(reviewed)
         if is_display_candidate(reviewed):
             feed_records.append(reviewed)
+    homepage_candidates = [
+        archive_display_copy(item) if is_archive_candidate(item) else item for item in homepage_candidates
+    ]
     for item in homepage_candidates:
         item.topic_keywords = canonical_topics(item.topic_keywords)
         if has_navigation(item.summary) or has_navigation(item.summary_zh):

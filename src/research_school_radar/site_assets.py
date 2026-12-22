@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+import shutil
 from typing import Any
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
@@ -34,4 +35,9 @@ def write_static_assets(output_dir: Path) -> None:
         if not source.is_file():
             continue
         relative = source.relative_to(STATIC_ROOT)
-        write_text_atomic(output_dir / "assets" / relative, source.read_text(encoding="utf-8"))
+        target = output_dir / "assets" / relative
+        if source.suffix == ".woff2":
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source, target)
+        else:
+            write_text_atomic(target, source.read_text(encoding="utf-8"))
