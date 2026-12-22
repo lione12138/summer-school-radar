@@ -32,10 +32,31 @@
     const target = document.getElementById(id);
     if (!target) return;
     let parent = target.parentElement;
-    while (parent) { if (parent.tagName === 'DETAILS') parent.open = true; parent = parent.parentElement; }
+    let revealed = false;
+    while (parent) {
+      if (parent.tagName === 'DETAILS' && !parent.open) {
+        parent.open = true;
+        revealed = true;
+      }
+      parent = parent.parentElement;
+    }
+    if (revealed) target.scrollIntoView({block: 'start'});
   }
   window.addEventListener('hashchange', revealAnchor);
   revealAnchor();
+  // Bilingual fallback pages live outside /en and /zh. Their return links
+  // must open the directory in the active language, not the root chooser.
+  if (document.getElementById('lang-toggle') && !document.body.classList.contains('home-page')) {
+    const links = [...document.querySelectorAll('a[href*="index.html"]')]
+      .map(link => [link,link.getAttribute('href')])
+      .filter(([,href]) => /^(?:\.\.\/)?index\.html(?:#|$)/.test(href));
+    const updateHome = () => {
+      const lang = document.documentElement.lang.startsWith('zh') ? 'zh' : 'en';
+      for (const [link, href] of links) link.href = href.replace('index.html', lang + '/');
+    };
+    updateHome();
+    document.addEventListener('summa:languagechange',updateHome);
+  }
   const language = document.querySelector('.links > a.toggle');
   if (language) language.addEventListener('click', () => {
     const url = new URL(language.href);

@@ -193,3 +193,22 @@ footer.site .legal { color: var(--muted); font-size: .8125rem; padding: 20px 0 2
   .browse-switch a[aria-current="true"] { text-decoration: underline; }
   :focus-visible { outline-color: Highlight; }
 }
+
+.skip-link {
+  position: fixed; top: 8px; left: 8px; transform: translateY(-150%);
+  background: var(--panel); color: var(--ink); z-index: 80; padding: 12px 16px;
+}
+.skip-link:focus { transform: none; }
+#main-content:focus { outline: 0; }
+.home-page .topbar .menu-links a[data-i18n="nav.opportunities"],
+.sources-page .topbar .menu-links a[data-i18n="nav.sources"] {
+  color: var(--signal); text-decoration: underline; text-underline-offset: 7px;
+}
+footer.site .legal { font-variant-numeric: tabular-nums; }
+footer.site .col { overflow-wrap: anywhere; }
+@media (max-width: 720px) {
+  footer.site .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  footer.site .brandcol { grid-column: 1 / -1; }
+  footer.site .col:last-child { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0 20px; }
+  footer.site .col:last-child h4 { width: 100%; }
+}

@@ -37,6 +37,15 @@
     const library = document.getElementById("programme-library");
     const librarySearch = document.getElementById("library-search");
     const libraryCards = Array.from(document.querySelectorAll(".library-card"));
+    const libraryYear = document.getElementById("library-year");
+    if (libraryYear) {
+      const years = new Set(libraryCards.map(card => card.dataset.year).filter(Boolean));
+      if (years.size > 1) {
+        for (const year of Array.from(years).sort().reverse()) libraryYear.add(new Option(year,year));
+        libraryYear.hidden = false;
+        document.querySelector('label[for="library-year"]').hidden = false;
+      }
+    }
     let libraryPage = 1;
     const switches = Array.from(document.querySelectorAll(".browse-switch a"));
     const rows = Array.from(document.querySelectorAll(".opportunity-tier tbody tr[data-status]"));
@@ -51,6 +60,8 @@
       }
       if (librarySearch?.value) url.searchParams.set("library-q", librarySearch.value);
       else url.searchParams.delete("library-q");
+      if (libraryYear?.value) url.searchParams.set("library-year", libraryYear.value);
+      else url.searchParams.delete("library-year");
       if (libraryPage > 1) url.searchParams.set("library-page", String(libraryPage));
       else url.searchParams.delete("library-page");
       if (activeView !== "open") url.searchParams.set("view", activeView);
@@ -79,6 +90,7 @@
         controls.sidebar.classList.add("is-open");
         controls.mobileToggle.setAttribute("aria-expanded", "true");
       }
+      if (libraryYear) libraryYear.value = url.searchParams.get("library-year") || "";
       if (librarySearch) librarySearch.value = url.searchParams.get("library-q") || "";
       libraryPage = Math.max(1, Number.parseInt(url.searchParams.get("library-page"), 10) || 1);
       currentPage = Math.max(1, Number.parseInt(url.searchParams.get("page"), 10) || 1);
@@ -134,8 +146,9 @@
       if (!librarySearch) return;
       if (resetPage) libraryPage = 1;
       const query = librarySearch.value.trim().toLowerCase();
-      const matches = libraryCards.filter(card => !query || card.dataset.search?.includes(query) ||
-        card.textContent.toLowerCase().includes(query));
+      const matches = libraryCards.filter(card =>
+        (!libraryYear?.value || card.dataset.year === libraryYear.value) &&
+        (!query || card.dataset.search?.includes(query) || card.textContent.toLowerCase().includes(query)));
       const count = matches.length;
       const pages = Math.max(1, Math.ceil(count / pageSize));
       libraryPage = Math.min(libraryPage, pages);
@@ -171,8 +184,9 @@
       event.preventDefault(); setView(link.dataset.view); writeUrl(true);
     });
     if (librarySearch) {
+      libraryYear?.addEventListener("change", () => { applyLibrarySearch(true); writeUrl(); });
       librarySearch.addEventListener("input", () => { applyLibrarySearch(true); writeUrl(); });
-      document.getElementById("library-reset").addEventListener("click", () => { librarySearch.value = ""; applyLibrarySearch(true); writeUrl(); librarySearch.focus(); });
+      document.getElementById("library-reset").addEventListener("click", () => { librarySearch.value = ""; if (libraryYear) libraryYear.value = ""; applyLibrarySearch(true); writeUrl(); librarySearch.focus(); });
       for (const [id, delta] of [["library-previous", -1], ["library-next", 1]]) {
         document.getElementById(id).addEventListener("click", () => {
           libraryPage += delta;
