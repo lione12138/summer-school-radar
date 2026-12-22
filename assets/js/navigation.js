@@ -11,6 +11,21 @@
       if (mobile.matches && e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
     });
   }
+  // Keep the calendar launcher usable when several calls are visible.
+  const calendars = Array.from(document.querySelectorAll('details.cal'));
+  if (calendars.length) {
+    document.addEventListener('click', e => {
+      calendars.forEach(calendar => { if (!calendar.contains(e.target)) calendar.open = false; });
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape') return;
+      for (const calendar of calendars) {
+        if (!calendar.open) continue;
+        calendar.open = false;
+        if (calendar.contains(document.activeElement)) calendar.querySelector('summary').focus();
+      }
+    });
+  }
   function revealAnchor() {
     let id;
     try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }

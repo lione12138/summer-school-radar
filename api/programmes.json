@@ -16,11 +16,6 @@
         "climate change",
         "crop modeling"
       ],
-      "primary_topics": [
-        "digital agriculture",
-        "climate change",
-        "crop modeling"
-      ],
       "editions": [
         {
           "id": "edition:5c292eddab0d25f1",
@@ -89,7 +84,12 @@
         "summary": "Self-funded, USD 1,350. The fee includes campus accommodation, meals, local transport and field visits. AIT's official page links to the registration form. The course includes practical exercises and field demonstrations.",
         "summary_zh": "自费 1,350 美元，含校内住宿、餐食、当地交通和实地参访。面向研究生、研究人员、教师和农业从业者等，包含实践操作与田间演示。报名表见官网。",
         "sessions": []
-      }
+      },
+      "primary_topics": [
+        "digital agriculture",
+        "climate change",
+        "crop modeling"
+      ]
     },
     {
       "id": "programme:59f0e91b39117381",
@@ -200,11 +200,6 @@
         "oceanography",
         "applied mathematics"
       ],
-      "primary_topics": [
-        "geophysical fluid dynamics",
-        "oceanography",
-        "applied mathematics"
-      ],
       "editions": [
         {
           "id": "edition:4421b316169f314e",
@@ -273,7 +268,12 @@
         "summary": "The 2027 lectures explore particle transport in environmental flows. Fellows choose a supervised research project, work with experiments, simulations or mathematical models, then present their results and write a report.",
         "summary_zh": "本届围绕环境流动中的流体与颗粒相互作用及输运展开。学员在首周讲座后选择课题，在导师指导下进行实验、数值模拟或数学建模，最后汇报成果并提交研究报告。",
         "sessions": []
-      }
+      },
+      "primary_topics": [
+        "geophysical fluid dynamics",
+        "oceanography",
+        "applied mathematics"
+      ]
     },
     {
       "id": "hzdr-summer-student",
@@ -384,11 +384,6 @@
         "physics",
         "machine learning"
       ],
-      "primary_topics": [
-        "artificial intelligence",
-        "physics",
-        "machine learning"
-      ],
       "editions": [
         {
           "id": "edition:55dc721962d38bf5",
@@ -457,7 +452,12 @@
         "summary": "Participants connect physics principles with AI methods through lectures, programming tutorials and a team hackathon. The subsequent IAIFI workshop is a separate event.",
         "summary_zh": "课程从物理原理出发介绍人工智能研究方法，配合编程实践和团队编程挑战。随后举办的 IAIFI 研讨会为独立活动，需另行安排。",
         "sessions": []
-      }
+      },
+      "primary_topics": [
+        "artificial intelligence",
+        "physics",
+        "machine learning"
+      ]
     },
     {
       "id": "programme:74280eccf50ca905",
@@ -646,12 +646,6 @@
         "philosophy",
         "mathematics"
       ],
-      "primary_topics": [
-        "neuroscience",
-        "psychology",
-        "philosophy",
-        "mathematics"
-      ],
       "editions": [
         {
           "id": "edition:029f090aea9d2551",
@@ -724,7 +718,13 @@
         "summary": "Participants explore mathematical and philosophical approaches to consciousness in tutorials on qualia, information integration, phenomenology and sheaf theory. Small teams then carry out a mentored research project.",
         "summary_zh": "首周通过感质结构、整合信息理论、现象学与层论等专题学习如何研究意识体验。次周自由组队，在教师指导下完成研究项目。",
         "sessions": []
-      }
+      },
+      "primary_topics": [
+        "neuroscience",
+        "psychology",
+        "philosophy",
+        "mathematics"
+      ]
     },
     {
       "id": "programme:a9319e675af3dddc",
@@ -930,11 +930,6 @@
         "sustainability",
         "chemical engineering"
       ],
-      "primary_topics": [
-        "green chemistry",
-        "sustainability",
-        "chemical engineering"
-      ],
       "editions": [
         {
           "id": "edition:ec6a4aa127bc940e",
@@ -1003,7 +998,12 @@
         "summary": "For graduate students and postdocs at institutions in North, Central or South America or the Caribbean. A nomination letter is required. ACS covers eligible travel and programme costs, including campus accommodation and meals.",
         "summary_zh": "面向就读或任职于北美、中美、南美或加勒比地区机构的相关研究生和博士后，需推荐信。ACS 承担符合条件的差旅和项目费用，包括校内住宿和餐食。",
         "sessions": []
-      }
+      },
+      "primary_topics": [
+        "green chemistry",
+        "sustainability",
+        "chemical engineering"
+      ]
     },
     {
       "id": "programme:db89f04e7c1c4380",
@@ -3789,16 +3789,16 @@
           "title_zh": "微生物宏基因组学：全方位方法",
           "detail_path": "opportunities/microbial-metagenomics-a-360%C2%BA-approach-68d1a847.html",
           "official_url": "https://www.embl.org/about/info/course-and-conference-office/events/met27-01/",
-          "location": "15:00 – 17:00",
-          "location_zh": "15:00 – 17:00",
+          "location": "Location uncertain",
+          "location_zh": "地点待确认",
           "start_date": "2027-04-05",
           "end_date": "2027-04-12",
           "deadline": null,
           "deadline_status": "closed",
           "duration_days": 8,
           "mode": "in-person",
-          "financial_summary": "Registration-fee scholarship for selected participants · otherwise The course is limited to 20 participants",
-          "financial_summary_zh": "入选者可获注册费奖学金 · 未获奖者：The course is limited to 20 participants",
+          "financial_summary": "Registration-fee scholarship for selected participants · fee otherwise not stated",
+          "financial_summary_zh": "入选者可获注册费奖学金 · 其他参与者费用未说明",
           "funding_available": true,
           "fee_eur": null,
           "topics": [],
@@ -3816,16 +3816,16 @@
         "title_zh": "微生物宏基因组学：全方位方法",
         "detail_path": "opportunities/microbial-metagenomics-a-360%C2%BA-approach-68d1a847.html",
         "official_url": "https://www.embl.org/about/info/course-and-conference-office/events/met27-01/",
-        "location": "15:00 – 17:00",
-        "location_zh": "15:00 – 17:00",
+        "location": "Location uncertain",
+        "location_zh": "地点待确认",
         "start_date": "2027-04-05",
         "end_date": "2027-04-12",
         "deadline": null,
         "deadline_status": "closed",
         "duration_days": 8,
         "mode": "in-person",
-        "financial_summary": "Registration-fee scholarship for selected participants · otherwise The course is limited to 20 participants",
-        "financial_summary_zh": "入选者可获注册费奖学金 · 未获奖者：The course is limited to 20 participants",
+        "financial_summary": "Registration-fee scholarship for selected participants · fee otherwise not stated",
+        "financial_summary_zh": "入选者可获注册费奖学金 · 其他参与者费用未说明",
         "funding_available": true,
         "fee_eur": null,
         "topics": [],

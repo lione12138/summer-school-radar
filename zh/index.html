@@ -12,7 +12,7 @@
 <link href="../favicon.svg" rel="icon" type="image/svg+xml"/>
 <link href="../og-image.png" rel="apple-touch-icon"/>
 <meta content="index,follow" name="robots"/>
-<meta content="#0e7490" name="theme-color"/>
+<meta content="#292e53" name="theme-color"/>
 <meta content="查找各学科已核实的暑校、冬校和短期科研训练项目，比较申请截止日期、费用、资助、地点与历届信息。" name="description"/>
 <meta content="有资助暑校、冬校与科研训练项目 | Summa" property="og:title"/>
 <meta content="查找各学科已核实的暑校、冬校和短期科研训练项目，比较申请截止日期、费用、资助、地点与历届信息。" property="og:description"/>
@@ -124,18 +124,19 @@
 <body class="home-page" data-language="zh">
 <nav class="topbar">
 <div class="wrap bar">
-<a class="brand" href="#top"><svg aria-hidden="true" class="dot" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" viewbox="0 0 24 24">
-<circle cx="12" cy="12" r="9"></circle>
-<circle cx="12" cy="12" opacity=".55" r="5.5"></circle>
-<path d="M12 12 L20 7"></path>
-<circle cx="12" cy="12" fill="currentColor" r="1.6" stroke="none"></circle>
+<a class="brand" href="#top"><svg aria-hidden="true" class="dot" fill="currentColor" viewbox="0 0 40 40">
+<path d="M2 8 18.7 13V35L2 29.5ZM38 8 21.3 13V35L38 29.5Z"></path>
+<path d="m6 3 12.7 6v2L6 7Zm28 0L21.3 9v2L34 7Z"></path>
+<path d="m27 7.5 6-2.8v18.4l-3-1.6-3 3.4Z" fill="var(--signal)" stroke="var(--panel)" stroke-width=".85"></path>
 </svg>
  Summa</a>
 <div class="links">
 <details class="nav-menu" open="">
-<summary data-i18n="nav.menu">菜单</summary>
+<summary><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<path d="M3 6h18M3 12h18M3 18h18"></path>
+</svg><span data-i18n="nav.menu">菜单</span></summary>
 <div class="menu-links">
-<a data-i18n="nav.opportunities" href="#opportunities">机会</a>
+<a data-i18n="nav.opportunities" href="#opportunities">项目</a>
 <a class="hide-sm" data-i18n="nav.how" href="#how">工作原理</a>
 <a class="hide-sm" data-i18n="nav.about" href="#about">关于</a>
 <a data-i18n="nav.sources" href="sources.html">来源</a>
@@ -143,62 +144,60 @@
 </div>
 </details>
 <a aria-label="Switch to English" class="toggle" href="../en/">EN</a>
-<button aria-label="Theme" class="toggle" id="theme-toggle" type="button">☾</button>
+<button aria-label="深色模式" aria-pressed="false" class="toggle" data-i18n-aria-label="nav.theme" id="theme-toggle" type="button">
+<svg aria-hidden="true" class="icon theme-moon" fill="none" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24"><path d="M21 14A9.5 9.5 0 0 1 10 3a9.5 9.5 0 1 0 11 11Z"></path></svg>
+<svg aria-hidden="true" class="icon theme-sun" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" viewbox="0 0 24 24"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"></path></svg>
+</button>
 </div>
 </div>
 </nav>
 <script defer="" src="../assets/js/navigation.js"></script>
 <header class="hero" id="top">
 <div class="wrap">
-<p class="kicker" data-i18n="hero.kicker">不限学科 · 免费开源</p>
-<h1 data-i18n="hero.title">寻找下一站科研训练</h1>
-<p class="subtitle" data-i18n="hero.subtitle">汇总官方学术来源的资助与低费用科研训练。申请前核对日期、费用和资格要求。</p>
+<div class="hero-copy">
+<h1 data-i18n="hero.title">全球科研暑校与短期项目</h1>
+<p class="subtitle" data-i18n="hero.subtitle">比较线下科研项目的资助、费用和申请条件。</p>
+<div class="scan-summary">
+<a href="sources.html"><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<circle cx="12" cy="12" r="9"></circle><ellipse cx="12" cy="12" rx="4" ry="9"></ellipse><path d="M3 12h18"></path>
+</svg> <strong>193</strong> <span data-i18n="stat.sources">可信来源</span></a>
+<span><span data-i18n="stat.scanned">来源最近扫描</span> <time>2026-12-21</time></span>
+<a class="coverage-link" href="#coverage-note"><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<circle cx="12" cy="12" r="9"></circle><path d="M12 7v6m0 4h.01"></path>
+</svg> 20 <span data-i18n="browse.failures">个来源连续访问失败</span></a>
+</div>
+</div>
 </div>
 </header>
 <main class="wrap">
-<p class="scan-summary"><a href="sources.html"><strong>193</strong> <span data-i18n="stat.sources">可信来源</span></a><span><span data-i18n="stat.scanned">来源最近扫描</span>: <time>2026-12-21</time></span></p>
-<p class="status warning">
-
-来源覆盖不完整：20 个来源已连续至少 5 次扫描失败。详情见“来源与覆盖”。
-</p>
-<section class="topic-guides anchor" id="topics">
-<div class="section-head">
-<h2 data-i18n="topics.home.title">按主题浏览科研暑校</h2>
-<p class="lead" data-i18n="topics.home.lead">按主题查看开放申请的项目，也可参考历届安排。</p>
-</div>
-<div class="topic-link-grid">
-<a class="topic-link-card" href="topics/ai-computing.html"><strong>人工智能与计算机暑校
-</strong><span>开放 2 · 历史 12 · 待核实 1
-</span></a><a class="topic-link-card" href="topics/data-analysis.html"><strong>数据分析与统计学暑校
-</strong><span>开放 1 · 历史 11
-</span></a><a class="topic-link-card" href="topics/social-sciences.html"><strong>社会科学研究暑校
-</strong><span>开放 0 · 历史 9
-</span></a><a class="topic-link-card" href="topics/linguistics-language.html"><strong>语言学与语言技术暑校
-</strong><span>开放 0 · 历史 3
-</span></a><a class="topic-link-card" href="topics/environment-earth.html"><strong>环境、地球与水科学暑校
-</strong><span>开放 2 · 历史 10 · 待核实 1
-</span></a><a class="topic-link-card" href="topics/life-sciences.html"><strong>生命科学研究暑校
-</strong><span>开放 1 · 历史 5
-</span></a>
-</div>
-</section>
+<div class="directory-bar">
 <nav aria-label="浏览项目" class="browse-switch" data-i18n-aria-label="browse.label">
-<a aria-current="true" data-i18n="browse.open" data-view="open" href="#opportunities">当前可申请</a>
-<a data-i18n="browse.library" data-view="library" href="#programme-library">历届项目库</a>
+<a aria-current="true" data-view="open" href="#opportunities"><span aria-hidden="true" class="short-label" data-i18n="browse.short.open">可申请</span><span class="full-label" data-i18n="browse.open">可申请</span> <span class="view-count">10</span></a>
+<a data-view="upcoming" href="#upcoming-calls"><span aria-hidden="true" class="short-label" data-i18n="browse.short.upcoming">即将开放</span><span class="full-label" data-i18n="browse.upcoming">即将开放</span> <span class="view-count">2</span></a>
+<a data-view="library" href="#programme-library"><span aria-hidden="true" class="short-label" data-i18n="browse.short.library">历届项目</span><span class="full-label" data-i18n="browse.library">历届项目</span> <span class="view-count">61</span></a>
+<a data-view="topics" href="#topics"><span aria-hidden="true" class="short-label" data-i18n="browse.short.topics">学科浏览</span><span class="full-label" data-i18n="browse.topics">学科浏览</span></a>
 </nav>
+<span class="refreshed"><span data-i18n="browse.refreshed">截止状态更新</span> <time>2026-12-22</time></span>
+</div>
 <section class="anchor" id="opportunities">
-<div class="opportunity-list-head"><h2 data-i18n="opportunities.title">开放申请的项目</h2><p>共 10 条 · 每页 15 条 · 截止状态刷新于 2026-12-22
+<div class="opportunity-list-head sr-only"><h2 data-i18n="opportunities.title">开放申请的项目</h2><p>共 10 条 · 每页 15 条 · 截止状态刷新于 2026-12-22
 </p></div>
 <div class="opportunity-browser">
 <aside aria-label="筛选项目" class="filter-sidebar" data-i18n-aria-label="filter.title">
 <div class="filter-sidebar-head">
-<h3 data-i18n="filter.title">筛选项目</h3>
-<button aria-controls="opportunity-filters" aria-expanded="false" class="filter-mobile-toggle" data-i18n="filter.toggle" id="filter-mobile-toggle" type="button">更多筛选</button>
+<h3><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<path d="M3 7h5m4 0h9m-18 10h10m4 0h4"></path><circle cx="10" cy="7" r="2.5"></circle><circle cx="15" cy="17" r="2.5"></circle>
+</svg><span data-i18n="filter.title">筛选项目</span></h3>
+<button aria-controls="opportunity-filters" aria-expanded="false" class="filter-mobile-toggle" id="filter-mobile-toggle" type="button"><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<path d="M3 7h5m4 0h9m-18 10h10m4 0h4"></path><circle cx="10" cy="7" r="2.5"></circle><circle cx="15" cy="17" r="2.5"></circle>
+</svg><span data-i18n="filter.toggle">更多筛选</span><span data-i18n="filter.collapse">收起筛选</span></button>
 </div>
 <section class="filters" id="opportunity-filters">
 <div class="filter-group">
 <label data-i18n="filter.search" for="filter-search">搜索</label>
-<input data-i18n-placeholder="filter.search.placeholder" id="filter-search" placeholder="标题、主办方、地点" type="search"/>
+<svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<circle cx="10" cy="10" r="7"></circle><path d="m15 15 6 6"></path>
+</svg><input data-i18n-placeholder="filter.search.placeholder" id="filter-search" placeholder="标题、主办方、地点" type="search"/>
 </div>
 <div class="filter-group">
 <label for="filter-kind">项目类型</label>
@@ -323,7 +322,9 @@
 <div class="opportunity-results">
 <section class="opportunity-tier">
 <div class="tier-head">
-<h2 data-i18n="tier.funded">资助精选</h2>
+<div class="tier-label"><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<path d="M6 3h12v18l-6-4-6 4Z" fill="currentColor" stroke="none"></path>
+</svg><h2 data-i18n="tier.funded">资助精选</h2></div>
 <p data-i18n="tier.funded.lead">项目为录取者提供资助，具体范围见各条目。</p>
 </div>
 <div class="table-wrap opportunity-table-wrap">
@@ -341,19 +342,30 @@
 <th data-i18n="table.actions">操作</th>
 </tr>
 </thead>
-<tbody><tr data-benefit="lodging" data-confidence="0.0" data-country="Japan" data-deadline="open" data-edition="edition:029f090aea9d2551" data-funding="funded" data-level="undergraduate|master|phd|postdoc" data-month="2027-01" data-new="true" data-programme-kind="research-school" data-region="East Asia" data-search="qualia structure summer school 2027 oist 主观体验结构暑期学校（qualia structure，2027） embodied cognitive science unit, okinawa institute of science and technology (oist) 冲绳科学技术大学院大学（oist）具身认知科学研究组 oist, okinawa, japan 日本冲绳 oist 校区 summer school neuroscience, psychology, philosophy, mathematics 神经科学、心理学、哲学、数学 applicants at all career stages, from high school students to senior faculty, may apply across disciplines. participants explore mathematical and philosophical approaches to consciousness in tutorials on qualia, information integration, phenomenology and sheaf theory. small teams then carry out a mentored research project. 首周通过感质结构、整合信息理论、现象学与层论等专题学习如何研究意识体验。次周自由组队，在教师指导下完成研究项目。 主办方 12 月 21 日更新说明，向各学科、各阶段申请人开放，包括高中生、本科生、研究生、博士后和教师。 " data-status="funded" data-topics="neuroscience|psychology|philosophy|mathematics">
-<td>1</td>
-<td><span class="card-status">提供资助</span><a href="opportunities/qualia-structure-summer-school-2027-bcc73d1b.html">OIST 主观体验结构暑期学校（Qualia Structure，2027）
-</a> <span class="badge-new" data-i18n="badge.new">新增</span></td>
-<td>冲绳科学技术大学院大学（OIST）具身认知科学研究组
+<tbody>
+<tr data-benefit="lodging" data-confidence="0.0" data-country="Japan" data-deadline="open" data-edition="edition:029f090aea9d2551" data-funding="funded" data-level="undergraduate|master|phd|postdoc" data-month="2027-01" data-new="true" data-programme-kind="research-school" data-region="East Asia" data-search="qualia structure summer school 2027 oist 主观体验结构暑期学校（qualia structure，2027） embodied cognitive science unit, okinawa institute of science and technology (oist) 冲绳科学技术大学院大学（oist）具身认知科学研究组 oist, okinawa, japan 日本冲绳 oist 校区 summer school neuroscience, psychology, philosophy, mathematics 神经科学、心理学、哲学、数学 applicants at all career stages, from high school students to senior faculty, may apply across disciplines. participants explore mathematical and philosophical approaches to consciousness in tutorials on qualia, information integration, phenomenology and sheaf theory. small teams then carry out a mentored research project. 首周通过感质结构、整合信息理论、现象学与层论等专题学习如何研究意识体验。次周自由组队，在教师指导下完成研究项目。 主办方 12 月 21 日更新说明，向各学科、各阶段申请人开放，包括高中生、本科生、研究生、博士后和教师。 " data-status="funded" data-topics="neuroscience|psychology|philosophy|mathematics">
+<td class="row-number">1</td>
+<td class="call-title">
+<a href="opportunities/qualia-structure-summer-school-2027-bcc73d1b.html">OIST 主观体验结构暑期学校（Qualia Structure，2027）
+</a> <span class="badge-new" data-i18n="badge.new">新增</span>
 </td>
-<td>日本冲绳 OIST 校区
+<td class="call-host">冲绳科学技术大学院大学（OIST）具身认知科学研究组
 </td>
-<td title="19 Sep – 1 Oct 2027">2027年9月19日–2027年10月1日 · 13天
-</td>
-<td title="the application period has been extended to January 14, 2027.">2027年1月14日
+<td class="call-place"><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.8"></circle>
+</svg><span>日本冲绳 OIST 校区
+</span></td>
+<td class="call-duration" title="19 Sep – 1 Oct 2027"><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M7 3v4m10-4v4M3 10h18"></path>
+</svg><div>2027年9月19日–2027年10月1日 · 13天
+</div></td>
+<td class="call-deadline" title="the application period has been extended to January 14, 2027.">
+<span class="deadline-label" data-i18n="table.deadline">截止日期</span>
+2027年1月14日
 <details class="cal">
-<summary data-i18n="calendar.add">添加到日历</summary>
+<summary><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M7 3v4m10-4v4M3 10h18m-9 3v5m-2.5-2.5h5"></path>
+</svg><span data-i18n="calendar.add">添加到日历</span></summary>
 <div class="cal-menu">
 <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Application+deadline%3A+Qualia+Structure+Summer+School+2027&amp;dates=20270114%2F20270115&amp;details=Apply+by+2027-01-14.+Source%3A+https%3A%2F%2Fqstr2027.qstr.workers.dev%2F" rel="noopener" target="_blank">Google Calendar</a>
 <a href="https://outlook.live.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&amp;rru=addevent&amp;subject=Application+deadline%3A+Qualia+Structure+Summer+School+2027&amp;startdt=2027-01-14&amp;enddt=2027-01-15&amp;allday=true&amp;body=Apply+by+2027-01-14.+Source%3A+https%3A%2F%2Fqstr2027.qstr.workers.dev%2F" rel="noopener" target="_blank">Outlook</a>
@@ -361,28 +373,45 @@
 </div>
 </details>
 </td>
-<td title="Accommodation at OIST will be provided. Travel funding is subject to availability.">提供 OIST 住宿。差旅资助视经费而定，随录取结果通知。官网未明确注册费。
+<td class="call-finance" title="Accommodation at OIST will be provided. Travel funding is subject to availability.">
+<span class="card-status">提供资助</span>
+<span>提供 OIST 住宿。差旅资助视经费而定，随录取结果通知。官网未明确注册费。
+</span>
 </td>
-<td>神经科学、心理学、哲学、数学
+<td class="call-topics">神经科学、心理学、哲学、数学
 </td>
 <td class="card-actions">
-<a class="button primary" data-i18n="action.details" href="opportunities/qualia-structure-summer-school-2027-bcc73d1b.html">查看详情</a>
-<a class="button tonal" data-i18n="action.official" href="https://docs.google.com/forms/d/e/1FAIpQLSckuDWH5LyZsktEWcuJMXUom059Fe4i25y0sdjYjaGfMunm9Q/viewform" rel="noopener" target="_blank">官方网站</a>
+<a class="button primary" href="opportunities/qualia-structure-summer-school-2027-bcc73d1b.html"><span data-i18n="action.details">查看详情</span><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<path d="M3 12h17m-6-6 6 6-6 6"></path>
+</svg></a>
+<a class="button tonal" href="https://docs.google.com/forms/d/e/1FAIpQLSckuDWH5LyZsktEWcuJMXUom059Fe4i25y0sdjYjaGfMunm9Q/viewform" rel="noopener" target="_blank"><span data-i18n="action.official">官方网站</span><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<path d="M14 4h6v6m0-6L10 14m0-9H4v15h15v-6"></path>
+</svg></a>
 </td>
 </tr>
 <tr data-benefit="lodging|travel|meals" data-confidence="0.35" data-country="Canada" data-deadline="open" data-edition="edition:679c254e979b78a3" data-funding="funded" data-level="undergraduate" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-region="supplementary" data-search="perimeter undergraduate summer school perimeter institute 本科生暑期学校 perimeter institute perimeter institute waterloo, ontario, canada 加拿大安大略省滑铁卢 summer school physics 物理学 applicants should plan to start graduate study in physics in 2028 or later and know classical and quantum mechanics before the school begins. perimeter institute's two-week undergraduate school covers modern theoretical physics through short courses, independent study and collaborative problem solving. perimeter institute 在加拿大滑铁卢举办为期两周的本科生暑期学校。参与者通过短课、自主学习和小组解题接触现代理论物理课题。 适合计划于 2028 年或以后开始攻读物理学研究生课程的本科生。开课前须具备经典力学和量子力学基础。 资助证据：差旅资助、住宿支持、餐食支持；截止日期显示仍开放；12天；可信来源第 1 层" data-status="funded" data-topics="physics">
-<td>2</td>
-<td><span class="card-status">提供资助</span><a href="opportunities/perimeter-undergraduate-summer-school-05e10293.html">Perimeter Institute 本科生暑期学校
-</a></td>
-<td>Perimeter Institute
+<td class="row-number">2</td>
+<td class="call-title">
+<a href="opportunities/perimeter-undergraduate-summer-school-05e10293.html">Perimeter Institute 本科生暑期学校
+</a>
 </td>
-<td>加拿大安大略省滑铁卢
+<td class="call-host">Perimeter Institute
 </td>
-<td title="Perimeter Institute will host a two-week undergraduate school from June 14-25, 2027 . Perimeter Institute will host a two-week undergraduate school from June 14-25, 2027 .">2027年6月14日–2027年6月25日 · 12天
-</td>
-<td title="ticle physics William Witczak-Krempa: untangling the structure of quantum entanglement in many-body systems Perimeter Circle - Alumni Listings Perimeter Circle - Stay Connected Perimeter Circle Awards Perimeter Circle Awards Academic Leadership Excellence Award Industry Trailblazer Award Pathfind...">2027年1月17日
+<td class="call-place"><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.8"></circle>
+</svg><span>加拿大安大略省滑铁卢
+</span></td>
+<td class="call-duration" title="Perimeter Institute will host a two-week undergraduate school from June 14-25, 2027 . Perimeter Institute will host a two-week undergraduate school from June 14-25, 2027 ."><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M7 3v4m10-4v4M3 10h18"></path>
+</svg><div>2027年6月14日–2027年6月25日 · 12天
+</div></td>
+<td class="call-deadline" title="ticle physics William Witczak-Krempa: untangling the structure of quantum entanglement in many-body systems Perimeter Circle - Alumni Listings Perimeter Circle - Stay Connected Perimeter Circle Awards Perimeter Circle Awards Academic Leadership Excellence Award Industry Trailblazer Award Pathfind...">
+<span class="deadline-label" data-i18n="table.deadline">截止日期</span>
+2027年1月17日
 <details class="cal">
-<summary data-i18n="calendar.add">添加到日历</summary>
+<summary><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M7 3v4m10-4v4M3 10h18m-9 3v5m-2.5-2.5h5"></path>
+</svg><span data-i18n="calendar.add">添加到日历</span></summary>
 <div class="cal-menu">
 <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Application+deadline%3A+Perimeter+Undergraduate+Summer+School&amp;dates=20270117%2F20270118&amp;details=Apply+by+2027-01-17.+Source%3A+https%3A%2F%2Fperimeterinstitute.ca%2Ftraining%2Fundergraduate-summer-programs%2Fundergraduate-summer-school" rel="noopener" target="_blank">Google Calendar</a>
 <a href="https://outlook.live.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&amp;rru=addevent&amp;subject=Application+deadline%3A+Perimeter+Undergraduate+Summer+School&amp;startdt=2027-01-17&amp;enddt=2027-01-18&amp;allday=true&amp;body=Apply+by+2027-01-17.+Source%3A+https%3A%2F%2Fperimeterinstitute.ca%2Ftraining%2Fundergraduate-summer-programs%2Fundergraduate-summer-school" rel="noopener" target="_blank">Outlook</a>
@@ -390,28 +419,45 @@
 </div>
 </details>
 </td>
-<td title="Travel support, accommodation, and food are provided for successful applicants.">差旅资助、住宿支持、餐食支持 · 金额未说明
+<td class="call-finance" title="Travel support, accommodation, and food are provided for successful applicants.">
+<span class="card-status">提供资助</span>
+<span>差旅资助、住宿支持、餐食支持 · 金额未说明
+</span>
 </td>
-<td>物理学
+<td class="call-topics">物理学
 </td>
 <td class="card-actions">
-<a class="button primary" data-i18n="action.details" href="opportunities/perimeter-undergraduate-summer-school-05e10293.html">查看详情</a>
-<a class="button tonal" data-i18n="action.official" href="https://academicjobsonline.org/ajo/jobs/33186" rel="noopener" target="_blank">官方网站</a>
+<a class="button primary" href="opportunities/perimeter-undergraduate-summer-school-05e10293.html"><span data-i18n="action.details">查看详情</span><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<path d="M3 12h17m-6-6 6 6-6 6"></path>
+</svg></a>
+<a class="button tonal" href="https://academicjobsonline.org/ajo/jobs/33186" rel="noopener" target="_blank"><span data-i18n="action.official">官方网站</span><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<path d="M14 4h6v6m0-6L10 14m0-9H4v15h15v-6"></path>
+</svg></a>
 </td>
 </tr>
 <tr data-benefit="salary" data-confidence="0.65" data-country="Germany" data-deadline="open" data-edition="hzdr-summer-student:2027" data-funding="funded" data-level="" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-region="priority" data-search="hzdr summer student program 2027 hzdr 2027年暑期学生项目 helmholtz-zentrum dresden-rossendorf (hzdr) helmholtz-zentrum dresden-rossendorf (hzdr) dresden, germany 德国德累斯顿 summer_research_programme natural sciences, life sciences, medicine, engineering 自然科学、生命科学、医学、工程学 the program is open to upper-level students from around the world who are enrolled to study natural sciences, life sciences, medicine, engineering, or related fields. work on a supervised research project for eight weeks between july and september. hzdr researchers guide the project, with additional lectures and laboratory visits. 在 7 至 9 月间参与为期八周的暑期研究。研究人员为学员安排课题并全程指导，另有专题讲座和实验室参观，方便了解其他研究团队的工作。 该项目面向全球高年级学生，须已注册攻读自然科学、生命科学、医学、工程或相关领域。 资助证据：薪资；截止日期显示仍开放；56天；优先区域" data-status="funded" data-topics="natural sciences|life sciences|medicine|engineering">
-<td>3</td>
-<td><span class="card-status">提供资助</span><a href="opportunities/hzdr-summer-student-2027-b4415bbd.html">HZDR 2027年暑期学生项目
-</a></td>
-<td>Helmholtz-Zentrum Dresden-Rossendorf (HZDR)
+<td class="row-number">3</td>
+<td class="call-title">
+<a href="opportunities/hzdr-summer-student-2027-b4415bbd.html">HZDR 2027年暑期学生项目
+</a>
 </td>
-<td>德国德累斯顿
+<td class="call-host">Helmholtz-Zentrum Dresden-Rossendorf (HZDR)
 </td>
-<td title="Every summer, for eight weeks between July and September, the HZDR welcomes international students to join our research teams.">56天
-</td>
-<td title="application period starts 2 November 2026 and ends on 24 January 2027">2027年1月24日
+<td class="call-place"><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.8"></circle>
+</svg><span>德国德累斯顿
+</span></td>
+<td class="call-duration" title="Every summer, for eight weeks between July and September, the HZDR welcomes international students to join our research teams."><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M7 3v4m10-4v4M3 10h18"></path>
+</svg><div>56天
+</div></td>
+<td class="call-deadline" title="application period starts 2 November 2026 and ends on 24 January 2027">
+<span class="deadline-label" data-i18n="table.deadline">截止日期</span>
+2027年1月24日
 <details class="cal">
-<summary data-i18n="calendar.add">添加到日历</summary>
+<summary><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M7 3v4m10-4v4M3 10h18m-9 3v5m-2.5-2.5h5"></path>
+</svg><span data-i18n="calendar.add">添加到日历</span></summary>
 <div class="cal-menu">
 <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Application+deadline%3A+HZDR+Summer+Student+Program+2027&amp;dates=20270124%2F20270125&amp;details=Apply+by+2027-01-24.+Source%3A+https%3A%2F%2Fwww.hzdr.de%2Fdb%2FCms%3FpNid%3D2519" rel="noopener" target="_blank">Google Calendar</a>
 <a href="https://outlook.live.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&amp;rru=addevent&amp;subject=Application+deadline%3A+HZDR+Summer+Student+Program+2027&amp;startdt=2027-01-24&amp;enddt=2027-01-25&amp;allday=true&amp;body=Apply+by+2027-01-24.+Source%3A+https%3A%2F%2Fwww.hzdr.de%2Fdb%2FCms%3FpNid%3D2519" rel="noopener" target="_blank">Outlook</a>
@@ -419,28 +465,45 @@
 </div>
 </details>
 </td>
-<td title="A monthly salary, which is enough to cover your daily expenses in Dresden">每月发放薪资以补贴在德累斯顿的日常开支，金额未公布。
+<td class="call-finance" title="A monthly salary, which is enough to cover your daily expenses in Dresden">
+<span class="card-status">提供资助</span>
+<span>每月发放薪资以补贴在德累斯顿的日常开支，金额未公布。
+</span>
 </td>
-<td>自然科学、生命科学、医学、工程学
+<td class="call-topics">自然科学、生命科学、医学、工程学
 </td>
 <td class="card-actions">
-<a class="button primary" data-i18n="action.details" href="opportunities/hzdr-summer-student-2027-b4415bbd.html">查看详情</a>
-<a class="button tonal" data-i18n="action.official" href="https://www.hzdr.de/db/Cms?pNid=2914" rel="noopener" target="_blank">官方网站</a>
+<a class="button primary" href="opportunities/hzdr-summer-student-2027-b4415bbd.html"><span data-i18n="action.details">查看详情</span><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<path d="M3 12h17m-6-6 6 6-6 6"></path>
+</svg></a>
+<a class="button tonal" href="https://www.hzdr.de/db/Cms?pNid=2914" rel="noopener" target="_blank"><span data-i18n="action.official">官方网站</span><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<path d="M14 4h6v6m0-6L10 14m0-9H4v15h15v-6"></path>
+</svg></a>
 </td>
 </tr>
 <tr data-benefit="salary|lodging|travel" data-confidence="0.5" data-country="Germany" data-deadline="open" data-edition="edition:1ab0dbd29254c88d" data-funding="funded" data-level="undergraduate|master" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-region="priority" data-search="summer student programme 2027 desy 2027 年暑期学生研究项目 desy summer student desy summer student desy sites in hamburg and zeuthen, germany 德国汉堡或措伊滕（zeuthen） summer_research_programme physics, particle physics, data analysis, scientific computing 物理学、粒子物理、数据分析、科学计算 by summer 2027, applicants should have completed three years in physics, related natural sciences or computing. enrolment throughout the programme and full attendance are required. applicants who already hold a master’s degree by that summer are ineligible. join a research group in hamburg or zeuthen for hands-on work with detectors, data analysis, theory or scientific computing. the programme includes lectures and laboratory visits. 在汉堡或措伊滕加入 desy 课题组，参与探测器实验、物理数据分析、理论研究或科学计算。项目涵盖光子科学、加速器、粒子与天体粒子物理，并安排讲座和实验设施参观。 面向截至 2027 年夏季已完成至少三年全日制学习的物理、相关自然科学或计算专业学生，主要为本科高年级和在读硕士。须全程保持在校注册并参加完整项目，届时已取得硕士学位者不符合要求。院校限制见官方资格说明。 资助证据：薪资、住宿资助、差旅资助；截止日期显示仍开放；52天；优先区域" data-status="funded" data-topics="physics|particle physics|data analysis|scientific computing">
-<td>4</td>
-<td><span class="card-status">提供资助</span><a href="opportunities/summer-student-programme-2027-b23e7976.html">DESY 2027 年暑期学生研究项目
-</a></td>
-<td>DESY Summer Student
+<td class="row-number">4</td>
+<td class="call-title">
+<a href="opportunities/summer-student-programme-2027-b23e7976.html">DESY 2027 年暑期学生研究项目
+</a>
 </td>
-<td>德国汉堡或措伊滕（Zeuthen）
+<td class="call-host">DESY Summer Student
 </td>
-<td title="Programme period: 20 July – 9 September 2027 The programme takes place at the DESY sites in Hamburg and Zeuthen. Programme period: 20 July – 9 September 2027 The programme takes place at the DESY sites in Hamburg and Zeuthen.">2027年7月20日–2027年9月9日 · 52天
-</td>
-<td title="Application deadline: 31 January 2027">2027年1月31日
+<td class="call-place"><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.8"></circle>
+</svg><span>德国汉堡或措伊滕（Zeuthen）
+</span></td>
+<td class="call-duration" title="Programme period: 20 July – 9 September 2027 The programme takes place at the DESY sites in Hamburg and Zeuthen. Programme period: 20 July – 9 September 2027 The programme takes place at the DESY sites in Hamburg and Zeuthen."><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M7 3v4m10-4v4M3 10h18"></path>
+</svg><div>2027年7月20日–2027年9月9日 · 52天
+</div></td>
+<td class="call-deadline" title="Application deadline: 31 January 2027">
+<span class="deadline-label" data-i18n="table.deadline">截止日期</span>
+2027年1月31日
 <details class="cal">
-<summary data-i18n="calendar.add">添加到日历</summary>
+<summary><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M7 3v4m10-4v4M3 10h18m-9 3v5m-2.5-2.5h5"></path>
+</svg><span data-i18n="calendar.add">添加到日历</span></summary>
 <div class="cal-menu">
 <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Application+deadline%3A+Summer+Student+Programme+2027&amp;dates=20270131%2F20270201&amp;details=Apply+by+2027-01-31.+Source%3A+https%3A%2F%2Fsummerstudents.desy.de%2F" rel="noopener" target="_blank">Google Calendar</a>
 <a href="https://outlook.live.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&amp;rru=addevent&amp;subject=Application+deadline%3A+Summer+Student+Programme+2027&amp;startdt=2027-01-31&amp;enddt=2027-02-01&amp;allday=true&amp;body=Apply+by+2027-01-31.+Source%3A+https%3A%2F%2Fsummerstudents.desy.de%2F" rel="noopener" target="_blank">Outlook</a>
@@ -448,28 +511,45 @@
 </div>
 </details>
 </td>
-<td title="DESY Hostel accommodation provided free-of-cost. Salary of 28,50 Euro per day and at least partial reimbursement of travel costs">日薪 €28.50，免费住宿，差旅至少部分报销
+<td class="call-finance" title="DESY Hostel accommodation provided free-of-cost. Salary of 28,50 Euro per day and at least partial reimbursement of travel costs">
+<span class="card-status">提供资助</span>
+<span>日薪 €28.50，免费住宿，差旅至少部分报销
+</span>
 </td>
-<td>物理学、粒子物理、数据分析、科学计算
+<td class="call-topics">物理学、粒子物理、数据分析、科学计算
 </td>
 <td class="card-actions">
-<a class="button primary" data-i18n="action.details" href="opportunities/summer-student-programme-2027-b23e7976.html">查看详情</a>
-<a class="button tonal" data-i18n="action.official" href="https://summerstudents.desy.de/application/" rel="noopener" target="_blank">官方网站</a>
+<a class="button primary" href="opportunities/summer-student-programme-2027-b23e7976.html"><span data-i18n="action.details">查看详情</span><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<path d="M3 12h17m-6-6 6 6-6 6"></path>
+</svg></a>
+<a class="button tonal" href="https://summerstudents.desy.de/application/" rel="noopener" target="_blank"><span data-i18n="action.official">官方网站</span><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<path d="M14 4h6v6m0-6L10 14m0-9H4v15h15v-6"></path>
+</svg></a>
 </td>
 </tr>
 <tr data-benefit="salary|travel" data-confidence="0.0" data-country="United States" data-deadline="open" data-edition="edition:4421b316169f314e" data-funding="funded" data-level="master|phd" data-month="2027-02" data-new="true" data-programme-kind="summer-research" data-region="North America" data-search="geophysical fluid dynamics summer program fellowships 2027 whoi 地球物理流体力学暑期研究项目（2027） woods hole oceanographic institution (whoi) 伍兹霍尔海洋研究所（whoi） woods hole, massachusetts, usa 美国马萨诸塞州伍兹霍尔 summer_research_programme geophysical fluid dynamics, oceanography, applied mathematics 地球物理流体力学、海洋学、应用数学 graduate students worldwide studying rotating, stratified fluids. fellows must attend all eight weeks at 40 hours per week. the 2027 lectures explore particle transport in environmental flows. fellows choose a supervised research project, work with experiments, simulations or mathematical models, then present their results and write a report. 本届围绕环境流动中的流体与颗粒相互作用及输运展开。学员在首周讲座后选择课题，在导师指导下进行实验、数值模拟或数学建模，最后汇报成果并提交研究报告。 面向全球对旋转分层流体非线性动力学感兴趣的研究生。入选者须参加全部八周研究，每周投入 40 小时。 " data-status="funded" data-topics="geophysical fluid dynamics|oceanography|applied mathematics">
-<td>5</td>
-<td><span class="card-status">提供资助</span><a href="opportunities/geophysical-fluid-dynamics-summer-program-fellowships-2027-68abe52f.html">WHOI 地球物理流体力学暑期研究项目（2027）
-</a> <span class="badge-new" data-i18n="badge.new">新增</span></td>
-<td>伍兹霍尔海洋研究所（WHOI）
+<td class="row-number">5</td>
+<td class="call-title">
+<a href="opportunities/geophysical-fluid-dynamics-summer-program-fellowships-2027-68abe52f.html">WHOI 地球物理流体力学暑期研究项目（2027）
+</a> <span class="badge-new" data-i18n="badge.new">新增</span>
 </td>
-<td>美国马萨诸塞州伍兹霍尔
+<td class="call-host">伍兹霍尔海洋研究所（WHOI）
 </td>
-<td title="June 21 to August 13, 2027">2027年6月21日–2027年8月13日 · 54天
-</td>
-<td title="Completed applications will be accepted until February 5, 11:59PM ET.">2027年2月5日
+<td class="call-place"><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.8"></circle>
+</svg><span>美国马萨诸塞州伍兹霍尔
+</span></td>
+<td class="call-duration" title="June 21 to August 13, 2027"><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M7 3v4m10-4v4M3 10h18"></path>
+</svg><div>2027年6月21日–2027年8月13日 · 54天
+</div></td>
+<td class="call-deadline" title="Completed applications will be accepted until February 5, 11:59PM ET.">
+<span class="deadline-label" data-i18n="table.deadline">截止日期</span>
+2027年2月5日
 <details class="cal">
-<summary data-i18n="calendar.add">添加到日历</summary>
+<summary><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M7 3v4m10-4v4M3 10h18m-9 3v5m-2.5-2.5h5"></path>
+</svg><span data-i18n="calendar.add">添加到日历</span></summary>
 <div class="cal-menu">
 <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Application+deadline%3A+Geophysical+Fluid+Dynamics+Summer+Program+Fellowships+2027&amp;dates=20270205%2F20270206&amp;details=Apply+by+2027-02-05.+Source%3A+https%3A%2F%2Fgfd.whoi.edu%2Fgfd-fellowships%2F" rel="noopener" target="_blank">Google Calendar</a>
 <a href="https://outlook.live.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&amp;rru=addevent&amp;subject=Application+deadline%3A+Geophysical+Fluid+Dynamics+Summer+Program+Fellowships+2027&amp;startdt=2027-02-05&amp;enddt=2027-02-06&amp;allday=true&amp;body=Apply+by+2027-02-05.+Source%3A+https%3A%2F%2Fgfd.whoi.edu%2Fgfd-fellowships%2F" rel="noopener" target="_blank">Outlook</a>
@@ -477,28 +557,45 @@
 </div>
 </details>
 </td>
-<td title="receive stipends of $9,500 and an allowance for travel expenses within the United States.">每位入选者获 9,500 美元津贴和美国境内差旅补助。官网未承诺国际机票报销。
+<td class="call-finance" title="receive stipends of $9,500 and an allowance for travel expenses within the United States.">
+<span class="card-status">提供资助</span>
+<span>每位入选者获 9,500 美元津贴和美国境内差旅补助。官网未承诺国际机票报销。
+</span>
 </td>
-<td>地球物理流体力学、海洋学、应用数学
+<td class="call-topics">地球物理流体力学、海洋学、应用数学
 </td>
 <td class="card-actions">
-<a class="button primary" data-i18n="action.details" href="opportunities/geophysical-fluid-dynamics-summer-program-fellowships-2027-68abe52f.html">查看详情</a>
-<a class="button tonal" data-i18n="action.official" href="https://apply.whoi.edu/apply/?sr=9d5b8c4c-32e5-4e4c-8fba-f4af832f8edf" rel="noopener" target="_blank">官方网站</a>
+<a class="button primary" href="opportunities/geophysical-fluid-dynamics-summer-program-fellowships-2027-68abe52f.html"><span data-i18n="action.details">查看详情</span><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<path d="M3 12h17m-6-6 6 6-6 6"></path>
+</svg></a>
+<a class="button tonal" href="https://apply.whoi.edu/apply/?sr=9d5b8c4c-32e5-4e4c-8fba-f4af832f8edf" rel="noopener" target="_blank"><span data-i18n="action.official">官方网站</span><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<path d="M14 4h6v6m0-6L10 14m0-9H4v15h15v-6"></path>
+</svg></a>
 </td>
 </tr>
 <tr data-benefit="lodging|meals" data-confidence="0.0" data-country="United States" data-deadline="open" data-edition="edition:55dc721962d38bf5" data-funding="funded" data-level="phd" data-month="2027-02" data-new="true" data-programme-kind="research-school" data-region="North America" data-search="iaifi summer school 2027 iaifi 人工智能与基础物理暑期学校（2027） institute for artificial intelligence and fundamental interactions (iaifi)  boston and cambridge, massachusetts, usa 美国马萨诸塞州波士顿及剑桥 summer school artificial intelligence, physics, machine learning 人工智能、物理学、机器学习 phd students and early-career researchers whose work connects physics and ai. participants connect physics principles with ai methods through lectures, programming tutorials and a team hackathon. the subsequent iaifi workshop is a separate event. 课程从物理原理出发介绍人工智能研究方法，配合编程实践和团队编程挑战。随后举办的 iaifi 研讨会为独立活动，需另行安排。 面向从事物理学与人工智能交叉研究的博士生和早期职业研究人员。 " data-status="funded" data-topics="artificial intelligence|physics|machine learning">
-<td>6</td>
-<td><span class="card-status">提供资助</span><a href="opportunities/iaifi-summer-school-2027-d1c81cdd.html">IAIFI 人工智能与基础物理暑期学校（2027）
-</a> <span class="badge-new" data-i18n="badge.new">新增</span></td>
-<td>Institute for Artificial Intelligence and Fundamental Interactions (IAIFI)
+<td class="row-number">6</td>
+<td class="call-title">
+<a href="opportunities/iaifi-summer-school-2027-d1c81cdd.html">IAIFI 人工智能与基础物理暑期学校（2027）
+</a> <span class="badge-new" data-i18n="badge.new">新增</span>
 </td>
-<td>美国马萨诸塞州波士顿及剑桥
+<td class="call-host">Institute for Artificial Intelligence and Fundamental Interactions (IAIFI)
 </td>
-<td title="August 2–6, 2027">2027年8月2日–2027年8月6日 · 5天
-</td>
-<td title="Apply by February 8, 2027">2027年2月8日
+<td class="call-place"><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.8"></circle>
+</svg><span>美国马萨诸塞州波士顿及剑桥
+</span></td>
+<td class="call-duration" title="August 2–6, 2027"><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M7 3v4m10-4v4M3 10h18"></path>
+</svg><div>2027年8月2日–2027年8月6日 · 5天
+</div></td>
+<td class="call-deadline" title="Apply by February 8, 2027">
+<span class="deadline-label" data-i18n="table.deadline">截止日期</span>
+2027年2月8日
 <details class="cal">
-<summary data-i18n="calendar.add">添加到日历</summary>
+<summary><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M7 3v4m10-4v4M3 10h18m-9 3v5m-2.5-2.5h5"></path>
+</svg><span data-i18n="calendar.add">添加到日历</span></summary>
 <div class="cal-menu">
 <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Application+deadline%3A+IAIFI+Summer+School+2027&amp;dates=20270208%2F20270209&amp;details=Apply+by+2027-02-08.+Source%3A+https%3A%2F%2Fiaifi.org%2Fphd-summer-school" rel="noopener" target="_blank">Google Calendar</a>
 <a href="https://outlook.live.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&amp;rru=addevent&amp;subject=Application+deadline%3A+IAIFI+Summer+School+2027&amp;startdt=2027-02-08&amp;enddt=2027-02-09&amp;allday=true&amp;body=Apply+by+2027-02-08.+Source%3A+https%3A%2F%2Fiaifi.org%2Fphd-summer-school" rel="noopener" target="_blank">Outlook</a>
@@ -506,13 +603,20 @@
 </div>
 </details>
 </td>
-<td title="Costs of dorm accommodations will be reimbursed by IAIFI, contingent upon attendance.">免注册费，出席后可报销暑校期间宿舍费。每天提供午餐，另有至少一顿晚餐。差旅自理。
+<td class="call-finance" title="Costs of dorm accommodations will be reimbursed by IAIFI, contingent upon attendance.">
+<span class="card-status">提供资助</span>
+<span>免注册费，出席后可报销暑校期间宿舍费。每天提供午餐，另有至少一顿晚餐。差旅自理。
+</span>
 </td>
-<td>人工智能、物理学、机器学习
+<td class="call-topics">人工智能、物理学、机器学习
 </td>
 <td class="card-actions">
-<a class="button primary" data-i18n="action.details" href="opportunities/iaifi-summer-school-2027-d1c81cdd.html">查看详情</a>
-<a class="button tonal" data-i18n="action.official" href="https://app.smartsheet.com/b/form/01a2424bc24c71c5b55ab1d79fc6fe3c" rel="noopener" target="_blank">官方网站</a>
+<a class="button primary" href="opportunities/iaifi-summer-school-2027-d1c81cdd.html"><span data-i18n="action.details">查看详情</span><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<path d="M3 12h17m-6-6 6 6-6 6"></path>
+</svg></a>
+<a class="button tonal" href="https://app.smartsheet.com/b/form/01a2424bc24c71c5b55ab1d79fc6fe3c" rel="noopener" target="_blank"><span data-i18n="action.official">官方网站</span><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<path d="M14 4h6v6m0-6L10 14m0-9H4v15h15v-6"></path>
+</svg></a>
 </td>
 </tr>
 </tbody>
@@ -521,7 +625,9 @@
 </section>
 <section class="opportunity-tier">
 <div class="tier-head">
-<h2 data-i18n="tier.competitive">竞争性资助</h2>
+<div class="tier-label"><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<path d="M6 3h12v18l-6-4-6 4Z" fill="currentColor" stroke="none"></path>
+</svg><h2 data-i18n="tier.competitive">竞争性资助</h2></div>
 <p data-i18n="tier.competitive.lead">资助需另行竞争或满足额外资格条件。</p>
 </div>
 <div class="table-wrap opportunity-table-wrap">
@@ -538,18 +644,29 @@
 <th data-i18n="table.actions">操作</th>
 </tr>
 </thead>
-<tbody><tr data-benefit="waiver" data-confidence="1.0" data-country="Spain" data-deadline="open" data-edition="edition:06beedd159e4717c" data-funding="competitive" data-level="phd|postdoc" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-region="priority" data-search="physical virology: from form to function 物理病毒学：从形态到功能 febs advanced courses febs advanced courses sant feliu de guíxols, spain 西班牙圣费柳-德吉绍尔斯 advanced course virology, biophysics, structural biology, imaging 病毒学、生物物理学、结构生物学、成像技术 primarily for phd students and postdoctoral researchers. febs registration support for early-career scientists is limited and subject to selection. this residential course explores how physical structure influences viral function. participants discuss research across virology, biophysics, imaging, structural biology and computation. 课程围绕病毒的形态与功能展开，结合生物物理、结构生物学、成像和计算分析开展跨学科讨论。参加者需提交研究摘要，可与同领域青年研究人员及资深科学家交流。 主要面向博士生和博士后。febs 注册费资助面向符合条件的青年科研人员，名额有限，须另行评选。 截止日期显示仍开放；6天；优先区域；可信来源第 1 层" data-status="competitive" data-topics="virology|biophysics|structural biology|imaging">
-<td><span class="card-status">竞争性资助</span><a href="opportunities/physical-virology-from-form-to-function-ff0387c1.html">物理病毒学：从形态到功能
-</a></td>
-<td>FEBS Advanced Courses
+<tbody>
+<tr data-benefit="waiver" data-confidence="1.0" data-country="Spain" data-deadline="open" data-edition="edition:06beedd159e4717c" data-funding="competitive" data-level="phd|postdoc" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-region="priority" data-search="physical virology: from form to function 物理病毒学：从形态到功能 febs advanced courses febs advanced courses sant feliu de guíxols, spain 西班牙圣费柳-德吉绍尔斯 advanced course virology, biophysics, structural biology, imaging 病毒学、生物物理学、结构生物学、成像技术 primarily for phd students and postdoctoral researchers. febs registration support for early-career scientists is limited and subject to selection. this residential course explores how physical structure influences viral function. participants discuss research across virology, biophysics, imaging, structural biology and computation. 课程围绕病毒的形态与功能展开，结合生物物理、结构生物学、成像和计算分析开展跨学科讨论。参加者需提交研究摘要，可与同领域青年研究人员及资深科学家交流。 主要面向博士生和博士后。febs 注册费资助面向符合条件的青年科研人员，名额有限，须另行评选。 截止日期显示仍开放；6天；优先区域；可信来源第 1 层" data-status="competitive" data-topics="virology|biophysics|structural biology|imaging">
+<td class="call-title">
+<a href="opportunities/physical-virology-from-form-to-function-ff0387c1.html">物理病毒学：从形态到功能
+</a>
 </td>
-<td>西班牙圣费柳-德吉绍尔斯
+<td class="call-host">FEBS Advanced Courses
 </td>
-<td title="13 – 18 June 2027">2027年6月13日–2027年6月18日 · 6天
-</td>
-<td title="Registration Deadline 15 February 2027 (other dates listed: 2027-04-01)">2027年2月15日
+<td class="call-place"><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.8"></circle>
+</svg><span>西班牙圣费柳-德吉绍尔斯
+</span></td>
+<td class="call-duration" title="13 – 18 June 2027"><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M7 3v4m10-4v4M3 10h18"></path>
+</svg><div>2027年6月13日–2027年6月18日 · 6天
+</div></td>
+<td class="call-deadline" title="Registration Deadline 15 February 2027 (other dates listed: 2027-04-01)">
+<span class="deadline-label" data-i18n="table.deadline">截止日期</span>
+2027年2月15日
 <details class="cal">
-<summary data-i18n="calendar.add">添加到日历</summary>
+<summary><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M7 3v4m10-4v4M3 10h18m-9 3v5m-2.5-2.5h5"></path>
+</svg><span data-i18n="calendar.add">添加到日历</span></summary>
 <div class="cal-menu">
 <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Application+deadline%3A+Physical+virology%3A+from+form+to+function&amp;dates=20270215%2F20270216&amp;details=Apply+by+2027-02-15.+Source%3A+https%3A%2F%2Fmeetings.embo.org%2Fevent%2F27-physical-virology" rel="noopener" target="_blank">Google Calendar</a>
 <a href="https://outlook.live.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&amp;rru=addevent&amp;subject=Application+deadline%3A+Physical+virology%3A+from+form+to+function&amp;startdt=2027-02-15&amp;enddt=2027-02-16&amp;allday=true&amp;body=Apply+by+2027-02-15.+Source%3A+https%3A%2F%2Fmeetings.embo.org%2Fevent%2F27-physical-virology" rel="noopener" target="_blank">Outlook</a>
@@ -557,13 +674,20 @@
 </div>
 </details>
 </td>
-<td title="A limited number of FEBS Registration Grants are available to support the participation of early-career scientists in this course.">学生及博士后 €850，其他学术人员 €1,400，企业人员 €1,800。可竞争最高 €800 的注册费补助
+<td class="call-finance" title="A limited number of FEBS Registration Grants are available to support the participation of early-career scientists in this course.">
+<span class="card-status">竞争性资助</span>
+<span>学生及博士后 €850，其他学术人员 €1,400，企业人员 €1,800。可竞争最高 €800 的注册费补助
+</span>
 </td>
-<td>病毒学、生物物理学、结构生物学、成像技术
+<td class="call-topics">病毒学、生物物理学、结构生物学、成像技术
 </td>
 <td class="card-actions">
-<a class="button primary" data-i18n="action.details" href="opportunities/physical-virology-from-form-to-function-ff0387c1.html">查看详情</a>
-<a class="button tonal" data-i18n="action.official" href="https://meetings.embo.org/event/27-physical-virology" rel="noopener" target="_blank">官方网站</a>
+<a class="button primary" href="opportunities/physical-virology-from-form-to-function-ff0387c1.html"><span data-i18n="action.details">查看详情</span><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<path d="M3 12h17m-6-6 6 6-6 6"></path>
+</svg></a>
+<a class="button tonal" href="https://meetings.embo.org/event/27-physical-virology" rel="noopener" target="_blank"><span data-i18n="action.official">官方网站</span><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<path d="M14 4h6v6m0-6L10 14m0-9H4v15h15v-6"></path>
+</svg></a>
 </td>
 </tr>
 </tbody>
@@ -572,7 +696,9 @@
 </section>
 <section class="opportunity-tier">
 <div class="tier-head">
-<h2 data-i18n="tier.qualified">低费用与免费项目</h2>
+<div class="tier-label"><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<path d="M6 3h12v18l-6-4-6 4Z" fill="currentColor" stroke="none"></path>
+</svg><h2 data-i18n="tier.qualified">低费用与免费项目</h2></div>
 </div>
 <div class="table-wrap opportunity-table-wrap">
 <table class="opportunity-table qualified-table">
@@ -589,19 +715,30 @@
 <th data-i18n="table.actions">操作</th>
 </tr>
 </thead>
-<tbody><tr data-benefit="" data-confidence="1.0" data-country="Vietnam" data-deadline="open" data-edition="viasm-iamp-probability-mathematical-physics:2027" data-funding="low-fee" data-level="" data-month="2027-07" data-new="false" data-programme-kind="research-school" data-region="priority" data-search="viasm-iamp summer school 2027 on probability and mathematical physics viasm-iamp 2027年概率与数学物理暑期学校 international research laboratory france-vietnam in mathematics and its applications, university of tours; vietnam institute for advanced study in mathematics (viasm) 法国图尔大学法越数学及其应用国际研究实验室；越南数学高等研究院（viasm） viasm, hanoi, vietnam 越南河内，越南数学高等研究院（viasm） summer school probability, mathematical physics, statistical physics, mathematics 概率论、数学物理、统计物理、数学 general registration eligibility restrictions are not explicitly stated on the official page. the programme covers probability and mathematical physics and includes contributed talks by young participants. the goal of the summer school is to introduce selected topics from current research in probability and mathematical physics. in addition, the programme will include 10 contributed talks by young participants. 暑校介绍概率与数学物理领域当前研究的若干专题，并安排 10 场由青年参与者贡献的报告。 官网未明确列出一般注册者的资格限制。课程内容涵盖概率与数学物理，并安排青年参与者贡献的报告。 低费用：约 eur 0；截止日期显示仍开放；6天；优先区域" data-status="qualified" data-topics="probability|mathematical physics|statistical physics|mathematics">
-<td>1</td>
-<td><span class="card-status">免费注册</span><a href="opportunities/viasm-iamp-probability-mathematical-physics-2027-841b79c0.html">VIASM-IAMP 2027年概率与数学物理暑期学校
-</a></td>
-<td>法国图尔大学法越数学及其应用国际研究实验室；越南数学高等研究院（VIASM）
+<tbody>
+<tr data-benefit="" data-confidence="1.0" data-country="Vietnam" data-deadline="open" data-edition="viasm-iamp-probability-mathematical-physics:2027" data-funding="low-fee" data-level="" data-month="2027-07" data-new="false" data-programme-kind="research-school" data-region="priority" data-search="viasm-iamp summer school 2027 on probability and mathematical physics viasm-iamp 2027年概率与数学物理暑期学校 international research laboratory france-vietnam in mathematics and its applications, university of tours; vietnam institute for advanced study in mathematics (viasm) 法国图尔大学法越数学及其应用国际研究实验室；越南数学高等研究院（viasm） viasm, hanoi, vietnam 越南河内，越南数学高等研究院（viasm） summer school probability, mathematical physics, statistical physics, mathematics 概率论、数学物理、统计物理、数学 general registration eligibility restrictions are not explicitly stated on the official page. the programme covers probability and mathematical physics and includes contributed talks by young participants. the goal of the summer school is to introduce selected topics from current research in probability and mathematical physics. in addition, the programme will include 10 contributed talks by young participants. 暑校介绍概率与数学物理领域当前研究的若干专题，并安排 10 场由青年参与者贡献的报告。 官网未明确列出一般注册者的资格限制。课程内容涵盖概率与数学物理，并安排青年参与者贡献的报告。 低费用：约 eur 0；截止日期显示仍开放；6天；优先区域" data-status="qualified" data-topics="probability|mathematical physics|statistical physics|mathematics">
+<td class="row-number">1</td>
+<td class="call-title">
+<a href="opportunities/viasm-iamp-probability-mathematical-physics-2027-841b79c0.html">VIASM-IAMP 2027年概率与数学物理暑期学校
+</a>
 </td>
-<td>越南河内，越南数学高等研究院（VIASM）
+<td class="call-host">法国图尔大学法越数学及其应用国际研究实验室；越南数学高等研究院（VIASM）
 </td>
-<td title="The school itself will be held from July 23 to July 28, 2027.">2027年7月23日–2027年7月28日 · 6天
-</td>
-<td title="Deadline for general registration: July 01, 2027">2027年7月1日
+<td class="call-place"><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.8"></circle>
+</svg><span>越南河内，越南数学高等研究院（VIASM）
+</span></td>
+<td class="call-duration" title="The school itself will be held from July 23 to July 28, 2027."><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M7 3v4m10-4v4M3 10h18"></path>
+</svg><div>2027年7月23日–2027年7月28日 · 6天
+</div></td>
+<td class="call-deadline" title="Deadline for general registration: July 01, 2027">
+<span class="deadline-label" data-i18n="table.deadline">截止日期</span>
+2027年7月1日
 <details class="cal">
-<summary data-i18n="calendar.add">添加到日历</summary>
+<summary><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M7 3v4m10-4v4M3 10h18m-9 3v5m-2.5-2.5h5"></path>
+</svg><span data-i18n="calendar.add">添加到日历</span></summary>
 <div class="cal-menu">
 <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Application+deadline%3A+VIASM-IAMP+Summer+School+2027+on+Probability+and+Mathematical+Physics&amp;dates=20270701%2F20270702&amp;details=Apply+by+2027-07-01.+Source%3A+https%3A%2F%2Fwww.viasm.edu.vn%2Fen%2Fhdkh%2FVIASM-IAMP-PMP-27" rel="noopener" target="_blank">Google Calendar</a>
 <a href="https://outlook.live.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&amp;rru=addevent&amp;subject=Application+deadline%3A+VIASM-IAMP+Summer+School+2027+on+Probability+and+Mathematical+Physics&amp;startdt=2027-07-01&amp;enddt=2027-07-02&amp;allday=true&amp;body=Apply+by+2027-07-01.+Source%3A+https%3A%2F%2Fwww.viasm.edu.vn%2Fen%2Fhdkh%2FVIASM-IAMP-PMP-27" rel="noopener" target="_blank">Outlook</a>
@@ -609,13 +746,20 @@
 </div>
 </details>
 </td>
-<td>注册费：免费 · 住宿、餐饮和差旅支持：官网未说明
+<td class="call-finance">
+<span class="card-status">免费注册</span>
+<span>注册费：免费 · 住宿、餐饮和差旅支持：官网未说明
+</span>
 </td>
-<td>概率论、数学物理、统计物理、数学
+<td class="call-topics">概率论、数学物理、统计物理、数学
 </td>
 <td class="card-actions">
-<a class="button primary" data-i18n="action.details" href="opportunities/viasm-iamp-probability-mathematical-physics-2027-841b79c0.html">查看详情</a>
-<a class="button tonal" data-i18n="action.official" href="https://www.viasm.edu.vn/en/hdkh/VIASM-IAMP-PMP-27" rel="noopener" target="_blank">官方网站</a>
+<a class="button primary" href="opportunities/viasm-iamp-probability-mathematical-physics-2027-841b79c0.html"><span data-i18n="action.details">查看详情</span><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<path d="M3 12h17m-6-6 6 6-6 6"></path>
+</svg></a>
+<a class="button tonal" href="https://www.viasm.edu.vn/en/hdkh/VIASM-IAMP-PMP-27" rel="noopener" target="_blank"><span data-i18n="action.official">官方网站</span><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<path d="M14 4h6v6m0-6L10 14m0-9H4v15h15v-6"></path>
+</svg></a>
 </td>
 </tr>
 </tbody>
@@ -624,7 +768,9 @@
 </section>
 <section class="opportunity-tier">
 <div class="tier-head">
-<h2 data-i18n="tier.high">官网已核实的自费项目</h2>
+<div class="tier-label"><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<path d="M6 3h12v18l-6-4-6 4Z" fill="currentColor" stroke="none"></path>
+</svg><h2 data-i18n="tier.high">官网已核实的自费项目</h2></div>
 <p data-i18n="tier.high.lead">申请开放且官网费用明确；与资助或低费用分开展示，不代表获得资助。</p>
 </div>
 <div class="table-wrap opportunity-table-wrap">
@@ -641,18 +787,29 @@
 <th data-i18n="table.actions">操作</th>
 </tr>
 </thead>
-<tbody><tr data-benefit="" data-confidence="0.75" data-country="Italy" data-deadline="open" data-edition="edition:b3812d6f118b5e60" data-funding="self-funded" data-level="phd|postdoc" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-region="priority" data-search="ellis winter school at unit trento elias–ellis 2027 多模态学习冬校 ellis ellis brunico, italy 意大利布鲁尼科 winter school machine learning, multimodal learning, robotics, sustainability 机器学习、多模态学习、机器人学、可持续发展 priority goes to doctoral and postdoctoral researchers. the school also welcomes ellis members and invited participants from academia and industry. some places are reserved for local doctoral students and cvpl affiliates. the brunico winter school combines lectures, practical training, poster sessions and discussions on multimodal learning, foundation models, robotics and sustainability. 在意大利布鲁尼科参加五天线下课程，通过讲座、动手训练与海报交流学习多模态模型、具身智能和机器人技术，讨论这些方法在可持续发展研究中的应用。 优先录取博士生和博士后，面向 ellis 成员及受邀的学术界、产业界参与者。部分名额保留给当地博士生和 cvpl 关联学生。 截止日期显示仍开放；5天；优先区域；可信来源第 1 层" data-status="high-quality" data-topics="machine learning|multimodal learning|robotics|sustainability">
-<td><span class="card-status">官网核实自费</span><a href="opportunities/ellis-winter-school-at-unit-trento-834b34d3.html">ELIAS–ELLIS 2027 多模态学习冬校
-</a></td>
-<td>ELLIS
+<tbody>
+<tr data-benefit="" data-confidence="0.75" data-country="Italy" data-deadline="open" data-edition="edition:b3812d6f118b5e60" data-funding="self-funded" data-level="phd|postdoc" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-region="priority" data-search="ellis winter school at unit trento elias–ellis 2027 多模态学习冬校 ellis ellis brunico, italy 意大利布鲁尼科 winter school machine learning, multimodal learning, robotics, sustainability 机器学习、多模态学习、机器人学、可持续发展 priority goes to doctoral and postdoctoral researchers. the school also welcomes ellis members and invited participants from academia and industry. some places are reserved for local doctoral students and cvpl affiliates. the brunico winter school combines lectures, practical training, poster sessions and discussions on multimodal learning, foundation models, robotics and sustainability. 在意大利布鲁尼科参加五天线下课程，通过讲座、动手训练与海报交流学习多模态模型、具身智能和机器人技术，讨论这些方法在可持续发展研究中的应用。 优先录取博士生和博士后，面向 ellis 成员及受邀的学术界、产业界参与者。部分名额保留给当地博士生和 cvpl 关联学生。 截止日期显示仍开放；5天；优先区域；可信来源第 1 层" data-status="high-quality" data-topics="machine learning|multimodal learning|robotics|sustainability">
+<td class="call-title">
+<a href="opportunities/ellis-winter-school-at-unit-trento-834b34d3.html">ELIAS–ELLIS 2027 多模态学习冬校
+</a>
 </td>
-<td>意大利布鲁尼科
+<td class="call-host">ELLIS
 </td>
-<td title="ELLIS events listing: 2027-01-25 to 2027-01-29">2027年1月25日–2027年1月29日 · 5天
-</td>
-<td title="Late registration €650 December 16, 2026 – January 4, 2027">2027年1月4日
+<td class="call-place"><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.8"></circle>
+</svg><span>意大利布鲁尼科
+</span></td>
+<td class="call-duration" title="ELLIS events listing: 2027-01-25 to 2027-01-29"><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M7 3v4m10-4v4M3 10h18"></path>
+</svg><div>2027年1月25日–2027年1月29日 · 5天
+</div></td>
+<td class="call-deadline" title="Late registration €650 December 16, 2026 – January 4, 2027">
+<span class="deadline-label" data-i18n="table.deadline">截止日期</span>
+2027年1月4日
 <details class="cal">
-<summary data-i18n="calendar.add">添加到日历</summary>
+<summary><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M7 3v4m10-4v4M3 10h18m-9 3v5m-2.5-2.5h5"></path>
+</svg><span data-i18n="calendar.add">添加到日历</span></summary>
 <div class="cal-menu">
 <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Application+deadline%3A+ELLIS+Winter+School+at+Unit+Trento&amp;dates=20270104%2F20270105&amp;details=Apply+by+2027-01-04.+Source%3A+https%3A%2F%2Fellis.eu%2Fevents%2Fellis-winter-school-at-unit-trento-2027" rel="noopener" target="_blank">Google Calendar</a>
 <a href="https://outlook.live.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&amp;rru=addevent&amp;subject=Application+deadline%3A+ELLIS+Winter+School+at+Unit+Trento&amp;startdt=2027-01-04&amp;enddt=2027-01-05&amp;allday=true&amp;body=Apply+by+2027-01-04.+Source%3A+https%3A%2F%2Fellis.eu%2Fevents%2Fellis-winter-school-at-unit-trento-2027" rel="noopener" target="_blank">Outlook</a>
@@ -660,27 +817,44 @@
 </div>
 </details>
 </td>
-<td>费用约 EUR 650
+<td class="call-finance">
+<span class="card-status">官网核实自费</span>
+<span>费用约 EUR 650
+</span>
 </td>
-<td>机器学习、多模态学习、机器人学、可持续发展
+<td class="call-topics">机器学习、多模态学习、机器人学、可持续发展
 </td>
 <td class="card-actions">
-<a class="button primary" data-i18n="action.details" href="opportunities/ellis-winter-school-at-unit-trento-834b34d3.html">查看详情</a>
-<a class="button tonal" data-i18n="action.official" href="https://elias-ai.eu/event/eliasws2027/" rel="noopener" target="_blank">官方网站</a>
+<a class="button primary" href="opportunities/ellis-winter-school-at-unit-trento-834b34d3.html"><span data-i18n="action.details">查看详情</span><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<path d="M3 12h17m-6-6 6 6-6 6"></path>
+</svg></a>
+<a class="button tonal" href="https://elias-ai.eu/event/eliasws2027/" rel="noopener" target="_blank"><span data-i18n="action.official">官方网站</span><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<path d="M14 4h6v6m0-6L10 14m0-9H4v15h15v-6"></path>
+</svg></a>
 </td>
 </tr>
 <tr data-benefit="" data-confidence="0.0" data-country="Thailand" data-deadline="open" data-edition="edition:5c292eddab0d25f1" data-funding="self-funded" data-level="master|phd" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-region="Southeast Asia" data-search="ait international training on climate-resilient digital agriculture (2027) ait 气候韧性数字农业国际培训（2027） asian institute of technology 亚洲理工学院（ait） ait campus, thailand 泰国亚洲理工学院校区 short course digital agriculture, climate change, crop modeling 数字农业、气候变化、作物建模 open to graduate students, researchers, faculty and agricultural practitioners, among others. self-funded, usd 1,350. the fee includes campus accommodation, meals, local transport and field visits. ait's official page links to the registration form. the course includes practical exercises and field demonstrations. 自费 1,350 美元，含校内住宿、餐食、当地交通和实地参访。面向研究生、研究人员、教师和农业从业者等，包含实践操作与田间演示。报名表见官网。 面向研究生、研究人员、教师和农业从业者等。 " data-status="high-quality" data-topics="digital agriculture|climate change|crop modeling">
-<td><span class="card-status">官网核实自费</span><a href="opportunities/ait-international-training-on-climate-resilient-digital-agriculture-20-a2b96a4b.html">AIT 气候韧性数字农业国际培训（2027）
-</a></td>
-<td>亚洲理工学院（AIT）
+<td class="call-title">
+<a href="opportunities/ait-international-training-on-climate-resilient-digital-agriculture-20-a2b96a4b.html">AIT 气候韧性数字农业国际培训（2027）
+</a>
 </td>
-<td>泰国亚洲理工学院校区
+<td class="call-host">亚洲理工学院（AIT）
 </td>
-<td title="15 – 26 March 2027">2027年3月15日–2027年3月26日 · 12天
-</td>
-<td title="Application deadline, 15 February 2027">2027年2月15日
+<td class="call-place"><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.8"></circle>
+</svg><span>泰国亚洲理工学院校区
+</span></td>
+<td class="call-duration" title="15 – 26 March 2027"><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M7 3v4m10-4v4M3 10h18"></path>
+</svg><div>2027年3月15日–2027年3月26日 · 12天
+</div></td>
+<td class="call-deadline" title="Application deadline, 15 February 2027">
+<span class="deadline-label" data-i18n="table.deadline">截止日期</span>
+2027年2月15日
 <details class="cal">
-<summary data-i18n="calendar.add">添加到日历</summary>
+<summary><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M7 3v4m10-4v4M3 10h18m-9 3v5m-2.5-2.5h5"></path>
+</svg><span data-i18n="calendar.add">添加到日历</span></summary>
 <div class="cal-menu">
 <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Application+deadline%3A+AIT+International+Training+on+Climate-Resilient+Digital+Agriculture+%282027%29&amp;dates=20270215%2F20270216&amp;details=Apply+by+2027-02-15.+Source%3A+https%3A%2F%2Fait.ac.th%2Fevent%2F3rd-international-training-on-climate-resilient-digital-agriculture-with-emerging-technologies%2F" rel="noopener" target="_blank">Google Calendar</a>
 <a href="https://outlook.live.com/calendar/0/deeplink/compose?path=%2Fcalendar%2Faction%2Fcompose&amp;rru=addevent&amp;subject=Application+deadline%3A+AIT+International+Training+on+Climate-Resilient+Digital+Agriculture+%282027%29&amp;startdt=2027-02-15&amp;enddt=2027-02-16&amp;allday=true&amp;body=Apply+by+2027-02-15.+Source%3A+https%3A%2F%2Fait.ac.th%2Fevent%2F3rd-international-training-on-climate-resilient-digital-agriculture-with-emerging-technologies%2F" rel="noopener" target="_blank">Outlook</a>
@@ -688,13 +862,20 @@
 </div>
 </details>
 </td>
-<td title="The official application form states that AIT provides no scholarships or financial assistance for this training.">自费 1,350 美元，含住宿、餐食、当地交通和实地参访，无奖学金。
+<td class="call-finance" title="The official application form states that AIT provides no scholarships or financial assistance for this training.">
+<span class="card-status">官网核实自费</span>
+<span>自费 1,350 美元，含住宿、餐食、当地交通和实地参访，无奖学金。
+</span>
 </td>
-<td>数字农业、气候变化、作物建模
+<td class="call-topics">数字农业、气候变化、作物建模
 </td>
 <td class="card-actions">
-<a class="button primary" data-i18n="action.details" href="opportunities/ait-international-training-on-climate-resilient-digital-agriculture-20-a2b96a4b.html">查看详情</a>
-<a class="button tonal" data-i18n="action.official" href="https://docs.google.com/forms/d/e/1FAIpQLScAw98EPuFxLiKFux_sWCeu5Q72l9kvQSn6jTJLi5P2T8iQ6Q/viewform" rel="noopener" target="_blank">官方网站</a>
+<a class="button primary" href="opportunities/ait-international-training-on-climate-resilient-digital-agriculture-20-a2b96a4b.html"><span data-i18n="action.details">查看详情</span><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<path d="M3 12h17m-6-6 6 6-6 6"></path>
+</svg></a>
+<a class="button tonal" href="https://docs.google.com/forms/d/e/1FAIpQLScAw98EPuFxLiKFux_sWCeu5Q72l9kvQSn6jTJLi5P2T8iQ6Q/viewform" rel="noopener" target="_blank"><span data-i18n="action.official">官方网站</span><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<path d="M14 4h6v6m0-6L10 14m0-9H4v15h15v-6"></path>
+</svg></a>
 </td>
 </tr>
 </tbody>
@@ -736,19 +917,19 @@
 </div>
 <p aria-live="polite" class="library-count" id="library-count"><span data-i18n="library.count">当前展示已核实的周期项目</span> · 61</p>
 <p class="filter-empty" data-i18n="library.empty" hidden="" id="library-empty">没有符合搜索条件的历届项目。</p>
-<div class="library-grid"><article class="library-card" data-search="microbial metagenomics: a 360º approach 微生物宏基因组学：全方位方法 embl practical courses embl practical courses 15:00 – 17:00 15:00 – 17:00 practical course   phd students and early post-doctoral researchers who are doing or planning to start research in the field of metagenomics microbial metagenomics: a 360º approach – course and conference office european molecular biology laboratory home directory search edit embo practical course microbial metagenomics: a 360º approach overview speakers preliminary programme practical information sponsors media kit o 微生物宏基因组学：全方位方法——课程与会议办公室 european molecular biology laboratory 主页 目录 搜索 编辑 embo practical course 微生物宏基因组学：全方位方法 概览 讲者 初步日程 实用信息 赞助商 媒体资料包 o 正在或计划开始从事宏基因组学领域研究的博士生和早期博士后研究人员 资助证据：差旅资助、费用减免、经济资助；8天；优先区域；可信来源第 1 层">
+<div class="library-grid"><article class="library-card" data-search="microbial metagenomics: a 360º approach 微生物宏基因组学：全方位方法 embl practical courses embl practical courses location uncertain 地点待确认 practical course   phd students and early post-doctoral researchers who are doing or planning to start research in the field of metagenomics microbial metagenomics: a 360º approach – course and conference office european molecular biology laboratory home directory search edit embo practical course microbial metagenomics: a 360º approach overview speakers preliminary programme practical information sponsors media kit o 微生物宏基因组学：全方位方法——课程与会议办公室 european molecular biology laboratory 主页 目录 搜索 编辑 embo practical course 微生物宏基因组学：全方位方法 概览 讲者 初步日程 实用信息 赞助商 媒体资料包 o 正在或计划开始从事宏基因组学领域研究的博士生和早期博士后研究人员 资助证据：差旅资助、费用减免、经济资助；8天；优先区域；可信来源第 1 层">
 <div class="library-card-head">
 <span class="library-status" data-i18n="library.upcoming_closed">即将举办 · 申请已结束</span>
 <h3><a href="opportunities/microbial-metagenomics-a-360%C2%BA-approach-68d1a847.html">微生物宏基因组学：全方位方法
 </a></h3>
 </div>
 <p>EMBL Practical Courses
- · 15:00 – 17:00
+ · 地点待确认
 </p>
 <div class="library-facts">
 <span>2027年4月5日–2027年4月12日 · 8天
 </span>
-<span>入选者可获注册费奖学金 · 未获奖者：The course is limited to 20 participants
+<span>入选者可获注册费奖学金 · 其他参与者费用未说明
 </span>
 </div>
 <div class="card-actions">
@@ -2024,6 +2205,32 @@
 <button class="pagination-step" data-i18n="pagination.next" id="library-next" type="button">下一页</button>
 </nav>
 </section>
+<section class="topic-guides anchor" id="topics">
+<div class="section-head">
+<h2 data-i18n="topics.home.title">按主题浏览科研暑校</h2>
+<p class="lead" data-i18n="topics.home.lead">按主题查看开放申请的项目，也可参考历届安排。</p>
+</div>
+<div class="topic-link-grid">
+<a class="topic-link-card" href="topics/ai-computing.html"><strong>人工智能与计算机暑校
+</strong><span>开放 2 · 历史 12 · 待核实 1
+</span></a><a class="topic-link-card" href="topics/data-analysis.html"><strong>数据分析与统计学暑校
+</strong><span>开放 1 · 历史 11
+</span></a><a class="topic-link-card" href="topics/social-sciences.html"><strong>社会科学研究暑校
+</strong><span>开放 0 · 历史 9
+</span></a><a class="topic-link-card" href="topics/linguistics-language.html"><strong>语言学与语言技术暑校
+</strong><span>开放 0 · 历史 3
+</span></a><a class="topic-link-card" href="topics/environment-earth.html"><strong>环境、地球与水科学暑校
+</strong><span>开放 2 · 历史 10 · 待核实 1
+</span></a><a class="topic-link-card" href="topics/life-sciences.html"><strong>生命科学研究暑校
+</strong><span>开放 1 · 历史 5
+</span></a>
+</div>
+</section>
+<aside id="coverage-note"><a href="sources.html"><p class="status warning">
+
+来源覆盖不完整：20 个来源已连续至少 5 次扫描失败。详情见“来源与覆盖”。
+</p>
+</a></aside>
 <details class="home-information">
 <summary data-i18n="home.information">来源、筛选方法与常见问题</summary>
 <details class="hero-disclaimer">
@@ -2126,18 +2333,17 @@
 <div class="wrap">
 <div class="cols">
 <div class="col brandcol">
-<a class="brand" href="index.html#top"><svg aria-hidden="true" class="dot" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7" viewbox="0 0 24 24">
-<circle cx="12" cy="12" r="9"></circle>
-<circle cx="12" cy="12" opacity=".55" r="5.5"></circle>
-<path d="M12 12 L20 7"></path>
-<circle cx="12" cy="12" fill="currentColor" r="1.6" stroke="none"></circle>
+<a class="brand" href="index.html#top"><svg aria-hidden="true" class="dot" fill="currentColor" viewbox="0 0 40 40">
+<path d="M2 8 18.7 13V35L2 29.5ZM38 8 21.3 13V35L38 29.5Z"></path>
+<path d="m6 3 12.7 6v2L6 7Zm28 0L21.3 9v2L34 7Z"></path>
+<path d="m27 7.5 6-2.8v18.4l-3-1.6-3 3.4Z" fill="var(--signal)" stroke="var(--panel)" stroke-width=".85"></path>
 </svg>
  Summa</a>
 <p data-i18n="foot.blurb">一个免费的开源扫描器，追踪不限学科的优质科研暑校、冬校和训练学校。截止状态每日刷新。</p>
 </div>
 <div class="col">
 <h4 data-i18n="foot.explore">浏览</h4>
-<a data-i18n="foot.opportunities" href="index.html#opportunities">机会</a>
+<a data-i18n="foot.opportunities" href="index.html#opportunities">项目</a>
 <a data-i18n="foot.sources" href="sources.html">来源与覆盖</a>
 <a data-i18n="foot.api" href="../api/opportunities.json">公开项目 API</a>
 </div>
