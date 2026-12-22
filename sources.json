@@ -3217,18 +3217,21 @@
   },
   {
     "name": "WHOI GFD Program",
-    "url": "https://gfd.whoi.edu/",
+    "url": "https://gfd.whoi.edu/gfd-fellowships/",
     "layer": 1.5,
     "region": "North America",
-    "source_type": "research_institute",
+    "source_type": "research_training_provider",
+    "evidence_urls": {
+      "application": "https://gfd.whoi.edu/gfd-fellowships/application-materials/"
+    },
     "keywords": [
       "geophysical fluid dynamics",
       "oceanography",
       "climate",
       "summer school"
     ],
-    "notes": "Woods Hole Geophysical Fluid Dynamics summer program; a classic funded ten-week school in ocean and climate fluid dynamics.",
-    "notes_zh": "Woods Hole \u5730\u7403\u7269\u7406\u6d41\u4f53\u52a8\u529b\u5b66\u6691\u671f\u9879\u76ee\uff1b\u4e00\u4e2a\u7ecf\u5178\u7684\u3001\u6709\u8d44\u52a9\u7684\u4e3a\u671f\u5341\u5468\u3001\u805a\u7126\u6d77\u6d0b\u4e0e\u6c14\u5019\u6d41\u4f53\u52a8\u529b\u5b66\u7684\u5b66\u6821\u3002",
+    "notes": "WHOI's eight-week graduate research fellowship. Check the linked annual programme flyer for exact dates, the stipend and travel terms.",
+    "notes_zh": "\u4f0d\u5179\u970d\u5c14\u6d77\u6d0b\u7814\u7a76\u6240\u7684\u516b\u5468\u7814\u7a76\u751f\u79d1\u7814\u9879\u76ee\u3002\u5177\u4f53\u65e5\u671f\u3001\u6d25\u8d34\u548c\u5dee\u65c5\u652f\u6301\u4ee5\u5f53\u5e74\u9879\u76ee\u7b80\u7ae0\u4e3a\u51c6\u3002",
     "health": {
       "name": "WHOI GFD Program",
       "status": "healthy",
@@ -3242,6 +3245,21 @@
       "extraction_health": "no_records",
       "consecutive_empty_scans": 42
     }
+  },
+  {
+    "name": "IAIFI Summer School",
+    "url": "https://iaifi.org/phd-summer-school",
+    "layer": 1.5,
+    "region": "North America",
+    "source_type": "research_training_provider",
+    "programme_key": "iaifi-summer-school",
+    "keywords": [
+      "artificial intelligence",
+      "physics",
+      "summer school"
+    ],
+    "notes": "IAIFI's recurring summer school in physics and AI. Costs and housing for the separate workshop are outside the school.",
+    "notes_zh": "IAIFI \u4e3e\u529e\u7684\u7269\u7406\u5b66\u4e0e\u4eba\u5de5\u667a\u80fd\u6691\u671f\u5b66\u6821\u3002\u72ec\u7acb\u7814\u8ba8\u4f1a\u7684\u8d39\u7528\u548c\u4f4f\u5bbf\u5b89\u6392\u4e0e\u6691\u6821\u5206\u5f00\u6838\u5b9e\u3002"
   },
   {
     "name": "NCEO",
@@ -4288,18 +4306,19 @@
   },
   {
     "name": "OIST OCNC",
-    "url": "https://groups.oist.jp/ocnc",
+    "url": "https://www.oist.jp/conference/OCNC-2027",
     "layer": 1.5,
     "region": "East Asia",
-    "source_type": "summer_school",
+    "source_type": "research_training_provider",
+    "programme_key": "oist-ocnc",
     "keywords": [
       "computational neuroscience",
       "neural computation",
       "neuroscience",
       "summer course"
     ],
-    "notes": "Okinawa Computational Neuroscience Course (OCNC); a flagship funded comp-neuro summer course.",
-    "notes_zh": "Okinawa Computational Neuroscience Course (OCNC)\uff1b\u4e00\u4e2a\u83b7\u5f97\u8d44\u52a9\u7684\u65d7\u8230\u8ba1\u7b97\u795e\u7ecf\u79d1\u5b66\u6691\u671f\u8bfe\u7a0b\u3002",
+    "notes": "OIST Computational Neuroscience Course. The 2027 tuition includes room and board. Travel support is restricted to students and postdocs at Japanese J-PEAKS partner institutions.",
+    "notes_zh": "\u51b2\u7ef3\u79d1\u5b66\u6280\u672f\u5927\u5b66\u9662\u5927\u5b66\u8ba1\u7b97\u795e\u7ecf\u79d1\u5b66\u8bfe\u7a0b\u30022027 \u5e74\u5b66\u8d39\u542b\u98df\u5bbf\uff0c\u5dee\u65c5\u652f\u6301\u4ec5\u9762\u5411\u65e5\u672c\u56fd\u5185 J-PEAKS \u5408\u4f5c\u673a\u6784\u7684\u5b66\u751f\u548c\u535a\u58eb\u540e\u3002",
     "health": {
       "name": "OIST OCNC",
       "status": "healthy",

@@ -1,94 +1,95 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:summa="urn:summa:edition">
   <channel>
     <title>Summa · Research training opportunities</title>
     <link>https://lione12138.github.io/summer-school-radar/</link>
     <atom:link href="https://lione12138.github.io/summer-school-radar/feed.xml" rel="self" type="application/rss+xml"/>
-    <description>Funded and accessible research-training recommendations, plus clearly separated officially verified self-funded schools.</description>
+    <description>Research training opportunities from Summa. Check each programme for eligibility and costs.</description>
     <language>en</language>
     <copyright>Data CC BY 4.0 — reuse with attribution and a link back to https://lione12138.github.io/summer-school-radar/</copyright>
     <generator>Summa</generator>
     <!-- SSR-CANON-7q3v9x2k8m4w -->
-    <lastBuildDate>Tue, 22 Dec 2026 14:17:32 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 15:49:02 +0000</lastBuildDate>
     <item>
-      <title>AIT International Training on Climate-Resilient Digital Agriculture (2027) — Asian Institute of Technology (curated)</title>
-      <link>https://ait.ac.th/event/3rd-international-training-on-climate-resilient-digital-agriculture-with-emerging-technologies/</link>
-      <guid isPermaLink="false">https://ait.ac.th/event/3rd-international-training-on-climate-resilient-digital-agriculture-with-emerging-technologies/</guid>
-      <category>Curated</category>
-      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Dates: 15 Mar – 26 Mar 2027 · 12 days. Location: AIT campus, Thailand. Deadline: 2027-02-15. Fee about EUR 1282 · Apply on official page</description>
-    </item>
-    <item>
-      <title>ACS Green and Sustainable Chemistry Summer School 2027 — ACS Green Chemistry Institute (curated)</title>
-      <link>https://www.acs.org/green-chemistry-sustainability/education/summer-school.html</link>
-      <guid isPermaLink="false">https://www.acs.org/green-chemistry-sustainability/education/summer-school.html</guid>
-      <category>Curated</category>
-      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Dates: 23 Jul – 30 Jul 2027 · 8 days. Location: University of Vermont, Burlington, USA. Deadline: 2026-12-15. travel support, accommodation, meals · amount not stated · Apply on official page</description>
+      <title>Summer Student Programme 2027 — DESY Summer Student</title>
+      <link>https://summerstudents.desy.de/application/</link>
+      <guid isPermaLink="false">https://summerstudents.desy.de/</guid>
+      <summa:id>edition:1ab0dbd29254c88d</summa:id>
+      <category>Funding offered</category>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Dates: 20 Jul – 9 Sep 2027 · 52 days. Location: Europe. Deadline: 2027-01-31. Fee not stated · EUR 28.50 per day in salary, free DESY hostel accommodation and at least partial travel reimbursement.. Topics: physics, particle physics, data analysis, scientific computing</description>
     </item>
     <item>
       <title>HZDR Summer Student Program 2027 — Helmholtz-Zentrum Dresden-Rossendorf (HZDR)</title>
       <link>https://www.hzdr.de/db/Cms?pNid=2914</link>
       <guid isPermaLink="false">hzdr-summer-student:2027</guid>
-      <category>Funded / low fee</category>
+      <summa:id>hzdr-summer-student:2027</summa:id>
+      <category>Funding offered</category>
       <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Dates: 56 days. Location: Dresden, Germany. Deadline: 2027-01-24. Fee not stated · Monthly salary covering daily expenses in Dresden; salary amount not stated.. Topics: engineering</description>
-    </item>
-    <item>
-      <title>Climate Modelling Summer School — NCAS</title>
-      <link>https://ncas.ac.uk/study-with-us/climate-modelling-summer-school/</link>
-      <guid isPermaLink="false">https://ncas.ac.uk/study-with-us/climate-modelling-summer-school/</guid>
-      <category>Funded / low fee</category>
-      <pubDate>Mon, 23 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Dates: 5 Sep – 17 Sep 2027 · 13 days. Location: Cambridge, United Kingdom. Deadline: 2027-06-04. Fee about EUR 60 · Apply on official page. Topics: climate, climate modelling, climate change, atmospheric science</description>
-    </item>
-    <item>
-      <title>Data science for life scientists — EMBL-EBI Training</title>
-      <link>https://www.ebi.ac.uk/training/events/data-science-life-scientists-2027/</link>
-      <guid isPermaLink="false">https://www.ebi.ac.uk/training/events/data-science-life-scientists-2027/</guid>
-      <category>Funded / low fee</category>
-      <pubDate>Fri, 30 Oct 2026 00:00:00 +0000</pubDate>
-      <description>Dates: 14 Jun – 18 Jun 2027 · 5 days. Location: United Kingdom. Deadline: 2027-02-28. travel grant, fee waiver · amount not stated · Apply on official page. Topics: data science, AI, artificial intelligence, machine learning</description>
-    </item>
-    <item>
-      <title>Proteomics bioinformatics — EMBL-EBI Training</title>
-      <link>https://www.ebi.ac.uk/training/events/proteomics-bioinformatics-2027/</link>
-      <guid isPermaLink="false">https://www.ebi.ac.uk/training/events/proteomics-bioinformatics-2027/</guid>
-      <category>Funded / low fee</category>
-      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Dates: 12 Jul – 16 Jul 2027 · 5 days. Location: United Kingdom. Deadline: 2027-03-14. travel grant, fee waiver · amount not stated · Apply on official page. Topics: bioinformatics, data analysis, databases</description>
-    </item>
-    <item>
-      <title>Introduction to metabolomics analysis — EMBL-EBI Training</title>
-      <link>https://www.ebi.ac.uk/training/events/introduction-metabolomics-analysis-2027/</link>
-      <guid isPermaLink="false">https://www.ebi.ac.uk/training/events/introduction-metabolomics-analysis-2027/</guid>
-      <category>Funded / low fee</category>
-      <pubDate>Fri, 30 Oct 2026 00:00:00 +0000</pubDate>
-      <description>Dates: 17 May – 21 May 2027 · 5 days. Location: United Kingdom. Deadline: 2027-01-31. travel grant, fee waiver · amount not stated · Apply on official page. Topics: programming languages, data analysis, bioinformatics, design</description>
+      <description>Dates: 56 days. Location: Dresden, Germany. Deadline: 2027-01-24. Fee not stated · Monthly salary covering daily expenses in Dresden; salary amount not stated.. Topics: natural sciences, life sciences, medicine, engineering</description>
     </item>
     <item>
       <title>VIASM-IAMP Summer School 2027 on Probability and Mathematical Physics — International Research Laboratory France-Vietnam in Mathematics and its Applications, University of Tours; Vietnam Institute for Advanced Study in Mathematics (VIASM)</title>
       <link>https://www.viasm.edu.vn/en/hdkh/VIASM-IAMP-PMP-27</link>
       <guid isPermaLink="false">viasm-iamp-probability-mathematical-physics:2027</guid>
-      <category>Funded / low fee</category>
+      <summa:id>viasm-iamp-probability-mathematical-physics:2027</summa:id>
+      <category>Low fee</category>
       <pubDate>Wed, 23 Sep 2026 00:00:00 +0000</pubDate>
-      <description>Dates: 23 Jul – 28 Jul 2027 · 6 days. Location: Vietnam Institute for Advanced Study in Mathematics (VIASM), Hanoi. Deadline: 2027-07-01. Registration: free · Accommodation, meals and travel support: not stated. Topics: probability, mathematical physics, statistical physics, mathematics</description>
-    </item>
-    <item>
-      <title>Lost in the data forest? Discovering organismal biology by connecting technologies and data across scales — FEBS Advanced Courses</title>
-      <link>https://lostindata2027.febsevents.org/</link>
-      <guid isPermaLink="false">https://lostindata2027.febsevents.org/</guid>
-      <category>Verified self-funded</category>
-      <pubDate>Wed, 16 Dec 2026 00:00:00 +0000</pubDate>
-      <description>Dates: 9 May – 15 May 2027 · 7 days. Location: Travel Grants. Deadline: 2027-03-01. Fee about EUR 850 · Apply on official page</description>
+      <description>Dates: 23 Jul – 28 Jul 2027 · 6 days. Location: VIASM, Hanoi, Vietnam. Deadline: 2027-07-01. Registration: free · Accommodation, meals and travel support: not stated. Topics: probability, mathematical physics, statistical physics, mathematics</description>
     </item>
     <item>
       <title>Physical virology: from form to function — FEBS Advanced Courses</title>
       <link>https://meetings.embo.org/event/27-physical-virology</link>
       <guid isPermaLink="false">https://meetings.embo.org/event/27-physical-virology</guid>
-      <category>Verified self-funded</category>
+      <summa:id>edition:06beedd159e4717c</summa:id>
+      <category>Competitive funding</category>
       <pubDate>Fri, 20 Nov 2026 00:00:00 +0000</pubDate>
-      <description>Dates: 13 Jun – 18 Jun 2027 · 6 days. Location: Europe. Deadline: 2027-02-15. Fee about EUR 850 · Apply on official page. Topics: AI, chemistry, engineering, mechanics</description>
+      <description>Dates: 13 Jun – 18 Jun 2027 · 6 days. Location: Sant Feliu de Guíxols, Spain. Deadline: 2027-02-15. EUR 850 (students/postdocs); EUR 1400 (academic); EUR 1800 (industry) · Competitive FEBS registration grants of up to EUR 800 for early-career scientists. · Apply on official page. Topics: virology, biophysics, structural biology, imaging</description>
+    </item>
+    <item>
+      <title>ELLIS Winter School at Unit Trento — ELLIS</title>
+      <link>https://elias-ai.eu/event/eliasws2027/</link>
+      <guid isPermaLink="false">https://ellis.eu/events/ellis-winter-school-at-unit-trento-2027</guid>
+      <summa:id>edition:b3812d6f118b5e60</summa:id>
+      <category>Verified self-funded</category>
+      <pubDate>Mon, 26 Oct 2026 00:00:00 +0000</pubDate>
+      <description>Dates: 25 Jan – 29 Jan 2027 · 5 days. Location: Brunico, Italy. Deadline: 2027-01-04. Fee about EUR 650 · Apply on official page. Topics: machine learning, multimodal learning, robotics, sustainability</description>
+    </item>
+    <item>
+      <title>AIT International Training on Climate-Resilient Digital Agriculture (2027) — Asian Institute of Technology</title>
+      <link>https://docs.google.com/forms/d/e/1FAIpQLScAw98EPuFxLiKFux_sWCeu5Q72l9kvQSn6jTJLi5P2T8iQ6Q/viewform</link>
+      <guid isPermaLink="false">https://ait.ac.th/event/3rd-international-training-on-climate-resilient-digital-agriculture-with-emerging-technologies/</guid>
+      <summa:id>edition:5c292eddab0d25f1</summa:id>
+      <category>Verified self-funded</category>
+      <pubDate>Thu, 26 Nov 2026 00:00:00 +0000</pubDate>
+      <description>Dates: 15 Mar – 26 Mar 2027 · 12 days. Location: AIT campus, Thailand. Deadline: 2027-02-15. USD 1,350 includes accommodation, meals, local transport and field visits · Apply on official page. Topics: digital agriculture, climate change, crop modeling</description>
+    </item>
+    <item>
+      <title>Geophysical Fluid Dynamics Summer Program Fellowships 2027 — Woods Hole Oceanographic Institution (WHOI)</title>
+      <link>https://apply.whoi.edu/apply/?sr=9d5b8c4c-32e5-4e4c-8fba-f4af832f8edf</link>
+      <guid isPermaLink="false">https://gfd.whoi.edu/gfd-fellowships/</guid>
+      <summa:id>edition:4421b316169f314e</summa:id>
+      <category>Funding offered</category>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Dates: 21 Jun – 13 Aug 2027 · 54 days. Location: Woods Hole, Massachusetts, USA. Deadline: 2027-02-05. Fee not stated · Each GFD Fellow receives a USD 9,500 stipend and an allowance for US domestic travel.. Topics: geophysical fluid dynamics, oceanography, applied mathematics</description>
+    </item>
+    <item>
+      <title>IAIFI Summer School 2027 — Institute for Artificial Intelligence and Fundamental Interactions (IAIFI)</title>
+      <link>https://app.smartsheet.com/b/form/01a2424bc24c71c5b55ab1d79fc6fe3c</link>
+      <guid isPermaLink="false">https://iaifi.org/phd-summer-school</guid>
+      <summa:id>edition:55dc721962d38bf5</summa:id>
+      <category>Funding offered</category>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Dates: 2 Aug – 6 Aug 2027 · 5 days. Location: Boston and Cambridge, Massachusetts, USA. Deadline: 2027-02-08. Fee EUR 0 · Daily lunch and at least one dinner are provided. Dorm costs are reimbursed after attendance. Travel is at the student&#x27;s expense.. Topics: artificial intelligence, physics, machine learning</description>
+    </item>
+    <item>
+      <title>Qualia Structure Summer School 2027 — Embodied Cognitive Science Unit, Okinawa Institute of Science and Technology (OIST)</title>
+      <link>https://docs.google.com/forms/d/e/1FAIpQLSckuDWH5LyZsktEWcuJMXUom059Fe4i25y0sdjYjaGfMunm9Q/viewform</link>
+      <guid isPermaLink="false">https://qstr2027.qstr.workers.dev/</guid>
+      <summa:id>edition:029f090aea9d2551</summa:id>
+      <category>Funding offered</category>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <description>Dates: 19 Sep – 1 Oct 2027 · 13 days. Location: OIST, Okinawa, Japan. Deadline: 2027-01-14. Fee not stated · OIST provides accommodation. Travel support depends on remaining funds and is announced with admissions decisions.. Topics: neuroscience, psychology, philosophy, mathematics</description>
     </item>
   </channel>
 </rss>
