@@ -3,19 +3,28 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex,follow">
   <title>Listing withdrawn | Summa</title>
-  {{ seo_head|safe }}
+{{ seo_head|safe }}
+  <script src="../assets/js/i18n-boot.js"></script>
   <link rel="stylesheet" href="../assets/css/base.css">
-  <link rel="stylesheet" href="../assets/css/detail.css">
+  <link rel="stylesheet" href="../assets/css/notice.css">
 </head>
-<body data-page-title-en="Listing withdrawn | Summa" data-page-title-zh="条目已撤回 | Summa">
+<body class="notice-page" data-page-title-en="Listing withdrawn | Summa" data-page-title-zh="条目已撤回 | Summa">
   {{ nav|safe }}
-  <main class="wrap detail-main">
-    <h1>{{ heading|safe }}</h1>
-    <p>{{ message|safe }}</p>
-    <a href="../index.html">{{ back|safe }}</a>
+  <main id="main-content" tabindex="-1" class="notice">
+    <div class="wrap notice-inner">
+      <div>
+        <p class="notice-label"><span class="lang-en" lang="en">Verification notice</span><span class="lang-zh" lang="zh">核实状态变更</span></p>
+        <h1>{{ heading|safe }}</h1>
+        <p>{{ message|safe }}</p>
+        <div class="notice-links">
+          <a class="button primary" href="../index.html#opportunities">{{ back|safe }}</a>
+          <a class="button tonal" href="../index.html#programme-library" data-i18n="browse.library">Past editions</a>
+        </div>
+      </div>
+    </div>
   </main>
   {{ footer|safe }}
+  <script src="../assets/js/i18n.js"></script>
 </body>
 </html>

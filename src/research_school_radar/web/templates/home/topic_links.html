@@ -1,9 +1,16 @@
-<section class="topic-guides anchor" id="topics">
+{% from "components/icons.html" import icon %}
+<section class="topic-guides anchor" id="topics" aria-labelledby="subjects-title">
   <div class="section-head">
-    <h2 data-i18n="topics.home.title">Browse research schools by topic</h2>
+    <h2 id="subjects-title" data-i18n="topics.home.title">Browse research schools by topic</h2>
     <p class="lead" data-i18n="topics.home.lead">Browse open calls and compare previous editions in each subject.</p>
   </div>
   <div class="topic-link-grid">
-    {% for link in links %}<a class="topic-link-card" href="{{ link.href }}"><strong>{{ link.title|safe }}</strong><span>{{ link.count|safe }}</span></a>{% endfor %}
+    {% for link in links %}
+    <a class="topic-link-card" href="{{ link.href }}">
+      {{ icon(link.subject) }}
+      <div><strong>{{ link.title|safe }}</strong><span class="subject-count">{{ link.count|safe }}</span></div>
+      {{ icon("arrow") }}
+    </a>
+    {% endfor %}
   </div>
 </section>

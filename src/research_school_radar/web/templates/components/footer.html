@@ -3,19 +3,21 @@
     <div class="cols">
       <div class="col brandcol">
         <a class="brand" href="{{ root }}index.html#top">{% include "components/radar_icon.html" %} Summa</a>
-        <p data-i18n="foot.blurb">A free, open-source scanner for high-quality research summer schools, winter schools, and training schools in any academic discipline. Deadline status is refreshed daily.</p>
+        <p data-i18n="foot.blurb">Compare research schools and short training programmes across disciplines. Check the official page for eligibility and funding conditions.</p>
       </div>
       <div class="col">
-        <h4 data-i18n="foot.explore">Explore</h4>
+        <h4 data-i18n="foot.explore">Directory</h4>
         <a href="{{ root }}index.html#opportunities" data-i18n="foot.opportunities">Opportunities</a>
+        <a href="{{ root }}index.html#programme-library" data-i18n="browse.library">Past editions</a>
         <a href="{{ root }}sources.html" data-i18n="foot.sources">Sources &amp; coverage</a>
         <a href="{{ root }}api/opportunities.json" data-i18n="foot.api">Public opportunity API</a>
       </div>
       <div class="col">
-        <h4 data-i18n="foot.project">Project</h4>
+        <h4 data-i18n="foot.project">About Summa</h4>
         <a href="{{ root }}index.html#how" data-i18n="foot.how">How it works</a>
         <a href="{{ root }}index.html#about" data-i18n="foot.about">About &amp; methodology</a>
         <a href="{{ root }}index.html#faq" data-i18n="foot.faq">FAQ</a>
+        <a href="{{ root }}feed.xml" data-i18n="foot.rss">All RSS updates</a>
         <a href="{{ github_url }}">GitHub</a>
       </div>
       <div class="col">
@@ -25,7 +27,7 @@
         <a href="{{ github_url }}/stargazers" data-i18n="foot.star">Star on GitHub</a>
       </div>
     </div>
-    <div class="legal">Last updated {{ updated }} &middot; <span data-i18n="foot.legal">Near-matches are not treated as qualified opportunities. Built and maintained openly on GitHub.</span></div>
+    <div class="legal"><span data-i18n="stat.updated">Last updated</span> <time>{{ updated }}</time> &middot; <span data-i18n="foot.legal">Summa is free and open source.</span></div>
   </div>
 </footer>
 {{ watermark|safe }}

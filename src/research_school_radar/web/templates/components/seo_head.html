@@ -3,7 +3,7 @@
 {% endfor %}
 <link rel="icon" type="image/svg+xml" href="{{ asset_prefix }}favicon.svg">
 <link rel="apple-touch-icon" href="{{ asset_prefix }}og-image.png">
-<meta name="robots" content="index,follow">
+<meta name="robots" content="{{ 'index' if indexable else 'noindex' }},follow">
 <meta name="theme-color" content="#292e53">
 <meta name="description" content="{{ description }}">
 <meta property="og:title" content="{{ title }}">

@@ -1,11 +1,16 @@
-<tr class="source-row" data-source-state="{{ source_state }}">
+<tr class="source-row" data-source-state="{{ source_state }}" data-outcome="{{ outcome }}"{% if persistent %} data-persistent{% endif %}>
   <th scope="row" class="source-name" translate="no">{% if url %}<a href="{{ url }}" target="_blank" rel="noopener">{{ name }}</a>{% else %}{{ name }}{% endif %}</th>
   <td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="{{ status_class }}">{{ status|safe }}</span></td>
   <td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span>{{ health|safe }}</td>
   <td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span>{% if last_success %}{{ last_success }}{% else %}{% with en="Never", zh="从未" %}{% include "components/bilingual.html" %}{% endwith %}{% endif %}</td>
+  <td class="source-extracted">
+    <span class="mobile-label"><span class="lang-en" lang="en">Candidates</span><span class="lang-zh" lang="zh">候选数</span></span>
+    {% if extracted is not none %}{{ extracted }}{% else %}<span aria-hidden="true">—</span><span class="sr-only"><span class="lang-en" lang="en">Not measured</span><span class="lang-zh" lang="zh">尚未测量</span></span>{% endif %}
+  </td>
   <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
     <dt data-i18n="sources.failures">Failures</dt><dd>{{ failures }}</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>{{ extraction_health|safe }}</dd>
+    {% if empty_streak %}<dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>{{ empty_streak }}</dd>{% endif %}
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>{{ scanner_records }}</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>{{ public_records }}</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>{{ layer }}</dd>

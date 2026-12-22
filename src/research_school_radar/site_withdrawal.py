@@ -6,6 +6,7 @@ from copy import deepcopy
 from datetime import date
 from pathlib import Path, PurePosixPath
 from typing import Any
+from urllib.parse import quote, unquote
 
 from .atomic_io import write_text_atomic
 from .models import Candidate
@@ -68,6 +69,7 @@ def withdraw_previous_editions(
 
 
 def write_withdrawn_page(output_dir: Path, relative: str, *, only_existing: bool = False) -> None:
+    relative = unquote(relative)
     path = PurePosixPath(relative)
     if (len(path.parts) != 2 or path.parts[0] not in {"opportunities", "programmes", "topics"}
             or path.suffix != ".html" or "\\" in relative):
@@ -77,10 +79,12 @@ def write_withdrawn_page(output_dir: Path, relative: str, *, only_existing: bool
         return
     if only_existing and not target.exists():
         return
+    relative = quote(relative, safe="/")
     html = render_template(
         "withdrawn.html",
         seo_head=seo_head(SITE_URL + relative, "This listing has been withdrawn pending verification.", {},
-                          title="Listing withdrawn | Summa", asset_prefix="../", alternates=language_urls(relative)),
+                          title="Listing withdrawn | Summa", asset_prefix="../", indexable=False,
+                          alternates=language_urls(relative)),
         nav=site_nav(home="../index.html", root="../"),
         heading=bilingual("Listing withdrawn", "条目已撤回"),
         message=bilingual(

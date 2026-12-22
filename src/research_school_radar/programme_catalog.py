@@ -20,7 +20,7 @@ _EDITION_RE = re.compile(
     r"(?:\(|\b)(?:\d{1,2}(?:st|nd|rd|th)?\s+edition|edition\s+\d{1,2})(?:\)|\b)",
     flags=re.IGNORECASE,
 )
-_ZH_YEAR_RE = re.compile(r"(?:19|20)\d{2}年?")
+_ZH_YEAR_RE = re.compile(r"(?:19|20)\d{2}(?:\s*年)?")
 _ZH_EDITION_RE = re.compile(r"第\s*\d+\s*届")
 
 
@@ -238,7 +238,23 @@ def normalized_programme_title(title: str) -> str:
 def normalized_programme_title_zh(title: str) -> str:
     value = _ZH_YEAR_RE.sub("", title)
     value = _ZH_EDITION_RE.sub("", value)
-    return _clean_title(value) or _clean_title(title)
+    # Removing a year from “（2027）” or “（Qualia Structure，2027）” must
+    # preserve the name without leaving an empty or dangling qualifier.
+    value = re.sub(r"[,，、]\s*([)）])", r"\1", value)
+    value = re.sub(r"([(（])\s*[,，、]\s*", r"\1", value)
+    value = re.sub(r"[(（]\s*[)）]", "", value)
+    return " ".join(value.strip(" -–—:|,，").split()) or _clean_title(title)
+
+
+def _previous_title_zh(raw: dict[str, Any], editions: list[dict[str, Any]]) -> str:
+    title = str(raw.get("title_zh") or "").strip()
+    for edition in editions:
+        original = str(edition.get("title_zh") or "")
+        # Repair only a prior generated label, never a separately edited name.
+        old_label = _clean_title(_ZH_EDITION_RE.sub("", re.sub(r"(?:19|20)\d{2}年?", "", original)))
+        if title and old_label == title:
+            return normalized_programme_title_zh(original)
+    return title
 
 
 def _new_programme(candidate: Candidate, key: str) -> dict[str, Any]:
@@ -324,18 +340,19 @@ def _edition_record(candidate: Candidate) -> dict[str, Any]:
 
 
 def _clean_previous_programme(raw: dict[str, Any]) -> dict[str, Any]:
-    editions = raw.get("editions", [])
+    records = raw.get("editions", [])
+    editions = [deepcopy(item) for item in records if isinstance(item, dict)] if isinstance(records, list) else []
     return {
         "id": str(raw.get("id", "")).strip(),
         "slug": str(raw.get("slug", "")).strip() or "programme",
         "title": str(raw.get("title", "")).strip() or "Research training programme",
-        "title_zh": str(raw.get("title_zh", "")).strip(),
+        "title_zh": _previous_title_zh(raw, editions),
         "organizer": str(raw.get("organizer", "")).strip(),
         "organizer_zh": str(raw.get("organizer_zh", "")).strip(),
         "summary": str(raw.get("summary", "")).strip(),
         "summary_zh": str(raw.get("summary_zh", "")).strip(),
         "topics": [str(item) for item in raw.get("topics", []) if str(item).strip()],
-        "editions": [deepcopy(item) for item in editions if isinstance(item, dict)] if isinstance(editions, list) else [],
+        "editions": editions,
     }
 
 

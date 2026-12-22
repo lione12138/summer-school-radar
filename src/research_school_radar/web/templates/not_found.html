@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <meta name="theme-color" content="#292e53">
+  <title>404 · Page not found / 页面未找到 | Summa</title>
+  <link rel="icon" href="{{ root }}favicon.svg">
+  <script src="{{ root }}assets/js/theme-boot.js"></script>
+  <link rel="stylesheet" href="{{ root }}assets/css/base.css">
+  <link rel="stylesheet" href="{{ root }}assets/css/notice.css">
+</head>
+<body class="notice-page missing">
+  <header class="wrap"><a class="brand" href="{{ root }}">{% include "components/radar_icon.html" %} Summa</a></header>
+  <main class="notice">
+    <div class="wrap notice-inner">
+      <div>
+        <p class="notice-label">404</p>
+        <h1>Page not found<br><span lang="zh-Hans">页面未找到</span></h1>
+        <p>Search the directory or browse past editions.</p>
+        <p lang="zh-Hans">可以在项目目录中搜索，也可以查看历届记录。</p>
+        <nav class="notice-links" aria-label="Return to Summa / 返回项目目录">
+          <a class="button primary" href="{{ root }}en/">Browse opportunities</a>
+          <a class="button tonal" lang="zh-Hans" href="{{ root }}zh/">浏览项目</a>
+        </nav>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

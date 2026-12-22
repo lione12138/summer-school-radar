@@ -84,6 +84,15 @@ tr[data-funding="self-funded"] .card-status,tr[data-funding="low-fee"] .card-sta
 .library-search { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
 .library-search input { flex: 1 1 220px; max-width: 520px; }
 .library-search label { margin: 0; }
+.library-search select {
+  border: 1px solid var(--control-line); background: var(--panel); color: var(--ink);
+  padding: 8px 12px; min-height: 44px; min-width: 128px; border-radius: var(--radius);
+}
+.library-search .year-label { margin-left: 12px; }
+.library-status time { color: var(--ink); font-weight: 700; }
+.library-facts > div { display: flex; gap: 8px; align-items: baseline; }
+.library-facts .icon { color: var(--muted); }
+.library-card .card-actions .icon { width: 16px; height: 16px; }
 .library-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); column-gap: 32px; }
 .library-card { overflow-wrap: anywhere; display: flex; flex-direction: column; gap: 10px; padding: 20px 0 16px; border-top: 1px solid var(--line); }
 .library-status { font-size: .8125rem; color: var(--muted); }
@@ -116,8 +125,12 @@ tr[data-funding="self-funded"] .card-status,tr[data-funding="low-fee"] .card-sta
 }
 @media (max-width: 720px) {
   .library-grid { grid-template-columns: minmax(0,1fr); }
+  .library-card .card-actions a { min-height: 44px; }
   .library-search label { flex-basis: 100%; }
-  .library-search input { flex-basis: 140px; }
+  .library-search .year-label { margin: 0; flex-basis: auto; }
+  .library-search input { flex-basis: 100%; max-width: none; }
+  .library-search select { flex: 1; min-width: 0; }
+  .library-search .filter-reset { padding-inline: 8px; }
   .opportunity-table tr {
     grid-template-columns: minmax(0,1fr); row-gap: 6px; padding-block: 16px 8px;
     grid-template-areas: "title" "host" "place" "duration" "finance" "topics" "deadline" "actions";
@@ -143,4 +156,8 @@ tr[data-funding="self-funded"] .card-status,tr[data-funding="low-fee"] .card-sta
   html[lang="en"] .filters > .filter-group:first-child { margin-right: 100px; }
   html[lang="en"] .filter-mobile-toggle .icon { display: none; }
   html[lang="en"] .filter-mobile-toggle { padding-inline: 8px; font-size: .8125rem; }
+}
+
+@media (max-width: 420px) {
+  .library-search .year-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }

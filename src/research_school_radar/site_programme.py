@@ -1,17 +1,20 @@
 from __future__ import annotations
 
 import json
+import re
 from datetime import date
 from typing import Any
 
+from .detail_content import has_navigation
+from .localization import topics_label_zh
 from .programme_catalog import catalogue_deadline_status
 from .site_assets import render_template
 from .site_components import bilingual
 from .site_layout import footer_section, site_nav
 from .site_localization import language_urls
 from .site_seo import OG_IMAGE, SITE_URL, seo_description, seo_head
+from .urls import safe_external_url
 from .utils import topics_label
-from .localization import topics_label_zh
 
 
 def render_programme_page(programme: dict[str, Any], site_config: dict[str, Any]) -> str:
@@ -20,13 +23,14 @@ def render_programme_page(programme: dict[str, Any], site_config: dict[str, Any]
     title_zh = str(programme.get("title_zh") or title)
     organizer = str(programme.get("organizer") or "Organizer not stated")
     organizer_zh = str(programme.get("organizer_zh") or organizer)
-    summary = str(programme.get("summary") or f"A recurring research-training programme from {organizer}.")
-    summary_zh = str(programme.get("summary_zh") or summary)
     topics = [str(value) for value in programme.get("topics", [])]
     topic_en = topics_label(topics) or "Research training"
     topic_zh = topics_label_zh(topics) or "科研训练"
     editions = [item for item in programme.get("editions", []) if isinstance(item, dict)]
-    pattern = _programme_pattern(editions)
+    # The catalogue is newest first. A future edition awaiting verification
+    # should never bury an older edition that is still accepting applications.
+    editions.sort(key=edition_order)
+    summary = _programme_summary(programme, editions)
     description = seo_description(
         f"{title}: dates, application status, funding and fees across {len(editions)} verified edition"
         f"{'s' if len(editions) != 1 else ''}, linked to official sources."
@@ -47,20 +51,43 @@ def render_programme_page(programme: dict[str, Any], site_config: dict[str, Any]
             image_alt=f"{title} programme history on Summa",
             alternates=language_urls(path),
         ),
-        jsonld=_programme_jsonld(programme, path),
+        jsonld=_programme_jsonld({**programme, "editions": editions}, path),
         nav=site_nav(home="../index.html", root="../"),
         bilingual_title=bilingual(title, title_zh),
         organizer=bilingual(organizer, organizer_zh),
-        summary=bilingual(summary, summary_zh),
+        summary=summary,
         topics=bilingual(topic_en, topic_zh),
         edition_count=bilingual(
             f"{len(editions)} verified edition{'s' if len(editions) != 1 else ''}",
             f"已核实 {len(editions)} 届",
         ),
-        pattern=render_template("programme/pattern.html", **pattern) if editions else "",
-        edition_cards="".join(_edition_card(edition) for edition in editions),
+        pattern=render_template("programme/pattern.html", **_programme_pattern(editions)) if len(editions) > 1 else "",
+        edition_cards="".join(_edition_card(edition, show_title=len(editions) > 1) for edition in editions),
         footer=footer_section(updated, root="../"),
     )
+
+
+def edition_order(edition: dict[str, Any]) -> tuple[int, date]:
+    status = catalogue_deadline_status(edition)
+    return (
+        {"open": 0, "uncertain": 1, "closed": 2}[status],
+        (_parse_date(edition.get("deadline")) or date.max) if status == "open" else date.max,
+    )
+
+
+def _programme_summary(programme: dict[str, Any], editions: list[dict[str, Any]]) -> str:
+    """Omit title echoes and navigation fragments from older catalogue captures."""
+    en = str(programme.get("summary") or "").strip()
+    zh = str(programme.get("summary_zh") or "").strip()
+    titles = {str(row.get(field) or "").strip() for row in [programme, *editions] for field in ("title", "title_zh")}
+    for text in (en, zh):
+        if text and (text in titles or has_navigation(text) or re.search(
+            r"^(?:home|主页)\s*[-|]|(?:overview|概览)\s*·.*\(indico\)|\bwelcome-courses-"
+            r"|does not support javascript|浏览器不支持|主页\s+目录\s+搜索",
+            text, re.I,
+        )):
+            return ""
+    return bilingual(en, zh) if en else ""
 
 
 def _programme_pattern(editions: list[dict[str, Any]]) -> dict[str, str]:
@@ -86,8 +113,8 @@ def _programme_pattern(editions: list[dict[str, Any]]) -> dict[str, str]:
         duration_en, duration_zh = "Not stated", "未说明"
     return {
         "basis": bilingual(
-            f"Observed across {len(editions)} verified edition{'s' if len(editions) != 1 else ''}; no future call is inferred.",
-            f"基于已核实的 {len(editions)} 届记录；不据此推断下一届招生。",
+            f"Based on {len(editions)} verified editions. These are past observations and no future call is inferred.",
+            f"仅汇总已核实的 {len(editions)} 届记录，无法据此推断下一届招生安排。",
         ),
         "years": bilingual(years, years),
         "duration": bilingual(duration_en, duration_zh),
@@ -101,37 +128,41 @@ def _unique(values) -> list[str]:
     return list(dict.fromkeys(value.strip() for value in values if value.strip()))
 
 
-def _edition_card(edition: dict[str, Any]) -> str:
-    status_key, status_en, status_zh = _edition_status(edition)
+def edition_fields(edition: dict[str, Any]) -> dict[str, str]:
+    """Use the same dates, fee and venue from one specific edition on both indexes."""
+    count = len(edition.get("sessions") or [])
     dates_en, dates_zh = _edition_dates(edition)
+    if count > 1:
+        dates_en = f"{count} programme sessions · Overall window {dates_en}"
+        dates_zh = f"{count} 个可选时段 · 总体日期范围 {dates_zh}"
     deadline_en, deadline_zh = _edition_deadline(edition)
-    session_count = len(edition.get("sessions", []))
+    location = str(edition.get("location") or "")
+    funding = str(edition.get("financial_summary") or "")
     detail_path = str(edition.get("detail_path") or "")
+    return {
+        "dates": bilingual(dates_en, dates_zh),
+        "deadline": bilingual(deadline_en, deadline_zh) if deadline_en else "",
+        "location": bilingual(location or "Location not stated", str(edition.get("location_zh") or location or "地点未说明")),
+        "funding": bilingual(
+            funding or "Funding or fee not stated",
+            str(edition.get("financial_summary_zh") or funding or "资助或费用未说明"),
+        ),
+        "detail_href": f"../{detail_path}" if detail_path else "",
+    }
+
+
+def _edition_card(edition: dict[str, Any], *, show_title: bool) -> str:
+    status_key, status_en, status_zh = _edition_status(edition)
+    start = _parse_date(edition.get("start_date"))
     return render_template(
         "programme/edition_card.html",
         status_key=status_key,
         status=bilingual(status_en, status_zh),
-        title=bilingual(str(edition.get("title") or "Edition"), str(edition.get("title_zh") or "")),
-        dates=bilingual(dates_en, dates_zh),
-        deadline=bilingual(deadline_en, deadline_zh) if deadline_en else "",
-        sessions=(
-            bilingual(
-                f"{session_count} programme sessions",
-                f"{session_count} 个项目时段",
-            )
-            if session_count > 1
-            else ""
-        ),
-        location=bilingual(
-            str(edition.get("location") or "Location not stated"),
-            str(edition.get("location_zh") or "地点未说明"),
-        ),
-        funding=bilingual(
-            str(edition.get("financial_summary") or "Funding or fee not stated"),
-            str(edition.get("financial_summary_zh") or "资助或费用未说明"),
-        ),
-        detail_href=f"../{detail_path}" if detail_path else "",
-        official_url=str(edition.get("official_url") or ""),
+        state=catalogue_deadline_status(edition),
+        year=start.year if start else None,
+        title=bilingual(str(edition.get("title") or "Edition"), str(edition.get("title_zh") or "")) if show_title else "",
+        official_url=safe_external_url(edition.get("official_url")),
+        **edition_fields(edition),
     )
 
 
@@ -164,14 +195,13 @@ def _edition_dates(edition: dict[str, Any]) -> tuple[str, str]:
     return english, chinese
 
 
-def _edition_deadline(edition: dict[str, Any]) -> tuple[str, str]:
+def _edition_deadline(edition: dict[str, Any], *, label: bool = True) -> tuple[str, str]:
     deadline = _parse_date(edition.get("deadline"))
     if deadline is None:
         return "", ""
-    return (
-        f"Application deadline: {deadline.strftime('%d %b %Y')}",
-        f"申请截止：{deadline.year}年{deadline.month}月{deadline.day}日",
-    )
+    en = deadline.strftime("%d %b %Y")
+    zh = f"{deadline.year}年{deadline.month}月{deadline.day}日"
+    return (f"Application deadline: {en}", f"申请截止：{zh}") if label else (en, zh)
 
 
 def _programme_jsonld(programme: dict[str, Any], path: str) -> str:

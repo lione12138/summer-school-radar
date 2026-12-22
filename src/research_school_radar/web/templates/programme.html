@@ -12,25 +12,42 @@
 </head>
 <body class="programme-page" data-page-title-en="{{ title }} — Programme history · Summa" data-page-title-zh="{{ title_zh }} — 历届项目 · Summa">
   {{ nav|safe }}
-  <main class="wrap programme-main">
-    <div class="programme-path">
-      <a class="detail-back" href="../index.html#programme-library" data-i18n="programme.back">&larr; Back to programme library</a>
-      <span data-i18n="programme.label">Recurring programme</span>
-    </div>
-    <header class="programme-hero">
+  {% from "components/icons.html" import icon %}
+  <header class="programme-hero" id="top">
+    <div class="wrap">
+      <div class="programme-path">
+        <a class="detail-back" href="../index.html#programme-library">{{ icon("arrow") }}<span data-i18n="browse.library">Past editions</span></a>
+        <span data-i18n="programme.view">Programme history</span>
+      </div>
       <h1>{{ bilingual_title|safe }}</h1>
       <p class="programme-org">{{ organizer|safe }}</p>
-      <p class="lead">{{ summary|safe }}</p>
       <div class="programme-meta"><span>{{ edition_count|safe }}</span><span>{{ topics|safe }}</span></div>
-    </header>
-    {{ pattern|safe }}
-    <section class="programme-editions">
-      <div class="section-head">
-        <h2 data-i18n="programme.editions">Verified editions</h2>
-        <p data-i18n="programme.editions.lead">Each edition keeps its own dates, application status, fees, funding and official link.</p>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1" class="wrap programme-main">
+    <div class="programme-columns">
+      <section class="programme-editions" aria-labelledby="edition-heading">
+        <div class="section-head">
+          {{ icon("bookmark") }}<h2 id="edition-heading" data-i18n="programme.editions">Verified editions</h2>
+        </div>
+        <div class="edition-list">{{ edition_cards|safe }}</div>
+      </section>
+      <div class="programme-context">
+        {% if summary %}
+        <section aria-labelledby="summary-heading">
+          <h2 id="summary-heading" data-i18n="detail.overview">Overview</h2>
+          <p>{{ summary|safe }}</p>
+        </section>
+        {% endif %}
+        {% if pattern %}{{ pattern|safe }}{% else %}
+        <p class="history-note">
+          <span class="lang-en" lang="en">Only one edition is on record. Dates, eligibility and costs may change for future editions.</span>
+          <span class="lang-zh" lang="zh">目前仅收录一届。今后的日期、申请资格和费用可能调整。</span>
+        </p>
+        {% endif %}
+        <a class="return-link" href="../index.html#opportunities"><span data-i18n="browse.open">Open applications</span>{{ icon("arrow") }}</a>
       </div>
-      <div class="edition-list">{{ edition_cards|safe }}</div>
-    </section>
+    </div>
   </main>
   {{ footer|safe }}
   <script src="../assets/js/i18n.js"></script>

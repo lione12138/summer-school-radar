@@ -11,26 +11,49 @@
   <link rel="stylesheet" href="../assets/css/detail.css">
 </head>
 <body class="detail-page" data-page-title-en="{{ title }} · Summa" data-page-title-zh="{{ title_zh }} · Summa">
+  {% from "components/icons.html" import icon %}
+  {% macro text(en, zh) -%}{% include "components/bilingual.html" %}{%- endmacro %}
+  {% macro action_links() -%}
+    {% if official_url %}<a class="button primary" href="{{ official_url }}" target="_blank" rel="noopener"><span data-i18n="action.official.open">Open official page</span>{{ icon("external") }}</a>{% endif %}
+    {{ calendar|safe }}
+  {%- endmacro %}
   {{ nav|safe }}
-  <header class="detail-header">
+  <header class="detail-header" id="edition-header">
     <div class="wrap">
       <div class="detail-links">
+        {% if archived and not unconfirmed %}
+        <a class="detail-back" href="../index.html#programme-library" data-i18n="programme.back">&larr; Back to programme library</a>
+        {% else %}
         <a class="detail-back" href="../index.html#opportunities" data-i18n="detail.back">&larr; Back to opportunities</a>
+        {% endif %}
         {% if programme_href %}<a class="detail-back" href="{{ programme_href }}" data-i18n="programme.view">View programme</a>{% endif %}
       </div>
       <h1>{{ bilingual_title|safe }}</h1>
       <p class="detail-org">{{ organization|safe }}</p>
       <div class="detail-facts">
         <span class="status-badge {{ status_class }}">{{ status|safe }}</span>
-        <span>{{ duration|safe }}</span>
+        <span class="attendance-dates">{{ icon("date") }}<span>{{ duration|safe }}</span></span>
         <span>{{ mode|safe }}</span>
       </div>
     </div>
   </header>
-  <main class="detail-main">
+  <nav class="detail-jumps" aria-labelledby="edition-jumps">
+    <div class="wrap">
+      <span class="sr-only" id="edition-jumps">{{ text("On this page", "本页目录") }}</span>
+      <a href="#overview" data-i18n="detail.overview">Overview</a>
+      <a href="#eligibility">{{ text("Eligibility", "申请条件") }}</a>
+      {% if detail_sections %}<a class="jump-programme" href="#programme-content-1">{{ text("Programme details", "项目详情") }}</a>{% endif %}
+      <a href="#official-source" data-i18n="detail.source">Official source</a>
+    </div>
+  </nav>
+  <main id="main-content" tabindex="-1" class="detail-main">
     <div class="wrap detail-grid">
       <aside class="decision-card" aria-labelledby="snapshot-title">
+        {% if archived or unconfirmed %}
+        <h2 id="snapshot-title">{{ text("Edition details", "本届信息") }}</h2>
+        {% else %}
         <h2 id="snapshot-title" data-i18n="detail.snapshot">Application snapshot</h2>
+        {% endif %}
         <dl class="decision-facts">
           <dt data-i18n="detail.deadline">Application deadline</dt>
           <dd class="deadline-value">{{ deadline|safe }}</dd>
@@ -42,28 +65,35 @@
           <dd>{{ topics|safe }}</dd>
         </dl>
         {{ session_schedule|safe }}
-        <a class="funding-context" href="#overview" data-i18n="detail.coverage">See the overview for coverage and eligibility</a>
-        <div class="detail-actions">{% if official_url %}<a class="button primary" href="{{ official_url }}" target="_blank" rel="noopener" data-i18n="action.official.open">Open official page</a>{% endif %}{{ calendar|safe }}</div>
+        {% if unconfirmed %}
+        <span class="note">{{ text("The application status is unconfirmed. Check the original announcement for updates.", "申请状态尚未核实，请查阅官网的最新公告。") }}</span>
+        {% elif archived %}
+        <span class="note">{{ text("Applications have closed. Dates and costs may change for future editions.", "本届申请已结束，下一届的日期和费用可能调整。") }}</span>
+        {% else %}
+        <div class="detail-actions">{{ action_links() }}</div>
         <span class="note" data-i18n="detail.verify">Always verify eligibility, fees, funding, and dates on the official page.</span>
+        {% endif %}
       </aside>
       <div class="detail-stack">
-        <section class="detail-panel anchor" id="overview"><h2 data-i18n="detail.overview">Overview</h2><p>{{ summary|safe }}</p></section>
-        <section class="detail-panel"><h2 data-i18n="detail.eligibility">Who should apply</h2><p>{{ eligibility|safe }}</p></section>
+        <section class="detail-panel anchor" id="overview" tabindex="-1"><h2 data-i18n="detail.overview">Overview</h2><p>{{ summary|safe }}</p></section>
+        <section class="detail-panel anchor" id="eligibility" tabindex="-1"><h2 data-i18n="detail.eligibility">Who should apply</h2><p>{{ eligibility|safe }}</p></section>
         {% for section in detail_sections %}
-        <section class="detail-panel programme-content">
+        <section class="detail-panel programme-content" id="programme-content-{{ loop.index }}" tabindex="-1">
           <h2><span class="lang-en">{{ section.heading }}</span><span class="lang-zh">{{ section.heading_zh }}</span></h2>
           {% for english, chinese in section.paragraphs %}<p><span class="lang-en">{{ english }}</span><span class="lang-zh">{{ chinese }}</span></p>{% endfor %}
           <a class="source-link" href="{{ section.source_url }}" target="_blank" rel="noopener" data-i18n="detail.content.source">Read the official details ↗</a>
         </section>
         {% endfor %}
+        {% if qualification and not archived and not unconfirmed %}
         <details class="detail-panel"><summary data-i18n="detail.why">Why this status</summary><p>{{ qualification|safe }}</p></details>
-        <section class="detail-panel">
+        {% endif %}
+        <section class="detail-panel source-evidence" id="official-source" tabindex="-1">
           <h2 data-i18n="detail.source">Official source</h2>
-          <p class="muted" data-i18n="detail.source.original">Original source evidence is retained below for verification.</p>
+          {% if evidence_items %}<p class="muted" data-i18n="detail.source.original">Original source evidence is retained below for verification.</p>{% endif %}
           {% for item in evidence_items %}
-          <details class="evidence-item" open>
+          <details class="evidence-item" id="evidence-{{ loop.index }}" open>
             <summary data-i18n="{{ item.label }}">{{ item.title }}</summary>
-            <blockquote>{{ item.text }}</blockquote>
+            <blockquote{% if item.url or source_url %} cite="{{ item.url or source_url }}"{% endif %}>{{ item.text }}</blockquote>
             {% if item.url and item.url != source_url %}<a class="source-link" href="{{ item.url }}" target="_blank" rel="noopener" data-i18n="detail.content.source">Read the official details ↗</a>{% endif %}
           </details>
           {% endfor %}
@@ -73,10 +103,11 @@
           <p class="muted" data-i18n="detail.source.unavailable">No safe official URL is available for this record.</p>
           {% endif %}
         </section>
+        <a class="detail-start" href="#edition-header">{{ icon("arrow") }}{{ text("Back to top", "返回顶部") }}</a>
       </div>
     </div>
   </main>
-  <div class="mobile-actions">{% if official_url %}<a class="button primary" href="{{ official_url }}" target="_blank" rel="noopener" data-i18n="action.official.open">Open official page</a>{% endif %}{{ calendar|safe }}</div>
+  {% if not archived and not unconfirmed and (official_url or calendar) %}<div class="mobile-actions">{{ action_links() }}</div>{% endif %}
   {{ footer|safe }}
   <script src="../assets/js/i18n.js"></script>
 </body>

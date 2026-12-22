@@ -8,15 +8,14 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import unquote
 
-from bs4 import BeautifulSoup
-
-from .atomic_io import write_text_atomic
 from .models import Candidate
 from .programme_catalog import programme_path
+from .site_archive_detail import refresh_archive_detail
 from .site_assets import render_template
 from .site_components import bilingual
 from .site_paths import candidate_detail_href
 from .site_programme import _edition_dates, _edition_status
+from .site_withdrawal import write_withdrawn_page
 from .urls import safe_external_url
 from .utils import DISPLAY_MIN_DURATION_DAYS
 
@@ -38,25 +37,28 @@ def archive_display_copy(candidate: Candidate) -> Candidate:
 
 def refresh_retained_editions(
     output_dir: Path, programmes: list[dict[str, Any]], current: list[Candidate],
+    site_config: dict[str, Any] | None = None,
 ) -> list[str]:
     """Keep original detail evidence, but retire stale recommendations and calendars.
 
     The deployment seeds the previous bilingual detail pages plus programmes.json.
     Localized pages are regenerated from the refreshed originals afterwards.
     """
-    active = {candidate_detail_href(candidate) for candidate in current}
+    active = {unquote(candidate_detail_href(candidate)) for candidate in current}
+    rendered = active.copy()
     rows = []
     for programme in programmes:
         for edition in programme["editions"]:
             href = str(edition.get("detail_path") or "")
             path = unquote(href)
-            if href in active or not re.fullmatch(r"opportunities/[\w-]+\.html", path):
+            if path in rendered or not re.fullmatch(r"opportunities/[\w-]+\.html", path):
                 continue
             target = output_dir / path
             if not target.is_file() or not target.resolve().is_relative_to(output_dir.resolve()):
                 continue
-            if not _update_retained_detail(target, edition, programme_path(programme)):
+            if not refresh_archive_detail(target, edition, programme, site_config):
                 continue
+            rendered.add(path)
             if (
                 edition["deadline_status"] == "closed"
                 and edition.get("mode") in {"in-person", "hybrid"}
@@ -66,29 +68,13 @@ def refresh_retained_editions(
                 and safe_external_url(edition.get("official_url"))
             ):
                 rows.append(_retained_archive_row(programme, edition))
+    # Old aliases and already withdrawn URLs are not necessarily in today's
+    # withdrawal manifest. Give them the current notice, never a stale CTA.
+    for target in (output_dir / "opportunities").glob("*.html"):
+        path = target.relative_to(output_dir).as_posix()
+        if path not in rendered:
+            write_withdrawn_page(output_dir, path, only_existing=True)
     return rows
-
-
-def _update_retained_detail(target: Path, edition: dict[str, Any], programme_href: str) -> bool:
-    doc = BeautifulSoup(target.read_text(encoding="utf-8"), "html.parser")
-    badge = doc.select_one(".detail-header .status-badge")
-    if badge is None:
-        # A withdrawal notice must never be converted back into a listing.
-        return False
-    status_key, status_en, _ = _edition_status(edition)
-    badge["class"] = ["status-badge", "found"]
-    badge["data-i18n"] = status_key
-    badge.string = status_en
-    for link in doc.select("a[data-i18n='programme.view']"):
-        link["href"] = f"../{programme_href}"
-    for calendar in doc.select(".cal"):
-        calendar.decompose()
-    for reason in doc.select("[data-i18n='detail.why']"):
-        section = reason.find_parent("details")
-        if section:
-            section.decompose()
-    write_text_atomic(target, str(doc))
-    return True
 
 
 def _retained_archive_row(programme: dict[str, Any], edition: dict[str, Any]) -> str:
@@ -103,6 +89,7 @@ def _retained_archive_row(programme: dict[str, Any], edition: dict[str, Any]) ->
     ]).lower()
     return render_template(
         "home/archive_row.html",
+        year=str(edition.get("start_date") or "")[:4],
         status_key=status_key,
         status_en=status_en,
         title=bilingual(edition.get("title") or programme["title"], edition.get("title_zh") or ""),

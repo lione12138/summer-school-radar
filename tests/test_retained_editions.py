@@ -12,6 +12,7 @@ from research_school_radar.site import write_site
 from research_school_radar.site_home_page import render_site
 from research_school_radar.site_integrity import validate_site
 from research_school_radar.site_paths import candidate_detail_href
+from research_school_radar.site_seo import SITE_URL
 
 
 def _school(number, deadline):
@@ -91,3 +92,44 @@ def test_full_library_paginates_after_searching_all_editions():
     assert any("hydrology research school 17" in card["data-search"] for card in cards)
     assert home.select_one("#library-pagination #library-next")
     assert home.select_one("#opportunities .library-card") is None
+    assert home.select_one("select#library-year")
+    assert all(card.get("data-year") == str(schools[0].start_date.year) for card in cards)
+
+
+def test_legacy_detail_rebuild_preserves_bilingual_content_and_evidence_without_reviving_actions(tmp_path):
+    school = _school(8, date.today())
+    write_site([school], [], tmp_path)
+    path = tmp_path / candidate_detail_href(school)
+    path.write_text("""
+        <header class="detail-header"><span class="status-badge">Open</span></header>
+        <h2 data-i18n="detail.eligibility">Who should apply</h2>
+        <p><span class="lang-en">PhD applicants</span><span class="lang-zh">博士生</span></p>
+        <section><h2 data-i18n="detail.source">Official source</h2>
+        <p><span class="lang-en">Tuition &amp; meals included.</span></p></section>
+        <a class="cal" href="https://example.org/stale">Old calendar</a>
+        <script type="application/ld+json">{"@type":"Event","offers":{"price":"300"}}</script>
+    """, encoding="utf-8")
+    for _ in range(2):
+        write_site([], [], tmp_path)
+        for lang, audience in (("en", "PhD applicants"), ("zh", "博士生")):
+            doc = BeautifulSoup((tmp_path / lang / path.relative_to(tmp_path)).read_text(encoding="utf-8"), "html.parser")
+            assert doc.select_one(".detail-jumps [href='#official-source']")
+            assert audience in doc.select_one("#eligibility").get_text()
+            assert [item.get_text(strip=True) for item in doc.select("blockquote")] == ["Tuition & meals included."]
+            assert not doc.select(".cal,.detail-actions,.mobile-apply")
+            assert "offers" not in json.loads(doc.select_one('script[type="application/ld+json"]').string)
+            assert "Application deadline" not in doc.select_one(".deadline-value").get_text()
+
+
+def test_orphan_and_missing_pages_offer_valid_routes_without_indexing(tmp_path):
+    orphan = tmp_path / "opportunities" / "stale-alias.html"
+    orphan.parent.mkdir()
+    orphan.write_text('<a class="cal" href="https://example.org/stale">Old calendar</a>', encoding="utf-8")
+    write_site([], [], tmp_path)
+    for page in (orphan, tmp_path / "zh" / orphan.relative_to(tmp_path), tmp_path / "404.html"):
+        doc = BeautifulSoup(page.read_text(encoding="utf-8"), "html.parser")
+        assert len(doc.select('meta[name=robots]')) == 1
+        assert "noindex" in doc.select_one('meta[name=robots]')["content"]
+        assert doc.select_one(".notice-links") and not doc.select(".cal")
+    assert {a["href"] for a in doc.select(".notice-links a")} == {SITE_URL + "en/", SITE_URL + "zh/"}
+    assert all(link["href"].startswith(SITE_URL) for link in doc.select("link[rel=stylesheet]"))

@@ -10,6 +10,7 @@ from .site_assets import render_template
 from .site_components import bilingual
 from .site_layout import footer_section, site_nav
 from .site_localization import language_urls
+from .site_programme import edition_fields, edition_order
 from .site_seo import OG_IMAGE, SITE_URL, seo_head
 
 
@@ -152,6 +153,22 @@ def render_topic_page(
 ) -> str:
     path = f"topics/{facet.key}.html"
     canonical = SITE_URL + path
+    # Keep every programme in a single section. Sort verified open calls by
+    # the deadline of the edition we actually link to, not the latest edition.
+    rows = [(programme, _featured_edition(programme)) for programme in programmes]
+    rows.sort(key=lambda row: edition_order(row[1]))
+    groups = []
+    for key, label, label_zh in (
+        ("open", "Applications open", "申请开放"),
+        ("uncertain", "Application status unconfirmed", "申请状态待核实"),
+        ("closed", "Past calls", "已截止项目"),
+    ):
+        cards = [
+            _programme_card(programme, edition) for programme, edition in rows
+            if catalogue_deadline_status(edition) == key
+        ]
+        if cards:
+            groups.append({"key": key, "label": bilingual(label, label_zh), "cards": cards})
     return render_template(
         "topic.html",
         title=facet.title,
@@ -165,12 +182,12 @@ def render_topic_page(
             image_alt=f"{facet.title} on Summa",
             alternates=language_urls(path),
         ),
-        jsonld=_topic_jsonld(facet, programmes, path),
+        jsonld=_topic_jsonld(facet, [programme for programme, _ in rows], path),
         nav=site_nav(home="../index.html", root="../"),
         bilingual_title=bilingual(facet.title, facet.title_zh),
         description=bilingual(facet.description, facet.description_zh),
         count=_topic_counts(programmes),
-        cards="".join(_programme_card(programme) for programme in programmes),
+        groups=groups,
         footer=footer_section(date.today().isoformat(), root="../"),
     )
 
@@ -178,6 +195,7 @@ def render_topic_page(
 def render_topic_links(pages: list[tuple[TopicFacet, list[dict[str, Any]]]]) -> str:
     links = [
         {
+            "subject": facet.key,
             "href": f"topics/{facet.key}.html",
             "title": bilingual(facet.title, facet.title_zh),
             "count": _topic_counts(programmes),
@@ -187,17 +205,14 @@ def render_topic_links(pages: list[tuple[TopicFacet, list[dict[str, Any]]]]) -> 
     return render_template("home/topic_links.html", links=links) if links else ""
 
 
-def _programme_status(programme: dict[str, Any]) -> str:
+def _featured_edition(programme: dict[str, Any]) -> dict[str, Any]:
     editions = programme.get("editions") or [programme.get("latest_edition") or {}]
-    statuses = {catalogue_deadline_status(edition) for edition in editions}
-    if "open" in statuses:
-        return "open"
-    return "uncertain" if "uncertain" in statuses else "closed"
+    return min(editions, key=edition_order)
 
 
 def _topic_counts(programmes: list[dict[str, Any]]) -> str:
     # Count distinct programmes, even when several editions remain open.
-    statuses = [_programme_status(programme) for programme in programmes]
+    statuses = [catalogue_deadline_status(_featured_edition(programme)) for programme in programmes]
     opened, archived, uncertain = (statuses.count(state) for state in ("open", "closed", "uncertain"))
     return bilingual(
         f"{opened} open · {archived} archived" + (f" · {uncertain} unconfirmed" if uncertain else ""),
@@ -205,12 +220,8 @@ def _topic_counts(programmes: list[dict[str, Any]]) -> str:
     )
 
 
-def _programme_card(programme: dict[str, Any]) -> str:
-    status = {
-        "open": ("Applications open", "申请开放"),
-        "closed": ("Programme library", "周期项目库"),
-        "uncertain": ("Application status unconfirmed", "申请状态待核实"),
-    }[_programme_status(programme)]
+def _programme_card(programme: dict[str, Any], edition: dict[str, Any]) -> str:
+    count = len(programme.get("editions") or [])
     return render_template(
         "topic/programme_card.html",
         href=f"../programmes/{programme['slug']}.html",
@@ -219,15 +230,9 @@ def _programme_card(programme: dict[str, Any]) -> str:
             str(programme.get("organizer") or "Organizer not stated"),
             str(programme.get("organizer_zh") or ""),
         ),
-        summary=bilingual(
-            _compact(str(programme.get("summary") or "Verified research-training programme.")),
-            _compact(str(programme.get("summary_zh") or "")),
-        ),
-        edition_count=bilingual(
-            f"{programme.get('edition_count', 0)} verified edition(s)",
-            f"已核实 {programme.get('edition_count', 0)} 届",
-        ),
-        latest_status=bilingual(*status),
+        edition_count=bilingual(f"{count} verified editions", f"已核实 {count} 届") if count > 1 else "",
+        state=catalogue_deadline_status(edition),
+        **edition_fields(edition),
     )
 
 
@@ -239,11 +244,6 @@ def _matches(programme: dict[str, Any], facet: TopicFacet) -> bool:
 
 def _normalize_topic(value: object) -> str:
     return " ".join(str(value).strip().casefold().replace("&", "and").split())
-
-
-def _compact(value: str, limit: int = 260) -> str:
-    value = " ".join(value.split())
-    return value if len(value) <= limit else value[: limit - 1].rstrip() + "…"
 
 
 def _topic_jsonld(

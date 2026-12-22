@@ -23,7 +23,7 @@ from .programme_catalog import (
 from .publication import approved_scanner_records, is_archive_candidate, is_display_candidate, is_upcoming_candidate
 from .record_audit import filter_display_candidates_by_audit
 from .review import build_review_queue
-from .site_assets import read_static_asset, write_static_assets
+from .site_assets import read_static_asset, render_template, write_static_assets
 from .site_components import (
     duration_label as _duration,
     public_location as _public_location,
@@ -214,7 +214,7 @@ def write_site(
     programmes = [item for item in catalogue.get("programmes", []) if isinstance(item, dict)]
     programme_by_edition = programme_lookup(catalogue)
     programme_hrefs = {edition_id: programme_path(programme) for edition_id, programme in programme_by_edition.items()}
-    retained_archive_rows = refresh_retained_editions(output_dir, programmes, detail_candidates)
+    retained_archive_rows = refresh_retained_editions(output_dir, programmes, detail_candidates, site_config)
 
     programme_dir = output_dir / "programmes"
     programme_dir.mkdir(parents=True, exist_ok=True)
@@ -300,6 +300,7 @@ def write_site(
     # The x-default root is deliberately a lightweight language selector. The
     # complete, indexable directory lives under the explicit language URLs.
     write_text_atomic(path, render_language_selector(site_config or {}))
+    write_text_atomic(output_dir / "404.html", render_template("not_found.html", root=_SITE_URL))
     write_text_atomic(output_dir / "sitemap.xml", sitemap_xml(sitemap_pages(output_dir)))
     # Return the English directory page for backwards compatibility with the
     # Python API: callers historically consumed the substantive homepage from

@@ -55,9 +55,7 @@ def render_opportunity_detail(
         candidate.eligibility.strip()
         or "No specific eligibility criteria were confirmed in the available evidence."
     )
-    qualification = candidate.recommendation_reason.strip() or (
-        "Official dates, funding or fee information, organizer, and programme location are shown with source evidence where available."
-    )
+    qualification = candidate.recommendation_reason.strip() or financial_summary_short(candidate)
     evidence_items = [
         {"label": label, "title": title, "text": text.strip(),
          "url": safe_external_url(candidate.evidence_sources.get(key + "_evidence")
@@ -70,11 +68,12 @@ def render_opportunity_detail(
         )
         if text.strip()
     ]
-    calendar = deadline_cell(candidate.deadline, candidate.title, official, show_date=False) if candidate.deadline else ""
     canonical = SITE_URL + candidate_detail_href(candidate)
     archived = is_archive_candidate(candidate)
-    if not candidate.recommendation_reason:
-        qualification = financial_summary_short(candidate)
+    unconfirmed = not archived and (candidate.is_past or candidate.deadline_status != "open")
+    calendar = ""
+    if not archived and not unconfirmed and candidate.deadline:
+        calendar = deadline_cell(candidate.deadline, candidate.title, official, show_date=False)
     meta_description = seo_description(
         f"{candidate.title}. {summary} Dates: {duration}; location: {location}; "
         f"funding or fee: {financial_summary_short(candidate)}."
@@ -97,6 +96,8 @@ def render_opportunity_detail(
         jsonld=event_jsonld_block(candidate, public_location=public_location),
         nav=site_nav(home="../index.html", root="../"),
         programme_href=programme_href,
+        archived=archived,
+        unconfirmed=unconfirmed,
         status_class=status_class,
         status=bilingual(status_label, status_zh(status_label)),
         bilingual_title=bilingual(candidate.title, candidate.title_zh),
@@ -110,10 +111,7 @@ def render_opportunity_detail(
         summary=bilingual(summary, candidate.summary_zh),
         eligibility=bilingual(eligibility, candidate.eligibility_zh or (
             "" if candidate.eligibility.strip() else "现有官方资料中未核实到具体资格限制。")),
-        qualification=(bilingual("Applications have closed for this edition.", "本届申请已截止，仅供查阅。")
-                       if archived else bilingual(qualification, candidate.recommendation_reason_zh
-                                                  or financial_summary_zh(candidate))),
-        qualification_class="" if archived else "qualified",
+        qualification=bilingual(qualification, candidate.recommendation_reason_zh or financial_summary_zh(candidate)),
         evidence_items=evidence_items,
         detail_sections=[dict(section, paragraphs=list(zip(section['text'].split('\n\n'),
                                                           section['text_zh'].split('\n\n'))))
@@ -124,6 +122,6 @@ def render_opportunity_detail(
         session_schedule=session_schedule,
         location=bilingual(location, location_cn),
         topics=bilingual(topics, topics_cn),
-        calendar="" if archived or candidate.deadline_status != "open" else calendar,
+        calendar=calendar,
         footer=footer_section(updated, root="../"),
     )

@@ -28,7 +28,7 @@
       </div>
     </div>
   </header>
-  <main class="wrap">
+  <main id="main-content" tabindex="-1" class="wrap">
     {{ freshness_warning|safe }}
     <div class="directory-bar">
       <nav class="browse-switch" data-i18n-aria-label="browse.label" aria-label="Browse opportunities">
@@ -52,13 +52,18 @@
     {{ upcoming_section|safe }}
     {{ archive_section|safe }}
     {{ topic_links|safe }}
-    {% if coverage_warning %}<aside id="coverage-note"><a href="sources.html">{{ coverage_warning|safe }}</a></aside>{% endif %}
+    {% if coverage_warning %}<aside id="coverage-note"><a href="sources.html?health=persistent">{{ coverage_warning|safe }}</a></aside>{% endif %}
     <details class="home-information">
       <summary data-i18n="home.information">Sources, methodology & frequently asked questions</summary>
       <details class="hero-disclaimer">
         <summary data-i18n="hero.disclaimer.summary">Before applying: verify the official page</summary>
         <p data-i18n="hero.disclaimer">Use this as a starting point, not the only source. Information is collected from official university and organization pages, but automated extraction can still be wrong. Always verify deadlines, fees, funding, and eligibility on the official page. High-quality official sources that cannot be collected automatically are listed in Collection Notes. Wishing everyone admission to a programme they are excited about.</p>
       </details>
+      <nav class="guide-nav" aria-label="Guide to Summa" data-i18n-aria-label="nav.guide">
+        <a href="#how" data-i18n="nav.how">How it works</a>
+        <a href="#about" data-i18n="about.title">About Summa</a>
+        <a href="#faq" data-i18n="faq.title">Frequently asked</a>
+      </nav>
     {{ status_banner|safe }}
     {{ notes_section|safe }}
     {{ subscribe_section|safe }}

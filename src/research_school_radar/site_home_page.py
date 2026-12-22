@@ -368,6 +368,7 @@ def _archive_row(candidate: Candidate, programme_href: str = "") -> str:
     status_key, status_en = _library_status(candidate)
     return render_template(
         "home/archive_row.html",
+        year=candidate.start_date.year if candidate.start_date else "",
         status_key=status_key,
         status_en=status_en,
         title=_bilingual(candidate.title, candidate.title_zh),

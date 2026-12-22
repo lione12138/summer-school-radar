@@ -11,54 +11,86 @@
 </head>
 <body class="sources-page" data-page-title-en="Sources &amp; Coverage · Summa" data-page-title-zh="来源与覆盖范围 · Summa">
   {{ nav|safe }}
-  <header class="source-intro wrap">
-    <div class="source-links">
-      <a class="source-back" href="index.html">
-        <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12H4m7-7-7 7 7 7"/></svg>
-        <span data-i18n="sources.back">Back to opportunities</span>
-      </a>
-      <a href="sources.json" data-i18n="sources.json">Source JSON</a>
-    </div>
-    <h1 data-i18n="sources.title">Sources &amp; Coverage</h1>
-    <p data-i18n="sources.lead">Official academic sources checked by Summa. See their coverage, latest successful scan and any collection issues.</p>
-    <div class="source-meta">
-      <span>{{ enabled_count|safe }}</span>
-      <span>{{ disabled_count|safe }}</span>
-      <span>{{ source_scan_date|safe }}</span>
-      {% if manual_section %}<a href="#manual-sources" data-i18n="sources.direct">Sources to Check Directly</a>{% endif %}
+  {% from "components/icons.html" import icon %}
+  <header class="source-intro">
+    <div class="wrap">
+      <div>
+        <a class="source-back" href="index.html">{{ icon("arrow") }}<span data-i18n="sources.back">Back to opportunities</span></a>
+        <h1 data-i18n="sources.title">Sources &amp; Coverage</h1>
+        <p class="source-meta">{{ source_scan_date|safe }}</p>
+      </div>
+      <div class="source-overview">
+        <div class="source-totals">
+          <strong>{{ enabled_count|safe }}</strong>
+          <span>{{ disabled_count|safe }}</span>
+        </div>
+        {% if enabled_total %}
+        <div class="coverage-bar" aria-hidden="true">
+          {% for key, count, en, zh in coverage if count %}
+          <span class="coverage-{{ key }}" style="flex-grow: {{ count }}"></span>
+          {% endfor %}
+        </div>
+        <dl class="source-key">
+          {% for key, count, en, zh in coverage %}
+          <div>
+            <dt><span class="coverage-{{ key }}" aria-hidden="true"></span>{% include "components/bilingual.html" %}</dt>
+            <dd>{{ count }}</dd>
+          </div>
+          {% endfor %}
+        </dl>
+        {% endif %}
+      </div>
     </div>
   </header>
-  <main class="wrap">
+  <main id="main-content" tabindex="-1" class="wrap">
     <div class="source-heading">
       <h2 id="source-title" data-i18n="sources.configured">Configured Sources</h2>
-      <p id="source-count" role="status" aria-live="polite"></p>
+      <div class="source-links">
+        {% if manual_section %}<a href="#manual-sources" data-i18n="sources.direct">Sources to Check Directly</a>{% endif %}
+        <a href="sources.json" data-i18n="sources.json">Source JSON</a>
+      </div>
     </div>
-    <div class="source-filters" role="search" aria-labelledby="source-title">
-      <div>
+    <p id="extraction-guide">
+      <span class="lang-en" lang="en">Candidate counts show what the last scan extracted. A source with no results may still list opportunities.</span>
+      <span class="lang-zh" lang="zh">候选数是上次扫描从页面提取的项目数量。即使没有提取到候选，官网仍可能有可申请项目。</span>
+    </p>
+    <div class="source-filters" role="search" aria-labelledby="source-title" hidden>
+      <div class="source-search-field">
         <label for="source-search" data-i18n="sources.search">Search sources</label>
+        {{ icon("search") }}
         <input id="source-search" type="search" data-i18n-placeholder="sources.search.placeholder" placeholder="Source, region, topic">
       </div>
       <div>
-        <label for="source-state" data-i18n="sources.health">Fetch health</label>
+        <label for="source-state"><span class="lang-en" lang="en">Scan result</span><span class="lang-zh" lang="zh">扫描结果</span></label>
         <select id="source-state">
-          <option value="" data-i18n="sources.all">All sources</option>
-          <option value="attention" data-i18n="sources.attention">Needs attention</option>
-          <option value="healthy" data-i18n="sources.healthy">Fetch succeeded</option>
-          <option value="disabled" data-i18n="sources.disabled">Disabled</option>
+          {% for key, count, en, zh in choices %}
+          <option value="{{ key }}" data-label-en="{{ en }} ({{ count }})" data-label-zh="{{ zh }}（{{ count }}）">{{ en }} ({{ count }})</option>
+          {% endfor %}
         </select>
       </div>
       <button type="button" id="source-reset" data-i18n="filter.reset">Clear filters</button>
     </div>
-    <p id="source-empty" hidden data-i18n="sources.empty">No sources match these filters.</p>
+    <p id="source-count" role="status" aria-live="polite"><span class="lang-en" lang="en">{{ total }} sources</span><span class="lang-zh" lang="zh">共 {{ total }} 个来源</span></p>
+    <p id="source-empty"{% if total %} hidden{% endif %} data-i18n="sources.empty">No sources match these filters.</p>
     <div class="registry-table">
-      <table aria-labelledby="source-title">
-        <thead><tr><th scope="col" data-i18n="sources.source">Source</th><th scope="col" data-i18n="sources.status">Status</th><th scope="col" data-i18n="sources.health">Fetch health</th><th scope="col" data-i18n="sources.last_success">Last success</th><th scope="col" data-i18n="sources.details">Coverage details</th></tr></thead>
+      <table aria-labelledby="source-title" aria-describedby="extraction-guide">
+        <thead>
+          <tr>
+            <th scope="col" data-i18n="sources.source">Source</th>
+            <th scope="col" data-i18n="sources.status">Status</th>
+            <th scope="col" data-i18n="sources.health">Fetch health</th>
+            <th scope="col" data-i18n="sources.last_success">Last success</th>
+            <th scope="col"><span class="lang-en" lang="en">Candidates</span><span class="lang-zh" lang="zh">候选数</span></th>
+            <th scope="col" data-i18n="sources.details">Coverage details</th>
+          </tr>
+        </thead>
         <tbody>{{ rows|safe }}</tbody>
       </table>
     </div>
     {{ manual_section|safe }}
+    <a class="source-return" href="#source-title">{{ icon("arrow") }}<span class="lang-en" lang="en">Back to sources</span><span class="lang-zh" lang="zh">返回来源列表</span></a>
   </main>
-  {{ watermark|safe }}
+  {{ footer|safe }}
   <script src="assets/js/sources.js"></script>
   <script src="assets/js/i18n.js"></script>
 </body>

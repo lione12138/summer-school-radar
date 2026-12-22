@@ -1,14 +1,16 @@
 from __future__ import annotations
 
+from collections import Counter
 from typing import Any
 
 from .localization import region_zh, source_type_zh, topic_zh
+from .scan_quality import PERSISTENT_FAILURE_THRESHOLD
 from .site_assets import render_template
 from .site_components import bilingual
 from .site_freshness import site_freshness
-from .site_layout import site_nav
+from .site_layout import footer_section, site_nav
 from .site_localization import language_urls
-from .site_seo import SITE_URL, seo_head, watermark
+from .site_seo import SITE_URL, seo_head
 from .urls import safe_external_url
 
 
@@ -19,14 +21,37 @@ def render_sources_page(
 ) -> str:
     manual = [source for source in sources if source.get("check_manually")]
     registry = [source for source in sources if not source.get("check_manually")]
-    enabled_count = sum(1 for source in registry if source.get("enabled", True))
-    disabled_count = len(registry) - enabled_count
-    rows = "".join(_source_row(source) for source in registry)
+    classifications = [_source_classification(source) for source in registry]
+    states = Counter(state for state, _ in classifications)
+    outcomes = Counter(outcome for _, outcome in classifications)
+    persistent = sum(_persistent_failure(source) for source in registry)
+    disabled_count = states["disabled"]
+    enabled_count = len(registry) - disabled_count
+    rows = "".join(
+        _source_row(source, state, outcome)
+        for source, (state, outcome) in zip(registry, classifications)
+    )
+    coverage = [
+        (key, outcomes[key], en, zh)
+        for key, en, zh in [
+            ("records", "With candidates", "已提取候选"),
+            ("empty", "No candidates", "未提取到候选"),
+            ("failed", "Fetch failed", "抓取失败"),
+            ("unknown", "Not measured", "尚未测量"),
+        ]
+    ]
+    choices = [
+        ("", len(registry), "All sources", "全部来源"),
+        ("healthy", states["healthy"], "Fetch succeeded", "抓取成功"),
+        *coverage,
+        ("persistent", persistent, f"Failed {PERSISTENT_FAILURE_THRESHOLD}+ consecutive scans",
+         f"连续至少 {PERSISTENT_FAILURE_THRESHOLD} 次抓取失败"),
+        ("attention", states["attention"], "Needs attention", "异常或尚未确认"),
+        ("disabled", disabled_count, "Disabled", "已停用"),
+    ]
     manual_section = _manual_sources_section(manual) if manual else ""
     freshness = site_freshness(scan_manifest)
-    source_scan_date = (
-        freshness.source_scan_date.isoformat() if freshness.source_scan_date else "Not available"
-    )
+    source_scan_date = freshness.source_scan_date.isoformat() if freshness.source_scan_date else None
     return render_template(
         "sources.html",
         seo_head=seo_head(
@@ -38,15 +63,19 @@ def render_sources_page(
             alternates=language_urls("sources.html"),
         ),
         nav=site_nav(home="index.html"),
+        coverage=coverage,
+        choices=choices,
+        total=len(registry),
+        enabled_total=enabled_count,
         enabled_count=bilingual(f"{enabled_count} enabled", f"{enabled_count} 个已启用"),
         disabled_count=bilingual(f"{disabled_count} disabled", f"{disabled_count} 个已停用"),
         source_scan_date=bilingual(
-            f"Sources last scanned: {source_scan_date}",
-            f"来源最近扫描：{source_scan_date}",
+            f"Sources last scanned: {source_scan_date or 'Not available'}",
+            f"来源最近扫描：{source_scan_date or '暂无扫描日期'}",
         ),
         rows=rows,
         manual_section=manual_section,
-        watermark=watermark(),
+        footer=footer_section(freshness.deadline_refresh_date.isoformat()),
     )
 
 
@@ -73,7 +102,29 @@ def _manual_source_row(source: dict[str, Any]) -> str:
     )
 
 
-def _source_row(source: dict[str, Any]) -> str:
+def _source_classification(source: dict[str, Any]) -> tuple[str, str]:
+    """Separate access from extraction without inferring coverage from a successful request."""
+    if not source.get("enabled", True):
+        return "disabled", "disabled"
+    health = source.get("health") or {}
+    if health.get("status") == "failed" or int(health.get("consecutive_failures", 0) or 0) > 0:
+        return "attention", "failed"
+    if health.get("status") != "healthy":
+        return "attention", "unknown"
+    extracted = health.get("extracted_records")
+    if isinstance(extracted, int) and extracted >= 0:
+        return "healthy", "records" if extracted else "empty"
+    return "healthy", {"records_found": "records", "no_records": "empty"}.get(
+        health.get("extraction_health"), "unknown"
+    )
+
+
+def _persistent_failure(source: dict[str, Any]) -> bool:
+    health = source.get("health") or {}
+    return bool(source.get("enabled", True)) and int(health.get("consecutive_failures") or 0) >= PERSISTENT_FAILURE_THRESHOLD
+
+
+def _source_row(source: dict[str, Any], state: str, outcome: str) -> str:
     enabled = bool(source.get("enabled", True))
     status = "enabled" if enabled else "disabled"
     status_class = "status-enabled" if enabled else "status-disabled"
@@ -85,6 +136,7 @@ def _source_row(source: dict[str, Any]) -> str:
     notes = str(source.get("notes", ""))
     notes_cn = str(source.get("notes_zh", ""))
     health_status, last_success, failures = _health_fields(source)
+    health = source.get("health") or {}
     blocked_domains = _list_value(source.get("blocked_link_domains"))
     if blocked_domains:
         notes = f"{notes} Blocked linked domains: {', '.join(blocked_domains)}".strip()
@@ -96,19 +148,19 @@ def _source_row(source: dict[str, Any]) -> str:
         "sources/source_row.html",
         url=url,
         name=name,
-        source_state=(
-            "disabled" if not enabled else
-            "healthy" if (source.get("health") or {}).get("status") == "healthy" and failures == 0
-            else "attention"
-        ),
+        source_state=state,
+        outcome=outcome,
+        persistent=_persistent_failure(source),
+        extracted=health.get("extracted_records") if outcome in {"records", "empty"} else None,
+        empty_streak=health.get("consecutive_empty_scans") if outcome == "empty" else None,
         status_class=status_class,
         status=bilingual(status, "已启用" if enabled else "已停用"),
         health=health_status,
-        extraction_health=_extraction_label(source),
+        extraction_health=_extraction_label(outcome),
         last_success=last_success,
         failures=failures,
-        scanner_records=(source.get("health") or {}).get("scanner_records", "—"),
-        public_records=(source.get("health") or {}).get("public_open_records", "—"),
+        scanner_records=health.get("scanner_records", "—"),
+        public_records=health.get("public_open_records", "—"),
         layer=str(source.get("layer", "")),
         region=bilingual(str(source.get("region", "")), region_zh(str(source.get("region", "")))),
         source_type=bilingual(
@@ -129,28 +181,29 @@ def _health_fields(source: dict[str, Any]) -> tuple[str, str | None, int | str]:
     if failures == 0 and str(health.get("status")) == "healthy":
         label_en = "Fetch succeeded"
         label_zh = "抓取成功"
-    elif failures >= 5:
+    elif failures >= PERSISTENT_FAILURE_THRESHOLD:
         label_en = "Broken"
         label_zh = "持续故障"
     elif failures > 0:
         label_en = "Degraded"
         label_zh = "降级"
+    elif health.get("status") == "failed":
+        label_en = "Fetch failed"
+        label_zh = "抓取失败"
     else:
         label_en = "Unknown"
         label_zh = "未知"
     return bilingual(label_en, label_zh), last_success, failures
 
 
-def _extraction_label(source: dict[str, Any]) -> str:
-    health = source.get('health') or {}
-    status = health.get('extraction_health')
-    if status == 'records_found':
-        return bilingual('Candidates extracted; coverage not guaranteed', '已抽出候选；不代表覆盖完整')
-    if status == 'no_records':
-        return bilingual('No candidates extracted; coverage unverified', '未抽出候选；覆盖情况未确认')
-    if status == 'unavailable':
-        return bilingual('Unavailable: fetch failed', '无法判断：抓取失败')
-    return bilingual('Not measured in this snapshot', '此快照未测量')
+def _extraction_label(outcome: str) -> str:
+    if outcome == "records":
+        return bilingual("Some candidates found. Coverage may be incomplete.", "已抽出候选，实际项目可能更多。")
+    if outcome == "empty":
+        return bilingual("No candidates found. Check the source for other opportunities.", "未抽出候选，建议到官网查看。")
+    if outcome == "failed":
+        return bilingual("The source could not be reached.", "抓取失败，无法判断。")
+    return bilingual("Not measured in this snapshot", "此快照未测量")
 
 
 def _list_value(value: Any) -> list[str]:

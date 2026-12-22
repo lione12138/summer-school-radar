@@ -91,6 +91,7 @@ def seo_head(
     og_type: str = "website",
     image_alt: str = "Summa research training opportunity directory",
     alternates: dict[str, str] | None = None,
+    indexable: bool = True,
 ) -> str:
     """Canonical link, Open Graph, Twitter card, and verification tags."""
     asset_prefix = "../" if asset_prefix == "../" else ""
@@ -107,6 +108,7 @@ def seo_head(
         image_alt=image_alt,
         alternates=alternates or {},
         verification=verification,
+        indexable=indexable,
     )
 
 

@@ -1,15 +1,19 @@
 <section class="programme-library" id="programme-library">
   <div class="section-head">
     <h2 data-i18n="library.title">Recurring programme library</h2>
-    <p class="lead" data-i18n="library.lead">Verified recurring programmes from official sources whose applications are closed. Event timing is shown separately; use these records to discover schools and watch for the next call.</p>
+    <p class="lead" data-i18n="library.lead">Look up past dates and costs to plan ahead. Applications for these editions have closed.</p>
   </div>
   <div class="library-search">
     <label for="library-search" data-i18n="library.search">Search past editions</label>
     <input type="search" id="library-search" data-i18n-placeholder="filter.search.placeholder" placeholder="Title, organizer, location">
+    <label class="year-label" for="library-year" data-i18n="library.year" hidden>Edition year</label>
+    <select id="library-year" hidden>
+      <option value="" data-i18n="library.allYears">All years</option>
+    </select>
     <button type="button" id="library-reset" class="filter-reset" data-i18n="filter.reset">Clear filters</button>
   </div>
   <p class="library-count" id="library-count" aria-live="polite"><span data-i18n="library.count">Showing verified recurring programmes</span> · {{ count }}</p>
-  <p class="filter-empty" id="library-empty" hidden data-i18n="library.empty">No past editions match your search.</p>
+  <p class="filter-empty" id="library-empty" hidden data-i18n="library.empty">No editions match. Try a different year or clear the search.</p>
   <div class="library-grid">{{ rows|safe }}</div>
   <nav class="pagination" id="library-pagination" aria-labelledby="library-count" hidden>
     <button class="pagination-step" type="button" id="library-previous" data-i18n="pagination.previous">Previous</button>

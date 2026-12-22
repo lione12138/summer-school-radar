@@ -1,7 +1,17 @@
-<article class="edition-card">
-  <h3><a href="{{ href }}">{{ title|safe }}</a></h3>
-  <p class="muted">{{ organizer|safe }}</p>
-  <div class="programme-meta"><span>{{ latest_status|safe }}</span><span>{{ edition_count|safe }}</span></div>
-  <p>{{ summary|safe }}</p>
-  <a class="button tonal" href="{{ href }}" data-i18n="programme.view">View programme</a>
+{% from "components/icons.html" import icon %}
+<article class="edition-card" data-edition-status="{{ state }}">
+  <div>
+    <h3><a href="{{ href }}">{{ title|safe }}</a></h3>
+    <p class="muted">{{ organizer|safe }}{% if edition_count %} · {{ edition_count|safe }}{% endif %}</p>
+    <div class="subject-facts">
+      <div>{{ icon("date") }}<span>{{ dates|safe }}</span></div>
+      <div>{{ icon("pin") }}<span>{{ location|safe }}</span></div>
+    </div>
+    {% if state == "open" %}<p class="subject-finance">{{ icon("cost") }}<span>{{ funding|safe }}</span></p>{% endif %}
+  </div>
+  <div class="card-actions">
+    {% if state == "open" and deadline %}<span class="edition-deadline">{{ deadline|safe }}</span>{% endif %}
+    {% if detail_href and state == "open" %}<a class="return-link" href="{{ detail_href }}"><span data-i18n="action.details">View details</span>{{ icon("arrow") }}</a>{% endif %}
+    <a class="return-link" href="{{ href }}"><span data-i18n="programme.view">Programme history</span>{{ icon("arrow") }}</a>
+  </div>
 </article>

@@ -1,0 +1,151 @@
+"""Render saved edition evidence inside the current detail template."""
+
+from __future__ import annotations
+
+from datetime import date
+import json
+from pathlib import Path
+from typing import Any
+from urllib.parse import quote, unquote
+
+from bs4 import BeautifulSoup, Tag
+
+from .atomic_io import write_text_atomic
+from .localization import mode_zh, topics_label_zh
+from .programme_catalog import programme_path
+from .site_assets import render_template
+from .site_components import bilingual
+from .site_layout import footer_section, site_nav
+from .site_localization import language_urls
+from .site_programme import _edition_dates, _edition_deadline, _edition_status
+from .site_seo import SITE_URL, seo_description, seo_head
+from .urls import safe_external_url
+from .utils import topics_label
+
+
+def _pair(tag: Tag | None, fallback: tuple[str, str] = ("", "")) -> tuple[str, str]:
+    if not tag:
+        return fallback
+    english, chinese = tag.select_one(".lang-en"), tag.select_one(".lang-zh")
+    if not english and not chinese:
+        text = tag.get_text(" ", strip=True)
+        return (text, text) if text else fallback
+    en = english.get_text(" ", strip=True) if english else fallback[0]
+    zh = chinese.get_text(" ", strip=True) if chinese else fallback[1]
+    return en, zh or en
+
+
+def _url(tag: Tag | None, key: str = "href") -> str:
+    return safe_external_url(str(tag.get(key) or "")) if tag else ""
+
+
+def _evidence(doc: BeautifulSoup) -> list[dict[str, str]]:
+    items = []
+    labels = {"detail.fee.evidence", "detail.funding.evidence", "detail.deadline", "table.duration", "detail.source"}
+    for item in doc.select(".evidence-item"):
+        heading, quote_tag = item.select_one("summary"), item.select_one("blockquote")
+        if not quote_tag or not quote_tag.get_text(strip=True):
+            continue
+        label = str(heading.get("data-i18n")) if heading else ""
+        items.append({
+            "label": label if label in labels else "detail.source",
+            "title": heading.get_text(strip=True) if heading else "Official source",
+            "text": quote_tag.get_text().strip(),
+            "url": _url(item.select_one("a")) or _url(quote_tag, "cite"),
+        })
+    # The earliest editions stored original quotations in bilingual paragraphs.
+    for paragraph in doc.select('h2[data-i18n="detail.source"] ~ p:not([data-i18n])'):
+        text, _ = _pair(paragraph)
+        if text:
+            items.append({"label": "detail.source", "title": "Official source", "text": text, "url": ""})
+    return items
+
+
+def _sections(doc: BeautifulSoup, official: str) -> list[dict[str, Any]]:
+    sections = []
+    for section in doc.select(".programme-content"):
+        en, zh = _pair(section.select_one("h2"))
+        paragraphs = [_pair(p) for p in section.select("p")]
+        link = _url(section.select_one("a.source-link")) or official
+        if en and paragraphs:
+            sections.append(dict(heading=en, heading_zh=zh, paragraphs=paragraphs, source_url=link))
+    return sections
+
+
+def _event(doc: BeautifulSoup) -> str:
+    script = doc.select_one('script[type="application/ld+json"]')
+    if not script:
+        return ""
+    try:
+        event = json.loads(script.get_text())
+    except ValueError:
+        return ""
+    if not isinstance(event, dict) or event.get("@type") not in {"Event", "EducationEvent"}:
+        return ""
+    # Retain event metadata, never a previous call to apply or buy a ticket.
+    for key in ("offers", "potentialAction"):
+        event.pop(key, None)
+    payload = json.dumps(event, ensure_ascii=False).replace("<", "\\u003c")
+    return render_template("components/jsonld.html", payload=payload)
+
+
+def _schedule(doc: BeautifulSoup) -> str:
+    schedule = doc.select_one(".session-list")
+    if not schedule:
+        return ""
+    sessions = [dict(zip(("en", "zh"), _pair(row))) for row in schedule.select("li")]
+    title, title_zh = _pair(schedule.select_one("summary"))
+    return render_template("components/session_details.html", en=title, zh=title_zh, sessions=sessions)
+
+
+def refresh_archive_detail(
+    target: Path, edition: dict[str, Any], programme: dict[str, Any], site_config: dict[str, Any] | None = None,
+) -> bool:
+    """Read structured text, never carry forward an old page shell, script or CTA."""
+    doc = BeautifulSoup(target.read_text(encoding="utf-8"), "html.parser")
+    if not doc.select_one(".detail-header .status-badge"):
+        return False
+    relative = quote(unquote(edition["detail_path"]), safe="/")
+    title = edition.get("title") or programme["title"]
+    title_zh = edition.get("title_zh") or programme.get("title_zh") or title
+    location = edition.get("location") or "Location uncertain"
+    location_zh = edition.get("location_zh") or edition.get("location") or "地点待确认"
+    topics = edition.get("topics") or []
+    mode = edition.get("mode") or ""
+    source = _url(doc.select_one('a[data-i18n="action.official.programme"]')) or safe_external_url(edition.get("official_url"))
+    status_key, en, zh = _edition_status(edition)
+    unconfirmed = status_key in {"programme.uncertain", "programme.open"}
+    if unconfirmed:
+        en, zh = "Application status unconfirmed", "申请状态待核实"
+    summary = _pair(doc.select_one('[data-i18n="detail.overview"] + p'),
+                    (edition.get("summary") or title, edition.get("summary_zh") or title_zh))
+    eligibility = _pair(doc.select_one('[data-i18n="detail.eligibility"] + p'),
+                        ("Eligibility was not recorded for this edition.", "本届没有已核实的资格说明。"))
+    deadline = _edition_deadline(edition, label=False)
+    duration = doc.select_one(".attendance-dates") or doc.select_one(".detail-facts > span:first-child:not(.status-badge)")
+    dates = _pair(duration, _edition_dates(edition))
+    if len(edition.get("sessions") or []) > 1 and not duration:
+        dates = _pair(doc.select_one(".session-list summary"), ("Selectable sessions", "可选时段"))
+    html = render_template(
+        "detail.html", archived=True, unconfirmed=unconfirmed, title=title, title_zh=title_zh,
+        seo_head=seo_head(SITE_URL + relative, seo_description(f"{title}. {en}. {summary[0]}"),
+                          site_config or {}, title=title, asset_prefix="../", og_type="article",
+                          alternates=language_urls(relative)),
+        jsonld=_event(doc), nav=site_nav(home="../index.html", root="../"),
+        programme_href="../" + programme_path(programme), status_class="found", status=bilingual(en, zh),
+        bilingual_title=bilingual(title, title_zh),
+        organization=bilingual(f"{programme['organizer']} · {location}",
+                               f"{programme.get('organizer_zh') or programme['organizer']} · {location_zh}"),
+        duration=bilingual(*dates), mode=bilingual(mode or "Mode uncertain", mode_zh(mode)),
+        deadline=bilingual(*_pair(doc.select_one(".deadline-value"), deadline if deadline[0] else (
+            "Deadline uncertain", "截止日期待确认"))),
+        summary=bilingual(*summary), eligibility=bilingual(*eligibility),
+        evidence_items=_evidence(doc), detail_sections=_sections(doc, source), source_url=source,
+        financial_summary=bilingual(*_pair(doc.select_one(".decision-value"), (
+            edition.get("financial_summary") or "Fee not stated", edition.get("financial_summary_zh") or ""))),
+        session_schedule=_schedule(doc), location=bilingual(location, location_zh),
+        topics=bilingual(topics_label(topics) or "Research training", topics_label_zh(topics) or "科研训练"),
+        footer=footer_section(date.today().isoformat(), root="../"),
+    )
+    write_text_atomic(target, html)
+    return True
