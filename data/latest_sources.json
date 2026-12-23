@@ -15,15 +15,18 @@
     "health": {
       "name": "GGI Theory Meets Experiment",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
-      "scanner_records": 0,
-      "extracted_records": 0,
+      "scanner_records": 1,
+      "extracted_records": 1,
       "public_open_records": 0,
-      "extraction_health": "no_records",
-      "consecutive_empty_scans": 39
+      "extraction_health": "records_found",
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 1,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "2026\u5e74\u5b98\u65b9\u7814\u7a76\u5b66\u6821\u8be6\u60c5\u9875\uff1b\u9700\u5ba1\u6838\u5e74\u5ea6\u7248\u672cURL\u3002\u8bf7\u52ff\u6cbf\u7528\u5176\u4ed6GGI\u5b66\u6821\u7684\u8d39\u7528\u6216\u8d44\u52a9\u4fe1\u606f\u3002"
   },
@@ -43,15 +46,18 @@
     "health": {
       "name": "GGI Fundamental Interactions",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
-      "scanner_records": 0,
-      "extracted_records": 0,
+      "scanner_records": 1,
+      "extracted_records": 1,
       "public_open_records": 0,
-      "extraction_health": "no_records",
-      "consecutive_empty_scans": 39
+      "extraction_health": "records_found",
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 1,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "2027\u5e74\u5b98\u65b9\u535a\u58eb\u5b66\u6821\uff1b\u9700\u5ba1\u6838\u5e74\u5ea6\u7248\u672cURL\u3002\u9664\u975e\u672c\u7248\u672c\u660e\u786e\u8bf4\u660e\uff0c\u5426\u5219\u8d39\u7528\u548c\u8d44\u52a9\u60c5\u51b5\u4ecd\u672a\u77e5\u3002"
   },
@@ -71,15 +77,18 @@
     "health": {
       "name": "GGI Statistical Field Theories",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
-      "scanner_records": 0,
-      "extracted_records": 0,
+      "scanner_records": 1,
+      "extracted_records": 1,
       "public_open_records": 0,
-      "extraction_health": "no_records",
-      "consecutive_empty_scans": 39
+      "extraction_health": "records_found",
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 1,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "2027\u5e74\u5b98\u65b9\u535a\u58eb\u5b66\u6821\uff1b\u5e74\u5ea6\u7248\u672c\u9700\u5ba1\u6838URL\u3002\u514d\u8d39\u4f4f\u5bbf\u4ec5\u9650\u7ea6\u4e94\u5341\u540d\u5b66\u751f\u4e2d\u7684\u4e09\u5341\u540d\uff0c\u9700\u7533\u8bf7\uff0c\u5e76\u975e\u666e\u904d\u8d44\u52a9\u6216\u514d\u5b66\u8d39\u3002"
   },
@@ -99,15 +108,18 @@
     "health": {
       "name": "GGI Nuclear and Hadronic Physics",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
-      "scanner_records": 0,
-      "extracted_records": 0,
+      "scanner_records": 1,
+      "extracted_records": 1,
       "public_open_records": 0,
-      "extraction_health": "no_records",
-      "consecutive_empty_scans": 39
+      "extraction_health": "records_found",
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 1,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "2027\u5e74\u5b98\u65b9\u535a\u58eb\u7814\u7a76\u5b66\u6821\uff1b\u5e74\u5ea6\u7248\u672cURL\u9700\u5ba1\u6838\u3002\u4fdd\u7559\u7f3a\u5931\u7684\u8d39\u7528\u548c\u652f\u6301\u4fe1\u606f\u4e3a\u672a\u77e5\u3002"
   },
@@ -147,15 +159,18 @@
     "health": {
       "name": "CSHA Computational and Cognitive Neuroscience",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 1,
       "extracted_records": 1,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 3,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "2026\u5e74\u5b98\u65b9\u8bfe\u7a0b\u6761\u76ee\uff1b\u9700\u5bf9\u5e74\u5ea6\u7248\u672cURL\u8fdb\u884c\u590d\u6838\u3002\u5b66\u8d39\u3001\u98df\u5bbf\u4ef7\u683c\u4fdd\u7559\uff1b\u6d25\u8d34\u7533\u8bf7\u4e3a\u6709\u6761\u4ef6\u7533\u8bf7\uff0c\u5e76\u975e\u4fdd\u8bc1\u83b7\u5f97\u7684\u8d44\u52a9\u3002"
   },
@@ -175,15 +190,18 @@
     "health": {
       "name": "CSHA Advanced Neuroimaging",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 1,
       "extracted_records": 1,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 2,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "2026\u5e74\u5b98\u65b9\u5b9e\u8df5\u7814\u7a76\u8bfe\u7a0b\u6761\u76ee\uff1b\u9700\u6bcf\u5e74\u5ba1\u67e5URL\u3002\u8d39\u7528\u5305\u542b\u5b66\u8d39\u3001\u98df\u5bbf\u53ca\u7814\u8ba8\u4f1a\u8d39\u3002\u4e0d\u5f97\u5c06\u673a\u6784\u8d5e\u52a9\u89c6\u4e3a\u53c2\u4e0e\u8005\u8d44\u52a9\u3002"
   },
@@ -203,15 +221,18 @@
     "health": {
       "name": "IISER Pune CAMP",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 1,
       "extracted_records": 1,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 1,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u5b9a\u671f\u4e3e\u529e\u7684\u5b98\u65b9\u5bc6\u96c6\u578b\u7814\u7a76\u57f9\u8bad\u8bfe\u7a0b\u3002\u9879\u76ee\u4e13\u5c5e\u8ba4\u53ef\uff1b\u6240\u6db5\u76d6\u7684\u9910\u98df/\u4f4f\u5bbf\u4e0d\u610f\u5473\u7740\u5305\u542b\u5dee\u65c5\u3002\u5f80\u5c4a\u4e0d\u5408\u5e76\u3002"
   },
@@ -230,15 +251,18 @@
     "health": {
       "name": "NCTS QFT School",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 1,
       "extracted_records": 1,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "2026\u5e74\u5b98\u65b9\u8bfe\u7a0b\uff1b\u9700\u6bcf\u5e74\u5ba1\u6838URL/\u91c7\u96c6\u5668\u3002\u4e09\u5468\u5185\u5171\u5341\u4e94\u4e2a\u6559\u5b66\u65e5\uff0c\u6700\u540e\u4e00\u8282\u8bfe\u6539\u4e3a\u7ebf\u4e0a\u3002\u514d\u8d39\u5bbf\u820d\u8d44\u683c\u4e0d\u5305\u62ec\u8f83\u5e74\u8f7b\u7684\u672c\u79d1\u65c1\u542c\u751f\u3002\u66f4\u5e7f\u6cdb\u7684Schools\u76ee\u5f55\u5305\u542b\u5b9e\u4e60\u548c\u5b66\u671f\u8bfe\u7a0b\uff0c\u672a\u88ab\u5e7f\u6cdb\u6293\u53d6\u3002"
   },
@@ -258,15 +282,18 @@
     "health": {
       "name": "VIASM-IAMP Probability and Mathematical Physics School",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 1,
       "extracted_records": 1,
       "public_open_records": 1,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 1,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "2027\u5e74\u5b98\u65b9\u5b66\u6821\u9875\u9762\uff1b\u514d\u8d39\u6ce8\u518c\uff0c\u8bbe\u6709\u4e00\u822c\u622a\u6b62\u65e5\u671f\u3002\u7248\u672cURL\u9700\u6bcf\u5e74\u5ba1\u6838\u3002\u8303\u56f4\u63d0\u53d6\u81f3\u9879\u76ee\u6b63\u6587\uff0c\u4e0d\u542b\u535a\u58eb\u5bfc\u822a\u3002"
   },
@@ -286,15 +313,18 @@
     "health": {
       "name": "J-PARC Neutron and Muon School",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 1,
       "extracted_records": 1,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "2026\u5e74\u7279\u5b9a\u7248\u672c\u65e5\u8bed\u5b66\u6821\u3002\u91c7\u96c6\u5668\u6574\u5408\u5b98\u65b9About\u4e0eApplication\u8bc1\u636e\uff0c\u4fdd\u7559\u8f90\u5c04\u5de5\u4f5c\u4eba\u5458\u8d44\u683c\u3001\u5ef6\u957f\u7684\u622a\u6b62\u65e5\u671f\u53ca\u6709\u6761\u4ef6\u56fd\u5185\u5dee\u65c5\u652f\u6301\u3002\u6bcf\u5e74\u5ba1\u67e5\u7248\u672cURL\u4e0e\u91c7\u96c6\u5668\u3002"
   },
@@ -315,15 +345,18 @@
     "health": {
       "name": "ICTS Schools",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 1,
       "extracted_records": 1,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u5b98\u65b9\u5373\u5c06\u53d1\u5e03\u7684\u9879\u76ee\u76ee\u5f55\uff1b\u9650\u5b9a\u8303\u56f4\u7684\u5b66\u9662\u540d\u79f0\u68c0\u7d22\u4e0e\u9879\u76ee\u6b63\u6587\u63d0\u53d6\uff0c\u4e0d\u5305\u542b\u62db\u751f\u5bfc\u822a\u3001\u4e00\u822c\u6027\u4f1a\u8bae\u53ca\u9879\u76ee\u63d0\u6848\u5f81\u96c6\u3002"
   },
@@ -343,15 +376,18 @@
     "health": {
       "name": "AstroAI Asian Network Summer School",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 1,
       "extracted_records": 1,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 3,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "Kavli IPMU \u5b98\u65b9\u9879\u76ee\u9875\u9762\uff0c\u4ecb\u7ecd\u8f6e\u6d41\u4e3e\u529e\u7684\u4e9a\u6d32\u5b66\u6821\uff1b2026 \u5e74\u5730\u70b9\u4e3a\u53f0\u5317\u3002\u8bf7\u6bcf\u5e74\u67e5\u770b\u7248\u672c URL\u3002\u6709\u9650\u7684\u8d22\u52a1\u652f\u6301\u4f18\u5148\u8003\u8651\u6765\u81ea\u4e9a\u6d32\u7814\u7a76\u6240\u7684\u521d\u7ea7\u7814\u7a76\u4eba\u5458\u3002"
   },
@@ -388,15 +424,18 @@
     "health": {
       "name": "ANSTO-HZB-AONSA Neutron School",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 1,
       "extracted_records": 1,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 1,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u5b98\u65b9\u7248\u672c\u9875\u9762\uff1b\u8bf7\u6bcf\u5e74\u6838\u67e5URL\u3002\u610f\u5411\u4e66\u622a\u6b62\u65e5\u671f\u51b3\u5b9a\u7533\u8bf7\uff0c\u800c\u975e\u88ab\u5f55\u53d6\u7533\u8bf7\u4eba\u7684\u7f34\u8d39\u6ce8\u518c\u3002AINSE\u822a\u73ed\u8865\u52a9\u6709\u96b6\u5c5e\u5173\u7cfb\u548c\u6821\u533a\u4f4d\u7f6e\u9650\u5236\u3002"
   },
@@ -416,15 +455,18 @@
     "health": {
       "name": "UNSW Economics Summer School",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
-      "scanner_records": 0,
-      "extracted_records": 0,
+      "scanner_records": 1,
+      "extracted_records": 1,
       "public_open_records": 0,
-      "extraction_health": "no_records",
-      "consecutive_empty_scans": 40
+      "extraction_health": "records_found",
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 1,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u9762\u5411\u7814\u7a76\u751f\u7684\u5468\u671f\u6027\u9879\u76ee\u3002\u5b8c\u6574\u9879\u76ee\u8bb0\u5f55\u6db5\u76d6\u4e24\u95e8\u8bfe\u7a0b\uff0c\u5e76\u91c7\u7528\u901a\u7528\u5168\u989d\u8d39\u7528\uff1b\u5e76\u672a\u5c06\u4e94\u5929\u5206\u914d\u7ed9\u5404\u4e2a\u534a\u9879\u76ee\u8bfe\u7a0b\u3002\u4ec5\u6709\u6ce8\u518c\u94fe\u63a5\u5e76\u4e0d\u80fd\u8bc1\u660e\u7533\u8bf7\u7a97\u53e3\u5df2\u5f00\u653e\u3002"
   },
@@ -453,21 +495,24 @@
     "health": {
       "name": "AMSI Winter School",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 1,
       "extracted_records": 1,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 4,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u5b9a\u671f\u4e3e\u529e\u7684\u7814\u7a76\u751f\u7814\u7a76\u5b66\u6821\u3002\u666e\u901a\u975e\u4f1a\u5458\u8d39\u7528\u4e0e\u6709\u6761\u4ef6\u8d44\u52a9\u5fc5\u987b\u5206\u5f00\u5217\u660e\uff1b\u652f\u6301\u6df7\u5408\u65b9\u5f0f\u53c2\u4e0e\u3002"
   },
   {
     "name": "ACAN Neuroscience",
-    "url": "https://ans.org.au/acan",
+    "url": "https://www.ans.org.au/acan-applications/",
     "layer": 1,
     "region": "Australia and New Zealand",
     "source_type": "research_training_provider",
@@ -476,21 +521,24 @@
       "experimental techniques",
       "advanced course"
     ],
-    "notes": "Australasian Neuroscience Society's intensive UNSW research course. Preserve GST qualification; institutional sponsorship is not participant financial aid.",
+    "notes": "Official ACAN application status and eligibility. A preliminary programme or mailing list does not establish that applications are open. Do not reuse fees or grants from earlier intakes.",
+    "notes_zh": "Australasian Neuroscience Society \u7684 ACAN \u7533\u8bf7\u8bf4\u660e\u3002\u9884\u5907\u65e5\u7a0b\u548c\u90ae\u4ef6\u8ba2\u9605\u4e0d\u4ee3\u8868\u5df2\u5f00\u653e\u7533\u8bf7\uff0c\u8d39\u7528\u4e0e\u8d44\u52a9\u4ee5\u5f53\u5c4a\u516c\u544a\u4e3a\u51c6\u3002",
     "health": {
       "name": "ACAN Neuroscience",
-      "status": "failed",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-11-25",
-      "consecutive_failures": 11,
-      "fetch_health": "failed",
+      "status": "healthy",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
+      "consecutive_failures": 0,
+      "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
-      "extraction_health": "unavailable",
-      "consecutive_empty_scans": 0
-    },
-    "notes_zh": "Australasian Neuroscience Society \u5728 UNSW \u7684\u5bc6\u96c6\u578b\u7814\u7a76\u8bfe\u7a0b\u3002\u4fdd\u7559 GST \u8d44\u683c\u6761\u4ef6\uff1b\u673a\u6784\u8d5e\u52a9\u5e76\u975e\u53c2\u4e0e\u8005\u7684\u7ecf\u6d4e\u8d44\u52a9\u3002"
+      "extraction_health": "no_records",
+      "consecutive_empty_scans": 1,
+      "coverage_stage": "no_extraction",
+      "extraction_pages": 1,
+      "linked_fetch_failures": 0
+    }
   },
   {
     "name": "ACSPRI",
@@ -509,15 +557,18 @@
     "health": {
       "name": "ACSPRI",
       "status": "failed",
-      "last_attempt": "2026-12-21",
+      "last_attempt": "2026-12-23",
       "last_success": "2026-11-27",
-      "consecutive_failures": 10,
+      "consecutive_failures": 11,
       "fetch_health": "failed",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "unavailable",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "access_challenge",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u5bf9\u5f53\u524d\u5b63\u8282\u6027\u9879\u76ee\u53ca\u7ebf\u4e0b\u8bfe\u7a0b\u5f00\u8bbe\u60c5\u51b5\u8fdb\u884c\u6709\u754c\u63a2\u7d22\u3002\u4fdd\u7559\u8bfe\u7a0b\u7f16\u53f7\u3001\u6388\u8bfe\u65e5\u53ca\u6807\u51c6\u6fb3\u5143\u4ef7\u683c\uff1b\u65e9\u9e1f\u622a\u6b62\u65e5\u671f\u5e76\u975e\u7533\u8bf7\u622a\u6b62\u65e5\u671f\u3002"
   },
@@ -557,15 +608,18 @@
     "health": {
       "name": "Berkeley Lab DL4SCI",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 1,
       "extracted_records": 1,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 2,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u4f2f\u514b\u5229\u5b9e\u9a8c\u5ba4\u5b9a\u671f\u4e3e\u529e\u7684\u7814\u7a76\u5b66\u6821\u3002\u6709\u660e\u786e\u7684\u5f53\u524d\u7533\u8bf7/\u8d39\u7528\u8bc1\u636e\uff1b\u4e0d\u8981\u8ddf\u968f Google \u5305\u88c5\u7684\u5b58\u6863\u7248\u672c\u3002\u8d39\u7528\u4e0a\u9650\u5e76\u975e\u786e\u5207\u7684\u53c2\u4e0e\u8005\u4ef7\u683c\u3002"
   },
@@ -585,15 +639,18 @@
     "health": {
       "name": "ORNL National Neutron Scattering School",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 40
+      "consecutive_empty_scans": 41,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u9762\u5411\u7814\u7a76\u751f\u548c\u535a\u58eb\u540e\u7684NNS\u4e13\u5c5e\u5b9a\u671f\u9879\u76ee\u9875\u9762\u3002\u5317\u7f8e\u96b6\u5c5e\u5173\u7cfb\u8981\u6c42\u4ecd\u5c5e\u8d44\u683c\u8bc1\u660e\uff0c\u4e0d\u6784\u6210\u5f55\u53d6\u4fdd\u8bc1\u3002"
   },
@@ -614,15 +671,18 @@
     "health": {
       "name": "Emory SISMID",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 16,
       "extracted_records": 16,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u7ebf\u4e0b\u6a21\u5757\u76ee\u5f55\u3002\u6bcf\u4e2a\u6a21\u5757\u53ef\u5355\u72ec\u9009\u62e9\uff0c\u76ee\u524d\u6db5\u76d6\u4e09\u4e2a\u65e5\u5386\u65e5\u671f\uff1b\u5207\u52ff\u5c06\u4e24\u5468\u7684\u76ee\u5f55\u7a97\u53e3\u89c6\u4e3a\u8fde\u7eed\u7684\u5b66\u6821\u3002\u77ed\u671f\u6a21\u5757\u4ecd\u987b\u9075\u5b88\u56db\u5929\u6700\u4f4e\u8981\u6c42\u3002"
   },
@@ -641,16 +701,19 @@
     "notes": "Atlanta module catalogue; date headings govern individual course tables. Do not combine optional modules or import dates from the separately hosted Southern SISG.",
     "health": {
       "name": "Georgia Tech SISG",
-      "status": "failed",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-02",
-      "consecutive_failures": 8,
-      "fetch_health": "failed",
-      "scanner_records": 0,
-      "extracted_records": 0,
+      "status": "healthy",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
+      "consecutive_failures": 0,
+      "fetch_health": "healthy",
+      "scanner_records": 14,
+      "extracted_records": 14,
       "public_open_records": 0,
-      "extraction_health": "unavailable",
-      "consecutive_empty_scans": 0
+      "extraction_health": "records_found",
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "Atlanta \u6a21\u5757\u76ee\u5f55\uff1b\u65e5\u671f\u6807\u9898\u7ba1\u8f96\u5404\u8bfe\u7a0b\u8868\u3002\u8bf7\u52ff\u5408\u5e76\u9009\u4fee\u6a21\u5757\uff0c\u4e5f\u4e0d\u8981\u4ece\u5355\u72ec\u6258\u7ba1\u7684 Southern SISG \u5bfc\u5165\u65e5\u671f\u3002"
   },
@@ -669,15 +732,18 @@
     "health": {
       "name": "SLMath Summer Graduate Schools",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 11,
       "extracted_records": 11,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u603b\u90e8\u4f4d\u4e8e\u7f8e\u56fd\u7684\u7ec4\u7ec7\u65b9\uff0c\u5728\u56fd\u9645\u591a\u5730\u8bbe\u6709\u4e3b\u529e\u573a\u5730\uff1b\u5b98\u65b9\u7ed3\u6784\u5316\u5f53\u524d/\u5373\u5c06\u4e3e\u529e\u7684\u5b66\u6821\u76ee\u5f55\u3002\u63d0\u540d\u4e0e\u7ec4\u7ec7\u65b9\u63d0\u6848\u4e3a\u5206\u5f00\u63d0\u4ea4\u3002"
   },
@@ -697,15 +763,18 @@
     "health": {
       "name": "CRM Schools",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 1,
       "extracted_records": 3,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u8499\u7279\u5229\u5c14\u7814\u7a76\u5b66\u6821\u76ee\u5f55\uff1b\u6709\u9650\u6e32\u67d3\u7684\u8be6\u60c5\u6536\u96c6\u3002\u4fdd\u7559\u6bcf\u4e2a\u6d3b\u52a8ID\u548c\u5b9e\u9645\u6d3b\u52a8\u5730\u70b9\uff1b\u5408\u4f5c\u65b9\u5217\u8868\u53ef\u80fd\u4e0eSLMath\u91cd\u53e0\u3002"
   },
@@ -724,15 +793,18 @@
     "health": {
       "name": "TRISEP",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
-      "scanner_records": 0,
-      "extracted_records": 0,
+      "scanner_records": 1,
+      "extracted_records": 1,
       "public_open_records": 0,
-      "extraction_health": "no_records",
-      "consecutive_empty_scans": 12
+      "extraction_health": "records_found",
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 1,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u7531Perimeter\u3001SNOLAB\u548cTRIUMF\u8054\u5408\u4e3e\u529e\u7684\u52a0\u62ff\u5927 recurring \u7814\u7a76\u751f\u9662\u3002\u8bf7\u4ec5\u4f7f\u7528\u5f53\u524d\u6ce8\u518c\u7684Indico\u94fe\u63a5\uff0c\u4e0d\u8981\u4f7f\u7528\u5b58\u6863\u7248\u672c\u3002"
   },
@@ -749,16 +821,20 @@
     "notes": "Undergraduate research training school only; research internships, masters admissions and their funding are separate programmes.",
     "health": {
       "name": "Perimeter Undergraduate Summer School",
-      "status": "healthy",
-      "last_attempt": "2026-12-21",
+      "status": "failed",
+      "last_attempt": "2026-12-23",
       "last_success": "2026-12-21",
-      "consecutive_failures": 0,
-      "fetch_health": "healthy",
+      "consecutive_failures": 1,
+      "cached_announcement_rechecked": true,
+      "fetch_health": "failed",
       "scanner_records": 1,
       "extracted_records": 1,
       "public_open_records": 1,
-      "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "extraction_health": "unavailable",
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "http_403",
+      "extraction_pages": 1,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u4ec5\u4e3a\u672c\u79d1\u751f\u79d1\u7814\u8bad\u7ec3\u5b66\u6821\uff1b\u79d1\u7814\u5b9e\u4e60\u3001\u7855\u58eb\u62db\u751f\u53ca\u5176\u8d44\u52a9\u4e3a\u5355\u72ec\u9879\u76ee\u3002"
   },
@@ -778,15 +854,18 @@
     "health": {
       "name": "EGU Training Schools",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 4,
       "extracted_records": 4,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 8,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u6838\u5fc3\u5730\u7403\u79d1\u5b66\u57f9\u8bad\u6765\u6e90\u3002"
   },
@@ -806,15 +885,18 @@
     "health": {
       "name": "IAHS",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 2
+      "consecutive_empty_scans": 3,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     }
   },
   {
@@ -832,15 +914,18 @@
     "health": {
       "name": "IAH",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
+      "consecutive_empty_scans": 43,
+      "coverage_stage": "listing_empty",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u56fd\u9645\u6c34\u6587\u5730\u8d28\u5b66\u5bb6\u534f\u4f1a\u3002"
   },
@@ -876,15 +961,18 @@
     "health": {
       "name": "NASA ARSET",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
+      "consecutive_empty_scans": 43,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "NASA\u5e94\u7528\u9065\u611f\u57f9\u8bad\u3002\u4eceGitHub runner\u65e0\u6cd5\u8bbf\u95ee\uff0c\u4f46\u4ece\u4f4f\u5b85\u7f51\u7edc\u8fde\u63a5\u53ef\u4ee5\u52a0\u8f7d\uff1b\u5927\u591a\u6570ARSET\u57f9\u8bad\u4e3a\u7ebf\u4e0a\u5f62\u5f0f\uff0c\u56e0\u6b64\u9884\u8ba1\u591a\u4e3a\u8fd1\u4f3c\u5339\u914d\u3002"
   },
@@ -903,15 +991,18 @@
     "health": {
       "name": "DAAD Short Courses",
       "status": "failed",
-      "last_attempt": "2026-12-21",
+      "last_attempt": "2026-12-23",
       "last_success": "2026-07-15",
-      "consecutive_failures": 70,
+      "consecutive_failures": 71,
       "fetch_health": "failed",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "unavailable",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "http_403",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u8d44\u91d1\u6765\u6e90\uff1b\u673a\u4f1a\u9875\u9762\u53ef\u80fd\u5728\u5176\u4ed6\u5730\u65b9\u94fe\u63a5\u3002"
   },
@@ -931,15 +1022,18 @@
     "health": {
       "name": "UKRI Short Courses and Summer Schools",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 1,
       "extracted_records": 1,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 3,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u82f1\u56fd\u7814\u7a76\u4e0e\u521b\u65b0\u7f72\u5b98\u65b9\u6c47\u603b\u7684\u5f53\u524d\u7814\u7a76\u6691\u671f\u5b66\u6821\u548c\u77ed\u671f\u8bfe\u7a0b\uff1b\u94fe\u63a5\u7684\u4e3b\u529e\u9875\u9762\u4ecd\u662f\u9879\u76ee\u5c42\u9762\u8bc1\u636e\u7684\u6765\u6e90\u3002"
   },
@@ -959,15 +1053,18 @@
     "health": {
       "name": "COST Action Events",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 39
+      "consecutive_empty_scans": 40,
+      "coverage_stage": "no_extraction",
+      "extraction_pages": 1,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u5b98\u65b9COST Action\u6d3b\u52a8\u76ee\u5f55\u3002\u5019\u9009\u94fe\u63a5\u8de8\u591a\u4e2a\u5b66\u79d1\uff0c\u4ec5\u5f53\u5176\u660e\u786e\u5217\u51fa\u53d7\u652f\u6301\u7684\u7814\u7a76\u57f9\u8bad\u5b66\u6821\u6216\u540c\u7b49\u77ed\u671f\u9879\u76ee\u65f6\u624d\u4f1a\u88ab\u8ddf\u8fdb\u3002"
   },
@@ -987,15 +1084,18 @@
     "health": {
       "name": "ELLIS",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 4,
       "extracted_records": 4,
       "public_open_records": 1,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "AI \u4e0e\u79d1\u5b66\u673a\u5668\u5b66\u4e60\u6d3b\u52a8\u3002\u8be5\u7f51\u7ad9\u662f\u5355\u9875\u5e94\u7528\uff0c\u5176\u8be6\u60c5\u9875\u4e3a\u7a7a\u58f3\uff0c\u4f46\u670d\u52a1\u5668\u6e32\u67d3\u7684\u5217\u8868\u5185\u8054\u5305\u542b\u6bcf\u4e2a\u6d3b\u52a8\u7684\u65e5\u671f\u548c\u5730\u70b9\uff0c\u56e0\u6b64\u7531\u4e13\u7528\u5217\u8868\u91c7\u96c6\u5668\u89e3\u6790\uff08\u89c1 src/research_school_radar/api_sources.py\uff09\u3002"
   },
@@ -1016,15 +1116,18 @@
     "health": {
       "name": "IHE Delft",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 25,
       "extracted_records": 25,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u9996\u5c48\u4e00\u6307\u7684\u6c34\u6559\u80b2\u4fe1\u606f\u6765\u6e90\u3002\u8be5\u6761\u76ee\u4e3a\u5ba2\u6237\u7aef\u6e32\u67d3\uff08HTML \u4e3a\u7a7a\uff09\uff0c\u56e0\u6b64\u6539\u4e3a\u76f4\u63a5\u4ece\u5176\u516c\u5f00 JSON API \u91c7\u96c6\uff08\u89c1 src/research_school_radar/api_sources.py\uff09\uff0c\u53ef\u83b7\u53d6\u786e\u5207\u65e5\u671f\u3001\u622a\u6b62\u65e5\u671f\u548c\u8d39\u7528\u3002"
   },
@@ -1059,15 +1162,18 @@
     "health": {
       "name": "GFZ Potsdam",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 25
+      "consecutive_empty_scans": 26,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u4e0e\u5730\u7403\u79d1\u5b66\u9ad8\u5ea6\u76f8\u5173\u3002"
   },
@@ -1087,21 +1193,24 @@
     "health": {
       "name": "UKCEH",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
+      "consecutive_empty_scans": 43,
+      "coverage_stage": "listing_empty",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u82f1\u56fd\u73af\u5883\u79d1\u5b66\u57f9\u8bad\u5217\u8868\u3002\u6b64\u524d /training \u91cd\u5b9a\u5411\u81f3 403 \u9875\u9762\u3002"
   },
   {
     "name": "ICIMOD",
-    "url": "https://www.icimod.org/events/",
+    "url": "https://www.icimod.org/latest/events/",
     "layer": 1.5,
     "region": "South Asia",
     "source_type": "intergovernmental_research",
@@ -1117,16 +1226,19 @@
     "notes": "Strong regional water and climate relevance. SERVIR subdomain is skipped because local TLS certificate validation fails.",
     "health": {
       "name": "ICIMOD",
-      "status": "failed",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-09",
-      "consecutive_failures": 5,
-      "fetch_health": "failed",
+      "status": "healthy",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
+      "consecutive_failures": 0,
+      "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
-      "extraction_health": "unavailable",
-      "consecutive_empty_scans": 0
+      "extraction_health": "no_records",
+      "consecutive_empty_scans": 1,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u4e0e\u533a\u57df\u6c34\u8d44\u6e90\u548c\u6c14\u5019\u9ad8\u5ea6\u76f8\u5173\u3002\u7531\u4e8e\u672c\u5730TLS\u8bc1\u4e66\u9a8c\u8bc1\u5931\u8d25\uff0cSERVIR\u5b50\u57df\u88ab\u8df3\u8fc7\u3002"
   },
@@ -1146,15 +1258,18 @@
     "health": {
       "name": "Asian Institute of Technology",
       "status": "failed",
-      "last_attempt": "2026-12-21",
+      "last_attempt": "2026-12-23",
       "last_success": "2026-09-23",
-      "consecutive_failures": 39,
+      "consecutive_failures": 40,
       "fetch_health": "failed",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "unavailable",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "http_403",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u5730\u533a\u5927\u5b66\u6765\u6e90\u3002"
   },
@@ -1174,15 +1289,18 @@
     "health": {
       "name": "ECMWF Training",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 4,
       "extracted_records": 4,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 6,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u6b27\u6d32\u4e2d\u671f\u5929\u6c14\u9884\u62a5\u4e2d\u5fc3\u57f9\u8bad\u76ee\u5f55\u3002\u8bb8\u591a\u8bfe\u7a0b\u4e3a\u7ebf\u4e0a\uff1b\u7ebf\u4e0b\u8bfe\u7a0b\u4f1a\u4f5c\u4e3a\u5019\u9009\u51fa\u73b0\u3002"
   },
@@ -1202,15 +1320,18 @@
     "health": {
       "name": "ESA EO4Society Training",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 2,
       "extracted_records": 2,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 4,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u6b27\u6d32\u7a7a\u95f4\u5c40\u5730\u7403\u89c2\u6d4b\u57f9\u8bad\u4e0e\u6559\u80b2\u3002"
   },
@@ -1229,15 +1350,18 @@
     "health": {
       "name": "NCAR ASP Colloquia",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
+      "consecutive_empty_scans": 43,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "NCAR \u9ad8\u7ea7\u7814\u7a76\u9879\u76ee\u6691\u671f\u5b66\u672f\u7814\u8ba8\u4f1a\uff0c\u901a\u5e38\u4e3a\u65e9\u671f\u804c\u4e1a\u7814\u7a76\u4eba\u5458\u63d0\u4f9b\u8d44\u52a9\u3002"
   },
@@ -1257,15 +1381,18 @@
     "health": {
       "name": "PIK Potsdam Events",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
+      "consecutive_empty_scans": 43,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u6ce2\u8328\u5766\u6c14\u5019\u5f71\u54cd\u7814\u7a76\u6240\u6d3b\u52a8\u3002"
   },
@@ -1285,15 +1412,18 @@
     "health": {
       "name": "HIDA Events",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 1,
       "extracted_records": 1,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 4,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "Helmholtz Information and Data Science Academy \u7684\u6d3b\u52a8\uff0c\u5305\u62ec\u73af\u5883\u6570\u636e\u79d1\u5b66\u5b66\u6821\u3002"
   },
@@ -1314,15 +1444,18 @@
     "health": {
       "name": "GESIS Summer School",
       "status": "failed",
-      "last_attempt": "2026-12-21",
+      "last_attempt": "2026-12-23",
       "last_success": "2026-09-23",
-      "consecutive_failures": 39,
+      "consecutive_failures": 40,
       "fetch_health": "failed",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "unavailable",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "http_403",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u5b98\u65b9\u5b9a\u671f\u4e3e\u529e\u7684\u8c03\u67e5\u65b9\u6cd5\u4e0e\u6570\u636e\u5206\u6790\u6691\u671f\u5b66\u6821\uff1b\u626b\u63cf\u5668\u4f9d\u636e\u5176\u5f53\u524d\u8bfe\u7a0b\u76ee\u5f55\u3002"
   },
@@ -1343,15 +1476,18 @@
     "health": {
       "name": "GESIS Fall Seminar in Computational Social Science",
       "status": "failed",
-      "last_attempt": "2026-12-21",
+      "last_attempt": "2026-12-23",
       "last_success": "2026-09-11",
-      "consecutive_failures": 45,
+      "consecutive_failures": 46,
       "fetch_health": "failed",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "unavailable",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "http_403",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u5b98\u65b9\u5b9a\u671f\u4e3e\u529e\u7684\u8ba1\u7b97\u793e\u4f1a\u79d1\u5b66\u65b9\u6cd5\u5b66\u6821\u3002\u8bfe\u7a0b\u53ef\u80fd\u5728\u7ebf\u6216\u7ebf\u4e0b\u8fdb\u884c\uff0c\u5e76\u5206\u522b\u8bc4\u4f30\uff1b\u7531\u4e8eGESIS\u76ee\u524d\u4e0d\u63d0\u4f9b\u81ea\u5df1\u7684\u5956\u5b66\u91d1\uff0c\u516c\u5171\u8d22\u52a1\u51c6\u5165\u9650\u5236\u4ecd\u7136\u9002\u7528\u3002"
   },
@@ -1372,15 +1508,18 @@
     "health": {
       "name": "GESIS Spring Seminar",
       "status": "failed",
-      "last_attempt": "2026-12-21",
+      "last_attempt": "2026-12-23",
       "last_success": "2026-11-11",
-      "consecutive_failures": 18,
+      "consecutive_failures": 19,
       "fetch_health": "failed",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "unavailable",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "http_403",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u9762\u5411\u7814\u7a76\u751f\u548c\u7814\u7a76\u4eba\u5458\u7684\u5b98\u65b9\u5e74\u5ea6\u9ad8\u7ea7\u65b9\u6cd5\u7814\u8ba8\u4f1a\uff1b\u6bcf\u671f\u8bfe\u7a0b\u5747\u6838\u5b9e\u6388\u8bfe\u65b9\u5f0f\u3001\u65e5\u671f\u3001\u8d39\u7528\u53ca\u8d44\u52a9\u6e20\u9053\u3002"
   },
@@ -1401,15 +1540,18 @@
     "health": {
       "name": "IDESSAI",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 1,
       "extracted_records": 1,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 1,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "Inria-DFKI \u5b98\u65b9\u6b27\u6d32\u4eba\u5de5\u667a\u80fd\u79d1\u5b66\u5b66\u6821\uff0c\u4e3a\u535a\u58eb\u751f\u548c\u65e9\u671f\u804c\u4e1a\u7814\u7a76\u4eba\u5458\u63d0\u4f9b\u5b9a\u671f\u8bfe\u7a0b\u3002"
   },
@@ -1430,15 +1572,18 @@
     "health": {
       "name": "HiPEAC ACACES",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 27
+      "consecutive_empty_scans": 28,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u5b98\u65b9\u5b9a\u671f\u4e3e\u529e\u7684\u9ad8\u7ea7\u8ba1\u7b97\u673a\u4f53\u7cfb\u7ed3\u6784\u4e0e\u7cfb\u7edf\u5b66\u6821\u3002\u5165\u9009\u5b66\u751f\u53ef\u80fd\u83b7\u5f97\u6db5\u76d6\u6ce8\u518c\u8d39\u548c\u4f4f\u5bbf\u8d39\u7684\u8d44\u52a9\uff1b\u6bcf\u671f\u6d3b\u52a8\u4ecd\u9700\u5355\u72ec\u6838\u5b9e\u3002"
   },
@@ -1459,15 +1604,18 @@
     "health": {
       "name": "UTN Computational Linguistics Fall School",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 2,
       "extracted_records": 2,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 2,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "Official University of Technology Nuremberg 2026 \u5b66\u6821\u3002\u9875\u9762\u8bf4\u660e\u4e3a\u4e3a\u671f\u4e24\u5468\u7684\u7ebf\u4e0b\u9879\u76ee\uff0c\u62a5\u540d\u622a\u6b62\u65e5\u671f\u4e3a9\u67086\u65e5\uff0c\u5b66\u751f\u8d39\u7528\u4e3a150\u6b27\u5143\uff0c\u5e76\u63d0\u4f9b\u90e8\u5206\u6ce8\u518c\u8d39\u5956\u5b66\u91d1\u3002"
   },
@@ -1488,15 +1636,18 @@
     "health": {
       "name": "TU Graz Summer and Winter Programmes",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 2,
       "extracted_records": 2,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 2,
+      "linked_fetch_failures": 1
     },
     "notes_zh": "TU Graz \u5b98\u65b9\u9879\u76ee\u76ee\u5f55\u3002\u5176\u4e2d\u5305\u542b Graz Security Week \u7b49\u5b9a\u671f\u4e3e\u529e\u7684\u7814\u7a76\u751f\u7814\u7a76\u5b66\u6821\uff1b\u901a\u7528\u578b\u3001\u4ec5\u6df7\u5408\u5f0f\u4ee5\u53ca\u8d39\u7528\u9ad8\u6602\u7684\u9879\u76ee\u4ecd\u88ab\u5e38\u89c4\u786c\u6027\u7b5b\u9009\u6761\u4ef6\u6392\u9664\u5728\u5916\u3002"
   },
@@ -1517,15 +1668,18 @@
     "health": {
       "name": "Institute for Qualitative and Multi-Method Research",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
+      "consecutive_empty_scans": 43,
+      "coverage_stage": "no_extraction",
+      "extraction_pages": 1,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u96ea\u57ce\u5927\u5b66IQMR\u5b98\u65b9\u9875\u9762\uff0c\u5305\u542b\u9762\u5411\u6765\u81ea\u591a\u4e2a\u4e16\u754c\u5730\u533a\u7684\u7814\u7a76\u751f\u548c\u65e9\u671f\u804c\u4e1a\u7814\u7a76\u4eba\u5458\u7684\u5b9a\u671f\u5f00\u653e\u6c60\u7ade\u8d5b\u3002"
   },
@@ -1546,15 +1700,18 @@
     "health": {
       "name": "EITM Institute",
       "status": "failed",
-      "last_attempt": "2026-12-21",
+      "last_attempt": "2026-12-23",
       "last_success": null,
-      "consecutive_failures": 58,
+      "consecutive_failures": 59,
       "fetch_health": "failed",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "unavailable",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "http_403",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "Official Empirical Implications of Theoretical Models \u7814\u7a76\u6240\u7f51\u7ad9\uff1b\u5b9a\u671f\u4e3e\u529e\u7684\u6691\u671f\u7814\u7a76\u6240\u57f9\u8bad\u65e9\u671f\u804c\u4e1a\u793e\u4f1a\u79d1\u5b66\u5bb6\uff0c\u5c06\u5f62\u5f0f\u7406\u8bba\u4e0e\u5b9e\u8bc1\u5206\u6790\u76f8\u7ed3\u5408\u3002"
   },
@@ -1581,15 +1738,18 @@
     "health": {
       "name": "Eurac Winter School on Federalism and Governance",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 1,
       "extracted_records": 1,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 5,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u7531 Eurac Research \u4e0e\u4f19\u4f34\u5927\u5b66\u5b9a\u671f\u7ec4\u7ec7\u7684\u5b98\u65b9\u4e24\u5468\u7814\u7a76\u5b66\u6821\u3002\u53d1\u5e03\u524d\u4f1a\u6838\u67e5\u5404\u5c4a\u9875\u9762\u7684\u5f00\u653e\u72b6\u6001\u3001\u9879\u76ee\u8d39\u7528\u548c\u5956\u5b66\u91d1\u4fe1\u606f\u3002"
   },
@@ -1610,15 +1770,18 @@
     "health": {
       "name": "Complexity Science Hub Winter School",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 1,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 1,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u9762\u5411\u7814\u7a76\u751f\u548c\u65e9\u671f\u804c\u4e1a\u4eba\u5458\u7684\u590d\u6742\u6027\u79d1\u5b66\u5b98\u65b9\u51ac\u5b63\u5b66\u6821\u3002\u4e3b\u529e\u65b9\u8868\u793a\u53ef\u80fd\u63d0\u4f9b\u90e8\u5206\u5b66\u8d39\u5956\u5b66\u91d1\uff1b\u6bcf\u5c4a\u4ecd\u987b\u901a\u8fc7\u8d22\u52a1\u53ef\u53ca\u6027\u5ba1\u6838\u3002"
   },
@@ -1639,15 +1802,18 @@
     "health": {
       "name": "Data Science Africa Summer Schools",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 1,
       "extracted_records": 2,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 3,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "Data Science Africa \u5b98\u65b9\u5e74\u5ea6\u6691\u671f\u5b66\u6821\u6863\u6848\u53ca\u5f53\u524d\u9879\u76ee\u5217\u8868\u3002"
   },
@@ -1668,15 +1834,18 @@
     "health": {
       "name": "CERN School of Computing",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 1,
       "extracted_records": 2,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 2,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u9762\u5411\u79d1\u5b66\u8ba1\u7b97\u4e0e\u6570\u636e\u5bc6\u96c6\u578b\u7814\u7a76\u7684\u5b98\u65b9\u5b9a\u671f\u4e3b\u6821\u4e0e\u4e13\u9898\u5b66\u6821\u3002"
   },
@@ -1696,15 +1865,18 @@
     "health": {
       "name": "CERN School of Computing 2026 application",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 2,
       "extracted_records": 2,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 2,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "CSC 2026 \u6b63\u5f0f\u7533\u8bf7\u8bb0\u5f55\uff0c\u5305\u542b\u53c2\u4e0e\u8005\u8d39\u7528\u8d23\u4efb\u53ca\u6ce8\u518c\u72b6\u6001\u3002"
   },
@@ -1725,15 +1897,18 @@
     "health": {
       "name": "EMBL-EBI Training",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 3,
       "extracted_records": 3,
-      "public_open_records": 3,
+      "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 5,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "EMBL-EBI \u5b98\u65b9\u76ee\u5f55\uff0c\u6536\u5f55\u9762\u5411\u7814\u7a76\u4eba\u5458\u7684\u751f\u7269\u4fe1\u606f\u5b66\u4e0e\u751f\u7269\u6570\u636e\u8bfe\u7a0b\u3002"
   },
@@ -1755,15 +1930,18 @@
     "health": {
       "name": "SIB Training",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 3,
       "extracted_records": 3,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u5b98\u65b9 SIB Bioschemas \u76ee\u5f55\uff0c\u76f4\u63a5\u89e3\u6790\u81ea\u5185\u5d4c\u7684 Course \u548c CourseInstance \u8bb0\u5f55\u3002"
   },
@@ -1784,15 +1962,18 @@
     "health": {
       "name": "ESS Data and Computing Schools",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
+      "consecutive_empty_scans": 43,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "European Spallation Source \u7684\u6d3b\u52a8\uff0c\u5305\u62ec\u5176\u6570\u636e\u7ba1\u7406\u4e0e\u79d1\u5b66\u8ba1\u7b97\u6691\u671f\u5b66\u6821\u3002"
   },
@@ -1813,21 +1994,24 @@
     "health": {
       "name": "Data Science and AI Summer School",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 1,
       "extracted_records": 1,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 1,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u7531Bucharest University of Economic Studies\u53ca\u5408\u4f5c\u65b9\u5b9a\u671f\u4e3e\u529e\u7684\u9762\u5411\u7814\u7a76\u7684\u6570\u636e\u79d1\u5b66\u4e0eAI\u6691\u671f\u5b66\u6821\u3002"
   },
   {
     "name": "CODATA-RDA Data Schools",
-    "url": "https://codata.org/initiatives/data-skills/research-data-science-summer-schools/",
+    "url": "https://www.datascienceschools.org/schools/",
     "layer": 1,
     "region": "global",
     "source_type": "research_network",
@@ -1838,21 +2022,24 @@
       "statistics",
       "visualisation"
     ],
-    "notes": "Official CODATA-RDA research data science school series and links to upcoming editions.",
+    "notes": "Official CODATA-RDA school catalogue. Check each edition on its own Indico page. The school and optional advanced workshops may have different attendance requirements.",
+    "notes_zh": "CODATA-RDA \u7814\u7a76\u6570\u636e\u79d1\u5b66\u5b66\u6821\u5b98\u65b9\u76ee\u5f55\u3002\u5404\u5c4a\u8be6\u60c5\u4ee5\u5bf9\u5e94\u7684 Indico \u9875\u9762\u4e3a\u51c6\uff0c\u5b66\u6821\u8bfe\u7a0b\u548c\u8fdb\u9636\u5de5\u4f5c\u574a\u7684\u53c2\u52a0\u6761\u4ef6\u53ef\u80fd\u4e0d\u540c\u3002",
     "health": {
       "name": "CODATA-RDA Data Schools",
-      "status": "failed",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-16",
-      "consecutive_failures": 2,
-      "fetch_health": "failed",
-      "scanner_records": 0,
-      "extracted_records": 0,
+      "status": "healthy",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
+      "consecutive_failures": 0,
+      "fetch_health": "healthy",
+      "scanner_records": 1,
+      "extracted_records": 1,
       "public_open_records": 0,
-      "extraction_health": "unavailable",
-      "consecutive_empty_scans": 0
-    },
-    "notes_zh": "CODATA-RDA \u5b98\u65b9\u7814\u7a76\u6570\u636e\u79d1\u5b66\u5b66\u6821\u7cfb\u5217\u53ca\u672a\u6765\u5404\u5c4a\u94fe\u63a5\u3002"
+      "extraction_health": "records_found",
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 2,
+      "linked_fetch_failures": 0
+    }
   },
   {
     "name": "IEEE RAS Technical Education Programs",
@@ -1870,15 +2057,18 @@
     "health": {
       "name": "IEEE RAS Technical Education Programs",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 20
+      "consecutive_empty_scans": 21,
+      "coverage_stage": "no_extraction",
+      "extraction_pages": 1,
+      "linked_fetch_failures": 5
     },
     "notes_zh": "IEEE Robotics and Automation Society \u8d44\u52a9\u7684\u6280\u672f\u6559\u80b2\u9879\u76ee\uff08\u5b63\u8282\u6027\u5b66\u6821\uff09\uff0c\u6bcf\u5e74\u5728\u5168\u7403\u4e3e\u529e\u9762\u5411\u7814\u7a76\u7684\u673a\u5668\u4eba\u4e0e\u4eba\u5de5\u667a\u80fd\u5b66\u6821\u3002"
   },
@@ -1899,15 +2089,18 @@
     "health": {
       "name": "IEEE RAS Cognitive Robotics Summer School",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 1,
       "extracted_records": 1,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 1,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "IEEE 2026\u5e749\u6708\u5fb7\u56fd RAS \u5b66\u6821\u5b98\u65b9\u6d3b\u52a8\u9875\u9762\uff0c\u4e3b\u9898\u4e3a\u8fde\u63a5\u4eba\u5de5\u667a\u80fd\u4e0e\u673a\u5668\u4eba\u6280\u672f\u3002"
   },
@@ -1928,15 +2121,18 @@
     "health": {
       "name": "EurAI ESSAI",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
+      "consecutive_empty_scans": 43,
+      "coverage_stage": "no_extraction",
+      "extraction_pages": 4,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u6b27\u6d32\u4eba\u5de5\u667a\u80fd\u6691\u671f\u5b66\u6821\uff1bEurAI \u9762\u5411\u535a\u58eb\u751f\u548c\u9752\u5e74\u7814\u7a76\u4eba\u5458\u4e3e\u529e\u7684\u5e74\u5ea6\u7efc\u5408\u6027\u4eba\u5de5\u667a\u80fd\u5b66\u6821\u3002"
   },
@@ -1958,15 +2154,18 @@
     "health": {
       "name": "ESSIR",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
+      "consecutive_empty_scans": 43,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u6b27\u6d32\u4fe1\u606f\u68c0\u7d22\u6691\u671f\u5b66\u6821\uff1b\u4e00\u4e2a\u5b9a\u671f\u4e3e\u529e\u7684\u7814\u7a76\u5b66\u6821\uff0c\u8fde\u63a5\u4fe1\u606f\u68c0\u7d22\u3001\u63a8\u8350\u7cfb\u7edf\u3001\u81ea\u7136\u8bed\u8a00\u5904\u7406\u3001\u673a\u5668\u5b66\u4e60\u548c\u6570\u636e\u79d1\u5b66\u3002"
   },
@@ -1987,15 +2186,18 @@
     "health": {
       "name": "NLDL Winter School",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 1,
       "extracted_records": 1,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 2,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "Northern Lights \u6df1\u5ea6\u5b66\u4e60\u51ac\u5b63\u5b66\u6821\uff0c\u4e0e NORA Research School \u8054\u5408\u4e3e\u529e\uff0c\u6bcf\u5c4a\u5e74\u5ea6\u6d3b\u52a8\u5747\u4f1a\u66f4\u65b0\u3002"
   },
@@ -2016,15 +2218,18 @@
     "health": {
       "name": "Prob_AI Hub Winter School",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 1,
       "extracted_records": 1,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 1,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u9762\u5411\u535a\u58eb\u751f\u548c\u7814\u7a76\u4eba\u5458\u7684Prob_AI Hub\u51ac\u5b63\u5b66\u6821\uff1b\u8fd9\u662fLancaster University\u5b98\u7f51\u5f53\u524d\u53d1\u5e03\u76842027\u5e741\u6708\u671f\u6d3b\u52a8\u9875\u9762\u3002"
   },
@@ -2045,15 +2250,18 @@
     "health": {
       "name": "Exeter Machine Learning Summer School",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 1,
       "extracted_records": 1,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 1,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "University of Exeter \u7684\u5f3a\u5316\u673a\u5668\u5b66\u4e60\u7814\u7a76\u5b66\u6821\uff1b\u8be5\u7a33\u5b9a\u9879\u76ee\u9875\u9762\u4f1a\u4e3a\u6bcf\u671f\u66f4\u65b0\u3002"
   },
@@ -2074,15 +2282,18 @@
     "health": {
       "name": "UNICRI AI Ethics Winter School",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
+      "consecutive_empty_scans": 43,
+      "coverage_stage": "no_extraction",
+      "extraction_pages": 4,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "UNICRI \u4e0e LUMSA \u4eba\u5de5\u667a\u80fd\u3001\u4f26\u7406\u4e0e\u4eba\u6743\u51ac\u5b63\u5b66\u6821\uff1b\u672c\u671f\u8bbe\u6709\u7f57\u9a6c\u7ebf\u4e0b\u8bfe\u7a0b\uff0c\u540c\u65f6\u652f\u6301\u7ebf\u4e0a\u53c2\u4e0e\u3002"
   },
@@ -2100,15 +2311,18 @@
     "health": {
       "name": "MLSS Index",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
+      "consecutive_empty_scans": 43,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u5168\u7403\u673a\u5668\u5b66\u4e60\u6691\u671f\u5b66\u6821\u7684\u6743\u5a01\u7d22\u5f15\u3002"
   },
@@ -2127,15 +2341,18 @@
     "health": {
       "name": "EEML",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 2,
       "extracted_records": 5,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 9,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u4e1c\u6b27\u673a\u5668\u5b66\u4e60\u6691\u671f\u5b66\u6821\u3002"
   },
@@ -2154,15 +2371,18 @@
     "health": {
       "name": "Mediterranean ML Summer School",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
+      "consecutive_empty_scans": 43,
+      "coverage_stage": "no_extraction",
+      "extraction_pages": 1,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "M2L\u673a\u5668\u5b66\u4e60\u6691\u671f\u5b66\u6821\u3002"
   },
@@ -2181,15 +2401,18 @@
     "health": {
       "name": "Nordic ProbAI",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
+      "consecutive_empty_scans": 43,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u5317\u6b27\u6982\u7387\u4eba\u5de5\u667a\u80fd\u5b66\u6821\u3002"
   },
@@ -2208,15 +2431,18 @@
     "health": {
       "name": "Gaussian Process Summer School",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
+      "consecutive_empty_scans": 43,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "Sheffield Gaussian Process Summer School\uff0c\u4e0e\u4e0d\u786e\u5b9a\u6027\u91cf\u5316\u76f8\u5173\u3002"
   },
@@ -2235,15 +2461,18 @@
     "health": {
       "name": "Deep Learning Indaba",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 1,
       "extracted_records": 1,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 1,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u6cdb\u975e\u6df1\u5ea6\u5b66\u4e60\u6691\u671f\u5b66\u6821\uff0c\u63d0\u4f9b\u5dee\u65c5\u8d44\u52a9\u3002"
   },
@@ -2263,15 +2492,18 @@
     "health": {
       "name": "IWA",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
+      "consecutive_empty_scans": 43,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u56fd\u9645\u6c34\u534f\u4f1a\u7684\u6d3b\u52a8\u548c\u4f1a\u8bae\u3002"
   },
@@ -2291,15 +2523,18 @@
     "health": {
       "name": "IAHR",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 22
+      "consecutive_empty_scans": 23,
+      "coverage_stage": "no_extraction",
+      "extraction_pages": 1,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u56fd\u9645\u6c34\u5229\u4e0e\u73af\u5883\u5de5\u7a0b\u5b66\u4f1a\u3002"
   },
@@ -2318,15 +2553,18 @@
     "health": {
       "name": "SIWI",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
+      "consecutive_empty_scans": 43,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u65af\u5fb7\u54e5\u5c14\u6469\u56fd\u9645\u6c34\u7814\u7a76\u6240\u6d3b\u52a8\u3002"
   },
@@ -2346,15 +2584,18 @@
     "health": {
       "name": "GEWEX",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
+      "consecutive_empty_scans": 43,
+      "coverage_stage": "no_extraction",
+      "extraction_pages": 1,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u4e16\u754c\u6c14\u5019\u7814\u7a76\u8ba1\u5212\u4e0b\u7684\u5168\u7403\u80fd\u6e90\u4e0e\u6c34\u8d44\u6e90\u4ea4\u6362\u9879\u76ee\u3002"
   },
@@ -2374,15 +2615,18 @@
     "health": {
       "name": "AMS Meetings",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 16
+      "consecutive_empty_scans": 17,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u7f8e\u56fd\u6c14\u8c61\u5b66\u4f1a\u4f1a\u8bae\u4e0e\u77ed\u671f\u8bfe\u7a0b\u3002"
   },
@@ -2402,15 +2646,18 @@
     "health": {
       "name": "WCRP",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
+      "consecutive_empty_scans": 43,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "World Climate Research Programme\u3002\u8bbf\u95ee /events \u8def\u5f84\u8fd4\u56de 404\uff1b\u4e3b\u9875\u94fe\u63a5\u4e86\u5f53\u524d\u6d3b\u52a8\u3002"
   },
@@ -2430,15 +2677,18 @@
     "health": {
       "name": "WMO ETRP",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
+      "consecutive_empty_scans": 43,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u4e16\u754c\u6c14\u8c61\u7ec4\u7ec7\u6559\u80b2\u4e0e\u57f9\u8bad\u8ba1\u5212\u3002"
   },
@@ -2457,15 +2707,18 @@
     "health": {
       "name": "GFDL Events",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
+      "consecutive_empty_scans": 43,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "NOAA Geophysical Fluid Dynamics Laboratory \u6d3b\u52a8\u3002"
   },
@@ -2500,15 +2753,18 @@
     "health": {
       "name": "CIDER",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 27
+      "consecutive_empty_scans": 28,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u52a8\u6001\u5730\u7403\u7814\u7a76\u5408\u4f5c\u7814\u7a76\u6240\u6691\u671f\u9879\u76ee\u3002"
   },
@@ -2529,15 +2785,18 @@
     "health": {
       "name": "Oxford ML Summer School",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
+      "consecutive_empty_scans": 43,
+      "coverage_stage": "no_extraction",
+      "extraction_pages": 1,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "OxML\u673a\u5668\u5b66\u4e60\u6691\u671f\u5b66\u6821\uff0c\u6db5\u76d6\u591a\u4e2a\u5e94\u7528\u65b9\u5411\u3002"
   },
@@ -2552,21 +2811,24 @@
       "AI",
       "summer school"
     ],
-    "notes": "African Master of Machine Intelligence, fully funded programme.",
+    "notes": "AMMI itself is a one-year master's degree, outside the short-course directory. Only separately announced short research training with its own dates and application could qualify.",
+    "notes_zh": "AMMI \u672c\u8eab\u4e3a\u4e00\u5e74\u5236\u7855\u58eb\u5b66\u4f4d\uff0c\u4e0d\u5c5e\u4e8e\u77ed\u671f\u9879\u76ee\u3002\u4ec5\u72ec\u7acb\u516c\u5e03\u65e5\u671f\u548c\u7533\u8bf7\u65b9\u5f0f\u7684\u77ed\u671f\u79d1\u7814\u57f9\u8bad\u53ef\u80fd\u7b26\u5408\u6536\u5f55\u6761\u4ef6\u3002",
     "health": {
       "name": "AMMI",
       "status": "failed",
-      "last_attempt": "2026-12-21",
+      "last_attempt": "2026-12-23",
       "last_success": "2026-11-13",
-      "consecutive_failures": 17,
+      "consecutive_failures": 18,
       "fetch_health": "failed",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "unavailable",
-      "consecutive_empty_scans": 0
-    },
-    "notes_zh": "\u975e\u6d32\u673a\u5668\u667a\u80fd\u7855\u58eb\uff0c\u5168\u989d\u8d44\u52a9\u9879\u76ee\u3002"
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "tls_error",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
+    }
   },
   {
     "name": "IEEE GRSS",
@@ -2601,15 +2863,18 @@
     "health": {
       "name": "ISPRS",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 3,
       "extracted_records": 4,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 7,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u56fd\u9645\u6444\u5f71\u6d4b\u91cf\u4e0e\u9065\u611f\u5b66\u4f1a\u3002\u65e5\u5386\u8def\u5f84\u8fd4\u56de404\uff1b\u4e3b\u9875\u94fe\u63a5\u5230\u5f53\u524d\u6d3b\u52a8\u3002"
   },
@@ -2628,15 +2893,18 @@
     "health": {
       "name": "GSA",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 1,
       "extracted_records": 1,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 1,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "Geological Society of America\u3002\u76f4\u63a5\u7684\u6d3b\u52a8\u5217\u8868\u8def\u5f84\u5bf9\u811a\u672c\u8bf7\u6c42\u8fd4\u56de404\uff1b\u4e3b\u9875\u94fe\u63a5\u5f53\u524d\u6d3b\u52a8\u3002"
   },
@@ -2656,15 +2924,18 @@
     "health": {
       "name": "EAGE",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 1,
       "extracted_records": 1,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 4,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u6b27\u6d32\u5730\u7403\u79d1\u5b66\u5bb6\u548c\u5de5\u7a0b\u5e08\u534f\u4f1a\uff1b\u5f00\u8bbe\u8bb8\u591a\u77ed\u671f\u8bfe\u7a0b\u548c\u6559\u80b2\u65e5\u3002"
   },
@@ -2684,15 +2955,18 @@
     "health": {
       "name": "EarthScope",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 9
+      "consecutive_empty_scans": 10,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "EarthScope Consortium\uff08\u524d\u8eab\u4e3a IRIS/UNAVCO\uff09\uff1b\u5730\u9707\u5b66\u4e0e\u5927\u5730\u6d4b\u91cf\u5b66\u77ed\u671f\u8bfe\u7a0b\u53ca\u6691\u671f\u5de5\u4f5c\u574a\u3002"
   },
@@ -2712,15 +2986,18 @@
     "health": {
       "name": "CIG Geodynamics",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 27
+      "consecutive_empty_scans": 28,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u5730\u7403\u52a8\u529b\u5b66\u8ba1\u7b97\u57fa\u7840\u8bbe\u65bd\uff1b\u8ba1\u7b97\u5730\u7403\u79d1\u5b66\u7814\u8ba8\u4f1a\u4e0e\u57f9\u8bad\u3002"
   },
@@ -2741,15 +3018,18 @@
     "health": {
       "name": "EUMETSAT Training",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
+      "consecutive_empty_scans": 43,
+      "coverage_stage": "no_extraction",
+      "extraction_pages": 2,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "EUMETSAT \u536b\u661f\u6c14\u8c61\u4e0e\u6c14\u5019\u57f9\u8bad\u95e8\u6237\u3002"
   },
@@ -2770,21 +3050,24 @@
     "health": {
       "name": "ICOS",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 1,
       "extracted_records": 1,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 1,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u7efc\u5408\u78b3\u89c2\u6d4b\u7cfb\u7edf\u6d3b\u52a8\u4e0e\u57f9\u8bad\u3002"
   },
   {
     "name": "ICTP-SAIFR",
-    "url": "https://www.ictp-saifr.org/",
+    "url": "https://www.ictp-saifr.org/2027-activities/",
     "layer": 2,
     "region": "Latin America",
     "source_type": "research_institute",
@@ -2795,21 +3078,24 @@
       "climate",
       "school"
     ],
-    "notes": "South American Institute for Fundamental Research (ICTP partner); runs data science, ML, and climate schools.",
+    "notes": "Official annual school listing in S\u00e3o Paulo. Review the year URL when the next annual calendar is available. Individual school pages govern dates, deadlines and limited travel support.",
     "health": {
       "name": "ICTP-SAIFR",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
-      "scanner_records": 0,
-      "extracted_records": 0,
-      "public_open_records": 0,
-      "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
+      "scanner_records": 7,
+      "extracted_records": 7,
+      "public_open_records": 3,
+      "extraction_health": "records_found",
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 7,
+      "linked_fetch_failures": 0
     },
-    "notes_zh": "South American Institute for Fundamental Research\uff08ICTP \u5408\u4f5c\u4f19\u4f34\uff09\uff1b\u5f00\u8bbe\u6570\u636e\u79d1\u5b66\u3001\u673a\u5668\u5b66\u4e60\u548c\u6c14\u5019\u5b66\u6821\u3002"
+    "notes_zh": "S\u00e3o Paulo \u5b98\u65b9\u5e74\u5ea6\u5b66\u6821\u5217\u8868\u3002\u4e0b\u4e00\u5b66\u5e74\u65e5\u5386\u53d1\u5e03\u540e\uff0c\u8bf7\u6838\u5bf9\u5e74\u4efd URL\u3002\u5404\u5b66\u6821\u9875\u9762\u4e3a\u51c6\uff0c\u89c4\u5b9a\u65e5\u671f\u3001\u622a\u6b62\u65f6\u95f4\u53ca\u6709\u9650\u7684\u5dee\u65c5\u8d44\u52a9\u3002"
   },
   {
     "name": "Lamont-Doherty",
@@ -2824,20 +3110,23 @@
       "geoscience",
       "earth observation"
     ],
-    "notes": "Lamont-Doherty Earth Observatory (Columbia University). Blocks datacenter IPs; loads from the residential connection used for Monday/Wednesday/Friday source scans.",
-    "notes_zh": "\u54e5\u4f26\u6bd4\u4e9a\u5927\u5b66\u62c9\u8499\u7279-\u591a\u5c14\u8482\u5730\u7403\u89c2\u6d4b\u7ad9\u3002\u8be5\u7f51\u7ad9\u4f1a\u5c4f\u853d\u6570\u636e\u4e2d\u5fc3 IP\uff0c\u4f46\u53ef\u901a\u8fc7\u6bcf\u5468\u4e00\u3001\u5468\u4e09\u548c\u5468\u4e94\u6765\u6e90\u626b\u63cf\u4f7f\u7528\u7684\u4f4f\u5b85\u7f51\u7edc\u8fde\u63a5\u6b63\u5e38\u52a0\u8f7d\u3002",
+    "notes": "Lamont-Doherty Earth Observatory, Columbia University. Automated access may be restricted. Check the latest scan result before interpreting a missing listing.",
+    "notes_zh": "\u54e5\u4f26\u6bd4\u4e9a\u5927\u5b66\u62c9\u8499\u7279-\u591a\u5c14\u8482\u5730\u7403\u89c2\u6d4b\u7ad9\u3002\u7f51\u7ad9\u53ef\u80fd\u9650\u5236\u81ea\u52a8\u8bbf\u95ee\uff0c\u53ef\u67e5\u770b\u6700\u8fd1\u4e00\u6b21\u626b\u63cf\u7ed3\u679c\u3002",
     "health": {
       "name": "Lamont-Doherty",
       "status": "failed",
-      "last_attempt": "2026-12-21",
+      "last_attempt": "2026-12-23",
       "last_success": "2026-10-28",
-      "consecutive_failures": 24,
+      "consecutive_failures": 25,
       "fetch_health": "failed",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "unavailable",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "http_403",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     }
   },
   {
@@ -2856,15 +3145,18 @@
     "health": {
       "name": "IPAM",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 2,
       "extracted_records": 2,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 3,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "UCLA Institute for Pure and Applied Mathematics\uff1b\u6570\u636e\u79d1\u5b66\u3001\u673a\u5668\u5b66\u4e60\u548c\u8ba1\u7b97\u79d1\u5b66\u7684\u6691\u671f\u7814\u7a76\u751f\u5b66\u6821\uff0c\u901a\u5e38\u63d0\u4f9b\u5dee\u65c5\u8d44\u52a9\u3002"
   },
@@ -2884,15 +3176,18 @@
     "health": {
       "name": "CLIVAR",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 1,
       "extracted_records": 1,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 3,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "World Climate Research Programme \u7684 CLIVAR \u9879\u76ee\uff1b\u6c14\u5019\u53d8\u7387\u4e0e\u53ef\u9884\u6d4b\u6027\u5b66\u6821\u53ca\u6d3b\u52a8\u3002"
   },
@@ -2912,15 +3207,18 @@
     "health": {
       "name": "APECS",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
+      "consecutive_empty_scans": 43,
+      "coverage_stage": "no_extraction",
+      "extraction_pages": 1,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u6781\u5730\u65e9\u671f\u804c\u4e1a\u79d1\u5b66\u5bb6\u534f\u4f1a\uff1b\u6781\u5730\u4e0e\u51b0\u51bb\u5708\u57f9\u8bad\u5b66\u6821\u548c\u7f51\u7edc\u7814\u8ba8\u4f1a\u3002"
   },
@@ -2940,15 +3238,18 @@
     "health": {
       "name": "Barcelona Supercomputing Center",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
+      "consecutive_empty_scans": 43,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "BSC\u9ad8\u6027\u80fd\u4e0e\u6570\u636e\u9a71\u52a8\u8ba1\u7b97\u79d1\u5b66\u57f9\u8bad\uff0c\u5305\u62ec\u9762\u5411\u79d1\u5b66\u7684\u673a\u5668\u5b66\u4e60\u3002"
   },
@@ -2971,15 +3272,18 @@
     "health": {
       "name": "Climate Change AI",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 3,
       "extracted_records": 3,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 6,
+      "linked_fetch_failures": 0
     }
   },
   {
@@ -3013,15 +3317,18 @@
     "health": {
       "name": "ELLS Summer Schools",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 3,
       "extracted_records": 3,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 4,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "Official Euroleague for Life Sciences \u76ee\u5f55\u3002\u5404\u9662\u6821\u4ecd\u987b\u5bf9\u5e94\u5230\u7ec4\u7ec7\u65b9\u9875\u9762\uff0c\u5e76\u901a\u8fc7\u5e38\u89c4\u7684\u65e5\u671f\u3001\u6a21\u5f0f\u3001\u8d39\u7528\u548c\u8bc1\u636e\u5ba1\u6838\u3002"
   },
@@ -3042,15 +3349,18 @@
     "health": {
       "name": "Una Europa Summer Schools",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
+      "consecutive_empty_scans": 43,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u9762\u5411\u5341\u4e00\u6240\u6b27\u6d32\u5927\u5b66\u8054\u5408\u5bc6\u96c6\u578b\u4e0e\u535a\u58eb\u6691\u671f\u5b66\u6821\u7684\u5b98\u65b9\u8054\u76df\u76ee\u5f55\u3002"
   },
@@ -3071,15 +3381,18 @@
     "health": {
       "name": "EDUC Summer Schools",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
+      "consecutive_empty_scans": 43,
+      "coverage_stage": "no_extraction",
+      "extraction_pages": 1,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u6b27\u6d32\u5927\u5b66\u8054\u76df\u5b98\u65b9\u76ee\u5f55\u3002\u94fe\u63a5\u7684\u8be6\u60c5\u9875\u4ecd\u6309\u5e38\u89c4\u5b98\u65b9\u8bc1\u636e\u4e0e\u53ef\u8d1f\u62c5\u6027\u5206\u7c7b\u5904\u7406\u3002"
   },
@@ -3114,15 +3427,18 @@
     "health": {
       "name": "CERN Academic Training",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 3
+      "consecutive_empty_scans": 4,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u5185\u5bb9\u5728\u5ba2\u6237\u7aef\u6e32\u67d3\uff0c\u56e0\u6b64\u6b64\u6765\u6e90\u4f7f\u7528\u53ef\u9009\u7684 Playwright \u65e0\u5934\u6d4f\u89c8\u5668\u3002\u82e5\u672a\u5b89\u88c5 Playwright\uff0c\u5219\u56de\u9000\u4e3a\u7a7a\u6293\u53d6\u3002"
   },
@@ -3147,15 +3463,18 @@
     "health": {
       "name": "ICTP",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
-      "scanner_records": 3,
-      "extracted_records": 3,
-      "public_open_records": 0,
+      "scanner_records": 4,
+      "extracted_records": 4,
+      "public_open_records": 1,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 4,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "Abdus Salam ICTP \u5f00\u8bbe\u8bb8\u591a\u5730\u7403\u7269\u7406\u5b66\u3001\u6c14\u5019\u548c\u79d1\u5b66\u673a\u5668\u5b66\u4e60\u9886\u57df\u7684\u8d44\u52a9\u5b66\u6821\u3002/scientific-calendar \u8def\u5f84\u8fd4\u56de 404\uff1b/home/scientific-calendar \u53ef\u7528\u4e8e\u811a\u672c\u8bf7\u6c42\u3002"
   },
@@ -3174,15 +3493,18 @@
     "health": {
       "name": "LxMLS",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 1,
       "extracted_records": 1,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 1,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "Lisbon Machine Learning School\u3002\u5b98\u65b9\u57df\u540d lxmls.it.pt \u5728 CI runner \u4e0a\u8d85\u65f6\uff0c\u56e0\u6b64\u8fd9\u91cc\u76f4\u63a5\u6307\u5411 GitHub Pages \u4e0a\u7684\u5f53\u524d\u7248\u672c\u3002\u65b0\u7248\u672c\u53d1\u5e03\u65f6\u66f4\u65b0\u5e74\u4efd\u3002"
   },
@@ -3203,45 +3525,85 @@
     "health": {
       "name": "Karthaus Summer School",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 1,
       "extracted_records": 3,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 3,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "Utrecht University \u7684 Karthaus \u51b0\u76d6\u4e0e\u6c14\u5019\u8bfe\u7a0b\uff1b\u4e00\u4e2a\u7531\u65d7\u8230\u9879\u76ee\u8d44\u52a9\u7684\u51b0\u51bb\u5708\u5b66\u6821\u3002"
   },
   {
     "name": "WHOI GFD Program",
-    "url": "https://gfd.whoi.edu/",
+    "url": "https://gfd.whoi.edu/gfd-fellowships/",
     "layer": 1.5,
     "region": "North America",
-    "source_type": "research_institute",
+    "source_type": "research_training_provider",
+    "evidence_urls": {
+      "application": "https://gfd.whoi.edu/gfd-fellowships/application-materials/"
+    },
     "keywords": [
       "geophysical fluid dynamics",
       "oceanography",
       "climate",
       "summer school"
     ],
-    "notes": "Woods Hole Geophysical Fluid Dynamics summer program; a classic funded ten-week school in ocean and climate fluid dynamics.",
+    "notes": "WHOI's eight-week graduate research fellowship. Check the linked annual programme flyer for exact dates, the stipend and travel terms.",
+    "notes_zh": "\u4f0d\u5179\u970d\u5c14\u6d77\u6d0b\u7814\u7a76\u6240\u7684\u516b\u5468\u7814\u7a76\u751f\u79d1\u7814\u9879\u76ee\u3002\u5177\u4f53\u65e5\u671f\u3001\u6d25\u8d34\u548c\u5dee\u65c5\u652f\u6301\u4ee5\u5f53\u5e74\u9879\u76ee\u7b80\u7ae0\u4e3a\u51c6\u3002",
     "health": {
       "name": "WHOI GFD Program",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
-      "scanner_records": 0,
-      "extracted_records": 0,
+      "scanner_records": 1,
+      "extracted_records": 1,
       "public_open_records": 0,
-      "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
-    },
-    "notes_zh": "Woods Hole \u5730\u7403\u7269\u7406\u6d41\u4f53\u52a8\u529b\u5b66\u6691\u671f\u9879\u76ee\uff1b\u4e00\u4e2a\u7ecf\u5178\u7684\u3001\u6709\u8d44\u52a9\u7684\u4e3a\u671f\u5341\u5468\u3001\u805a\u7126\u6d77\u6d0b\u4e0e\u6c14\u5019\u6d41\u4f53\u52a8\u529b\u5b66\u7684\u5b66\u6821\u3002"
+      "extraction_health": "records_found",
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 2,
+      "linked_fetch_failures": 0
+    }
+  },
+  {
+    "name": "IAIFI Summer School",
+    "url": "https://iaifi.org/phd-summer-school",
+    "layer": 1.5,
+    "region": "North America",
+    "source_type": "research_training_provider",
+    "programme_key": "iaifi-summer-school",
+    "keywords": [
+      "artificial intelligence",
+      "physics",
+      "summer school"
+    ],
+    "notes": "IAIFI's recurring summer school in physics and AI. Costs and housing for the separate workshop are outside the school.",
+    "notes_zh": "IAIFI \u4e3e\u529e\u7684\u7269\u7406\u5b66\u4e0e\u4eba\u5de5\u667a\u80fd\u6691\u671f\u5b66\u6821\u3002\u72ec\u7acb\u7814\u8ba8\u4f1a\u7684\u8d39\u7528\u548c\u4f4f\u5bbf\u5b89\u6392\u4e0e\u6691\u6821\u5206\u5f00\u6838\u5b9e\u3002",
+    "health": {
+      "name": "IAIFI Summer School",
+      "status": "healthy",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
+      "consecutive_failures": 0,
+      "fetch_health": "healthy",
+      "scanner_records": 1,
+      "extracted_records": 1,
+      "public_open_records": 1,
+      "extraction_health": "records_found",
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 3,
+      "linked_fetch_failures": 0
+    }
   },
   {
     "name": "NCEO",
@@ -3259,15 +3621,18 @@
     "health": {
       "name": "NCEO",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
+      "consecutive_empty_scans": 43,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u82f1\u56fd\u56fd\u5bb6\u5730\u7403\u89c2\u6d4b\u4e2d\u5fc3\u57f9\u8bad\uff0c\u5305\u62ec\u5176\u5e74\u5ea6\u5730\u7403\u89c2\u6d4b\u6691\u671f\u5b66\u6821\u3002"
   },
@@ -3287,15 +3652,18 @@
     "health": {
       "name": "POGO",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
+      "consecutive_empty_scans": 43,
+      "coverage_stage": "no_extraction",
+      "extraction_pages": 4,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u5168\u7403\u6d77\u6d0b\u89c2\u6d4b\u4f19\u4f34\u5173\u7cfb\uff1b\u8d44\u52a9\u6d77\u6d0b\u89c2\u6d4b\u57f9\u8bad\u548c\u5956\u5b66\u91d1\u3002"
   },
@@ -3316,15 +3684,18 @@
     "health": {
       "name": "Cyprus Institute",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
+      "consecutive_empty_scans": 43,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "The Cyprus Institute \u7814\u7a76\u751f\u9662\u5f00\u8bbe\u6c14\u5019\u3001\u8ba1\u7b97\u79d1\u5b66\u4e0e\u673a\u5668\u5b66\u4e60\u6691\u671f\u5b66\u6821\u3002"
   },
@@ -3346,15 +3717,18 @@
     "health": {
       "name": "AGU",
       "status": "failed",
-      "last_attempt": "2026-12-21",
+      "last_attempt": "2026-12-23",
       "last_success": "2026-09-09",
-      "consecutive_failures": 46,
+      "consecutive_failures": 47,
       "fetch_health": "failed",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "unavailable",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "http_403",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "American Geophysical Union\u3002\u811a\u672c\u8bf7\u6c42\u7684\u76f4\u63a5\u6d3b\u52a8\u8def\u5f84\u8fd4\u56de404\uff1b\u4e3b\u9875\u94fe\u63a5\u5f53\u524d\u4f1a\u8bae\u548c\u8bfe\u7a0b\u3002"
   },
@@ -3374,15 +3748,18 @@
     "health": {
       "name": "NCAS",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 2,
       "extracted_records": 2,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 3,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "UK National Centre for Atmospheric Science\uff1b\u5f00\u8bbe\u53d7\u8d44\u52a9\u7684\u5927\u6c14\u4e0e\u6c14\u5019\u79d1\u5b66\u57f9\u8bad\u8bfe\u7a0b\u53ca\u6691\u671f\u5b66\u6821\u3002"
   },
@@ -3403,15 +3780,18 @@
     "health": {
       "name": "Les Houches Physics School",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 19
+      "consecutive_empty_scans": 20,
+      "coverage_stage": "no_extraction",
+      "extraction_pages": 1,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "Les Houches School of Physics\uff1b\u5176\u8bfe\u7a0b\u5305\u62ec\u6c14\u5019\u7269\u7406\u548c\u79d1\u5b66\u673a\u5668\u5b66\u4e60\u5b66\u6821\u3002\u9886\u57df\u5916\u7684\u7269\u7406\u8bfe\u7a0b\u4f1a\u88ab\u7b5b\u9009\u5668\u5254\u9664\u3002"
   },
@@ -3432,15 +3812,18 @@
     "health": {
       "name": "ESSLLI",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 1,
       "extracted_records": 1,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 1,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "University of Tartu \u7684 ESSLLI 2027 \u5b98\u65b9\u4e3b\u529e\u9875\u9762\uff1b\u6ce8\u518c\u4e8e 2027 \u5e74\u6625\u5b63\u5f00\u59cb\u3002\u8bb2\u5e08\u63d0\u6848\u652f\u6301\u5e76\u975e\u53c2\u4e0e\u8005\u8d44\u52a9\u3002\u4e0b\u4e00\u5c4a\u516c\u5e03\u65f6\u8bf7\u67e5\u770b\u5e74\u5ea6\u4e3b\u529e\u65b9 URL\u3002"
   },
@@ -3460,15 +3843,18 @@
     "health": {
       "name": "LSA Linguistic Institute",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
+      "consecutive_empty_scans": 43,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u7f8e\u56fd\u8bed\u8a00\u5b66\u4f1a\u6bcf\u4e24\u5e74\u4e3e\u529e\u4e00\u6b21\u7684\u590f\u5b63\u8bed\u8a00\u5b66\u8bb2\u4e60\u73ed\uff0c\u662f\u4e00\u4e2a\u91cd\u8981\u7684\u6709\u8d44\u52a9\u7684\u8bed\u8a00\u5b66\u57f9\u8bad\u5b66\u6821\u3002"
   },
@@ -3489,15 +3875,18 @@
     "health": {
       "name": "LOT School",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 2,
-      "extracted_records": 3,
-      "public_open_records": 1,
+      "extracted_records": 2,
+      "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 5,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u8377\u5170\u56fd\u5bb6\u8bed\u8a00\u5b66\u7814\u7a76\u751f\u9662\uff08LOT\uff09\uff1b\u5728\u8bed\u8a00\u5b66\u5404\u5206\u652f\u9886\u57df\u4e3e\u529e\u6709\u8d44\u52a9\u7684\u6691\u671f\u548c\u51ac\u5b63\u5b66\u6821\u3002"
   },
@@ -3518,15 +3907,18 @@
     "health": {
       "name": "EGG School",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
+      "consecutive_empty_scans": 43,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u4e1c\u6b27\u751f\u6210\u8bed\u6cd5\u6691\u671f\u5b66\u6821\uff0c\u7406\u8bba\u8bed\u8a00\u5b66\u65b9\u5411\uff0c\u5728\u4e2d\u4e1c\u6b27\u4e3e\u529e\uff0c\u8d39\u7528\u4f4e\u5ec9\u3002"
   },
@@ -3546,15 +3938,18 @@
     "health": {
       "name": "Leiden Linguistics Summer School",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 6,
       "extracted_records": 6,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 8,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u83b1\u987f\u8bed\u8a00\u4e0e\u8bed\u8a00\u5b66\u6691\u671f\u5b66\u6821\uff1b\u5b66\u672f\u8bed\u8a00\u5b66\uff08\u975e\u8bed\u8a00\u6559\u5b66\uff09\u8bfe\u7a0b\u3002"
   },
@@ -3574,15 +3969,18 @@
     "health": {
       "name": "CLASP Gothenburg",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
+      "consecutive_empty_scans": 43,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "Centre for Linguistic Theory and Studies in Probability\uff08University of Gothenburg\uff09\uff1b\u8ba1\u7b97\u8bed\u8a00\u5b66\u4e0e\u8bed\u8a00\u6280\u672f\u76f8\u5173\u6d3b\u52a8\u53ca\u6691\u671f\u5b66\u6821\u3002"
   },
@@ -3602,15 +4000,18 @@
     "health": {
       "name": "CoLang",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 1,
       "extracted_records": 1,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 1,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u4e24\u5e74\u4e00\u5ea6\u7684Institute on Collaborative Language Research\uff1b\u63d0\u4f9b\u8bed\u8a00\u6587\u732e\u8bb0\u5f55\u3001\u63cf\u5199\u8bed\u8a00\u5b66\u3001\u8bed\u8a00\u590d\u5174\u548c\u7530\u91ce\u65b9\u6cd5\u7684\u5bc6\u96c6\u57f9\u8bad\uff0c\u5e76\u8bbe\u6709\u5b66\u5458\u5956\u5b66\u91d1\u3002"
   },
@@ -3631,15 +4032,18 @@
     "health": {
       "name": "CreteLing",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 2,
       "extracted_records": 2,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 2,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "University of Crete \u8bed\u8a00\u5b66\u6691\u671f\u5b66\u6821\uff1b\u6db5\u76d6\u7406\u8bba\u8bed\u8a00\u5b66\u3001\u5386\u53f2\u8bed\u8a00\u5b66\u3001\u5fc3\u7406\u8bed\u8a00\u5b66\u548c\u795e\u7ecf\u8bed\u8a00\u5b66\u7684\u521d\u7ea7\u4e0e\u9ad8\u7ea7\u7814\u8ba8\u8bfe\u3002"
   },
@@ -3664,15 +4068,18 @@
     "health": {
       "name": "Advanced Language Processing Winter School",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 1,
       "extracted_records": 1,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 2,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "ALPS\uff0c\u7531Universit\u00e9 Grenoble Alpes/LIG\u8054\u5408\u4e3b\u529e\uff1b\u9762\u5411\u7814\u7a76\u751f\u548c\u7814\u7a76\u4eba\u5458\u7684\u8fdb\u9636\u4f4f\u5bbf\u5f0fNLP\u7814\u7a76\u5b66\u6821\u3002"
   },
@@ -3692,15 +4099,18 @@
     "health": {
       "name": "Charles University Summer School of Linguistics",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 3,
       "extracted_records": 3,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 4,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u9762\u5411\u7814\u7a76\u751f\u548c\u9752\u5e74\u7814\u7a76\u4eba\u5458\u7684\u6377\u514b\u5b9a\u671f\u6691\u671f\u5b66\u6821\uff0c\u6db5\u76d6\u5404\u5b50\u9886\u57df\u5f53\u524d\u7684\u8bed\u8a00\u5b66\u7814\u7a76\u3002"
   },
@@ -3721,15 +4131,18 @@
     "health": {
       "name": "Methods in Language Sciences",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 19
+      "consecutive_empty_scans": 20,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "Ghent University \u7814\u7a76\u65b9\u6cd5\u6691\u671f\u5b66\u6821\uff0c\u6db5\u76d6\u8bed\u8a00\u79d1\u5b66\u9886\u57df\u7684\u5b9a\u91cf\u4e0e\u5b9a\u6027\u65b9\u6cd5\u3002"
   },
@@ -3750,15 +4163,18 @@
     "health": {
       "name": "Edinburgh Theoretical Historical Linguistics",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
+      "consecutive_empty_scans": 43,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u7531University of Edinburgh\u652f\u6301\u7684\u7406\u8bba\u5386\u53f2\u8bed\u8a00\u5b66\u7814\u7a76\u751f\u4e0e\u65e9\u671f\u804c\u4e1a\u5b66\u8005\u6691\u671f\u5b66\u6821\u3002"
   },
@@ -3778,15 +4194,18 @@
     "health": {
       "name": "ICVSS",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 11
+      "consecutive_empty_scans": 12,
+      "coverage_stage": "no_extraction",
+      "extraction_pages": 1,
+      "linked_fetch_failures": 1
     },
     "notes_zh": "\u56fd\u9645\u8ba1\u7b97\u673a\u89c6\u89c9\u6691\u671f\u5b66\u6821\uff08Sicily\uff09\uff1b\u4e00\u4e2a\u65d7\u8230\u6027\u3001\u7ade\u4e89\u6027\u7684\u8ba1\u7b97\u673a\u89c6\u89c9\u5b66\u6821\u3002"
   },
@@ -3807,15 +4226,18 @@
     "health": {
       "name": "DS3 Data Science Summer School",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 2,
       "extracted_records": 2,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 2,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u00c9cole Polytechnique \u6570\u636e\u79d1\u5b66\u6691\u671f\u5b66\u6821 (DS3)\uff1b\u6570\u636e\u79d1\u5b66\u4e0e\u673a\u5668\u5b66\u4e60\u3002"
   },
@@ -3835,15 +4257,18 @@
     "health": {
       "name": "Heidelberg Laureate Forum",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
+      "consecutive_empty_scans": 43,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "HLF \u5c06\u9752\u5e74\u7814\u7a76\u4eba\u5458\u4e0e\u56fe\u7075\u5956\u3001\u963f\u8d1d\u5c14\u5956\u3001\u83f2\u5c14\u5179\u5956\u5f97\u4e3b\u6c47\u805a\u4e00\u5802\uff1b\u5165\u9009\u7533\u8bf7\u8005\u53ef\u83b7\u5168\u989d\u8d44\u52a9\u3002"
   },
@@ -3863,15 +4288,18 @@
     "health": {
       "name": "OPLSS",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 1,
       "extracted_records": 1,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 1,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u4fc4\u52d2\u5188\u7f16\u7a0b\u8bed\u8a00\u6691\u671f\u5b66\u6821\uff1b\u7f16\u7a0b\u8bed\u8a00\u3001\u7c7b\u578b\u8bba\u4e0e\u5f62\u5f0f\u5316\u65b9\u6cd5\u3002"
   },
@@ -3907,15 +4335,18 @@
     "health": {
       "name": "CISPA",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 36
+      "consecutive_empty_scans": 37,
+      "coverage_stage": "no_extraction",
+      "extraction_pages": 2,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "CISPA Helmholtz Center for Information Security\uff08\u8428\u5c14\u5e03\u5415\u80af\uff09\uff1b\u4e3e\u529e\u6709\u8d44\u52a9\u7684\u7f51\u7edc\u5b89\u5168\u6691\u671f\u5b66\u6821\u548c\u7814\u7a76\u6d3b\u52a8\u3002"
   },
@@ -3935,15 +4366,18 @@
     "health": {
       "name": "SBA Research",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
+      "consecutive_empty_scans": 43,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u5965\u5730\u5229\u4fe1\u606f\u5b89\u5168\u7814\u7a76\u4e2d\u5fc3\uff1b\u5b89\u5168\u57f9\u8bad\u3001\u5b66\u6821\u4e0e\u6d3b\u52a8\u3002"
   },
@@ -3964,15 +4398,18 @@
     "health": {
       "name": "Santa Fe Institute",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 1,
       "extracted_records": 1,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 1,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "Santa Fe Institute \u590d\u6742\u7cfb\u7edf\u6691\u671f\u5b66\u6821\uff08CSSS\uff09\u53ca\u76f8\u5173\u5b66\u6821\uff1b\u8d44\u52a9\u590d\u6742\u7cfb\u7edf\u3001\u7f51\u7edc\u4e0e\u6570\u636e\u79d1\u5b66\u9886\u57df\u7684\u8de8\u5b66\u79d1\u57f9\u8bad\u3002"
   },
@@ -3993,15 +4430,18 @@
     "health": {
       "name": "DeepLearn",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
+      "consecutive_empty_scans": 43,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u56fd\u9645\u6df1\u5ea6\u5b66\u4e60\u5b66\u6821\uff08IRDTA\uff09\u3002\u6307\u5411\u5f53\u524d\u5c4a\u6b21\uff1b\u65b0\u4e00\u5c4a\u53d1\u5e03\u65f6\u66f4\u65b0\u5e74\u4efd\u3002"
   },
@@ -4021,15 +4461,18 @@
     "health": {
       "name": "EurAI ACAI",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
+      "consecutive_empty_scans": 43,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "EurAI \u4eba\u5de5\u667a\u80fd\u9ad8\u7ea7\u8bfe\u7a0b\uff08ACAI\uff09\uff1b\u6b27\u6d32\u4eba\u5de5\u667a\u80fd\u5b66\u4f1a\u7684\u9ad8\u7d1a\u6691\u671f\u5b66\u6821\u3002"
   },
@@ -4049,15 +4492,18 @@
     "health": {
       "name": "Friday Harbor Laboratories",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
+      "consecutive_empty_scans": 43,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "University of Washington Friday Harbor Labs\uff1b\u63d0\u4f9b\u8d44\u52a9\u7684\u6d77\u6d0b\u79d1\u5b66\u91ce\u5916\u8bfe\u7a0b\u548c\u6691\u671f\u9879\u76ee\u3002"
   },
@@ -4078,15 +4524,18 @@
     "health": {
       "name": "SOLAS",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 17
+      "consecutive_empty_scans": 18,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "Surface Ocean Lower Atmosphere Study\uff1b\u6d77\u6c14\u4e0e\u6c14\u5019\u6691\u671f\u5b66\u6821\u3002"
   },
@@ -4106,15 +4555,18 @@
     "health": {
       "name": "CSCS Summer School",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
+      "consecutive_empty_scans": 43,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "Swiss National Supercomputing Centre (CSCS)\uff1b\u5173\u4e8e HPC \u4e0e\u9ad8\u6548\u79d1\u5b66\u8ba1\u7b97\u7684\u6691\u671f\u5b66\u6821\u3002"
   },
@@ -4134,15 +4586,18 @@
     "health": {
       "name": "Argonne ATPESC",
       "status": "failed",
-      "last_attempt": "2026-12-21",
+      "last_attempt": "2026-12-23",
       "last_success": "2026-08-03",
-      "consecutive_failures": 56,
+      "consecutive_failures": 57,
       "fetch_health": "failed",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "unavailable",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "http_403",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "Argonne Training Program on Extreme-Scale Computing\uff08ATPESC\uff09\uff1b\u8d44\u52a9\u7684\u5bc6\u96c6\u578bHPC\u57f9\u8bad\u3002"
   },
@@ -4162,15 +4617,18 @@
     "health": {
       "name": "CESM Tutorial",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
+      "consecutive_empty_scans": 43,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "NCAR Community Earth System Model (CESM) \u6559\u7a0b\uff1b\u6c14\u5019\u6a21\u578b\u5b9e\u64cd\u57f9\u8bad\uff0c\u901a\u5e38\u4e3a\u53c2\u4e0e\u8005\u63d0\u4f9b\u8d44\u52a9\u3002"
   },
@@ -4190,15 +4648,18 @@
     "health": {
       "name": "GEOMAR",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
+      "consecutive_empty_scans": 43,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "GEOMAR Helmholtz Centre for Ocean Research Kiel\uff1b\u6d77\u6d0b\u4e0e\u6c14\u5019\u7814\u7a76\u5b66\u6821\u53ca\u6d3b\u52a8\u3002"
   },
@@ -4218,15 +4679,18 @@
     "health": {
       "name": "CINECA HPC",
       "status": "failed",
-      "last_attempt": "2026-12-21",
+      "last_attempt": "2026-12-23",
       "last_success": "2026-12-16",
-      "consecutive_failures": 2,
+      "consecutive_failures": 3,
       "fetch_health": "failed",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "unavailable",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "http_405",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "CINECA\uff08\u610f\u5927\u5229\u56fd\u5bb6\u8d85\u7ea7\u8ba1\u7b97\u4e2d\u5fc3\uff09\u57f9\u8bad\u6d3b\u52a8\u4e0eHPC\u5b66\u6821\u3002"
   },
@@ -4246,15 +4710,18 @@
     "health": {
       "name": "Oxford Robotics Institute",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 38
+      "consecutive_empty_scans": 39,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "Oxford Robotics Institute\uff1b\u673a\u5668\u4eba\u5b66\u4e0e\u673a\u5668\u5b66\u4e60\u7814\u7a76\u3001\u5b66\u6821\u53ca\u6d3b\u52a8\u3002"
   },
@@ -4274,45 +4741,52 @@
     "health": {
       "name": "Mila",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 1,
-      "extracted_records": 3,
+      "extracted_records": 1,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 1,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "Mila - Quebec AI Institute\uff08\u8499\u7279\u5229\u5c14\uff09\uff1b\u4e3e\u529e\u673a\u5668\u5b66\u4e60\u6691\u671f\u5b66\u6821\u548c\u57f9\u8bad\u9879\u76ee\u3002"
   },
   {
     "name": "OIST OCNC",
-    "url": "https://groups.oist.jp/ocnc",
+    "url": "https://www.oist.jp/conference/OCNC-2027",
     "layer": 1.5,
     "region": "East Asia",
-    "source_type": "summer_school",
+    "source_type": "research_training_provider",
+    "programme_key": "oist-ocnc",
     "keywords": [
       "computational neuroscience",
       "neural computation",
       "neuroscience",
       "summer course"
     ],
-    "notes": "Okinawa Computational Neuroscience Course (OCNC); a flagship funded comp-neuro summer course.",
+    "notes": "OIST Computational Neuroscience Course. The 2027 tuition includes room and board. Travel support is restricted to students and postdocs at Japanese J-PEAKS partner institutions.",
+    "notes_zh": "\u51b2\u7ef3\u79d1\u5b66\u6280\u672f\u5927\u5b66\u9662\u5927\u5b66\u8ba1\u7b97\u795e\u7ecf\u79d1\u5b66\u8bfe\u7a0b\u30022027 \u5e74\u5b66\u8d39\u542b\u98df\u5bbf\uff0c\u5dee\u65c5\u652f\u6301\u4ec5\u9762\u5411\u65e5\u672c\u56fd\u5185 J-PEAKS \u5408\u4f5c\u673a\u6784\u7684\u5b66\u751f\u548c\u535a\u58eb\u540e\u3002",
     "health": {
       "name": "OIST OCNC",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
-      "scanner_records": 0,
-      "extracted_records": 0,
+      "scanner_records": 1,
+      "extracted_records": 1,
       "public_open_records": 0,
-      "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
-    },
-    "notes_zh": "Okinawa Computational Neuroscience Course (OCNC)\uff1b\u4e00\u4e2a\u83b7\u5f97\u8d44\u52a9\u7684\u65d7\u8230\u8ba1\u7b97\u795e\u7ecf\u79d1\u5b66\u6691\u671f\u8bfe\u7a0b\u3002"
+      "extraction_health": "records_found",
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 1,
+      "linked_fetch_failures": 0
+    }
   },
   {
     "name": "MBL Courses",
@@ -4330,15 +4804,18 @@
     "health": {
       "name": "MBL Courses",
       "status": "failed",
-      "last_attempt": "2026-12-21",
+      "last_attempt": "2026-12-23",
       "last_success": "2026-12-07",
-      "consecutive_failures": 6,
+      "consecutive_failures": 7,
       "fetch_health": "failed",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "unavailable",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "http_403",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "Marine Biological Laboratory \u9ad8\u7ea7\u7814\u7a76\u57f9\u8bad\u8bfe\u7a0b\uff0c\u5305\u62ec\u8ba1\u7b97\u795e\u7ecf\u79d1\u5b66\u65b9\u6cd5\u3002"
   },
@@ -4358,15 +4835,18 @@
     "health": {
       "name": "CSHL Courses",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
-      "scanner_records": 0,
-      "extracted_records": 0,
+      "scanner_records": 8,
+      "extracted_records": 8,
       "public_open_records": 0,
-      "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
+      "extraction_health": "records_found",
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 8,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "Cold Spring Harbor Laboratory \u7684\u8bfe\u7a0b\uff0c\u5305\u62ec\u8ba1\u7b97\u795e\u7ecf\u79d1\u5b66\u548c\u5b9a\u91cf\u751f\u7269\u5b66\u6691\u671f\u5b66\u6821\u3002"
   },
@@ -4386,15 +4866,18 @@
     "health": {
       "name": "CAJAL Training",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
+      "consecutive_empty_scans": 43,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "CAJAL \u9ad8\u7ea7\u795e\u7ecf\u79d1\u5b66\u57f9\u8bad\u9879\u76ee\uff1b\u6b27\u6d32\u5f3a\u5316\u795e\u7ecf\u79d1\u5b66\u8bfe\u7a0b\uff0c\u5305\u62ec\u8ba1\u7b97\u795e\u7ecf\u79d1\u5b66\u3002"
   },
@@ -4414,21 +4897,24 @@
     "health": {
       "name": "Bernstein Network",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 27
+      "consecutive_empty_scans": 28,
+      "coverage_stage": "no_extraction",
+      "extraction_pages": 3,
+      "linked_fetch_failures": 1
     },
     "notes_zh": "Bernstein Network Computational Neuroscience\uff08\u5fb7\u56fd\uff09\uff1b\u8ba1\u7b97\u795e\u7ecf\u79d1\u5b66\u65b9\u5411\u7684\u6691\u671f\u5b66\u6821\u548c\u8bfe\u7a0b\u3002"
   },
   {
     "name": "CIFAR DLRL Summer School",
-    "url": "https://dlrlsummerschool.ca/",
+    "url": "https://dlrl.ca/",
     "layer": 2,
     "region": "North America",
     "source_type": "summer_school",
@@ -4438,21 +4924,24 @@
       "machine learning",
       "summer school"
     ],
-    "notes": "CIFAR Deep Learning and Reinforcement Learning (DLRL) Summer School (Canada); funded for selected students.",
+    "notes": "CIFAR Deep Learning and Reinforcement Learning Summer School. Automated access may be restricted. Check eligibility and any financial support for each edition.",
+    "notes_zh": "CIFAR \u6df1\u5ea6\u5b66\u4e60\u4e0e\u5f3a\u5316\u5b66\u4e60\u6691\u6821\u3002\u7f51\u7ad9\u53ef\u80fd\u9650\u5236\u81ea\u52a8\u8bbf\u95ee\uff0c\u7533\u8bf7\u8d44\u683c\u4e0e\u8d44\u52a9\u6761\u4ef6\u4ee5\u5f53\u5c4a\u516c\u544a\u4e3a\u51c6\u3002",
     "health": {
       "name": "CIFAR DLRL Summer School",
       "status": "failed",
-      "last_attempt": "2026-12-21",
+      "last_attempt": "2026-12-23",
       "last_success": "2026-10-21",
-      "consecutive_failures": 28,
+      "consecutive_failures": 29,
       "fetch_health": "failed",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "unavailable",
-      "consecutive_empty_scans": 0
-    },
-    "notes_zh": "CIFAR \u6df1\u5ea6\u5b66\u4e60\u4e0e\u5f3a\u5316\u5b66\u4e60\uff08DLRL\uff09\u6691\u671f\u5b66\u6821\uff08\u52a0\u62ff\u5927\uff09\uff1b\u4e3a\u5165\u9009\u5b66\u751f\u63d0\u4f9b\u8d44\u52a9\u3002"
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "http_403",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
+    }
   },
   {
     "name": "IBRO",
@@ -4470,15 +4959,18 @@
     "health": {
       "name": "IBRO",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 2
+      "consecutive_empty_scans": 3,
+      "coverage_stage": "no_extraction",
+      "extraction_pages": 1,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u56fd\u9645\u8111\u7814\u7a76\u7ec4\u7ec7\uff1b\u5728\u5168\u7403\u8303\u56f4\u5185\u4e3e\u529e\u795e\u7ecf\u79d1\u5b66\u5b66\u6821\uff0c\u5305\u62ec\u8ba1\u7b97\u795e\u7ecf\u79d1\u5b66\u3002"
   },
@@ -4498,15 +4990,18 @@
     "health": {
       "name": "ECPR Methods School",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 18
+      "consecutive_empty_scans": 19,
+      "coverage_stage": "no_extraction",
+      "extraction_pages": 5,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "European Consortium for Political Research Methods Schools\uff1b\u793e\u4f1a\u79d1\u5b66\u7814\u7a76\u65b9\u6cd5\u57f9\u8bad\u3002"
   },
@@ -4527,15 +5022,18 @@
     "health": {
       "name": "SICSS",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 20
+      "consecutive_empty_scans": 21,
+      "coverage_stage": "collector_empty",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u8ba1\u7b97\u793e\u4f1a\u79d1\u5b66\u6691\u671f\u5b66\u9662\uff1b\u5b98\u65b9\u5730\u70b9\u76ee\u5f55\u88ab\u89e3\u6790\u4e3a\u591a\u4e2a\u72ec\u7acb\u7684\u3001\u514d\u5b66\u8d39\u7684\u5b66\u9662\uff0c\u4ee5\u4fbf\u6bcf\u4e2a\u7ad9\u70b9\u4fdd\u7559\u5404\u81ea\u7684\u65e5\u671f\u548c\u5730\u70b9\u3002"
   },
@@ -4555,15 +5053,18 @@
     "health": {
       "name": "ICPSR Summer Program",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
+      "consecutive_empty_scans": 43,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "University of Michigan ICPSR \u793e\u4f1a\u79d1\u5b66\u7814\u7a76\u5b9a\u91cf\u65b9\u6cd5\u6691\u671f\u9879\u76ee\uff1b\u793e\u4f1a\u79d1\u5b66\u65b9\u6cd5\u9886\u57df\u7684\u65d7\u8230\u5b66\u6821\u3002"
   },
@@ -4584,15 +5085,18 @@
     "health": {
       "name": "Summer School in Social Sciences Methods",
       "status": "failed",
-      "last_attempt": "2026-12-21",
+      "last_attempt": "2026-12-23",
       "last_success": "2026-10-14",
-      "consecutive_failures": 31,
+      "consecutive_failures": 32,
       "fetch_health": "failed",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "unavailable",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "http_403",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "Universit\u00e0 della Svizzera italiana \u4e0e FORS \u65b9\u6cd5\u5b66\u6821\uff1b\u5176\u5e76\u884c\u7684\u4e00\u5468\u8bfe\u7a0b\u6a21\u5757\u4fdd\u7559\u4e3a\u5404\u81ea\u72ec\u7acb\u7684\u573a\u6b21\uff0c\u800c\u975e\u4e00\u4e2a\u8fde\u7eed\u7684\u591a\u5468\u8bfe\u7a0b\u3002"
   },
@@ -4613,21 +5117,25 @@
     "health": {
       "name": "Oxford Spring School",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 3,
       "extracted_records": 5,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 6,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "University of Oxford DPIR \u9762\u5411\u7814\u7a76\u751f\u548c\u7814\u7a76\u4eba\u5458\u7684\u5e74\u5ea6\u9ad8\u7ea7\u793e\u4f1a\u7814\u7a76\u65b9\u6cd5\u5b66\u6821\u3002"
   },
   {
     "name": "Essex Summer School",
-    "url": "https://www.essex.ac.uk/summer-schools/social-science-data-analysis",
+    "url": "https://www.essex.ac.uk/short-courses/social-science-data-analysis",
+    "tls_trust": "system",
     "evidence_urls": {
       "application": "https://essexsummerschool.com/new-application/"
     },
@@ -4643,16 +5151,19 @@
     "notes": "Essex Summer School in Social Science Data Analysis; long-running quantitative social-science methods school.",
     "health": {
       "name": "Essex Summer School",
-      "status": "failed",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-11-09",
-      "consecutive_failures": 19,
-      "fetch_health": "failed",
-      "scanner_records": 0,
-      "extracted_records": 0,
+      "status": "healthy",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
+      "consecutive_failures": 0,
+      "fetch_health": "healthy",
+      "scanner_records": 3,
+      "extracted_records": 5,
       "public_open_records": 0,
-      "extraction_health": "unavailable",
-      "consecutive_empty_scans": 0
+      "extraction_health": "records_found",
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 9,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "Essex Summer School in Social Science Data Analysis\uff1b\u957f\u671f\u5f00\u8bbe\u7684\u5b9a\u91cf\u793e\u4f1a\u79d1\u5b66\u65b9\u6cd5\u6691\u671f\u5b66\u6821\u3002"
   },
@@ -4672,15 +5183,18 @@
     "health": {
       "name": "CEU Summer University",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 27
+      "consecutive_empty_scans": 28,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "Central European University \u6691\u671f\u5927\u5b66\uff1b\u793e\u4f1a\u79d1\u5b66\u4e0e\u4eba\u6587\u5b66\u79d1\u8bfe\u7a0b\uff0c\u901a\u5e38\u4e3a\u5165\u9009\u53c2\u4e0e\u8005\u63d0\u4f9b\u8d44\u52a9\u3002"
   },
@@ -4701,15 +5215,18 @@
     "health": {
       "name": "EUI",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
+      "consecutive_empty_scans": 43,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "European University Institute\uff08\u4f5b\u7f57\u4f26\u8428\uff09\uff1b\u5386\u53f2\u3001\u7ecf\u6d4e\u3001\u653f\u6cbb\u4e0e\u793e\u4f1a\u79d1\u5b66\u4ee5\u53ca\u6cd5\u5f8b\u6691\u671f\u5b66\u6821\u3002"
   },
@@ -4729,15 +5246,18 @@
     "health": {
       "name": "DHSI",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
-      "scanner_records": 1,
-      "extracted_records": 1,
+      "scanner_records": 0,
+      "extracted_records": 0,
       "public_open_records": 0,
-      "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "extraction_health": "no_records",
+      "consecutive_empty_scans": 1,
+      "coverage_stage": "no_extraction",
+      "extraction_pages": 3,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u6570\u5b57\u4eba\u6587\u6691\u671f\u5b66\u9662\uff08\u7ef4\u591a\u5229\u4e9a\uff09\uff1b\u4eba\u6587\u4e0e\u8ba1\u7b97\u4ea4\u53c9\u9886\u57df\u7684\u57f9\u8bad\u3002"
   },
@@ -4757,15 +5277,18 @@
     "health": {
       "name": "IHR History",
       "status": "failed",
-      "last_attempt": "2026-12-21",
+      "last_attempt": "2026-12-23",
       "last_success": "2026-08-03",
-      "consecutive_failures": 56,
+      "consecutive_failures": 57,
       "fetch_health": "failed",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "unavailable",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "http_403",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u5386\u53f2\u7814\u7a76\u6240\uff08\u4f26\u6566\uff09\uff1b\u5386\u53f2\u7814\u7a76\u57f9\u8bad\u4e0e\u6d3b\u52a8\u3002"
   },
@@ -4785,15 +5308,18 @@
     "health": {
       "name": "Khipu",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
+      "consecutive_empty_scans": 43,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "Khipu \u62c9\u4e01\u7f8e\u6d32\u4eba\u5de5\u667a\u80fd\u4f1a\u8bae\uff1b\u4e00\u4e2a\u83b7\u5f97\u8d44\u52a9\u7684\u4eba\u5de5\u667a\u80fd\u6691\u671f\u5b66\u6821\u3002"
   },
@@ -4813,15 +5339,18 @@
     "health": {
       "name": "Helmholtz AI",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
+      "consecutive_empty_scans": 43,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "Helmholtz AI\uff1b\u5728Helmholtz\u8054\u5408\u4f1a\u8303\u56f4\u5185\u5f00\u5c55\u9762\u5411\u79d1\u5b66\u7684AI\u57f9\u8bad\u3001\u6691\u671f\u5b66\u6821\u548c\u4f1a\u8bae\u3002"
   },
@@ -4841,15 +5370,18 @@
     "health": {
       "name": "Wellcome Connecting Science",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
+      "consecutive_empty_scans": 43,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "Wellcome Connecting Science \u9ad8\u7ea7\u8bfe\u7a0b\u4e0e\u4f1a\u8bae\uff1b\u57fa\u56e0\u7ec4\u5b66\u4e0e\u8ba1\u7b97\u751f\u7269\u5b66\u57f9\u8bad\uff0c\u8bb8\u591a\u63d0\u4f9b\u52a9\u5b66\u91d1\u3002"
   },
@@ -4869,15 +5401,18 @@
     "health": {
       "name": "Physalia Courses",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
+      "consecutive_empty_scans": 43,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "Physalia-Courses\uff1b\u9762\u5411\u751f\u547d\u79d1\u5b66\u7684\u5bc6\u96c6\u578b\u751f\u7269\u4fe1\u606f\u5b66\u4e0e\u6570\u636e\u5206\u6790\u8bfe\u7a0b\u3002"
   },
@@ -4897,15 +5432,18 @@
     "health": {
       "name": "CISM",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 11
+      "consecutive_empty_scans": 12,
+      "coverage_stage": "no_extraction",
+      "extraction_pages": 5,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u56fd\u9645\u673a\u68b0\u79d1\u5b66\u4e2d\u5fc3\uff08Udine\uff09\uff1b\u8ba1\u7b97\u4e0e\u5e94\u7528\u79d1\u5b66\u9ad8\u7ea7\u5b66\u6821\uff0c\u5305\u62ec\u9762\u5411\u5de5\u7a0b\u7684\u673a\u5668\u5b66\u4e60\u3002"
   },
@@ -4925,15 +5463,18 @@
     "health": {
       "name": "EARSeL",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 1,
       "extracted_records": 1,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 4,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u6b27\u6d32\u9065\u611f\u5b9e\u9a8c\u5ba4\u534f\u4f1a\uff1b\u9065\u611f\u6691\u671f\u5b66\u6821\u4e0e\u57f9\u8bad\u3002"
   },
@@ -4953,15 +5494,18 @@
     "health": {
       "name": "Alan Turing Institute",
       "status": "failed",
-      "last_attempt": "2026-12-21",
+      "last_attempt": "2026-12-23",
       "last_success": "2026-09-14",
-      "consecutive_failures": 44,
+      "consecutive_failures": 45,
       "fetch_health": "failed",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "unavailable",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "http_403",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "The Alan Turing Institute\uff08\u82f1\u56fd\u56fd\u5bb6\u6570\u636e\u79d1\u5b66\u4e0e\u4eba\u5de5\u667a\u80fd\u7814\u7a76\u6240\uff09\uff1b\u57f9\u8bad\u6d3b\u52a8\u3001\u6691\u671f\u5b66\u6821\u548c\u7814\u8ba8\u4f1a\u3002"
   },
@@ -4981,15 +5525,18 @@
     "health": {
       "name": "Tinbergen Institute",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 3,
       "extracted_records": 3,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 9,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "Tinbergen Institute\uff08\u963f\u59c6\u65af\u7279\u4e39/\u9e7f\u7279\u4e39\uff09\uff1b\u7ecf\u6d4e\u5b66\u4e0e\u8ba1\u91cf\u7ecf\u6d4e\u5b66\u6691\u671f\u5b66\u6821\u3002"
   },
@@ -5009,15 +5556,18 @@
     "health": {
       "name": "CECAM",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 27
+      "consecutive_empty_scans": 28,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "Centre Europ\u00e9en de Calcul Atomique et Mol\u00e9culaire\uff1b\u8ba1\u7b97\u5316\u5b66\u3001\u6750\u6599\u4ee5\u53ca\u5206\u5b50\u79d1\u5b66\u673a\u5668\u5b66\u4e60\u65b9\u9762\u7684\u6691\u671f\u5b66\u6821\u548c\u7814\u8ba8\u4f1a\u3002"
   },
@@ -5037,15 +5587,18 @@
     "health": {
       "name": "Boulder School",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 1,
       "extracted_records": 1,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 1,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "Boulder School for Condensed Matter and Materials Physics\uff1b\u4e00\u4e2a\u63d0\u4f9b\u8d44\u52a9\u7684\u7814\u7a76\u751f\u6691\u671f\u5b66\u6821\u3002"
   },
@@ -5065,15 +5618,18 @@
     "health": {
       "name": "Aspen Center for Physics",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
+      "consecutive_empty_scans": 43,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "Aspen Center for Physics\uff1b\u6db5\u76d6\u7269\u7406\u5b66\u548c\u5929\u4f53\u7269\u7406\u5b66\u7684\u6691\u671f\u5de5\u4f5c\u574a\u4e0e\u9879\u76ee\u3002"
   },
@@ -5093,15 +5649,18 @@
     "health": {
       "name": "KITP",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
+      "consecutive_empty_scans": 43,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "Kavli Institute for Theoretical Physics\uff08UC Santa Barbara\uff09\uff1b\u6db5\u76d6\u7406\u8bba\u7269\u7406\u5404\u65b9\u5411\u7684\u9879\u76ee\u4e0e\u6691\u671f\u5b66\u6821\u3002"
   },
@@ -5121,15 +5680,18 @@
     "health": {
       "name": "DESY Summer Student",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 1,
       "extracted_records": 1,
       "public_open_records": 1,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 3,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "DESY\u6691\u671f\u5b66\u751f\u9879\u76ee\uff1b\u7c92\u5b50\u4e0e\u5149\u5b50\u7269\u7406\u9886\u57df\u7684\u8d44\u52a9\u79d1\u7814\u57f9\u8bad\u3002"
   },
@@ -5149,15 +5711,18 @@
     "health": {
       "name": "CIMPA",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
+      "consecutive_empty_scans": 43,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "CIMPA\uff08Centre International de Math\u00e9matiques Pures et Appliqu\u00e9es\uff09\uff1b\u8d44\u52a9\u6570\u5b66\u7814\u7a76\u5b66\u6821\uff0c\u5e38\u8bbe\u4e8e\u5168\u7403\u5357\u65b9\u3002"
   },
@@ -5177,15 +5742,18 @@
     "health": {
       "name": "Hague Academy of International Law",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 1,
       "extracted_records": 1,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 4,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "The Hague Academy of International Law\uff1b\u56fd\u9645\u516c\u6cd5\u548c\u56fd\u9645\u79c1\u6cd5\u6691\u671f\u8bfe\u7a0b\uff0c\u5e76\u63d0\u4f9b\u5956\u5b66\u91d1\u3002"
   },
@@ -5205,15 +5773,18 @@
     "health": {
       "name": "Asser Institute",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
+      "consecutive_empty_scans": 43,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "T.M.C. Asser Instituut\uff08\u6d77\u7259\uff09\uff1b\u56fd\u9645\u6cd5\u4e0e\u6b27\u6d32\u6cd5\u6691\u671f\u8bfe\u7a0b\u53ca\u57f9\u8bad\u3002"
   },
@@ -5233,15 +5804,18 @@
     "health": {
       "name": "EARLI",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
+      "consecutive_empty_scans": 43,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "European Association for Research on Learning and Instruction\uff1bJURE\u6691\u671f\u5b66\u6821\u4e0e\u6559\u80b2\u7814\u7a76\u57f9\u8bad\u3002"
   },
@@ -5262,15 +5836,18 @@
     "health": {
       "name": "Stazione Zoologica",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
-      "scanner_records": 5,
-      "extracted_records": 5,
+      "scanner_records": 6,
+      "extracted_records": 6,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 6,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "Stazione Zoologica Anton Dohrn\uff08\u90a3\u4e0d\u52d2\u65af\uff09\uff1b\u6d77\u6d0b\u751f\u7269\u5b66\u4e0e\u6d77\u6d0b\u79d1\u5b66\u7814\u7a76\u57f9\u8bad\u3002"
   },
@@ -5290,15 +5867,18 @@
     "health": {
       "name": "LSE Cities",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 1,
       "extracted_records": 1,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 4,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "LSE Cities\uff1b\u57ce\u5e02\u7814\u7a76\u79d1\u7814\u4e0e\u6691\u671f\u9879\u76ee\u3002"
   },
@@ -5318,15 +5898,18 @@
     "health": {
       "name": "The Berlage",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 42
+      "consecutive_empty_scans": 43,
+      "coverage_stage": "no_eligible_page",
+      "extraction_pages": 0,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "The Berlage Center for Advanced Studies in Architecture and Urban Design\uff08TU Delft\uff09\uff1b\u5efa\u7b51\u4e0e\u57ce\u5e02\u4e3b\u4e49\u9879\u76ee\u3002"
   },
@@ -5351,15 +5934,18 @@
     "health": {
       "name": "IAM at Politecnico di Torino",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 1,
       "extracted_records": 1,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 2,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u5b98\u65b9 IAM \u51ac\u5b63\u5b66\u6821\u3002150 \u6b27\u5143\u6ce8\u518c\u8d39\u4e0d\u5305\u542b\u5dee\u65c5\u6216\u4f4f\u5bbf\u8d39\u7528\u3002"
   },
@@ -5379,15 +5965,18 @@
     "health": {
       "name": "Chiang Mai University RCSD",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 1,
       "extracted_records": 1,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 1,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u7f05\u7538\u548c\u6cf0\u56fd\u8d44\u683c\uff1b\u57fa\u4e8e\u9700\u6c42\u7684\u5dee\u65c5\u548c\u4f4f\u5bbf\u3002\u516c\u5e03\u7684\u5f55\u53d6\u516c\u544a\u5e74\u4efd\u4e0e\u8bfe\u7a0b\u65e5\u671f\u51b2\u7a81\uff0c\u4e0d\u5f97\u64c5\u81ea\u66f4\u6b63\u3002"
   },
@@ -5407,15 +5996,18 @@
     "health": {
       "name": "Uppsala University Baltic University Programme",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 1,
       "extracted_records": 1,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 1,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u9762\u5411BUP\u53c2\u4e0e\u5927\u5b66\u5b66\u751f\u7684CoMaDe\u5b66\u6821\uff1b\u53c2\u4e0e\u514d\u8d39\uff0c\u5dee\u65c5\u81ea\u7406\u3002"
   },
@@ -5435,15 +6027,18 @@
     "health": {
       "name": "IMISCOE",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 1,
       "extracted_records": 1,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 2,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u6ce8\u518c\u56e0\u673a\u6784\u548c\u6240\u5728\u56fd\u5bb6\u800c\u5f02\u3002\u7ade\u4e89\u6027\u5956\u5b66\u91d1\u548c\u8d39\u7528\u51cf\u514d\u5e76\u4e0d\u610f\u5473\u7740\u666e\u904d\u8d44\u52a9\u3002"
   },
@@ -5468,15 +6063,18 @@
     "health": {
       "name": "Princeton Winter School in Behavioral Science for Climate Action",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
-      "scanner_records": 1,
-      "extracted_records": 1,
+      "scanner_records": 0,
+      "extracted_records": 0,
       "public_open_records": 0,
-      "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "extraction_health": "no_records",
+      "consecutive_empty_scans": 1,
+      "coverage_stage": "no_extraction",
+      "extraction_pages": 3,
+      "linked_fetch_failures": 0
     },
     "notes_zh": "\u72ec\u7acb\u6258\u7ba1\u7684\u9879\u76ee\u7f51\u7ad9\uff0c\u94fe\u63a5\u5230\u5339\u914d\u7684 princetonsurvey.az1.qualtrics.com \u7533\u8bf7\u9875\u9762\u3002\u5728\u57fa\u4e8e\u8bc1\u636e\u7684\u8bb0\u5f55\u5ba1\u6838\u6838\u5b9e\u5b98\u65b9\u72b6\u6001\u4e4b\u524d\uff0c\u4fdd\u7559\u53d1\u73b0\u4fe1\u4efb\uff1b\u4e0d\u81ea\u52a8\u63d0\u5347\u57df\u540d\u3002"
   },
@@ -5499,15 +6097,18 @@
     "health": {
       "name": "FEBS Advanced Courses",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 6,
       "extracted_records": 6,
       "public_open_records": 1,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 9,
+      "linked_fetch_failures": 0
     }
   },
   {
@@ -5531,15 +6132,18 @@
     "health": {
       "name": "EMBL Practical Courses",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 5,
       "extracted_records": 5,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 8,
+      "linked_fetch_failures": 0
     }
   },
   {
@@ -5559,15 +6163,18 @@
     "health": {
       "name": "IAC Summer and Winter Schools",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 10
+      "consecutive_empty_scans": 11,
+      "coverage_stage": "no_extraction",
+      "extraction_pages": 2,
+      "linked_fetch_failures": 0
     }
   },
   {
@@ -5587,15 +6194,18 @@
     "health": {
       "name": "Aalto AScI Summer Research Programme",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 1,
       "extracted_records": 1,
       "public_open_records": 0,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 1,
+      "linked_fetch_failures": 1
     }
   },
   {
@@ -5621,15 +6231,18 @@
     "health": {
       "name": "HZDR Summer Student Program",
       "status": "healthy",
-      "last_attempt": "2026-12-21",
-      "last_success": "2026-12-21",
+      "last_attempt": "2026-12-23",
+      "last_success": "2026-12-23",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
       "scanner_records": 1,
       "extracted_records": 1,
       "public_open_records": 1,
       "extraction_health": "records_found",
-      "consecutive_empty_scans": 0
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 7,
+      "linked_fetch_failures": 0
     }
   }
 ]
