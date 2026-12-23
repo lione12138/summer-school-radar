@@ -9,6 +9,7 @@ from typing import Any, Iterable, Sequence
 
 from .models import Candidate, Page
 from .atomic_io import write_text_atomic
+from .programme_scope import PROGRAMME_RE as _TYPE_OPPORTUNITY_HINT_RE
 from .utils import clean_space
 
 
@@ -56,11 +57,6 @@ _CORE_OPPORTUNITY_HINT_RE = re.compile(
     r"\b(application deadline|deadline|apply|applications? (?:are|is|open|closed|close|accepted|"
     r"deadline|portal|form)|registration|register|fee|fees|cost|tuition|funding|funded|"
     r"scholarship|grant|bursary|eligibility|eligible|participants?|important dates|programme dates)\b",
-    flags=re.IGNORECASE,
-)
-_TYPE_OPPORTUNITY_HINT_RE = re.compile(
-    r"\bsummer (?:student|research(?: internship)?) program(?:me)?\b|"
-    r"\b(summer school|winter school|training school|training course|short course|doctoral school|field school)\b",
     flags=re.IGNORECASE,
 )
 _BOILERPLATE_HINTS = (

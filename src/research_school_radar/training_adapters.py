@@ -134,7 +134,14 @@ def programme_body(page: Page) -> Page:
         body = soup.select_one(".block-field-block--node--landing-page--body .field--body")
         if body is not None:
             html = '<h1>Perimeter Undergraduate Summer School</h1>' + str(body)
-            return replace(page, text="Undergraduate Summer School. " + body.get_text(" ", strip=True), html=html)
+            text = "Undergraduate Summer School. " + body.get_text(" ", strip=True)
+            cards = [card for card in soup.select(".cta")
+                     if card.find("a", href=re.compile(r"^https://academicjobsonline\.org/ajo/jobs/\d+$"))
+                     and "Applications are now OPEN Deadline:" in card.get_text(" ", strip=True)]
+            if len(cards) == 1 and body not in cards[0].parents:
+                text += " " + cards[0].get_text(" ", strip=True)
+                html += str(cards[0])
+            return replace(page, text=text, html=html)
     prefix = "/it/formazione/advanced-courses-summer-schools/"
     szn_course = parsed.hostname in {"szn.it", "www.szn.it"} and parsed.path.startswith(prefix)
     imiscoe_school = parsed.hostname in {"imiscoe.org", "www.imiscoe.org"} and "phd-school" in parsed.path

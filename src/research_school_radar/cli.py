@@ -23,17 +23,18 @@ from .atomic_io import write_text_atomic
 from .ai_home import merge_ai_for_homepage
 from .candidate_io import candidate_from_mapping
 from .collect import DEFAULT_MAX_WORKERS, collect_sources, fetch_source
-from .discovery_filter import aggregator_discovery_leads, filter_discovery_results
+from .discovery_filter import aggregator_discovery_leads, discovery_rejection_reason, filter_discovery_results
 from .discovery_input import fetch_discovery_page
 from .empty_source_recovery import (
     DISCOVERY_BUDGET, budgeted_pages, discovery_round, grouped_queries, recovery_queries, same_host_results,
 )
-from .discovery_outcomes import discovery_outcomes
+from .discovery_outcomes import discovery_outcomes, search_metrics
 from .extract import extract_candidate, sample_candidate
 from .filter import apply_hard_filters
 from .http_cache import HttpCache
 from .models import Candidate, Page, Source
-from .parse import candidate_links, looks_like_opportunity
+from .parse import candidate_links, looks_like_opportunity_page
+from .perimeter_recovery import recover_perimeter
 from .programme_evidence import extract_with_programme_evidence
 from .publication import approved_scanner_records, is_archive_candidate, is_display_candidate
 from .rank import rank_candidates
@@ -50,7 +51,7 @@ from .scan_health import (
     write_scan_manifest,
 )
 from .semantic import unique_pages
-from .scan_quality import build_scan_quality, persistent_source_failures, attach_extraction_health
+from .scan_quality import build_scan_quality, persistent_source_failures, attach_extraction_health, explain_coverage
 from .site import write_site
 from .site_withdrawal import reconcile_withdrawals
 from .site_freshness import source_health_by_name
@@ -184,11 +185,14 @@ def run_scan(
             max_workers=max_workers,
             http_cache=http_cache,
         )
-        semantic_pages = unique_pages([*pages, *linked_pages])
+        # Live applications can corroborate a recent cached announcement,
+        # but never turn a failed source request into a successful one.
+        corroborated = recover_perimeter(pages, page_sources, http_cache, collection_errors)
+        semantic_pages = unique_pages([*pages, *linked_pages, *corroborated])
         candidate_pages = [
             page
-            for page in pages
-            if looks_like_opportunity(page.text)
+            for page in [*pages, *corroborated]
+            if looks_like_opportunity_page(page)
             or page.source.source_type == "research_training_provider"
         ]
         candidate_pages.extend(linked_pages)
@@ -221,6 +225,9 @@ def run_scan(
             succeeded_names=succeeded_names,
             previous=previous_manifest,
         )
+        for row in source_health:
+            if any(p.source.name == row["name"] for p in corroborated):
+                row["cached_announcement_rechecked"] = True
 
         if include_discovery:
             query_config = load_yaml(config_dir / "queries.yaml")
@@ -242,7 +249,9 @@ def run_scan(
                 queries.append(recovery_query)
             discovery_stats["empty_source_recovery_queries"] = len(recovery_plan)
             discovery_stats["empty_source_recovery_results"] = recovery_result_count
-            leads = aggregator_discovery_leads(search_results, today=search_date)
+            # Deduplicate promotional variants before spending the eight
+            # resolution slots. The lead pool is bounded by the search batch.
+            leads = aggregator_discovery_leads(search_results, today=search_date, limit=len(search_results))
             resolution_queries = official_resolution_queries(leads)
             resolved_results, resolution_errors = run_discovery_queries(resolution_queries) if resolution_queries else ([], [])
             discovery_stats["aggregator_leads"] = len(leads)
@@ -256,8 +265,11 @@ def run_scan(
             filtered_discovery = filter_discovery_results(search_results, today=search_date)
             discovery_report = {
                 "generated": search_date.isoformat(), "queries": queries,
+                "query_round": discovery_stats["query_round"],
                 "resolution_queries": resolution_queries, "search_errors": search_errors,
-                "results": [{"url": r.url, "title": r.title, "query": r.query} for r in search_results],
+                "results": [{"url": r.url, "title": r.title, "query": r.query, "provider": r.provider,
+                             "rejection": discovery_rejection_reason(r, current_year=search_date.year)}
+                            for r in search_results],
                 "accepted_urls": [r.url for r in filtered_discovery.accepted],
                 "rejected_counts": filtered_discovery.rejected,
             }
@@ -266,7 +278,9 @@ def run_scan(
             write_text_atomic(discovery_path, json.dumps(discovery_report, ensure_ascii=False, indent=2))
             known_urls = {page.url.rstrip("/") for page in semantic_pages}
             unseen = [r for r in filtered_discovery.accepted if r.url.rstrip("/") not in known_urls]
+            discovery_provider = "+".join(sorted({r.provider for r in search_results if r.provider})) or "none"
             search_results = budgeted_pages(unseen)
+            discovery_stats["prefilter_passed"] = len(filtered_discovery.accepted)
             discovery_stats["already_known"] = len(filtered_discovery.accepted) - len(unseen)
             discovery_stats["page_budget_skipped"] = len(unseen) - len(search_results)
             discovery_stats["results_accepted"] = len(search_results)
@@ -306,8 +320,9 @@ def run_scan(
         from .lead_recovery import recover_lead_pages
         recovered_pages, recovery_errors = recover_lead_pages(semantic_pages)
         semantic_pages = unique_pages([*semantic_pages, *recovered_pages])
-        candidates.extend(candidate for page in recovered_pages
-                          if (candidate := extract_candidate(page, profile)))
+        recovered_candidates = [candidate for page in recovered_pages
+                                if (candidate := extract_candidate(page, profile))]
+        candidates.extend(recovered_candidates)
         errors.extend(recovery_errors)
         discovery_stats["recovered_pages"] = len(recovered_pages)
 
@@ -398,8 +413,8 @@ def run_scan(
             cache=cache,
         )
     update_seen(data_dir / "seen.json", ranked)
-    approved_display = filter_display_candidates_by_audit(
-        merge_ai_for_homepage(ranked, ai_items, profile), record_audit_items)
+    enriched = merge_ai_for_homepage(ranked, ai_items, profile)
+    approved_display = filter_display_candidates_by_audit(enriched, record_audit_items)
     if include_discovery:
         discovery_stats["candidates_audit_verified"] = sum(
             c.source_layer == "discovery" and c.discovery_verified for c in approved_display)
@@ -408,8 +423,10 @@ def run_scan(
         if not offline_sample:
             discovery_report["outcomes"] = discovery_outcomes(
                 discovery_report["accepted_urls"], known_urls, search_results, discovery_pages,
-                discovery_candidates, discovery_ranked, record_audit_items, approved_display,
+                [*discovery_candidates, *recovered_candidates], discovery_ranked, record_audit_items, approved_display,
+                recovered=recovered_pages, enriched=enriched,
             )
+            discovery_stats.update(search_metrics(discovery_report["outcomes"]))
             write_text_atomic(discovery_path, json.dumps(discovery_report, ensure_ascii=False, indent=2))
     write_review_queue(data_dir / "review_queue.json", ranked, ai_items=ai_items)
     report_records = approved_scanner_records(ranked, approved_display)
@@ -424,7 +441,7 @@ def run_scan(
         semantic_enabled=enable_semantic,
         llm_enabled=enable_llm_extraction,
         discovery_enabled=include_discovery,
-        discovery_provider=("+".join(sorted({r.provider for r in search_results})) or "none") if include_discovery and not offline_sample else "none",
+        discovery_provider=discovery_provider if include_discovery and not offline_sample else "none",
         discovery_stats=discovery_stats if include_discovery else None,
         source_health=source_health,
     )
@@ -436,6 +453,11 @@ def run_scan(
     broken_sources = persistent_source_failures(source_health)
     manifest["quality"]["persistent_source_failures"] = broken_sources
     attach_extraction_health(source_health, quality, previous_manifest)
+    if not offline_sample:
+        quality["coverage_stages"] = explain_coverage(
+            source_health, sources, candidate_pages, collection_errors, _linked_errors, collector_outcomes,
+            listings=pages,
+        )
     manifest["source_health"] = source_health
     if broken_sources:
         print(f"Warning: {len(broken_sources)} sources have failed at least 5 consecutive scans: {', '.join(broken_sources)}")
@@ -794,7 +816,7 @@ def collect_linked_opportunity_pages(
             except Exception as exc:  # noqa: BLE001 - keep a single broken link from failing the scan.
                 errors_by_index[index] = f"{source_name} linked page {url}: {exc}"
                 continue
-            if looks_like_opportunity(linked_page.text) or linked_page.url in linked_page.source.evidence_urls.values():
+            if looks_like_opportunity_page(linked_page) or linked_page.url in linked_page.source.evidence_urls.values():
                 pages_by_index[index] = linked_page
     return (
         [pages_by_index[index] for index in sorted(pages_by_index)],
@@ -811,7 +833,7 @@ def _collect_linked_sources_serial(linked_sources, *, http_cache: HttpCache | No
         except Exception as exc:  # noqa: BLE001 - keep a single broken link from failing the scan.
             errors.append(f"{source_name} linked page {url}: {exc}")
             continue
-        if looks_like_opportunity(linked_page.text) or linked_page.url in linked_source.evidence_urls.values():
+        if looks_like_opportunity_page(linked_page) or linked_page.url in linked_source.evidence_urls.values():
             pages.append(linked_page)
     return pages, errors
 

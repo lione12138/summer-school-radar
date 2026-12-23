@@ -31,7 +31,8 @@ GENERIC_FOUND_TITLES = {
 }
 
 _GENERIC_TITLE_RE = re.compile(
-    r"^(?:deadline for application|application deadline|registration deadline|"
+    r"^(?:calls? for (?:(?:summer|winter|training) school )?(?:proposals?|abstracts?|papers?)|"
+    r"deadline for application|application deadline|registration deadline|"
     r"meet the lecturers?|welcome to .+ website|important dates|key dates|"
     r"fees? and funding|funding and fees?)\b",
     flags=re.IGNORECASE,

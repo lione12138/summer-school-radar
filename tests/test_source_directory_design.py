@@ -45,6 +45,26 @@ def test_empty_directory_does_not_present_an_unmeasured_coverage_chart():
     assert "暂无扫描日期" in directory.select_one(".source-meta").get_text()
 
 
+def test_coverage_details_distinguish_listing_and_extraction_failures_without_raw_errors():
+    sources = [
+        {"name": "Listing", "health": {"status": "healthy", "extracted_records": 0,
+         "consecutive_empty_scans": 3, "coverage_stage": "no_eligible_page"}},
+        {"name": "Details", "health": {"status": "healthy", "extracted_records": 0,
+         "consecutive_empty_scans": 1, "coverage_stage": "no_extraction", "extraction_pages": 4}},
+        {"name": "Denied", "health": {"status": "failed", "coverage_stage": "http_403"}},
+        {"name": "Empty catalogue", "health": {"status": "healthy", "extracted_records": 0,
+                                                "coverage_stage": "listing_empty"}},
+    ]
+    directory = localized_directory(sources, "zh")
+    assert len(directory.select("tr[data-repeated-empty]")) == 1
+    assert directory.select_one("option[value=repeated-empty]").get_text(strip=True).endswith("（1）")
+    assert "未找到可供提取的项目页" in directory.get_text()
+    assert "已检查 4 个页面" in directory.get_text()
+    assert "HTTP 403" in directory.get_text()
+    assert "目录明确显示暂无结果" in directory.get_text()
+    assert "4 pages" in localized_directory(sources, "en").get_text()
+
+
 def test_repeated_failure_link_targets_only_enabled_sources_over_the_threshold():
     directory = localized_directory([
         {"name": "New failure", "health": {"consecutive_failures": 1}},

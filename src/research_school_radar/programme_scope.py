@@ -1,11 +1,20 @@
 """Shared seasonal research vocabulary; generic jobs and semesters stay excluded."""
 import re
 
+PROGRAMME_RE = re.compile(
+    r"\bsummer (?:student(?: research)?|research(?: internship| opportunities)?|undergraduate research) program(?:me)?\b|\bsummer training in observation\b|"
+    r"\b(summer|winter|spring|autumn|fall|seasonal|training|field|doctoral|research) school\b|"
+    r"\b(short|advanced|training|practical) course\b|\b(summer|winter) institute\b|\bspring college\b|\bphd school\b",
+    flags=re.IGNORECASE,
+)
+
 SUMMER_RESEARCH_TERMS = [
     "summer student program", "summer student programme",
     "summer research program", "summer research programme",
     "summer research internship program", "summer research internship programme",
     "visiting summer research programme",
+    "summer student research program", "summer research opportunities program",
+    "summer undergraduate research program",
 ]
 
 def is_summer_research(text: str) -> bool:

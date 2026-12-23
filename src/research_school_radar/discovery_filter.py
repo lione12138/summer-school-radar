@@ -1,11 +1,13 @@
 from __future__ import annotations
 
+from html import unescape
 import re
 from collections import Counter
 from dataclasses import dataclass
 from datetime import date
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
+from .programme_scope import PROGRAMME_RE as _PROGRAMME_RE
 from .search import SearchResult
 from .urls import safe_external_url
 
@@ -21,6 +23,19 @@ _BLOCKED_HOSTS = {
     "youtube.com",
 }
 _AGGREGATOR_HOSTS = {
+    "freehire.me",
+    "opportunitytracker.ug",
+    "successtonicsblog.com",
+    "careershelpdesk.com",
+    "excelsiorscholarships.com",
+    "freshscholarship.com",
+    "globaljobsatlas.com",
+    "globalsouthopportunities.com",
+    "mindshipglobal.com",
+    "opportunitiescircle.com",
+    "persmind.com",
+    "phdportal.com",
+    "studygraduate.com",
     "opportunitiesforyouth.org",
     "opportunitiescorners.com",
     "opportunitydesk.org",
@@ -32,15 +47,9 @@ _AGGREGATOR_HOSTS = {
     "summerschoolsineurope.eu",
     "study.eu",
 }
-_PROGRAMME_RE = re.compile(
-    r"\bsummer (?:student|research(?: internship)?) program(?:me)?\b|\bsummer training in observation\b|"
-    r"\b(summer|winter|spring|autumn|fall|seasonal|training|field|doctoral|research) school\b|"
-    r"\b(short|advanced) course\b|\b(summer|winter) institute\b|\bspring college\b|\bphd school\b",
-    flags=re.IGNORECASE,
-)
 _EXCLUDED_TYPE_RE = re.compile(
     r"\b(phd studentships?|phd positions?|doctoral positions?|degree programmes?|"
-    r"webinars?|conferences?|calls? for papers?)\b",
+    r"high school students?|secondary school students?|webinars?|conferences?|calls? for papers?)\b",
     flags=re.IGNORECASE,
 )
 _DEGREE_TITLE_RE = re.compile(
@@ -61,6 +70,14 @@ class DiscoveryFilterResult:
     rejected: dict[str, int]
 
 
+def _search_text(result: SearchResult) -> str:
+    # Brave marks matches with <strong>. Keep query operators and URL
+    # tracking parameters out of the programme name and year signals.
+    text = unescape(f"{result.title} {result.snippet}")
+    path = unquote(urlsplit(result.url).path)
+    return " ".join(re.sub(r"[-_/]+", " ", re.sub(r"<[^>]+>", " ", text) + " " + path).split())
+
+
 def aggregator_discovery_leads(
     results: list[SearchResult], *, today: date | None = None, limit: int = 8
 ) -> list[SearchResult]:
@@ -69,18 +86,25 @@ def aggregator_discovery_leads(
     Their URLs are never fetched and their snippets never become evidence.
     LinkedIn and other social results remain excluded entirely.
     """
+    if limit <= 0:
+        return []
     current_year = (today or date.today()).year
     leads: list[SearchResult] = []
     seen_titles: set[str] = set()
     for result in results:
         url = safe_external_url(result.url)
         hostname = (urlsplit(url).hostname or "").lower().removeprefix("www.") if url else ""
-        combined = f"{result.title} {result.snippet}"
+        combined = _search_text(result)
         years = [int(value) for value in _YEAR_RE.findall(combined)]
-        title_key = " ".join(result.title.split()).casefold()
+        title_key = re.sub(r"[-–—]", "-", " ".join(result.title.split())).casefold()
         if not _host_matches(hostname, _AGGREGATOR_HOSTS):
             continue
-        if not _PROGRAMME_RE.search(combined) or (years and max(years) < current_year):
+        # A general ranking page often mentions a school only in its snippet.
+        # The second query is built from the title, so require a named lead.
+        title = re.sub(r"<[^>]+>", "", result.title)
+        if not _PROGRAMME_RE.search(title) or (years and max(years) < current_year):
+            continue
+        if re.search(r"^(?:top |best )?\d{1,3}\s+(?!weeks?\b)", title, re.I):
             continue
         if len(title_key) < 12 or title_key in seen_titles:
             continue
@@ -120,7 +144,7 @@ def discovery_rejection_reason(result: SearchResult, *, current_year: int) -> st
         return "social_domain"
     if _host_matches(hostname, _AGGREGATOR_HOSTS):
         return "aggregator_domain"
-    combined = f"{result.title} {result.snippet} {url}"
+    combined = _search_text(result)
     # Degree level in an eligibility snippet is not degree recruitment: e.g.
     # ICTP's short Spring College explicitly invites masters and PhD students.
     if (_EXCLUDED_TYPE_RE.search(combined)

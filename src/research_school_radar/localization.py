@@ -254,7 +254,10 @@ def duration_zh(candidate: Candidate) -> str:
 def financial_summary_zh(candidate: Candidate) -> str:
     if candidate.financial_note_zh:
         return candidate.financial_note_zh
-    from .financial_normalization import registration_only_free
+    from .financial_normalization import includes_lunch_and_excursions, participant_travel_costs, registration_only_free
+    if participant_travel_costs(candidate):
+        included = " · 含午餐和参访" if includes_lunch_and_excursions(candidate) else ""
+        return f"免参加费{included} · 差旅及住宿自理"
     if registration_only_free(candidate):
         return '注册费：免费 · 住宿、餐饮和差旅支持：官网未说明'
     if (candidate.fee and candidate.funding_available is True and candidate.fee_eur != 0

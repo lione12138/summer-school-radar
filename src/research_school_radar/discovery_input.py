@@ -5,9 +5,10 @@ from datetime import date
 from urllib.parse import urljoin, urlsplit
 
 import requests
-from bs4 import BeautifulSoup
 
 from .collect import _HEADERS
+from .discovery_content import prepare_discovery_page
+from .discovery_filter import _AGGREGATOR_HOSTS, _BLOCKED_HOSTS, _host_matches
 from .models import Page
 from .page_validation import require_content_page
 from .utils import clean_space
@@ -18,6 +19,8 @@ def public_fetch_url(url):
     if not safe_external_url(url):
         raise ValueError("Unsafe discovery URL")
     parts = urlsplit(url)
+    if _host_matches((parts.hostname or "").lower().rstrip("."), _AGGREGATOR_HOSTS | _BLOCKED_HOSTS):
+        raise ValueError("Discovery destination is a lead-only domain")
     if parts.username or parts.password or parts.port not in (None, 80, 443):
         raise ValueError("Discovery URL credentials or port rejected")
     addresses = socket.getaddrinfo(parts.hostname, parts.port or 443, type=socket.SOCK_STREAM)
@@ -45,11 +48,7 @@ def fetch_discovery_page(source):
                 chunks.append(chunk)
             html = b"".join(chunks).decode(response.encoding or "utf-8", errors="replace")
         require_content_page(html)
-        soup = BeautifulSoup(html, "html.parser")
-        for node in soup(["script", "style", "noscript"]):
-            node.decompose()
-        title = soup.title.get_text(" ", strip=True) if soup.title else source.name
-        return Page(url, title, clean_space(soup.get_text(" ")), html, source, date.today())
+        return prepare_discovery_page(Page(url, "", "", html, source, date.today()))
     raise ValueError("Too many discovery redirects")
 
 

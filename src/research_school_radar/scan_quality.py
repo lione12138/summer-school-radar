@@ -3,8 +3,11 @@
 from __future__ import annotations
 
 from collections import Counter, defaultdict
-from typing import Any
+import re
+from typing import Any, Iterable
 from urllib.parse import urlsplit
+
+from bs4 import BeautifulSoup
 
 from .models import Candidate, Page, Source
 from .publication import is_archive_candidate, is_display_candidate
@@ -12,6 +15,71 @@ from .review import build_review_queue
 
 
 PERSISTENT_FAILURE_THRESHOLD = 5
+
+
+def _failure_stage(message: str) -> str:
+    """Expose a bounded reason code only. Exceptions can contain private URLs."""
+    lower = re.sub(r"https?://\S+", "", message.lower())
+    if any(term in lower for term in ("cloudflare", "challenge", "captcha", "human verification")):
+        return "access_challenge"
+    if any(term in lower for term in ("ssl", "certificate", "tls")):
+        return "tls_error"
+    if any(term in lower for term in ("getaddrinfo", "name resolution", "nameresolutionerror")):
+        return "dns_error"
+    if "timeout" in lower or "timed out" in lower:
+        return "timeout"
+    status = re.search(
+        r"\b(?:http\s*|status(?: code)?[:= ]+|(?=[45]\d\d (?:client|server) error))([45]\d\d)\b", lower
+    )
+    return f"http_{status[1]}" if status else "fetch_failed"
+
+
+def mark_empty_listings(health: list[dict], listings: Iterable[Page]) -> dict[str, int]:
+    """An empty-state message describes this listing, never the whole institution."""
+    empty = set()
+    for page in listings:
+        if re.search(r"\bno (?:training )?(?:courses|schools|events) are currently listed\b", page.text, re.I):
+            empty.add(page.source.name)
+        elif "no results found" in page.text.lower() and re.search(
+            r"\b(?:course|training|events?) (?:directory|listing|calendar)\b", page.text, re.I
+        ):
+            main = BeautifulSoup(page.html, "html.parser").select_one('main, [role="main"]') if page.html else None
+            content = main.get_text(" ", strip=True) if main else page.text
+            if re.search(r"\bno results found[.!]?\s*$", content, re.I):
+                empty.add(page.source.name)
+    for row in health:
+        if row.get("coverage_stage") == "no_eligible_page" and row["name"] in empty:
+            row["coverage_stage"] = "listing_empty"
+    return dict(sorted(Counter(row["coverage_stage"] for row in health).items()))
+
+
+def explain_coverage(health, sources, candidate_pages, collection_errors, linked_errors, collector_outcomes, *, listings=()):
+    """Locate the last observed stage, without guessing whether a school exists."""
+    inputs = Counter(page.source.name for page in candidate_pages)
+    failures = Counter(error.partition(" linked page ")[0] for error in linked_errors)
+    collectors = {item.name: item for item in collector_outcomes}
+    by_name = {source.name: source for source in sources}
+    for item in health:
+        name = item["name"]
+        source = by_name[name]
+        outcome = collectors.get(source.collector)
+        if item["status"] == "failed":
+            message = " ".join(outcome.errors) if outcome else next(
+                (error for error in collection_errors if error.startswith(name + ": ")), ""
+            )
+            stage = _failure_stage(message)
+        elif item.get("extracted_records", 0):
+            stage = "records_found"
+        elif source.collector:
+            stage = "collector_unattributed" if outcome and outcome.candidate_count else "collector_empty"
+        elif inputs[name]:
+            stage = "no_extraction"
+        elif failures[name]:
+            stage = "linked_fetch_failed"
+        else:
+            stage = "no_eligible_page"
+        item.update(coverage_stage=stage, extraction_pages=inputs[name], linked_fetch_failures=failures[name])
+    return mark_empty_listings(health, listings)
 
 
 def persistent_source_failures(health: list[dict[str, Any]]) -> list[str]:
@@ -24,12 +92,14 @@ def build_scan_quality(
     *, extracted: list[Candidate] | None = None,
 ) -> dict[str, Any]:
     by_url = {source.url.rstrip("/"): source.name for source in sources}
-    by_url.update({page.url.rstrip("/"): page.source.name for page in pages})
+    by_url.update({page.url.rstrip("/"): page.source.name for page in pages if page.source.layer != "discovery"})
     by_host: dict[str, set[str]] = defaultdict(set)
     for source in sources:
         by_host[urlsplit(source.url).hostname or ""].add(source.name)
 
     def source_name(candidate: Candidate) -> str:
+        if candidate.source_layer == "discovery":
+            return "discovery"
         exact = by_url.get(candidate.source_url.rstrip("/"))
         if exact:
             return exact

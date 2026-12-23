@@ -12,20 +12,28 @@ from .models import Page, Source
 
 SISMID_URL = "https://sismid.sph.emory.edu/modules/index.html"
 SISG_URL = "https://sisg.biosciences.gatech.edu/courses-2/"
+_SISG_WEEKDAY = re.compile(r"\b(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\.?\s+(?=[A-Za-z]+\s+\d)", re.I)
 
 
 def module_candidates(page, profile, kind):
     soup = BeautifulSoup(page.html, "html.parser")
     results = []
     for table in soup.select("table"):
-        heading = table.find_previous(["h1", "h2", "h3", "h4"])
+        boundaries = ["h1", "h2", "h3", "h4"]
+        if kind == "sisg":
+            # Only the first table after a dated heading belongs to that block.
+            boundaries.append("table")
+        heading = table.find_previous(boundaries)
+        if heading and heading.name == "table":
+            continue
         heading_text = heading.get_text(" ", strip=True) if heading else ""
         if kind == "sismid":
             year = re.fullmatch(r"(20\d{2}) In-Person Modules", heading_text)
             if not year:
                 continue
         elif kind == "sisg":
-            dates = _date_ranges(heading_text)
+            # The 2027 timetable includes a weekday before both dates.
+            dates = _date_ranges(_SISG_WEEKDAY.sub("", heading_text))
             if len(dates) != 1 or "Instructors" not in table.get_text():
                 continue
         else:
@@ -42,6 +50,8 @@ def module_candidates(page, profile, kind):
             else:
                 anchors = [cells[0].find("a", href=True)]
             start, end, evidence = dates[0]
+            if kind == "sisg":
+                evidence = heading_text
             for anchor in anchors:
                 if anchor is None:
                     continue

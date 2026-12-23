@@ -16,6 +16,50 @@
 #       fee_eur: 300
 #       deadline_evidence: Application deadline is 15 October 2026.
 overrides:
+  - url: https://www.ictp-saifr.org/sarlw2027/
+    edition_year: 2027
+    fields:
+      title_zh: ICTP-SAIFR 引力波形建模学校（GSF、PM 与 PN 方法）
+      location: IFT-UNESP Auditorium, São Paulo, Brazil
+      location_zh: 巴西圣保罗，IFT-UNESP 报告厅
+      summary: The five-day school compares self-force, post-Minkowskian and post-Newtonian approaches to the gravitational two-body problem and waveform modelling. The workshop on 21–25 June is a separate event.
+      summary_zh: 五天课程比较引力自力、后闵可夫斯基和后牛顿近似三种方法，讨论引力二体问题及引力波形建模。6 月 21 日至 25 日的后续研讨会是独立活动。
+      eligibility_zh: 面向具备场论和广义相对论基础、希望研究引力波产生与建模的研究生和青年研究人员。
+      topic_keywords: [physics, gravitational waves, general relativity]
+  - url: https://iaifi.org/phd-summer-school
+    edition_year: 2027
+    fields:
+      title_zh: IAIFI 人工智能与基础物理暑期学校（2027）
+      location: Boston and Cambridge, Massachusetts, USA
+      location_zh: 美国马萨诸塞州波士顿及剑桥
+      financial_note_zh: 免注册费，提供每日午餐及至少一次晚餐。参加课程后可报销宿舍费用，差旅自理。
+  - url: https://cd3.ipmu.jp/a3n_Aug2026/
+    edition_year: 2026
+    fields:
+      title_zh: AstroAI 亚洲网络 2026 年暑期学校
+      organizer: LeCosPA (NTU) and ASIAA
+      organizer_zh: 台湾大学 LeCosPA 与中央研究院天文及天文物理研究所（ASIAA）
+      location: LeCosPA Auditorium, National Taiwan University, Taipei
+      location_zh: 台北，台湾大学 LeCosPA 报告厅
+      eligibility: Students and early-career researchers. Limited financial support prioritizes junior researchers at Asian institutions.
+      eligibility_zh: 面向学生和职业早期研究人员。资助名额有限，优先考虑在亚洲机构工作的青年研究人员。
+      summary: The third AstroAI Asian Network summer school brings students and researchers together in Taipei to apply machine learning to astrophysics. The five days combine lectures, practical exercises and collaborative projects with group presentations.
+      summary_zh: 第三届 AstroAI 亚洲网络暑期学校在台北举办，围绕机器学习在天体物理研究中的应用展开。五天课程包括理论讲座、实操练习和小组合作，学员在最后一天汇报项目成果。
+  - url: https://indico.ictp.it/event/11419
+    edition_year: 2027
+    fields:
+      title_zh: 超弦理论及相关专题春季学校
+      organizer: ICTP in collaboration with INFN
+      organizer_zh: 国际理论物理中心（ICTP）与意大利国家核物理研究所（INFN）
+      location: Budinich Lecture Hall, ICTP, Trieste, Italy
+      location_zh: 意大利的里雅斯特，ICTP 布迪尼奇报告厅
+      eligibility: Theoretical physicists or mathematicians familiar with quantum field theory, general relativity and string theory. Applicants may submit a poster abstract.
+      eligibility_zh: 面向具备量子场论、广义相对论与弦论基础的理论物理学者和数学研究者。申请人可提交海报摘要。
+      summary: The five-day school covers superstring theory and related topics through lectures by specialists in string theory and quantum field theory. Registration is free. The deadline for financial or visa support was 15 December 2026. Only applications without either type of support are due on 15 February 2027.
+      summary_zh: 课程为期五天，由弦论与量子场论学者讲授超弦理论及相关专题。免注册费。资助或签证支持申请已于 2026 年 12 月 15 日截止。2027 年 2 月 15 日的截止日期仅适用于无需这两类支持的申请人。
+      financial_note_zh: 免注册费。资助或签证支持申请已于 2026 年 12 月 15 日截止。
+      duration_evidence: Starts 5 Apr 2027 Ends 9 Apr 2027
+      deadline_evidence: The deadline for applicants requesting financial and/or visa support is 15 December 2026; the deadline for all other applicants is 15 February 2027.
   - url: https://perimeterinstitute.ca/training/undergraduate-summer-programs/undergraduate-summer-school
     fields:
       organizer: Perimeter Institute
@@ -28,6 +72,8 @@ overrides:
       location: Waterloo, Ontario, Canada
       location_zh: 加拿大安大略省滑铁卢
       application_link: https://academicjobsonline.org/ajo/jobs/33186
+      mode: in-person
+      mode_evidence: The school will be on site at Perimeter Institute.
       target_level: undergraduate
       eligibility: Applicants should plan to start graduate study in physics in 2028 or later and know classical and quantum mechanics before the school begins.
       eligibility_zh: 适合计划于 2028 年或以后开始攻读物理学研究生课程的本科生。开课前须具备经典力学和量子力学基础。
@@ -57,6 +103,8 @@ overrides:
       funding_scope: Travel support, accommodation and meals for successful applicants.
       funding_evidence: Travel support, accommodation, and food are provided for successful applicants.
       evidence_sources:
+        mode: https://perimeterinstitute.ca/undergraduate-summer-programs
+        mode_evidence: https://perimeterinstitute.ca/undergraduate-summer-programs
         fee: https://perimeterinstitute.ca/undergraduate-summer-programs
         fee_evidence: https://perimeterinstitute.ca/undergraduate-summer-programs
         funding_evidence: https://perimeterinstitute.ca/undergraduate-summer-programs

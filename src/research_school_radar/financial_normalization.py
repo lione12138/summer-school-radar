@@ -31,7 +31,7 @@ class FinancialTerms:
     support_status: str  # offered / conditional / not_offered / conflicting / unknown
     support_scope: str
     accommodation: str  # included / covered / conditional / not_covered / conflicting / unknown
-    meals: str
+    meals: str  # lunch_included is narrower than full board or unspecified meals
     travel_support: str  # conditional / offered / not_covered / conflicting / unknown
     cost_status: str  # free / paid / unknown; low-fee depends on the profile
     fee_options: tuple[FeeOption, ...]
@@ -120,6 +120,10 @@ def financial_terms(candidate: Candidate) -> FinancialTerms:
         status = 'unknown'
     if candidate.funding_available is not True or (status == 'unknown' and _SUPPORT_REFERRAL.search(candidate.funding_evidence)):
         accommodation = meals = travel = 'unknown'
+    if participant_travel_costs(candidate):
+        accommodation = travel = 'not_covered'
+        if includes_lunch_and_excursions(candidate):
+            meals = 'lunch_included'
     if travel == 'covered':
         travel = 'conditional' if status == 'conditional' else 'offered'
     return FinancialTerms(
@@ -135,6 +139,18 @@ def financial_terms(candidate: Candidate) -> FinancialTerms:
 def recommendation_funding(candidate: Candidate) -> bool:
     """Conditional awards alone do not qualify a course as funded."""
     return financial_terms(candidate).support_status == 'offered'
+
+
+def participant_travel_costs(candidate: Candidate) -> bool:
+    """Show explicit out-of-pocket costs even for fee-free programmes."""
+    return (candidate.fee_eur == 0 and candidate.funding_available is False and bool(re.search(
+        r"\b(?:participants|students|applicants) are responsible for (?:covering )?their own "
+        r"(?:travel and accommodation|accommodation and travel) costs\b", candidate.funding_evidence, re.I,
+    )))
+
+
+def includes_lunch_and_excursions(candidate: Candidate) -> bool:
+    return bool(re.search(r"\bLunch(?:es)? and excursions are covered by the host\b", candidate.funding_evidence, re.I))
 
 
 def registration_only_free(candidate: Candidate) -> bool:

@@ -1095,3 +1095,32 @@ Flexible research schedules persist `flexible_research_dates`; advisory AI canno
 fill precise start/end dates for such records. Duration evidence remains the
 literal research duration rather than an application-period date range. The
 public API exposes this date flexibility alongside the existing duration fields.
+
+## Diagnosing coverage and measuring discovery
+
+The full scan keeps fetch status separate from the count of inputs to extraction.
+`coverage_stage` distinguishes transport failures, missing eligible pages, linked
+page failures, extraction without candidates, empty collectors and actual output.
+`quality.coverage_stages` counts source names. The directory supports
+`?health=repeated-empty` for three or more consecutive successful scans without
+candidates. These counts do not estimate the number of programmes on the web.
+
+Discovery shares 24 queries across application-cycle families and empty-source
+recovery. It resolves up to eight lead titles, selects at most 40 search pages
+and shares the existing eight one-hop attempts between search and registry links.
+A research school's own page takes precedence over its FAQ within a query.
+Named partner announcements need a programme-specific outbound path and local
+registration context. Every resulting page still requires the discovery audit.
+The private capture stores rejected stages, link provenance and the three edition
+dates. See [the benchmark procedure](../benchmarks/README.md) for denominator and scope.
+
+Perimeter's application portal also advertises an internship. For a 403 on the
+school only, a cached school announcement up to 14 days old may be rechecked against
+the live portal it links to. Require the same institution, open application link,
+programme, dates and deadline. Keep the failed fetch and original page date. Neither
+the internship pay nor its duration can enter the school record. This exception
+does not change the shared HTTP cache policy or grant permission to publish.
+
+ICTP-SAIFR currently points to the [2027 activities](https://www.ictp-saifr.org/2027-activities/)
+listing. Check the next annual list at rollover. SISG uses the dated heading for each
+module table. CSHL matches the course identifier and year to its application form.

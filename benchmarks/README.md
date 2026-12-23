@@ -76,3 +76,39 @@ This fixed sample measures specific regression risks. It cannot estimate
 whole-web recall, model-audit precision, or the production publication rate.
 The runner does not require network access or API credentials and does not
 modify the September or October baselines.
+
+## December 2026 independent discovery sample
+
+Run this from the repository root using a private full-scan capture.
+
+```powershell
+python -m research_school_radar.discovery_benchmark --capture reports/2026-12-23.discovery.json --gold benchmarks/discovery-2026-12.json
+```
+
+The reference set contains 12 independently checked school and research calls open on
+23 December 2026. The official URLs and verified aliases count once per edition. Keep
+it separate from the search plan, registry, overrides and extraction rules. Replacing
+a search term with a test title would invalidate the comparison.
+
+- Search measures official URLs returned in primary, recovery and resolution queries.
+  The accepted stage includes known pages and pages beyond the fetch budget.
+- Fetched includes verified destination URLs reached by one-hop partner links, even
+  if the provider never returned them directly. Extracted means a deterministic
+  candidate was produced. Audited includes records rejected by the audit.
+- Published requires the final discovery candidate to pass the display gates and
+  match the reference start, end and deadline. It measures eligibility at build time.
+  Check the live API separately to confirm deployment.
+- Missing observations are null, including downstream metrics for older captures.
+  An unrelated URL on the same host does not count. Unlabelled hits outside a small
+  positive sample cannot be classified as false positives or used to estimate precision.
+
+`audit_report` looks for a matching same-day capture under the site's sibling
+`reports/` directory. It includes this sample only through the earliest deadline.
+Refresh the reference set with an independent search for future application windows.
+Retain earlier sets for offline comparisons. Search result text and raw errors stay
+in the ignored local reports directory.
+
+The [December baseline](discovery-2026-12-baseline.json) contains counts and
+matched sample IDs from three captures. The [scan review](../docs/source-recovery-2026-12.md)
+distinguishes the two runs on December 23, the extra partner link, and the
+unobserved stages in the older capture. Use a fresh holdout for future comparisons.

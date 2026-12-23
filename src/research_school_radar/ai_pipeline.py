@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from urllib.parse import urlsplit
 from typing import Any
 
 from .ai_page_filter import filter_llm_pages
@@ -145,6 +146,8 @@ def _select_top_semantic_pages(chunks: list, max_pages: int, *, max_pages_per_so
     for page_url, (_score, source_name) in sorted(best_by_page.items(), key=lambda item: item[1][0], reverse=True):
         if len(top_pages) >= max_pages:
             break
+        # A missing organizer is not a shared source across unrelated hosts.
+        source_name = source_name or urlsplit(page_url).hostname or page_url
         if max_pages_per_source > 0 and source_counts.get(source_name, 0) >= max_pages_per_source:
             continue
         top_pages.add(page_url)

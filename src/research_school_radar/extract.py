@@ -217,6 +217,9 @@ def extract_candidate(page: Page, profile: dict, *, as_of: date | None = None) -
     from .seasonal_adapters import seasonal_body
     page = seasonal_body(page)
     overrides = resolve_overrides(page)
+    if page.source.layer == "discovery":
+        from .discovery_content import discovery_overrides
+        overrides = {**discovery_overrides(page), **overrides}
     if (
         not _has_opportunity_signal(page.text)
         and not _has_provider_course_signal(page)
@@ -288,7 +291,7 @@ def extract_candidate(page: Page, profile: dict, *, as_of: date | None = None) -
         return None
 
     preferred_topics = profile.get("preferred_topics", [])
-    topic_text = _topic_source_text(page, title_hint=str(overrides.get("jsonld_name", "")))
+    topic_text = overrides.get("topic_text") or _topic_source_text(page, title_hint=str(overrides.get("jsonld_name", "")))
     topics = [topic for topic in preferred_topics if _topic_in_text(topic, topic_text)]
     from .programme_scope import is_summer_research, research_cohort_evidence
     title_hint = page.title + " " + text
@@ -306,6 +309,16 @@ def extract_candidate(page: Page, profile: dict, *, as_of: date | None = None) -
         text,
         PARTICIPANT_PAYMENT_RESPONSIBILITY_PATTERN,
     )
+    if payment_responsibility_evidence and page.source.layer == "discovery":
+        # A fixed window can cut an adjacent sentence about included costs
+        # mid-word. Keep the two sentences together when the boundary is clear.
+        costs = re.search(
+            PARTICIPANT_PAYMENT_RESPONSIBILITY_PATTERN
+            + r"[^.]{0,160}\.\s+(?:Lunch(?:es)?|Meals|Excursions|Accommodation)\b[^.]{1,120}\.",
+            text, re.I,
+        )
+        if costs and costs.start() == text.find(payment_responsibility_evidence):
+            payment_responsibility_evidence = costs.group()
     if (
         "funding_available" not in overrides
         and payment_responsibility_evidence

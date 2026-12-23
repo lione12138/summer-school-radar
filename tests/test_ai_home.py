@@ -62,6 +62,20 @@ def _item(page_url: str, *, warnings: list[str] | None = None) -> dict:
     }
 
 
+def test_ai_application_link_fills_only_a_missing_or_landing_page_link():
+    candidate = sample_candidate(PROFILE)
+    landing = candidate.source_url
+    candidate.application_link = "https://apply.example.org/cohort"
+    [display] = merge_ai_for_homepage([candidate], [_item(landing)], PROFILE)
+    assert display.application_link == "https://apply.example.org/cohort"
+    item = _item(landing)
+    item["llm_extraction"]["application_url"] = _field(landing + "/form", f"Apply at {landing}/form")
+    candidate.application_link = landing
+    [display] = merge_ai_for_homepage([candidate], [item], PROFILE)
+    assert display.application_link == landing + "/form"
+    assert candidate.application_link == landing
+
+
 def test_matched_ai_fields_fill_candidate_and_recompute_qualification() -> None:
     candidate = sample_candidate(PROFILE)
     candidate.source_url = "https://example.org/school"

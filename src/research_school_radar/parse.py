@@ -1,11 +1,12 @@
 from __future__ import annotations
 
 import re
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urldefrag, urljoin, urlparse
 
 from bs4 import BeautifulSoup
 
 from .models import Page
+from .school_listings import school_link_score
 from .utils import clean_space
 from .date_extraction import _safe_parse_date
 
@@ -127,6 +128,15 @@ def looks_like_opportunity(text: str) -> bool:
     return has_programme and has_application_signal
 
 
+def looks_like_opportunity_page(page: Page) -> bool:
+    """A domain adapter can recognize a single course without a generic label."""
+    if looks_like_opportunity(page.text):
+        return True
+    from .adapters import adapter_for
+    adapter = adapter_for(page.url)
+    return bool(adapter and not is_excluded_programme(page.text) and adapter(page).get("programme_confirmed"))
+
+
 def has_programme_signal(text: str) -> bool:
     lowered = text.lower()
     return any(term in lowered for term in OPPORTUNITY_TERMS)
@@ -135,15 +145,18 @@ def has_programme_signal(text: str) -> bool:
 def candidate_links(page: Page, limit: int = 25, blocked_domains: list[str] | None = None) -> list[str]:
     soup = BeautifulSoup(page.html, "html.parser")
     scored: list[tuple[int, str]] = []
-    seen: set[str] = set()
+    # HTTP does not send fragments. Local section links must not use the
+    # small per-source detail-fetch budget or duplicate the source itself.
+    seen = {urldefrag(page.url).url}
     for anchor in soup.find_all("a", href=True):
         label = clean_space(anchor.get_text(" "))
-        href = urljoin(page.url, anchor["href"])
+        href = urldefrag(urljoin(page.url, anchor["href"].strip())).url
         if href in seen or not label or not _is_fetchable_page(href, blocked_domains or []):
             continue
         lowered = f"{label} {href}".lower()
         score = sum(2 for term in OPPORTUNITY_TERMS if term in lowered)
         score += sum(1 for term in APPLICATION_TERMS if term in lowered)
+        score += school_link_score(page, anchor, href)
         # Compact event cards often label their link only "read more". Use
         # the nearest event's heading, never the surrounding calendar text.
         if label.casefold() in {"read more", "learn more", "details", "more information"}:
@@ -223,6 +236,8 @@ def _is_fetchable_page(url: str, blocked_domains: list[str]) -> bool:
     if parsed.scheme not in {"http", "https"}:
         return False
     hostname = parsed.hostname or ""
+    if (hostname == "list-manage.com" or hostname.endswith(".list-manage.com")) and parsed.path.startswith("/subscribe"):
+        return False
     if any(hostname == domain or hostname.endswith(f".{domain}") for domain in blocked_domains):
         return False
     path = parsed.path.lower()

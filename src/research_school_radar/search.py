@@ -1,8 +1,10 @@
 from __future__ import annotations
 
 import os
+import re
 import time
 from dataclasses import dataclass
+from urllib.parse import urlsplit
 
 import requests
 
@@ -117,16 +119,26 @@ def official_resolution_queries(leads: list[SearchResult], limit: int = 8) -> li
     queries: list[str] = []
     seen: set[str] = set()
     for lead in leads:
-        title = " ".join(lead.title.split()).strip(" -–—|")
-        if not title:
-            continue
-        query = f'"{title[:140]}" official university institute application'
-        if query.casefold() in seen:
-            continue
-        seen.add(query.casefold())
-        queries.append(query)
         if len(queries) >= limit:
             break
+        title = " ".join(re.sub(r"<[^>]+>", "", lead.title).split()).strip(" -–—|")
+        title = re.split(r"\s+(?:[-–—|] |\((?:fully )?funded)", title, maxsplit=1, flags=re.I)[0]
+        # Search the project name, not an exact copy of the syndicator's
+        # headline. Keep the year outside the phrase so word order can vary.
+        title = re.sub(r"^call for applications:\s*", "", title, flags=re.I)
+        match = re.match(r"(.{6,100}?)\s+(20\d\d)\b(?! from )(.+)", title)
+        if match:
+            title = " ".join(match.group(1, 2))
+        if not title:
+            continue
+        if match or title != lead.title.strip():
+            query = f'{title[:110]} application -site:{urlsplit(lead.url).hostname}'
+        else:
+            query = f'"{title[:140]}" official university institute application'
+        if title.casefold() in seen:
+            continue
+        seen.add(title.casefold())
+        queries.append(query)
     return queries
 
 

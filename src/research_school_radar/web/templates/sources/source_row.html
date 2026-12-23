@@ -1,4 +1,4 @@
-<tr class="source-row" data-source-state="{{ source_state }}" data-outcome="{{ outcome }}"{% if persistent %} data-persistent{% endif %}>
+<tr class="source-row" data-source-state="{{ source_state }}" data-outcome="{{ outcome }}"{% if persistent %} data-persistent{% endif %}{% if repeated_empty %} data-repeated-empty{% endif %}>
   <th scope="row" class="source-name" translate="no">{% if url %}<a href="{{ url }}" target="_blank" rel="noopener">{{ name }}</a>{% else %}{{ name }}{% endif %}</th>
   <td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="{{ status_class }}">{{ status|safe }}</span></td>
   <td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span>{{ health|safe }}</td>

@@ -5,6 +5,29 @@ import json
 from research_school_radar.audit_report import build_audit_report, render_markdown, write_audit_report
 
 
+def test_provider_and_live_edition_scores_come_from_matching_capture_only(tmp_path):
+    site = tmp_path / "site"
+    _write_json(site / "scan-manifest.json", {
+        "generated": "2026-12-23",
+        "ai": {"broad_discovery_enabled": True, "broad_discovery_provider": "brave",
+               "broad_discovery": {"results": 1, "queries": 24, "official_resolution_queries": 8, "query_round": 7}},
+        "quality": {"coverage_stages": {"collector_empty": 2}},
+    })
+    capture = {"generated": "2026-12-23", "query_round": 7,
+               "results": [{"url": "https://training.vbc.ac.at/summer-school/"}],
+               "accepted_urls": [], "outcomes": []}
+    path = tmp_path / "reports/2026-12-23.discovery.json"
+    _write_json(path, capture)
+    report = build_audit_report(site)
+    assert report["source_scan"]["stages"] == {"collector_empty": 2}
+    assert report["discovery_sample"]["hits"]["search"] == 1
+    assert "| Brave | Search queries | 24 |" in render_markdown(report)
+    assert "| Brave | Official resolution queries | 8 |" in render_markdown(report)
+    assert "1/12" in render_markdown(report)
+    _write_json(path, {**capture, "query_round": 6})
+    assert not build_audit_report(site).get("discovery_sample")
+
+
 def _write_json(path, payload) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(payload), encoding="utf-8")

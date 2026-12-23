@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from collections import Counter
+import re
 from typing import Any
 
 from .localization import region_zh, source_type_zh, topic_zh
@@ -40,10 +41,12 @@ def render_sources_page(
             ("unknown", "Not measured", "尚未测量"),
         ]
     ]
+    repeated_empty = sum(_repeated_empty(s, outcome) for s, (_, outcome) in zip(registry, classifications))
     choices = [
         ("", len(registry), "All sources", "全部来源"),
         ("healthy", states["healthy"], "Fetch succeeded", "抓取成功"),
         *coverage,
+        ("repeated-empty", repeated_empty, "No candidates for 3+ scans", "连续至少 3 次无候选"),
         ("persistent", persistent, f"Failed {PERSISTENT_FAILURE_THRESHOLD}+ consecutive scans",
          f"连续至少 {PERSISTENT_FAILURE_THRESHOLD} 次抓取失败"),
         ("attention", states["attention"], "Needs attention", "异常或尚未确认"),
@@ -119,6 +122,10 @@ def _source_classification(source: dict[str, Any]) -> tuple[str, str]:
     )
 
 
+def _repeated_empty(source: dict[str, Any], outcome: str) -> bool:
+    return outcome == "empty" and int((source.get("health") or {}).get("consecutive_empty_scans") or 0) >= 3
+
+
 def _persistent_failure(source: dict[str, Any]) -> bool:
     health = source.get("health") or {}
     return bool(source.get("enabled", True)) and int(health.get("consecutive_failures") or 0) >= PERSISTENT_FAILURE_THRESHOLD
@@ -151,12 +158,13 @@ def _source_row(source: dict[str, Any], state: str, outcome: str) -> str:
         source_state=state,
         outcome=outcome,
         persistent=_persistent_failure(source),
+        repeated_empty=_repeated_empty(source, outcome),
         extracted=health.get("extracted_records") if outcome in {"records", "empty"} else None,
         empty_streak=health.get("consecutive_empty_scans") if outcome == "empty" else None,
         status_class=status_class,
         status=bilingual(status, "已启用" if enabled else "已停用"),
         health=health_status,
-        extraction_health=_extraction_label(outcome),
+        extraction_health=_extraction_label(outcome, health),
         last_success=last_success,
         failures=failures,
         scanner_records=health.get("scanner_records", "—"),
@@ -196,7 +204,32 @@ def _health_fields(source: dict[str, Any]) -> tuple[str, str | None, int | str]:
     return bilingual(label_en, label_zh), last_success, failures
 
 
-def _extraction_label(outcome: str) -> str:
+def _extraction_label(outcome: str, health: dict) -> str:
+    stage = health.get("coverage_stage")
+    if outcome == "failed":
+        if health.get("cached_announcement_rechecked"):
+            return bilingual("Page unavailable. The live application notice confirmed the cached school dates.",
+                             "官网暂不可访问。已通过当前申请公告核对缓存中的项目日期。")
+        if re.fullmatch(r"http_[45][0-9]{2}", str(stage)):
+            return bilingual(f"Fetch failed (HTTP {stage[5:]}).", f"抓取失败（HTTP {stage[5:]}）。")
+        if stage == "access_challenge":
+            return bilingual("Site requires access verification.", "官网要求访问验证。")
+        if stage == "tls_error":
+            return bilingual("Secure connection failed.", "安全连接失败。")
+    if outcome == "empty":
+        if stage == "listing_empty":
+            return bilingual("The fetched listing explicitly reported no results.",
+                             "抓取时该目录明确显示暂无结果。")
+        if stage == "no_eligible_page":
+            return bilingual("No programme page was selected for extraction.", "未找到可供提取的项目页。")
+        if stage == "linked_fetch_failed":
+            return bilingual("The listing loaded, but linked pages failed to load.", "目录可访问，详情页抓取失败。")
+        if stage == "no_extraction":
+            n = int(health.get("extraction_pages") or 0)
+            return bilingual(f"Checked {n} {'page' if n == 1 else 'pages'} without extracting a candidate.",
+                             f"已检查 {n} 个页面，未提取到候选。")
+        if stage == "collector_empty":
+            return bilingual("The structured listing returned no candidates.", "结构化目录未返回候选。")
     if outcome == "records":
         return bilingual("Some candidates found. Coverage may be incomplete.", "已抽出候选，实际项目可能更多。")
     if outcome == "empty":

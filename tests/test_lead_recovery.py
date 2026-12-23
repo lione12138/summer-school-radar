@@ -110,6 +110,18 @@ def test_opportunities_for_youth_is_a_search_lead_not_public_evidence():
     assert filter_discovery_results([result], today=AS_OF).rejected == {"aggregator_domain": 1}
 
 
+def test_named_partner_announcement_recovers_explicit_school_url_without_following_forms_or_navigation():
+    html = f"""<main><h1>Climate Winter School 2027</h1><p>{PROGRAMME}</p>
+      <nav><a href="https://other.edu/summer-school-2027">Official website</a></nav>
+      <p>Further information and registration:
+      <a href="https://lab.example.edu/apply-climate-winter-school-2027/">More</a></p>
+      <p><a href="https://forms.gle/example">Apply here</a></p></main>"""
+    partner = page(html, "https://partner.edu/announcement")
+    assert lead_recovery.recovery_links(partner) == []
+    discovered = replace(partner, source=replace(partner.source, layer="discovery"))
+    assert lead_recovery.recovery_links(discovered) == ["https://lab.example.edu/apply-climate-winter-school-2027/"]
+
+
 def test_discovery_accepts_education_levels_without_accepting_degree_recruitment():
     course = SearchResult(title="ICTP Spring College 2027", url="https://indico.ictp.it/event/11412",
                           snippet="For masters and PhD students. Official application deadline.", query="spring college")
@@ -118,3 +130,73 @@ def test_discovery_accepts_education_levels_without_accepting_degree_recruitment
     filtered = filter_discovery_results([course, degree], today=AS_OF)
     assert filtered.accepted == [course]
     assert filtered.rejected == {"excluded_programme_type": 1}
+
+
+def school_landing(extra=""):
+    original = page(f"""<main><h1>River Institute Summer School</h1>
+        <p>Research scholarships. Call now open. Closes 11 January.</p>
+        {extra}<a href="/how-to-apply/">How to Apply</a>
+        <p>Eligibility details on the <a href="/how-to-apply/#details">How to Apply</a> page.</p>
+        </main>""", "https://training.example.edu/summer-school/")
+    return replace(original, source=replace(original.source, layer="discovery"))
+
+
+def test_discovery_school_recovers_only_its_explicit_application_instructions(monkeypatch):
+    landing = school_landing("""
+        <nav><a href="/other/how-to-apply/">How to Apply</a></nav>
+        <a href="https://[invalid/how-to-apply/">How to Apply</a>
+        <a href="https://other.example.edu/how-to-apply/">How to Apply</a>
+        <a href="http://training.example.edu/how-to-apply/">How to Apply</a>
+        <a href="/phd/">How to Apply</a>
+        <a href="/how-to-apply/?target=archive">How to Apply</a>
+        <a href="/else/how-to-apply/">Application form</a>""")
+    expected = "https://training.example.edu/how-to-apply/"
+    assert lead_recovery.recovery_links(landing) == [expected]
+    assert not lead_recovery.recovery_links(replace(landing, source=replace(landing.source, layer="1")))
+    assert not lead_recovery.recovery_links(replace(
+        landing, html=landing.html.replace("River Institute ", ""), text=landing.text.replace("River Institute ", "")
+    ))
+    calls = []
+
+    def fetch(source):
+        calls.append(source.url)
+        html = """<main><h3>How to Apply</h3>
+        <p>River Institute Summer School. In-person in Vienna, Austria. Registration fee: 0 EUR.
+        Application deadline: 11 January 2027. Full attendance required: 1 July – 31 August 2027.</p>
+        <a href="/more/how-to-apply/">How to Apply</a></main>"""
+        return replace(page(html, source.url), source=source, title="How to Apply")
+
+    monkeypatch.setattr(lead_recovery, "fetch_discovery_page", fetch)
+    recovered, errors = lead_recovery.recover_lead_pages([landing, lead("https://other.edu/")], limit=1)
+    assert calls == [expected] and not errors
+    assert len(recovered) == 1 and recovered[0].source.notes == f"Lead: {landing.url}"
+    candidate = extract_candidate(recovered[0], {}, as_of=AS_OF)
+    assert candidate and candidate.title == "River Institute Summer School"
+    assert candidate.source_url == expected and candidate.source_layer == "discovery"
+    assert not candidate.discovery_verified and candidate.duration_days == 62
+    assert not is_display_candidate(apply_hard_filters(candidate, {}))
+
+
+def test_same_host_recovery_rejects_two_tracks_unrelated_calls_and_external_redirects(monkeypatch):
+    landing = school_landing()
+    # A generic browser title can accompany the actual name at the top of the school page.
+    landing.html = landing.html.replace("h1>", "div>")
+    landing.title = "Summer School"
+    assert lead_recovery.recovery_links(landing) == ["https://training.example.edu/how-to-apply/"]
+    body = """<h3>How to Apply</h3><p>River Institute Summer School welcomes applications.
+        Deadline: 11 January 2027.</p><h3>Open Program — Am I eligible?</h3>
+        <p>Full attendance is a firm requirement: 1 July – 31 August 2027.</p>"""
+    tracks = """<h3>Restricted Program — Am I eligible?</h3>
+        <p>Full attendance is a firm requirement: 1 June – 31 August 2027.</p>"""
+    for html, redirect in (
+        (body + tracks, ""),
+        (body + tracks.replace("June", "July"), ""),
+        (body.replace("River Institute", "Other Institute"), ""),
+        (body, "https://other.edu/how-to-apply/"),
+    ):
+        def fetch(source):
+            return replace(page(html, redirect or source.url), source=source, title="How to Apply")
+
+        monkeypatch.setattr(lead_recovery, "fetch_discovery_page", fetch)
+        recovered, _ = lead_recovery.recover_lead_pages([landing])
+        assert not recovered

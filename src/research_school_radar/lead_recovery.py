@@ -1,8 +1,12 @@
-"""One-hop recovery of malformed programme leads; never grants source trust."""
+"""One-hop recovery of programme leads and application evidence, without granting trust."""
+import re
+from dataclasses import replace
+from itertools import zip_longest
 from urllib.parse import urldefrag, urljoin, urlsplit
 
 from bs4 import BeautifulSoup
 
+from .date_extraction import _all_deadlines, _date_ranges, _jsonld_events
 from .discovery_filter import _AGGREGATOR_HOSTS, _BLOCKED_HOSTS, _host_matches
 from .discovery_input import fetch_discovery_page
 from .extract import _extract_title
@@ -11,27 +15,98 @@ from .parse import has_programme_signal, looks_like_opportunity
 from .urls import safe_external_url
 
 
+def _school_name(page, title):
+    # Some landing pages have a generic browser title and the actual school
+    # name in a banner. Require the name in the visible text in either case.
+    if page.source.layer != "discovery" or not re.search(r"\bschool\b", title, re.I):
+        return ""
+    if re.fullmatch(r"\w+ school(?: 20\d\d)?", title, re.I):
+        match = re.match(r"(?:[A-Z][\w'&.-]* ){1,6}" + re.escape(title) + r"\b", page.text)
+        return match[0] if match else ""
+    return title if title in page.text else ""
+
+
+def _application_url(parent, url):
+    parts = urlsplit(url)
+    return (
+        parts.scheme == "https" and parts.netloc == urlsplit(parent).netloc
+        and not parts.username and not parts.query
+        and parts.path.rstrip("/").endswith("/how-to-apply")
+    )
+
+
+def _target(page, href):
+    try:
+        return urldefrag(safe_external_url(urljoin(page.url, href)))[0]
+    except ValueError:
+        return ""
+
+
+def _single_call(parent, result):
+    """Only return self-contained instructions for the same, single school."""
+    if not _application_url(parent.url, result.url):
+        return None
+    name = _school_name(parent, _extract_title(parent))
+    if not name or name not in result.text:
+        return None
+    # Separate eligibility sections may share a deadline and even dates.
+    # Do not let a first date range silently win over another track's rules.
+    ranges = _date_ranges(result.text)
+    if len(ranges) != 1 or len(_all_deadlines(result.text, ranges[0][0])) != 1:
+        return None
+    if len(re.findall(r"\bam I eligible\?", result.text, re.I)) > 1:
+        return None
+    if re.search(r"\b(?:two|multiple|both|different|separate) tracks\b", result.text, re.I):
+        return None
+    events = _jsonld_events(result.html)
+    if len(events) > 1 or any(e["sessions"] or (e["start_date"], e["end_date"]) != ranges[0][:2] for e in events):
+        return None
+    # Never transplant fees, dates or eligibility from the referring page.
+    result = replace(result, title=name)
+    return result if _extract_title(result) == name else None
+
+
 def recovery_links(page):
     """Only inspect explicit programme/official links on plausible lead pages."""
     host = (urlsplit(page.url).hostname or "").removeprefix("www.")
     if not looks_like_opportunity(page.text):
         return []
     title = _extract_title(page)
-    if has_programme_signal(title) and not _host_matches(host, _AGGREGATOR_HOSTS):
+    named = has_programme_signal(title) and not _host_matches(host, _AGGREGATOR_HOSTS)
+    if named and page.source.layer != "discovery":
         return []
     soup = BeautifulSoup(page.html, "html.parser")
     root = soup.find("article") or soup.find("main") or soup
     for element in root.select('nav, footer, aside, [role="navigation"], [role="complementary"]'):
         element.decompose()
     links = []
+    school = _school_name(page, title) if named else ""
     for anchor in root.find_all("a", href=True):
         label = anchor.get_text(" ", strip=True).casefold()
-        if not (has_programme_signal(label) or any(term in label for term in (
+        if school and label == "how to apply":
+            url = _target(page, anchor["href"])
+            if _application_url(page.url, url):
+                links.append(url)
+                school = ""  # At most one same-host attempt per announcement.
+                if len(links) == 2:
+                    break
+            continue
+        if named:
+            # An institution may repost a partner's announcement under the
+            # correct title. Require both a programme path and a local CTA.
+            paragraph = anchor.find_parent("p")
+            context = paragraph.get_text(" ", strip=True) if paragraph else label
+            path = re.sub("[-_/]", " ", anchor["href"].split("?")[0])
+            if not (has_programme_signal(path) and re.search(
+                r"further information|registration|applications? open|official (?:website|programme)", context, re.I
+            )):
+                continue
+        elif not (has_programme_signal(label) or any(term in label for term in (
             "official website", "official programme", "official program", "apply here",
             "application website", "visit website",
         ))):
             continue
-        url = urldefrag(safe_external_url(urljoin(page.url, anchor["href"])))[0]
+        url = _target(page, anchor["href"])
         target = (urlsplit(url).hostname or "").removeprefix("www.") if url else ""
         if not target or target == host or _host_matches(target, _AGGREGATOR_HOSTS | _BLOCKED_HOSTS):
             continue
@@ -47,8 +122,19 @@ def recover_lead_pages(pages, *, limit=8):
     seen = {urldefrag(page.url)[0].rstrip("/") for page in pages}
     recovered, errors = [], []
     attempted = 0
-    for page in pages:
-        for url in recovery_links(page):
+    def links(search):
+        for page in pages:
+            if (page.source.layer == "discovery") == search:
+                for url in recovery_links(page):
+                    yield page, url
+
+    # Share attempts across input streams, even when fixed registries already
+    # supplied more than eight partner links. Failed requests consume a slot.
+    for pair in zip_longest(links(True), links(False)):
+        for entry in pair:
+            if not entry:
+                continue
+            page, url = entry
             if url.rstrip("/") in seen:
                 continue
             if attempted >= limit:
@@ -61,6 +147,10 @@ def recover_lead_pages(pages, *, limit=8):
             )
             try:
                 result = fetch_discovery_page(source)
+                if _application_url(page.url, url):
+                    result = _single_call(page, result)
+                    if result is None:
+                        continue
                 if looks_like_opportunity(result.text):
                     recovered.append(result)
             except Exception as exc:  # noqa: BLE001 - optional recovery must not abort a scan.

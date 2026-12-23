@@ -4,6 +4,7 @@ from datetime import date
 from itertools import islice, zip_longest
 from urllib.parse import urlsplit
 
+from .programme_scope import PROGRAMME_RE
 from .search import SearchResult
 from .site_freshness import latest_full_scan, source_health_by_name
 
@@ -36,7 +37,9 @@ def grouped_queries(groups: dict, *, today: date, round_number: int, limit: int)
         quotas = Counter(i for _, i in slots)
         slots = [(pos + (round_number - 1) * quotas[i], i) for pos, i in slots]
     templates = (str(families[i][pos % len(families[i])]) for pos, i in slots)
-    return [q.replace("{year}", str(today.year)).replace("{next_year}", str(today.year + 1)) for q in templates]
+    cohort = str(today.year + (today.month >= 10))
+    return [q.replace("{year}", str(today.year)).replace("{next_year}", str(today.year + 1))
+            .replace("{cohort}", cohort) for q in templates]
 
 
 def budgeted_pages(unseen: list[SearchResult], *, limit: int = 40) -> list[SearchResult]:
@@ -44,6 +47,10 @@ def budgeted_pages(unseen: list[SearchResult], *, limit: int = 40) -> list[Searc
     by_query: dict[str, list[SearchResult]] = {}
     for result in unseen:
         by_query.setdefault(result.query, []).append(result)
+    # Prefer a named programme over its FAQ or application instructions.
+    # Preserve provider rank within each class and round-robin across queries.
+    for group in by_query.values():
+        group.sort(key=lambda hit: not PROGRAMME_RE.search(hit.title))
     hits = (hit for row in zip_longest(*by_query.values()) for hit in row if hit is not None)
     return list(islice(hits, limit))
 

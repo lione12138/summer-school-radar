@@ -1,0 +1,93 @@
+{
+  "sample": "discovery-2026-12.json",
+  "sample_size": 12,
+  "runs": [
+    {
+      "run": "previous",
+      "scan_date": "2026-12-21",
+      "query_count": 24,
+      "resolution_count": null,
+      "results": 96,
+      "hits": {
+        "search": 0,
+        "accepted": 0,
+        "fetched": null,
+        "extracted": null,
+        "audited": null,
+        "published": null
+      },
+      "matches": {
+        "search": [],
+        "accepted": []
+      },
+      "edition_mismatch": []
+    },
+    {
+      "run": "first",
+      "scan_date": "2026-12-23",
+      "query_count": 24,
+      "resolution_count": 8,
+      "results": 149,
+      "hits": {
+        "search": 1,
+        "accepted": 1,
+        "fetched": 1,
+        "extracted": 0,
+        "audited": 0,
+        "published": 0
+      },
+      "matches": {
+        "search": [
+          "vbc-open-2027"
+        ],
+        "accepted": [
+          "vbc-open-2027"
+        ],
+        "fetched": [
+          "vbc-open-2027"
+        ],
+        "extracted": [],
+        "audited": [],
+        "published": []
+      },
+      "edition_mismatch": []
+    },
+    {
+      "run": "second",
+      "scan_date": "2026-12-23",
+      "query_count": 24,
+      "resolution_count": 8,
+      "results": 150,
+      "hits": {
+        "search": 1,
+        "accepted": 1,
+        "fetched": 2,
+        "extracted": 1,
+        "audited": 1,
+        "published": 1
+      },
+      "matches": {
+        "search": [
+          "vbc-open-2027"
+        ],
+        "accepted": [
+          "vbc-open-2027"
+        ],
+        "fetched": [
+          "tallinn-sustainera-2027",
+          "vbc-open-2027"
+        ],
+        "extracted": [
+          "tallinn-sustainera-2027"
+        ],
+        "audited": [
+          "tallinn-sustainera-2027"
+        ],
+        "published": [
+          "tallinn-sustainera-2027"
+        ]
+      },
+      "edition_mismatch": []
+    }
+  ]
+}

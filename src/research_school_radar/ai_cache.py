@@ -47,6 +47,9 @@ class AICache:
 def semantic_cache_key(page: Page, config: dict[str, Any]) -> str:
     payload = {
         "page_url": page.url,
+        "page_title": page.title,
+        "source_name": page.source.name,
+        "signal_version": 2,
         "page_text_hash": content_hash(clean_space(page.text)),
         "embedding_model": str(config["embedding_model"]),
         "query_hash": content_hash(clean_space(str(config["query"]))),

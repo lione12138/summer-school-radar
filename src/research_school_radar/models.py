@@ -173,7 +173,10 @@ class Candidate:
 
     @property
     def financial_summary(self) -> str:
-        from .financial_normalization import registration_only_free
+        from .financial_normalization import includes_lunch_and_excursions, participant_travel_costs, registration_only_free
+        if participant_travel_costs(self):
+            included = " · Lunch and excursions included" if includes_lunch_and_excursions(self) else ""
+            return f"No participation fee{included} · Travel and accommodation at your expense"
         if registration_only_free(self):
             return 'Registration: free · Accommodation, meals and travel support: not stated'
         # Preserve the official currency, tiers and conditions even when an

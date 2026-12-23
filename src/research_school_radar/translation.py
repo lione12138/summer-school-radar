@@ -12,6 +12,7 @@ from .ai_cache import AICache
 from .llm_client import BaseLLMClient, LLMClientConfig, create_llm_client
 from .localization import recommendation_reason_zh
 from .models import Candidate
+from .publication import has_meaningful_title
 from .utils import ROOT, clean_space, content_hash, load_yaml
 
 
@@ -206,6 +207,13 @@ def translate_candidates(
     result = TranslationResult(candidates=[])
     warned_missing_provider = False
     for candidate in candidates:
+        # A landing page or a call for proposals can never be displayed, even
+        # in the archive. Keep the scanner copy for diagnostics without sending
+        # navigation text to translation or consuming a programme request.
+        if not has_meaningful_title(candidate.title):
+            result.candidates.append(replace(candidate, organizer_zh=_organizer_zh(candidate)))
+            result.skipped += 1
+            continue
         source = _translation_source(candidate)
         current = _current_translations(candidate)
         needed = {

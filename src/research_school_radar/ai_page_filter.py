@@ -8,15 +8,10 @@ from urllib.parse import urlsplit
 
 from .models import Candidate
 from .semantic import SemanticChunk
+from .programme_scope import PROGRAMME_RE as _PROGRAMME_RE
 from .utils import clean_space
 
 
-_PROGRAMME_RE = re.compile(
-    r"\bsummer (?:student|research(?: internship)?) program(?:me)?\b|\bsummer training in observation\b|"
-    r"\b(summer|winter|spring|autumn|fall|seasonal|training|field|doctoral|research) school\b|"
-    r"\b(short|advanced) course\b|\b(summer|winter) institute\b",
-    flags=re.IGNORECASE,
-)
 _GENERIC_TITLE_RE = re.compile(
     r"^(home|events?|news(?: & events)?|[\w .&-]+(?:university|institute|centre|center))$|"
     r"\b(summer schools|training schools|course catalogue|calendar of events|scientific calendar|"

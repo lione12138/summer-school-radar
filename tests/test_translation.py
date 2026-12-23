@@ -24,6 +24,15 @@ from research_school_radar.utils import load_yaml
 PROFILE = load_yaml(Path("config/profile.yaml"))
 
 
+def test_non_programme_titles_stay_in_diagnostics_without_translation_requests():
+    candidate = sample_candidate(PROFILE)
+    candidate.title = "Welcome to EARSeL’s Website"
+    client = FakeTranslationClient()
+    result = translate_candidates([candidate], TranslationConfig(enabled=True, cache_enabled=False), client=client)
+    assert result.candidates[0].title == candidate.title
+    assert result.skipped == 1 and not client.calls and not result.warnings
+
+
 def test_malformed_combined_translation_retries_complete_field_objects():
     class SplitClient:
         calls = 0

@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any, Mapping
 
 from .atomic_io import write_text_atomic
+from .discovery_benchmark import DEFAULT_GOLD, evaluate
 from .utils import ROOT
 
 
@@ -83,6 +84,7 @@ def build_audit_report(site_dir: Path, *, previous_json: Path | None = None) -> 
             "generated": manifest.get("generated"),
             "healthy": bool(manifest.get("healthy")),
             "coverage": source_coverage,
+            "stages": _nested_mapping(manifest, "quality", "coverage_stages"),
             "failed_sources": sum(
                 1
                 for item in _as_list(manifest.get("source_health"))
@@ -171,6 +173,20 @@ def build_audit_report(site_dir: Path, *, previous_json: Path | None = None) -> 
         "retention_above_floor": retention_ratio is None or retention_ratio >= 0.35,
         "translation_has_no_warnings": not _as_list(translation.get("warnings")),
     }
+    # Only score the reference set while every sampled application is open.
+    # A missing, old or interrupted capture is not evidence of zero recall.
+    scan_date = manifest.get("generated")
+    discovery = report["discovery"]
+    reference = ROOT / DEFAULT_GOLD
+    if discovery.get("enabled") and scan_date and reference.is_file():
+        gold = _read_object(reference, [], required=False)
+        capture_path = site_dir.parent / "reports" / f"{scan_date}.discovery.json"
+        capture = _read_object(capture_path, [], required=False)
+        if (gold.get("programmes") and gold["as_of"] <= scan_date <= min(p["deadline"] for p in gold["programmes"])
+                and capture.get("generated") == scan_date and "outcomes" in capture
+                and capture.get("query_round") == discovery.get("query_round")
+                and len(capture.get("results", [])) == discovery.get("results")):
+            report["discovery_sample"] = evaluate(gold, capture)
     return report
 
 
@@ -186,6 +202,7 @@ def render_markdown(report: Mapping[str, Any]) -> str:
     source = _mapping(report.get("source_scan"))
     coverage = _mapping(source.get("coverage"))
     discovery = _mapping(report.get("discovery"))
+    provider = str(discovery.get("provider") or "none").title()
     candidates = _mapping(report.get("candidates"))
     semantic = _mapping(report.get("semantic"))
     deepseek = _mapping(report.get("deepseek"))
@@ -203,11 +220,12 @@ def render_markdown(report: Mapping[str, Any]) -> str:
         "| Stage | Metric | Value |",
         "|---|---|---:|",
         f"| Sources | Success | {coverage.get('succeeded', 0)}/{coverage.get('attempted', 0)} |",
-        f"| Serper | Queries | {discovery.get('queries', 0)} |",
-        f"| Serper | Results / unique | {discovery.get('results', 0)} / {discovery.get('unique_results', 0)} |",
-        f"| Serper | Accepted / rejected before fetch | {discovery.get('results_accepted', 0)} / {discovery.get('results_rejected', 0)} |",
-        f"| Serper | Pages fetched | {discovery.get('pages_fetched', 0)} |",
-        f"| Serper | Extracted / qualified | {discovery.get('candidates_extracted', 0)} / {discovery.get('candidates_fully_qualified', 0)} |",
+        f"| {provider} | Search queries | {discovery.get('queries', 0)} |",
+        f"| {provider} | Official resolution queries | {discovery.get('official_resolution_queries', 0)} |",
+        f"| {provider} | Results / unique | {discovery.get('results', 0)} / {discovery.get('unique_results', 0)} |",
+        f"| {provider} | Prefilter passed / rejected | {discovery.get('prefilter_passed', discovery.get('results_accepted', 0))} / {discovery.get('results_rejected', 0)} |",
+        f"| {provider} | Pages fetched | {discovery.get('pages_fetched', 0)} |",
+        f"| {provider} | Extracted / qualified | {discovery.get('candidates_extracted', 0)} / {discovery.get('candidates_fully_qualified', 0)} |",
         f"| Candidates | Scanner / previous | {candidates.get('scanner', 0)} / {candidates.get('previous_scanner', 0)} |",
         f"| Semantic | Pages / chunks | {semantic.get('pages', 0)} / {semantic.get('chunks', 0)} |",
         f"| DeepSeek | Items | {deepseek.get('items', 0)} |",
@@ -223,7 +241,16 @@ def render_markdown(report: Mapping[str, Any]) -> str:
         "",
     ]
     lines.extend(f"- {key}: {'PASS' if value else 'FAIL'}" for key, value in signals.items())
-    lines.extend(["", "## Serper Prefilter Rejections", ""])
+    if source.get("stages"):
+        lines.extend(["", "## Source outcomes", ""])
+        lines.extend(f"- {stage} · {count}" for stage, count in source["stages"].items())
+    sample = report.get("discovery_sample")
+    if sample:
+        lines.extend(["", f"## Sample recall ({sample['as_of']})", "",
+                      "Counts refer to distinct reference editions. Linked pages may add hits after search.", ""])
+        lines.extend(f"- {stage} · {value}/{sample['sample_size']}" for stage, value in sample["hits"].items()
+                     if value is not None)
+    lines.extend(["", f"## {provider} Prefilter Rejections", ""])
     discovery_rejections = {
         key.removeprefix("rejected_"): value
         for key, value in discovery.items()

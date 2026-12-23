@@ -145,12 +145,13 @@ sources:
     keywords: [mathematics, geometric analysis, winter school]
     notes: Recurring graduate research school. General non-member fees and conditional grants must remain separate; hybrid participation is supported.
   - name: ACAN Neuroscience
-    url: https://ans.org.au/acan
+    url: https://www.ans.org.au/acan-applications/
     layer: 1
     region: Australia and New Zealand
     source_type: research_training_provider
     keywords: [neuroscience, experimental techniques, advanced course]
-    notes: Australasian Neuroscience Society's intensive UNSW research course. Preserve GST qualification; institutional sponsorship is not participant financial aid.
+    notes: Official ACAN application status and eligibility. A preliminary programme or mailing list does not establish that applications are open. Do not reuse fees or grants from earlier intakes.
+    notes_zh: Australasian Neuroscience Society 的 ACAN 申请说明。预备日程和邮件订阅不代表已开放申请，费用与资助以当届公告为准。
   - name: ACSPRI
     url: https://www.acspri.org.au/
     layer: 1
@@ -330,7 +331,7 @@ sources:
     keywords: [hydrology, ecology, environmental science, training]
     notes: UK environmental science training listing. Previous /training redirected to a 403 page.
   - name: ICIMOD
-    url: https://www.icimod.org/events/
+    url: https://www.icimod.org/latest/events/
     layer: 1.5
     region: South Asia
     source_type: intergovernmental_research
@@ -512,12 +513,13 @@ sources:
     keywords: [data science, statistics, machine learning, data processing, artificial intelligence]
     notes: Recurring research-oriented Data Science and AI Summer School organised by Bucharest University of Economic Studies and partners.
   - name: CODATA-RDA Data Schools
-    url: https://codata.org/initiatives/data-skills/research-data-science-summer-schools/
+    url: https://www.datascienceschools.org/schools/
     layer: 1
     region: global
     source_type: research_network
     keywords: [research data science, data management, open science, statistics, visualisation]
-    notes: Official CODATA-RDA research data science school series and links to upcoming editions.
+    notes: Official CODATA-RDA school catalogue. Check each edition on its own Indico page. The school and optional advanced workshops may have different attendance requirements.
+    notes_zh: CODATA-RDA 研究数据科学学校官方目录。各届详情以对应的 Indico 页面为准，学校课程和进阶工作坊的参加条件可能不同。
   - name: IEEE RAS Technical Education Programs
     url: https://www.ieee-ras.org/educational-resources-outreach/technical-education-programs/
     layer: 1
@@ -700,7 +702,8 @@ sources:
     region: Africa
     source_type: summer_school
     keywords: [machine learning, AI, summer school]
-    notes: African Master of Machine Intelligence, fully funded programme.
+    notes: AMMI itself is a one-year master's degree, outside the short-course directory. Only separately announced short research training with its own dates and application could qualify.
+    notes_zh: AMMI 本身为一年制硕士学位，不属于短期项目。仅独立公布日期和申请方式的短期科研培训可能符合收录条件。
   - name: IEEE GRSS
     url: https://www.grss-ieee.org/events-calendar/
     layer: 1
@@ -760,20 +763,20 @@ sources:
     keywords: [carbon, climate, greenhouse gas, observation, training]
     notes: Integrated Carbon Observation System events and training.
   - name: ICTP-SAIFR
-    url: https://www.ictp-saifr.org/
+    url: https://www.ictp-saifr.org/2027-activities/
     layer: 2
     region: Latin America
     source_type: research_institute
     keywords: [physics, data science, machine learning, climate, school]
-    notes: South American Institute for Fundamental Research (ICTP partner); runs data science, ML, and climate schools.
+    notes: Official annual school listing in São Paulo. Review the year URL when the next annual calendar is available. Individual school pages govern dates, deadlines and limited travel support.
   - name: Lamont-Doherty
     url: https://lamont.columbia.edu/events
     layer: 1.5
     region: North America
     source_type: research_institute
     keywords: [climate, oceanography, seismology, geoscience, earth observation]
-    notes: Lamont-Doherty Earth Observatory (Columbia University). Blocks datacenter IPs; loads from the residential connection used for Monday/Wednesday/Friday source scans.
-    notes_zh: 哥伦比亚大学拉蒙特-多尔蒂地球观测站。该网站会屏蔽数据中心 IP，但可通过每周一、周三和周五来源扫描使用的住宅网络连接正常加载。
+    notes: Lamont-Doherty Earth Observatory, Columbia University. Automated access may be restricted. Check the latest scan result before interpreting a missing listing.
+    notes_zh: 哥伦比亚大学拉蒙特-多尔蒂地球观测站。网站可能限制自动访问，可查看最近一次扫描结果。
   - name: IPAM
     url: https://www.ipam.ucla.edu/programs/summer-schools/
     layer: 1.5
@@ -1201,12 +1204,13 @@ sources:
     keywords: [computational neuroscience, neural computation, neuroscience, summer school]
     notes: Bernstein Network Computational Neuroscience (Germany); schools and courses in computational neuroscience.
   - name: CIFAR DLRL Summer School
-    url: https://dlrlsummerschool.ca/
+    url: https://dlrl.ca/
     layer: 2
     region: North America
     source_type: summer_school
     keywords: [deep learning, reinforcement learning, machine learning, summer school]
-    notes: CIFAR Deep Learning and Reinforcement Learning (DLRL) Summer School (Canada); funded for selected students.
+    notes: CIFAR Deep Learning and Reinforcement Learning Summer School. Automated access may be restricted. Check eligibility and any financial support for each edition.
+    notes_zh: CIFAR 深度学习与强化学习暑校。网站可能限制自动访问，申请资格与资助条件以当届公告为准。
   - name: IBRO
     url: https://ibro.org/
     layer: 2
@@ -1251,7 +1255,8 @@ sources:
     keywords: [social science methods, political science, causal inference, text analysis, machine learning]
     notes: University of Oxford DPIR's annual advanced social-research methods school for graduate students and researchers.
   - name: Essex Summer School
-    url: https://www.essex.ac.uk/summer-schools/social-science-data-analysis
+    url: https://www.essex.ac.uk/short-courses/social-science-data-analysis
+    tls_trust: system
     evidence_urls:
       application: https://essexsummerschool.com/new-application/
     layer: 2

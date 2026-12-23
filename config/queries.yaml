@@ -1,37 +1,31 @@
-# Cross-disciplinary discovery queries are sent to Serper only when
-# --include-discovery is enabled for a bounded full scan or audit. They
-# search for quality/access signals rather than preferred subjects. Results
-# must pass deterministic pre-fetch gates and remain labelled as discovery
-# sources until an official programme page is fetched and validated.
+# Bounded Serper / Brave queries for the next application cycle. Rotate
+# within families, sharing 24 slots with targeted recovery of empty hosts.
 queries:
   seasonal_research:
-    - '"summer student program" research institute application salary'
-    - '"summer research programme" university application stipend'
-    - '"summer research program" undergraduate research group funded'
-    - '"summer research internship programme" university deadline'
+    - '"summer student programme" {cohort} research institute application'
+    - '"summer research program" {cohort} undergraduate stipend site:edu'
+    - '"summer research programme" {cohort} undergraduate accommodation'
+    - '"summer research internship program" {cohort} university stipend research'
+    - '"summer undergraduate research" {cohort} housing application institute'
+    - '"summer student research program" {cohort} deadline stipend'
   quality:
-    - '"summer school" "applications open" "travel grant" PhD'
-    - '"summer school" scholarship "application deadline" researchers'
-    - '"winter school" "tuition waiver" graduate researchers'
-    - '"fall school" scholarship "applications open"'
-    - '"spring school" bursary "application deadline"'
-    - '"training school" "travel reimbursement" early career researcher'
-    - '"doctoral school" funded "application deadline"'
-    - '"research school" scholarship graduate students'
-    - '"field school" scholarship graduate students'
-    - '"seasonal school" grant PhD postdoc'
-    - '"summer institute" funded early career researchers'
-    - '"winter institute" scholarship graduate students'
-    - '"short course" bursary PhD researchers in person'
-    - '"advanced course" travel grant early career researcher'
+    - '"summer school" {cohort} "applications open" PhD site:eu'
+    - '"summer school" {cohort} "application deadline" doctoral students scholarship'
+    - '"winter school" {cohort} "applications" travel support PhD'
+    - '"spring school" {cohort} university application bursary'
+    - '"training school" {cohort} "travel" early career researcher'
+    - '"doctoral school" {cohort} summer application fee'
+    - '"field school" {cohort} research scholarship graduate students'
+    - '"summer institute" {cohort} funded early career researchers'
+    - '"short course" {cohort} bursary PhD researchers in person'
+    - '"advanced course" {cohort} travel grant early career researcher'
   access:
-    - '"summer school" "no registration fee" researchers'
-    - '"winter school" "free of charge" PhD'
-    - '"training school" accommodation covered travel covered'
-    - '"summer school" "fee waiver" international students research'
+    - '"summer school" {cohort} "no registration fee" researchers'
+    - '"summer school" {cohort} "free of charge" doctoral students'
+    - '"summer school" {cohort} accommodation covered travel grant'
+    - '"summer school" {cohort} "fee waiver" international students research'
+    - '"summer school" {cohort} research application "financial support"'
   collection_leads:
-    # Lead-only searches share the full-scan query budget.
-    # Aggregator pages are never fetched or cited; their titles trigger a
-    # second Serper search for a canonical university/institute page.
-    - 'site:summerschoolsineurope.eu "summer school" {year} research'
-    - 'site:study.eu "summer school" {next_year} university'
+    # Lead titles only. Resolve official pages before collection and audit.
+    - 'site:summerschoolsineurope.eu "summer school" {cohort} research'
+    - 'site:study.eu "summer school" {cohort} university'

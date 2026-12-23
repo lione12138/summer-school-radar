@@ -11,6 +11,7 @@ from .filter import apply_hard_filters
 from .models import Candidate
 from .topic_taxonomy import classify_topics
 from .rank import canonical_url, rank_candidates
+from .urls import safe_external_url
 from .utils import clean_space, sanitize_location
 
 
@@ -186,8 +187,11 @@ def _enrich_candidate(candidate: Candidate, item: dict[str, Any], profile: dict[
         candidate.eligibility = eligibility
         candidate.target_level = _target_level(eligibility)
 
-    application_url = _trusted_text(item, "application_url")
-    if application_url.startswith(("https://", "http://")):
+    application_url = safe_external_url(_trusted_text(item, "application_url"))
+    existing = safe_external_url(candidate.application_link)
+    # A programme landing page is a fallback. Do not replace a specific
+    # application destination already supplied by an adapter or maintainer.
+    if application_url and (not existing or canonical_url(existing) == canonical_url(candidate.source_url)):
         candidate.application_link = application_url
 
     summary = _field_text(extraction, "chinese_summary")
