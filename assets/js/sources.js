@@ -10,7 +10,8 @@
     const query = search.value.trim().toLowerCase();
     for (const {row, text} of rows) {
       const selected = !state.value || row.dataset.sourceState === state.value || row.dataset.outcome === state.value ||
-        (state.value === 'persistent' && row.hasAttribute('data-persistent'));
+        (state.value === 'persistent' && row.hasAttribute('data-persistent')) ||
+        (state.value === 'repeated-empty' && row.hasAttribute('data-repeated-empty'));
       row.hidden = !selected || !text.includes(query);
       if (!row.hidden) count += 1;
     }

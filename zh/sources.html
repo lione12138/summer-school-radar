@@ -70,7 +70,7 @@
 <path d="M3 12h17m-6-6 6 6-6 6"></path>
 </svg><span data-i18n="sources.back">返回项目列表</span></a>
 <h1 data-i18n="sources.title">来源与覆盖范围</h1>
-<p class="source-meta">来源最近扫描：2026-12-21
+<p class="source-meta">来源最近扫描：2026-12-23
 </p>
 </div>
 <div class="source-overview">
@@ -81,31 +81,30 @@
 </span>
 </div>
 <div aria-hidden="true" class="coverage-bar">
-<span class="coverage-records" style="flex-grow: 80"></span>
-<span class="coverage-empty" style="flex-grow: 90"></span>
-<span class="coverage-failed" style="flex-grow: 22"></span>
-<span class="coverage-unknown" style="flex-grow: 1"></span>
+<span class="coverage-records" style="flex-grow: 91"></span>
+<span class="coverage-empty" style="flex-grow: 84"></span>
+<span class="coverage-failed" style="flex-grow: 18"></span>
 </div>
 <dl class="source-key">
 <div>
 <dt><span aria-hidden="true" class="coverage-records"></span>已提取候选
 </dt>
-<dd>80</dd>
+<dd>91</dd>
 </div>
 <div>
 <dt><span aria-hidden="true" class="coverage-empty"></span>未提取到候选
 </dt>
-<dd>90</dd>
+<dd>84</dd>
 </div>
 <div>
 <dt><span aria-hidden="true" class="coverage-failed"></span>抓取失败
 </dt>
-<dd>22</dd>
+<dd>18</dd>
 </div>
 <div>
 <dt><span aria-hidden="true" class="coverage-unknown"></span>尚未测量
 </dt>
-<dd>1</dd>
+<dd>0</dd>
 </div>
 </dl>
 </div>
@@ -135,13 +134,14 @@
 <label for="source-state">扫描结果</label>
 <select id="source-state">
 <option value="">全部来源（200）</option>
-<option value="healthy">抓取成功（170）</option>
-<option value="records">已提取候选（80）</option>
-<option value="empty">未提取到候选（90）</option>
-<option value="failed">抓取失败（22）</option>
-<option value="unknown">尚未测量（1）</option>
-<option value="persistent">连续至少 5 次抓取失败（20）</option>
-<option value="attention">异常或尚未确认（23）</option>
+<option value="healthy">抓取成功（175）</option>
+<option value="records">已提取候选（91）</option>
+<option value="empty">未提取到候选（84）</option>
+<option value="failed">抓取失败（18）</option>
+<option value="unknown">尚未测量（0）</option>
+<option value="repeated-empty">连续至少 3 次无候选（80）</option>
+<option value="persistent">连续至少 5 次抓取失败（16）</option>
+<option value="attention">异常或尚未确认（18）</option>
 <option value="disabled">已停用（7）</option>
 </select>
 </div>
@@ -161,23 +161,22 @@
 <th data-i18n="sources.details" scope="col">覆盖详情</th>
 </tr>
 </thead>
-<tbody><tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tbody><tr class="source-row" data-outcome="records" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.ggi.infn.it/single-school.php?id=571" rel="noopener" target="_blank">GGI Theory Meets Experiment</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
-    0
+    1
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>已抽出候选，实际项目可能更多。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>39</dd>
-<dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
+<dt data-i18n="sources.candidates">扫描记录</dt><dd>1</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1</dd>
 <dt data-i18n="sources.region">地区</dt><dd>欧洲大陆
@@ -190,23 +189,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="records" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.ggi.infn.it/single-school.php?id=572" rel="noopener" target="_blank">GGI Fundamental Interactions</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
-    0
+    1
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>已抽出候选，实际项目可能更多。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>39</dd>
-<dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
+<dt data-i18n="sources.candidates">扫描记录</dt><dd>1</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1</dd>
 <dt data-i18n="sources.region">地区</dt><dd>欧洲大陆
@@ -219,23 +217,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="records" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.ggi.infn.it/single-school.php?id=570" rel="noopener" target="_blank">GGI Statistical Field Theories</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
-    0
+    1
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>已抽出候选，实际项目可能更多。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>39</dd>
-<dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
+<dt data-i18n="sources.candidates">扫描记录</dt><dd>1</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1</dd>
 <dt data-i18n="sources.region">地区</dt><dd>欧洲大陆
@@ -248,23 +245,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="records" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.ggi.infn.it/single-school.php?id=579" rel="noopener" target="_blank">GGI Nuclear and Hadronic Physics</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
-    0
+    1
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>已抽出候选，实际项目可能更多。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>39</dd>
-<dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
+<dt data-i18n="sources.candidates">扫描记录</dt><dd>1</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1</dd>
 <dt data-i18n="sources.region">地区</dt><dd>欧洲大陆
@@ -312,7 +308,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     1
@@ -340,7 +336,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     1
@@ -368,7 +364,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     1
@@ -396,7 +392,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     1
@@ -424,7 +420,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     1
@@ -452,7 +448,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     1
@@ -480,7 +476,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     1
@@ -508,7 +504,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     1
@@ -565,7 +561,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     1
@@ -587,23 +583,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="records" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.unsw.edu.au/business/study-with-us/economics-summer-school" rel="noopener" target="_blank">UNSW Economics Summer School</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
-    0
+    1
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>已抽出候选，实际项目可能更多。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>40</dd>
-<dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
+<dt data-i18n="sources.candidates">扫描记录</dt><dd>1</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1</dd>
 <dt data-i18n="sources.region">地区</dt><dd>Australia and New Zealand
@@ -622,7 +617,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     1
@@ -644,21 +639,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="failed" data-persistent="" data-source-state="attention">
-<th class="source-name" scope="row" translate="no"><a href="https://ans.org.au/acan" rel="noopener" target="_blank">ACAN Neuroscience</a></th>
+<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<th class="source-name" scope="row" translate="no"><a href="https://www.ans.org.au/acan-applications/" rel="noopener" target="_blank">ACAN Neuroscience</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
-<td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>持续故障
+<td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-11-25</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
-<span aria-hidden="true">—</span><span class="sr-only">尚未测量</span>
-</td>
+    0
+  </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
-<dt data-i18n="sources.failures">连续失败</dt><dd>11</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>抓取失败，无法判断。
+<dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>已检查 1 个页面，未提取到候选。
 </dd>
+<dt>连续未提取到候选的次数</dt><dd>1</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1</dd>
@@ -668,7 +664,7 @@
 </dd>
 <dt data-i18n="sources.keywords">关键词</dt><dd>神经科学、experimental techniques、advanced course
 </dd>
-<dt data-i18n="sources.notes">备注（保留原始配置文本）</dt><dd>Australasian Neuroscience Society 在 UNSW 的密集型研究课程。保留 GST 资格条件；机构赞助并非参与者的经济资助。
+<dt data-i18n="sources.notes">备注（保留原始配置文本）</dt><dd>Australasian Neuroscience Society 的 ACAN 申请说明。预备日程和邮件订阅不代表已开放申请，费用与资助以当届公告为准。
 </dd>
 </dl></details></td>
 </tr>
@@ -684,8 +680,8 @@
 <span aria-hidden="true">—</span><span class="sr-only">尚未测量</span>
 </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
-<dt data-i18n="sources.failures">连续失败</dt><dd>10</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>抓取失败，无法判断。
+<dt data-i18n="sources.failures">连续失败</dt><dd>11</dd>
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>官网要求访问验证。
 </dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
@@ -735,7 +731,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     1
@@ -757,22 +753,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://neutrons.ornl.gov/nns" rel="noopener" target="_blank">ORNL National Neutron Scattering School</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>40</dd>
+<dt>连续未提取到候选的次数</dt><dd>41</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1</dd>
@@ -792,7 +788,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     16
@@ -814,22 +810,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="failed" data-persistent="" data-source-state="attention">
+<tr class="source-row" data-outcome="records" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://sisg.biosciences.gatech.edu/courses-2/" rel="noopener" target="_blank">Georgia Tech SISG</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
-<td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>持续故障
+<td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-02</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
-<span aria-hidden="true">—</span><span class="sr-only">尚未测量</span>
-</td>
+    14
+  </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
-<dt data-i18n="sources.failures">连续失败</dt><dd>8</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>抓取失败，无法判断。
+<dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>已抽出候选，实际项目可能更多。
 </dd>
-<dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
+<dt data-i18n="sources.candidates">扫描记录</dt><dd>14</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1</dd>
 <dt data-i18n="sources.region">地区</dt><dd>北美
@@ -848,7 +844,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     11
@@ -876,7 +872,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     3
@@ -898,23 +894,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="records" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.trisep.ca/" rel="noopener" target="_blank">TRISEP</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
-    0
+    1
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>已抽出候选，实际项目可能更多。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>12</dd>
-<dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
+<dt data-i18n="sources.candidates">扫描记录</dt><dd>1</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1</dd>
 <dt data-i18n="sources.region">地区</dt><dd>北美
@@ -927,20 +922,20 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="records" data-source-state="healthy">
+<tr class="source-row" data-outcome="failed" data-source-state="attention">
 <th class="source-name" scope="row" translate="no"><a href="https://perimeterinstitute.ca/training/undergraduate-summer-programs/undergraduate-summer-school" rel="noopener" target="_blank">Perimeter Undergraduate Summer School</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
-<td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
+<td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>降级
 </td>
 <td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
-    1
-  </td>
+<span aria-hidden="true">—</span><span class="sr-only">尚未测量</span>
+</td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
-<dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>已抽出候选，实际项目可能更多。
+<dt data-i18n="sources.failures">连续失败</dt><dd>1</dd>
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>官网暂不可访问。已通过当前申请公告核对缓存中的项目日期。
 </dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>1</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>1</dd>
@@ -961,7 +956,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     4
@@ -983,22 +978,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://iahs.info/" rel="noopener" target="_blank">IAHS</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>2</dd>
+<dt>连续未提取到候选的次数</dt><dd>3</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1</dd>
@@ -1012,22 +1007,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://iah.org/" rel="noopener" target="_blank">IAH</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>抓取时该目录明确显示暂无结果。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
+<dt>连续未提取到候选的次数</dt><dd>43</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1</dd>
@@ -1041,22 +1036,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.earthdata.nasa.gov/data/projects/arset" rel="noopener" target="_blank">NASA ARSET</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
+<dt>连续未提取到候选的次数</dt><dd>43</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1</dd>
@@ -1082,8 +1077,8 @@
 <span aria-hidden="true">—</span><span class="sr-only">尚未测量</span>
 </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
-<dt data-i18n="sources.failures">连续失败</dt><dd>70</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>抓取失败，无法判断。
+<dt data-i18n="sources.failures">连续失败</dt><dd>71</dd>
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>抓取失败（HTTP 403）。
 </dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
@@ -1104,7 +1099,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     1
@@ -1126,22 +1121,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.cost.eu/events/?cat=cost-action-event" rel="noopener" target="_blank">COST Action Events</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>已检查 1 个页面，未提取到候选。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>39</dd>
+<dt>连续未提取到候选的次数</dt><dd>40</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1</dd>
@@ -1161,7 +1156,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     4
@@ -1189,7 +1184,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     25
@@ -1211,22 +1206,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.gfz-potsdam.de/en/events" rel="noopener" target="_blank">GFZ Potsdam</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>25</dd>
+<dt>连续未提取到候选的次数</dt><dd>26</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1.5</dd>
@@ -1240,22 +1235,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.ceh.ac.uk/filtered-training-listing" rel="noopener" target="_blank">UKCEH</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>抓取时该目录明确显示暂无结果。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
+<dt>连续未提取到候选的次数</dt><dd>43</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1.5</dd>
@@ -1269,21 +1264,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="failed" data-persistent="" data-source-state="attention">
-<th class="source-name" scope="row" translate="no"><a href="https://www.icimod.org/events/" rel="noopener" target="_blank">ICIMOD</a></th>
+<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<th class="source-name" scope="row" translate="no"><a href="https://www.icimod.org/latest/events/" rel="noopener" target="_blank">ICIMOD</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
-<td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>持续故障
+<td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-09</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
-<span aria-hidden="true">—</span><span class="sr-only">尚未测量</span>
-</td>
+    0
+  </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
-<dt data-i18n="sources.failures">连续失败</dt><dd>5</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>抓取失败，无法判断。
+<dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
+<dt>连续未提取到候选的次数</dt><dd>1</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1.5</dd>
@@ -1309,8 +1305,8 @@
 <span aria-hidden="true">—</span><span class="sr-only">尚未测量</span>
 </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
-<dt data-i18n="sources.failures">连续失败</dt><dd>39</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>抓取失败，无法判断。
+<dt data-i18n="sources.failures">连续失败</dt><dd>40</dd>
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>抓取失败（HTTP 403）。
 </dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
@@ -1331,7 +1327,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     4
@@ -1359,7 +1355,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     2
@@ -1381,22 +1377,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://asp.ucar.edu/asp-colloquia" rel="noopener" target="_blank">NCAR ASP Colloquia</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
+<dt>连续未提取到候选的次数</dt><dd>43</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1.5</dd>
@@ -1410,22 +1406,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.pik-potsdam.de/en/news/events" rel="noopener" target="_blank">PIK Potsdam Events</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
+<dt>连续未提取到候选的次数</dt><dd>43</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1.5</dd>
@@ -1445,7 +1441,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     1
@@ -1479,8 +1475,8 @@
 <span aria-hidden="true">—</span><span class="sr-only">尚未测量</span>
 </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
-<dt data-i18n="sources.failures">连续失败</dt><dd>39</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>抓取失败，无法判断。
+<dt data-i18n="sources.failures">连续失败</dt><dd>40</dd>
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>抓取失败（HTTP 403）。
 </dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
@@ -1507,8 +1503,8 @@
 <span aria-hidden="true">—</span><span class="sr-only">尚未测量</span>
 </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
-<dt data-i18n="sources.failures">连续失败</dt><dd>45</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>抓取失败，无法判断。
+<dt data-i18n="sources.failures">连续失败</dt><dd>46</dd>
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>抓取失败（HTTP 403）。
 </dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
@@ -1535,8 +1531,8 @@
 <span aria-hidden="true">—</span><span class="sr-only">尚未测量</span>
 </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
-<dt data-i18n="sources.failures">连续失败</dt><dd>18</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>抓取失败，无法判断。
+<dt data-i18n="sources.failures">连续失败</dt><dd>19</dd>
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>抓取失败（HTTP 403）。
 </dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
@@ -1557,7 +1553,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     1
@@ -1579,22 +1575,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.hipeac.net/acaces/" rel="noopener" target="_blank">HiPEAC ACACES</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>27</dd>
+<dt>连续未提取到候选的次数</dt><dd>28</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1</dd>
@@ -1614,7 +1610,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     2
@@ -1642,7 +1638,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     2
@@ -1664,22 +1660,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.maxwell.syr.edu/research/center-for-qualitative-and-multi-method-inquiry/institute-for-qualitative-multi-method-research" rel="noopener" target="_blank">Institute for Qualitative and Multi-Method Research</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>已检查 1 个页面，未提取到候选。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
+<dt>连续未提取到候选的次数</dt><dd>43</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1</dd>
@@ -1706,8 +1702,8 @@
 <span aria-hidden="true">—</span><span class="sr-only">尚未测量</span>
 </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
-<dt data-i18n="sources.failures">连续失败</dt><dd>58</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>抓取失败，无法判断。
+<dt data-i18n="sources.failures">连续失败</dt><dd>59</dd>
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>抓取失败（HTTP 403）。
 </dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
@@ -1728,7 +1724,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     1
@@ -1756,7 +1752,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     1
@@ -1784,7 +1780,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     2
@@ -1812,7 +1808,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     2
@@ -1840,7 +1836,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     2
@@ -1868,7 +1864,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     3
@@ -1878,7 +1874,7 @@
 <dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>已抽出候选，实际项目可能更多。
 </dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>3</dd>
-<dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>3</dd>
+<dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1</dd>
 <dt data-i18n="sources.region">地区</dt><dd>United Kingdom
 </dd>
@@ -1896,7 +1892,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     3
@@ -1918,22 +1914,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://ess.eu/events" rel="noopener" target="_blank">ESS Data and Computing Schools</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
+<dt>连续未提取到候选的次数</dt><dd>43</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1</dd>
@@ -1953,7 +1949,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     1
@@ -1975,22 +1971,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="failed" data-source-state="attention">
-<th class="source-name" scope="row" translate="no"><a href="https://codata.org/initiatives/data-skills/research-data-science-summer-schools/" rel="noopener" target="_blank">CODATA-RDA Data Schools</a></th>
+<tr class="source-row" data-outcome="records" data-source-state="healthy">
+<th class="source-name" scope="row" translate="no"><a href="https://www.datascienceschools.org/schools/" rel="noopener" target="_blank">CODATA-RDA Data Schools</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
-<td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>降级
+<td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-16</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
-<span aria-hidden="true">—</span><span class="sr-only">尚未测量</span>
-</td>
+    1
+  </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
-<dt data-i18n="sources.failures">连续失败</dt><dd>2</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>抓取失败，无法判断。
+<dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>已抽出候选，实际项目可能更多。
 </dd>
-<dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
+<dt data-i18n="sources.candidates">扫描记录</dt><dd>1</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1</dd>
 <dt data-i18n="sources.region">地区</dt><dd>全球
@@ -1999,26 +1995,26 @@
 </dd>
 <dt data-i18n="sources.keywords">关键词</dt><dd>research data science、data management、open science、统计学、visualisation
 </dd>
-<dt data-i18n="sources.notes">备注（保留原始配置文本）</dt><dd>CODATA-RDA 官方研究数据科学学校系列及未来各届链接。
+<dt data-i18n="sources.notes">备注（保留原始配置文本）</dt><dd>CODATA-RDA 研究数据科学学校官方目录。各届详情以对应的 Indico 页面为准，学校课程和进阶工作坊的参加条件可能不同。
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.ieee-ras.org/educational-resources-outreach/technical-education-programs/" rel="noopener" target="_blank">IEEE RAS Technical Education Programs</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>已检查 1 个页面，未提取到候选。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>20</dd>
+<dt>连续未提取到候选的次数</dt><dd>21</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1</dd>
@@ -2038,7 +2034,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     1
@@ -2060,22 +2056,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://eurai.org/essai" rel="noopener" target="_blank">EurAI ESSAI</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>已检查 4 个页面，未提取到候选。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
+<dt>连续未提取到候选的次数</dt><dd>43</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1</dd>
@@ -2089,22 +2085,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.essir.eu/" rel="noopener" target="_blank">ESSIR</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
+<dt>连续未提取到候选的次数</dt><dd>43</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1.5</dd>
@@ -2124,7 +2120,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     1
@@ -2152,7 +2148,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     1
@@ -2180,7 +2176,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     1
@@ -2202,22 +2198,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.unicri.org/index.php/advanced-education-artificial-intelligence-ai-ethics-human-rights-2026" rel="noopener" target="_blank">UNICRI AI Ethics Winter School</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>已检查 4 个页面，未提取到候选。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
+<dt>连续未提取到候选的次数</dt><dd>43</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1.5</dd>
@@ -2231,22 +2227,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="http://mlss.cc/" rel="noopener" target="_blank">MLSS Index</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
+<dt>连续未提取到候选的次数</dt><dd>43</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1</dd>
@@ -2266,7 +2262,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     5
@@ -2288,22 +2284,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.m2lschool.org/" rel="noopener" target="_blank">Mediterranean ML Summer School</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>已检查 1 个页面，未提取到候选。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
+<dt>连续未提取到候选的次数</dt><dd>43</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>2</dd>
@@ -2317,22 +2313,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://probabilistic.ai/" rel="noopener" target="_blank">Nordic ProbAI</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
+<dt>连续未提取到候选的次数</dt><dd>43</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>2</dd>
@@ -2346,22 +2342,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://gpss.cc/" rel="noopener" target="_blank">Gaussian Process Summer School</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
+<dt>连续未提取到候选的次数</dt><dd>43</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>2</dd>
@@ -2381,7 +2377,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     1
@@ -2403,22 +2399,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.iwa-network.org/events/" rel="noopener" target="_blank">IWA</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
+<dt>连续未提取到候选的次数</dt><dd>43</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1</dd>
@@ -2432,22 +2428,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.iahr.org/index/events" rel="noopener" target="_blank">IAHR</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>已检查 1 个页面，未提取到候选。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>22</dd>
+<dt>连续未提取到候选的次数</dt><dd>23</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1</dd>
@@ -2461,22 +2457,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://siwi.org/event" rel="noopener" target="_blank">SIWI</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
+<dt>连续未提取到候选的次数</dt><dd>43</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1.5</dd>
@@ -2490,22 +2486,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.gewex.org/event/" rel="noopener" target="_blank">GEWEX</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>已检查 1 个页面，未提取到候选。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
+<dt>连续未提取到候选的次数</dt><dd>43</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1.5</dd>
@@ -2519,22 +2515,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.ametsoc.org/ams/meetings-events/" rel="noopener" target="_blank">AMS Meetings</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>16</dd>
+<dt>连续未提取到候选的次数</dt><dd>17</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1</dd>
@@ -2548,22 +2544,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.wcrp-climate.org/" rel="noopener" target="_blank">WCRP</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
+<dt>连续未提取到候选的次数</dt><dd>43</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1</dd>
@@ -2577,22 +2573,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://etrp.wmo.int/" rel="noopener" target="_blank">WMO ETRP</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
+<dt>连续未提取到候选的次数</dt><dd>43</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1</dd>
@@ -2606,22 +2602,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.gfdl.noaa.gov/events/" rel="noopener" target="_blank">GFDL Events</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
+<dt>连续未提取到候选的次数</dt><dd>43</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>2</dd>
@@ -2664,22 +2660,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.deep-earth.org/" rel="noopener" target="_blank">CIDER</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>27</dd>
+<dt>连续未提取到候选的次数</dt><dd>28</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>2</dd>
@@ -2693,22 +2689,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.oxfordml.school/" rel="noopener" target="_blank">Oxford ML Summer School</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>已检查 1 个页面，未提取到候选。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
+<dt>连续未提取到候选的次数</dt><dd>43</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>2</dd>
@@ -2734,8 +2730,8 @@
 <span aria-hidden="true">—</span><span class="sr-only">尚未测量</span>
 </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
-<dt data-i18n="sources.failures">连续失败</dt><dd>17</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>抓取失败，无法判断。
+<dt data-i18n="sources.failures">连续失败</dt><dd>18</dd>
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>安全连接失败。
 </dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
@@ -2746,7 +2742,7 @@
 </dd>
 <dt data-i18n="sources.keywords">关键词</dt><dd>机器学习、人工智能、summer school
 </dd>
-<dt data-i18n="sources.notes">备注（保留原始配置文本）</dt><dd>非洲机器智能硕士，全额资助项目。
+<dt data-i18n="sources.notes">备注（保留原始配置文本）</dt><dd>AMMI 本身为一年制硕士学位，不属于短期项目。仅独立公布日期和申请方式的短期科研培训可能符合收录条件。
 </dd>
 </dl></details></td>
 </tr>
@@ -2756,7 +2752,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     4
@@ -2784,7 +2780,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     1
@@ -2812,7 +2808,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     1
@@ -2834,22 +2830,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.earthscope.org/event/" rel="noopener" target="_blank">EarthScope</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>9</dd>
+<dt>连续未提取到候选的次数</dt><dd>10</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1.5</dd>
@@ -2863,22 +2859,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://geodynamics.org/events" rel="noopener" target="_blank">CIG Geodynamics</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>27</dd>
+<dt>连续未提取到候选的次数</dt><dd>28</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>2</dd>
@@ -2892,22 +2888,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://classroom.eumetsat.int/" rel="noopener" target="_blank">EUMETSAT Training</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>已检查 2 个页面，未提取到候选。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
+<dt>连续未提取到候选的次数</dt><dd>43</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1</dd>
@@ -2927,7 +2923,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     1
@@ -2949,24 +2945,23 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
-<th class="source-name" scope="row" translate="no"><a href="https://www.ictp-saifr.org/" rel="noopener" target="_blank">ICTP-SAIFR</a></th>
+<tr class="source-row" data-outcome="records" data-source-state="healthy">
+<th class="source-name" scope="row" translate="no"><a href="https://www.ictp-saifr.org/2027-activities/" rel="noopener" target="_blank">ICTP-SAIFR</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
-    0
+    7
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>已抽出候选，实际项目可能更多。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
-<dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
-<dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
+<dt data-i18n="sources.candidates">扫描记录</dt><dd>7</dd>
+<dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>3</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>2</dd>
 <dt data-i18n="sources.region">地区</dt><dd>拉丁美洲
 </dd>
@@ -2974,7 +2969,7 @@
 </dd>
 <dt data-i18n="sources.keywords">关键词</dt><dd>物理学、数据科学、机器学习、气候、school
 </dd>
-<dt data-i18n="sources.notes">备注（保留原始配置文本）</dt><dd>South American Institute for Fundamental Research（ICTP 合作伙伴）；开设数据科学、机器学习和气候学校。
+<dt data-i18n="sources.notes">备注（保留原始配置文本）</dt><dd>São Paulo 官方年度学校列表。下一学年日历发布后，请核对年份 URL。各学校页面为准，规定日期、截止时间及有限的差旅资助。
 </dd>
 </dl></details></td>
 </tr>
@@ -2990,8 +2985,8 @@
 <span aria-hidden="true">—</span><span class="sr-only">尚未测量</span>
 </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
-<dt data-i18n="sources.failures">连续失败</dt><dd>24</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>抓取失败，无法判断。
+<dt data-i18n="sources.failures">连续失败</dt><dd>25</dd>
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>抓取失败（HTTP 403）。
 </dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
@@ -3002,7 +2997,7 @@
 </dd>
 <dt data-i18n="sources.keywords">关键词</dt><dd>气候、海洋学、地震学、地球科学、地球观测
 </dd>
-<dt data-i18n="sources.notes">备注（保留原始配置文本）</dt><dd>哥伦比亚大学拉蒙特-多尔蒂地球观测站。该网站会屏蔽数据中心 IP，但可通过每周一、周三和周五来源扫描使用的住宅网络连接正常加载。
+<dt data-i18n="sources.notes">备注（保留原始配置文本）</dt><dd>哥伦比亚大学拉蒙特-多尔蒂地球观测站。网站可能限制自动访问，可查看最近一次扫描结果。
 </dd>
 </dl></details></td>
 </tr>
@@ -3012,7 +3007,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     2
@@ -3040,7 +3035,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     1
@@ -3062,22 +3057,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.apecs.is/" rel="noopener" target="_blank">APECS</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>已检查 1 个页面，未提取到候选。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
+<dt>连续未提取到候选的次数</dt><dd>43</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>2</dd>
@@ -3091,22 +3086,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.bsc.es/education/training" rel="noopener" target="_blank">Barcelona Supercomputing Center</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
+<dt>连续未提取到候选的次数</dt><dd>43</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>2</dd>
@@ -3126,7 +3121,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     3
@@ -3183,7 +3178,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     3
@@ -3205,22 +3200,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.una-europa.eu/opportunities/una-europa-summer-schools" rel="noopener" target="_blank">Una Europa Summer Schools</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
+<dt>连续未提取到候选的次数</dt><dd>43</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1.5</dd>
@@ -3234,22 +3229,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.educalliance.eu/calls/educ-summer-schools-2026" rel="noopener" target="_blank">EDUC Summer Schools</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>已检查 1 个页面，未提取到候选。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
+<dt>连续未提取到候选的次数</dt><dd>43</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1.5</dd>
@@ -3292,22 +3287,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://academictraining.cern.ch/" rel="noopener" target="_blank">CERN Academic Training</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>3</dd>
+<dt>连续未提取到候选的次数</dt><dd>4</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1.5</dd>
@@ -3327,17 +3322,17 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
-    3
+    4
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>已抽出候选，实际项目可能更多。
 </dd>
-<dt data-i18n="sources.candidates">扫描记录</dt><dd>3</dd>
-<dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
+<dt data-i18n="sources.candidates">扫描记录</dt><dd>4</dd>
+<dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>1</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1</dd>
 <dt data-i18n="sources.region">地区</dt><dd>欧洲大陆
 </dd>
@@ -3355,7 +3350,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     1
@@ -3383,7 +3378,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     3
@@ -3405,23 +3400,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="records" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://gfd.whoi.edu/gfd-fellowships/" rel="noopener" target="_blank">WHOI GFD Program</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
-    0
+    1
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>已抽出候选，实际项目可能更多。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
-<dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
+<dt data-i18n="sources.candidates">扫描记录</dt><dd>1</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1.5</dd>
 <dt data-i18n="sources.region">地区</dt><dd>北美
@@ -3434,24 +3428,23 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<tr class="source-row" data-outcome="records" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://iaifi.org/phd-summer-school" rel="noopener" target="_blank">IAIFI Summer School</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
-<td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>尚未扫描
+<td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>从未
-</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
-<span aria-hidden="true">—</span><span class="sr-only">尚未测量</span>
-</td>
+    1
+  </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
-<dt data-i18n="sources.failures">连续失败</dt><dd>—</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>此快照未测量
+<dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>已抽出候选，实际项目可能更多。
 </dd>
-<dt data-i18n="sources.candidates">扫描记录</dt><dd>—</dd>
-<dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>—</dd>
+<dt data-i18n="sources.candidates">扫描记录</dt><dd>1</dd>
+<dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>1</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1.5</dd>
 <dt data-i18n="sources.region">地区</dt><dd>北美
 </dd>
@@ -3463,22 +3456,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.nceo.ac.uk/training/" rel="noopener" target="_blank">NCEO</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
+<dt>连续未提取到候选的次数</dt><dd>43</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1.5</dd>
@@ -3492,22 +3485,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://pogo-ocean.org/capacity-development/" rel="noopener" target="_blank">POGO</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>已检查 4 个页面，未提取到候选。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
+<dt>连续未提取到候选的次数</dt><dd>43</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1.5</dd>
@@ -3521,22 +3514,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.cyi.ac.cy/index.php/education/graduate-school/summer-schools.html" rel="noopener" target="_blank">Cyprus Institute</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
+<dt>连续未提取到候选的次数</dt><dd>43</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>2</dd>
@@ -3562,8 +3555,8 @@
 <span aria-hidden="true">—</span><span class="sr-only">尚未测量</span>
 </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
-<dt data-i18n="sources.failures">连续失败</dt><dd>46</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>抓取失败，无法判断。
+<dt data-i18n="sources.failures">连续失败</dt><dd>47</dd>
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>抓取失败（HTTP 403）。
 </dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
@@ -3584,7 +3577,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     2
@@ -3606,22 +3599,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.houches-school-physics.com/" rel="noopener" target="_blank">Les Houches Physics School</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>已检查 1 个页面，未提取到候选。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>19</dd>
+<dt>连续未提取到候选的次数</dt><dd>20</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>2</dd>
@@ -3641,7 +3634,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     1
@@ -3663,22 +3656,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.linguisticsociety.org/content/institute" rel="noopener" target="_blank">LSA Linguistic Institute</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
+<dt>连续未提取到候选的次数</dt><dd>43</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1</dd>
@@ -3698,17 +3691,17 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
-    3
+    2
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>已抽出候选，实际项目可能更多。
 </dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>2</dd>
-<dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>1</dd>
+<dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1.5</dd>
 <dt data-i18n="sources.region">地区</dt><dd>欧洲大陆
 </dd>
@@ -3720,22 +3713,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://eggschool.org/" rel="noopener" target="_blank">EGG School</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
+<dt>连续未提取到候选的次数</dt><dd>43</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>2</dd>
@@ -3755,7 +3748,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     6
@@ -3777,22 +3770,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.gu.se/en/clasp" rel="noopener" target="_blank">CLASP Gothenburg</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
+<dt>连续未提取到候选的次数</dt><dd>43</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>2</dd>
@@ -3812,7 +3805,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     1
@@ -3840,7 +3833,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     2
@@ -3868,7 +3861,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     1
@@ -3896,7 +3889,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     3
@@ -3918,22 +3911,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.mils.ugent.be/" rel="noopener" target="_blank">Methods in Language Sciences</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>19</dd>
+<dt>连续未提取到候选的次数</dt><dd>20</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>2</dd>
@@ -3947,22 +3940,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://ethl.uk/" rel="noopener" target="_blank">Edinburgh Theoretical Historical Linguistics</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
+<dt>连续未提取到候选的次数</dt><dd>43</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>2</dd>
@@ -3976,22 +3969,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://iplab.dmi.unict.it/icvss/" rel="noopener" target="_blank">ICVSS</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>已检查 1 个页面，未提取到候选。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>11</dd>
+<dt>连续未提取到候选的次数</dt><dd>12</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1</dd>
@@ -4011,7 +4004,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     2
@@ -4033,22 +4026,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.heidelberg-laureate-forum.org/" rel="noopener" target="_blank">Heidelberg Laureate Forum</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
+<dt>连续未提取到候选的次数</dt><dd>43</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1.5</dd>
@@ -4068,7 +4061,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     1
@@ -4119,22 +4112,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://cispa.de/en" rel="noopener" target="_blank">CISPA</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>已检查 2 个页面，未提取到候选。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>36</dd>
+<dt>连续未提取到候选的次数</dt><dd>37</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>2</dd>
@@ -4148,22 +4141,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.sba-research.org/" rel="noopener" target="_blank">SBA Research</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
+<dt>连续未提取到候选的次数</dt><dd>43</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>2</dd>
@@ -4183,7 +4176,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     1
@@ -4205,22 +4198,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://deeplearn.irdta.eu/2026/" rel="noopener" target="_blank">DeepLearn</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
+<dt>连续未提取到候选的次数</dt><dd>43</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>2</dd>
@@ -4234,22 +4227,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.eurai.org/activities/ACAI_schools" rel="noopener" target="_blank">EurAI ACAI</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
+<dt>连续未提取到候选的次数</dt><dd>43</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1.5</dd>
@@ -4263,22 +4256,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://fhl.uw.edu/" rel="noopener" target="_blank">Friday Harbor Laboratories</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
+<dt>连续未提取到候选的次数</dt><dd>43</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>2</dd>
@@ -4292,22 +4285,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.solas-int.org/" rel="noopener" target="_blank">SOLAS</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>17</dd>
+<dt>连续未提取到候选的次数</dt><dd>18</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1.5</dd>
@@ -4321,22 +4314,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.cscs.ch/" rel="noopener" target="_blank">CSCS Summer School</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
+<dt>连续未提取到候选的次数</dt><dd>43</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>2</dd>
@@ -4362,8 +4355,8 @@
 <span aria-hidden="true">—</span><span class="sr-only">尚未测量</span>
 </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
-<dt data-i18n="sources.failures">连续失败</dt><dd>56</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>抓取失败，无法判断。
+<dt data-i18n="sources.failures">连续失败</dt><dd>57</dd>
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>抓取失败（HTTP 403）。
 </dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
@@ -4378,22 +4371,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.cesm.ucar.edu/events/tutorials" rel="noopener" target="_blank">CESM Tutorial</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
+<dt>连续未提取到候选的次数</dt><dd>43</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1.5</dd>
@@ -4407,22 +4400,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.geomar.de/en/" rel="noopener" target="_blank">GEOMAR</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
+<dt>连续未提取到候选的次数</dt><dd>43</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1.5</dd>
@@ -4448,8 +4441,8 @@
 <span aria-hidden="true">—</span><span class="sr-only">尚未测量</span>
 </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
-<dt data-i18n="sources.failures">连续失败</dt><dd>2</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>抓取失败，无法判断。
+<dt data-i18n="sources.failures">连续失败</dt><dd>3</dd>
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>抓取失败（HTTP 405）。
 </dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
@@ -4464,22 +4457,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://ori.ox.ac.uk/" rel="noopener" target="_blank">Oxford Robotics Institute</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>38</dd>
+<dt>连续未提取到候选的次数</dt><dd>39</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>2</dd>
@@ -4499,10 +4492,10 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
-    3
+    1
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
@@ -4521,23 +4514,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="records" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.oist.jp/conference/OCNC-2027" rel="noopener" target="_blank">OIST OCNC</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
-    0
+    1
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>已抽出候选，实际项目可能更多。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
-<dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
+<dt data-i18n="sources.candidates">扫描记录</dt><dd>1</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1.5</dd>
 <dt data-i18n="sources.region">地区</dt><dd>东亚
@@ -4562,8 +4554,8 @@
 <span aria-hidden="true">—</span><span class="sr-only">尚未测量</span>
 </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
-<dt data-i18n="sources.failures">连续失败</dt><dd>6</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>抓取失败，无法判断。
+<dt data-i18n="sources.failures">连续失败</dt><dd>7</dd>
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>抓取失败（HTTP 403）。
 </dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
@@ -4578,23 +4570,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="records" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://meetings.cshl.edu/courseshome.aspx" rel="noopener" target="_blank">CSHL Courses</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
-    0
+    8
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>已抽出候选，实际项目可能更多。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
-<dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
+<dt data-i18n="sources.candidates">扫描记录</dt><dd>8</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1.5</dd>
 <dt data-i18n="sources.region">地区</dt><dd>北美
@@ -4607,22 +4598,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://cajal-training.org/" rel="noopener" target="_blank">CAJAL Training</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
+<dt>连续未提取到候选的次数</dt><dd>43</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>2</dd>
@@ -4636,22 +4627,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.bernstein-network.de/en/" rel="noopener" target="_blank">Bernstein Network</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>已检查 3 个页面，未提取到候选。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>27</dd>
+<dt>连续未提取到候选的次数</dt><dd>28</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>2</dd>
@@ -4666,7 +4657,7 @@
 </dl></details></td>
 </tr>
 <tr class="source-row" data-outcome="failed" data-persistent="" data-source-state="attention">
-<th class="source-name" scope="row" translate="no"><a href="https://dlrlsummerschool.ca/" rel="noopener" target="_blank">CIFAR DLRL Summer School</a></th>
+<th class="source-name" scope="row" translate="no"><a href="https://dlrl.ca/" rel="noopener" target="_blank">CIFAR DLRL Summer School</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>持续故障
@@ -4677,8 +4668,8 @@
 <span aria-hidden="true">—</span><span class="sr-only">尚未测量</span>
 </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
-<dt data-i18n="sources.failures">连续失败</dt><dd>28</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>抓取失败，无法判断。
+<dt data-i18n="sources.failures">连续失败</dt><dd>29</dd>
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>抓取失败（HTTP 403）。
 </dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
@@ -4689,26 +4680,26 @@
 </dd>
 <dt data-i18n="sources.keywords">关键词</dt><dd>深度学习、reinforcement learning、机器学习、summer school
 </dd>
-<dt data-i18n="sources.notes">备注（保留原始配置文本）</dt><dd>CIFAR 深度学习与强化学习（DLRL）暑期学校（加拿大）；为入选学生提供资助。
+<dt data-i18n="sources.notes">备注（保留原始配置文本）</dt><dd>CIFAR 深度学习与强化学习暑校。网站可能限制自动访问，申请资格与资助条件以当届公告为准。
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://ibro.org/" rel="noopener" target="_blank">IBRO</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>已检查 1 个页面，未提取到候选。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>2</dd>
+<dt>连续未提取到候选的次数</dt><dd>3</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>2</dd>
@@ -4722,22 +4713,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://ecpr.eu/MethodsSchool" rel="noopener" target="_blank">ECPR Methods School</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>已检查 5 个页面，未提取到候选。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>18</dd>
+<dt>连续未提取到候选的次数</dt><dd>19</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1.5</dd>
@@ -4751,22 +4742,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://new.sicss.io/locations" rel="noopener" target="_blank">SICSS</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>结构化目录未返回候选。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>20</dd>
+<dt>连续未提取到候选的次数</dt><dd>21</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1</dd>
@@ -4780,22 +4771,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.icpsr.umich.edu/web/pages/sumprog/" rel="noopener" target="_blank">ICPSR Summer Program</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
+<dt>连续未提取到候选的次数</dt><dd>43</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1.5</dd>
@@ -4821,8 +4812,8 @@
 <span aria-hidden="true">—</span><span class="sr-only">尚未测量</span>
 </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
-<dt data-i18n="sources.failures">连续失败</dt><dd>31</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>抓取失败，无法判断。
+<dt data-i18n="sources.failures">连续失败</dt><dd>32</dd>
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>抓取失败（HTTP 403）。
 </dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
@@ -4843,7 +4834,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     5
@@ -4865,22 +4856,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="failed" data-persistent="" data-source-state="attention">
-<th class="source-name" scope="row" translate="no"><a href="https://www.essex.ac.uk/summer-schools/social-science-data-analysis" rel="noopener" target="_blank">Essex Summer School</a></th>
+<tr class="source-row" data-outcome="records" data-source-state="healthy">
+<th class="source-name" scope="row" translate="no"><a href="https://www.essex.ac.uk/short-courses/social-science-data-analysis" rel="noopener" target="_blank">Essex Summer School</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
-<td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>持续故障
+<td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-11-09</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
-<span aria-hidden="true">—</span><span class="sr-only">尚未测量</span>
-</td>
+    5
+  </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
-<dt data-i18n="sources.failures">连续失败</dt><dd>19</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>抓取失败，无法判断。
+<dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>已抽出候选，实际项目可能更多。
 </dd>
-<dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
+<dt data-i18n="sources.candidates">扫描记录</dt><dd>3</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>2</dd>
 <dt data-i18n="sources.region">地区</dt><dd>英国
@@ -4893,22 +4884,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://summeruniversity.ceu.edu/" rel="noopener" target="_blank">CEU Summer University</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>27</dd>
+<dt>连续未提取到候选的次数</dt><dd>28</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>2</dd>
@@ -4922,22 +4913,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.eui.eu/" rel="noopener" target="_blank">EUI</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
+<dt>连续未提取到候选的次数</dt><dd>43</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1.5</dd>
@@ -4951,22 +4942,23 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="records" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://dhsi.org/" rel="noopener" target="_blank">DHSI</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
-    1
+    0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>已抽出候选，实际项目可能更多。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>已检查 3 个页面，未提取到候选。
 </dd>
-<dt data-i18n="sources.candidates">扫描记录</dt><dd>1</dd>
+<dt>连续未提取到候选的次数</dt><dd>1</dd>
+<dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>2</dd>
 <dt data-i18n="sources.region">地区</dt><dd>北美
@@ -4991,8 +4983,8 @@
 <span aria-hidden="true">—</span><span class="sr-only">尚未测量</span>
 </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
-<dt data-i18n="sources.failures">连续失败</dt><dd>56</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>抓取失败，无法判断。
+<dt data-i18n="sources.failures">连续失败</dt><dd>57</dd>
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>抓取失败（HTTP 403）。
 </dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
@@ -5007,22 +4999,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://khipu.ai/" rel="noopener" target="_blank">Khipu</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
+<dt>连续未提取到候选的次数</dt><dd>43</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>2</dd>
@@ -5036,22 +5028,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.helmholtz.ai/" rel="noopener" target="_blank">Helmholtz AI</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
+<dt>连续未提取到候选的次数</dt><dd>43</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1.5</dd>
@@ -5065,22 +5057,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://coursesandconferences.wellcomeconnectingscience.org/our-events/" rel="noopener" target="_blank">Wellcome Connecting Science</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
+<dt>连续未提取到候选的次数</dt><dd>43</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1.5</dd>
@@ -5094,22 +5086,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.physalia-courses.org/" rel="noopener" target="_blank">Physalia Courses</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
+<dt>连续未提取到候选的次数</dt><dd>43</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>2</dd>
@@ -5123,22 +5115,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://cism.it/en/activities/courses/" rel="noopener" target="_blank">CISM</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>已检查 5 个页面，未提取到候选。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>11</dd>
+<dt>连续未提取到候选的次数</dt><dd>12</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>2</dd>
@@ -5158,7 +5150,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     1
@@ -5192,8 +5184,8 @@
 <span aria-hidden="true">—</span><span class="sr-only">尚未测量</span>
 </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
-<dt data-i18n="sources.failures">连续失败</dt><dd>44</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>抓取失败，无法判断。
+<dt data-i18n="sources.failures">连续失败</dt><dd>45</dd>
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>抓取失败（HTTP 403）。
 </dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
@@ -5214,7 +5206,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     3
@@ -5236,22 +5228,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.cecam.org/" rel="noopener" target="_blank">CECAM</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>27</dd>
+<dt>连续未提取到候选的次数</dt><dd>28</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1.5</dd>
@@ -5271,7 +5263,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     1
@@ -5293,22 +5285,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://aspenphys.org/" rel="noopener" target="_blank">Aspen Center for Physics</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
+<dt>连续未提取到候选的次数</dt><dd>43</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>2</dd>
@@ -5322,22 +5314,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.kitp.ucsb.edu/activities/upcoming-programs" rel="noopener" target="_blank">KITP</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
+<dt>连续未提取到候选的次数</dt><dd>43</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1.5</dd>
@@ -5357,7 +5349,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     1
@@ -5379,22 +5371,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.cimpa.info/en" rel="noopener" target="_blank">CIMPA</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
+<dt>连续未提取到候选的次数</dt><dd>43</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>2</dd>
@@ -5414,7 +5406,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     1
@@ -5436,22 +5428,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.asser.nl/" rel="noopener" target="_blank">Asser Institute</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
+<dt>连续未提取到候选的次数</dt><dd>43</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>2</dd>
@@ -5465,22 +5457,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.earli.org/" rel="noopener" target="_blank">EARLI</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
+<dt>连续未提取到候选的次数</dt><dd>43</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>2</dd>
@@ -5500,16 +5492,16 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
-    5
+    6
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>已抽出候选，实际项目可能更多。
 </dd>
-<dt data-i18n="sources.candidates">扫描记录</dt><dd>5</dd>
+<dt data-i18n="sources.candidates">扫描记录</dt><dd>6</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>2</dd>
 <dt data-i18n="sources.region">地区</dt><dd>欧洲大陆
@@ -5528,7 +5520,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     1
@@ -5550,22 +5542,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://theberlage.nl/" rel="noopener" target="_blank">The Berlage</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未找到可供提取的项目页。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>42</dd>
+<dt>连续未提取到候选的次数</dt><dd>43</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>2</dd>
@@ -5585,7 +5577,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     1
@@ -5613,7 +5605,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     1
@@ -5641,7 +5633,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     1
@@ -5669,7 +5661,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     1
@@ -5691,22 +5683,23 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="records" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.princetonclimateschool.com/" rel="noopener" target="_blank">Princeton Winter School in Behavioral Science for Climate Action</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
-    1
+    0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>已抽出候选，实际项目可能更多。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>已检查 3 个页面，未提取到候选。
 </dd>
-<dt data-i18n="sources.candidates">扫描记录</dt><dd>1</dd>
+<dt>连续未提取到候选的次数</dt><dd>1</dd>
+<dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>discovery</dd>
 <dt data-i18n="sources.region">地区</dt><dd>北美
@@ -5725,7 +5718,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     6
@@ -5753,7 +5746,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     5
@@ -5775,22 +5768,22 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-source-state="healthy">
+<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://iac.es/en/postgraduate-training/summer-and-winter-schools" rel="noopener" target="_blank">IAC Summer and Winter Schools</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">状态</span><span class="status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     0
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">覆盖详情</summary><dl>
 <dt data-i18n="sources.failures">连续失败</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>未抽出候选，建议到官网查看。
+<dt data-i18n="sources.extraction">抽取覆盖情况</dt><dd>已检查 2 个页面，未提取到候选。
 </dd>
-<dt>连续未提取到候选的次数</dt><dd>10</dd>
+<dt>连续未提取到候选的次数</dt><dd>11</dd>
 <dt data-i18n="sources.candidates">扫描记录</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">开放条目（上次扫描）</dt><dd>0</dd>
 <dt data-i18n="sources.layer">层级</dt><dd>1</dd>
@@ -5810,7 +5803,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     1
@@ -5838,7 +5831,7 @@
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">抓取健康状态</span>抓取成功
 </td>
-<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-21</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">上次成功</span>2026-12-23</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数</span>
     1
@@ -5938,7 +5931,7 @@
 <a data-i18n="foot.star" href="https://github.com/lione12138/summer-school-radar/stargazers">在 GitHub 收藏</a>
 </div>
 </div>
-<div class="legal"><span data-i18n="stat.updated">最近更新</span> <time>2026-12-22</time> · <span data-i18n="foot.legal">Summa 免费开放，源代码托管在 GitHub。</span></div>
+<div class="legal"><span data-i18n="stat.updated">最近更新</span> <time>2026-12-23</time> · <span data-i18n="foot.legal">Summa 免费开放，源代码托管在 GitHub。</span></div>
 </div>
 </footer>
 <!-- Summa | canonical: https://lione12138.github.io/summer-school-radar/ | data CC BY 4.0, attribution and link back required | SSR-CANON-7q3v9x2k8m4w -->

@@ -3,7 +3,7 @@
   "_license_url": "https://creativecommons.org/licenses/by/4.0/",
   "_attribution": "Summa",
   "_canonical": "https://lione12138.github.io/summer-school-radar/",
-  "generated": "2026-12-22",
+  "generated": "2026-12-23",
   "upcoming_calls": [
     {
       "title": "Aalto International Summer Research Programme 2027",
@@ -18,14 +18,14 @@
     },
     {
       "title": "OIST Computational Neuroscience Course (OCNC 2027)",
-      "type": "short course",
+      "type": "research training",
       "application_status": "not_open",
       "application_opens": "2027-01-01",
       "application_deadline": "2027-01-31",
       "duration_days": 18,
       "flexible_research_dates": false,
       "official_url": "https://www.oist.jp/conference/OCNC-2027",
-      "opening_evidence": "January 1 - 31, 2027, link will appear on January 1."
+      "opening_evidence": "January 1 - 31, 2027"
     }
   ],
   "opportunities": [
@@ -116,7 +116,7 @@
       },
       "official_url": "https://www.hzdr.de/db/Cms?pNid=2914",
       "title": "HZDR Summer Student Program 2027",
-      "title_zh": "HZDR 2027年暑期学生项目",
+      "title_zh": "HZDR Summer Student Program 2027",
       "type": "summer_research_programme",
       "organizer": "Helmholtz-Zentrum Dresden-Rossendorf (HZDR)",
       "organizer_zh": "Helmholtz-Zentrum Dresden-Rossendorf (HZDR)",
@@ -162,7 +162,7 @@
       "summary": "Work on a supervised research project for eight weeks between July and September. HZDR researchers guide the project, with additional lectures and laboratory visits.",
       "summary_zh": "在 7 至 9 月间参与为期八周的暑期研究。研究人员为学员安排课题并全程指导，另有专题讲座和实验室参观，方便了解其他研究团队的工作。",
       "eligibility": "The program is open to upper-level students from around the world who are enrolled to study natural sciences, life sciences, medicine, engineering, or related fields.",
-      "eligibility_zh": "该项目面向全球高年级学生，须已注册攻读自然科学、生命科学、医学、工程或相关领域。",
+      "eligibility_zh": "该项目面向全球高年级学生，须为自然科学、生命科学、医学、工程或相关领域的在读学生。",
       "sessions": []
     },
     {
@@ -234,67 +234,73 @@
       "sessions": []
     },
     {
-      "id": "opportunities/microbial-metagenomics-a-360%C2%BA-approach-68d1a847",
-      "edition_id": "edition:33b420bb945f1302",
-      "programme_id": "programme:066592b1426a3e61",
-      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/microbial-metagenomics-a-360º-approach-7d43d554.html",
+      "id": "iaifi-summer-school:2027",
+      "edition_id": "iaifi-summer-school:2027",
+      "programme_id": "iaifi-summer-school",
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/iaifi-summer-school-9fa8119a.html",
       "programme_language_urls": {
-        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/microbial-metagenomics-a-360º-approach-7d43d554.html",
-        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/microbial-metagenomics-a-360º-approach-7d43d554.html",
-        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/microbial-metagenomics-a-360º-approach-7d43d554.html"
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/iaifi-summer-school-9fa8119a.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/iaifi-summer-school-9fa8119a.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/iaifi-summer-school-9fa8119a.html"
       },
-      "url": "https://lione12138.github.io/summer-school-radar/opportunities/microbial-metagenomics-a-360%C2%BA-approach-68d1a847.html",
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/iaifi-summer-school-2027-44e9cfbd.html",
       "language_urls": {
-        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/microbial-metagenomics-a-360%C2%BA-approach-68d1a847.html",
-        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/microbial-metagenomics-a-360%C2%BA-approach-68d1a847.html",
-        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/microbial-metagenomics-a-360%C2%BA-approach-68d1a847.html"
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/iaifi-summer-school-2027-44e9cfbd.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/iaifi-summer-school-2027-44e9cfbd.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/iaifi-summer-school-2027-44e9cfbd.html"
       },
-      "official_url": "https://www.embl.org/about/info/course-and-conference-office/events/met27-01/",
-      "title": "Microbial metagenomics: a 360º approach",
-      "title_zh": "微生物宏基因组学：全方位方法",
-      "type": "practical course",
-      "organizer": "EMBL Practical Courses",
-      "organizer_zh": "EMBL Practical Courses",
-      "location": "Location uncertain",
-      "location_zh": "地点待确认",
+      "official_url": "https://app.smartsheet.com/b/form/01a2424bc24c71c5b55ab1d79fc6fe3c",
+      "title": "IAIFI Summer School",
+      "title_zh": "IAIFI 人工智能与基础物理暑期学校（2027）",
+      "type": "summer school",
+      "organizer": "Institute for Artificial Intelligence and Fundamental Interactions (IAIFI)",
+      "organizer_zh": "Institute for Artificial Intelligence and Fundamental Interactions (IAIFI)",
+      "location": "Boston and Cambridge, Massachusetts, USA",
+      "location_zh": "美国马萨诸塞州波士顿及剑桥",
       "mode": "in-person",
-      "start_date": "2027-04-05",
-      "end_date": "2027-04-12",
-      "duration_days": 8,
+      "start_date": "2027-08-02",
+      "end_date": "2027-08-06",
+      "duration_days": 5,
       "flexible_research_dates": false,
-      "application_deadline": null,
-      "application_status": "closed",
-      "directory_tier": "programme-library",
-      "funding_tier": null,
-      "financial_summary": "Registration-fee scholarship for selected participants · fee otherwise not stated",
-      "fee": "",
-      "fee_eur": null,
+      "application_deadline": "2027-02-08",
+      "application_status": "open",
+      "directory_tier": "funded-or-low-fee",
+      "funding_tier": "funded",
+      "financial_summary": "Fee EUR 0 · Costs of dorm accommodations will be reimbursed by IAIFI, contingent upon attendance. Students for the Summer School are expected to cover the cost of travel.",
+      "fee": "no registration fee",
+      "fee_eur": 0.0,
       "funding_available": true,
       "funding_type": [
-        "travel grant",
-        "fee waiver",
-        "financial support"
+        "accommodation",
+        "meals"
       ],
-      "funding_scope": "registration fee covered",
+      "funding_scope": "Costs of dorm accommodations will be reimbursed by IAIFI, contingent upon attendance. Students for the Summer School are expected to cover the cost of travel.",
       "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
+        "participation_fee": "no registration fee",
+        "fee_eur": 0.0,
+        "fee_status": "stated",
         "support_status": "offered",
-        "support_scope": "registration fee covered",
-        "accommodation": "unknown",
+        "support_scope": "Costs of dorm accommodations will be reimbursed by IAIFI, contingent upon attendance. Students for the Summer School are expected to cover the cost of travel.",
+        "accommodation": "covered",
         "meals": "unknown",
         "travel_support": "unknown",
-        "cost_status": "unknown",
+        "cost_status": "free",
         "fee_options": []
       },
-      "topics": [],
-      "primary_topics": [],
+      "topics": [
+        "artificial intelligence",
+        "physics"
+      ],
+      "primary_topics": [
+        "AI",
+        "artificial intelligence",
+        "physics"
+      ],
       "secondary_topics": [],
-      "summary": "Microbial metagenomics: a 360º approach – Course and Conference Office European Molecular Biology Laboratory Home Directory Search Edit EMBO Practical Course Microbial metagenomics: a 360º approach Overview Speakers Preliminary programme Practical information Sponsors Media kit O",
-      "summary_zh": "微生物宏基因组学：全方位方法——课程与会议办公室 European Molecular Biology Laboratory 主页 目录 搜索 编辑 EMBO Practical Course 微生物宏基因组学：全方位方法 概览 讲者 初步日程 实用信息 赞助商 媒体资料包 O",
-      "eligibility": "PhD students and early post-doctoral researchers who are doing or planning to start research in the field of metagenomics",
-      "eligibility_zh": "正在或计划开始从事宏基因组学领域研究的博士生和早期博士后研究人员",
+      "summary": "The mission of the IAIFI Summer School is to leverage the expertise of IAIFI researchers, affiliates, and partners toward promoting education and workforce development. The Institute for Artificial Intelligence and Fundamental Interactions (IAIFI) is enabling physics discoveries and advancing foundational AI through the development of novel AI approaches that incorporate first principles, best practices, and domain knowledge from fundamental physics. The Summer School will include lectures and events that illustrate interdisciplinary research at the intersection AI and Physics, and encourage global networking. Hands-on code-based tutorials…",
+      "summary_zh": "IAIFI暑期学校的使命是借助IAIFI研究人员、附属机构和合作伙伴的专业知识，推动教育与人才培养。Institute for Artificial Intelligence and Fundamental Interactions (IAIFI)通过开发融合基本原理、最佳实践和基础物理学领域知识的新型AI方法，促进物理学发现并推动基础AI发展。暑期学校将包括讲座和活动，展示AI与物理学交叉领域的跨学科研究，并鼓励全球交流。实践性代码教程……",
+      "eligibility": "PhD students or early career researchers working at the intersection of physics and AI may apply to the summer school",
+      "eligibility_zh": "从事物理学与AI交叉领域研究的博士生或早期职业研究人员可申请该暑期学校",
       "sessions": []
     },
     {
@@ -444,6 +450,70 @@
       "sessions": []
     },
     {
+      "id": "opportunities/spring-school-on-superstring-theory-and-related-topics-c4b17e46",
+      "edition_id": "edition:7b9e693dd982aa85",
+      "programme_id": "programme:559461c698b17b1b",
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/spring-school-on-superstring-theory-and-related-topics-a4fd3507.html",
+      "programme_language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/spring-school-on-superstring-theory-and-related-topics-a4fd3507.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/spring-school-on-superstring-theory-and-related-topics-a4fd3507.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/spring-school-on-superstring-theory-and-related-topics-a4fd3507.html"
+      },
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/spring-school-on-superstring-theory-and-related-topics-c4b17e46.html",
+      "language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/spring-school-on-superstring-theory-and-related-topics-c4b17e46.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/spring-school-on-superstring-theory-and-related-topics-c4b17e46.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/spring-school-on-superstring-theory-and-related-topics-c4b17e46.html"
+      },
+      "official_url": "https://indico.ictp.it/event/11419",
+      "title": "Spring School on Superstring Theory and Related Topics",
+      "title_zh": "超弦理论及相关专题春季学校",
+      "type": "spring school",
+      "organizer": "ICTP in collaboration with INFN",
+      "organizer_zh": "国际理论物理中心（ICTP）与意大利国家核物理研究所（INFN）",
+      "location": "Budinich Lecture Hall, ICTP, Trieste, Italy",
+      "location_zh": "意大利的里雅斯特，ICTP 布迪尼奇报告厅",
+      "mode": "in-person",
+      "start_date": "2027-04-05",
+      "end_date": "2027-04-09",
+      "duration_days": 5,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-02-15",
+      "application_status": "open",
+      "directory_tier": "funded-or-low-fee",
+      "funding_tier": "low-fee",
+      "financial_summary": "Fee EUR 0",
+      "fee": "no registration fee",
+      "fee_eur": 0.0,
+      "funding_available": null,
+      "funding_type": [],
+      "funding_scope": "",
+      "financial_terms": {
+        "participation_fee": "no registration fee",
+        "fee_eur": 0.0,
+        "fee_status": "stated",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "free",
+        "fee_options": []
+      },
+      "topics": [
+        "physics"
+      ],
+      "primary_topics": [
+        "physics"
+      ],
+      "secondary_topics": [],
+      "summary": "The five-day school covers superstring theory and related topics through lectures by specialists in string theory and quantum field theory. Registration is free. The deadline for financial or visa support was 15 December 2026. Only applications without either type of support are due on 15 February 2027.",
+      "summary_zh": "课程为期五天，由弦论与量子场论学者讲授超弦理论及相关专题。免注册费。资助或签证支持申请已于 2026 年 12 月 15 日截止。2027 年 2 月 15 日的截止日期仅适用于无需这两类支持的申请人。",
+      "eligibility": "Theoretical physicists or mathematicians familiar with quantum field theory, general relativity and string theory. Applicants may submit a poster abstract.",
+      "eligibility_zh": "面向具备量子场论、广义相对论与弦论基础的理论物理学者和数学研究者。申请人可提交海报摘要。",
+      "sessions": []
+    },
+    {
       "id": "opportunities/cnds-egu-summer-school-2026-e1686dbc",
       "edition_id": "edition:297a23348808799d",
       "programme_id": "programme:5fa7fffe5505e666",
@@ -461,7 +531,7 @@
       },
       "official_url": "https://www.cnds.se/w/cn/research/cnds-egu-summer-school",
       "title": "CNDS/EGU Summer School 2026",
-      "title_zh": "CNDS/EGU 2026年暑期学校",
+      "title_zh": "CNDS/EGU Summer School 2026",
       "type": "summer school",
       "organizer": "EGU Training Schools",
       "organizer_zh": "EGU Training Schools",
@@ -519,10 +589,10 @@
         "history"
       ],
       "secondary_topics": [],
-      "summary": "CNDS/EGU Summer School - CNDS Svenska Menu CNDS Research CNDS/EGU Summer School About us Research CNDS/EGU Summer School CNDS Forum for Natural Hazards and Disasters Ongoing research projects Completed research projects CNDS Research Framework Research portraits Publications Cont",
-      "summary_zh": "CNDS/EGU暑期学校 - CNDS Svenska 菜单 CNDS研究 CNDS/EGU暑期学校 关于我们 研究 CNDS/EGU暑期学校 CNDS自然灾害与灾难论坛 进行中的研究项目 已完成的研究项目 CNDS研究框架 研究简介 出版物 继续",
+      "summary": "This international one-week course gathers PhD students in Earth-, Engineering- and Social sciences for an introduction to the dynamics and impacts of natural hazards (e.g., floods, droughts, wildfires and earthquakes) as well as disaster risk management and social vulnerability under the umbrella of Disaster Risk Reduction (DRR). Framed by the theme Managing natural hazards in a troubled world , the course underscores the importance of maintaining focus on disaster management amid shifting policy priorities, while also exploring potential synergies across related areas of societal resilience. Through lectures, seminars, and group…",
+      "summary_zh": "这门为期一周的国际课程面向地球科学、工程科学和社会科学领域的博士生，介绍自然灾害（如洪水、干旱、野火和地震）的动态与影响，以及在灾害风险降低（DRR）框架下的灾害风险管理和社会脆弱性。课程以“在动荡世界中管理自然灾害”为主题，强调在政策重点不断变化的情况下仍需持续关注灾害管理，同时探讨相关社会韧性领域之间可能的协同效应。课程通过讲座、研讨会和小组……",
       "eligibility": "PhD students in Earth-, Engineering- and Social sciences for an introduction to the dynamics and impacts of natural hazards (e",
-      "eligibility_zh": "面向地球科学、工程科学和社会科学博士生，介绍自然灾害的动态与影响（e",
+      "eligibility_zh": "面向地球科学、工程科学和社会科学领域的博士生，介绍自然灾害的动态与影响（e",
       "sessions": []
     },
     {
@@ -601,10 +671,10 @@
         "engineering"
       ],
       "secondary_topics": [],
-      "summary": "Home - Winter School 2026 A FLAGSHIP EVENT OF About Timetable Public Lecture Venue Grants Apply About Timetable Public Lecture Venue Grants Apply Develop your mathematical science skills and national networks AMSI Winter School is an annual two-week event designed for postgraduat",
-      "summary_zh": "主页 - Winter School 2026，一项旗舰活动。关于、日程、公开讲座、场地、资助、申请。关于、日程、公开讲座、场地、资助、申请。提升你的数学科学技能并建立全国网络。AMSI Winter School 是一项为期两周的年度活动，面向研究生",
+      "summary": "AMSI Winter School is an annual two-week event designed for postgraduate students, early-career researchers and industry professionals in the mathematical sciences and related disciplines. Explore cutting-edge research and emerging trends alongside national and international experts focusing on the 2026 theme, Geometric Analysis . Hosted by The University of Queensland, from 6-17 July the program includes social events, specialist guest lectures, participants talks and a careers session to promote networking and collaboration.",
+      "summary_zh": "AMSI Winter School 是每年举办、为期两周的活动，面向数学科学及相关学科的研究生、早期职业研究人员和行业专业人士。参与者将与国内外专家一起探索前沿研究和新兴趋势，2026 年的主题为 Geometric Analysis。活动由 The University of Queensland 主办，时间为 7 月 6 日至 17 日，内容包括社交活动、专家特邀讲座、参与者报告和职业发展环节，以促进交流与合作。",
       "eligibility": "early-career researchers (PhD completion in 2023 or later) from South East Asia and the Pacific Islands These grants help offset travel and accommodation costs for in-perso",
-      "eligibility_zh": "来自东南亚和太平洋岛屿的早期职业研究人员（2023年或之后完成博士学位）。这些资助帮助抵消线下参加的差旅和住宿费用",
+      "eligibility_zh": "来自东南亚和太平洋岛屿的早期职业研究人员（2023 年或之后完成博士学业）。这些资助用于帮助抵消线下参与的差旅和住宿费用",
       "sessions": []
     },
     {
@@ -681,6 +751,76 @@
       "sessions": []
     },
     {
+      "id": "opportunities/ictp-saifr-school-on-mathematical-and-computational-modeling-of-the-im-24f7cbdb",
+      "edition_id": "edition:bee8df0cbde27fca",
+      "programme_id": "programme:a374676a2f0eb142",
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/ictp-saifr-school-on-mathematical-and-computational-modeli-a9a35a9a.html",
+      "programme_language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/ictp-saifr-school-on-mathematical-and-computational-modeli-a9a35a9a.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/ictp-saifr-school-on-mathematical-and-computational-modeli-a9a35a9a.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/ictp-saifr-school-on-mathematical-and-computational-modeli-a9a35a9a.html"
+      },
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/ictp-saifr-school-on-mathematical-and-computational-modeling-of-the-im-24f7cbdb.html",
+      "language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/ictp-saifr-school-on-mathematical-and-computational-modeling-of-the-im-24f7cbdb.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/ictp-saifr-school-on-mathematical-and-computational-modeling-of-the-im-24f7cbdb.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/ictp-saifr-school-on-mathematical-and-computational-modeling-of-the-im-24f7cbdb.html"
+      },
+      "official_url": "https://sis.ictp-saifr.org/login?redir=/applications/smcmis2027",
+      "title": "ICTP-SAIFR School on Mathematical and Computational Modeling of the Immune System",
+      "title_zh": "ICTP-SAIFR 免疫系统数学与计算建模学校",
+      "type": "research training",
+      "organizer": "ICTP-SAIFR",
+      "organizer_zh": "ICTP-SAIFR",
+      "location": "São Paulo, Brazil",
+      "location_zh": "巴西圣保罗",
+      "mode": "in-person",
+      "start_date": "2027-04-12",
+      "end_date": "2027-04-17",
+      "duration_days": 6,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-01-12",
+      "application_status": "open",
+      "directory_tier": "competitive-funding",
+      "funding_tier": "competitive",
+      "financial_summary": "Fee EUR 0 · There is no registration fee and limited funds are available for travel and local expenses.",
+      "fee": "no registration fee",
+      "fee_eur": 0.0,
+      "funding_available": true,
+      "funding_type": [
+        "travel support"
+      ],
+      "funding_scope": "There is no registration fee and limited funds are available for travel and local expenses.",
+      "financial_terms": {
+        "participation_fee": "no registration fee",
+        "fee_eur": 0.0,
+        "fee_status": "stated",
+        "support_status": "conditional",
+        "support_scope": "There is no registration fee and limited funds are available for travel and local expenses.",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "free",
+        "fee_options": []
+      },
+      "topics": [
+        "physics",
+        "mathematics",
+        "engineering"
+      ],
+      "primary_topics": [
+        "physics",
+        "mathematics",
+        "engineering"
+      ],
+      "secondary_topics": [],
+      "summary": "The school aims to provide an overview of mathematical and computational methods for understanding immune responses and their roles in health and disease.",
+      "summary_zh": "该学校旨在概述用于理解免疫反应及其在健康与疾病中作用的数学和计算方法。",
+      "eligibility": "The school is intended for final-year undergraduate students, graduate students, and postdoctoral researchers in physics, mathematics, computer science, engineering, biology, immunology, and related fields.",
+      "eligibility_zh": "该学校面向物理学、数学、计算机科学、工程学、生物学、免疫学及相关领域的本科最后一年学生、研究生和博士后研究人员。",
+      "sessions": []
+    },
+    {
       "id": "iiser-pune-camp:2026",
       "edition_id": "iiser-pune-camp:2026",
       "programme_id": "iiser-pune-camp",
@@ -698,7 +838,7 @@
       },
       "official_url": "https://camp.iiserpune.ac.in/",
       "title": "Computational Approaches to Memory and Plasticity (CAMP) 2026",
-      "title_zh": "记忆与可塑性计算方法 (CAMP) 2026",
+      "title_zh": "记忆与可塑性计算方法（CAMP）2026",
       "type": "research training",
       "organizer": "IISER Pune",
       "organizer_zh": "IISER Pune",
@@ -746,10 +886,83 @@
         "history"
       ],
       "secondary_topics": [],
-      "summary": "CAMP | Computational Approaches to Memory and Plasticity CAMP Home Speakers Previous CAMP Schools FAQs Schedule Wiki Contact Us Menu Computational Approaches to Memory and Plasticity We invite Ph.D. students, master’s students, final-year undergraduates, and postdocs worldwide fr",
-      "summary_zh": "CAMP | 记忆与可塑性计算方法 CAMP 主页 讲者 往届 CAMP 学校 常见问题 日程 Wiki 联系我们 菜单 记忆与可塑性计算方法 我们邀请全球的博士生、硕士生、本科毕业年级学生和博士后参加",
+      "summary": "We invite Ph.D. students, master’s students, final-year undergraduates, and postdocs worldwide from all backgrounds to CAMP@Pune. At this intensive 15-day course, students will be trained in theoretical and computational modeling of memory and plasticity in the brain, spanning different scales of space, time, and complexity. This year’s flavor of CAMP will be \"Building a memory\". The course will include lectures, hands-on tutorials, and projects geared towards providing a thorough introduction to the exciting and interdisciplinary field of computational neuroscience. Accommodation and meals will be covered for the participants.",
+      "summary_zh": "我们诚邀全球各背景的博士生、硕士生、本科毕业年级学生和博士后参加 CAMP@Pune。在这门为期15天的强化课程中，学生将接受关于大脑记忆与可塑性的理论与计算建模培训，涵盖不同的空间、时间和复杂度尺度。今年 CAMP 的主题是“构建记忆”。课程包括讲座、实践教程和项目，旨在全面介绍计算神经科学这一令人兴奋的跨学科领域。参与者将获得住宿和餐食。",
       "eligibility": "master’s students, final-year undergraduates, and postdocs worldwide from all backgrounds to CAMP@Pune",
-      "eligibility_zh": "面向全球所有背景的硕士生、本科毕业年级学生和博士后，参加 CAMP@Pune",
+      "eligibility_zh": "全球各背景的硕士生、本科毕业年级学生和博士后，参加 CAMP@Pune",
+      "sessions": []
+    },
+    {
+      "id": "opportunities/claf-ictp-saifr-latin-american-school-on-neutrino-physics-and-astrophy-3c91f58d",
+      "edition_id": "edition:bc9cbe1cc4b71655",
+      "programme_id": "programme:ed9ca87da79cbe6a",
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/claf-ictp-saifr-latin-american-school-on-neutrino-physics--8feaecd6.html",
+      "programme_language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/claf-ictp-saifr-latin-american-school-on-neutrino-physics--8feaecd6.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/claf-ictp-saifr-latin-american-school-on-neutrino-physics--8feaecd6.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/claf-ictp-saifr-latin-american-school-on-neutrino-physics--8feaecd6.html"
+      },
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/claf-ictp-saifr-latin-american-school-on-neutrino-physics-and-astrophy-3c91f58d.html",
+      "language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/claf-ictp-saifr-latin-american-school-on-neutrino-physics-and-astrophy-3c91f58d.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/claf-ictp-saifr-latin-american-school-on-neutrino-physics-and-astrophy-3c91f58d.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/claf-ictp-saifr-latin-american-school-on-neutrino-physics-and-astrophy-3c91f58d.html"
+      },
+      "official_url": "https://sis.ictp-saifr.org/applications/claf-saifr-lasnpa2027",
+      "title": "CLAF/ICTP-SAIFR Latin-American School On Neutrino Physics And Astrophysics",
+      "title_zh": "CLAF/ICTP-SAIFR 拉丁美洲中微子物理与天体物理学校",
+      "type": "research training",
+      "organizer": "CLAF / ICTP-SAIFR",
+      "organizer_zh": "CLAF / ICTP-SAIFR",
+      "location": "São Paulo, Brazil",
+      "location_zh": "巴西圣保罗",
+      "mode": "in-person",
+      "start_date": "2027-05-03",
+      "end_date": "2027-05-14",
+      "duration_days": 12,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-02-02",
+      "application_status": "open",
+      "directory_tier": "competitive-funding",
+      "funding_tier": "competitive",
+      "financial_summary": "Fee EUR 0 · There is no registration fee and limited funds are available for travel and local expenses.",
+      "fee": "no registration fee",
+      "fee_eur": 0.0,
+      "funding_available": true,
+      "funding_type": [
+        "travel support"
+      ],
+      "funding_scope": "There is no registration fee and limited funds are available for travel and local expenses.",
+      "financial_terms": {
+        "participation_fee": "no registration fee",
+        "fee_eur": 0.0,
+        "fee_status": "stated",
+        "support_status": "conditional",
+        "support_scope": "There is no registration fee and limited funds are available for travel and local expenses.",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "free",
+        "fee_options": []
+      },
+      "topics": [
+        "physics",
+        "astrophysics",
+        "cosmology",
+        "particle physics"
+      ],
+      "primary_topics": [
+        "physics",
+        "astrophysics"
+      ],
+      "secondary_topics": [
+        "cosmology",
+        "particle physics"
+      ],
+      "summary": "The study of neutrinos is a dynamic field at the frontier of both theoretical and experimental physics.",
+      "summary_zh": "中微子研究是一个处于理论与实验物理学前沿的活跃领域。",
+      "eligibility": "The school will explore both theoretical and experimental aspects of neutrino research, uniquely bridging Fundamental Particle and Astro-particle Physics, with an emphasis on the Latin American involvement and contributions, to train and engage local postgraduate and final-year undergraduate students, as well as young researchers in the field.",
+      "eligibility_zh": "该校将探讨中微子研究的理论与实验方面，独特地连接基础粒子物理与天体粒子物理，并重点关注拉丁美洲的参与和贡献，以培训和吸引当地研究生、本科毕业年级学生以及该领域的年轻研究人员。",
       "sessions": []
     },
     {
@@ -968,10 +1181,10 @@
         "corpus linguistics"
       ],
       "secondary_topics": [],
-      "summary": "CL Fall School 21st of September – 2nd of October 2026 Organize your events Share: Veranstalter-Login Eigene Events erstellen! Demos ausprobieren CL Fall School 21st of September – 2nd of October 2026 Nürnberg Registration selected Info Location More events Contact de en fr Regis",
-      "summary_zh": "CL Fall School 2026年9月21日至10月2日 组织您的活动 分享： Veranstalter-Login 创建自己的活动！ 试用演示 CL Fall School 2026年9月21日至10月2日 Nürnberg 报名已选定 信息 地点 更多活动 联系 de en fr Regis",
+      "summary": "https://app.mews.com/distributor/33cf34fb-c729-4549-9740-5e47382de673?mewsVoucherCode=UTN2026 Die Computational Linguistics Fall School ist eine zweijährlich stattfindende Veranstaltung für Masterstudierende und Promovierende in der Anfangsphase aus den Geisteswissenschaften und der Informatik. Sie richtet sich an alle, die ihr Wissen in der Computerlinguistik (Computational Linguistics, CL) und der maschinellen Sprachverarbeitung (Natural Language Processing, NLP) vertiefen möchten. Im Mittelpunkt stehen Kurse zu Themen, die in regulären Studiengängen üblicherweise nicht angeboten werden.",
+      "summary_zh": "https://app.mews.com/distributor/33cf34fb-c729-4549-9740-5e47382de673?mewsVoucherCode=UTN2026 Computational Linguistics Fall School 是每两年举办一次的活动，面向人文科学与信息学领域的硕士生和处于博士阶段初期的博士生。它面向所有希望深入学习计算语言学（Computational Linguistics, CL）和自然语言处理（Natural Language Processing, NLP）知识的人。重点是与常规学位课程通常不提供的主题相关的课程。",
       "eligibility": "Masterstudierende und Promovierende in der Anfangsphase aus den Geisteswissenschaften und der Informatik",
-      "eligibility_zh": "人文科学和计算机科学领域的硕士生及处于初期阶段的博士生",
+      "eligibility_zh": "人文科学与信息学领域的硕士生和处于博士阶段初期的博士生",
       "sessions": []
     },
     {
@@ -1063,7 +1276,7 @@
       "organizer": "ANSTO-HZB-AONSA Neutron School",
       "organizer_zh": "ANSTO-HZB-AONSA Neutron School",
       "location": "ANSTO, Lucas Heights, NSW, Australia",
-      "location_zh": "ANSTO，澳大利亚新南威尔士州卢卡斯高地",
+      "location_zh": "ANSTO，澳大利亚新南威尔士州Lucas Heights",
       "mode": "in-person",
       "start_date": "2026-11-16",
       "end_date": "2026-11-20",
@@ -1111,10 +1324,10 @@
         "sustainability",
         "physics"
       ],
-      "summary": "ANSTO-HZB-AONSA Neutron School 2026",
-      "summary_zh": "ANSTO-HZB-AONSA Neutron School 2026",
+      "summary": "The Australian Nuclear Science and Technology Organisation (ANSTO) and the Helmholtz Zentrum Berlin (HZB) together with Asia-Oceania Neutron Scattering Association (AONSA) are pleased to announce the ANSTO-HZB-AONSA Neutron School 2026. This will be held between 16-20 November 2026. This event is a unique combination of two established events, the ANSTO-HZB Training Course and AONSA Neutron School.",
+      "summary_zh": "澳大利亚核科学与技术组织（ANSTO）与Helmholtz Zentrum Berlin（HZB）携手Asia-Oceania Neutron Scattering Association（AONSA）欣然宣布举办ANSTO-HZB-AONSA Neutron School 2026。活动将于2026年11月16日至20日举行。本次活动将两项既有活动——ANSTO-HZB Training Course与AONSA Neutron School——独特地结合在一起。",
       "eligibility": "Masters and PhD students as well as early career researchers from both Australia and internationally, especially welcoming applications from Germany, and the Asia and",
-      "eligibility_zh": "面向澳大利亚及国际的硕士生、博士生以及早期职业研究人员，尤其欢迎来自德国以及亚洲和",
+      "eligibility_zh": "面向澳大利亚及国际的硕士生、博士生和早期职业研究人员，尤其欢迎来自德国以及亚洲和",
       "sessions": []
     },
     {
@@ -1339,6 +1552,72 @@
       "sessions": []
     },
     {
+      "id": "opportunities/all-roads-lead-to-waveforms-gsf-pm-pn-and-all-that-ictp-saifr-school-bdec74b7",
+      "edition_id": "edition:362617236e07d23c",
+      "programme_id": "programme:550b4477b69b0d9f",
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/all-roads-lead-to-waveforms-gsf-pm-pn-and-all-that-ictp-sa-28f366e1.html",
+      "programme_language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/all-roads-lead-to-waveforms-gsf-pm-pn-and-all-that-ictp-sa-28f366e1.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/all-roads-lead-to-waveforms-gsf-pm-pn-and-all-that-ictp-sa-28f366e1.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/all-roads-lead-to-waveforms-gsf-pm-pn-and-all-that-ictp-sa-28f366e1.html"
+      },
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/all-roads-lead-to-waveforms-gsf-pm-pn-and-all-that-ictp-saifr-school-bdec74b7.html",
+      "language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/all-roads-lead-to-waveforms-gsf-pm-pn-and-all-that-ictp-saifr-school-bdec74b7.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/all-roads-lead-to-waveforms-gsf-pm-pn-and-all-that-ictp-saifr-school-bdec74b7.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/all-roads-lead-to-waveforms-gsf-pm-pn-and-all-that-ictp-saifr-school-bdec74b7.html"
+      },
+      "official_url": "https://sis.ictp-saifr.org/applications/sarlw2027",
+      "title": "All roads lead to Waveforms: GSF, PM, PN and all that (ICTP-SAIFR School)",
+      "title_zh": "ICTP-SAIFR 引力波形建模学校（GSF、PM 与 PN 方法）",
+      "type": "research training",
+      "organizer": "ICTP-SAIFR",
+      "organizer_zh": "ICTP-SAIFR",
+      "location": "IFT-UNESP Auditorium, São Paulo, Brazil",
+      "location_zh": "巴西圣保罗，IFT-UNESP 报告厅",
+      "mode": "in-person",
+      "start_date": "2027-06-14",
+      "end_date": "2027-06-18",
+      "duration_days": 5,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-03-16",
+      "application_status": "open",
+      "directory_tier": "competitive-funding",
+      "funding_tier": "competitive",
+      "financial_summary": "Fee EUR 0 · There is no registration fee and limited funds are available for travel and local expenses.",
+      "fee": "no registration fee",
+      "fee_eur": 0.0,
+      "funding_available": true,
+      "funding_type": [
+        "travel support"
+      ],
+      "funding_scope": "There is no registration fee and limited funds are available for travel and local expenses.",
+      "financial_terms": {
+        "participation_fee": "no registration fee",
+        "fee_eur": 0.0,
+        "fee_status": "stated",
+        "support_status": "conditional",
+        "support_scope": "There is no registration fee and limited funds are available for travel and local expenses.",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "free",
+        "fee_options": []
+      },
+      "topics": [
+        "physics",
+        "gravitational waves",
+        "general relativity"
+      ],
+      "primary_topics": [],
+      "secondary_topics": [],
+      "summary": "The five-day school compares self-force, post-Minkowskian and post-Newtonian approaches to the gravitational two-body problem and waveform modelling. The workshop on 21–25 June is a separate event.",
+      "summary_zh": "五天课程比较引力自力、后闵可夫斯基和后牛顿近似三种方法，讨论引力二体问题及引力波形建模。6 月 21 日至 25 日的后续研讨会是独立活动。",
+      "eligibility": "Graduate students and young researchers with background in field theory and general relativity and well motivated to learn about gravitational wave production and modeling are warmly encouraged to apply.",
+      "eligibility_zh": "面向具备场论和广义相对论基础、希望研究引力波产生与建模的研究生和青年研究人员。",
+      "sessions": []
+    },
+    {
       "id": "opportunities/summer-school-ds-food-design-of-sustainable-food-systems-6th-edition-5273c373",
       "edition_id": "edition:736b6cbf96f90a6f",
       "programme_id": "programme:6d05e72313fdb49c",
@@ -1482,6 +1761,72 @@
       "summary_zh": "在意大利布鲁尼科参加五天线下课程，通过讲座、动手训练与海报交流学习多模态模型、具身智能和机器人技术，讨论这些方法在可持续发展研究中的应用。",
       "eligibility": "Priority goes to doctoral and postdoctoral researchers. The school also welcomes ELLIS members and invited participants from academia and industry. Some places are reserved for local doctoral students and CVPL affiliates.",
       "eligibility_zh": "优先录取博士生和博士后，面向 ELLIS 成员及受邀的学术界、产业界参与者。部分名额保留给当地博士生和 CVPL 关联学生。",
+      "sessions": []
+    },
+    {
+      "id": "opportunities/applications-open-sustainera-summer-school-2027-3bb046ac",
+      "edition_id": "edition:cc6827cab27225a4",
+      "programme_id": "programme:a836d6e6341e7451",
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/applications-open-sustainera-summer-school-2fa863d6.html",
+      "programme_language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/applications-open-sustainera-summer-school-2fa863d6.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/applications-open-sustainera-summer-school-2fa863d6.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/applications-open-sustainera-summer-school-2fa863d6.html"
+      },
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/applications-open-sustainera-summer-school-2027-3bb046ac.html",
+      "language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/applications-open-sustainera-summer-school-2027-3bb046ac.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/applications-open-sustainera-summer-school-2027-3bb046ac.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/applications-open-sustainera-summer-school-2027-3bb046ac.html"
+      },
+      "official_url": "https://sustainera.tlu.ee/applications-open-sustainera-summer-school-2027/?utm_source=chatgpt.com",
+      "title": "Applications Open: SustainERA Summer School 2027",
+      "title_zh": "申请开放：SustainERA Summer School 2027",
+      "type": "summer school",
+      "organizer": "Tallinn University",
+      "organizer_zh": "Tallinn University",
+      "location": "Tallinn, Estonia",
+      "location_zh": "爱沙尼亚塔林",
+      "mode": "in-person",
+      "start_date": "2027-06-07",
+      "end_date": "2027-06-11",
+      "duration_days": 5,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-02-01",
+      "application_status": "open",
+      "directory_tier": "funded-or-low-fee",
+      "funding_tier": "low-fee",
+      "financial_summary": "No participation fee · Lunch and excursions included · Travel and accommodation at your expense",
+      "fee": "free of charge",
+      "fee_eur": 0.0,
+      "funding_available": false,
+      "funding_type": [],
+      "funding_scope": "",
+      "financial_terms": {
+        "participation_fee": "free of charge",
+        "fee_eur": 0.0,
+        "fee_status": "stated",
+        "support_status": "not_offered",
+        "support_scope": "",
+        "accommodation": "not_covered",
+        "meals": "lunch_included",
+        "travel_support": "not_covered",
+        "cost_status": "free",
+        "fee_options": []
+      },
+      "topics": [
+        "climate",
+        "sustainability"
+      ],
+      "primary_topics": [
+        "climate",
+        "sustainability"
+      ],
+      "secondary_topics": [],
+      "summary": "Organised by Tallinn University within the framework of the EU-funded project ERA Chair in Sustainable Futures (SustainERA), with further support from The Baltic University Programme (BUP) , the SustainERA Summer School 2027 will take place on 7–11 June 2027 in Tallinn, Estonia. We invite PhD students from all disciplines who are affiliated with BUP participating universities and whose research relates to sustainability and the ecosocial transition to apply.",
+      "summary_zh": "SustainERA Summer School 2027由Tallinn University在欧盟资助的ERA Chair in Sustainable Futures（SustainERA）项目框架下组织，并获The Baltic University Programme（BUP）进一步支持，将于2027年6月7日至11日在爱沙尼亚塔林举行。我们邀请所有学科、隶属于BUP参与大学且研究涉及可持续性与生态社会转型的博士生申请。",
+      "eligibility": "PhD students from all disciplines who are affiliated with BUP participating universities and whose research relates to sustainability and the ecosocial transition",
+      "eligibility_zh": "所有学科、隶属于BUP参与大学且研究涉及可持续性与生态社会转型的博士生",
       "sessions": []
     },
     {
@@ -1985,10 +2330,10 @@
         "AI",
         "design"
       ],
-      "summary": "Deep Learning for Science School July 20-24, 2026 Berkeley, CA Hosted by Computing Sciences at Berkeley Lab, the 2026 Deep Learning for Science (DL4SCI) Summer School is a five-day intensive program bringing together researchers and engineers to explore the latest advances in dee",
-      "summary_zh": "科学深度学习学校将于2026年7月20日至24日在加利福尼亚州伯克利举行。2026年科学深度学习（DL4SCI）暑期学校由Berkeley Lab计算科学部主办，是一个为期五天的强化项目，汇聚研究人员和工程师，共同探索深度学习的最新进展",
+      "summary": "Hosted by Computing Sciences at Berkeley Lab, the 2026 Deep Learning for Science (DL4SCI) Summer School is a five-day intensive program bringing together researchers and engineers to explore the latest advances in deep learning and generative AI (GenAI), with a special emphasis this year on foundation models, reasoning, and agentic AI for scientific discovery.",
+      "summary_zh": "2026年科学深度学习（DL4SCI）暑期学校由Berkeley Lab计算科学部主办，是一项为期五天的强化项目，汇聚研究人员和工程师，探讨深度学习与生成式人工智能（GenAI）的最新进展，今年特别侧重面向科学发现的基础模型、推理和智能体AI。",
       "eligibility": "Designed for advanced graduate students, postdoctoral researchers, academics, domain scientists, and engineers. Ideal participants have a strong interest in applying deep learning to scientific problems on high-performance computing (HPC) systems. Applicants selected based on merit.",
-      "eligibility_zh": "面向高年级研究生、博士后研究人员、学者、领域科学家和工程师。理想参与者对在高性能计算（HPC）系统上将深度学习应用于科学问题有浓厚兴趣。申请人依据择优原则选拔。",
+      "eligibility_zh": "面向高年级研究生、博士后研究人员、学者、领域科学家和工程师。理想参与者对在高性能计算（HPC）系统上应用深度学习解决科学问题有浓厚兴趣。申请者择优录取。",
       "sessions": []
     },
     {
@@ -2684,12 +3029,12 @@
       },
       "official_url": "https://cd3.ipmu.jp/a3n_Aug2026/",
       "title": "AstroAI Asian Network Summer School 2026",
-      "title_zh": "AstroAI Asian Network 2026年暑期学校",
+      "title_zh": "AstroAI 亚洲网络 2026 年暑期学校",
       "type": "summer school",
-      "organizer": "Center for Data-Driven Discovery",
-      "organizer_zh": "Center for Data-Driven Discovery",
-      "location": "LeCosPA Auditorium, NTU (Chee-Chun Leung Cosmology Hall, No. 1, Sec. 4, Roosevelt Rd. Taipei 10617, Taiwan, map )",
-      "location_zh": "LeCosPA 报告厅，NTU（Chee-Chun Leung 宇宙学馆，台北市罗斯福路四段1号，邮编10617，台湾，地图）",
+      "organizer": "LeCosPA (NTU) and ASIAA",
+      "organizer_zh": "台湾大学 LeCosPA 与中央研究院天文及天文物理研究所（ASIAA）",
+      "location": "LeCosPA Auditorium, National Taiwan University, Taipei",
+      "location_zh": "台北，台湾大学 LeCosPA 报告厅",
       "mode": "in-person",
       "start_date": "2026-08-24",
       "end_date": "2026-08-28",
@@ -2735,10 +3080,10 @@
         "cosmology"
       ],
       "secondary_topics": [],
-      "summary": "AstroAI Asian Network Summer School 2026",
-      "summary_zh": "AstroAI Asian Network 2026年暑期学校",
-      "eligibility": "early-career researchers and includes theoretical lectures, hands-on exercises, and collaborative projects",
-      "eligibility_zh": "早期职业研究人员，包含理论讲座、动手练习和协作项目",
+      "summary": "The third AstroAI Asian Network summer school brings students and researchers together in Taipei to apply machine learning to astrophysics. The five days combine lectures, practical exercises and collaborative projects with group presentations.",
+      "summary_zh": "第三届 AstroAI 亚洲网络暑期学校在台北举办，围绕机器学习在天体物理研究中的应用展开。五天课程包括理论讲座、实操练习和小组合作，学员在最后一天汇报项目成果。",
+      "eligibility": "Students and early-career researchers. Limited financial support prioritizes junior researchers at Asian institutions.",
+      "eligibility_zh": "面向学生和职业早期研究人员。资助名额有限，优先考虑在亚洲机构工作的青年研究人员。",
       "sessions": []
     },
     {
@@ -2904,8 +3249,8 @@
         "dynamical systems",
         "engineering"
       ],
-      "summary": "Winter School on Biological Physics ORGANIZERS Vijay Balasubramaniam (University of Pennsylvania, Philadelphia, USA) , Sanjay Jain (University of Delhi and Santa Fe Institute) , Vijaykumar Krishnamurthy (ICTS-TIFR, Bengaluru, India) and Mukund Thattai (NCBS, Bengaluru, India) DAT",
-      "summary_zh": "生物物理冬季学校 组织者：Vijay Balasubramaniam（University of Pennsylvania, Philadelphia, USA）、Sanjay Jain（University of Delhi and Santa Fe Institute）、Vijaykumar Krishnamurthy（ICTS-TIFR, Bengaluru, India）和 Mukund Thattai（NCBS, Bengaluru, India） DAT",
+      "summary": "Biological physics is poised to make significant advances in the coming decades. As experiments on living systems become ever more quantitative and reproducible, it is imperative to develop models and theoretical frameworks to explain the massive amounts of data. The first decadal survey on biological physics conducted by the National Academies of the USA summarises that “Biological physics, or the physics of living systems, has emerged fully as a field of physics, alongside more traditional fields of astrophysics and cosmology, atomic, molecular and optical physics, condensed matter physics, nuclear physics, particle physics, and plasma…",
+      "summary_zh": "生物物理学有望在未来几十年取得重大进展。随着对生命系统的实验日益定量化和可重复，建立模型和理论框架来解释海量数据变得至关重要。美国国家科学院开展的首次生物物理学十年调查总结道：“生物物理学，即生命系统的物理学，已完全成为物理学的一个领域，与天体物理学和宇宙学、原子、分子和光学物理学、凝聚态物理学、核物理学、粒子物理学和等离子体物理学等更传统的领域并列……",
       "eligibility": "criteria: This winter School invites PhD students and postdoctoral researchers",
       "eligibility_zh": "条件：本次冬季学校面向博士生和博士后研究人员",
       "sessions": []
@@ -2928,7 +3273,7 @@
       },
       "official_url": "https://events.ecmwf.int/event/578/",
       "title": "Training course: Data assimilation & Machine Learning",
-      "title_zh": "培训课程：数据同化与机器学习",
+      "title_zh": "培训课程：资料同化与机器学习",
       "type": "training course",
       "organizer": "ECMWF Events (Indico)",
       "organizer_zh": "ECMWF Events (Indico)",
@@ -2973,8 +3318,8 @@
         "satellite",
         "AI"
       ],
-      "summary": "Training course: Data assimilation & Machine Learning (11-January 15, 2027): Overview · ECMWF Events (Indico) Help Log In Search Home About Forecasts Computing Research Learning Publications Training Workshops Seminars Training course: Data assimilation & Machine Learning Overvie",
-      "summary_zh": "培训课程：数据同化与机器学习（2027年1月11日至15日）：概览 · ECMWF Events (Indico) 帮助 登录 搜索 首页 关于 预报 计算 研究 学习 出版物 培训 研讨会 讲座 培训课程：数据同化与机器学习 概览",
+      "summary": "This 5-day training course focuses on describing Data Assimilation (DA) methods and general aspects of assimilating observations. Aspects of the practical implementation of the assimilation techniques for real-size numerical weather prediction (NWP) systems will also be described. A new focus of the course is describing how Machine Learning techniques are being incorporated in the traditional DA workflow, and discuss what advantages they can bring in terms of both performance and efficiency. As well as lectures, there will be discussion and hands-on sessions. Main topics The fundamental data assimilation concepts Optimal Interpolation,…",
+      "summary_zh": "为期5天的培训课程，重点介绍资料同化（DA）方法及同化观测的一般方面，还将介绍同化技术在实际规模数值天气预报（NWP）系统中的实际应用。课程的新重点是介绍机器学习技术如何融入传统资料同化工作流程，并讨论其在性能和效率方面可带来的优势。除讲座外，还将安排讨论和实操环节。主要主题：资料同化的基本概念、最优插值……",
       "eligibility": "",
       "eligibility_zh": "",
       "sessions": []
@@ -3002,7 +3347,7 @@
       "organizer": "ECMWF Events (Indico)",
       "organizer_zh": "ECMWF Events (Indico)",
       "location": "ECMWF, Reading",
-      "location_zh": "ECMWF，Reading",
+      "location_zh": "ECMWF, Reading",
       "mode": "in-person",
       "start_date": "2027-01-25",
       "end_date": "2027-01-28",
@@ -3039,8 +3384,8 @@
         "physics"
       ],
       "secondary_topics": [],
-      "summary": "Training course: Use and interpretation of ECMWF products (25-January 28, 2027): Overview · ECMWF Events (Indico) Help Log In Search Home About Forecasts Computing Research Learning Publications Training Workshops Seminars Training course: Use and interpretation of ECMWF products",
-      "summary_zh": "培训课程：ECMWF产品的使用与解读（2027年1月25日至28日）：概览 · ECMWF Events (Indico) 帮助 登录 搜索 首页 关于 预报 计算 研究 学习 出版物 培训 研讨会 讲座 培训课程：ECMWF产品的使用与解读",
+      "summary": "This 4-day course aims to enhance participants’ ability to examine, assess, and utilise ECMWF forecast products and to provide advanced training on the operational aspects of the ECMWF forecasting system. The training is designed primarily for operational forecasting staff and those who are (or will be) using ECMWF forecast products directly in their role. Main topics The programme combines lectures covering key components of the ECMWF forecasting system and forecast products with interactive, hands-on sessions. Working in small groups alongside expert trainers, participants will analyse forecast case studies to assess forecast performance…",
+      "summary_zh": "本课程为期4天，旨在提升学员检查、评估和利用ECMWF预报产品的能力，并就ECMWF预报系统的业务运行方面提供高级培训。培训主要面向业务预报人员，以及在其岗位中直接使用（或将要使用）ECMWF预报产品的人员。主要主题：课程将涵盖ECMWF预报系统关键组成部分和预报产品的讲座与互动实践环节相结合。学员将分成小组，与专家培训师一起分析预报案例研究，以评估预报表现……",
       "eligibility": "",
       "eligibility_zh": "",
       "sessions": []
@@ -3248,73 +3593,6 @@
       "summary_zh": "本届围绕环境流动中的流体与颗粒相互作用及输运展开。学员在首周讲座后选择课题，在导师指导下进行实验、数值模拟或数学建模，最后汇报成果并提交研究报告。",
       "eligibility": "Graduate students worldwide studying rotating, stratified fluids. Fellows must attend all eight weeks at 40 hours per week.",
       "eligibility_zh": "面向全球对旋转分层流体非线性动力学感兴趣的研究生。入选者须参加全部八周研究，每周投入 40 小时。",
-      "sessions": []
-    },
-    {
-      "id": "opportunities/iaifi-summer-school-2027-d1c81cdd",
-      "edition_id": "edition:55dc721962d38bf5",
-      "programme_id": "iaifi-summer-school",
-      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/iaifi-summer-school-9fa8119a.html",
-      "programme_language_urls": {
-        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/iaifi-summer-school-9fa8119a.html",
-        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/iaifi-summer-school-9fa8119a.html",
-        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/iaifi-summer-school-9fa8119a.html"
-      },
-      "url": "https://lione12138.github.io/summer-school-radar/opportunities/iaifi-summer-school-2027-d1c81cdd.html",
-      "language_urls": {
-        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/iaifi-summer-school-2027-d1c81cdd.html",
-        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/iaifi-summer-school-2027-d1c81cdd.html",
-        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/iaifi-summer-school-2027-d1c81cdd.html"
-      },
-      "official_url": "https://app.smartsheet.com/b/form/01a2424bc24c71c5b55ab1d79fc6fe3c",
-      "title": "IAIFI Summer School 2027",
-      "title_zh": "IAIFI 人工智能与基础物理暑期学校（2027）",
-      "type": "summer school",
-      "organizer": "Institute for Artificial Intelligence and Fundamental Interactions (IAIFI)",
-      "organizer_zh": "",
-      "location": "Boston and Cambridge, Massachusetts, USA",
-      "location_zh": "美国马萨诸塞州波士顿及剑桥",
-      "mode": "in-person",
-      "start_date": "2027-08-02",
-      "end_date": "2027-08-06",
-      "duration_days": 5,
-      "flexible_research_dates": false,
-      "application_deadline": "2027-02-08",
-      "application_status": "open",
-      "directory_tier": "funded-or-low-fee",
-      "funding_tier": "funded",
-      "financial_summary": "Fee EUR 0 · Daily lunch and at least one dinner are provided. Dorm costs are reimbursed after attendance. Travel is at the student's expense.",
-      "fee": "Free registration",
-      "fee_eur": 0,
-      "funding_available": true,
-      "funding_type": [
-        "accommodation",
-        "meals"
-      ],
-      "funding_scope": "Daily lunch and at least one dinner are provided. Dorm costs are reimbursed after attendance. Travel is at the student's expense.",
-      "financial_terms": {
-        "participation_fee": "Free registration",
-        "fee_eur": 0,
-        "fee_status": "stated",
-        "support_status": "offered",
-        "support_scope": "Daily lunch and at least one dinner are provided. Dorm costs are reimbursed after attendance. Travel is at the student's expense.",
-        "accommodation": "covered",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "free",
-        "fee_options": []
-      },
-      "topics": [
-        "artificial intelligence",
-        "physics",
-        "machine learning"
-      ],
-      "primary_topics": [],
-      "secondary_topics": [],
-      "summary": "Participants connect physics principles with AI methods through lectures, programming tutorials and a team hackathon. The subsequent IAIFI workshop is a separate event.",
-      "summary_zh": "课程从物理原理出发介绍人工智能研究方法，配合编程实践和团队编程挑战。随后举办的 IAIFI 研讨会为独立活动，需另行安排。",
-      "eligibility": "PhD students and early-career researchers whose work connects physics and AI.",
-      "eligibility_zh": "面向从事物理学与人工智能交叉研究的博士生和早期职业研究人员。",
       "sessions": []
     },
     {
