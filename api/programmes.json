@@ -105,11 +105,6 @@
         "gravitational waves",
         "general relativity"
       ],
-      "primary_topics": [
-        "physics",
-        "gravitational waves",
-        "general relativity"
-      ],
       "editions": [
         {
           "id": "edition:362617236e07d23c",
@@ -178,7 +173,12 @@
         "summary": "The five-day school compares self-force, post-Minkowskian and post-Newtonian approaches to the gravitational two-body problem and waveform modelling. The workshop on 21–25 June is a separate event.",
         "summary_zh": "五天课程比较引力自力、后闵可夫斯基和后牛顿近似三种方法，讨论引力二体问题及引力波形建模。6 月 21 日至 25 日的后续研讨会是独立活动。",
         "sessions": []
-      }
+      },
+      "primary_topics": [
+        "physics",
+        "gravitational waves",
+        "general relativity"
+      ]
     },
     {
       "id": "programme:a836d6e6341e7451",
@@ -190,10 +190,6 @@
       "summary": "Organised by Tallinn University within the framework of the EU-funded project ERA Chair in Sustainable Futures (SustainERA), with further support from The Baltic University Programme (BUP) , the SustainERA Summer School 2027 will take place on 7–11 June 2027 in Tallinn, Estonia. We invite PhD students from all disciplines who are affiliated with BUP participating universities and whose research relates to sustainability and the ecosocial transition to apply.",
       "summary_zh": "SustainERA Summer School 2027由Tallinn University在欧盟资助的ERA Chair in Sustainable Futures（SustainERA）项目框架下组织，并获The Baltic University Programme（BUP）进一步支持，将于2027年6月7日至11日在爱沙尼亚塔林举行。我们邀请所有学科、隶属于BUP参与大学且研究涉及可持续性与生态社会转型的博士生申请。",
       "topics": [
-        "climate",
-        "sustainability"
-      ],
-      "primary_topics": [
         "climate",
         "sustainability"
       ],
@@ -261,7 +257,11 @@
         "summary": "Organised by Tallinn University within the framework of the EU-funded project ERA Chair in Sustainable Futures (SustainERA), with further support from The Baltic University Programme (BUP) , the SustainERA Summer School 2027 will take place on 7–11 June 2027 in Tallinn, Estonia. We invite PhD students from all disciplines who are affiliated with BUP participating universities and whose research relates to sustainability and the ecosocial transition to apply.",
         "summary_zh": "SustainERA Summer School 2027由Tallinn University在欧盟资助的ERA Chair in Sustainable Futures（SustainERA）项目框架下组织，并获The Baltic University Programme（BUP）进一步支持，将于2027年6月7日至11日在爱沙尼亚塔林举行。我们邀请所有学科、隶属于BUP参与大学且研究涉及可持续性与生态社会转型的博士生申请。",
         "sessions": []
-      }
+      },
+      "primary_topics": [
+        "climate",
+        "sustainability"
+      ]
     },
     {
       "id": "programme:ed9ca87da79cbe6a",
@@ -277,10 +277,6 @@
         "astrophysics",
         "cosmology",
         "particle physics"
-      ],
-      "primary_topics": [
-        "physics",
-        "astrophysics"
       ],
       "editions": [
         {
@@ -356,7 +352,11 @@
         "summary": "The study of neutrinos is a dynamic field at the frontier of both theoretical and experimental physics.",
         "summary_zh": "中微子研究是一个处于理论与实验物理学前沿的活跃领域。",
         "sessions": []
-      }
+      },
+      "primary_topics": [
+        "physics",
+        "astrophysics"
+      ]
     },
     {
       "id": "programme:59f0e91b39117381",
@@ -740,11 +740,6 @@
         "mathematics",
         "engineering"
       ],
-      "primary_topics": [
-        "physics",
-        "mathematics",
-        "engineering"
-      ],
       "editions": [
         {
           "id": "edition:bee8df0cbde27fca",
@@ -813,7 +808,12 @@
         "summary": "The school aims to provide an overview of mathematical and computational methods for understanding immune responses and their roles in health and disease.",
         "summary_zh": "该学校旨在概述用于理解免疫反应及其在健康与疾病中作用的数学和计算方法。",
         "sessions": []
-      }
+      },
+      "primary_topics": [
+        "physics",
+        "mathematics",
+        "engineering"
+      ]
     },
     {
       "id": "programme:74280eccf50ca905",
@@ -1094,9 +1094,6 @@
       "topics": [
         "physics"
       ],
-      "primary_topics": [
-        "physics"
-      ],
       "editions": [
         {
           "id": "edition:7b9e693dd982aa85",
@@ -1157,7 +1154,10 @@
         "summary": "The five-day school covers superstring theory and related topics through lectures by specialists in string theory and quantum field theory. Registration is free. The deadline for financial or visa support was 15 December 2026. Only applications without either type of support are due on 15 February 2027.",
         "summary_zh": "课程为期五天，由弦论与量子场论学者讲授超弦理论及相关专题。免注册费。资助或签证支持申请已于 2026 年 12 月 15 日截止。2027 年 2 月 15 日的截止日期仅适用于无需这两类支持的申请人。",
         "sessions": []
-      }
+      },
+      "primary_topics": [
+        "physics"
+      ]
     },
     {
       "id": "programme:a9319e675af3dddc",
