@@ -1178,13 +1178,25 @@ supply cached content. It counts as a failed attempt, preserves `last_success`
 and increments `consecutive_failures`. The HTTP counter `stale_fallbacks` counts
 requests, including detail pages. It cannot be subtracted from a source count.
 
-Discovery shares 24 queries across application-cycle families and empty-source
-recovery. It resolves up to eight lead titles, selects at most 40 search pages
-and shares the existing eight one-hop attempts between search and registry links.
+Discovery rotates 80 English query templates in ten families across four
+completed discovery scans. Each scan runs ten regional queries, six subject
+queries, two fixed-cohort research queries and two catalogue queries. The 40
+regional domain scopes steer searches and cannot establish host country,
+official status or funding. The standard 24-query budget includes up to four
+additional searches for empty sources. Unused recovery slots can supplement
+the core rotation without changing its stride. A status refresh does not
+advance the rotation. The cohort year rolls over in October.
+
+The scanner resolves up to eight lead titles, selects at most 40 search pages
+and shares eight one-hop attempts between search and registry links.
 Within each priority group, selection rotates across queries. Named calls
 and fresh hosts come before repeated hosts, previous cohorts and auxiliary
 pages. Tracking aliases do not consume another slot. Programme-specific
-queries and catalogue anchors stay distinct. Search wrappers are excluded.
+queries and catalogue anchors stay distinct. Catalogue leads get priority for
+official resolution. Unused slots may search for a named programme in the
+display title of a Google redirect returned by a domain-scoped query. The
+scanner never decodes or fetches the wrapper destination. The new search
+results pass the ordinary prefilter and do not trigger another search.
 A dated official-resolution query may lead to a university's application
 page with a generic title. The query itself supplies no publication evidence.
 
@@ -1200,6 +1212,13 @@ Named partner announcements need a programme-specific outbound path and local
 registration context. Every resulting page still requires the discovery audit.
 The private capture stores rejected stages, link provenance and the three edition
 dates. See [the benchmark procedure](../benchmarks/README.md) for denominator and scope.
+
+Private reports also break down the pipeline by query family. A distinct URL
+is credited to its first passing query or its first appearance if rejected by
+all queries. Fetch and later stages count distinct final URLs. Linked pages
+inherit the originating family. Extraction counts rule-based candidates before
+AI assistance. A missing observation is distinct from a measured zero. Search
+queries, titles and per-family details stay out of the published manifest.
 
 Full scans with discovery enabled, including the Windows task, and manual audits
 share `discovery_benchmark.score_capture`. It replays the existing capture

@@ -852,3 +852,28 @@ with details but no extraction fell from 22 to 18. The changed set comprises
 three dated candidates (M2L, DHSI, Les Houches) and corrected attribution
 of the closed Princeton call. Neither the review queue nor the benchmark
 can promote an opportunity into the published directory.
+
+## 2026-12-24 · Regional and subject discovery rotation
+
+Replaced 23 templates with 80 in ten groups. Four scans cover the set under
+the existing base budget of 24. Varying the empty-source allocation skipped
+five searches in a four-round replay. The rotation now advances by the core
+allocation even when recovery has spare capacity. Research fellowship,
+studentship and REU names use the same academic project and schedule checks.
+
+Two same-day Serper captures ran different query batches. The earlier one
+returned 108 hits, fetched 32 new pages, extracted 17 by rule and audited
+three. The isolated regional run returned 121 hits, fetched 30 new pages,
+extracted ten by rule and produced four more records through enrichment.
+All 14 failed hard conditions. Neither batch added a publishable discovery.
+Only the second found an exact reference URL, the EERA application page.
+Its missing course dates kept it out of the live extraction score. Neither
+batch found any of the eight holdout or six regional reference calls.
+The earlier verified discovery was rechecked separately in both runs.
+
+Of 121 results, 38 were Google wrappers. A separate trial used the four
+remaining resolution requests to search for named calls. It returned 20 hits,
+including 12 additional distinct URLs passing the prefilter. These were not
+fetched or scored as verified opportunities. Future runs share the existing
+eight resolution slots and 40 page slots. The trial left production snapshots
+unchanged. A full cycle is needed to assess recall.

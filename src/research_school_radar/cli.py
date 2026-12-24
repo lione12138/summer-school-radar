@@ -25,12 +25,14 @@ from .atomic_io import write_text_atomic
 from .ai_home import merge_ai_for_homepage
 from .candidate_io import candidate_from_mapping
 from .collect import DEFAULT_MAX_WORKERS, collect_sources, fetch_source
+from .discovery_benchmark import REFERENCE_SETS, public_sample, score_capture
 from .discovery_filter import (
     aggregator_discovery_leads, discovery_rejection_reason, discovery_url_key, filter_discovery_results,
+    redirect_title_queries,
 )
 from .discovery_input import fetch_discovery_page
 from .empty_source_recovery import (
-    DISCOVERY_BUDGET, discovery_queue, discovery_round, grouped_queries, recovery_queries, same_host_results,
+    DISCOVERY_BUDGET, discovery_queue, discovery_round, grouped_query_plan, recovery_queries, same_host_results,
 )
 from .discovery_outcomes import discovery_outcomes, search_metrics
 from .extract import extract_candidate, sample_candidate
@@ -42,10 +44,11 @@ from .perimeter_recovery import recover_perimeter
 from .programme_evidence import extract_with_programme_evidence
 from .publication import approved_scanner_records, is_display_candidate
 from .publication_batch import finalize_publication, needs_audit, refresh_scope
+from .query_metrics import query_metrics
 from .rank import rank_candidates
 from .report import update_readme, write_report
 from .review import apply_overrides, load_overrides, write_review_queue, with_current_normalization_review
-from .search import official_resolution_queries, run_discovery_queries
+from .search import RESOLUTION_BUDGET, official_resolution_queries, run_discovery_queries
 from .scan_health import (
     SourceCoverage,
     build_source_health,
@@ -257,10 +260,11 @@ def run_scan(
             search_date = current_date(date.today)
             discovery_stats["query_round"] = discovery_round(previous_manifest)
             recovery_plan = recovery_queries(sources, previous_manifest, today=search_date)
-            queries = grouped_queries(
+            query_families = grouped_query_plan(
                 query_config.get("queries", {}), today=search_date,
                 round_number=discovery_stats["query_round"], limit=DISCOVERY_BUDGET - len(recovery_plan),
             )
+            queries = list(query_families)
             search_results, search_errors = run_discovery_queries(queries)
             recovery_result_count = 0
             for recovery_source, recovery_query in recovery_plan:
@@ -270,12 +274,20 @@ def run_scan(
                 search_results.extend(recovered)
                 search_errors.extend(recovery_errors)
                 queries.append(recovery_query)
+                query_families[recovery_query] = "source_recovery"
             discovery_stats["empty_source_recovery_queries"] = len(recovery_plan)
             discovery_stats["empty_source_recovery_results"] = recovery_result_count
             # Deduplicate promotional variants before spending the eight
             # resolution slots. The lead pool is bounded by the search batch.
             leads = aggregator_discovery_leads(search_results, today=search_date, limit=len(search_results))
             resolution_queries = official_resolution_queries(leads)
+            query_families.update(dict.fromkeys(resolution_queries, "resolution"))
+            title_queries = redirect_title_queries(
+                search_results, today=search_date, remaining=RESOLUTION_BUDGET - len(resolution_queries),
+            )
+            resolution_queries.extend(title_queries)
+            query_families.update(dict.fromkeys(title_queries, "redirect_resolution"))
+            discovery_stats["redirect_resolution_queries"] = len(title_queries)
             resolved_results, resolution_errors = run_discovery_queries(resolution_queries) if resolution_queries else ([], [])
             discovery_stats["aggregator_leads"] = len(leads)
             discovery_stats["official_resolution_queries"] = len(resolution_queries)
@@ -289,6 +301,7 @@ def run_scan(
             discovery_report = {
                 "generated": search_date.isoformat(), "queries": queries,
                 "query_round": discovery_stats["query_round"],
+                "query_families": query_families,
                 "resolution_queries": resolution_queries, "search_errors": search_errors,
                 "results": [{"url": r.url, "title": r.title, "query": r.query, "provider": r.provider,
                              "rejection": discovery_rejection_reason(r, current_year=search_date.year)}
@@ -456,19 +469,17 @@ def run_scan(
                 recovered=recovered_pages, enriched=enriched,
             )
             discovery_stats.update(search_metrics(discovery_report["outcomes"]))
+            discovery_report["family_metrics"] = query_metrics(discovery_report, query_families)
             discovery_report["rechecks"] = discovery_outcomes(
                 sorted(recheck_urls), known_urls, rechecks,
                 [p for p in discovery_pages if p.source.url in recheck_urls],
                 discovery_candidates, discovery_ranked, record_audit_items, approved_display, enriched=enriched,
             )
             discovery_stats["rechecks_published"] = search_metrics(discovery_report["rechecks"])["search_published"]
-            from .discovery_benchmark import HOLDOUT, public_sample, score_capture
-            discovery_report["discovery_sample"] = score_capture(
-                discovery_report, scan_date=search_date.isoformat(), discovery=discovery_stats,
-            )
-            discovery_report["discovery_holdout"] = score_capture(
-                discovery_report, scan_date=search_date.isoformat(), discovery=discovery_stats, reference=HOLDOUT,
-            )
+            for key, (_, reference) in REFERENCE_SETS.items():
+                discovery_report[key] = score_capture(
+                    discovery_report, scan_date=search_date.isoformat(), discovery=discovery_stats, reference=reference,
+                )
             write_text_atomic(discovery_path, json.dumps(discovery_report, ensure_ascii=False, indent=2))
     write_review_queue(data_dir / "review_queue.json", ranked, ai_items=ai_items)
     report_records = approved_scanner_records(ranked, approved_display)
@@ -493,8 +504,8 @@ def run_scan(
         sources, semantic_pages, extracted=candidates,
     )
     if include_discovery and not offline_sample:
-        quality["discovery_sample"] = public_sample(discovery_report["discovery_sample"])
-        quality["discovery_holdout"] = public_sample(discovery_report["discovery_holdout"])
+        for key in REFERENCE_SETS:
+            quality[key] = public_sample(discovery_report[key])
     manifest["quality"] = quality
     broken_sources = persistent_source_failures(source_health)
     manifest["quality"]["persistent_source_failures"] = broken_sources

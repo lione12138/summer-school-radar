@@ -2,7 +2,12 @@ from __future__ import annotations
 
 from datetime import date
 
-from research_school_radar.discovery_filter import aggregator_discovery_leads, filter_discovery_results
+import pytest
+
+from research_school_radar.discovery_filter import (
+    aggregator_discovery_leads, filter_discovery_results, redirect_title_queries,
+)
+from research_school_radar.discovery_input import public_fetch_url
 from research_school_radar.search import SearchResult
 
 
@@ -28,6 +33,42 @@ def test_resolution_can_fetch_specific_academic_application_pages_without_trusti
         "excluded_programme_type": 1, "missing_programme_signal": 4,
         "search_redirect": 1, "social_domain": 1,
     }
+
+
+def test_jobs_board_never_becomes_direct_evidence_for_a_summer_fellowship():
+    hit = _result("Summer Research Fellowship 2027", "https://www.usajobs.gov/job/1234")
+    filtered = filter_discovery_results([hit], today=date(2026, 12, 24))
+    assert not filtered.accepted
+    assert filtered.rejected == {"aggregator_domain": 1}
+
+
+def test_opaque_redirects_only_supply_named_titles_within_unused_resolution_slots():
+    def hit(domain, title):
+        return SearchResult(title, "https://www.google.com/goto?url=opaque", "Do not send this",
+                            f"site:{domain} training", "serper")
+
+    rows = [
+        hit("ac.uk", "Summer School 2027"),
+        hit("edu", "International Summer School 23–27 August 2027"),
+        hit("fr", "Physics Summer School 2026"),
+        hit("nl", "Climate Summer School ..."),
+        hit("br", "Ocean Summer School 2027 site:aggregator.org"),
+        hit("de", "Public Finance Summer School"),
+        hit("de", "Berlin History Summer School 2027"),
+        hit("ac.jp", "<b>Tokyo</b> Winter School"),
+        hit("org", "Berlin History Summer School 2027"),
+        _result("Ignored Winter School 2027", "https://google.com/url?url=opaque"),
+    ]
+    today = date(2026, 12, 24)
+    first = "Berlin History Summer School 2027 application official"
+    assert redirect_title_queries(rows, today=today, remaining=0) == []
+    assert redirect_title_queries(rows, today=today, remaining=1) == [first]
+    assert redirect_title_queries(rows, today=today, remaining=8) == [
+        first, "Tokyo Winter School 2027 application official",
+    ]
+    assert not filter_discovery_results(rows, today=today).accepted
+    with pytest.raises(ValueError, match="lead-only"):
+        public_fetch_url(rows[0].url)
 
 
 def test_discovery_filter_rejects_social_aggregator_non_programme_and_past_results() -> None:
@@ -109,7 +150,8 @@ def test_page_slots_are_reserved_for_fetchable_programme_pages():
 
 def test_third_party_programme_directories_supply_titles_only():
     leads = [_result(f"Climate {i} Summer School 2027", f"https://www.{host}/program")
-             for i, host in enumerate(("leadersoftoday.com", "petersons.com", "pathwaystoscience.org"))]
+             for i, host in enumerate(("leadersoftoday.com", "petersons.com", "pathwaystoscience.org", "opencallsboard.com"))]
     day = date(2026, 12, 23)
-    assert aggregator_discovery_leads(leads, today=day) == leads
-    assert filter_discovery_results(leads, today=day).rejected == {"aggregator_domain": 3}
+    social = _result("Climate Summer School 2027", "https://bsky.app/profile/climate.edu")
+    assert aggregator_discovery_leads(leads + [social], today=day) == leads
+    assert filter_discovery_results(leads + [social], today=day).rejected == {"aggregator_domain": 4, "social_domain": 1}

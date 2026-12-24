@@ -15,6 +15,7 @@ from .urls import safe_external_url
 
 
 _BLOCKED_HOSTS = {
+    "bsky.app",
     "facebook.com",
     "instagram.com",
     "linkedin.com",
@@ -27,6 +28,10 @@ _BLOCKED_HOSTS = {
     "youtube.com",
 }
 _AGGREGATOR_HOSTS = {
+    "opencallsboard.com",
+    "usajobs.gov",
+    "indeed.com",
+    "glassdoor.com",
     "freehire.me",
     "opportunitytracker.ug",
     "successtonicsblog.com",
@@ -76,6 +81,7 @@ _SCHOOL_PUPIL_RE = re.compile(
     r"\b(?:(?:high|secondary) school|pre college) (?:program(?:me)?s?|summer school|courses?)\b", re.I,
 )
 _AUXILIARY_RE = re.compile(
+    r"^(?:undergraduate )?summer research (?:program(?:me)?s|opportunities)\s*(?:$|[|–—-])|"
     r"^(?:frequently asked questions|(?:application )?faqs?|(?:travel )?grants|cost and aid|financial support for enrolled students)\b"
     r"|\btravel grant (?:application|form)\b"
     r"|\b(?:application guide|guide and funding)\b",
@@ -103,7 +109,7 @@ def _resolved_application(hit: SearchResult, current_year: int) -> bool:
     if not re.search(r"/(?:how-to-apply|apply|applications?)/?$", parts.path, re.I):
         return False
     return bool(
-        re.search(r" application -site:\S+$| official university institute application$", hit.query)
+        re.search(r" application -site:\S+$| official university institute application$| application official$", hit.query)
         and _PROGRAMME_RE.search(hit.query)
         and any(current_year <= int(y) <= current_year + 1 for y in _YEAR_RE.findall(hit.query))
     )
@@ -138,6 +144,52 @@ def _search_text(result: SearchResult) -> str:
     text = unescape(f"{result.title} {result.snippet}")
     path = unquote(urlsplit(result.url).path)
     return " ".join(re.sub(r"[-_/]+", " ", re.sub(r"<[^>]+>", " ", text) + " " + path).split())
+
+
+def is_search_redirect(url: str) -> bool:
+    parts = urlsplit(url)
+    return ((parts.hostname or "").rstrip(".").removeprefix("www.") == "google.com"
+            and unquote(parts.path).casefold().rstrip("/") in {"/goto", "/url", "/search"})
+
+
+def redirect_title_queries(results: list[SearchResult], *, today: date, remaining: int) -> list[str]:
+    """Spend unused resolution slots on named calls hidden behind result wrappers.
+
+    Only the displayed title and the configured cycle enter a new search. The
+    opaque destination is neither decoded nor fetched. Prefer distinct queries.
+    """
+    if remaining <= 0:
+        return []
+    cohort = today.year + (today.month >= 10)
+    choices = {}
+    for hit in results:
+        if not hit.query.startswith("site:") or not safe_external_url(hit.url) or not is_search_redirect(hit.url):
+            continue
+        title = unescape(re.sub(r"<[^>]+>", "", hit.title)).strip()
+        if (not _PROGRAMME_RE.search(title) or _EXCLUDED_TYPE_RE.search(title)
+                or re.search(r"\.\.\.|…|https?://|\bsite:", title, re.I)):
+            continue
+        years = _YEAR_RE.findall(title)
+        if years and str(cohort) not in years:
+            continue
+        # A generic format, date or funding label alone is not a programme name.
+        name = _PROGRAMME_RE.sub(" ", title)
+        name = re.sub(
+            r"\b(?:international|fully|funded|applications?|open|reu|university|students?|registration|fees?"
+            r"|january|february|march|april|may|june|july|august|september|october|november|december)\b",
+            "", name, flags=re.I,
+        )
+        if not re.search(r"[a-z]{3,}", name, re.I):
+            continue
+        terms = " ".join(re.sub(r"[^\w\s]", " ", _YEAR_RE.sub("", title)).split())
+        if not 8 <= len(terms) <= 115:
+            continue
+        query = f'{terms} {cohort} application official'
+        priority = (not years, not _INSTITUTION_RE.search(title))
+        if hit.query not in choices or priority < choices[hit.query][0]:
+            choices[hit.query] = (priority, query)
+    ordered = sorted(choices.values(), key=lambda pair: pair[0])
+    return list(dict.fromkeys(query for _, query in ordered))[:remaining]
 
 
 def aggregator_discovery_leads(
@@ -208,7 +260,7 @@ def discovery_rejection_reason(result: SearchResult, *, current_year: int) -> st
     if _host_matches(hostname, _AGGREGATOR_HOSTS):
         return "aggregator_domain"
     path = unquote(urlsplit(url).path).casefold()
-    if hostname == "google.com" and path.rstrip("/") in {"/goto", "/url", "/search"}:
+    if is_search_redirect(url):
         return "search_redirect"
     # The bounded discovery client only accepts HTML. Structured collectors
     # can still fetch official documents under their own policies.

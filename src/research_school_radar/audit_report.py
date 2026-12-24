@@ -9,7 +9,7 @@ from typing import Any, Mapping
 
 from .run_date import current_date
 from .atomic_io import write_text_atomic
-from .discovery_benchmark import HOLDOUT, public_sample, score_capture
+from .discovery_benchmark import REFERENCE_SETS, public_sample, score_capture
 from .utils import ROOT
 
 
@@ -181,7 +181,15 @@ def build_audit_report(site_dir: Path, *, previous_json: Path | None = None) -> 
     if discovery.get("enabled") and scan_date:
         capture_path = site_dir.parent / "reports" / f"{scan_date}.discovery.json"
         capture = _read_object(capture_path, [], required=False)
-        for key, reference in (("discovery_sample", None), ("discovery_holdout", HOLDOUT)):
+        # A retry can leave a same-day report next to an older snapshot.
+        # Group statistics remain useful even after the recall samples expire.
+        if (capture.get("generated") == scan_date and discovery.get("query_round") is not None
+                and capture.get("query_round") == discovery.get("query_round")
+                and isinstance(capture.get("results"), list)
+                and len(capture["results"]) == discovery.get("results")
+                and isinstance(capture.get("family_metrics"), dict)):
+            report["family_metrics"] = capture["family_metrics"]
+        for key, (_, reference) in REFERENCE_SETS.items():
             sample = score_capture(capture, scan_date=scan_date, discovery=discovery, reference=reference)
             report[key + "_status"] = sample["status"]
             if sample["status"] == "ok":
@@ -246,7 +254,21 @@ def render_markdown(report: Mapping[str, Any]) -> str:
     if source.get("stages"):
         lines.extend(["", "## Source outcomes", ""])
         lines.extend(f"- {stage} · {count}" for stage, count in source["stages"].items())
-    for key, label in (("discovery_sample", "Sample"), ("discovery_holdout", "Holdout")):
+    if report.get("family_metrics"):
+        lines.extend([
+            "", "## Search by query family", "",
+            "Each URL is credited once. Followed links count under the originating query. "
+            "Rechecks are separate. An empty query has no recorded results and may have failed.",
+            "", "| Family | Queries | Empty | URLs | Accepted | Selected | Fetched | Extracted | Audited | Publishable |",
+            "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+        ])
+        columns = ("queries", "empty_queries", "results", "accepted", "selected", "fetched",
+                   "extracted", "audited", "published")
+        for family, metrics in report["family_metrics"].items():
+            if isinstance(metrics, dict):
+                cells = [str(metrics[k]) if metrics.get(k) is not None else "—" for k in columns]
+                lines.append(f"| {family} | " + " | ".join(cells) + " |")
+    for key, (label, _) in REFERENCE_SETS.items():
         sample = report.get(key)
         if sample:
             lines.extend(["", f"## {label} recall (reference checked {sample['as_of']})", ""])

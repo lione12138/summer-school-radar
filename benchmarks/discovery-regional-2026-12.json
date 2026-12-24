@@ -1,0 +1,70 @@
+{
+  "as_of": "2026-12-24",
+  "method": "Independent public web searches for research schools beyond East Asia and the US. Checked official calls for applications, inclusive dates, academic eligibility, attendance, and fee or support information. Excluded overlaps with existing discovery sets and the latest candidate snapshot. This purposive sample is skewed toward European institutions. Only specific call and application URLs are scored. A match indicates discovery of an official page, not automatic publication.",
+  "programmes": [
+    {
+      "id": "past-networks-barcelona-2027",
+      "title": "The Barcelona Past Networks Summer School 2027",
+      "url": "https://www.pastnetworks.net/application/",
+      "aliases": [],
+      "deadline": "2027-01-25",
+      "start": "2027-06-29",
+      "end": "2027-07-02",
+      "evidence": "Applications opened November 30, 2026 for four days of historical network analysis in Barcelona, Spain. Historians, archaeologists and others studying the past can apply without prior coding experience. Registration is free, but lunches cost EUR 85 and participants arrange their own travel and accommodation. Bursaries of EUR 85–300 are competitive."
+    },
+    {
+      "id": "vienna-circle-rational-machines-2027",
+      "title": "26th Summer School of the Institute Vienna Circle – Rational Machines: Exploring the Frontiers of AI Reasoning in the Age of Large Language Models",
+      "url": "https://summerschool-ivc.univie.ac.at/application/",
+      "aliases": [
+        "https://summerschool-ivc.univie.ac.at/fileadmin/user_upload/summerschool-ivc/2027_Call_for_Applications/Call_For_Applications_IVC_Summer_School_2027.pdf"
+      ],
+      "deadline": "2027-01-15",
+      "start": "2027-07-12",
+      "end": "2027-07-16",
+      "evidence": "The University of Vienna's application page and 2027 call invite graduate students and early-career researchers from philosophy and related fields to work in project groups on reasoning and AI in Vienna, Austria. Tuition is EUR 450 plus EUR 25.20 in university charges."
+    },
+    {
+      "id": "energyeconlab-madrid-2027",
+      "title": "PhD Summer School on Economic Foundations for Energy and Climate Policies – Energy Transition Policies: Theory and Evidence",
+      "url": "https://energyeconlab.com/summer-school/",
+      "aliases": [
+        "https://energyeconlab.com/wp-content/uploads/2026/12/Summer_School_2027_Call_for_Applications.pdf"
+      ],
+      "deadline": "2027-03-15",
+      "start": "2027-06-14",
+      "end": "2027-06-18",
+      "evidence": "The December 2026 call for the in-person course at CEMFI in Madrid, Spain, welcomes PhD students in economics or related subjects and researchers within three years of the PhD. Graduate microeconomics and econometrics are expected. Both the application and reference letter are due March 15. The fee is EUR 100."
+    },
+    {
+      "id": "tbae-astroda-2027",
+      "title": "Astronomy Data Analysis Winter School (TBAE AstroDA’27)",
+      "url": "https://tbae.tubitak.gov.tr/en/astronomy-data-analysis-school/",
+      "aliases": [],
+      "deadline": "2027-01-07",
+      "start": "2027-01-18",
+      "end": "2027-01-22",
+      "evidence": "The December 8 TÜBİTAK call offers up to 50 face-to-face places in Türkiye in addition to remote attendance. Only the in-person track counts here. Physics and astronomy preparation is required, with priority for relevant graduate students and postdocs. Registration is free and on-site participants receive accommodation. International applicants cover their own travel."
+    },
+    {
+      "id": "cologne-post-socialist-conflicts-2027",
+      "title": "International Spring School – Wars International: Post-Socialist Conflicts in Perspective",
+      "url": "https://uni-koeln.de/index.php?id=23757",
+      "aliases": [],
+      "deadline": "2027-01-07",
+      "start": "2027-03-01",
+      "end": "2027-03-06",
+      "evidence": "The University of Cologne, Germany, invites students, doctoral and postdoctoral researchers and others interested in Ukraine and Eastern Europe for six days of conflict studies in English. Email applications close at 23:59 GMT+1. Participation is free. Only accepted participants living outside Cologne and Bonn may compete for travel support up to EUR 700."
+    },
+    {
+      "id": "paris-saclay-economics-2027",
+      "title": "Paris-Saclay Summer School in Economics – Sustainable Development & Inequalities",
+      "url": "https://ps-econ-summerschool.fr/applications/",
+      "aliases": [],
+      "deadline": "2027-01-15",
+      "start": "2027-07-05",
+      "end": "2027-07-10",
+      "evidence": "The school homepage lists November 15, 2026 to January 15, 2027 for applications, separate from the March 1 registration deadline. Six advanced courses at ENS Paris-Saclay, France, target graduate students and early-career researchers with prior economics training. Université Paris-Saclay students attend free. External participants pay EUR 900 without accommodation or EUR 2,000 with it."
+    }
+  ]
+}

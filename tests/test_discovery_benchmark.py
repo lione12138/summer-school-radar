@@ -113,6 +113,21 @@ def test_independent_holdout_measures_fetch_budget_separately_from_search_and_fe
     assert _score("2027-01-05", reference=HOLDOUT)["sample_size"] < 8
 
 
+def test_regional_references_are_disjoint_and_expire_independently():
+    from research_school_radar.discovery_benchmark import REFERENCE_SETS, REGIONAL, _index
+
+    ids, urls = set(), set()
+    for _, path in REFERENCE_SETS.values():
+        sample = json.loads(path.read_text(encoding="utf-8"))
+        editions, aliases = _index(sample)
+        assert not ids.intersection(editions) and not urls.intersection(aliases)
+        ids.update(editions)
+        urls.update(aliases)
+    assert len(ids) == 26
+    assert _score("2026-12-24", reference=REGIONAL)["sample_size"] == 6
+    assert _score("2027-01-08", reference=REGIONAL)["sample_size"] == 4
+
+
 def _outcome(school, **changes):
     return {"url": school["url"], "fetched": True, "extracted": True, "audited": True,
             "outcome": "published", "start_date": school["start"], "end_date": school["end"],

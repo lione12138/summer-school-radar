@@ -8,7 +8,7 @@ import requests
 
 from .collect import _HEADERS
 from .discovery_content import prepare_discovery_page
-from .discovery_filter import _AGGREGATOR_HOSTS, _BLOCKED_HOSTS, _host_matches
+from .discovery_filter import _AGGREGATOR_HOSTS, _BLOCKED_HOSTS, _host_matches, is_search_redirect
 from .models import Page
 from .page_validation import require_content_page
 from .utils import clean_space
@@ -19,7 +19,8 @@ def public_fetch_url(url):
     if not safe_external_url(url):
         raise ValueError("Unsafe discovery URL")
     parts = urlsplit(url)
-    if _host_matches((parts.hostname or "").lower().rstrip("."), _AGGREGATOR_HOSTS | _BLOCKED_HOSTS):
+    hostname = (parts.hostname or "").lower().rstrip(".")
+    if is_search_redirect(url) or _host_matches(hostname, _AGGREGATOR_HOSTS | _BLOCKED_HOSTS):
         raise ValueError("Discovery destination is a lead-only domain")
     if parts.username or parts.password or parts.port not in (None, 80, 443):
         raise ValueError("Discovery URL credentials or port rejected")

@@ -14,6 +14,7 @@ def test_provider_and_live_edition_scores_come_from_matching_capture_only(tmp_pa
         "quality": {"coverage_stages": {"collector_empty": 2}},
     })
     capture = {"generated": "2026-12-23", "query_round": 7,
+               "family_metrics": {"east_asia": {"queries": 2, "results": 7, "accepted": 3, "published": 0}},
                "results": [{"url": "https://training.vbc.ac.at/summer-school/"}],
                "accepted_urls": [], "outcomes": []}
     path = tmp_path / "reports/2026-12-23.discovery.json"
@@ -24,9 +25,11 @@ def test_provider_and_live_edition_scores_come_from_matching_capture_only(tmp_pa
     assert "| Brave | Search queries | 24 |" in render_markdown(report)
     assert "| Brave | Official resolution queries | 8 |" in render_markdown(report)
     assert "1/12" in render_markdown(report)
+    assert "| east_asia | 2 | — | 7 | 3 | — | — | — | — | 0 |" in render_markdown(report)
     _write_json(path, {**capture, "query_round": 6})
     mismatched = build_audit_report(site)
     assert not mismatched.get("discovery_sample")
+    assert "family_metrics" not in mismatched
     assert mismatched["discovery_sample_status"] == "capture_mismatch"
 
 
@@ -58,6 +61,8 @@ def test_report_distinguishes_rolling_recall_from_no_search_or_expired_sample(tm
     assert measured["discovery_sample"]["excluded_expired"] == 2
     assert measured["discovery_holdout"]["sample_size"] == 8
     assert "Holdout recall" in markdown and "search · 0/8" in markdown
+    assert measured["discovery_regional"]["sample_size"] == 6
+    assert "Regional recall" in markdown and "search · 0/6" in markdown
     for report, reason in ((search_report("2027-01-04", 0), "no_queries"),
                            (search_report("2027-02-02"), "expired")):
         message = render_markdown(report)

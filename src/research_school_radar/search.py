@@ -11,6 +11,7 @@ import requests
 
 BRAVE_ENDPOINT = "https://api.search.brave.com/res/v1/web/search"
 SERPER_ENDPOINT = "https://google.serper.dev/search"
+RESOLUTION_BUDGET = 8
 # The Brave Search free plan allows roughly one request per second.
 BRAVE_REQUEST_INTERVAL_SECONDS = 1.1
 
@@ -114,7 +115,7 @@ def run_refinement_queries(
     return results, errors
 
 
-def official_resolution_queries(leads: list[SearchResult], limit: int = 8) -> list[str]:
+def official_resolution_queries(leads: list[SearchResult], limit: int = RESOLUTION_BUDGET) -> list[str]:
     """Turn lead-only collection results into searches for canonical pages."""
     queries: list[str] = []
     seen: set[str] = set()

@@ -14,6 +14,12 @@ from .utils import ROOT
 
 DEFAULT_GOLD = Path("benchmarks/discovery-2026-12.json")
 HOLDOUT = ROOT / "benchmarks/discovery-holdout-2026-12.json"
+REGIONAL = ROOT / "benchmarks/discovery-regional-2026-12.json"
+REFERENCE_SETS = {
+    "discovery_sample": ("Sample", ROOT / DEFAULT_GOLD),
+    "discovery_holdout": ("Holdout", HOLDOUT),
+    "discovery_regional": ("Regional", REGIONAL),
+}
 
 
 def _document(link: str) -> str:

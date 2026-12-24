@@ -128,3 +128,12 @@ several US and Japanese undergraduate projects, so the two cohorts are scored
 separately. The full scan and audit report use each call's own closing date.
 Do not use a benchmark URL as an input to discovery. A search result matching
 an official URL does not establish that its edition is open or publishable.
+
+The [regional sample](discovery-regional-2026-12.json) adds six independently
+checked calls from five countries. It is weighted toward Europe. Keep the
+12 original calls, eight holdout calls and six regional calls separate when
+comparing query rotations. All three are scored automatically on each scan
+against open editions. For an offline replay, pass
+`--gold benchmarks/discovery-regional-2026-12.json` to the same command.
+Never use reference names or URLs to generate search queries. Compare a full
+four-scan rotation and check the open denominators before drawing conclusions.

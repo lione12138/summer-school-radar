@@ -4,7 +4,7 @@ from pathlib import Path
 
 from research_school_radar import cli
 from research_school_radar.empty_source_recovery import (
-    budgeted_pages, discovery_queue, discovery_round, grouped_queries, recovery_queries,
+    budgeted_pages, discovery_queue, discovery_round, grouped_queries, grouped_query_plan, recovery_queries,
 )
 from research_school_radar.models import Page, Source
 from research_school_radar.run_date import evaluation_date
@@ -37,7 +37,7 @@ def test_january_scheduled_scans_rotate_groups_and_empty_hosts():
         assert all(any(q.startswith(f"site:{domain} ") for q in plan)
                    for domain in ("study.eu", "summerschoolsineurope.eu"))
         queries.update(plan)
-        if n == 2:
+        if n == 4:
             assert len(queries) == sum(map(len, groups.values()))
         if n == 13:
             assert day == date(2027, 1, 29) and len(visited) == 52
@@ -49,6 +49,50 @@ def test_small_budgets_rotate_even_when_families_outnumber_slots():
     groups = {"a": ["first", "last"], "b": ["second"]}
     assert [grouped_queries(groups, today=date(2027, 1, 1), round_number=n, limit=1)
             for n in (1, 2, 3)] == [["first"], ["second"], ["last"]]
+
+
+def test_country_subject_and_research_queries_share_the_four_scan_rotation():
+    from collections import Counter
+    from research_school_radar.programme_scope import PROGRAMME_RE
+
+    groups = load_yaml(Path("config/queries.yaml"))["queries"]
+    regions = {"east_asia", "south_asia_pacific", "europe", "americas", "africa_middle_east"}
+    all_queries, suffixes = set(), set()
+    for n in range(4):
+        plan = grouped_query_plan(groups, today=date(2026, 12, 24), round_number=n + 1, limit=20)
+        assert Counter(plan.values()) == {family: 2 for family in groups}
+        assert not all_queries.intersection(plan)
+        all_queries.update(plan)
+        for query, name in plan.items():
+            assert "2027" in query and "{" not in query
+            assert PROGRAMME_RE.search(query), query
+            if name in regions:
+                assert query.startswith("site:")
+                suffixes.add(query.split()[0])
+    assert len(suffixes) == 40
+    assert len(all_queries) == 80
+    assert all(any(term in query for query in all_queries) for term in (
+        "field school", "doctoral school", "summer research fellowship", "spring college",
+        "research experiences for undergraduates", "humanities", "hydrology", "engineering",
+    ))
+    mixed = set()
+    for n, limit in enumerate((20, 24, 21, 23), 1):
+        plan = grouped_query_plan(groups, today=date(2027, 1, 1), round_number=n, limit=limit)
+        assert len(plan) == limit and set(plan.values()) == set(groups)
+        mixed.update(plan)
+    assert mixed == all_queries
+
+
+def test_duplicate_or_blank_queries_cannot_spend_extra_slots():
+    plan = grouped_query_plan({"a": ["same", " "], "b": ["same", "fresh"]},
+                              today=date(2026, 12, 24), round_number=1, limit=4)
+    assert plan == {"same": "a", "fresh": "b"}
+
+
+def test_generic_directory_is_deferred_behind_a_single_research_call():
+    directory = SearchResult("Summer research programs | University", "https://uni.edu/all", "", "a")
+    call = SearchResult("Summer REU in Physics", "https://uni.edu/physics", "", "b")
+    assert budgeted_pages([directory, call], limit=1) == [call]
 
 
 def test_page_budget_includes_top_hits_from_late_recovery_and_resolution_queries():
@@ -122,6 +166,44 @@ def test_budget_prefers_current_calls_to_auxiliary_and_previous_edition_pages():
     assert budgeted_pages([past, first], today=date(2026, 2, 1), limit=1) == [past]
 
 
+def test_redirect_titles_share_resolution_budget_and_only_official_links_are_fetched(monkeypatch, tmp_path):
+    cfg = tmp_path / "config"
+    cfg.mkdir()
+    (cfg / "profile.yaml").write_text("{}", encoding="utf-8")
+    (cfg / "queries.yaml").write_text('queries: {region: ["site:ac.jp school", "site:ac.nz school"]}', encoding="utf-8")
+    source = Source("School", "https://uni.edu/", "1", "Europe", "university")
+    today = date(2026, 12, 24)
+    monkeypatch.setattr(cli, "_load_sources", lambda *_: [source])
+    monkeypatch.setattr(cli, "collect_sources", lambda *_a, **_k: ([Page(source.url, "", "", "", source, today)], []))
+    calls, fetched = [], []
+    application = "https://climate.ac.jp/how-to-apply/"
+
+    def search(batch):
+        calls.append(batch)
+        if len(calls) == 1:
+            leads = [SearchResult(f"Ocean {i} Summer School 2027", f"https://study.eu/{i}", "", batch[0])
+                     for i in range(7)]
+            return leads + [SearchResult(f"{name} Summer School 2027", "https://google.com/goto?opaque", "", query)
+                            for name, query in zip(("Climate", "Botany"), batch)], []
+        return [SearchResult("How to Apply", application, "", batch[-1])], []
+
+    def fetch(item):
+        fetched.append(item.url)
+        return Page(item.url, "", "", "", item, today)
+
+    monkeypatch.setattr(cli, "run_discovery_queries", search)
+    monkeypatch.setattr(cli, "fetch_discovery_page", fetch)
+    with evaluation_date(today):
+        cli.run_scan(cfg, tmp_path / "data", tmp_path / "reports", tmp_path / "site",
+                     include_discovery=True, generate_site=False, update_readme_latest=False)
+    assert list(map(len, calls)) == [2, 8]
+    assert calls[1][-1] == "Climate Summer School 2027 application official"
+    assert fetched == [application]
+    report = json.loads((tmp_path / "reports/2026-12-24.discovery.json").read_text(encoding="utf-8"))
+    assert report["family_metrics"]["redirect_resolution"]["fetched"] == 1
+    assert report["family_metrics"]["resolution"]["queries"] == 7
+
+
 def test_private_discovery_report_distinguishes_misses_from_rejections(monkeypatch, tmp_path):
     config_dir = tmp_path / "config"
     config_dir.mkdir()
@@ -165,6 +247,10 @@ def test_private_discovery_report_distinguishes_misses_from_rejections(monkeypat
     ]
     sample = report["discovery_sample"]
     assert report["rechecks"][0]["outcome"] == "fetch_failed"
+    assert report["query_families"] == {"test": "quality"}
+    assert report["family_metrics"]["quality"]["selected"] == 3
+    assert report["family_metrics"]["quality"]["fetched"] == 2
+    assert "family_metrics" not in json.loads((tmp_path / "data/latest_scan_manifest.json").read_text(encoding="utf-8"))
     assert report["rechecks"][0]["url"] == previous.source_url
     assert previous.source_url not in report["selected_urls"]
     assert sample["hits"]["published"] == 0
@@ -178,6 +264,7 @@ def test_private_discovery_report_distinguishes_misses_from_rejections(monkeypat
     assert stats["search_published"] == 0
     holdout = manifest["quality"]["discovery_holdout"]
     assert holdout["status"] == "not_yet_valid"
+    assert manifest["quality"]["discovery_regional"]["status"] == "not_yet_valid"
     assert "matches" not in holdout
     assert public["status"] == "ok"
     assert public["sample_size"] == 12

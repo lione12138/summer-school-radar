@@ -11,6 +11,7 @@ from .site_freshness import latest_full_scan, source_health_by_name
 
 
 DISCOVERY_BUDGET = 24
+RECOVERY_BUDGET = 4
 PAGE_BUDGET = 40
 
 
@@ -21,14 +22,19 @@ def discovery_round(manifest: object) -> int:
 
 
 def grouped_queries(groups: dict, *, today: date, round_number: int, limit: int) -> list[str]:
+    return list(grouped_query_plan(groups, today=today, round_number=round_number, limit=limit))
+
+
+def grouped_query_plan(groups: dict, *, today: date, round_number: int, limit: int) -> dict[str, str]:
     """Give every configured family a turn before allocating additional slots.
 
     Within each family move by its own allocation per completed scan. Unlike
     calendar-based rotation this also covers jobs delayed by several days.
     """
-    families = [values for values in groups.values() if isinstance(values, list) and values]
+    names = [name for name, values in groups.items() if isinstance(values, list) and values]
+    families = [groups[name] for name in names]
     if not families or limit <= 0:
-        return []
+        return {}
     if len(families) > limit:
         start = (round_number - 1) * limit
         slots = [divmod(slot, len(families)) for slot in range(start, start + limit)]
@@ -36,12 +42,20 @@ def grouped_queries(groups: dict, *, today: date, round_number: int, limit: int)
         # Distribute unused slots from short families to the remaining ones.
         positions = zip_longest(*(range(len(family)) for family in families))
         slots = list(islice(((pos, i) for row in positions for i, pos in enumerate(row) if pos is not None), limit))
-        quotas = Counter(i for _, i in slots)
-        slots = [(pos + (round_number - 1) * quotas[i], i) for pos, i in slots]
-    templates = (str(families[i][pos % len(families[i])]) for pos, i in slots)
+        # Borrowing unused recovery slots must not advance the core rotation.
+        # A varying stride would skip some countries even after a full cycle.
+        core = slots[:DISCOVERY_BUDGET - RECOVERY_BUDGET]
+        quotas = Counter(i for _, i in core)
+        slots = [(pos + (round_number - 1) * max(1, quotas[i]), i) for pos, i in slots]
     cohort = str(today.year + (today.month >= 10))
-    return [q.replace("{year}", str(today.year)).replace("{next_year}", str(today.year + 1))
-            .replace("{cohort}", cohort) for q in templates]
+    plan = {}
+    for pos, i in slots:
+        template = str(families[i][pos % len(families[i])]).strip()
+        query = (template.replace("{year}", str(today.year)).replace("{next_year}", str(today.year + 1))
+                 .replace("{cohort}", cohort))
+        if query:
+            plan.setdefault(query, names[i])
+    return plan
 
 
 def budgeted_pages(unseen: list[SearchResult], *, today: date | None = None, limit: int = PAGE_BUDGET) -> list[SearchResult]:
@@ -119,7 +133,7 @@ def discovery_queue(unseen, known_urls, snapshot, *, today: date):
     return selected, [hit for key, hit in reserved.items() if key not in by_url]
 
 
-def recovery_queries(sources, manifest, *, today=None, limit=4):
+def recovery_queries(sources, manifest, *, today=None, limit=RECOVERY_BUDGET):
     today = today or current_date()
     # Northern summer calls span New Year. Keep the current cohort through
     # spring, overlap during summer and target the following summer in autumn.

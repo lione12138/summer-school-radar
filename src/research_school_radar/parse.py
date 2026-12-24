@@ -15,7 +15,7 @@ from .date_extraction import _all_deadlines, _date_ranges, _safe_parse_date
 
 # The radar targets seasonal schools and short courses. Generic conference
 # workshops are intentionally excluded (see is_excluded_programme).
-from .programme_scope import SUMMER_RESEARCH_TERMS, excluded_semester
+from .programme_scope import SUMMER_RESEARCH_TERMS, excluded_semester, is_summer_research
 
 OPPORTUNITY_TERMS = [*SUMMER_RESEARCH_TERMS, "summer training in observation",
     "summer school",
@@ -187,7 +187,7 @@ def has_provider_course_signal(page: Page) -> bool:
 
 def has_programme_signal(text: str) -> bool:
     lowered = text.lower()
-    return any(term in lowered for term in OPPORTUNITY_TERMS)
+    return is_summer_research(text) or any(term in lowered for term in OPPORTUNITY_TERMS)
 
 
 def candidate_links(page: Page, limit: int = 25, blocked_domains: list[str] | None = None) -> list[str]:
@@ -207,6 +207,8 @@ def candidate_links(page: Page, limit: int = 25, blocked_domains: list[str] | No
             continue
         lowered = f"{label} {href}".lower()
         score = sum(2 for term in OPPORTUNITY_TERMS if term in lowered)
+        if not score and is_summer_research(label):
+            score = 2
         score += sum(1 for term in APPLICATION_TERMS if term in lowered)
         score += school_link_score(page, anchor, href)
         if (page.source.source_type in {"summer_school", "research_training_provider"}
