@@ -25,12 +25,44 @@ def test_provider_and_live_edition_scores_come_from_matching_capture_only(tmp_pa
     assert "| Brave | Official resolution queries | 8 |" in render_markdown(report)
     assert "1/12" in render_markdown(report)
     _write_json(path, {**capture, "query_round": 6})
-    assert not build_audit_report(site).get("discovery_sample")
+    mismatched = build_audit_report(site)
+    assert not mismatched.get("discovery_sample")
+    assert mismatched["discovery_sample_status"] == "capture_mismatch"
 
 
 def _write_json(path, payload) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(payload), encoding="utf-8")
+
+
+def test_report_distinguishes_rolling_recall_from_no_search_or_expired_sample(tmp_path):
+    site = tmp_path / "site"
+
+    def search_report(day, queries=24):
+        _write_json(site / "scan-manifest.json", {
+            "generated": day,
+            "ai": {"broad_discovery_enabled": True, "broad_discovery": {
+                "queries": queries, "results": 1, "query_round": 3,
+            }},
+        })
+        _write_json(tmp_path / f"reports/{day}.discovery.json", {
+            "generated": day, "query_round": 3, "accepted_urls": [], "outcomes": [],
+            "results": [{"url": "https://training.vbc.ac.at/summer-school/"}],
+        })
+        return build_audit_report(site)
+
+    measured = search_report("2027-01-04")
+    markdown = render_markdown(measured)
+    assert "10 of 12" in markdown and "2 expired" in markdown and "2027-01-10" in markdown
+    assert "search · 1/10" in markdown and "published · 0/10" in markdown
+    assert measured["discovery_sample"]["excluded_expired"] == 2
+    for report, reason in ((search_report("2027-01-04", 0), "no_queries"),
+                           (search_report("2027-02-02"), "expired")):
+        message = render_markdown(report)
+        assert f"Sample recall unavailable ({reason})" in message
+        assert "search ·" not in message and "published ·" not in message
+        assert not report.get("discovery_sample")
+    assert "12 expired" in message
 
 
 def test_build_audit_report_summarizes_search_and_ai_outputs(tmp_path) -> None:

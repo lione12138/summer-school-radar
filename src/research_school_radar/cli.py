@@ -4,10 +4,12 @@ import argparse
 import json
 from copy import deepcopy
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from contextvars import copy_context
 from datetime import date
 from pathlib import Path
 from typing import Any
 
+from .run_date import current_date, evaluation_date
 from .ai_pipeline import (
     _load_ai_cache as _load_ai_cache,
     _load_llm_config as _load_llm_config,
@@ -23,7 +25,9 @@ from .atomic_io import write_text_atomic
 from .ai_home import merge_ai_for_homepage
 from .candidate_io import candidate_from_mapping
 from .collect import DEFAULT_MAX_WORKERS, collect_sources, fetch_source
-from .discovery_filter import aggregator_discovery_leads, discovery_rejection_reason, filter_discovery_results
+from .discovery_filter import (
+    aggregator_discovery_leads, discovery_rejection_reason, discovery_url_key, filter_discovery_results,
+)
 from .discovery_input import fetch_discovery_page
 from .empty_source_recovery import (
     DISCOVERY_BUDGET, budgeted_pages, discovery_round, grouped_queries, recovery_queries, same_host_results,
@@ -36,9 +40,9 @@ from .models import Candidate, Page, Source
 from .parse import candidate_links, looks_like_opportunity_page
 from .perimeter_recovery import recover_perimeter
 from .programme_evidence import extract_with_programme_evidence
-from .publication import approved_scanner_records, is_archive_candidate, is_display_candidate
+from .publication import approved_scanner_records, is_display_candidate
+from .publication_batch import finalize_publication, needs_audit, refresh_scope
 from .rank import rank_candidates
-from .record_audit import filter_display_candidates_by_audit
 from .report import update_readme, write_report
 from .review import apply_overrides, load_overrides, write_review_queue, with_current_normalization_review
 from .search import official_resolution_queries, run_discovery_queries
@@ -55,7 +59,7 @@ from .scan_quality import build_scan_quality, persistent_source_failures, attach
 from .site import write_site
 from .site_withdrawal import reconcile_withdrawals
 from .site_freshness import source_health_by_name
-from .storage import update_seen
+from .storage import prepare_seen, write_seen
 from .translation import TranslationConfig, load_translation_config
 from .utils import ROOT, load_yaml
 
@@ -65,13 +69,16 @@ def main() -> None:
     subparsers = parser.add_subparsers(dest="command", required=True)
     scan = subparsers.add_parser("scan", help="Run a scan and write a Markdown report")
     scan.add_argument("--config-dir", type=Path, default=ROOT / "config")
-    scan.add_argument("--data-dir", type=Path, default=ROOT / "data")
-    scan.add_argument("--reports-dir", type=Path, default=ROOT / "reports")
-    scan.add_argument("--site-dir", type=Path, default=ROOT / "site")
+    scan.add_argument("--scan-date", type=date.fromisoformat, metavar="YYYY-MM-DD",
+                      help="Use the scheduler's start day for one scan, including work after midnight")
+    scan.add_argument("--data-dir", type=Path)
+    scan.add_argument("--reports-dir", type=Path)
+    scan.add_argument("--site-dir", type=Path)
     scan.add_argument("--no-site", action="store_true")
     scan.add_argument("--no-readme-update", action="store_true")
     scan.add_argument("--include-discovery", action="store_true")
-    scan.add_argument("--offline-sample", action="store_true")
+    scan.add_argument("--offline-sample", action="store_true",
+                      help="Run a fixture scan with outputs under logs/offline-sample by default")
     scan.add_argument("--enable-semantic", action="store_true")
     scan.add_argument("--enable-llm-extraction", action="store_true")
     scan.add_argument("--ai-config", type=Path, default=None)
@@ -90,23 +97,25 @@ def main() -> None:
     args = parser.parse_args()
 
     if args.command == "scan":
-        run_scan(
-            config_dir=args.config_dir,
-            data_dir=args.data_dir,
-            reports_dir=args.reports_dir,
-            site_dir=args.site_dir,
-            include_discovery=args.include_discovery,
-            offline_sample=args.offline_sample,
-            max_links_per_source=args.max_links_per_source,
-            max_workers=args.max_workers,
-            generate_site=not args.no_site,
-            update_readme_latest=not args.no_readme_update,
-            enable_semantic=args.enable_semantic,
-            enable_llm_extraction=args.enable_llm_extraction,
-            ai_config=args.ai_config,
-            refresh_ai_cache=args.refresh_ai_cache,
-            refresh_http_cache=args.refresh_http_cache,
-        )
+        output_root = ROOT / "logs" / "offline-sample" if args.offline_sample else ROOT
+        with evaluation_date(args.scan_date):
+            run_scan(
+                config_dir=args.config_dir,
+                data_dir=args.data_dir or output_root / "data",
+                reports_dir=args.reports_dir or output_root / "reports",
+                site_dir=args.site_dir or output_root / "site",
+                include_discovery=args.include_discovery,
+                offline_sample=args.offline_sample,
+                max_links_per_source=args.max_links_per_source,
+                max_workers=args.max_workers,
+                generate_site=not args.no_site,
+                update_readme_latest=not args.no_readme_update,
+                enable_semantic=args.enable_semantic,
+                enable_llm_extraction=args.enable_llm_extraction,
+                ai_config=args.ai_config,
+                refresh_ai_cache=args.refresh_ai_cache,
+                refresh_http_cache=args.refresh_http_cache,
+            )
     elif args.command == "refresh-status":
         run_status_refresh(
             config_dir=args.config_dir,
@@ -116,6 +125,7 @@ def main() -> None:
         )
 
 
+@evaluation_date()
 def run_scan(
     config_dir: Path,
     data_dir: Path,
@@ -164,7 +174,7 @@ def run_scan(
     else:
         sources = _load_sources(config_dir / "sources.yaml")
         page_sources = [source for source in sources if not source.collector]
-        configured_collectors = list(dict.fromkeys(source.collector for source in sources if source.collector))
+        configured_collectors = {source.collector: source for source in sources if source.collector}
         pruned = http_cache.prune()
         if pruned:
             print(f"Pruned {pruned} stale http-cache entr{'ies' if pruned != 1 else 'y'}")
@@ -201,28 +211,38 @@ def run_scan(
         collector_outcomes: list[CollectorOutcome] = []
         api_candidates, api_errors = collect_api_candidates(
             profile,
-            configured_collectors,
+            list(configured_collectors.values()),
             http_cache=http_cache,
             outcomes=collector_outcomes,
         )
         candidates.extend(api_candidates)
         errors.extend(api_errors)
+        # These rows have already been extracted from typed data. Share only
+        # their scoped source material with the evidence and audit pipeline.
+        collector_pages = [page for outcome in collector_outcomes for page in outcome.evidence_pages]
+        semantic_pages = unique_pages([*semantic_pages, *collector_pages])
+        # Stale bodies can still supply evidence, but cannot vouch for uptime.
+        fresh_pages = [page for page in pages if not page.stale_if_error]
         coverage = SourceCoverage(
             attempted=len(page_sources) + len(configured_collectors),
-            succeeded=len(pages) + sum(outcome.succeeded for outcome in collector_outcomes),
+            succeeded=len(fresh_pages) + sum(outcome.succeeded for outcome in collector_outcomes),
         )
         coverage.require_healthy()
         collector_success = {outcome.name: outcome.succeeded for outcome in collector_outcomes}
         attempted_names = [source.name for source in sources]
-        succeeded_names = {page.source.name for page in pages}
+        succeeded_names = {page.source.name for page in fresh_pages}
         succeeded_names.update(
             source.name
             for source in sources
             if source.collector and collector_success.get(source.collector, False)
         )
+        stale_collectors = {outcome.name for outcome in collector_outcomes if outcome.stale_fallbacks}
+        stale_names = {page.source.name for page in pages if page.stale_if_error}
+        stale_names.update(source.name for source in sources if source.collector in stale_collectors)
         source_health = build_source_health(
             attempted_names=attempted_names,
             succeeded_names=succeeded_names,
+            stale_names=stale_names,
             previous=previous_manifest,
         )
         for row in source_health:
@@ -231,7 +251,7 @@ def run_scan(
 
         if include_discovery:
             query_config = load_yaml(config_dir / "queries.yaml")
-            search_date = date.today()
+            search_date = current_date(date.today)
             discovery_stats["query_round"] = discovery_round(previous_manifest)
             recovery_plan = recovery_queries(sources, previous_manifest, today=search_date)
             queries = grouped_queries(
@@ -276,10 +296,10 @@ def run_scan(
             # Preserve the provider capture even when later fetch or AI stages fail.
             discovery_path = reports_dir / f"{search_date.isoformat()}.discovery.json"
             write_text_atomic(discovery_path, json.dumps(discovery_report, ensure_ascii=False, indent=2))
-            known_urls = {page.url.rstrip("/") for page in semantic_pages}
-            unseen = [r for r in filtered_discovery.accepted if r.url.rstrip("/") not in known_urls]
+            known_urls = {discovery_url_key(url) for page in semantic_pages for url in (page.url, page.source.url)}
+            unseen = [r for r in filtered_discovery.accepted if discovery_url_key(r.url) not in known_urls]
             discovery_provider = "+".join(sorted({r.provider for r in search_results if r.provider})) or "none"
-            search_results = budgeted_pages(unseen)
+            search_results = budgeted_pages(unseen, today=search_date)
             discovery_stats["prefilter_passed"] = len(filtered_discovery.accepted)
             discovery_stats["already_known"] = len(filtered_discovery.accepted) - len(unseen)
             discovery_stats["page_budget_skipped"] = len(unseen) - len(search_results)
@@ -383,12 +403,17 @@ def run_scan(
         for item in ai_items or []:
             if item.get("page_url") in discovery_urls:
                 item["source_layer"] = "discovery"
-        audit_candidates = [
-            candidate
-            for candidate in merge_ai_for_homepage(ranked, ai_items, profile)
-            if is_display_candidate(candidate) or is_archive_candidate(candidate)
-            or (candidate.source_layer == "discovery" and not candidate.failed_hard_conditions)
-        ]
+    seen = prepare_seen(data_dir / "seen.json", ranked)
+    enriched = merge_ai_for_homepage(ranked, ai_items, profile)
+    if overrides and ai_items:
+        # Resolve editorial rules on this exact display copy before sealing
+        # its evidence. Offline refresh will apply the identical rules again.
+        before_advisory_overrides = deepcopy(enriched)
+        enriched = apply_overrides(enriched, overrides)
+        override_withdrawals = reconcile_withdrawals(before_advisory_overrides, enriched, override_withdrawals)
+        enriched = rank_candidates([apply_hard_filters(c, profile) for c in enriched], profile=profile)
+    if enable_llm_extraction and not offline_sample:
+        audit_candidates = [row for row in enriched if needs_audit(row)]
         # An application destination must be fetched successfully before an
         # unregistered programme can pass the same final evidence audit.
         fetched_urls = {page.url for page in semantic_pages}
@@ -411,13 +436,13 @@ def run_scan(
             reports_dir,
             ai_items=ai_items,
             cache=cache,
+            evidence_candidates=enriched,
         )
-    update_seen(data_dir / "seen.json", ranked)
-    enriched = merge_ai_for_homepage(ranked, ai_items, profile)
-    approved_display = filter_display_candidates_by_audit(enriched, record_audit_items)
+    batch = finalize_publication(enriched, profile, audit_items=record_audit_items)
+    approved_display = batch.visible
     if include_discovery:
         discovery_stats["candidates_audit_verified"] = sum(
-            c.source_layer == "discovery" and c.discovery_verified for c in approved_display)
+            c.source_layer == "discovery" and c.discovery_verified for c in batch.snapshot)
         discovery_stats["candidates_published"] = sum(
             c.source_layer == "discovery" and is_display_candidate(c) for c in approved_display)
         if not offline_sample:
@@ -427,6 +452,10 @@ def run_scan(
                 recovered=recovered_pages, enriched=enriched,
             )
             discovery_stats.update(search_metrics(discovery_report["outcomes"]))
+            from .discovery_benchmark import public_sample, score_capture
+            discovery_report["discovery_sample"] = score_capture(
+                discovery_report, scan_date=search_date.isoformat(), discovery=discovery_stats,
+            )
             write_text_atomic(discovery_path, json.dumps(discovery_report, ensure_ascii=False, indent=2))
     write_review_queue(data_dir / "review_queue.json", ranked, ai_items=ai_items)
     report_records = approved_scanner_records(ranked, approved_display)
@@ -435,6 +464,7 @@ def run_scan(
         print("Updated README latest-scan section")
     manifest = full_scan_manifest(
         coverage=coverage,
+        offline_sample=offline_sample,
         http_cache_stats=http_cache.stats,
         extracted_candidates=len(candidates),
         published_candidates=len(ranked),
@@ -449,13 +479,15 @@ def run_scan(
         ranked, approved_display,
         sources, semantic_pages, extracted=candidates,
     )
+    if include_discovery and not offline_sample:
+        quality["discovery_sample"] = public_sample(discovery_report["discovery_sample"])
     manifest["quality"] = quality
     broken_sources = persistent_source_failures(source_health)
     manifest["quality"]["persistent_source_failures"] = broken_sources
     attach_extraction_health(source_health, quality, previous_manifest)
     if not offline_sample:
         quality["coverage_stages"] = explain_coverage(
-            source_health, sources, candidate_pages, collection_errors, _linked_errors, collector_outcomes,
+            source_health, sources, [*candidate_pages, *collector_pages], collection_errors, _linked_errors, collector_outcomes,
             listings=pages,
         )
     manifest["source_health"] = source_health
@@ -483,11 +515,12 @@ def run_scan(
             ai_items=ai_items,
             profile=profile,
             translation_config=translation_config,
-            record_audit_items=record_audit_items,
+            publication_batch=batch,
             withdrawn_editions=override_withdrawals,
             scan_manifest=manifest,
         )
         print(f"Wrote site: {site_path}")
+    write_seen(data_dir / "seen.json", seen)
     write_scan_manifest(data_dir / "latest_scan_manifest.json", manifest)
     if generate_site:
         write_scan_manifest(site_dir / "scan-manifest.json", manifest)
@@ -495,6 +528,7 @@ def run_scan(
     return report_path
 
 
+@evaluation_date()
 def run_status_refresh(
     config_dir: Path,
     data_dir: Path,
@@ -533,8 +567,10 @@ def run_status_refresh(
         site_dir / "review_queue.json",
     )
 
+    proof = refresh_scope(snapshot_metadata, display_candidates, profile)
     display_ranked = _refresh_generated_candidates(display_candidates, profile)
     scanner_ranked = _refresh_generated_candidates(scanner_candidates, profile)
+    batch = finalize_publication(display_ranked, profile, previous=proof)
     if review_queue_payload is None:
         # A first bootstrap refresh may not have a full-scan queue yet. Create
         # one only in that case; existing queues (and their AI advisory fields)
@@ -553,6 +589,7 @@ def run_status_refresh(
         profile=profile,
         translation_config=_disabled_translation_config(config_dir / "ai.yaml", data_dir=data_dir),
         scanner_candidates=scanner_ranked,
+        publication_batch=batch,
         review_queue_payload=review_queue_payload,
         scan_manifest=previous_manifest,
         withdrawn_editions=withdrawals,
@@ -594,6 +631,7 @@ def _load_sources(path: Path) -> list[Source]:
             blocked_link_domains=list(item.get("blocked_link_domains", [])),
             render=bool(item.get("render", False)),
             collector=str(item.get("collector", "")).strip(),
+            registry_id=str(item.get("id", "")).strip(),
             programme_key=str(item.get("programme_key", "")),
             evidence_urls=dict(item.get("evidence_urls", {})),
             tls_trust=str(item.get("tls_trust", "default")),
@@ -662,7 +700,7 @@ def _refresh_generated_candidates(candidates: list[Candidate], profile: dict[str
 
 
 def _refresh_candidate_deadline_status(candidate: Candidate, *, as_of: date | None = None) -> None:
-    today = as_of or date.today()
+    today = as_of or current_date(date.today)
     event_start = candidate.status_reference_start
     if event_start is not None and event_start <= today:
         candidate.deadline_status = "closed"
@@ -787,6 +825,7 @@ def collect_linked_opportunity_pages(
                 source_type=page.source.source_type,
                 keywords=page.source.keywords,
                 notes=f"Linked from {page.url}",
+                registry_id=page.source.source_id,
                 enabled=True,
                 blocked_link_domains=page.source.blocked_link_domains,
                 programme_key=page.source.programme_key,
@@ -806,7 +845,8 @@ def collect_linked_opportunity_pages(
     errors_by_index = {}
     with ThreadPoolExecutor(max_workers=workers) as executor:
         future_to_link = {
-            executor.submit(_fetch_source_with_optional_cache, linked_source, http_cache): (index, source_name, url)
+            executor.submit(copy_context().run, _fetch_source_with_optional_cache, linked_source, http_cache):
+                (index, source_name, url)
             for index, (source_name, url, linked_source) in enumerate(linked_sources)
         }
         for future in as_completed(future_to_link):

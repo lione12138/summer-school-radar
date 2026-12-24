@@ -10,6 +10,7 @@ from urllib.parse import quote, unquote
 
 from bs4 import BeautifulSoup, Tag
 
+from .run_date import current_date
 from .atomic_io import write_text_atomic
 from .localization import mode_zh, topics_label_zh
 from .programme_catalog import programme_path
@@ -145,7 +146,7 @@ def refresh_archive_detail(
             edition.get("financial_summary") or "Fee not stated", edition.get("financial_summary_zh") or ""))),
         session_schedule=_schedule(doc), location=bilingual(location, location_zh),
         topics=bilingual(topics_label(topics) or "Research training", topics_label_zh(topics) or "科研训练"),
-        footer=footer_section(date.today().isoformat(), root="../"),
+        footer=footer_section(current_date(date.today).isoformat(), root="../"),
     )
     write_text_atomic(target, html)
     return True

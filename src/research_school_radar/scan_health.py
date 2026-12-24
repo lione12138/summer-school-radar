@@ -6,6 +6,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any, Mapping
 
+from .run_date import current_date
 from .atomic_io import write_text_atomic
 
 
@@ -73,13 +74,14 @@ def full_scan_manifest(
     discovery_provider: str = "serper",
     discovery_stats: Mapping[str, int] | None = None,
     source_health: list[Mapping[str, Any]] | None = None,
+    offline_sample: bool = False,
 ) -> dict[str, Any]:
     payload = {
         "schema_version": SCAN_MANIFEST_SCHEMA_VERSION,
-        "generated": date.today().isoformat(),
-        "mode": "full",
-        "healthy": True,
-        "source_coverage": coverage.to_dict(),
+        "generated": current_date(date.today).isoformat(),
+        "mode": "offline-sample" if offline_sample else "full",
+        "healthy": not offline_sample,
+        "source_coverage": {**coverage.to_dict(), "success_ratio": None} if offline_sample else coverage.to_dict(),
         "http_cache": {str(key): int(value) for key, value in http_cache_stats.items()},
         "candidates": {
             "extracted": int(extracted_candidates),
@@ -106,7 +108,7 @@ def status_refresh_manifest(previous: object) -> dict[str, Any]:
     previous_full_scan = _latest_full_scan(previous)
     return {
         "schema_version": SCAN_MANIFEST_SCHEMA_VERSION,
-        "generated": date.today().isoformat(),
+        "generated": current_date(date.today).isoformat(),
         "mode": "status-refresh",
         "source_scan": previous_full_scan,
     }
@@ -116,10 +118,11 @@ def build_source_health(
     *,
     attempted_names: list[str],
     succeeded_names: set[str],
+    stale_names: set[str] | None = None,
     previous: object,
     generated: str | None = None,
 ) -> list[dict[str, Any]]:
-    generated = generated or date.today().isoformat()
+    generated = generated or current_date(date.today).isoformat()
     previous_full = _latest_full_scan(previous)
     previous_items = previous_full.get("source_health", []) if previous_full else []
     previous_by_name = {
@@ -129,11 +132,13 @@ def build_source_health(
     }
     records: list[dict[str, Any]] = []
     for name in dict.fromkeys(str(value) for value in attempted_names if str(value).strip()):
-        succeeded = name in succeeded_names
+        stale = stale_names is not None and name in stale_names
+        succeeded = name in succeeded_names and not stale
         prior = previous_by_name.get(name, {})
         records.append(
             {
                 "name": name,
+                **({"stale_if_error": True} if stale else {}),
                 "status": "healthy" if succeeded else "failed",
                 "last_attempt": generated,
                 "last_success": generated if succeeded else prior.get("last_success"),

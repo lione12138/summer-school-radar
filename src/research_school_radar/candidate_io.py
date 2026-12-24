@@ -63,7 +63,7 @@ def _coerce_candidate_value(name: str, value: Any) -> Any:
     if name == 'detail_sections':
         from .detail_content import normalize_detail_sections
         return normalize_detail_sections(value)
-    if name == "topic_evidence":
+    if name in {"topic_evidence", "evidence_excerpts", "evidence_sources"}:
         return {str(key): str(text) for key, text in value.items()} if isinstance(value, dict) else {}
     if name in {"start_date", "end_date", "deadline", "first_seen", "application_opens"}:
         return coerce_date(value)

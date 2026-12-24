@@ -3,6 +3,7 @@ from __future__ import annotations
 from datetime import date, timedelta
 from urllib.parse import quote, urlencode
 
+from .run_date import current_date
 from .site_paths import slug
 
 
@@ -36,7 +37,7 @@ def outlook_calendar_url(deadline: date, title: str, url: str) -> str:
 def calendar_data_url(deadline: date, title: str, url: str) -> str:
     start = deadline.strftime("%Y%m%d")
     end = (deadline + timedelta(days=1)).strftime("%Y%m%d")
-    stamp = date.today().strftime("%Y%m%d")
+    stamp = current_date(date.today).strftime("%Y%m%d")
     uid = f"{start}-{slug(title)}@research-seasonal-school-radar"
     summary = _ics_text(f"Application deadline: {title}")
     description = _ics_text(

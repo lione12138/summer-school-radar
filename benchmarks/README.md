@@ -103,7 +103,13 @@ a search term with a test title would invalidate the comparison.
   positive sample cannot be classified as false positives or used to estimate precision.
 
 `audit_report` looks for a matching same-day capture under the site's sibling
-`reports/` directory. It includes this sample only through the earliest deadline.
+`reports/` directory. Live scores use only editions open on the scan day, including
+that day's deadlines. Check `sample_size`, `reference_size`, `excluded_expired` and
+`valid_until` before comparing runs. From extraction onwards the live report
+requires matching start, end and deadline dates. A conflicting edition year in
+a search title or a conflicting date on a fetched record does not count as a hit.
+Missing queries, results or completed capture stages leave recall unmeasured.
+The offline command above preserves the full sample and historical stage semantics.
 Refresh the reference set with an independent search for future application windows.
 Retain earlier sets for offline comparisons. Search result text and raw errors stay
 in the ignored local reports directory.

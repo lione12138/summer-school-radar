@@ -44,6 +44,22 @@ def school_body(page):
                    text=body.get_text(" ", strip=True))
 
 
+def _registration_form(soup):
+    """Match the visible registration URL inside the school announcement only."""
+    labels = [p for p in soup.select(".box-about p")
+              if p.get_text(" ", strip=True).startswith("Please register via link:")]
+    if len(labels) != 1:
+        return ""
+    anchors = labels[0].find_all("a", href=True)
+    if len(anchors) != 1:
+        return ""
+    href = anchors[0]["href"].strip()
+    if (re.fullmatch(r"https://forms\.gle/[A-Za-z0-9_-]+", href)
+            and anchors[0].get_text(strip=True) == href):
+        return href
+    return ""
+
+
 def viasm(page):
     if not urlparse(page.url).path.startswith("/en/hdkh/"):
         return {}
@@ -65,8 +81,14 @@ def viasm(page):
     talks = re.search(r'In addition, the programme will include[^.]+\.', page.text)
     if goal:
         result['summary'] = goal[0] + (" " + talks[0] if talks else "")
+    # Keep the verified announcement as the evidence source, even when a
+    # separate form is available for registration.
+    edition = urlparse(page.url).path.rstrip('/') == '/en/hdkh/VIASM-IAMP-PMP-27'
+    if edition and page.title.startswith("VIASM-IAMP Summer School 2027"):
+        if form := _registration_form(soup):
+            result['application_link'] = form
     # This absence statement was verified for this edition, not all VIASM events.
-    if urlparse(page.url).path.rstrip('/') == '/en/hdkh/VIASM-IAMP-PMP-27' and talks and goal:
+    if edition and talks and goal:
         result['eligibility'] = (
             'General registration eligibility restrictions are not explicitly stated on the official page. '
             'The programme covers probability and mathematical physics and includes contributed talks by young participants.'

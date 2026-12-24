@@ -137,10 +137,18 @@ def test_override_invalidates_stale_translations_unless_replaced_explicitly() ->
     assert candidate.organizer_zh == "最终主办方"
 
 
+def _edition_sample(year: int):
+    """Fixture for a historical correction, independent of today's date."""
+    candidate = sample_candidate(PROFILE)
+    candidate.start_date = date(year, 7, 1)
+    candidate.end_date = date(year, 7, 11)
+    return candidate
+
+
 def test_project_overrides_fix_ieee_location_and_exclude_network_homepage() -> None:
     from research_school_radar.review import apply_overrides, load_overrides
 
-    ieee = sample_candidate(PROFILE)
+    ieee = _edition_sample(2026)
     ieee.source_url = "https://events.vtools.ieee.org/m/564683"
     ieee.location = "Hosts"
     ieee.mode = "uncertain"
@@ -169,7 +177,7 @@ def test_project_overrides_fix_ieee_location_and_exclude_network_homepage() -> N
 def test_project_overrides_correct_tinbergen_summer_school_finances() -> None:
     from research_school_radar.review import apply_overrides, load_overrides
 
-    candidate = sample_candidate(PROFILE)
+    candidate = _edition_sample(2026)
     candidate.title = "Economics of Climate Change"
     candidate.source_url = "https://tinbergen.nl/event/2026/08/24/13258/economics-of-climate-change"
     candidate.funding_available = True
@@ -189,7 +197,7 @@ def test_project_overrides_correct_tinbergen_summer_school_finances() -> None:
 def test_project_override_preserves_utn_registration_fee_coverage() -> None:
     from research_school_radar.review import apply_overrides, load_overrides
 
-    candidate = sample_candidate(PROFILE)
+    candidate = _edition_sample(2026)
     candidate.title = "Computational Linguistics Fall School 2026"
     candidate.source_url = "https://www.utn.de/en/departments/department-computer-science-artificial-intelligence/nlu/computational-linguistics-fall-school-2026/"
     candidate.application_link = candidate.source_url
@@ -226,7 +234,7 @@ def test_project_override_distinguishes_stfc_reimbursement_from_paid_package() -
     from research_school_radar.localization import financial_summary_zh
     from research_school_radar.review import apply_overrides, load_overrides
 
-    candidate = sample_candidate(PROFILE)
+    candidate = _edition_sample(2026)
     candidate.title = "STFC Introductory Summer School"
     candidate.source_url = "https://www.keele.ac.uk/astronomy-summer-school/"
     candidate.application_link = candidate.source_url
@@ -250,7 +258,7 @@ def test_project_override_distinguishes_stfc_reimbursement_from_paid_package() -
 def test_project_overrides_correct_hpi_fee_and_targeted_support() -> None:
     from research_school_radar.review import apply_overrides, load_overrides
 
-    candidate = sample_candidate(PROFILE)
+    candidate = _edition_sample(2026)
     candidate.title = 'ELIAS & HPI Engine "How to Be a (Startup-) CTO" Summer School'
     candidate.source_url = "https://ellis.eu/events/elias-hpi-engine-how-to-be-a-startup-cto-summer-school"
     candidate.application_link = candidate.source_url
@@ -281,7 +289,7 @@ def test_project_overrides_correct_hpi_fee_and_targeted_support() -> None:
 def test_project_override_corrects_prob_ai_fee_access_fund_and_location() -> None:
     from research_school_radar.review import apply_overrides, load_overrides
 
-    candidate = sample_candidate(PROFILE)
+    candidate = _edition_sample(2027)
     candidate.title = "Prob_AI Hub Winter School 2027"
     candidate.source_url = (
         "https://www.lancaster.ac.uk/data-science-and-artificial-intelligence/about-us/events/"
@@ -338,7 +346,7 @@ def test_project_override_preserves_official_ihe_api_dates() -> None:
 def test_project_override_corrects_hydrodata_organizer_location_and_fees() -> None:
     from research_school_radar.review import apply_overrides, load_overrides
 
-    candidate = sample_candidate(PROFILE)
+    candidate = _edition_sample(2026)
     candidate.title = "HydRoData 2026: Summer school about Hydrology and Data"
     candidate.source_url = "https://www.unesco-floods.eu/unesco-floods-summer-school/"
     candidate.application_link = candidate.source_url
@@ -377,7 +385,7 @@ def test_project_overrides_correct_una_europa_march_deadlines() -> None:
     ]
     candidates = []
     for url in urls:
-        candidate = sample_candidate(PROFILE)
+        candidate = _edition_sample(2026)
         candidate.source_url = url
         candidate.application_link = url
         candidate.deadline = date(2026, 9, 23)
@@ -398,7 +406,7 @@ def test_project_overrides_correct_una_europa_march_deadlines() -> None:
 def test_project_overrides_correct_ells_records_and_exclude_conference() -> None:
     from research_school_radar.review import apply_overrides, load_overrides
 
-    ds_food = sample_candidate(PROFILE)
+    ds_food = _edition_sample(2026)
     ds_food.source_url = (
         "https://www.euroleague-study.org/en/r-20338-study-offers/r-20351-summer-schools/"
         "r-21651-summer-schools-2026/summer-school-ds-food-design-of-sustainable-food-systems-6-t.html"
@@ -409,7 +417,7 @@ def test_project_overrides_correct_ells_records_and_exclude_conference() -> None
     ds_food.deadline = date(2026, 5, 20)
     ds_food.summary = "Alliance Study Offers Summer Schools MSc Programmes"
 
-    eco = sample_candidate(PROFILE)
+    eco = _edition_sample(2026)
     eco.source_url = (
         "https://www.euroleague-study.org/en/r-20338-study-offers/r-20351-summer-schools/"
         "r-21651-summer-schools-2026/exploring-your-eco-2026-exploring-the-living-cultural-and-ec.html"
@@ -444,10 +452,10 @@ def test_project_overrides_correct_ells_records_and_exclude_conference() -> None
 def test_project_overrides_clean_ellis_library_summaries() -> None:
     from research_school_radar.review import apply_overrides, load_overrides
 
-    finland = sample_candidate(PROFILE)
+    finland = _edition_sample(2026)
     finland.source_url = "https://ellis.eu/events/ellis-summer-school-at-institute-finland-2026"
     finland.summary = "Topic: AI for Research Summer School Read More"
-    saar = sample_candidate(PROFILE)
+    saar = _edition_sample(2026)
     saar.source_url = "https://ellis.eu/events/ellis-summer-school-at-unit-saarbruecken-2026"
     saar.summary = "Topic: Trustworthy AI Summer School Read More"
 

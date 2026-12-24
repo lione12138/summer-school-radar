@@ -5,6 +5,7 @@ from dataclasses import dataclass
 from datetime import date
 from typing import Any
 
+from .run_date import current_date
 from .programme_catalog import catalogue_deadline_status
 from .site_assets import render_template
 from .site_components import bilingual
@@ -188,7 +189,7 @@ def render_topic_page(
         description=bilingual(facet.description, facet.description_zh),
         count=_topic_counts(programmes),
         groups=groups,
-        footer=footer_section(date.today().isoformat(), root="../"),
+        footer=footer_section(current_date(date.today).isoformat(), root="../"),
     )
 
 

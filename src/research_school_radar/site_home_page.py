@@ -4,6 +4,7 @@ from datetime import date
 from typing import Any
 from urllib.parse import quote
 
+from .run_date import current_date
 from .localization import financial_summary_zh, topics_label_zh
 from .financial_normalization import financial_terms
 from .models import Candidate
@@ -388,7 +389,7 @@ def _archive_row(candidate: Candidate, programme_href: str = "") -> str:
 
 def _library_status(candidate: Candidate) -> tuple[str, str]:
     """Describe event timing independently from its closed application state."""
-    today = date.today()
+    today = current_date(date.today)
     start = candidate.start_date
     end = candidate.end_date or start
     if start is not None and start > today:

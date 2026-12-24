@@ -1,6 +1,7 @@
 """Explain where accepted search results left the pipeline in private audits."""
 from .publication import is_display_candidate
-from .rank import canonical_url
+from .discovery_filter import discovery_url_key
+from .evidence import document_key
 from .record_audit import audit_key
 
 
@@ -21,7 +22,7 @@ def discovery_outcomes(accepted_urls, known_urls, selected, pages, extracted, ra
             row["linked_from"] = links[url]
         if final and final != url:
             row["resolved_url"] = final
-        if url.rstrip("/") in known_urls:
+        if discovery_url_key(url) in known_urls:
             row["outcome"] = "known_source_page"
         elif url not in requested and url not in links:
             row["outcome"] = "page_budget"
@@ -56,7 +57,12 @@ def attribute_outcomes(pages_seen, ranked, audits, approved, *, enriched=()):
         if final in verified:
             row["outcome"] = "published" if is_display_candidate(verified[final]) else "publication_blocked"
         elif audit:
-            row["outcome"] = "audit_rejected" if audit.get("gate_publication") else "unverified"
+            if audit.get("gate_publication"):
+                row["outcome"] = "audit_rejected"
+            elif audit.get("discovery_verified") is True:
+                row["outcome"] = "publication_blocked"
+            else:
+                row["outcome"] = "unverified"
             row["audit_warnings"] = audit.get("validation_warnings", [])
             row["audit_fields"] = sorted({i["field"] for i in audit.get("issues", []) if i.get("field")})
         elif record:
@@ -75,7 +81,7 @@ def search_metrics(outcomes):
     """Keep each attempted URL in the capture, count distinct destinations per stage."""
     published, audited, linked = set(), set(), set()
     for row in outcomes:
-        final = canonical_url(row.get("resolved_url", row["url"]))
+        final = document_key(row.get("resolved_url", row["url"]))
         if row["outcome"] == "published":
             published.add(final)
         if row["audited"]:

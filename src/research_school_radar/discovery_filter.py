@@ -7,6 +7,8 @@ from dataclasses import dataclass
 from datetime import date
 from urllib.parse import unquote, urlsplit
 
+from .run_date import current_date
+from .evidence import document_key
 from .programme_scope import PROGRAMME_RE as _PROGRAMME_RE
 from .search import SearchResult
 from .urls import safe_external_url
@@ -31,8 +33,11 @@ _AGGREGATOR_HOSTS = {
     "freshscholarship.com",
     "globaljobsatlas.com",
     "globalsouthopportunities.com",
+    "leadersoftoday.com",
     "mindshipglobal.com",
     "opportunitiescircle.com",
+    "pathwaystoscience.org",
+    "petersons.com",
     "persmind.com",
     "phdportal.com",
     "studygraduate.com",
@@ -62,6 +67,32 @@ _INSTITUTION_RE = re.compile(
     flags=re.IGNORECASE,
 )
 _YEAR_RE = re.compile(r"\b20\d{2}\b")
+_SCHOOL_PUPIL_RE = re.compile(
+    r"\b(?:(?:high|secondary) school|pre college) (?:program(?:me)?s?|summer school|courses?)\b", re.I,
+)
+_AUXILIARY_RE = re.compile(
+    r"^(?:frequently asked questions|faqs?|(?:travel )?grants|cost and aid|financial support for enrolled students)\b"
+    r"|\b(?:application guide|guide and funding)\b",
+    re.I,
+)
+
+
+def discovery_url_key(url: str) -> str:
+    """Ignore tracking and simple terminal slashes without trimming opaque query values."""
+    key = document_key(url)
+    return key if "?" in key or "#" in key else key.rstrip("/")
+
+
+def page_priority(hit: SearchResult, today: date) -> tuple[bool, bool, bool]:
+    """Defer auxiliary pages and earlier cohorts without discarding possible leads."""
+    title = unescape(re.sub(r"<[^>]+>", "", hit.title)).strip()
+    # URLs may contain last year's slug or the posting date. Title-only
+    # ranking also makes the choice reproducible without storing snippets.
+    years = _YEAR_RE.findall(title)
+    cohort = today.year + (today.month >= 10)
+    latest = max(map(int, years), default=None)
+    deferred = bool(_AUXILIARY_RE.search(title)) or (latest is not None and latest < cohort)
+    return deferred, not _PROGRAMME_RE.search(title), latest != cohort
 
 
 @dataclass(frozen=True, slots=True)
@@ -88,7 +119,7 @@ def aggregator_discovery_leads(
     """
     if limit <= 0:
         return []
-    current_year = (today or date.today()).year
+    current_year = (today or current_date(date.today)).year
     leads: list[SearchResult] = []
     seen_titles: set[str] = set()
     for result in results:
@@ -118,7 +149,7 @@ def aggregator_discovery_leads(
 def filter_discovery_results(
     results: list[SearchResult], *, today: date | None = None
 ) -> DiscoveryFilterResult:
-    current_year = (today or date.today()).year
+    current_year = (today or current_date(date.today)).year
     accepted: list[SearchResult] = []
     rejected: Counter[str] = Counter()
     seen_urls: set[str] = set()
@@ -127,10 +158,11 @@ def filter_discovery_results(
         if reason:
             rejected[reason] += 1
             continue
-        if result.url in seen_urls:
+        key = discovery_url_key(result.url)
+        if key in seen_urls:
             rejected["duplicate_url"] += 1
             continue
-        seen_urls.add(result.url)
+        seen_urls.add(key)
         accepted.append(result)
     return DiscoveryFilterResult(accepted=accepted, rejected=dict(sorted(rejected.items())))
 
@@ -144,10 +176,20 @@ def discovery_rejection_reason(result: SearchResult, *, current_year: int) -> st
         return "social_domain"
     if _host_matches(hostname, _AGGREGATOR_HOSTS):
         return "aggregator_domain"
+    path = unquote(urlsplit(url).path).casefold()
+    # The bounded discovery client only accepts HTML. Structured collectors
+    # can still fetch official documents under their own policies.
+    if re.search(r"\.(?:pdf|docx?|xlsx?|pptx?|zip|ics)$", path):
+        return "unsupported_document"
+    if ((hostname == "github.com" and re.match(r"^/[^/]+/awesome[-_]", path))
+            or (path.startswith("/guides/") and re.search(
+                r"\bsummer (?:research program(?:me)?s|schools) for\b", result.title, re.I,
+            ))):
+        return "aggregate_listing"
     combined = _search_text(result)
     # Degree level in an eligibility snippet is not degree recruitment: e.g.
     # ICTP's short Spring College explicitly invites masters and PhD students.
-    if (_EXCLUDED_TYPE_RE.search(combined)
+    if (_EXCLUDED_TYPE_RE.search(combined) or _SCHOOL_PUPIL_RE.search(re.sub(r"[-_/]+", " ", result.title + " " + path))
             or (_DEGREE_TITLE_RE.search(result.title) and not _PROGRAMME_RE.search(result.title))):
         return "excluded_programme_type"
     if not _PROGRAMME_RE.search(combined):

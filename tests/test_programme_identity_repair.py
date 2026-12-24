@@ -122,3 +122,44 @@ def test_historical_duplicates_merge_even_when_latest_scan_has_no_edition():
     assert catalog["programmes"][0]["edition_count"] == 1
     assert programme_lookup(catalog)[edition_identity(old)]["id"] == explicit.programme_key
     assert build_programme_catalog([], catalog) == catalog
+
+
+def test_english_label_keeps_qualifier_without_changing_fallback_identity_or_links():
+    candidate = alps(url="https://school.edu/math")
+    candidate.title = "2027 Probability School (Montréal, Canada)"
+    candidate.organizer = "SLMath"
+    programme, = build_programme_catalog([candidate])["programmes"]
+    edition, = programme["editions"]
+    # Values published by the original title normalizer.
+    assert programme["id"] == "programme:1a733bbd984b8008"
+    assert programme["slug"] == "probability-school-montréal-canada-6310e57e"
+    assert edition["id"] == "edition:1fff6d49f1bfca59"
+    assert edition["detail_path"] == "opportunities/2027-probability-school-montr%C3%A9al-canada-af2c69e3.html"
+    assert programme["title"] == "Probability School (Montréal, Canada)"
+    assert edition["title"] == candidate.title
+
+
+@pytest.mark.parametrize("original, legacy, corrected", [
+    ("Ricci Flow (SLMath)", "Ricci Flow (SLMath", "Ricci Flow (SLMath)"),
+    ("Geometry 2027: Growth (CRM)", "Geometry : Growth (CRM", "Geometry: Growth (CRM)"),
+    ("Research (2027, Canada)", "Research (, Canada", "Research (Canada)"),
+    ("Winter School (Paris, 2027)", "Winter School (Paris", "Winter School (Paris)"),
+    ("(ABC) School (2027)", "ABC) School", "(ABC) School"),
+])
+def test_retained_english_labels_only_repair_generated_names(original, legacy, corrected):
+    candidate = alps(explicit=True)
+    candidate.title = original
+    previous = build_programme_catalog([candidate])
+    old, = previous["programmes"]
+    old.update(slug="kept-from-gh-pages", title=legacy)
+    untouched = deepcopy(previous)
+    for current in ([], [candidate]):
+        repaired = build_programme_catalog(current, previous)
+        record, = repaired["programmes"]
+        assert record["title"] == corrected
+        assert record["slug"] == old["slug"] and record["id"] == old["id"]
+        assert record["editions"] == old["editions"]
+        assert build_programme_catalog(current, repaired) == repaired
+    assert previous == untouched
+    old["title"] = "Preserve this editorial name"
+    assert build_programme_catalog([candidate], previous)["programmes"][0]["title"] == old["title"]

@@ -1,11 +1,9 @@
 """Replay real coverage captures at a fixed date, without HTTP or model calls."""
 import argparse
-from contextlib import ExitStack
 from dataclasses import replace
 from datetime import date
 import json
 from pathlib import Path
-from unittest.mock import patch
 
 from bs4 import BeautifulSoup
 
@@ -16,6 +14,7 @@ from .models import Page, Source
 from .parse import candidate_links
 from .programme_evidence import extract_with_programme_evidence
 from .publication import is_display_candidate, is_verified_self_funded
+from .run_date import evaluation_date
 from .utils import load_yaml
 
 
@@ -25,11 +24,6 @@ def evaluate(path=Path("benchmarks/coverage-2026-10.json")):
     sources = {source.name: source for source in _load_sources(Path("config/sources.yaml"))}
     profile = load_yaml(Path("config/profile.yaml"))
     reference = date.fromisoformat(gold["as_of"])
-
-    class FrozenDate(date):
-        @classmethod
-        def today(cls):
-            return reference
 
     def page(capture_id, source):
         capture = captures[capture_id]
@@ -43,9 +37,7 @@ def evaluate(path=Path("benchmarks/coverage-2026-10.json")):
         return Page(capture["url"], title, soup.get_text(" ", strip=True), html, source, reference)
 
     results = []
-    with ExitStack() as stack:
-        for module in ("extract", "filter", "models", "date_extraction"):
-            stack.enter_context(patch(f"research_school_radar.{module}.date", FrozenDate))
+    with evaluation_date(reference):
         for case in gold["cases"]:
             source = sources[case["source"]]
             candidates = extract_with_programme_evidence([page(key, source) for key in case["pages"]], profile)

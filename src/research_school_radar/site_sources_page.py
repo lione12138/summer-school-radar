@@ -210,6 +210,9 @@ def _extraction_label(outcome: str, health: dict) -> str:
         if health.get("cached_announcement_rechecked"):
             return bilingual("Page unavailable. The live application notice confirmed the cached school dates.",
                              "官网暂不可访问。已通过当前申请公告核对缓存中的项目日期。")
+        if stage == "stale_if_error":
+            return bilingual("A request failed. Cached content was used without revalidation.",
+                             "部分请求失败，沿用的缓存内容未经本次核实。")
         if re.fullmatch(r"http_[45][0-9]{2}", str(stage)):
             return bilingual(f"Fetch failed (HTTP {stage[5:]}).", f"抓取失败（HTTP {stage[5:]}）。")
         if stage == "access_challenge":

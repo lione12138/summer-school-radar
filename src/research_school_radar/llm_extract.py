@@ -7,6 +7,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any, Sequence
 
+from .run_date import current_date
 from .ai_cache import AICache, llm_cache_key
 from .evidence_snippets import build_evidence_snippets
 from .llm_client import BaseLLMClient, LLMClientConfig
@@ -202,7 +203,7 @@ def write_llm_sidecars(
     warnings: Sequence[str] | None = None,
 ) -> tuple[Path, Path]:
     payload = {
-        "generated": date.today().isoformat(),
+        "generated": current_date(date.today).isoformat(),
         "schema_version": AI_EXTRACTION_SCHEMA_VERSION,
         "provider": config.provider,
         "base_url": config.base_url,
@@ -214,7 +215,7 @@ def write_llm_sidecars(
     }
     text = json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
     site_path = site_dir / "ai_extractions.json"
-    report_path = reports_dir / f"{date.today().isoformat()}.ai.json"
+    report_path = reports_dir / f"{payload['generated']}.ai.json"
     write_text_atomic(site_path, text)
     write_text_atomic(report_path, text)
     return site_path, report_path
@@ -279,7 +280,7 @@ def build_llm_prompt_from_snippets(
         "When several registration deadlines exist, use the latest generally available registration deadline, not only early bird.\n"
         "Preserve all relevant participant fee tiers and currencies. Never report only the cheapest fee when the evidence lists multiple tiers.\n"
         "Normalize unambiguous dates to YYYY-MM-DD. Keep unknown when the year is absent and cannot be resolved from the same edition evidence.\n\n"
-        f"Current date: {date.today().isoformat()}\n"
+        f"Current date: {current_date(date.today).isoformat()}\n"
         f"Page title: {first.page_title}\n"
         f"Page URL: {first.page_url}\n"
         f"Source name: {first.source_name}\n"

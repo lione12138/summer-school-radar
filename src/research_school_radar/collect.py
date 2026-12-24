@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import re
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from contextvars import copy_context
 from datetime import date
 from urllib.parse import urljoin
 
@@ -76,6 +77,7 @@ def fetch_source(
         cache=http_cache,
         request_get=request_get,
     )
+    stale_if_error = response.stale_if_error
     html = response.text
     refresh_url = _meta_refresh_target(html, response.url)
     if refresh_url and refresh_url != response.url:
@@ -86,6 +88,7 @@ def fetch_source(
             cache=http_cache,
             request_get=request_get,
         )
+        stale_if_error = stale_if_error or response.stale_if_error
         html = response.text
     require_content_page(html)
     soup = BeautifulSoup(html, "html.parser")
@@ -100,6 +103,7 @@ def fetch_source(
         html=html,
         source=source,
         fetched_at=date.today(),
+        stale_if_error=stale_if_error,
     )
 
 
@@ -119,7 +123,7 @@ def collect_sources(
     errors_by_index: dict[int, str] = {}
     with ThreadPoolExecutor(max_workers=workers) as executor:
         future_to_source = {
-            executor.submit(_fetch_with_optional_cache, source, http_cache): (index, source)
+            executor.submit(copy_context().run, _fetch_with_optional_cache, source, http_cache): (index, source)
             for index, source in enumerate(sources)
         }
         for future in as_completed(future_to_source):

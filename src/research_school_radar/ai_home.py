@@ -5,12 +5,14 @@ import re
 from datetime import date
 from typing import Any, Sequence
 
+from .evidence import document_key, document_owners, is_discovery_item, record_origin
 from .extract import onsite_registration_closed
 from .fee_extraction import _fee_to_eur, fee_conflicts_with_evidence
 from .filter import apply_hard_filters
 from .models import Candidate
 from .topic_taxonomy import classify_topics
-from .rank import canonical_url, rank_candidates
+from .rank import rank_candidates
+from .run_date import current_date
 from .urls import safe_external_url
 from .utils import clean_space, sanitize_location
 
@@ -59,19 +61,20 @@ def merge_ai_for_homepage(
     if not ai_items or not profile:
         return cloned
 
-    by_url: dict[str, Candidate] = {}
-    for candidate in cloned:
-        for url in (candidate.source_url, candidate.application_link, *candidate.evidence_sources.values()):
-            key = canonical_url(url)
-            if key:
-                by_url[key] = candidate
-
+    owners = document_owners(cloned)
     new_candidates: list[Candidate] = []
     for item in _best_items_by_page(ai_items):
-        page_url = str(item.get("page_url", "")).strip()
-        matched = by_url.get(canonical_url(page_url))
-        if matched is not None:
-            _enrich_candidate(matched, item, profile)
+        doc = document_key(str(item.get("page_url", "")))
+        discovery = is_discovery_item(item)
+        key = discovery, doc
+        if key in owners:
+            matched = owners[key]
+            # No row-specific locator accompanies a page-level extraction.
+            # Never pick a catalogue row by order, or mint another copy.
+            if matched is not None and not matched.discovery_verified:
+                _enrich_candidate(matched, item, profile)
+            continue
+        if (not discovery, doc) in owners:
             continue
         candidate = _candidate_from_ai(item, profile)
         if candidate is not None:
@@ -83,14 +86,15 @@ def merge_ai_for_homepage(
 
 
 def _best_items_by_page(items: Sequence[dict[str, Any]]) -> list[dict[str, Any]]:
-    best: dict[str, dict[str, Any]] = {}
+    best: dict[tuple[bool, str], dict[str, Any]] = {}
     for item in items:
-        page_url = canonical_url(str(item.get("page_url", "")))
+        page_url = document_key(str(item.get("page_url", "")))
         if not page_url:
             continue
-        current = best.get(page_url)
+        key = is_discovery_item(item), page_url
+        current = best.get(key)
         if current is None or _item_quality(item) > _item_quality(current):
-            best[page_url] = item
+            best[key] = item
     return list(best.values())
 
 
@@ -101,30 +105,20 @@ def _item_quality(item: dict[str, Any]) -> tuple[int, int, float]:
 
 
 def _enrich_candidate(candidate: Candidate, item: dict[str, Any], profile: dict[str, Any]) -> None:
-    extraction = _extraction(item)
+    source = str(item.get("page_url") or candidate.source_url).strip()
 
     location = _trusted_text(item, "location")
     if location and candidate.location.strip().lower() in {"", "uncertain", "europe", "continental europe", "global"}:
         candidate.location = sanitize_location(location, fallback=location)
+        record_origin(candidate, "location", source)
 
     mode = _trusted_text(item, "mode").lower()
     if candidate.mode == "uncertain" and mode in {"in-person", "hybrid", "online"}:
         candidate.mode = mode
         candidate.mode_evidence = _evidence(item, "mode")
+        record_origin(candidate, "mode", source)
 
-    start = _trusted_date(item, "start_date")
-    end = _trusted_date(item, "end_date")
-    if not candidate.flexible_research_dates and candidate.start_date is None and start is not None:
-        candidate.start_date = start
-    if not candidate.flexible_research_dates and candidate.end_date is None and end is not None:
-        candidate.end_date = end
-    if candidate.start_date is not None and candidate.end_date is not None:
-        candidate.duration_days = (
-            max(session.duration_days for session in candidate.sessions)
-            if candidate.sessions
-            else max((candidate.end_date - candidate.start_date).days + 1, 1)
-        )
-        candidate.duration_evidence = _joined_evidence(item, ("start_date", "end_date"))
+    _fill_dates(candidate, item, source)
 
     deadline_type = _trusted_text(item, "application_deadline_type").lower()
     access_evidence = _joined_evidence(
@@ -136,36 +130,37 @@ def _enrich_candidate(candidate: Candidate, item: dict[str, Any], profile: dict[
     status = _trusted_status(item)
     if accepted_only_registration and status == "open":
         status = "uncertain"
-    if candidate.deadline_status != "closed" and deadline is not None and (
-        candidate.deadline is None or candidate.deadline_status == "uncertain"
-    ):
+    if candidate.deadline_status != "closed" and deadline is not None and candidate.deadline is None:
         candidate.deadline = deadline
         candidate.deadline_evidence = _evidence(item, "application_deadline")
+        record_origin(candidate, "deadline", source)
     confirmed_application_period = (
         candidate.application_opens is not None
         and candidate.deadline is not None
         and bool(candidate.opening_evidence.strip())
         and candidate.application_opens <= candidate.deadline
-        and candidate.deadline >= date.today()
+        and candidate.deadline >= current_date(date.today)
         and candidate.deadline_status in {"open", "not_open"}
     )
     if status == "closed" and _onsite_closed_in_evidence(item):
         candidate.deadline_status = "closed"
     elif status in {"closed", "not_open"} and not confirmed_application_period:
         candidate.deadline_status = status
-    elif candidate.deadline is not None and candidate.deadline < date.today():
+    elif candidate.deadline is not None and candidate.deadline < current_date(date.today):
         candidate.deadline_status = "closed"
     elif candidate.deadline_status == "uncertain" and status == "open" and candidate.deadline is not None:
         candidate.deadline_status = "open"
 
     ai_fee_display, ai_fee_eur = _trusted_participant_fee(item, profile)
     false_zero_contradiction = candidate.fee_eur == 0 and ai_fee_eur is not None and ai_fee_eur > 0
-    if ai_fee_display and (not candidate.fee or false_zero_contradiction):
+    # A missing conversion can also mean multiple unresolved participant tiers.
+    # In that case, a single price must not replace the actual fee terms.
+    missing_fee = candidate.fee_eur is None and candidate.fee.strip().lower() in _UNKNOWN | {"tba", "tbd"}
+    if ai_fee_display and (missing_fee or false_zero_contradiction):
         candidate.fee = ai_fee_display
-    if ai_fee_eur is not None and (candidate.fee_eur is None or false_zero_contradiction):
         candidate.fee_eur = ai_fee_eur
-    if ai_fee_display and (not candidate.fee_evidence or false_zero_contradiction):
         candidate.fee_evidence = _evidence(item, "fee")
+        record_origin(candidate, "fee", source)
 
     funding = _trusted_text(item, "funding")
     if (
@@ -177,6 +172,7 @@ def _enrich_candidate(candidate: Candidate, item: dict[str, Any], profile: dict[
         candidate.funding_available = True
         candidate.funding_type = _funding_types(funding)
         candidate.funding_evidence = _evidence(item, "funding")
+        record_origin(candidate, "funding", source)
 
     topics = _topic_keywords(item, profile)
     if topics:
@@ -186,18 +182,47 @@ def _enrich_candidate(candidate: Candidate, item: dict[str, Any], profile: dict[
     if eligibility and not candidate.eligibility:
         candidate.eligibility = eligibility
         candidate.target_level = _target_level(eligibility)
+        record_origin(candidate, "eligibility", source)
 
     application_url = safe_external_url(_trusted_text(item, "application_url"))
     existing = safe_external_url(candidate.application_link)
     # A programme landing page is a fallback. Do not replace a specific
     # application destination already supplied by an adapter or maintainer.
-    if application_url and (not existing or canonical_url(existing) == canonical_url(candidate.source_url)):
+    if application_url and application_url != existing and (
+        not existing or document_key(existing) == document_key(candidate.source_url)
+    ):
         candidate.application_link = application_url
+        record_origin(candidate, "application_link", source)
 
-    summary = _field_text(extraction, "chinese_summary")
+    summary = _trusted_text(item, "chinese_summary")
     if summary and not candidate.summary:
         candidate.summary = summary
+        record_origin(candidate, "summary", source)
     candidate.extraction_confidence = max(candidate.extraction_confidence, _confidence_number(item))
+
+
+def _fill_dates(candidate: Candidate, item: dict[str, Any], source: str) -> None:
+    if candidate.flexible_research_dates or candidate.sessions or (candidate.start_date and candidate.end_date):
+        return
+    start = _trusted_date(item, "start_date")
+    end = _trusted_date(item, "end_date")
+    if (start and candidate.start_date and start != candidate.start_date) or (
+        end and candidate.end_date and end != candidate.end_date
+    ):
+        return
+    first, last = candidate.start_date or start, candidate.end_date or end
+    if first and last and first > last:
+        return
+    if not candidate.start_date and start:
+        candidate.start_date = start
+        record_origin(candidate, "start_date", source)
+    if not candidate.end_date and end:
+        candidate.end_date = end
+        record_origin(candidate, "end_date", source)
+    if start and end:
+        candidate.duration_days = (end - start).days + 1
+        candidate.duration_evidence = _joined_evidence(item, ("start_date", "end_date"))
+        record_origin(candidate, "duration", source)
 
 
 def _candidate_from_ai(item: dict[str, Any], profile: dict[str, Any]) -> Candidate | None:
@@ -227,11 +252,11 @@ def _candidate_from_ai(item: dict[str, Any], profile: dict[str, Any]) -> Candida
 
     status = _trusted_status(item)
     deadline = _trusted_date(item, "application_deadline")
-    if status == "closed" or (deadline is not None and deadline < date.today()):
+    if status == "closed" or (deadline is not None and deadline < current_date(date.today)):
         return None
     start = _trusted_date(item, "start_date")
     end = _trusted_date(item, "end_date")
-    if start is not None and start < date.today():
+    if start is not None and start < current_date(date.today):
         return None
     duration = max((end - start).days + 1, 1) if start is not None and end is not None else None
     location = _trusted_text(item, "location") or "uncertain"
@@ -247,13 +272,13 @@ def _candidate_from_ai(item: dict[str, Any], profile: dict[str, Any]) -> Candida
     if not application_url.startswith(("https://", "http://")):
         application_url = page_url
     topics = _topic_keywords(item, profile)
-    summary = _field_text(extraction, "chinese_summary")
+    summary = _trusted_text(item, "chinese_summary")
 
     candidate = Candidate(
         title=title,
         type=event_type,
         organizer=clean_space(str(item.get("source_name", ""))) or "Official source",
-        source_layer="discovery" if item.get("source_layer") == "discovery" or str(item.get("source_name", "")).startswith("Discovery:") else "AI",
+        source_layer="discovery" if is_discovery_item(item) else "AI",
         region_priority="global",
         location=sanitize_location(location, fallback=location),
         mode=mode,
@@ -312,7 +337,7 @@ def _trusted_status(item: dict[str, Any]) -> str:
         return status
     deadline = _trusted_date(item, "application_deadline")
     if deadline is not None:
-        return "open" if deadline >= date.today() else "closed"
+        return "open" if deadline >= current_date(date.today) else "closed"
     return "uncertain"
 
 

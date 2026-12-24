@@ -6,6 +6,8 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
+from .record_audit import audit_operational_failure
+from .run_date import current_date
 from .utils import ROOT
 
 
@@ -39,7 +41,7 @@ def validate_ai_outputs(site_dir: Path, *, expected_generated: str | None = None
     Returns the number of usable extraction items. Operational failures are
     fatal, while ordinary evidence-validation warnings remain advisory.
     """
-    expected_generated = expected_generated or date.today().isoformat()
+    expected_generated = expected_generated or current_date(date.today).isoformat()
     semantic = _read_object(site_dir / "semantic_chunks.json")
     extractions = _read_object(site_dir / "ai_extractions.json")
     record_audit = _read_object(site_dir / "record-audit.json")
@@ -110,12 +112,7 @@ def _validate_record_audit(payload: dict[str, Any]) -> None:
     if str(payload.get("provider", "")).strip().lower() != "deepseek":
         raise AIOutputValidationError("record audit output was not produced by DeepSeek")
     warnings = _required_strings(payload, "warnings", label="record audit")
-    if any(
-        warning.startswith(
-            ("record_audit_unavailable:", "record_audit_invalid_json", "record_audit_no_source_evidence")
-        )
-        for warning in warnings
-    ):
+    if any(audit_operational_failure(warning) for warning in warnings):
         raise AIOutputValidationError("record audit reported an operational failure")
     try:
         requested = int(payload.get("requested_records", -1))
@@ -129,16 +126,11 @@ def _validate_record_audit(payload: dict[str, Any]) -> None:
         verdict = str(item.get("verdict", ""))
         if verdict not in {"pass", "needs_correction", "reject"}:
             raise AIOutputValidationError("record audit item has an invalid verdict")
-        _required_strings(item, "validation_warnings", label="record audit item")
+        item_warnings = _required_strings(item, "validation_warnings", label="record audit item")
         issues = item.get("issues")
         if not isinstance(issues, list) or any(not isinstance(issue, dict) for issue in issues):
             raise AIOutputValidationError("record audit item has an invalid issues list")
-        if any(
-            str(warning).startswith(
-                ("record_audit_unavailable:", "record_audit_invalid_json", "record_audit_no_source_evidence")
-            )
-            for warning in item["validation_warnings"]
-        ):
+        if any(audit_operational_failure(warning) for warning in item_warnings):
             raise AIOutputValidationError("record audit item reported an operational failure")
 
 
@@ -201,9 +193,21 @@ def _meaningful(value: Any) -> bool:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Validate generated semantic and DeepSeek sidecars.")
     parser.add_argument("--site-dir", type=Path, default=ROOT / "site")
+    parser.add_argument("--scan-date", type=date.fromisoformat,
+                        help="The date pinned by the scheduler before starting this full scan (YYYY-MM-DD)")
     args = parser.parse_args()
     try:
-        successful = validate_ai_outputs(args.site_dir)
+        expected = (args.scan_date or current_date(date.today)).isoformat()
+        if args.scan_date:
+            # Never infer the expected day from potentially stale output.
+            manifest = _read_object(args.site_dir / "scan-manifest.json")
+            if manifest.get("mode") != "full" or manifest.get("healthy") is not True:
+                raise AIOutputValidationError("expected a healthy full scan manifest")
+            for filename, payload in (("scan manifest", manifest),
+                                      ("candidates", _read_object(args.site_dir / "candidates.json"))):
+                if payload.get("generated") != expected:
+                    raise AIOutputValidationError(f"{filename} output is not from {expected}")
+        successful = validate_ai_outputs(args.site_dir, expected_generated=expected)
     except AIOutputValidationError as exc:
         raise SystemExit(f"AI output validation failed: {exc}") from exc
     print(f"Validated semantic ranking and {successful} DeepSeek extraction result(s).")

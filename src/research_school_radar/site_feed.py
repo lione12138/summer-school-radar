@@ -5,6 +5,7 @@ from email.utils import format_datetime
 from html import escape
 from typing import Any, Callable
 
+from .run_date import current_date
 from .models import Candidate
 from .programme_catalog import edition_identity
 from .publication import public_tier
@@ -79,7 +80,7 @@ def _candidate_feed_item(
             "funded": "Funding offered", "competitive": "Competitive funding",
             "low-fee": "Low fee", "self-funded": "Verified self-funded",
         }[public_tier(candidate)],
-        "date": candidate.first_seen or date.today(),
+        "date": candidate.first_seen or current_date(date.today),
         "summary": ". ".join(part for part in parts if part),
     }
 

@@ -145,10 +145,10 @@ pip install -e ".[dev]"
 python -m research_school_radar.cli scan --offline-sample
 ```
 
-Then open:
+The sample keeps its output separate from production scans. Open either file to check the result.
 
-- `site/index.html`
-- `reports/YYYY-MM-DD.md`
+- `logs/offline-sample/site/index.html`
+- `logs/offline-sample/reports/YYYY-MM-DD.md`
 
 Run a real fixed-source scan:
 

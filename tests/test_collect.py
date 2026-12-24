@@ -342,6 +342,7 @@ def test_fetch_source_uses_etag_cache_on_not_modified(tmp_path) -> None:
 
     second = second_fetch()
     assert "first body" in second.text
+    assert not second.stale_if_error
     assert second.title == "Cached School"
     assert seen_headers["If-None-Match"] == '"v1"'
     assert seen_headers["If-Modified-Since"] == "Wed, 01 Jul 2026 10:00:00 GMT"
@@ -448,6 +449,7 @@ def test_http_cache_uses_recent_body_after_connection_error(tmp_path) -> None:
     page = fetch_during_outage()
 
     assert "last known good body" in page.text
+    assert page.stale_if_error
     assert cache.warning_records[-1]["event"] == "http_cache_stale_if_error"
     assert cache.warning_records[-1]["reason"] == "exception:ConnectionError"
     assert cache.warning_records[-1]["url"] == source.url

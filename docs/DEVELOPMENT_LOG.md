@@ -702,3 +702,109 @@ summer window into a continuous course or substituting the application period
 for duration evidence.
 
 Explicit application-period evidence also takes precedence over an advisory not-open/closed suggestion while the verified call is current. A regression reproduces the HZDR status override; final verification reads the generated public API rather than an intermediate candidate list.
+
+## 2026-12-23 · Evidence boundaries and the structured catalogue pilot
+
+The [architecture review](ARCHITECTURE_REVIEW.zh-CN.md) used commit `171b68d0`
+as its baseline. The first migration preserves the v2 scanner and display pools,
+separates discovery and trusted evidence, and binds offline admission to the
+reviewed facts. A prior announcement without a review can remain a preview.
+It cannot use a calendar transition to obtain approval. Explicitly curated
+records keep their own verified opening windows.
+
+The cost of an audit is measured in uncached records. A simulated 81-record
+batch with 80 hits needed one fresh review. The same batch with no hits
+stopped before spending the budget. Unavailable cached responses no longer
+reset a source's failure streak.
+
+The SLMath trial paired the [catalogue](https://www.slmath.org/summer-schools)
+with the [linked admission notice](https://slmath-production-assets.sfo3.digitaloceanspaces.com/ckeditor_assets/attachments/3315/SLMath_Flyer_-_Summer_Graduate_Schools_2027_-_Nov_30_Update.pdf).
+The JSON alone provided 11 rows but no confirmed deadlines or attendance modes.
+Matching each full title and date range against the notice supplied both for
+11 rows. The department nomination quota is material to support eligibility.
+The prior year's indicative extra-student fee cannot establish the current price.
+A failed PDF request left the 11 original rows unresolved. The retry succeeded.
+An isolated run with a stub audit preserved the same 11 editions across a
+next-day refresh. This measures extraction and handoff only. No trial records
+were written to the production snapshots.
+
+After the change the September replay still found 35 of 38 known pages and
+admitted 6 of 9 expected positives with zero false admissions. The five October
+cases matched all checked fields. Disabling domain dispatch still introduced
+one false admission in October, so these tests support keeping the specialized
+readers. The registered SLMath collector no longer constructs synthetic HTML.
+The existing Business Data Science snapshot contains an older fee in a hidden
+row. The corresponding correction now carries its edition year. A fresh
+source scan is needed to replace the stored value.
+
+## 2026-12-24 — Call extraction and discovery budget
+
+Three separate replays used the December 23 evaluation day. None changed the
+production snapshots or called a search or language model API.
+
+| Replay | Before | After | Interpretation |
+| --- | ---: | ---: | --- |
+| Selected search pages | 40 | 40 | Nine choices changed among 53 previously accepted, unseen URLs. |
+| Course candidates from 90 cached detail pages across 24 providers | 26 | 30 | All four additions were upcoming. Ten records still passed public channel checks. |
+| Twelve official calls with exact start, end and deadline | 5 | 8 | The extractor received the same twelve pages directly. |
+| Calls without a deterministic hard failure | 2 | 4 | All twelve remained unpublished without an audit. |
+
+Search replay retained previously accepted hits because the capture omits
+snippets. It exercised the new exclusions and title ranking, leaving the
+query set unchanged. The extraction replay bypassed search. These counts do
+not measure a change in live search recall or the number of new public listings.
+This sample has now informed development. Use a fresh independent set for the
+next estimate.
+
+The [Washington programme page](https://www.ipd.uw.edu/undergraduate-research/)
+contains separate research opportunities. Keeping only the named summer panel
+removed an unrelated August deadline. The [Leuven call](https://www.kuleuven.be/english/summer-schools/history-of-education/history-of-education-summerschool-2027)
+and [UIC schedule](https://undergradresearch.uic.edu/about-us/programs/summer-research-opportunities-program-for-undergraduates/)
+exposed two date formats. The [ETH announcement](https://worldfoodsystem.ethz.ch/education/summer-schools.html)
+kept a dated opening notice after registration had opened. The
+[Vienna application page](https://training.vbc.ac.at/how-to-apply/) was
+reachable from the school page, but two attendance windows prevented a
+single-track inference. EERA lacked a deadline on the landing page. The
+two Amgen calls still lack an unambiguous generic extraction path.
+
+An additional [CAJAL detail](https://cajal-training.org/on-site/advanced-imaging-techniques/)
+was absent from the cached cohort. Its live page reproduced two separate
+errors. The price separator must be retained to read EUR 4,500. A later
+description of partial registration support must also preserve the limited
+grant offer. With both fixes the course is outside the competitive directory
+price cap. Tests also cover a lower fee that can enter the competitive tier.
+
+The Windows and manual cloud runners now carry one evaluation day through
+their workers and validation stages. The live reference denominator drops
+expired calls individually. The historical comparison retains all twelve.
+
+### 2026-12-24 — Isolated scan and release rehearsal
+
+Two full runs used the December 23 snapshot as their starting point. Only
+the browser-enabled validation run supplied the next snapshot. In the first
+run two open records disappeared. The VIASM announcement links to a form
+whose title and dates match the school. Its organizer paragraph now has
+priority in the audit packet. A third-party repost had made SustainERA's
+original page look shared. The original discovery record may retain its own
+page if the competing reference is only an outbound application link.
+Shared listing pages and multiple field owners remain excluded.
+
+The validation run fetched 171 of 193 sources, down from 175. Of these, 93
+produced records and 78 yielded none. CAJAL, CISM and CISPA produced records
+after repeated empty scans. Four other sources became unavailable. Sixteen
+sources had failed five or more times in succession. The new site retained
+all 15 open editions and added 11 SLMath schools with conditional funding.
+The shared call requires departmental nomination. Quotas vary by institution
+and places beyond the quota can incur costs. Catalogue display titles now
+preserve punctuation without changing identity normalization or existing URLs.
+
+Brave returned 150 results across 24 discovery and eight resolution queries.
+The pipeline fetched 34 pages, extracted 18 candidates, audited five and
+published one already listed edition. The live reference set matched 1/12.
+The 11 additions came from the fixed catalogue. Record audit used 58 cache
+hits and 13 misses for 71 records on the validation run. This measures
+workload only. The first run had warmed the cache. No billing total is inferred.
+
+The offline status build retained all 179 seeded historical pages. The 26
+open edition IDs, titles, tiers and deadlines matched the full run. All three
+feeds matched by GUID and the cleaned site passed integrity validation.

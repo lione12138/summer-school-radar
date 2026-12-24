@@ -15,15 +15,12 @@ pip install -e ".[dev]"
 python -m research_school_radar.cli scan --offline-sample
 ```
 
-然后查看：
+离线样例默认写入 `logs/offline-sample/`。可打开
+`logs/offline-sample/site/index.html` 或 `logs/offline-sample/reports/YYYY-MM-DD.md`。
+样例状态放在该目录下的 `data/`，与正式扫描隔离。显式指定的 `--data-dir`、
+`--reports-dir` 和 `--site-dir` 分别优先于对应的默认路径。
 
-- `reports/YYYY-MM-DD.md`：Markdown 报告
-- `site/index.html`：静态网页
-- `site/candidates.json`：schema v2 候选快照；`opportunities` 保存首页展示副本，`scanner_opportunities` 隔离保存 RSS 使用的确定性扫描记录
-- `site/curated.json`：人工维护的高可信记录
-- `site/feed.xml`：RSS feed
-
-真实来源扫描：
+真实扫描默认使用仓库下的 `data/`、`reports/` 和 `site/`。
 
 ```powershell
 python -m research_school_radar.cli scan
@@ -61,47 +58,54 @@ python -m research_school_radar.cli scan --refresh-http-cache
 
 ## 核心工作流
 
-```text
-config/sources.yaml
-        |
-        v
-collect.py + http_cache.py  -> 抓取固定来源页和候选详情页
-        |
-        v
-parse.py                  -> 发现候选机会链接
-        |
-        v
-extract.py                -> 规则抽取 Candidate 结构化记录
-        |
-        v
-filter.py                 -> 应用硬筛条件
-        |
-        v
-rank.py                   -> 打分和去重
-        |
-        +--> report.py    -> reports/YYYY-MM-DD.md
-        |
-        +--> site.py      -> site/index.html + JSON/RSS/SEO 文件
-        |
-        +--> storage.py   -> data/seen.json
-```
-
-可选 AI 分支：
+Summa 在一个 Python 应用中运行。来源适配器负责读取外部格式，共用模块负责
+判断证据属于哪一届、哪些届次可以展示。
 
 ```text
-pages
-    -> semantic chunks
-    -> evidence snippets
-    -> DeepSeek extraction
-    -> evidence-ID validation
-    -> homepage candidate copies + sidecar JSON
+固定页面 + 结构化采集器 + 有限额的搜索发现
+    -> 抽取 -> 硬筛 -> 排序 -> 扫描原始记录
+    -> 展示副本 -> 可选的证据补全与整条记录审核
+    -> publication_batch.py -> 获准届次 -> 网站和公开 API
+扫描原始记录 + 匹配的获准届次 -> Markdown 和 RSS
 ```
 
-AI 分支不会覆盖扫描器原始 `Candidate` 对象。它只会在生成首页时对候选副本填补缺失字段，然后重新运行同一套硬筛选和排序。Markdown 报告、RSS、seen-state 和 curated 数据仍以规则候选为准。
+`config/sources.yaml` 通过 `collector` 字段启用直接采集器。结构化采集器可以
+随记录一并返回证据页。搜索发现使用相同的抽取与发布规则，不自动把新域名加入来源表。
 
-结构化 collector 生成的记录使用 `Candidate.identity_key` 作为稳定身份。去重时它优先于 URL、标题和日期相似度，并贯穿 candidate JSON、seen-state、RSS GUID 和详情页文件名。
+### 证据归属与届次边界
 
-`config/sources.yaml` 同时控制普通页面来源与直接 collector。只有启用且声明了 `collector` 的来源才会调用对应的 `api_sources.py` 收集器，不存在另一套隐藏的硬编码启用列表。
+`evidence.py` 分开判断文档身份与长期项目身份。文档匹配会去掉已知跟踪参数，
+保留有意义的查询串、重复参数和页内锚点。只有同类来源中能唯一归属的文档
+才可用于 AI 补值。同一目录列出多门课程时，整页陈述不能分配给每一门课。
+搜索发现的候选独立审核，获准后按届次去重，不把其中的事实转填给固定来源。
+整条记录审核时，若转载页仅把原文用作报名链接，唯一的原始搜索记录仍可使用
+自己的页面作为证据，其他记录不能借用。若多条记录将同一页作为原文或字段
+证据，仍排除该共享页面。
+
+采纳其他页面的字段时，值、原文和出处 URL 一起保留。审核和详情页读取同一份字段
+出处。对复用网址的修正用明确的 `identity_key` 或 `edition_year` 限定届次。
+连续两届学费相同不能证明奖学金仍在。SFI 读取当期资助说明，HZDR 核对申请窗口
+是否对应该届。缺少证据或证据冲突时不据此补值。
+
+### 每轮运行共用一次发布判断
+
+完整扫描只生成一次展示副本并重跑硬规则。`publication_batch.py` 分开保存内部
+快照与获准展示集合，只翻译后者的项目记录。Markdown 和 RSS 只读取与获准记录
+届次、来源层级、来源及申请网址、可分发档位和截止日一致的扫描原文。人工核实记录单独维护。
+来源统计优先沿用注册表标识，跟进详情页后仍能追溯到原始入口。默认用采集器键或
+原始入口网址标识来源，需要跨网址变更保留归属时可以在注册表设置明确的 `id`。
+
+schema v2 快照的 `opportunities` 保存展示副本，`scanner_opportunities` 保存扫描
+原文。经过审核的扫描还在 `publication_audit` 中保存规则签名和已获准事实的指纹，
+指纹包含证据。`refresh-status` 以本轮统一日期离线复核。状态、排序和
+翻译变化不影响批准。被审事实或规则变化后须重新审核。已有批准和开放日期证据的
+预告，在其他条件满足时可于开放日转为开放，截止日当天仍开放。旧快照中的预告
+缺少这份批准，须等待一次带审核的扫描。
+
+`record_audit.max_records` 限制每轮需要新审核的记录数，默认 80 条，与抽取
+页数预算分开。命中缓存仍会复核证据和规则。到达或越过开放日、截止日、项目及
+分期的起止日期时，审核缓存键随之变化。未命中条数超限时，在发出任何新记录
+审核请求前停止。生产环境仍要求审核完整覆盖，才允许替换上一次合格快照。
 
 ## 关键文件
 
@@ -157,13 +161,13 @@ AI 分支不会覆盖扫描器原始 `Candidate` 对象。它只会在生成首�
 
 ## Fully Qualified 条件
 
-机会必须同时满足：
+默认配置中，`fully_qualified` 要求同时通过硬筛选和推荐条件。公开目录另有费用规则。
 
-- 申请开放，或 deadline 未过期
-- duration 至少 4 天
-- 明确存在 scholarship、travel grant、tuition waiver、stipend、accommodation support 等 participant funding；或者可确认的总费用按参考汇率换算后不超过 400 EUR
-- in-person 或 substantially on-site，不是 online-only
-- 项目属于真实的短期科研训练；学科主题标签只用于分类，不作为公开资格条件
+- 正在接受申请且未超过截止日
+- 时长至少 4 天
+- 有证据确认参加者可获资助，或确认总费用折算后不超过 400 欧元。仅有竞争性资助名额不满足该项
+- 线下或包含实质性线下教学
+- 项目属于真实的短期科研训练。学科主题标签只用于分类
 
 发布前先检查截止状态、时长、线下参与、网址、标题、证据和审计结果。public_tier 为每个开放届次确定唯一档位，依次为资助精选、竞争性资助、低费用与免费、官网核实自费和费用未知的普通项目。竞争性资助和自费项目按未扣除奖学金的已知价格核对总额 1,500 欧元及每天 150 欧元两项上限。公开 API 保留原有 directory_tier，新增 funding_tier 精确表示档位。
 
@@ -181,14 +185,13 @@ Summa 面向 MSc、PhD、postdoc 和 early-career research training，不限制�
 
 ## 资金可及性规则
 
-资金硬条件满足以下任意一种即可：
-
-- 页面明确提供 participant funding；
-- 能明确抽取并换算的总费用不超过 `maximum_unfunded_fee_eur`，默认是 400 EUR。
+低费用推荐采用 `maximum_unfunded_fee_eur`，默认上限为 400 欧元。参加者资助
+需要明确证据，竞争性名额和保证提供的支持分开展示。已核实自费及费用未知
+记录分别通过 `publication.py` 中对应的目录条件判断。
 
 `extract.py` 会识别常见货币代码和符号、免费参加以及费用区间。遇到费用区间时使用最高金额，避免只按早鸟价误判。外币通过 `config/profile.yaml` 中的 `financial_access.approximate_currency_to_eur` 固定参考汇率换算。
 
-固定汇率让扫描保持免费、确定性运行，不需要汇率 API key。它不是实时市场汇率，并且采用偏保守数值。币种或金额无法可靠识别时，项目仍进入 near-match，不会自动视为低费用。
+固定参考汇率不依赖汇率 API。币种或金额无法可靠换算时，不能据此推荐为低费用项目。
 
 ## Doctoral School 的口径
 
@@ -205,10 +208,9 @@ Summa 面向 MSc、PhD、postdoc 和 early-career research training，不限制�
 
 ## DeepSeek / AI 边界
 
-默认扫描不依赖任何 LLM，也不需要 API key。可选 AI 分支做两件事：
-
-1. 用 `BAAI/bge-m3` 对已抓取页面做语义排序，挑出更可能包含机会信息的 chunk；
-2. 把短编号证据片段发送给 DeepSeek，生成结构化草稿和中文展示文案。
+默认扫描不依赖 LLM 或 API 密钥。可选 AI 分支使用 `BAAI/bge-m3` 对已抓取页面
+的片段做语义排序。DeepSeek 依据编号证据生成结构化草稿、审核记录，再翻译
+获准展示的项目。
 
 当前代码只支持 DeepSeek 作为远程 LLM provider。配置方式：
 
@@ -221,14 +223,11 @@ python -m research_school_radar.cli scan --enable-semantic --enable-llm-extracti
 
 DeepSeek 收到的是筛选后的短证据片段，不是完整网页，也没有浏览器控制权。模型输出必须引用 evidence IDs；`llm_validate.py` 会检查 ID 是否存在、字段是否有对应上下文、日期/费用/closed 语言是否有明显冲突。带 validation warning 的字段不会用于首页 merge。
 
-搜索采用两阶段分工。显式传入 `--include-discovery` 时，Serper 对
-`config/queries.yaml` 中的受控查询做跨站发现，结果始终标记为
-discovery 来源。抓取前会先排除社交/聚合域名、错误项目类型、明确过期
-年份、缺少项目类型信号或官网信号的结果；正常固定来源扫描不会自动运行
-这一阶段。对于已经来自
-可信来源的候选，Brave 只执行 `site:官网域名` 精搜，用来补充申请页、
-截止日期、费用和资助信息。随后页面仍由 `bge-m3` 重新召回，DeepSeek
-只读取编号证据。缺少任一搜索 key 都不会中断确定性扫描。
+显式传入 `--include-discovery` 时，扫描器按 `config/queries.yaml` 做跨站搜索，
+优先使用 Serper，未配置时使用 Brave。结果始终标记为 discovery 来源。抓取前先
+排除社交或聚合域名、错误项目类型、明确过期年份、缺少项目信号或官网信号的结果。
+补充已有可信候选的申请入口、截止日期、费用和资助信息时，Brave 只执行
+`site:官网域名` 精搜。`bge-m3` 对页面片段重新排序，DeepSeek 只读取编号证据。
 
 完整两阶段命令如下：
 
@@ -242,7 +241,8 @@ Serper 与 Brave 也可以分别启用；不传 `--include-discovery` 时，不�
 跨站广搜。
 
 GitHub Actions 的 `discovery` 开关适用于手动 `audit` 和 `ai` 模式，从仓库
-Secret 读取 `SERPER_API_KEY`。本地完整扫描自动启用 discovery；仅刷新状态时不搜索。
+Secret 读取 `SERPER_API_KEY` 或 `BRAVE_SEARCH_API_KEY`。本地定时完整扫描启用
+discovery，仅刷新状态时不搜索。
 现有仓库也可以使用兼容名称 `SERPER_SEARCH_API_KEY`。
 
 语义阶段仍可保留最多 150 页；进入 DeepSeek 前再排除 listing/通用页、
@@ -399,7 +399,7 @@ python -m playwright install chromium
 优先级最高的改进：
 
 1. 给 deadline、funding、duration、mode 加更细的 field-level confidence 和 evidence 展示
-2. 继续补高价值来源的 source-specific parser 或 direct collector
+2. 新增专用解析器前先用已有采集器回放漏检届次，比较新增正确届次和请求开销
 3. 增加 `review promote` 命令，把 `site/candidates.json` 候选提升到 `data/opportunities.yml`
 4. 对高分新候选自动开 GitHub issue 或 PR，标签为 `needs-review`
 5. 增加 weekly digest、Telegram 或 email 订阅
@@ -413,7 +413,7 @@ python -m playwright install chromium
 - near-match 不能伪装成 fully qualified
 - deadline 和 funding 必须尽量保留证据
 - 简单可靠的 scanner 优于不可解释的 autonomous browser
-- LLM 只能辅助抽取和翻译，不应控制搜索和浏览
+- DeepSeek 辅助抽取、审核和翻译，网络访问由扫描器控制
 - curated quality 比链接数量更重要
 
 
@@ -449,7 +449,18 @@ Windows 任务增加每 15 分钟重试、最多 3 次，并隐藏 PowerShell �
 来源可显式设置 `tls_trust: system`，使用系统信任库校验证书，并传递给关联页面；不关闭 TLS 验证或修改全局 SSL。SZN 使用官方课程目录，课程抽取限定 Joomla 正文，避免导航日期污染。ESSLLI 使用 Tartu 2027 官方主办页及限定适配器，区分讲师招募/支持和学生报名；年度主办入口需随届次复核。
 
 
-来源注册表新增 `collector_north_america.py` 中的 `slmath` 和 `crm_schools`。SLMath 以 JSON Accept 请求官方接口，单独识别带届次的提名开放公告；CRM 最多跟进 20 条学校目录活动路由，要求动态详情正文成功加载。两者保留逐课程日期与身份；SMS、CRM-PIMS 概率学校在日期一致时使用共同身份去重。TRISEP 和 Perimeter 使用限定正文抽取。证据与未确定字段见 `NORTH_AMERICA_SOURCES.md`。
+SLMath 试点通过 `collector_north_america.py` 和 `structured.py` 直接读取官方
+JSON 中的课程字段，逐条保留指向目录原始行的证据链接。仅有地点不能证明线下授课。
+
+`pdf_evidence.py` 读取官网目录直接链接的小型年度招生简章 PDF。只访问指定的
+HTTPS 主机，不跟随重定向，失败时不用旧缓存。收到 HTTP 304 确认后可复用逐页文本。
+简章年份必须匹配，且完整课程标题与起止日期必须在日程中唯一对应。核对通过后，
+才补充住宿制线下形式、资格和院系提名窗口。学生须由所在院系的研究生培养负责人
+提名。当地费用和部分差旅支持受机构名额限制，超出名额的学生可能需要自费。
+不沿用旧届收费金额。简章缺失、无法读取或匹配失败时，只保留目录记录供复核。
+
+CRM 最多跟进 20 条课程活动链接，要求动态详情正文成功加载。SMS、CRM-PIMS
+概率学校在两份目录日期一致时使用共同身份去重。TRISEP 和 Perimeter 限定正文范围抽取。
 
 
 `collector_us_modules.py` 新增由注册表控制的 `sismid`、`sisg` 采集器，从带日期表格逐门抽取可选模块，不把整个培训系列的外部时间窗当作连续课程。`us_school_adapters.py` 修复 DL4SCI 行内文本拆分，隔离 ORNL NNS 正文证据。费用上限不转成精确价格，条件性注册费减免保留限制。Incapsula 错误正文被判为访问失败。
@@ -475,7 +486,9 @@ ANSTO 使用 EOI 申请截止日期，不使用录取后的注册截止日期。
 
 复核队列记录待确认费用、缺乏证据的资助声明和需要明确范围的条件资助，并单列字段完整度。旧有抽取置信度仅为启发式分数，不是经过校准的正确概率。整条记录审计增加“条件资助却被标成 funded”的交叉检查。原有发布安全门禁、扫描记录与展示副本隔离继续生效。
 
-ALPS 仅合并来源配置中明确登记且属于同届的主页、申请页和费用页。当前主页纠错写入 `data/overrides.yml`，用 `edition_year` 限定年份；状态刷新即可生效，不修改完整扫描快照。后续扫描使用修正后的适配器和分类器。确定性回归测试无需新增付费 API 调用。
+ALPS 仅合并来源配置中明确登记的同届主页、申请页和费用页。状态刷新读取
+`data/overrides.yml` 中的修正，不修改完整扫描快照。修正若改变已审事实，
+原有批准随之失效，须再次通过审核。
 
 
 后续校验：`financial_evidence.py` 提取住宿、餐食和差旅各自的证据事实，先识别否定与转折，再判断覆盖范围。覆盖声明互相矛盾时触发公开展示硬门禁，并进入整条记录审计。待确认价格不能作为低费用推荐或排序加分依据；自费卡片和详情明确显示“价格待确认”。无网络状态刷新为站点内部复核文件增加 `normalization_review` 当前视图，同时保留完整扫描的历史队列及 AI 审计信息，不改写源数据队列。当前视图每次重新计算，已经解决的问题会消失。AI 补充主题时保留旧快照标签的主分类身份，但不会为旧标签伪造证据。
@@ -496,8 +509,9 @@ Discovery 只增加普通 Page 输入，保留 discovery 来源标记。每次�
 8 条官方页解析查询、40 个新结果页。抓取前和每次重定向检查公网 DNS，限制时间、HTML 大小和跳转次数。
 搜索异常可见并安全降级，固定源继续工作；不自动改写来源表。现有 record audit 必须明确确认
 官方来源、科研训练身份、已抓取的申请入口，并引用有效 evidence ID 和原文。缺失、失败或预算外
-未审核的发现记录不得发布。批准仅保存在展示副本的 discovery_verified 字段中，供无网络刷新复用；
-原始 scanner/RSS 记录仍不获批准，最终发布继续遵守硬规则。审核 sidecar 保存拒绝原因，后续扫描通过
+未审核的发现记录不得发布。展示副本保存 `discovery_verified`，无网络刷新还会
+检查快照中的 `publication_audit`（如有），并重新执行确定性发布规则。扫描原文
+不会被 AI 文本替换。审核文件保存拒绝原因，后续扫描通过
 现有证据缓存重试，不新增 quarantine 状态机。
 
 离线 benchmark 固定日期，回放 30 个官方页案例和 10 个合成边界，区分抽取召回与发布 precision/recall，
@@ -535,9 +549,9 @@ programme_scope.py 统一暑期学生及暑期科研项目词汇。普通实习�
 
 申请预告保存 application_opens 和原文 opening_evidence，并在独立的“即将开放”
 区展示。要求未来开放日与截止日、官方来源、符合要求的形式和时长，且没有其他
-硬规则失败；不计入开放数量或 RSS。本轮仅展示明确公布开放日期的预告，尚无
-开放日期的公告留在审核数据中。每日刷新不会仅凭预期日期到来便把旧记录自动
-改为开放，需要新的官方扫描确认。
+硬规则失败。预告不计入开放数量或 RSS。缺少明确开放日期的公告留在审核数据中。
+已获审核批准的预告，在事实、证据和规则仍与批准一致时，可由每日刷新在申请
+窗口内转为开放。
 
 限定搜索在既有 24 条查询预算中最多预留四条，对连续至少三次零产出的来源做
 同主机搜索。每日轮换避免长期遗漏；结果必须匹配来源主机，并继续作为 discovery
@@ -554,11 +568,50 @@ programme_scope.py 统一暑期学生及暑期科研项目词汇。普通实习�
 `quality.coverage_stages` 按来源汇总。来源页用 `?health=repeated-empty` 查看
 连续至少三次访问成功但无候选的来源。以上统计无法判断官网实际有多少个项目。
 
+来源请求成功或收到 304 重新确认，才计入 70% 覆盖率门槛的成功数。来源页或
+直接采集器使用 `stale_if_error` 回退时，缓存内容可继续用于提取，本次访问记为
+失败，保留原 `last_success` 并递增 `consecutive_failures`。HTTP 统计中的
+`stale_fallbacks` 按请求计数，包含详情页，不能直接从成功来源数中扣减。
+
 发现流程沿用每轮 24 条基础查询、至多 8 条官网追踪查询、40 个搜索页面的上限。
-按申请季轮换检索，零产出来源占用基础预算。同一查询先处理有项目名称的页面。
+按申请季轮换检索，零产出来源占用基础预算。不同查询轮流分配抓取名额，
+本季有明确项目名的页面优先，旧届次和辅助页靠后。跟踪参数不重复占用名额，
+项目专属查询参数和目录锚点仍保留。非 HTML 附件在分配名额前剔除，
+配置过的专用采集器仍可按各自规则读取附件。
 搜索和固定来源共用 8 次单跳追踪机会。合作方转载须同时给出项目专属路径与报名语境。
 新页面仍须通过发现项目的证据审核。私有报告记录拒绝阶段、链接来源和届次日期。
 样本分母和范围见[评测说明](../benchmarks/README.md)。
+
+开启搜索发现的完整扫描（含 Windows 定时任务）与手动审计共用
+`discovery_benchmark.score_capture`，直接复用本轮记录，不增加请求。
+扫描日期、查询轮次、结果数量须一致。从样本的 `as_of` 起，每个项目分别计入
+分母至其截止日当天。12 月样本在 2027 年 1 月 3 日有 12 项，1 月 4 日有 10 项，
+2 月 1 日有 3 项，2 月 2 日全部到期。`valid_until` 表示当前分母保持不变的
+最后一天。跨次比较应使用相同的有效子集。
+
+清单的 `quality.discovery_sample` 保存状态和按届次统计的六阶段命中数与召回率，
+涵盖搜索、预筛、抓取、提取、审核、发布。实时评测从提取阶段起要求起止日期和
+截止日全部匹配。日期匹配且审核拒绝的记录仍计入审核阶段。跟进链接可以补回
+搜索未直接命中的项目。历史回放沿用原来的阶段定义及完整样本。私有报告
+`reports/YYYY-MM-DD.discovery.json` 保留逐届命中、漏检及届次不符的明细。
+样本过期或缺失、记录中断、无搜索结果时只记状态，不填召回率。有实际结果且
+未命中才记零。这个正例样本无法衡量准确率或全网召回率。
+
+### 项目边界与扫描日期
+
+登记为 `research_training_provider` 的培训机构在列表与详情提取时共用课程识别条件。
+课程卡片需要单一日程和可识别的截止日才能优先抓取。明确标为虚拟课程的标题
+优先于页脚的通用线下支持说明。费用提取保留 `4.500 €` 和 `85.50 EUR` 中的分隔符。
+
+搜索发现页包含多个并列项目区块时，只有一个区块明确对应目标项目才取其正文、
+申请链接及结构化日期。多个区块都符合时保留为未确定。教学日期排除明确标注的
+报名时段。纯数字日/月区间至少有一个日数大于 12 才采用。明确的开放通知结合
+截止日及评估日判断。日期冲突或另有暂缓开放说明时不自动转为开放。
+
+Windows 定时任务与手动云端扫描通过 `--scan-date` 向扫描及 AI 校验命令传入
+相同的启动日。工作线程沿用该日期。指定日期校验需要同日的健康全扫清单、
+候选快照及四份 AI 输出。实际抓取时间和缓存时效仍使用真实时钟。
+日后刷新状态时按新的刷新日重新判断。
 
 Perimeter 报名公告同时列出另一项实习。仅当暑校主页返回 403 时，允许用该页
 14 天内的缓存核对其直接链接的实时申请公告。机构、开放申请入口、项目、起止和截止日期

@@ -68,3 +68,28 @@ def test_aggregator_results_are_leads_only_and_never_accepted_as_evidence() -> N
     filtered = filter_discovery_results([lead], today=date(2026, 8, 4))
     assert filtered.accepted == []
     assert filtered.rejected == {"aggregator_domain": 1}
+
+
+def test_page_slots_are_reserved_for_fetchable_programme_pages():
+    def hit(path):
+        return _result("University Summer School 2027", "https://example.edu/" + path)
+
+    links = [hit(path) for path in [
+        "call.PDF?version=2027", "files/course%2Epdf", "high-school-programs/aid",
+        "pre-college-program/cost", "university?content/2964&utm_source=search",
+        "university?content/2964", "university?content/2965", "university?content/2965#track-b",
+    ]]
+    links += [_result("GitHub - AI Summer School list", "https://github.com/user/awesome-ai-summerschool"),
+              _result("Summer research programs for undergraduates 2027", "https://opendoors.to/guides/research")]
+    filtered = filter_discovery_results(links, today=date(2026, 12, 23))
+    assert filtered.accepted == [links[4], links[6], links[7]]
+    assert filtered.rejected == {"unsupported_document": 2, "excluded_programme_type": 2,
+                                 "aggregate_listing": 2, "duplicate_url": 1}
+
+
+def test_third_party_programme_directories_supply_titles_only():
+    leads = [_result(f"Climate {i} Summer School 2027", f"https://www.{host}/program")
+             for i, host in enumerate(("leadersoftoday.com", "petersons.com", "pathwaystoscience.org"))]
+    day = date(2026, 12, 23)
+    assert aggregator_discovery_leads(leads, today=day) == leads
+    assert filter_discovery_results(leads, today=day).rejected == {"aggregator_domain": 3}

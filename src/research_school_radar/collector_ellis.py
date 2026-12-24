@@ -9,6 +9,7 @@ import requests
 from bs4 import BeautifulSoup
 from dateutil import parser as date_parser
 
+from .run_date import current_date
 from .extract import (
     _deadline_status,
     _duration_days,
@@ -170,7 +171,7 @@ def _infer_no_year_date(value: str, event_start: date) -> date | None:
 def _enrich_ellis_deadlines(candidates: list[Candidate], *, http_cache: HttpCache | None = None) -> None:
     """Render the detail pages of upcoming ELLIS events to read their deadline,
     which the listing does not carry. No-op without Playwright."""
-    today = date.today()
+    today = current_date(date.today)
     upcoming = [c for c in candidates if c.start_date is not None and c.start_date >= today][:15]
     rendered = _page_data_for_urls([c.application_link for c in upcoming], http_cache=http_cache)
     follow_up_urls = _ellis_follow_up_urls(rendered)

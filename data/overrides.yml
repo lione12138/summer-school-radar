@@ -7,6 +7,7 @@
 # Schema:
 # overrides:
 #   - url: https://example.org/official-school
+#     edition_year: 2027    # year the programme starts, not the deadline year
 #     status: update        # update | exclude
 #     note: Official page confirms the application deadline.
 #     fields:
@@ -15,6 +16,11 @@
 #       fee: 300 EUR
 #       fee_eur: 300
 #       deadline_evidence: Application deadline is 15 October 2026.
+#
+# Use an exact edition identity_key instead of edition_year for flexible
+# dates or to repair an incorrectly extracted start year. Only stable naming
+# corrections and exclusions may match a recurring URL without a cohort.
+require_edition_scope: true
 overrides:
   - url: https://www.ictp-saifr.org/sarlw2027/
     edition_year: 2027
@@ -109,6 +115,7 @@ overrides:
         fee_evidence: https://perimeterinstitute.ca/undergraduate-summer-programs
         funding_evidence: https://perimeterinstitute.ca/undergraduate-summer-programs
   - url: https://indico.ictp.it/event/11407
+    edition_year: 2027
     status: update
     note: Official programme checked on 2026-09-12; the deadline is 15 Nov 2026 and the venue is Allan, Jordan. Indico is the publishing platform, not the organizer.
     fields:
@@ -122,6 +129,7 @@ overrides:
       summary: The Al-Nour Winter School on Fusion Science runs from 4 to 8 January 2027 in Allan, Jordan. It introduces students and early-career scientists to fusion science. Accommodation and meals are covered for accepted applicants; travel support may be requested.
       summary_zh: 阿尔努尔聚变科学冬季学校将于2027年1月4日至8日在约旦阿兰举行，面向学生和青年科研人员介绍聚变科学。录取者的住宿和餐食费用由项目承担，旅行资助可另行申请。
   - url: https://www.utn.de/en/departments/department-computer-science-artificial-intelligence/nlu/computational-linguistics-fall-school-2026/
+    edition_year: 2026
     status: update
     note: The official UTN programme content identifies the intended audience and academic focus; after the 15 July early-bird cutoff, regular fees are EUR 150 for students and EUR 200 for non-students, while selected participants may receive a registration-fee scholarship.
     fields:
@@ -140,6 +148,7 @@ overrides:
       summary: "A biennial Computational Linguistics Fall School with two course weeks covering methodological and applied CL/NLP topics not typically offered in regular degree programmes."
       summary_zh: "一项两年一届的计算语言学秋季学校，为期两个课程周，涵盖常规学位课程中较少开设的计算语言学与自然语言处理方法及应用主题。"
   - url: https://ellis.eu/events/elias-hpi-engine-how-to-be-a-startup-cto-summer-school
+    edition_year: 2026
     status: update
     note: The official HPI programme page states Fee None; ELLIS reserves 20 funded places for affiliated PhD candidates and postdocs, with travel and accommodation covered.
     fields:
@@ -157,6 +166,7 @@ overrides:
       summary: "An intensive four-day school on the CTO role in startups and technology companies, covering AI-first company building, technology strategy, leadership, lean analytics, and startup financing."
       summary_zh: "为期四天的密集型暑期学校，聚焦初创公司与科技企业中的 CTO 职责，内容包括 AI 优先的公司建设、技术战略、领导力、精益分析和初创企业融资。"
   - url: https://www.lancaster.ac.uk/data-science-and-artificial-intelligence/about-us/events/probai-hub-winter-school-2027/
+    edition_year: 2027
     status: update
     note: The official event page says attendance is free; attendees normally cover travel and accommodation, with only a small UK-only Access Fund for eligible participation barriers.
     fields:
@@ -187,6 +197,7 @@ overrides:
       eligibility: PhD students working on water-related issues across engineering, hydrology, environmental science, social science, or the humanities.
       eligibility_zh: 面向从工程、水文、环境科学、社会科学或人文学科角度研究水相关问题的博士生。
   - url: https://www.unesco-floods.eu/unesco-floods-summer-school/
+    edition_year: 2026
     status: update
     note: The official HydRoData page identifies the UNESCO Chair and University of Ljubljana as organizer and venue; IAHR is only used for fee categories.
     fields:
@@ -205,6 +216,7 @@ overrides:
       summary_zh: 卢布尔雅那大学举办的五天水文数据暑期学校，涵盖数据采集、处理、分析、可视化、建模和 R 编程，由联合国教科文组织水相关灾害风险减少教席组织。
       topic_keywords: [hydrology, data analysis, data visualization, hydrological modelling, R programming]
   - url: https://www.una-europa.eu/calendar/una-europa-summer-school-2026-artificial-intelligence-and-creativity
+    edition_year: 2026
     status: update
     note: The official programme page gives 13 March 2026 as the application deadline; 23 September was an unrelated page date and the June event has ended.
     fields:
@@ -220,6 +232,7 @@ overrides:
       summary_zh: 面向博士研究人员的人工智能与创造力暑期学校，在爱尔兰都柏林大学举行，并包含线下课程前的必修线上环节。
       topic_keywords: [artificial intelligence, creativity]
   - url: https://www.una-europa.eu/calendar/una-europa-summer-school-2026-exploring-soft-materials
+    edition_year: 2026
     status: update
     note: The official programme page gives 13 March 2026 as the application deadline; 23 September was an unrelated page date and the June/July event has ended.
     fields:
@@ -234,6 +247,7 @@ overrides:
       summary_zh: 在博洛尼亚大学线下举办的博士暑期学校，主题涵盖从分子体系到生物材料的软物质研究。
       topic_keywords: [soft materials, molecular science, biomaterials, materials science]
   - url: https://events.vtools.ieee.org/m/564683
+    edition_year: 2026
     status: update
     note: The official IEEE announcement closed applications on 13 July; 31 July is registration/payment for accepted applicants, not an application deadline.
     fields:
@@ -254,6 +268,7 @@ overrides:
       summary: A five-day in-person IEEE RAS summer school on cognitive robotics, bridging artificial intelligence, machine learning, perception, planning, and intelligent robotic systems.
       summary_zh: IEEE RAS 举办的五天线下认知机器人暑期学校，连接人工智能、机器学习、感知、规划与智能机器人系统。
   - url: https://www.euroleague-study.org/en/r-20338-study-offers/r-20351-summer-schools/r-21651-summer-schools-2026/summer-school-ds-food-design-of-sustainable-food-systems-6-t.html
+    edition_year: 2026
     status: update
     note: The official DS-FOOD page gives a 1 May deadline, a mandatory EUR 90 dinner contribution, and a EUR 250 registration fee for participants outside the listed promoting universities.
     fields:
@@ -273,6 +288,7 @@ overrides:
       summary_zh: 在意大利 Pieve Tesino 高山研究中心举办的八天可持续食物系统设计暑期学校，包括课程、田野参访、住宿和部分补贴的晚餐。
       topic_keywords: [sustainable food systems, food systems design, sustainability]
   - url: https://www.euroleague-study.org/en/r-20338-study-offers/r-20351-summer-schools/r-21651-summer-schools-2026/exploring-your-eco-2026-exploring-the-living-cultural-and-ec.html
+    edition_year: 2026
     status: update
     note: The official ELLS page provides the Konitsa/Vikos-Aoos venue and a clean programme description; navigation text is not programme eligibility or summary content.
     fields:
@@ -290,6 +306,7 @@ overrides:
     fields:
       organizer: Tech Impact and Policy Center & Social Media Lab
   - url: https://ellis.eu/events/ellis-summer-school-at-institute-finland-2026
+    edition_year: 2026
     status: update
     note: The official ELLIS listing provides a concise AI-for-Research programme description.
     fields:
@@ -300,6 +317,7 @@ overrides:
       summary_zh: 为期五天的“AI 促进科研”暑期学校，涵盖作为科学研究工具的 AI、可信可靠的科学发现 AI、AI for Science 最新进展、不确定性量化和科学应用。
       topic_keywords: [AI for Science, scientific discovery, trustworthy AI, uncertainty quantification]
   - url: https://ellis.eu/events/ellis-summer-school-at-unit-saarbruecken-2026
+    edition_year: 2026
     status: update
     note: The official ELLIS listing provides the Unit Saarbrücken topic and venue without listing-page navigation text.
     fields:
@@ -315,7 +333,8 @@ overrides:
   - title_contains: Get to know the Bernstein Network
     status: exclude
     note: This is the research network homepage, not a seasonal school or short research-training programme.
-  - title_contains: Karthaus summerschool
+  - url: https://www.projects.science.uu.nl/iceclimate/karthaus/
+    edition_year: 2027
     status: update
     note: Official application page says applications for the 2027 course are not yet open.
     fields:
@@ -323,6 +342,7 @@ overrides:
       deadline_status: not_open
       deadline_evidence: Application for 2027 course is not yet open.
   - url: https://tinbergen.nl/event/2026/08/24/13256/applied-public-policy-evaluation
+    edition_year: 2026
     status: update
     note: The official 2026 Summer School fee page states a EUR 1,000 student fee and does not offer Summer School participant funding.
     fields:
@@ -332,6 +352,7 @@ overrides:
       fee: EUR 1,000 for PhD and Master students; accommodation and travel excluded
       fee_eur: 1000
   - url: https://tinbergen.nl/event/2026/08/24/13258/economics-of-climate-change
+    edition_year: 2026
     status: update
     note: The official 2026 Summer School fee page states a EUR 1,000 student fee and does not offer Summer School participant funding.
     fields:
@@ -341,6 +362,7 @@ overrides:
       fee: EUR 1,000 for PhD and Master students; accommodation and travel excluded
       fee_eur: 1000
   - url: https://businessdatascience.nl/foundations-of-machine-learning-with-applications-in-python
+    edition_year: 2026
     status: update
     note: The official 2026 Summer School fee page states a EUR 1,000 student fee and does not offer Summer School participant funding.
     fields:
@@ -350,6 +372,7 @@ overrides:
       fee: EUR 1,000 for PhD and Master students; accommodation and travel excluded
       fee_eur: 1000
   - url: https://www.keele.ac.uk/astronomy-summer-school/
+    edition_year: 2026
     status: update
     note: The official registration rules distinguish reimbursable participant support from accommodation and meals included in the paid package.
     fields:

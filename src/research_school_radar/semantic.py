@@ -7,6 +7,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any, Iterable, Sequence
 
+from .run_date import current_date
 from .models import Candidate, Page
 from .atomic_io import write_text_atomic
 from .programme_scope import PROGRAMME_RE as _TYPE_OPPORTUNITY_HINT_RE
@@ -275,7 +276,7 @@ def write_semantic_sidecars(
     )
     text = json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
     site_path = site_dir / "semantic_chunks.json"
-    report_path = reports_dir / f"{date.today().isoformat()}.semantic.json"
+    report_path = reports_dir / f"{payload['generated']}.semantic.json"
     write_text_atomic(site_path, text)
     write_text_atomic(report_path, text)
     return site_path, report_path
@@ -291,7 +292,7 @@ def build_semantic_payload(
     warnings: Sequence[str] | None = None,
 ) -> dict[str, Any]:
     return {
-        "generated": date.today().isoformat(),
+        "generated": current_date(date.today).isoformat(),
         "embedding_model": embedding_model,
         "query": query,
         "metadata": metadata or {},

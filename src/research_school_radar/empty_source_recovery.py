@@ -4,7 +4,8 @@ from datetime import date
 from itertools import islice, zip_longest
 from urllib.parse import urlsplit
 
-from .programme_scope import PROGRAMME_RE
+from .discovery_filter import page_priority
+from .run_date import current_date
 from .search import SearchResult
 from .site_freshness import latest_full_scan, source_health_by_name
 
@@ -42,21 +43,28 @@ def grouped_queries(groups: dict, *, today: date, round_number: int, limit: int)
             .replace("{cohort}", cohort) for q in templates]
 
 
-def budgeted_pages(unseen: list[SearchResult], *, limit: int = 40) -> list[SearchResult]:
-    """After filtering and deduplication, try each query's top hit first."""
-    by_query: dict[str, list[SearchResult]] = {}
-    for result in unseen:
-        by_query.setdefault(result.query, []).append(result)
-    # Prefer a named programme over its FAQ or application instructions.
-    # Preserve provider rank within each class and round-robin across queries.
-    for group in by_query.values():
-        group.sort(key=lambda hit: not PROGRAMME_RE.search(hit.title))
-    hits = (hit for row in zip_longest(*by_query.values()) for hit in row if hit is not None)
-    return list(islice(hits, limit))
+def budgeted_pages(unseen: list[SearchResult], *, today: date | None = None, limit: int = 40) -> list[SearchResult]:
+    """Round-robin by query, spending leftover slots on older or auxiliary pages."""
+    today = today or current_date()
+    # The input is already deduplicated. Preserve provider order for ties.
+    priority = {hit.url: page_priority(hit, today) for hit in unseen}
+    groups: dict[str, list[SearchResult]] = {}
+    for hit in unseen:
+        groups.setdefault(hit.query, []).append(hit)
+    for group in groups.values():
+        group.sort(key=lambda hit: priority[hit.url])
+
+    def rounds(deferred: bool):
+        buckets = [[hit for hit in group if priority[hit.url][0] == deferred] for group in groups.values()]
+        for row in zip_longest(*buckets):
+            yield from (hit for hit in row if hit is not None)
+
+    hits = (hit for deferred in (False, True) for hit in rounds(deferred))
+    return list(islice(hits, max(0, limit)))
 
 
 def recovery_queries(sources, manifest, *, today=None, limit=4):
-    today = today or date.today()
+    today = today or current_date()
     # Northern summer calls span New Year. Keep the current cohort through
     # spring, overlap during summer and target the following summer in autumn.
     year = str(today.year)

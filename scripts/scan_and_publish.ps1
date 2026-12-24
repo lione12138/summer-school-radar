@@ -393,7 +393,11 @@ Configure-GitNetworkProxy
 $generatedRunStarted = $false
 $commitCreated = $false
 $automationCommit = ""
-$todayReport = "reports/$(Get-Date -Format yyyy-MM-dd).md"
+# Keep scheduling, the report path and the separate validation process on
+# one local calendar day even when dependency checks or collection run late.
+$scanStarted = Get-Date
+$scanDate = $scanStarted.ToString("yyyy-MM-dd", [Globalization.CultureInfo]::InvariantCulture)
+$todayReport = "reports/$scanDate.md"
 
 try {
     # A scheduled job must never absorb or overwrite in-progress user edits.
@@ -457,9 +461,9 @@ try {
         $runFullScan = $true
     } elseif ($Mode -eq "Status") {
         $runFullScan = $false
-    } elseif ($fullScanDays -contains (Get-Date).DayOfWeek) {
+    } elseif ($fullScanDays -contains $scanStarted.DayOfWeek) {
         $runFullScan = $true
-    } elseif (Test-MissedScheduledFullScan -ManifestPath $manifestSnapshot -ScheduledDays $fullScanDays) {
+    } elseif (Test-MissedScheduledFullScan -ManifestPath $manifestSnapshot -ScheduledDays $fullScanDays -Now $scanStarted) {
         Log "A scheduled source scan was missed; running the full scan now instead of a status-only refresh."
         $runFullScan = $true
     } elseif (-not $hasCompleteSnapshot) {
@@ -480,8 +484,8 @@ try {
         Run { python -m research_school_radar.search_healthcheck --provider brave --strict }
         Log "Running AI-assisted full source scan from the local residential connection"
         $generatedRunStarted = $true
-        Run { python -m research_school_radar.cli scan --include-discovery --enable-semantic --enable-llm-extraction --no-readme-update }
-        Run { python -m research_school_radar.ai_output_validation --site-dir site }
+        Run { python -m research_school_radar.cli scan --include-discovery --enable-semantic --enable-llm-extraction --no-readme-update --scan-date $scanDate }
+        Run { python -m research_school_radar.ai_output_validation --site-dir site --scan-date $scanDate }
     } else {
         Log "Running no-network status refresh from latest generated candidates"
         $siteSources = Join-Path $repo "site\sources.json"
@@ -521,7 +525,7 @@ try {
         if (Test-Path (Join-Path $repo $todayReport)) {
             $commitPaths += $todayReport
         }
-        $commitMessage = "Full local scan $(Get-Date -Format yyyy-MM-dd)"
+        $commitMessage = "Full local scan $scanDate"
     } else {
         $commitMessage = "Daily status refresh $(Get-Date -Format yyyy-MM-dd)"
     }

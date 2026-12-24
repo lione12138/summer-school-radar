@@ -4,6 +4,7 @@ import re
 from datetime import date
 from urllib.parse import urlsplit
 
+from .run_date import current_date
 from .models import Candidate
 from .financial_normalization import financial_terms, recommendation_funding
 from .urls import safe_external_url
@@ -160,15 +161,20 @@ def is_display_candidate(candidate: Candidate) -> bool:
 def approved_scanner_records(scanner: list[Candidate], display: list[Candidate]) -> list[Candidate]:
     """Only share the decision by edition. Never copy advisory content into RSS or reports."""
     from dataclasses import replace
+    from .evidence import document_key
     from .programme_catalog import edition_identity
 
+    def channel_key(record: Candidate):
+        return (edition_identity(record), record.source_layer, document_key(record.source_url),
+                document_key(record.application_link))
+
     allowed = {
-        edition_identity(c): (tier, c.deadline)
+        channel_key(c): (tier, c.deadline)
         for c in display if (tier := public_tier(c)) and tier != "unresolved"
     }
     records = []
     for raw in scanner:
-        identity = edition_identity(raw)
+        identity = channel_key(raw)
         if identity not in allowed:
             continue
         # A discovery's verified state lives only on its audited display copy.
@@ -230,7 +236,7 @@ def is_upcoming_candidate(candidate: Candidate) -> bool:
         return False
     if candidate.source_layer not in {"1", "1.5"}:
         return False
-    if not candidate.application_opens or candidate.application_opens <= date.today() or not candidate.opening_evidence:
+    if not candidate.application_opens or candidate.application_opens <= current_date(date.today) or not candidate.opening_evidence:
         return False
     if not candidate.deadline or candidate.deadline < candidate.application_opens:
         return False

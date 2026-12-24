@@ -4,11 +4,14 @@ import re
 import unicodedata
 from datetime import date
 from difflib import SequenceMatcher
+from functools import lru_cache
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
+from .evidence import document_key, evidence_url, record_origin
 from .filter import apply_hard_filters
 from .financial_normalization import recommendation_funding, financial_terms
 from .models import Candidate
+from .run_date import current_date
 from .utils import DISPLAY_MIN_DURATION_DAYS
 
 
@@ -102,17 +105,66 @@ def score_candidate(candidate: Candidate, profile: dict | None = None) -> tuple[
     return max(score, 0.0), reasons
 
 
+@lru_cache(maxsize=2048)
+def _ranking_url(url: str) -> str:
+    """Allow tracking variants without changing canonical_url used by historical IDs."""
+    if not url:
+        return ""
+    parts = urlsplit(document_key(url))
+    query = "&".join(p for p in parts.query.split("&") if p.partition("=")[0].lower() != "ref")
+    fragment = "" if parts.fragment.lower() == "apply" else parts.fragment
+    return urlunsplit((parts.scheme, parts.netloc.removeprefix("www."), parts.path.rstrip("/") or "/", query, fragment))
+
+
+def dedupe_approved(candidates: list[Candidate]) -> list[Candidate]:
+    """Prefer an eligible registry copy over an approved discovery duplicate.
+
+    Called after the publication gates. Keep the original ordering and all
+    approved facts of the selected record, never composing a new record.
+    """
+    kept = [c for c in candidates if c.source_layer != "discovery"]
+    duplicates = set()
+    for index, candidate in enumerate(candidates):
+        if candidate.source_layer != "discovery" or not candidate.discovery_verified:
+            continue
+        if any(_same_approved_edition(candidate, other) for other in kept):
+            duplicates.add(index)
+        else:
+            kept.append(candidate)
+    return [c for i, c in enumerate(candidates) if i not in duplicates]
+
+
+def _same_approved_edition(a: Candidate, b: Candidate) -> bool:
+    if a.identity_key and b.identity_key:
+        return a.identity_key == b.identity_key
+    if not a.start_date or not a.end_date or (a.start_date, a.end_date) != (b.start_date, b.end_date):
+        return False
+    if not _locations_compatible(a.location, b.location) or _distinct_document_sections(a, b):
+        return False
+    return _ranking_url(a.source_url) == _ranking_url(b.source_url) or (
+        _normalise(a.title) == _normalise(b.title) and _normalise(a.organizer) == _normalise(b.organizer)
+    )
+
+
 def _dedupe_candidates(candidates: list[Candidate]) -> list[Candidate]:
     """Remove duplicates that arrive via different URLs, sources, or title
     variants. Runs on every scan, keeping the highest-scoring representative."""
     # Stage 1: collapse identical structured identities, or URL variants when
     # the collector has no stronger identity (tracking params/fragments/etc.).
     best_by_key: dict[str, Candidate] = {}
+    discovery: dict[tuple[str, str, bool], Candidate] = {}
     for candidate in candidates:
+        if candidate.source_layer == "discovery":
+            # Audit each search document independently. A repeated fetch can
+            # select one whole copy, never lend its facts or verified status.
+            doc = (candidate.identity_key, document_key(candidate.source_url), candidate.discovery_verified)
+            if doc not in discovery or candidate.score > discovery[doc].score:
+                discovery[doc] = candidate
+            continue
         key = (
             f"identity:{candidate.identity_key}"
             if candidate.identity_key
-            else f"url:{_canonical_url(candidate.source_url)}"
+            else f"url:{_ranking_url(candidate.source_url)}"
         )
         current = best_by_key.get(key)
         if current is None:
@@ -134,7 +186,7 @@ def _dedupe_candidates(candidates: list[Candidate]) -> list[Candidate]:
             kept.append(candidate)
         else:
             _merge_into(match, candidate)
-    return kept
+    return [*kept, *discovery.values()]
 
 
 def _merge_into(primary: Candidate, other: Candidate) -> None:
@@ -149,6 +201,7 @@ def _merge_into(primary: Candidate, other: Candidate) -> None:
     if not primary.programme_key and other.programme_key:
         primary.programme_key = other.programme_key
     if other.sessions:
+        original_duration = max((s.duration_days for s in primary.sessions), default=0)
         sessions = {}
         for session in [*primary.sessions, *other.sessions]:
             key = (session.name, session.start_date, session.end_date)
@@ -160,16 +213,20 @@ def _merge_into(primary: Candidate, other: Candidate) -> None:
             key=lambda session: (session.start_date, session.end_date, session.name),
         )
         primary.duration_days = max(session.duration_days for session in primary.sessions)
+        if primary.duration_days > original_duration:
+            primary.duration_evidence = other.duration_evidence
+            record_origin(primary, "duration", evidence_url(other, "duration"))
     # A "closed" status (applications-closed text) is a hard signal and must
     # never be overwritten by a duplicate's open/uncertain status — otherwise a
     # closed event could be resurrected as open.
     if primary.deadline is None and other.deadline is not None and primary.deadline_status != "closed":
         primary.deadline = other.deadline
-        primary.deadline_evidence = primary.deadline_evidence or other.deadline_evidence
+        primary.deadline_evidence = other.deadline_evidence
+        record_origin(primary, "deadline", evidence_url(other, "deadline"))
         if other.deadline_status:
             primary.deadline_status = other.deadline_status
     primary_has_future_open_deadline = (
-        primary.deadline_status == "open" and primary.deadline is not None and primary.deadline >= date.today()
+        primary.deadline_status == "open" and primary.deadline is not None and primary.deadline >= current_date(date.today)
     )
     if (
         primary.deadline_status not in {"closed", "not_open"}
@@ -177,40 +234,60 @@ def _merge_into(primary: Candidate, other: Candidate) -> None:
         and not primary_has_future_open_deadline
     ):
         primary.deadline_status = other.deadline_status
-        primary.deadline_evidence = primary.deadline_evidence or other.deadline_evidence
+        if primary.deadline is None:
+            primary.deadline_evidence = other.deadline_evidence
+            record_origin(primary, "deadline", evidence_url(other, "deadline"))
+        else:
+            record_origin(primary, "deadline_status", evidence_url(other, "deadline"))
     if primary.start_date is None and other.start_date is not None:
         primary.start_date = other.start_date
+        record_origin(primary, "start_date", evidence_url(other, "start_date"))
     if primary.end_date is None and other.end_date is not None:
         primary.end_date = other.end_date
+        record_origin(primary, "end_date", evidence_url(other, "end_date"))
     if primary.duration_days is None and other.duration_days is not None:
         primary.duration_days = other.duration_days
+        primary.duration_evidence = other.duration_evidence
+        record_origin(primary, "duration", evidence_url(other, "duration"))
     if not primary.location and other.location:
         primary.location = other.location
-    if primary.mode == "uncertain" and other.mode != "uncertain":
+        record_origin(primary, "location", evidence_url(other, "location"))
+    if (primary.mode == "uncertain" and other.mode != "uncertain") or (
+        other.mode == "hybrid" and primary.mode != "hybrid"
+    ):
         primary.mode = other.mode
-        primary.mode_evidence = primary.mode_evidence or other.mode_evidence
-    elif other.mode == "hybrid" or {primary.mode, other.mode} == {"online", "in-person"}:
+        primary.mode_evidence = other.mode_evidence
+        record_origin(primary, "mode", evidence_url(other, "mode"))
+    elif {primary.mode, other.mode} == {"online", "in-person"}:
         # Two official/supplemental pages may describe different attendance
         # tracks of the same event. Preserve the on-site option without
         # pretending the programme is exclusively in person.
-        primary.mode = "hybrid"
-        evidence = [value for value in [primary.mode_evidence, other.mode_evidence] if value]
-        primary.mode_evidence = " | ".join(dict.fromkeys(evidence))
+        onsite, online = (primary, other) if primary.mode == "in-person" else (other, primary)
+        record_origin(primary, "online_track", evidence_url(online, "mode"))
+        record_origin(primary, "mode", evidence_url(onsite, "mode"))
+        primary.mode, primary.mode_evidence = "hybrid", onsite.mode_evidence
     # An explicit self-payment/no-funding statement is stronger than a vague
     # positive found on a duplicate page. Precision matters here: otherwise a
     # higher-scoring false positive can erase the official cost responsibility.
-    if other.funding_available is False:
+    if other.funding_available is False and (primary.funding_available is not False or not primary.funding_evidence):
         primary.funding_available = False
         primary.funding_type = []
-        primary.funding_evidence = other.funding_evidence or primary.funding_evidence
+        primary.funding_scope = ""
+        primary.funding_evidence = other.funding_evidence
+        record_origin(primary, "funding", evidence_url(other, "funding"))
     elif primary.funding_available is None and other.funding_available is True:
         primary.funding_available = True
-        primary.funding_type = other.funding_type or primary.funding_type
-        primary.funding_evidence = primary.funding_evidence or other.funding_evidence
-    if primary.fee_eur is None and other.fee_eur is not None:
-        primary.fee = primary.fee or other.fee
-        primary.fee_eur = other.fee_eur
-    primary.fee_evidence = primary.fee_evidence or other.fee_evidence
+        primary.funding_type = list(other.funding_type)
+        primary.funding_scope = other.funding_scope
+        primary.funding_evidence = other.funding_evidence
+        record_origin(primary, "funding", evidence_url(other, "funding"))
+        if excerpt := other.evidence_excerpts.get("funding_scope"):
+            primary.evidence_excerpts["funding_scope"] = excerpt
+            primary.evidence_sources["funding_scope"] = evidence_url(other, "funding_scope")
+    if primary.fee_eur is None and other.fee_eur is not None and not primary.has_tiered_fee:
+        primary.fee, primary.fee_eur = other.fee, other.fee_eur
+        primary.fee_evidence = other.fee_evidence
+        record_origin(primary, "fee", evidence_url(other, "fee"))
 
 
 def _canonical_url(url: str) -> str:
@@ -237,10 +314,17 @@ def canonical_url(url: str) -> str:
     return _canonical_url(url)
 
 
+def _distinct_document_sections(a: Candidate, b: Candidate) -> bool:
+    first, second = urlsplit(_ranking_url(a.source_url)), urlsplit(_ranking_url(b.source_url))
+    return first[:3] == second[:3] and first[3:] != second[3:]
+
+
 def _same_opportunity(a: Candidate, b: Candidate) -> bool:
     # Structured-source identities are authoritative. Distinct catalogue IDs
     # can legitimately have nearly identical names and the same teaching dates.
     if a.identity_key and b.identity_key and a.identity_key != b.identity_key:
+        return False
+    if _distinct_document_sections(a, b):
         return False
     similarity = _title_similarity(a.title, b.title)
     # Different start dates mean different editions or sibling events, even if a

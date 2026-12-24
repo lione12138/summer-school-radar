@@ -1,15 +1,35 @@
-"""Offline edition-level recall on an independently checked official URL sample."""
+"""Live and historical discovery recall on independently checked official calls."""
 from __future__ import annotations
 
 import argparse
 from datetime import date
 import json
 from pathlib import Path
+import re
 from urllib.parse import urlsplit
 
-from .rank import canonical_url
+from .evidence import document_key
+from .urls import safe_external_url
+from .utils import ROOT
 
 DEFAULT_GOLD = Path("benchmarks/discovery-2026-12.json")
+
+
+def _document(link: str) -> str:
+    """Keep route IDs such as /?content/2964, including queries with no '='."""
+    url = safe_external_url(link)
+    if not url:
+        return ""
+    parts = urlsplit(document_key(url))
+    if parts.username is not None:
+        return ""
+    return parts._replace(netloc=parts.netloc.removeprefix("www."), path=parts.path.rstrip("/") or "/").geturl()
+
+
+def _lookup(aliases: dict, document: str) -> str | None:
+    # Resolve the full index before filtering by date. An expired catalogue
+    # anchor must not fall back to another edition listed at the page root.
+    return aliases.get(document, aliases.get(document.partition("#")[0]))
 
 
 def _index(gold: dict) -> tuple[dict, dict]:
@@ -17,14 +37,16 @@ def _index(gold: dict) -> tuple[dict, dict]:
     programmes, aliases = {}, {}
     for school in gold["programmes"]:
         key = school["id"]
+        if not isinstance(key, str) or not key.strip():
+            raise ValueError("Missing reference edition ID")
         deadline, start, end = (date.fromisoformat(school[field]) for field in ("deadline", "start", "end"))
         if key in programmes or not reference <= deadline <= start <= end:
             raise ValueError(f"Duplicate or out-of-window gold edition: {key}")
         programmes[key] = school
         for link in (school["url"], *school.get("aliases", [])):
-            url = canonical_url(link)
+            url = _document(link)
             parts = urlsplit(url)
-            if not parts.hostname or not parts.path.strip("/") or parts.scheme not in {"http", "https"}:
+            if not url or not (parts.path.strip("/") or parts.query.strip("&=")):
                 raise ValueError(f"Expected a specific public programme URL for {key}")
             if aliases.setdefault(url, key) != key:
                 raise ValueError("Ambiguous URL shared by two benchmark editions")
@@ -34,55 +56,141 @@ def _index(gold: dict) -> tuple[dict, dict]:
 
 
 def evaluate(gold: dict, capture: dict) -> dict:
-    """Count one hit per named edition per stage, never infer later stages.
+    """Replay a historical capture using the complete sample on its reference date.
 
-    A partner link can reach a page never returned directly by search. A
-    known source can match search without being fetched again by discovery.
-    A stale edition on a reused URL must not earn a publication hit.
+    Earlier captures tracked URLs before publication, including records
+    missing dates. Keep those stage counts comparable across frozen runs.
     """
     programmes, aliases = _index(gold)
+    return _measure(programmes, aliases, capture, as_of=gold["as_of"], live=False)
+
+
+def _measure(programmes: dict, aliases: dict, capture: dict, *, as_of: str, live: bool) -> dict:
+    """Never infer one stage from another. Partner links can bypass search."""
     stages = ("search", "accepted", "fetched", "extracted", "audited", "published")
     matched = {stage: set() for stage in stages}
     observed = set()
     mismatch = set()
     if capture.get("results"):
         observed.add("search")
+        found_documents = set()
         for hit in capture["results"]:
-            if key := aliases.get(canonical_url(hit.get("url", ""))):
-                matched["search"].add(key)
+            document = _document(hit.get("url", ""))
+            key = _lookup(aliases, document)
+            if key not in programmes:
+                continue
+            years = re.findall(r"\b20\d{2}\b", str(hit.get("title", "")))
+            if live and years and programmes[key]["start"][:4] not in years:
+                mismatch.add(key)
+                continue
+            found_documents.add(document)
+            matched["search"].add(key)
         if "accepted_urls" in capture:
             observed.add("accepted")
             for url in capture["accepted_urls"]:
-                if key := aliases.get(canonical_url(url)):
+                document = _document(url)
+                if live and document not in found_documents:
+                    continue
+                key = _lookup(aliases, document)
+                if key in programmes:
                     matched["accepted"].add(key)
         if "outcomes" in capture:
             observed.update(stages[2:])
     for row in capture.get("outcomes", []):
         final = row.get("resolved_url", row["url"])
-        key = aliases.get(canonical_url(final))
-        if not key:
+        key = _lookup(aliases, _document(final))
+        if key not in programmes:
             continue
-        for stage in ("fetched", "extracted", "audited"):
+        school = programmes[key]
+        expected = (school["start"], school["end"], school["deadline"])
+        actual = (row.get("start_date"), row.get("end_date"), row.get("deadline"))
+        # URLs can be reused annually. A fetch may have no candidate yet,
+        # but an explicitly conflicting edition cannot count as this call.
+        if live and any(value and value != target for value, target in zip(actual, expected)):
+            mismatch.add(key)
+            continue
+        if row.get("fetched"):
+            matched["fetched"].add(key)
+        if live and actual != expected:
+            if row.get("extracted") or row.get("audited") or row["outcome"] == "published":
+                mismatch.add(key)
+            continue
+        for stage in ("extracted", "audited"):
             if row.get(stage):
                 matched[stage].add(key)
         if row["outcome"] == "published":
-            school = programmes[key]
-            if (row.get("start_date"), row.get("end_date"), row.get("deadline")) == (
-                school["start"], school["end"], school["deadline"]
-            ):
+            if actual == expected:
                 matched["published"].add(key)
             else:
                 mismatch.add(key)
 
     size = len(programmes)
     return {
-        "as_of": gold["as_of"], "scan_date": capture.get("generated"), "sample_size": size,
+        "as_of": as_of, "scan_date": capture.get("generated"), "sample_size": size,
         "hits": {s: len(matched[s]) if s in observed else None for s in stages},
         "recall": {s: round(len(matched[s]) / size, 4) if s in observed else None for s in stages},
         "matches": {s: sorted(matched[s]) for s in stages if s in observed},
         "misses": {s: sorted(set(programmes) - matched[s]) for s in stages if s in observed},
         "edition_mismatch": sorted(mismatch),
     }
+
+
+def score_capture(capture: dict, *, scan_date: str, discovery: dict, reference: Path | None = None) -> dict:
+    """Score a matching, completed discovery run against a still-open sample.
+
+    Keep missing observations distinct from a real search that missed every
+    reference edition. Benchmark availability must not block a healthy scan.
+    """
+    reference = reference or ROOT / DEFAULT_GOLD
+    try:
+        gold = json.loads(reference.read_text(encoding="utf-8"))
+        programmes, aliases = _index(gold)
+        start = date.fromisoformat(gold["as_of"])
+        deadlines = {key: date.fromisoformat(row["deadline"]) for key, row in programmes.items()}
+    except FileNotFoundError:
+        return {"status": "missing_reference"}
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return {"status": "invalid_reference"}
+
+    window = {"as_of": start.isoformat(), "reference_size": len(programmes)}
+    try:
+        day = date.fromisoformat(scan_date)
+    except (TypeError, ValueError):
+        return {**window, "status": "invalid_scan_date"}
+    # valid_until is the last day with this denominator, inclusive.
+    active = {key: row for key, row in programmes.items() if day <= deadlines[key]}
+    window.update(scan_date=scan_date, sample_size=len(active) if day >= start else 0,
+                  excluded_expired=len(programmes) - len(active),
+                  valid_until=min((deadlines[k] for k in active), default=max(deadlines.values())).isoformat())
+    if day < start or not active:
+        return {**window, "status": "not_yet_valid" if day < start else "expired"}
+    if not capture:
+        return {**window, "status": "missing_capture"}
+    if not isinstance(capture, dict) or not all(
+        isinstance(capture.get(key), list) for key in ("results", "accepted_urls", "outcomes")
+    ):
+        return {**window, "status": "incomplete_capture"}
+    if (capture.get("generated") != scan_date or capture.get("query_round") is None
+            or capture["query_round"] != discovery.get("query_round")
+            or len(capture["results"]) != discovery.get("results")):
+        return {**window, "status": "capture_mismatch"}
+    if ((capture.get("queries") == [] and not capture.get("resolution_queries"))
+            or (discovery.get("queries") == 0 and not discovery.get("official_resolution_queries"))):
+        return {**window, "status": "no_queries"}
+    if not any(isinstance(hit, dict) and _document(hit.get("url", "")) for hit in capture["results"]):
+        return {**window, "status": "no_search_results"}
+    try:
+        result = _measure(active, aliases, capture, as_of=gold["as_of"], live=True)
+        return {**window, "status": "ok", **result}
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return {**window, "status": "incomplete_capture"}
+
+
+def public_sample(sample: dict) -> dict:
+    """Only aggregate measurements belong in the publishable scan manifest."""
+    fields = ("status", "as_of", "valid_until", "reference_size", "sample_size", "excluded_expired",
+              "scan_date", "hits", "recall")
+    return {key: sample[key] for key in fields if key in sample}
 
 
 def main() -> None:

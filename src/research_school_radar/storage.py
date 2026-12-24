@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import Any
 
 from .models import Candidate
+from .run_date import current_date
 from .atomic_io import write_text_atomic
 
 
@@ -28,8 +29,9 @@ def _load(path: Path) -> dict[str, dict[str, Any]]:
     return data if isinstance(data, dict) else {}
 
 
-def update_seen(path: Path, candidates: list[Candidate]) -> None:
-    today = date.today().isoformat()
+def prepare_seen(path: Path, candidates: list[Candidate]) -> dict[str, dict[str, Any]]:
+    """Date scanner records before copying, deferring the file write until the run succeeds."""
+    today = current_date().isoformat()
     seen = _load(path)
     for candidate in candidates:
         state_key = candidate.identity_key or candidate.source_url
@@ -44,7 +46,7 @@ def update_seen(path: Path, candidates: list[Candidate]) -> None:
             candidate.first_seen = date.fromisoformat(first_seen)
         except ValueError:
             first_seen = today
-            candidate.first_seen = date.today()
+            candidate.first_seen = current_date()
         seen[state_key] = {
             "first_seen": first_seen,
             "last_seen": today,
@@ -53,7 +55,15 @@ def update_seen(path: Path, candidates: list[Candidate]) -> None:
             "deadline": candidate.deadline.isoformat() if candidate.deadline else None,
             "status": "qualified" if candidate.fully_qualified else "near_match",
         }
+    return seen
+
+
+def write_seen(path: Path, seen: dict[str, dict[str, Any]]) -> None:
     write_text_atomic(
         path,
         json.dumps(seen, indent=2, sort_keys=True, ensure_ascii=False) + "\n",
     )
+
+
+def update_seen(path: Path, candidates: list[Candidate]) -> None:
+    write_seen(path, prepare_seen(path, candidates))

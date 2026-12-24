@@ -6,6 +6,7 @@ from copy import deepcopy
 from datetime import date
 from typing import Any
 
+from .run_date import current_date
 from .models import Candidate
 from .topic_taxonomy import primary_topic_keywords
 from .localization import financial_summary_zh
@@ -31,7 +32,7 @@ def build_programme_catalog(
     as_of: date | None = None,
 ) -> dict[str, Any]:
     """Merge current public editions into a durable programme catalogue."""
-    today = as_of or date.today()
+    today = as_of or current_date(date.today)
     programmes: dict[str, dict[str, Any]] = {}
     previous = previous_payload.get("programmes", []) if isinstance(previous_payload, dict) else []
     if isinstance(previous, list):
@@ -102,7 +103,7 @@ def catalogue_deadline_status(
     edition: dict[str, Any], *, as_of: date | None = None, retained: bool = False,
 ) -> str:
     """Never infer open applications from a future event or an old snapshot."""
-    today = as_of or date.today()
+    today = as_of or current_date(date.today)
     deadline = _catalogue_date(edition.get("deadline"))
     starts = [
         start for session in edition.get("sessions", [])
@@ -155,9 +156,9 @@ def _same_edition_records(programme: dict, edition: dict, current: dict, new_edi
     location_matches = prior_location == current_location or (
         explicit_migration and (prior_location in regions or current_location in regions)
     )
-    title = normalized_programme_title(str(new_edition.get("title", ""))).casefold()
+    title = _identity_title(str(new_edition.get("title", ""))).casefold()
     return (
-        title == normalized_programme_title(str(edition.get("title", ""))).casefold()
+        title == _identity_title(str(edition.get("title", ""))).casefold()
         and edition.get("start_date") == new_edition["start_date"]
         and edition.get("end_date") == new_edition["end_date"]
         and location_matches
@@ -192,7 +193,7 @@ def programme_identity(candidate: Candidate) -> str:
     explicit = candidate.programme_key.strip()
     if explicit:
         return explicit
-    title = normalized_programme_title(candidate.title).casefold()
+    title = _identity_title(candidate.title).casefold()
     organizer = " ".join(candidate.organizer.casefold().split())
     stable = f"{organizer}|{title}"
     digest = hashlib.sha1(stable.encode("utf-8")).hexdigest()[:16]
@@ -229,10 +230,28 @@ def programme_lookup(catalogue: dict[str, Any]) -> dict[str, dict[str, Any]]:
     return lookup
 
 
-def normalized_programme_title(title: str) -> str:
-    value = _YEAR_RE.sub("", title)
-    value = _EDITION_RE.sub("", value)
+def _identity_title(title: str) -> str:
+    """Preserve the original key used for programme IDs, slugs and edition matching."""
+    value = _EDITION_RE.sub("", _YEAR_RE.sub("", title))
     return _clean_title(value) or _clean_title(title)
+
+
+def normalized_programme_title(title: str) -> str:
+    """Remove edition markers while preserving parentheses around venue names."""
+    value = _EDITION_RE.sub("", _YEAR_RE.sub("", title))
+    value = re.sub(r"\(\s*,?\s*", "(", value)
+    value = re.sub(r",?\s*\)", ")", value)
+    value = re.sub(r"\s+([,:])", r"\1", value.replace("()", " "))
+    return " ".join(value.strip(" -–—:|,").split()) or title.strip()
+
+
+def _previous_title(raw: dict[str, Any], editions: list[dict[str, Any]]) -> str:
+    title = str(raw.get("title", "")).strip()
+    for edition in editions:
+        original = str(edition.get("title") or "")
+        if title and title == _identity_title(original):
+            return normalized_programme_title(original)
+    return title or "Research training programme"
 
 
 def normalized_programme_title_zh(title: str) -> str:
@@ -258,13 +277,13 @@ def _previous_title_zh(raw: dict[str, Any], editions: list[dict[str, Any]]) -> s
 
 
 def _new_programme(candidate: Candidate, key: str) -> dict[str, Any]:
-    title = normalized_programme_title(candidate.title)
+    slug_base = slug(_identity_title(candidate.title))[:58] or "programme"
     title_zh = normalized_programme_title_zh(candidate.title_zh or candidate.title)
     digest = hashlib.sha1(key.encode("utf-8")).hexdigest()[:8]
     return {
         "id": key,
-        "slug": f"{slug(title)[:58] or 'programme'}-{digest}",
-        "title": title,
+        "slug": f"{slug_base}-{digest}",
+        "title": normalized_programme_title(candidate.title),
         "title_zh": title_zh,
         "organizer": candidate.organizer,
         "organizer_zh": candidate.organizer_zh,
@@ -345,7 +364,7 @@ def _clean_previous_programme(raw: dict[str, Any]) -> dict[str, Any]:
     return {
         "id": str(raw.get("id", "")).strip(),
         "slug": str(raw.get("slug", "")).strip() or "programme",
-        "title": str(raw.get("title", "")).strip() or "Research training programme",
+        "title": _previous_title(raw, editions),
         "title_zh": _previous_title_zh(raw, editions),
         "organizer": str(raw.get("organizer", "")).strip(),
         "organizer_zh": str(raw.get("organizer_zh", "")).strip(),

@@ -6,6 +6,7 @@ from bs4 import BeautifulSoup, Tag
 
 from .date_extraction import _date_ranges, _safe_parse_date
 from .models import Page
+from .run_date import current_date
 from .utils import clean_space
 
 
@@ -15,6 +16,7 @@ _DATE = r"[A-Za-z]+ \d{1,2}, 20\d{2}"
 
 
 def school_link_score(page: Page, anchor: Tag, href: str) -> int:
+    today = current_date(page.fetched_at)
     source, target = urlsplit(page.url), urlsplit(href)
     if (source.hostname in {"www.datascienceschools.org", "datascienceschools.org"}
             and target.hostname == "indico.ictp.it" and re.fullmatch(r"/event/\d+/?", target.path)):
@@ -22,7 +24,7 @@ def school_link_score(page: Page, anchor: Tag, href: str) -> int:
         year = card.select_one(".year") if card else None
         meta = card.select_one(".meta") if card else None
         edition = re.search(r"\b20\d\d\b", year.get_text()) if year else None
-        if edition and int(edition[0]) >= page.fetched_at.year and meta and "Summer School" in meta.get_text():
+        if edition and int(edition[0]) >= today.year and meta and "Summer School" in meta.get_text():
             return 6
     if source.hostname in _SAIFR and target.hostname in _SAIFR:
         calendar = re.fullmatch(r"/(20\d\d)-activities/?", source.path)
@@ -36,7 +38,7 @@ def school_link_score(page: Page, anchor: Tag, href: str) -> int:
         if len(cells) == 3 and re.fullmatch(r"course=c-[a-z0-9-]+", target.query, re.I):
             label = clean_space(cells[2].get_text(" "))
             deadline = _safe_parse_date(label) if re.fullmatch(_DATE, label) else None
-            if deadline and deadline >= page.fetched_at:
+            if deadline and deadline >= today:
                 return 6
     return 0
 

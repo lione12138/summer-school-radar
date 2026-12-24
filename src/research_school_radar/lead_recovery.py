@@ -7,7 +7,7 @@ from urllib.parse import urldefrag, urljoin, urlsplit
 from bs4 import BeautifulSoup
 
 from .date_extraction import _all_deadlines, _date_ranges, _jsonld_events
-from .discovery_filter import _AGGREGATOR_HOSTS, _BLOCKED_HOSTS, _host_matches
+from .discovery_filter import _AGGREGATOR_HOSTS, _BLOCKED_HOSTS, _host_matches, discovery_url_key
 from .discovery_input import fetch_discovery_page
 from .extract import _extract_title
 from .models import Source
@@ -119,7 +119,7 @@ def recovery_links(page):
 
 def recover_lead_pages(pages, *, limit=8):
     """Bounded serial fetch, public DNS/redirect checks, no recursive crawling."""
-    seen = {urldefrag(page.url)[0].rstrip("/") for page in pages}
+    seen = {discovery_url_key(urldefrag(url)[0]) for page in pages for url in (page.url, page.source.url)}
     recovered, errors = [], []
     attempted = 0
     def links(search):
@@ -135,11 +135,12 @@ def recover_lead_pages(pages, *, limit=8):
             if not entry:
                 continue
             page, url = entry
-            if url.rstrip("/") in seen:
+            key = discovery_url_key(url)
+            if key in seen:
                 continue
             if attempted >= limit:
                 return recovered, errors
-            seen.add(url.rstrip("/"))
+            seen.add(key)
             attempted += 1
             source = Source(
                 name="Discovery: official-link recovery", url=url, layer="discovery",

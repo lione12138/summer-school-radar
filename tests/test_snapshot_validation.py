@@ -48,6 +48,17 @@ def test_first_snapshot_requires_schema_and_nonempty_opportunities(tmp_path: Pat
     assert summary.retention_count == 1
 
 
+@pytest.mark.parametrize("audit", [None, {}, {"policy": "a" * 64, "approved": "missing"},
+                                   {"policy": "a" * 64, "approved": ["broken"]}])
+def test_malformed_approval_metadata_cannot_replace_good_snapshot(tmp_path, audit):
+    path = tmp_path / "new.json"
+    _write_snapshot(path, 1)
+    payload = json.loads(path.read_text())
+    path.write_text(json.dumps({**payload, "publication_audit": audit}))
+    with pytest.raises(SnapshotValidationError, match="publication_audit"):
+        validate_candidate_snapshot(path)
+
+
 @pytest.mark.parametrize("opportunity_count,schema_version", [(0, 2), (1, 3)])
 def test_invalid_or_empty_snapshot_is_rejected(
     tmp_path: Path,

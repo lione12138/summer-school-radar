@@ -5,6 +5,7 @@ import re
 from bs4 import BeautifulSoup
 import requests
 
+from .run_date import current_date
 from .collect import DEFAULT_TIMEOUT, _HEADERS
 from .date_extraction import _date_ranges, _safe_parse_date
 from .http_cache import HttpCache
@@ -75,7 +76,7 @@ def recover_perimeter(
         return []
     start, end, _ = ranges[0]
     deadline = _safe_parse_date(due[0])
-    if not deadline or not date.today() <= deadline < start or not _live_match(jobs.pop(), start, end, deadline):
+    if not deadline or not current_date(date.today) <= deadline < start or not _live_match(jobs.pop(), start, end, deadline):
         return []
     cached = http_cache.response_on_error(_SCHOOL, reason="403_perimeter_application_verified")
     if not cached or cached.text != entry["text"]:

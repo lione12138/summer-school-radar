@@ -3,6 +3,7 @@ from __future__ import annotations
 import re
 from datetime import date, timedelta
 
+from .run_date import current_date
 from .adapters import resolve_overrides
 from .date_extraction import (
     _all_deadlines as _all_deadlines,
@@ -11,11 +12,15 @@ from .date_extraction import (
     _extract_dates as _extract_dates,
     _jsonld_events,
     _select_deadline as _select_deadline,
+    application_opening,
 )
 from .fee_extraction import _extract_fee, _fee_to_eur
 from .location_extraction import _extract_location, _html_label_value as _html_label_value
 from .models import Candidate, Page, Source
-from .parse import OPPORTUNITY_TERMS, has_programme_signal, is_excluded_programme, is_workshop_title
+from .parse import (
+    OPPORTUNITY_TERMS, has_programme_signal, has_provider_course_signal,
+    is_excluded_programme, is_virtual_provider_course, is_workshop_title,
+)
 from .session_extraction import extract_programme_sessions
 from .topic_taxonomy import classify_topics, topic_match
 from .utils import clean_space, evidence_window, first_match, sanitize_location
@@ -103,9 +108,13 @@ REGISTRATION_FEE_COVERAGE_RE = re.compile(
     r"(?:scholarships?|grants?|bursar(?:y|ies)|support)[^.\n]{0,180}"
     r"(?:cover(?:s|ed|ing)?|reimburs(?:e[sd]?|ement)|waiv(?:e[sd]?|ing))"
     r"[^.\n]{0,60}(?:the\s+)?registration fees?"
-    r"|registration fees?[^.\n]{0,100}"
-    r"(?:cover(?:s|ed|ing)?|reimburs(?:e[sd]?|ement)|waiv(?:e[sd]?|ing))",
+    r"|registration fees?\s+(?:(?:are|is|will be|can be|fully)\s+){0,2}"
+    r"(?:covered|reimbursed|waived)\b",
     flags=re.IGNORECASE,
+)
+_FEE_COVERAGE_LIMIT = re.compile(
+    r"\b(?:no|not|never|except|excluding|partial(?:ly)?|part of|portion of|up to|towards?|half)\b"
+    r"|\d\s*%", re.I,
 )
 
 # Generic page titles that carry no opportunity identity and should be skipped
@@ -118,7 +127,7 @@ GENERIC_TITLES = {
     "apply", "register", "registration", "read more", "skip to main content",
     "student support", "opportunities", "vacancies", "about", "about us",
     "contact", "contact us", "events archive", "upcoming events", "our events",
-    "mobile menu", "our use of cookies", "newsletter", "featured", "featured posts",
+    "mobile menu", "our use of cookies", "cookies", "cookie settings", "newsletter", "featured", "featured posts",
 }
 
 # Substrings that mark a title as a section, archive, or navigation label
@@ -222,11 +231,11 @@ def extract_candidate(page: Page, profile: dict, *, as_of: date | None = None) -
         overrides = {**discovery_overrides(page), **overrides}
     if (
         not _has_opportunity_signal(page.text)
-        and not _has_provider_course_signal(page)
+        and not has_provider_course_signal(page)
         and not overrides.get("programme_confirmed")
     ):
         return None
-    if is_excluded_programme(page.text):
+    if is_excluded_programme(page.text) or is_virtual_provider_course(page):
         return None
 
     text = page.text
@@ -390,19 +399,27 @@ def extract_candidate(page: Page, profile: dict, *, as_of: date | None = None) -
         ]
     )
 
+    opening = overrides.get("application_opens")
+    opening_evidence = str(overrides.get("opening_evidence", ""))
     status = overrides.get("deadline_status") or _deadline_status_from_text(text, deadline, as_of=as_of)
+    if not opening and status == "not_open" and "deadline_status" not in overrides:
+        notice = application_opening(text, deadline)
+        if notice and not _applications_not_open(text.replace(notice[1], "")):
+            opening, opening_evidence = notice
+            status = _deadline_status(deadline, as_of=as_of)
     if onsite_closed:
         status = "closed"
-    elif overrides.get("application_opens") and overrides["application_opens"] > (as_of or date.today()):
+    elif opening and opening > (as_of or current_date(date.today)) and status != "closed":
         status = "not_open"
     return Candidate(
         title=str(overrides.get("title") or title),
-        application_opens=overrides.get("application_opens"),
-        opening_evidence=str(overrides.get("opening_evidence", "")),
+        application_opens=opening,
+        opening_evidence=opening_evidence,
         flexible_research_dates=bool(overrides.get("flexible_research_dates")),
         type=programme_type,
         organizer=str(overrides["organizer"] if "organizer" in overrides else _extract_organizer(page)),
         source_layer=str(page.source.layer),
+        registry_id=page.source.source_id if page.source.layer != "discovery" else "",
         region_priority=_region_priority(page.source.region, profile),
         location=location,
         mode=mode,
@@ -439,7 +456,7 @@ def extract_candidate(page: Page, profile: dict, *, as_of: date | None = None) -
 
 
 def sample_candidate(profile: dict) -> Candidate:
-    today = date.today()
+    today = current_date(date.today)
     deadline = today + timedelta(days=60)
     start = today + timedelta(days=120)
     end = start + timedelta(days=10)
@@ -462,7 +479,7 @@ def sample_candidate(profile: dict) -> Candidate:
             region="continental Europe",
             source_type="sample",
         ),
-        fetched_at=date.today(),
+        fetched_at=current_date(date.today),
     )
     candidate = extract_candidate(page, profile)
     if candidate is None:
@@ -488,7 +505,8 @@ def _funding_scope(text: str) -> str:
         if re.search(r'possible to ask for financial support to cover travel', text, re.I):
             return scope + '; travel support may be requested; amount specified in acceptance letter.'
         return scope + '; travel support is not stated.'
-    if REGISTRATION_FEE_COVERAGE_RE.search(text):
+    coverage = REGISTRATION_FEE_COVERAGE_RE.search(text)
+    if coverage and not _FEE_COVERAGE_LIMIT.search(_sentence_window(text, coverage.start(), coverage.end())):
         return "registration fee covered"
     return ""
 
@@ -508,7 +526,8 @@ def _funding_offer_evidence(text: str) -> str:
     # award ceiling. Keep both together instead of presenting a universal offer.
     limited = re.search(
         r"\b(?:Financial assistance is available to a limited number of participants|"
-        r"A limited number of [^.\n]{0,65}registration grants? (?:is|are) available)"
+        r"A limited number of [^.\n]{0,65}(?:registration grants?|travel grants?|scholarships?|bursaries)"
+        r" (?:is|are) available)"
         r"[^.\n]{0,170}\.?(?:\s+(?:For full details|These funds)[^.\n]{0,220}\.?)?", text, re.I,
     )
     if limited:
@@ -546,22 +565,6 @@ def _has_opportunity_signal(text: str) -> bool:
     return has_programme_signal(text)
 
 
-def _has_provider_course_signal(page: Page) -> bool:
-    """A narrow opt-in for official research-training catalogues.
-
-    Generic uses of the word "course" remain rejected everywhere else. Detail
-    pages from a configured provider must identify themselves as a course and
-    expose the normal overview/application structure used by research training.
-    """
-    if page.source.source_type != "research_training_provider":
-        return False
-    lowered = page.text.casefold()
-    return "course overview" in lowered or (
-        re.search(r"\b(?:advanced|practical|intensive)\s+course\b", lowered) is not None
-        and any(term in lowered for term in ("apply", "application", "registration"))
-    )
-
-
 def _is_specific_physical_location(location: str, fallback_region: str) -> bool:
     value = clean_space(location).casefold()
     fallback = clean_space(fallback_region).casefold()
@@ -579,6 +582,10 @@ def _programme_type(text: str) -> str:
 def _extract_title(page: Page) -> str:
     """Best opportunity title, or "" if the page only offers generic labels."""
     raw_candidates: list[str] = []
+    # Discovery titles come from the fetched main content. Global navigation
+    # and cookie dialogs may otherwise precede the actual programme heading.
+    if page.source.layer == "discovery" and has_programme_signal(page.title):
+        raw_candidates.append(page.title)
     if page.html:
         from bs4 import BeautifulSoup
 
@@ -709,7 +716,7 @@ def _mode_evidence(text: str) -> str:
 def _deadline_status(deadline: date | None, *, as_of: date | None = None) -> str:
     if deadline is None:
         return "uncertain"
-    return "open" if deadline >= (as_of or date.today()) else "closed"
+    return "open" if deadline >= (as_of or current_date(date.today)) else "closed"
 
 
 def _deadline_status_from_text(

@@ -6,9 +6,10 @@ from urllib.parse import urldefrag, urljoin, urlparse
 from bs4 import BeautifulSoup
 
 from .models import Page
+from .run_date import current_date
 from .school_listings import school_link_score
 from .utils import clean_space
-from .date_extraction import _safe_parse_date
+from .date_extraction import _all_deadlines, _date_ranges, _safe_parse_date
 
 
 # The radar targets seasonal schools and short courses. Generic conference
@@ -130,11 +131,40 @@ def looks_like_opportunity(text: str) -> bool:
 
 def looks_like_opportunity_page(page: Page) -> bool:
     """A domain adapter can recognize a single course without a generic label."""
-    if looks_like_opportunity(page.text):
+    if is_virtual_provider_course(page):
+        return False
+    if looks_like_opportunity(page.text) or has_provider_course_signal(page):
         return True
     from .adapters import adapter_for
     adapter = adapter_for(page.url)
     return bool(adapter and not is_excluded_programme(page.text) and adapter(page).get("programme_confirmed"))
+
+
+_NON_COURSE_TITLE = re.compile(r"\b(?:conference|symposium|webinar|workshop|seminar series)\b", re.I)
+_VIRTUAL_COURSE = re.compile(r"\b(?:virtual|online(?:[- ]only)?) course\b", re.I)
+_COURSE_CALL = re.compile(r"\b(?:apply|applications?|registration)\b", re.I)
+
+
+def is_virtual_provider_course(page: Page) -> bool:
+    """Check delivery before generic school keywords or a shared on-site footer."""
+    if page.source.source_type != "research_training_provider":
+        return False
+    heading = re.split(r"\bcourse overview\b", page.text[:400], maxsplit=1, flags=re.I)[0]
+    return bool(_VIRTUAL_COURSE.search(page.title) or _VIRTUAL_COURSE.search(heading))
+
+
+def has_provider_course_signal(page: Page) -> bool:
+    """Use the same narrow opt-in for fetched details and extraction.
+
+    Course titles can consist entirely of the research subject. A course
+    description, call and single schedule distinguish them from navigation.
+    """
+    if page.source.source_type != "research_training_provider" or _NON_COURSE_TITLE.search(page.title):
+        return False
+    if not re.search(r"\b(?:course overview|(?:advanced|practical|intensive) course)\b", page.text, re.I):
+        return False
+    return (bool(_COURSE_CALL.search(page.text)) and not is_excluded_programme(page.text)
+            and len(_date_ranges(page.text)) == 1)
 
 
 def has_programme_signal(text: str) -> bool:
@@ -143,6 +173,7 @@ def has_programme_signal(text: str) -> bool:
 
 
 def candidate_links(page: Page, limit: int = 25, blocked_domains: list[str] | None = None) -> list[str]:
+    today = current_date(page.fetched_at)
     soup = BeautifulSoup(page.html, "html.parser")
     scored: list[tuple[int, str]] = []
     # HTTP does not send fragments. Local section links must not use the
@@ -174,9 +205,9 @@ def candidate_links(page: Page, limit: int = 25, blocked_domains: list[str] | No
             start_node = card.select_one(".start-date") if card else None
             deadline = _safe_parse_date(deadline_node.get_text(" ", strip=True)) if deadline_node else None
             start = _safe_parse_date(start_node.get_text(" ", strip=True)) if start_node else None
-            if deadline and start and deadline >= page.fetched_at and start > page.fetched_at:
+            if deadline and start and deadline >= today and start > today:
                 score += 10
-            elif (deadline and deadline < page.fetched_at) or (card and "Application Closed" in card.get_text(" ")):
+            elif (deadline and deadline < today) or (card and "Application Closed" in card.get_text(" ")):
                 score -= 4
         if (urlparse(page.url).hostname in {"trisep.ca", "www.trisep.ca"}
                 and re.search(r"Registration.{0,150}" + re.escape(href), page.text, re.I)
@@ -203,6 +234,34 @@ def candidate_links(page: Page, limit: int = 25, blocked_domains: list[str] | No
     return [href for _, href in scored[:limit]]
 
 
+def _dated_training_call(page: Page, anchor) -> int | None:
+    """Score one dated call. None leaves ordinary links to the normal ranking."""
+    card = anchor
+    heading = card.find(["h2", "h3", "h4"])
+    if heading is None:
+        card = anchor.find_parent(["article", "li"])
+        if card is None or len(card.find_all("a", href=True, limit=2)) != 1:
+            return None
+        heading = card.find(["h2", "h3", "h4"])
+    if heading is None:
+        return None
+    text = clean_space(card.get_text(" "))
+    if len(text) > 500 or not _COURSE_CALL.search(text):
+        return None
+    title = clean_space(heading.get_text(" "))
+    if is_excluded_programme(text) or _NON_COURSE_TITLE.search(title) or _VIRTUAL_COURSE.search(title):
+        return 0
+    dates = _date_ranges(text)
+    if len(dates) != 1:
+        return None
+    start = dates[0][0]
+    deadlines = _all_deadlines(text, event_start=start)
+    if len(deadlines) != 1:
+        return None
+    today = current_date(page.fetched_at)
+    return 8 if today <= deadlines[0][0] <= start and start > today else 0
+
+
 def _training_provider_link_score(page: Page, anchor, label: str, href: str) -> int:
     """Follow controlled course listings without making ``course`` a global
     opportunity term.
@@ -213,6 +272,10 @@ def _training_provider_link_score(page: Page, anchor, label: str, href: str) -> 
     that nearby metadata stays much narrower than broadening every source.
     """
     label_lower = label.casefold()
+    if label_lower in {"more", "more info", "learn more"} and urlparse(href).path.rstrip("/").endswith("/courses"):
+        return 0
+    if (call := _dated_training_call(page, anchor)) is not None:
+        return call
     if label_lower in {"courses", "course listing", "programme", "program"} and has_programme_signal(page.text):
         return 4
     if re.search(r"\b20\d{2}\b", label) and has_programme_signal(page.text):

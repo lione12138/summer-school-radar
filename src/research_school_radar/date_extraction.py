@@ -36,13 +36,21 @@ _OPTIONAL_WEEKDAY = rf"(?:{_WEEKDAY}\s*,?\s*)?"
 # Ranges where both endpoints carry their own month and year.
 _EXPLICIT_RANGE_PATTERNS = [
     rf"({_RANGE_DAY}\s+[A-Z][a-z]+\s+20\d{{2}})\s*{_SEP}\s*{_OPTIONAL_WEEKDAY}({_RANGE_DAY}\s+[A-Z][a-z]+\s+20\d{{2}})",
-    rf"([A-Z][a-z]+\s+{_RANGE_DAY},?\s+20\d{{2}})\s*{_SEP}\s*{_OPTIONAL_WEEKDAY}([A-Z][a-z]+\s+{_RANGE_DAY},?\s+20\d{{2}})",
+    rf"([A-Z][a-z]+\s+{_RANGE_DAY},?\s+20\d{{2}}),?\s*{_SEP}\s*{_OPTIONAL_WEEKDAY}([A-Z][a-z]+\s+{_RANGE_DAY},?\s+20\d{{2}})",
     rf"(20\d{{2}}-\d{{2}}-\d{{2}})\s*{_SEP}\s*(20\d{{2}}-\d{{2}}-\d{{2}})",
 ]
+_NUMERIC_SPAN = re.compile(
+    rf"\b(\d{{1,2}})/(\d{{1,2}})/(20\d{{2}})\s*{_SEP}\s*(\d{{1,2}})/(\d{{1,2}})/(20\d{{2}})\b"
+)
 
 # Compact ranges that share a month and/or year, e.g. "June 9-14, 2025",
 # "9-14 June 2025", or "June 9 – June 14, 2025".
 _COMPACT_RANGE_PATTERNS = [
+    (
+        rf"\bwill start on {_OPTIONAL_WEEKDAY}([A-Z][a-z]+\s+{_RANGE_DAY}) and will end on "
+        rf"{_OPTIONAL_WEEKDAY}([A-Z][a-z]+\s+{_RANGE_DAY}),?\s+(20\d{{2}})",
+        lambda m: (f"{m.group(1)} {m.group(3)}", f"{m.group(2)} {m.group(3)}"),
+    ),
     (
         rf"([A-Z][a-z]+\s+{_RANGE_DAY}|{_RANGE_DAY}\s+[A-Z][a-z]+)\s*{_SEP}\s*{_OPTIONAL_WEEKDAY}"
         rf"([A-Z][a-z]+\s+{_RANGE_DAY}|{_RANGE_DAY}\s+[A-Z][a-z]+),?\s+(20\d{{2}})",
@@ -63,16 +71,19 @@ _COMPACT_RANGE_PATTERNS = [
 # payment, reservation), not the event itself — so it must not be taken as the
 # school's duration.
 _NON_EVENT_RANGE_CONTEXT = re.compile(
-    r"accommodation|hotel|lodging|reservation|booking|payment", re.IGNORECASE
+    r"accommodation|hotel|lodging|reservation|booking|payment", re.I
+)
+_APPLICATION_RANGE_CONTEXT = re.compile(
+    r"(?<!call for )\b(?:applications?|registration|submissions?)"
+    r"(?:\s+(?:period|window|dates?|open|from|runs?)){0,3}\s*:?\s*$", re.IGNORECASE
 )
 
 
-def _date_ranges(text: str) -> list[tuple[date, date, str]]:
+def _date_ranges(text: str, *, application_window: bool = False) -> list[tuple[date, date, str]]:
     """Distinct (start, end, evidence) ranges, in pattern-priority order.
 
-    Ranges immediately preceded by logistics words (accommodation, hotel,
-    reservation, ...) are skipped, since those are booking windows rather than
-    the school's dates."""
+    Separate teaching from explicitly labelled application periods. Neither
+    should include accommodation, payment or reservation dates."""
     ranges: list[tuple[date, date, str]] = []
     seen: set[tuple[date, date]] = set()
 
@@ -82,7 +93,7 @@ def _date_ranges(text: str) -> list[tuple[date, date, str]]:
         if (start, end) in seen:
             return
         context = text[max(0, match.start() - 60):match.start()]
-        if _NON_EVENT_RANGE_CONTEXT.search(context):
+        if _NON_EVENT_RANGE_CONTEXT.search(context) or bool(_APPLICATION_RANGE_CONTEXT.search(context)) != application_window:
             return
         seen.add((start, end))
         ranges.append((start, end, clean_space(match.group(0))))
@@ -94,6 +105,14 @@ def _date_ranges(text: str) -> list[tuple[date, date, str]]:
         for match in re.finditer(pattern, text):
             start_str, end_str = build(match)
             add(match, _safe_parse_date(start_str), _safe_parse_date(end_str))
+    for match in _NUMERIC_SPAN.finditer(text):
+        # Only a day above 12 disambiguates the order for the whole pair.
+        d1, m1, y1, d2, m2, y2 = map(int, match.groups())
+        if max(d1, d2) > 12:
+            try:
+                add(match, date(y1, m1, d1), date(y2, m2, d2))
+            except ValueError:
+                continue
     return ranges
 
 
@@ -231,17 +250,36 @@ _SINGLE_DATE = (
 )
 _NO_YEAR_DATE = rf"\b(?:{_MONTH_NAME}\s+{_DAY_NUM}|{_DAY_NUM}\s+{_MONTH_NAME})\b"
 
+_DATED_OPENING = re.compile(
+    rf"\bapplications?\s+will open\s+(?:on\s+)?{_OPTIONAL_WEEKDAY}"
+    rf"({_MONTH_NAME}\s+{_DAY_NUM},?\s+20\d{{2}}|{_DAY_NUM}\s+{_MONTH_NAME}\s+20\d{{2}}|20\d{{2}}-\d{{2}}-\d{{2}})\b",
+    re.I,
+)
+
+
+def application_opening(text: str, deadline: date | None) -> tuple[date, str] | None:
+    """A dated future-tense notice can outlive its opening day on a call page."""
+    if not deadline:
+        return None
+    matches = list(_DATED_OPENING.finditer(text))
+    if len(matches) != 1:
+        return None
+    opening = _safe_parse_date(matches[0][1])
+    if opening and 0 <= (deadline - opening).days <= 365:
+        return opening, matches[0][0]
+    return None
+
 
 _DEADLINE_PATTERN = (
-    r"(?:application deadline|registration deadline|submission deadline|abstract deadline"
-    r"|deadline|apply by|apply before|applications?\s+(?:close[sd]?|are due|due)"
-    r"|registration\s+period\s+until|(?:registration|applications?)\s+(?:(?:is|are)\s+)?(?:open\s+)?until"
+    r"(?:deadlines?\s+student application\b|(?:application|registration|submission|abstract) deadline\b"
+    r"|deadline\b|apply by|apply before|applications?\s+(?:close[sd]?|are due|due)"
+    r"|registration\s+period\s+until|(?:registration|applications?)\s+(?:(?:is|are)\s+)?(?:(?:now\s+)?open\s+)?until"
     r"|closing date|last date|\bregister\b(?:\s+\w+){0,5}\s+(?:latest|no later than)\s+on)"
     rf"[^.\n]{{0,40}}?({_SINGLE_DATE})"
 )
 _DEADLINE_NO_YEAR_PATTERN = (
     r"(?:application deadline|registration deadline|submission deadline|abstract deadline"
-    r"|deadline for applications?|applications?\s+deadline|deadline|apply by|apply before"
+    r"|deadline for applications?|applications?\s+deadline\b|deadline\b|apply by|apply before"
     r"|applications?\s+(?:close[sd]?|are due|due)|closing date|last date"
     r"|registration\s+period\s+until|(?:registration|applications?)\s+(?:(?:is|are)\s+)?(?:open\s+)?until"
     r"|\bregister\b(?:\s+\w+){0,5}\s+(?:latest|no later than)\s+on)"

@@ -44,6 +44,9 @@ def test_scan_offline_sample_still_works_unchanged(tmp_path, monkeypatch) -> Non
     assert not (site_dir / "semantic_chunks.json").exists()
     assert (data_dir / "latest_scan_manifest.json").exists()
     assert (site_dir / "scan-manifest.json").exists()
+    manifest = json.loads((site_dir / "scan-manifest.json").read_text(encoding="utf-8"))
+    assert manifest["mode"] == "offline-sample"
+    assert not manifest["healthy"] and manifest["source_coverage"]["success_ratio"] is None
 
 
 def test_no_readme_update_flag_is_forwarded_to_scan(monkeypatch) -> None:

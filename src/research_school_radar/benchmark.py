@@ -1,10 +1,8 @@
 """Offline, fixed-date extraction/publication benchmark; no search or LLM calls."""
 import argparse
-from contextlib import ExitStack
 from datetime import date
 import json
 from pathlib import Path
-from unittest.mock import patch
 
 from bs4 import BeautifulSoup
 
@@ -14,6 +12,7 @@ from .filter import apply_hard_filters
 from .models import Page, Source
 from .publication import is_display_candidate
 from .rank import canonical_url
+from .run_date import evaluation_date
 from .utils import load_yaml
 
 
@@ -21,15 +20,8 @@ def evaluate(gold_path: Path, profile: dict) -> dict:
     gold = json.loads(gold_path.read_text(encoding="utf-8"))
     reference = date.fromisoformat(gold["as_of"])
 
-    class FrozenDate(date):
-        @classmethod
-        def today(cls):
-            return reference
-
     results = []
-    with ExitStack() as stack:
-        for module in ("extract", "filter", "models", "date_extraction"):
-            stack.enter_context(patch(f"research_school_radar.{module}.date", FrozenDate))
+    with evaluation_date(reference):
         for case in gold["cases"]:
             html = (gold_path.parent / case["html"]).read_text(encoding="utf-8")
             soup = BeautifulSoup(html, "html.parser")

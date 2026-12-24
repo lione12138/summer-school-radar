@@ -35,7 +35,7 @@ from .collector_asia import icts_schools
 from .collector_neutron_japan import neutron_japan
 from .collector_ncts import ncts_qft
 from .http_cache import HttpCache
-from .models import Candidate
+from .models import Candidate, Page, Source
 from .render import render_page_data
 
 
@@ -66,11 +66,20 @@ class CollectorOutcome:
     succeeded: bool
     candidate_count: int
     errors: tuple[str, ...] = ()
+    stale_fallbacks: int = 0
+    evidence_pages: tuple[Page, ...] = ()
+
+
+@dataclass(frozen=True)
+class StructuredCollector:
+    """Opt-in to registry metadata and row-level evidence alongside the legacy binary result."""
+
+    collect: Callable[..., tuple[list[Candidate], list[str]]]
 
 
 def collect_api_candidates(
     profile: dict,
-    collector_names: Sequence[str] | None = None,
+    collector_names: Sequence[str | Source] | None = None,
     *,
     http_cache: HttpCache | None = None,
     outcomes: list[CollectorOutcome] | None = None,
@@ -78,7 +87,8 @@ def collect_api_candidates(
     candidates: list[Candidate] = []
     errors: list[str] = []
     names = list(collector_names) if collector_names is not None else list(_COLLECTORS)
-    for name in dict.fromkeys(names):
+    registered = {entry.collector: entry for entry in names if isinstance(entry, Source)}
+    for name in dict.fromkeys(entry.collector if isinstance(entry, Source) else entry for entry in names):
         collector = _COLLECTORS.get(name)
         if collector is None:
             error = f"unknown_api_collector:{name}"
@@ -86,24 +96,34 @@ def collect_api_candidates(
             if outcomes is not None:
                 outcomes.append(CollectorOutcome(name=name, succeeded=False, candidate_count=0, errors=(error,)))
             continue
+        # Collectors run serially with no concurrent listing downloads. Count
+        # this collector's own fallbacks, including its nested HTTP requests.
+        stale_before = http_cache.stats["stale_fallbacks"] if http_cache else 0
+        evidence: list[Page] = []
         try:
-            found, collector_errors = collector(profile, http_cache)
+            if isinstance(collector, StructuredCollector):
+                found, collector_errors = collector.collect(profile, http_cache, source=registered.get(name), pages=evidence)
+            else:
+                found, collector_errors = collector(profile, http_cache)
         except Exception as exc:  # noqa: BLE001 - an API source must not abort the scan.
-            candidates_name = getattr(collector, "__name__", "api source")
-            error = f"{candidates_name}: {exc}"
-            errors.append(error)
-            if outcomes is not None:
-                outcomes.append(CollectorOutcome(name=name, succeeded=False, candidate_count=0, errors=(error,)))
-            continue
+            evidence.clear()
+            candidates_name = getattr(collector, "__name__", name)
+            found, collector_errors = [], [f"{candidates_name}: {exc}"]
+        if source := registered.get(name):
+            for row in found:
+                row.registry_id = source.source_id
         candidates.extend(found)
         errors.extend(collector_errors)
         if outcomes is not None:
+            stale = http_cache.stats["stale_fallbacks"] - stale_before if http_cache else 0
             outcomes.append(
                 CollectorOutcome(
                     name=name,
-                    succeeded=not collector_errors,
+                    succeeded=not collector_errors and not stale,
                     candidate_count=len(found),
                     errors=tuple(str(error) for error in collector_errors),
+                    stale_fallbacks=stale,
+                    evidence_pages=tuple(evidence),
                 )
             )
     return candidates, errors
@@ -111,13 +131,13 @@ def collect_api_candidates(
 
 _COLLECTORS: dict[
     str,
-    Callable[[dict, HttpCache | None], tuple[list[Candidate], list[str]]],
+    Callable[[dict, HttpCache | None], tuple[list[Candidate], list[str]]] | StructuredCollector,
 ] = {
     "ihe_delft": _ihe_delft,
     "ellis": _ellis,
     "sib_training": _sib_training,
     "sicss": _sicss,
-    "slmath": slmath,
+    "slmath": StructuredCollector(slmath),
     "crm_schools": crm,
     "sismid": sismid,
     "sisg": sisg,

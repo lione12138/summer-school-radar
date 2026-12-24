@@ -7,11 +7,12 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
+from .run_date import current_date
 from .ai_review import ai_advisory_for_candidate
 from .models import Candidate
 from .financial_normalization import financial_review_reasons, financial_terms
 from .financial_evidence import benefit_facts
-from .rank import canonical_url
+from .evidence import document_key
 from .atomic_io import write_text_atomic
 from .utils import is_too_short
 
@@ -116,7 +117,15 @@ def load_overrides(path: Path) -> list[dict[str, Any]]:
     overrides = data.get("overrides", [])
     if not isinstance(overrides, list):
         return []
-    return [item for item in overrides if isinstance(item, dict)]
+    rules = [item for item in overrides if isinstance(item, dict)]
+    if data.get("require_edition_scope"):
+        for index, rule in enumerate(rules, 1):
+            if rule.get("edition_year") or str(rule.get("identity_key") or "").strip():
+                continue
+            stable_names = {"organizer", "organizer_zh", "title_zh", "programme_key"}
+            if set(rule.get("fields", {})) - stable_names:
+                raise ValueError(f"{path}: override {index} requires edition_year or an edition identity_key")
+    return rules
 
 
 def apply_overrides(candidates: list[Candidate], overrides: list[dict[str, Any]]) -> list[Candidate]:
@@ -147,7 +156,7 @@ def build_review_queue(
 def write_review_queue(path: Path, candidates: list[Candidate], ai_items: list[dict[str, Any]] | None = None) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     payload = {
-        "generated": date.today().isoformat(),
+        "generated": current_date(date.today).isoformat(),
         "review_queue": build_review_queue(candidates, ai_items=ai_items),
     }
     write_text_atomic(path, json.dumps(payload, indent=2, ensure_ascii=False, default=str) + "\n")
@@ -157,7 +166,7 @@ def with_current_normalization_review(payload: dict[str, Any], candidates: list[
     """Add a live view without rewriting the historical scan or AI review."""
     result = deepcopy(payload)
     result['normalization_review'] = {
-        'generated': date.today().isoformat(),
+        'generated': current_date(date.today).isoformat(),
         'basis': 'current snapshot fields after maintainer corrections',
         'records': [_review_item(candidate) for candidate in candidates
                     if not candidate.is_past and not candidate.is_online_only
@@ -171,11 +180,13 @@ def _matches(candidate: Candidate, override: dict[str, Any]) -> bool:
         if candidate.start_date is None or str(candidate.start_date.year) != str(override["edition_year"]):
             return False
     identity_key = str(override.get("identity_key", "")).strip()
-    if identity_key and identity_key == candidate.identity_key:
-        return True
+    if identity_key:
+        # A URL or title can be reused by later editions and must not weaken
+        # a more specific identity selector.
+        return identity_key == candidate.identity_key
     url = str(override.get("url", "")).strip()
-    if url and canonical_url(url) == canonical_url(candidate.source_url):
-        return True
+    if url:
+        return document_key(url) == document_key(candidate.source_url)
     title = str(override.get("title", "")).strip().lower()
     if title and title in candidate.title.lower():
         return True

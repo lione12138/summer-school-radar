@@ -6,6 +6,7 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
+from .run_date import current_date
 from .ai_home import merge_ai_for_homepage
 from .atomic_io import write_text_atomic
 from .candidate_io import CANDIDATE_SNAPSHOT_SCHEMA_VERSION, candidate_to_dict
@@ -21,7 +22,7 @@ from .programme_catalog import (
     programme_path,
 )
 from .publication import approved_scanner_records, is_archive_candidate, is_display_candidate, is_upcoming_candidate
-from .record_audit import filter_display_candidates_by_audit
+from .publication_batch import PublicationBatch, finalize_publication
 from .review import build_review_queue
 from .site_assets import read_static_asset, render_template, write_static_assets
 from .site_components import (
@@ -71,6 +72,7 @@ def write_site(
     record_audit_items: list[dict[str, Any]] | None = None,
     scan_manifest: dict[str, Any] | None = None,
     withdrawn_editions: list[dict[str, Any]] | None = None,
+    publication_batch: PublicationBatch | None = None,
 ) -> Path:
     output_dir.mkdir(parents=True, exist_ok=True)
     write_static_assets(output_dir)
@@ -90,7 +92,7 @@ def write_site(
     write_text_atomic(output_dir / "curated.json", json.dumps(curated, indent=2, default=str))
     if review_queue_payload is None:
         review_queue_payload = {
-            "generated": date.today().isoformat(),
+            "generated": current_date(date.today).isoformat(),
             "review_queue": build_review_queue(candidates, ai_items=ai_items),
         }
     write_text_atomic(
@@ -104,11 +106,11 @@ def write_site(
     # AI output now enriches the existing homepage tables instead of creating a
     # parallel review UI. Remove stale generated copies from older builds.
     (output_dir / "ai-review.html").unlink(missing_ok=True)
-    homepage_candidates = merge_ai_for_homepage(candidates, ai_items, profile)
-    known_candidates = list(homepage_candidates)
-    # DeepSeek audit findings may suppress an unsafe homepage copy, but they
-    # never mutate scanner candidates or the deterministic RSS source records.
-    homepage_candidates = filter_display_candidates_by_audit(homepage_candidates, record_audit_items)
+    batch = publication_batch or finalize_publication(
+        merge_ai_for_homepage(candidates, ai_items, profile), profile or {}, audit_items=record_audit_items,
+    )
+    homepage_candidates = list(batch.visible)
+    snapshot_candidates = batch.snapshot
     # Scanner records remain the canonical source for RSS and future
     # no-network refreshes. Homepage copies may contain advisory AI fields or
     # presentation-only translations and must never silently become scanner
@@ -120,12 +122,15 @@ def write_site(
             translation_config,
             client=translation_client,
         )
+        translated = {id(original): updated for original, updated in
+                      zip(homepage_candidates, translation_result.candidates, strict=True)}
+        snapshot_candidates = [translated.get(id(row), row) for row in batch.snapshot]
         homepage_candidates = translation_result.candidates
         write_text_atomic(
             output_dir / "translation-status.json",
             json.dumps(
                 {
-                    "generated": date.today().isoformat(),
+                    "generated": current_date(date.today).isoformat(),
                     "enabled": translation_config.enabled,
                     "provider": translation_config.provider,
                     "model": translation_config.model,
@@ -149,7 +154,7 @@ def write_site(
     public_candidates = [c for c in homepage_candidates if is_display_candidate(c) or is_archive_candidate(c)]
     previous_snapshot = _read_json_object(output_dir / "candidates.json") or {}
     withdrawals = reconcile_withdrawals(
-        known_candidates, public_candidates,
+        batch.known, public_candidates,
         [*(previous_snapshot.get("withdrawn_editions") or []), *(withdrawn_editions or [])],
     )
     write_text_atomic(
@@ -163,8 +168,9 @@ def write_site(
                 "_canonical": _SITE_URL,
                 "_canary": _CANARY,
                 "schema_version": CANDIDATE_SNAPSHOT_SCHEMA_VERSION,
-                "generated": date.today().isoformat(),
-                "opportunities": [candidate_to_dict(candidate) for candidate in homepage_candidates],
+                "generated": current_date(date.today).isoformat(),
+                **({"publication_audit": batch.audit} if batch.audit is not None else {}),
+                "opportunities": [candidate_to_dict(candidate) for candidate in snapshot_candidates],
                 "scanner_opportunities": [candidate_to_dict(candidate) for candidate in scanner_candidates],
             },
             indent=2,

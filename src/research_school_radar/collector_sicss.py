@@ -7,6 +7,7 @@ from urllib.parse import urljoin, urlparse
 import requests
 from bs4 import BeautifulSoup
 
+from .run_date import current_date
 from .date_extraction import _date_ranges
 from .extract import (
     _applications_not_open,
@@ -73,8 +74,9 @@ def _sicss(profile: dict, http_cache: HttpCache | None = None) -> tuple[list[Can
         return [], [f"SICSS locations listing: {exc}"]
 
     html = _utf8_html(response)
-    candidates = _candidates_from_html(html, profile, as_of=date.today())
-    _enrich_sicss_candidates(candidates, profile, http_cache=http_cache, as_of=date.today())
+    today = current_date(date.today)
+    candidates = _candidates_from_html(html, profile, as_of=today)
+    _enrich_sicss_candidates(candidates, profile, http_cache=http_cache, as_of=today)
     return candidates, []
 
 

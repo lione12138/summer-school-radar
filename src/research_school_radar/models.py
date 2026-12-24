@@ -4,6 +4,8 @@ import re
 from dataclasses import dataclass, field
 from datetime import date
 
+from .run_date import current_date
+
 
 @dataclass(slots=True)
 class Source:
@@ -21,6 +23,11 @@ class Source:
     programme_key: str = ""
     evidence_urls: dict[str, str] = field(default_factory=dict)
     tls_trust: str = "default"
+    registry_id: str = ""
+
+    @property
+    def source_id(self) -> str:
+        return self.registry_id or self.collector or self.url
 
 
 @dataclass(slots=True)
@@ -31,6 +38,7 @@ class Page:
     html: str
     source: Source
     fetched_at: date
+    stale_if_error: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -128,17 +136,21 @@ class Candidate:
     topic_evidence: dict[str, str] = field(default_factory=dict)
     # Edition-scoped, source-checked editorial detail; separate from card summary.
     detail_sections: list[dict[str, str]] = field(default_factory=list)
+    # Attribution is independent of a linked page URL or the identity of an edition.
+    registry_id: str = ""
+    # Additional literal evidence for fields with a second, distinct citation.
+    evidence_excerpts: dict[str, str] = field(default_factory=dict)
 
     @property
     def is_new(self) -> bool:
         """First observed in the latest (today's) scan — not on any earlier day."""
-        return self.first_seen == date.today()
+        return self.first_seen == current_date(date.today)
 
     @property
     def is_past(self) -> bool:
         """No longer applicable: applications are closed, the deadline has passed,
         or the event itself has already started."""
-        today = date.today()
+        today = current_date(date.today)
         event_start = self.status_reference_start
         if event_start is not None and event_start <= today:
             return True

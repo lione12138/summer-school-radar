@@ -3,6 +3,7 @@ from __future__ import annotations
 from datetime import date
 from typing import Any
 
+from .run_date import current_date
 from .models import Candidate
 from .financial_normalization import financial_terms
 from .programme_catalog import edition_identity, programme_path
@@ -33,7 +34,7 @@ def public_api_payload(
         "_license_url": DATA_LICENSE_URL,
         "_attribution": "Summa",
         "_canonical": SITE_URL,
-        "generated": date.today().isoformat(),
+        "generated": current_date(date.today).isoformat(),
         "upcoming_calls": [
             {"title": c.title, "type": c.type, "application_status": "not_open",
              "application_opens": _iso(c.application_opens),

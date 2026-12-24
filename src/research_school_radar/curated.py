@@ -5,6 +5,7 @@ from datetime import date
 from math import isfinite
 from typing import Any
 
+from .run_date import current_date
 from .candidate_io import coerce_date
 from .detail_content import normalize_detail_sections
 from .filter import apply_hard_filters
@@ -14,7 +15,7 @@ from .urls import safe_external_url
 
 
 def curated_status(row: dict[str, Any], *, as_of: date | None = None) -> str:
-    today = as_of or date.today()
+    today = as_of or current_date(date.today)
     deadline = coerce_date(row.get("application_deadline") or row.get("deadline"))
     start = coerce_date(row.get("start_date"))
     opens = coerce_date(row.get("application_opens"))

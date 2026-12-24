@@ -8,6 +8,7 @@ from pathlib import Path, PurePosixPath
 from typing import Any
 from urllib.parse import quote, unquote
 
+from .run_date import current_date
 from .atomic_io import write_text_atomic
 from .models import Candidate
 from .programme_catalog import edition_identity
@@ -92,7 +93,7 @@ def write_withdrawn_page(output_dir: Path, relative: str, *, only_existing: bool
             "此条目已不符合核实要求，请勿依赖此前展示的日期、资助或申请信息。",
         ),
         back=bilingual("Browse current opportunities", "浏览当前机会"),
-        footer=footer_section(date.today().isoformat(), root="../"),
+        footer=footer_section(current_date(date.today).isoformat(), root="../"),
     )
     target.parent.mkdir(parents=True, exist_ok=True)
     write_text_atomic(target, html)

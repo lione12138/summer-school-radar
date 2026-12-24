@@ -2,6 +2,7 @@ from datetime import date
 from pathlib import Path
 
 from bs4 import BeautifulSoup
+import pytest
 
 from research_school_radar.extract import extract_candidate
 from research_school_radar.filter import apply_hard_filters
@@ -13,9 +14,13 @@ from research_school_radar.site_home_page import _row_attrs
 from research_school_radar.site_localization import localize_html
 
 
-def official_candidate():
-    html = Path('benchmarks/pages/official-011.html').read_text(encoding='utf-8')
-    source = Source('VIASM', 'https://www.viasm.edu.vn/en/hdkh/VIASM-IAMP-PMP-27', '1', 'Asia', 'school')
+FORM = 'https://forms.gle/crrFyDhCAWMpKNKm7'
+ANNOUNCEMENT = 'https://www.viasm.edu.vn/en/hdkh/VIASM-IAMP-PMP-27'
+
+
+def official_candidate(html=None):
+    html = html or Path('benchmarks/pages/official-011.html').read_text(encoding='utf-8')
+    source = Source('VIASM', ANNOUNCEMENT, '1', 'Asia', 'school')
     page = Page(source.url, 'VIASM', BeautifulSoup(html, 'html.parser').get_text(' ', strip=True),
                 html, source, date(2026, 9, 28))
     return extract_candidate(page, {}, as_of=date(2026, 9, 28))
@@ -23,12 +28,32 @@ def official_candidate():
 
 def test_viasm_official_fields_are_complete():
     c = official_candidate()
+    assert c.source_url == ANNOUNCEMENT and c.application_link == FORM
     assert 'University of Tours' in c.organizer and 'VIASM' in c.organizer
     assert c.fee_evidence == 'Registration is free but compulsory.'
     assert c.summary.startswith('The goal of the summer school')
     assert 'Time :' not in c.summary and 'Venue/Location' not in c.summary
     assert 'not explicitly stated' in c.eligibility
     assert 'young participants' in c.eligibility
+
+
+@pytest.mark.parametrize('change', ['navigation', 'label', 'spoof', 'ambiguous', 'edition'])
+def test_only_an_explicit_unambiguous_registration_form_is_used(change):
+    soup = BeautifulSoup(Path('benchmarks/pages/official-011.html').read_text(encoding='utf-8'), 'html.parser')
+    anchor = soup.find('a', href=FORM)
+    paragraph = anchor.find_parent('p')
+    if change == 'navigation':
+        soup.body.insert(0, paragraph.extract())
+    elif change == 'label':
+        anchor.string = 'https://forms.gle/AnotherForm'
+    elif change == 'spoof':
+        anchor['href'] = anchor.string = 'https://forms.gle.example.org/wrong'
+    elif change == 'ambiguous':
+        other = str(paragraph).replace(FORM, 'https://forms.gle/SecondForm')
+        paragraph.insert_after(BeautifulSoup(other, 'html.parser'))
+    elif change == 'edition':
+        soup.select_one('.box-about h3.title').string = 'VIASM-IAMP Summer School 2028'
+    assert official_candidate(str(soup)).application_link == ANNOUNCEMENT
 
 
 def test_free_registration_is_not_presented_as_funded(monkeypatch):
@@ -59,6 +84,7 @@ def test_evidence_is_visible_and_retained_in_both_language_pages():
                                   root_prefix='../../', i18n={})
         soup = BeautifulSoup(localized, 'html.parser')
         evidence = soup.select('details.evidence-item')
+        assert soup.find('a', href=FORM) and soup.find('a', href=ANNOUNCEMENT)
         assert len(evidence) == 3
         assert all(item.has_attr('open') and item.blockquote.get_text(strip=True) for item in evidence)
         assert 'Registration is free but compulsory.' in soup.get_text()

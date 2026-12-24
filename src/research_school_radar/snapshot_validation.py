@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
@@ -25,6 +26,20 @@ _REQUIRED_CANDIDATE_FIELDS = ("title", "source_url", "application_link", "deadli
 
 class SnapshotValidationError(RuntimeError):
     """Raised when generated candidate data must not replace a good snapshot."""
+
+
+def validate_audit_scope(scope: object) -> None:
+    """A present but invalid ledger must never trigger legacy snapshot migration."""
+    def digest(value: object) -> bool:
+        return isinstance(value, str) and bool(re.fullmatch("[0-9a-f]{64}", value))
+
+    if isinstance(scope, dict) and digest(scope.get("policy")):
+        fields = set(scope) - {"policy"}
+        if fields in ({"approved"}, {"legacy_public", "legacy_announcements"}) and all(
+            isinstance(scope[key], list) and all(digest(item) for item in scope[key]) for key in fields
+        ):
+            return
+    raise SnapshotValidationError("Invalid publication_audit in candidate snapshot")
 
 
 @dataclass(frozen=True, slots=True)
@@ -65,6 +80,8 @@ def inspect_candidate_snapshot(path: Path, *, allow_legacy: bool = False) -> Sna
             f"expected {CANDIDATE_SNAPSHOT_SCHEMA_VERSION}."
         )
 
+    if "publication_audit" in payload:
+        validate_audit_scope(payload["publication_audit"])
     opportunities = _require_candidate_list(payload, "opportunities", path)
     withdrawals = payload.get("withdrawn_editions", [])
     if not isinstance(withdrawals, list):

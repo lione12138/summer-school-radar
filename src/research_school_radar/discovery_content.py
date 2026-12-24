@@ -7,6 +7,7 @@ import re
 from bs4 import BeautifulSoup
 
 from .models import Page
+from .programme_scope import PROGRAMME_RE
 from .utils import clean_space
 
 
@@ -45,8 +46,29 @@ def _organizer(text: str) -> str:
     return ""
 
 
+def _isolated_call(root):
+    """Keep a single named training call separate from sibling research programmes."""
+    panels = []
+    for panel in root.select('details, [role=tabpanel], .accordion-item, [class$="accordion"]'):
+        heading = panel.find(["summary", "h1", "h2", "h3", "h4"])
+        title = clean_space(heading.get_text(" ")) if heading else ""
+        if re.search(r"\b(?:program(?:me)?|school|course)\b", title, re.I):
+            panels.append((panel, title))
+    if len(panels) < 2:
+        return None
+    matches = [(panel, title) for panel, title in panels if PROGRAMME_RE.search(title)]
+    if not matches:
+        return None
+    if len(matches) > 1:
+        # A search result cannot decide which of several calls owns the URL.
+        return "", "", ""
+    panel, title = matches[0]
+    title = re.sub(r"\s*\[applications?\s+open\]\s*$", "", title, flags=re.I)
+    return title, clean_space(panel.get_text(" ")), str(panel)
+
+
 def prepare_discovery_page(page: Page) -> Page:
-    """Keep original markup for links and structured data. Never use search snippets."""
+    """Use only the fetched call and its markup. Never use search snippets."""
     if page.source.layer != "discovery":
         return page
     soup = BeautifulSoup(page.html, "html.parser")
@@ -63,11 +85,17 @@ def prepare_discovery_page(page: Page) -> Page:
     # treating an arbitrary first card on a multi-article listing as the call.
     article = heading.find_parent("article") if heading else None
     root = article or main.select_one("#content-section, [itemprop=articleBody]") or main
-    content = clean_space(root.get_text(" "))
-    if heading_text and heading_text not in content:
-        content = clean_space(f"{heading_text} {content}")
+    isolated = _isolated_call(root)
+    if isolated:
+        # Limit structured dates, application URLs and later audit evidence too.
+        title, content, html = isolated
+    else:
+        title, html = heading_text or title, page.html
+        content = clean_space(root.get_text(" "))
+        if heading_text and heading_text not in content:
+            content = clean_space(f"{heading_text} {content}")
     source = replace(page.source, name=_organizer(content), region="")
-    return replace(page, source=source, title=heading_text or title, text=content)
+    return replace(page, source=source, title=title, text=content, html=html)
 
 
 def discovery_overrides(page: Page) -> dict[str, str]:

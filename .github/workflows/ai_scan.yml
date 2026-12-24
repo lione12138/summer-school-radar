@@ -186,11 +186,13 @@ jobs:
           if [ "${{ steps.build.outputs.discovery }}" = "true" ]; then
             args+=(--include-discovery)
           fi
-          python -m research_school_radar.cli scan "${args[@]}"
+          SCAN_DATE="$(date +%F)"
+          echo "SCAN_DATE=$SCAN_DATE" >> "$GITHUB_ENV"
+          python -m research_school_radar.cli scan "${args[@]}" --scan-date "$SCAN_DATE"
 
       - name: Require usable semantic and DeepSeek outputs
         if: steps.build.outputs.scan == 'true'
-        run: python -m research_school_radar.ai_output_validation --site-dir site
+        run: python -m research_school_radar.ai_output_validation --site-dir site --scan-date "$SCAN_DATE"
 
       - name: Validate candidate snapshot schema and retention
         if: steps.build.outputs.scan == 'true'

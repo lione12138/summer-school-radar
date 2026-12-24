@@ -63,7 +63,9 @@ def explain_coverage(health, sources, candidate_pages, collection_errors, linked
         name = item["name"]
         source = by_name[name]
         outcome = collectors.get(source.collector)
-        if item["status"] == "failed":
+        if item.get("stale_if_error"):
+            stage = "stale_if_error"
+        elif item["status"] == "failed":
             message = " ".join(outcome.errors) if outcome else next(
                 (error for error in collection_errors if error.startswith(name + ": ")), ""
             )
@@ -92,6 +94,7 @@ def build_scan_quality(
     *, extracted: list[Candidate] | None = None,
 ) -> dict[str, Any]:
     by_url = {source.url.rstrip("/"): source.name for source in sources}
+    by_id = {source.source_id: source.name for source in sources}
     by_url.update({page.url.rstrip("/"): page.source.name for page in pages if page.source.layer != "discovery"})
     by_host: dict[str, set[str]] = defaultdict(set)
     for source in sources:
@@ -100,6 +103,8 @@ def build_scan_quality(
     def source_name(candidate: Candidate) -> str:
         if candidate.source_layer == "discovery":
             return "discovery"
+        if candidate.registry_id in by_id:
+            return by_id[candidate.registry_id]
         exact = by_url.get(candidate.source_url.rstrip("/"))
         if exact:
             return exact

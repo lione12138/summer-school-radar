@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from datetime import date, timedelta
 
+from .run_date import current_date
 from .models import Candidate
 from .financial_normalization import recommendation_funding, financial_terms
 from .utils import DISPLAY_MIN_DURATION_DAYS
@@ -18,7 +19,7 @@ def apply_hard_filters(candidate: Candidate, profile: dict) -> Candidate:
         failed.append("official source contains conflicting programme facts")
 
     event_start = candidate.status_reference_start
-    programme_started = event_start is not None and event_start <= date.today()
+    programme_started = event_start is not None and event_start <= current_date(date.today)
     deadline_after_start = (
         candidate.deadline is not None
         and event_start is not None
@@ -97,7 +98,7 @@ def apply_hard_filters(candidate: Candidate, profile: dict) -> Candidate:
 
 def _starts_too_soon(candidate: Candidate) -> bool:
     start = candidate.status_reference_start
-    return start is not None and start <= date.today() + timedelta(days=15)
+    return start is not None and start <= current_date(date.today) + timedelta(days=15)
 
 
 def _risk_points(candidate: Candidate) -> str:

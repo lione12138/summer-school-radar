@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from datetime import date
 
+from .run_date import current_date
 from .localization import date_zh, duration_zh, region_zh
 from .models import Candidate
 from .financial_normalization import financial_terms
@@ -135,7 +136,7 @@ def candidate_status(candidate: Candidate) -> tuple[str, str]:
     if is_archive_candidate(candidate):
         start = candidate.start_date
         end = candidate.end_date or start
-        today = date.today()
+        today = current_date(date.today)
         if start is not None and start > today:
             return "Upcoming · applications closed", "found"
         if start is not None and start <= today and (end is None or end >= today):

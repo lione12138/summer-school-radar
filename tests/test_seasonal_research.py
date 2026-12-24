@@ -11,9 +11,11 @@ from research_school_radar.publication import is_display_candidate, is_upcoming_
 from research_school_radar.candidate_io import candidate_to_dict, candidate_from_mapping
 from research_school_radar.empty_source_recovery import recovery_queries, same_host_results
 from research_school_radar.search import SearchResult
+from research_school_radar.run_date import evaluation_date
 from research_school_radar.site_home_page import render_site
 
-PROFILE = {'hard_filters': {'minimum_duration_days': 4}, 'financial_access': {'maximum_unfunded_fee_eur': 400}}
+PROFILE = {'hard_filters': {'minimum_duration_days': 4}, 'financial_access': {
+    'maximum_unfunded_fee_eur': 400, 'approximate_currency_to_eur': {'USD': 0.95, 'GBP': 1.2}}}
 
 
 @pytest.fixture(autouse=True)
@@ -23,8 +25,10 @@ def fixed_cohort_clock(monkeypatch):
         def today(cls):
             return cls(2026, 11, 23)
 
-    for module in ('extract', 'filter', 'models', 'publication', 'seasonal_adapters', 'ai_home'):
+    for module in ('extract', 'filter', 'models', 'publication', 'ai_home'):
         monkeypatch.setattr(f'research_school_radar.{module}.date', CohortDate)
+    with evaluation_date(CohortDate.today()):
+        yield
 
 
 def page(text, url='https://www.aalto.fi/en/international-summer-research-programme'):
@@ -138,7 +142,7 @@ def test_hzdr_registered_application_and_salary_evidence_are_joined():
     root.source.evidence_urls = {'application':'https://www.hzdr.de/db/Cms?pNid=2914',
                                 'support':'https://www.hzdr.de/db/Cms?pNid=2527'}
     app = replace(root, url=root.source.evidence_urls['application'], text='The application period starts 2 November 2026 and ends on 24 January 2027.', html='')
-    support = replace(root, url=root.source.evidence_urls['support'], text='A monthly salary, which is enough to cover your daily expenses in Dresden', html='')
+    support = replace(root, url=root.source.evidence_urls['support'], text='Summer Student Program 2027. A monthly salary, which is enough to cover your daily expenses in Dresden', html='')
     c = extract_with_programme_evidence([root, app, support], PROFILE)[0]
     apply_hard_filters(c, PROFILE)
     assert c.deadline == date(2027,1,24) and c.deadline_status == 'open'

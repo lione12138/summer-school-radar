@@ -5,6 +5,7 @@ import re
 from datetime import date
 from typing import Any
 
+from .run_date import current_date
 from .detail_content import has_navigation
 from .localization import topics_label_zh
 from .programme_catalog import catalogue_deadline_status
@@ -36,7 +37,7 @@ def render_programme_page(programme: dict[str, Any], site_config: dict[str, Any]
         f"{'s' if len(editions) != 1 else ''}, linked to official sources."
     )
     canonical = SITE_URL + path
-    updated = date.today().isoformat()
+    updated = current_date(date.today).isoformat()
     return render_template(
         "programme.html",
         title=title,
@@ -174,7 +175,7 @@ def _edition_status(edition: dict[str, Any]) -> tuple[str, str, str]:
         return "programme.uncertain", "Application status unconfirmed", "申请状态待核实"
     start = _parse_date(edition.get("start_date"))
     end = _parse_date(edition.get("end_date")) or start
-    today = date.today()
+    today = current_date(date.today)
     if start and start > today:
         return "library.upcoming_closed", "Upcoming · applications closed", "即将举办 · 申请已结束"
     if start and start <= today and (end is None or end >= today):

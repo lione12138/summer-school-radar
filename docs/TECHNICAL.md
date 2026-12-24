@@ -15,14 +15,12 @@ pip install -e ".[dev]"
 python -m research_school_radar.cli scan --offline-sample
 ```
 
-Then open:
+The offline sample writes to `logs/offline-sample/` by default. Open
+`logs/offline-sample/site/index.html` or `logs/offline-sample/reports/YYYY-MM-DD.md`.
+Its `data/` directory keeps fixture state separate from real scans. Explicit
+`--data-dir`, `--reports-dir` and `--site-dir` values take precedence individually.
 
-- `reports/YYYY-MM-DD.md` for the Markdown report
-- `site/index.html` for the static website
-- `site/candidates.json` for schema-v2 homepage copies (`opportunities`) and isolated deterministic RSS records (`scanner_opportunities`)
-- `site/curated.json` for maintainer-reviewed records
-
-Run a real fixed-source scan with:
+Real scans use the repository's `data/`, `reports/` and `site/` directories by default.
 
 ```powershell
 python -m research_school_radar.cli scan
@@ -73,13 +71,14 @@ This repository now contains the current Summa pipeline:
 
 The default profile targets MSc, PhD, postdoc, and early-career research training without restricting academic discipline. `preferred_topics` in `config/profile.yaml` is a maintained taxonomy for extraction, display, search, and filtering; a candidate does not need to match it to qualify. Deployments that intentionally serve a specialised field can opt back into a subject gate with `hard_filters.require_topic_match: true`.
 
-An opportunity is treated as fully qualified only when all hard conditions are satisfied:
+Under the default profile, `fully_qualified` requires both the hard filters and
+the recommendation criteria. Public directories have separate cost rules.
 
-- application is open or the deadline has not passed
+- applications are open and the deadline has not passed
 - duration is at least 4 days
-- scholarship, travel grant, tuition waiver, stipend, accommodation support, or other funding is explicit; or the confirmed total fee is no more than approximately EUR 400
-- in-person or substantially on-site, not online-only
-- the programme is genuine short-form research training; topic tags are optional classification metadata
+- evidence confirms participant support or a total fee of at most EUR 400. A competitive award alone is insufficient
+- attendance is in person or substantially on site
+- the programme offers genuine short-form research training. Topic tags are optional classification metadata
 
 A publication decision combines deadline, duration, on-site participation, URL, title, evidence and review checks. The public_tier function assigns at most one category per open edition. Guaranteed benefits, competitive support, low fees, verified self-funding and unstated costs appear separately. For competitive funding and self-funded entries with known costs, apply both EUR 1,500 total and EUR 150 per day limits before any award. The public API retains directory_tier for compatibility and adds funding_tier for the precise category.
 
@@ -95,25 +94,70 @@ The scanner includes `training school` because research organizations commonly u
 
 ## Architecture
 
-The pipeline is intentionally simple Python rather than a multi-agent framework.
+Summa runs as one Python application. A source adapter reads the external
+format. Shared modules decide which evidence belongs to an edition and which
+editions may be shown.
 
 ```text
-Default branch:
-sources -> collect -> parse -> extract rules -> filter -> rank -> report/site
-
-Optional AI branch:
-pages -> semantic chunks -> evidence snippets -> DeepSeek extraction -> evidence-ID validation -> whole-record audit -> homepage candidate copies + sidecar JSON
+configured pages + structured collectors + bounded discovery
+    -> extract -> filter -> rank -> scanner records
+    -> display copies -> optional evidence-based completion and record audit
+    -> publication_batch.py -> approved editions -> site and public API
+scanner records + matching approved editions -> Markdown and RSS
 ```
 
-`config/sources.yaml` is also the authority for structured sources: a source's
-optional `collector` value selects the matching direct collector in
-`api_sources.py`. Page sources and direct collectors therefore share one
-enabled/disabled registry rather than following separate hard-coded schedules.
+`config/sources.yaml` enables a direct collector through its `collector` field.
+Structured collectors can return evidence pages alongside the extracted records.
+Source attribution follows the registry ID through linked pages. By default
+this is the collector key or the original listing URL. A registry entry may
+provide an explicit `id` to retain attribution across a change of URL.
+Discovery uses the same extraction and publication rules without adding domains to the registry.
 
-The optional branch never overwrites scanner `Candidate` records. For the
-generated homepage only, it may fill unresolved fields in deep-copied candidates
-and then reruns the same hard filters and ranking. Markdown reports, RSS, state,
-and curated data continue to use rule-based candidates.
+### Evidence ownership and edition boundaries
+
+`evidence.py` distinguishes source documents from durable programme identities.
+Matching removes known tracking parameters and preserves meaningful query
+strings, repeated parameters and fragments. An AI field needs a unique document
+owner within the same source class. A shared catalogue cannot supply a
+page-wide claim to each course. Discovery records are audited separately.
+Approved duplicates are resolved without copying facts into a fixed-source record.
+During record audit a repost linking to the original application page does
+not disqualify that page as evidence for its sole original discovery record.
+Other records cannot borrow it. Multiple original or field claims still
+exclude the shared page.
+
+When accepting a field from another page, keep the value, excerpt and source URL
+together. Audit and detail pages read the same field origins. Use a specific
+`identity_key` or an `edition_year` guard for corrections to a reused URL.
+Repeated tuition prices do not prove that a scholarship continues. SFI reads
+current support terms, and HZDR checks the application period against the cohort
+before using it. Missing or conflicting evidence cannot establish a new fact.
+
+### One publication decision per run
+
+The full scan prepares display copies once and reruns the hard filters.
+`publication_batch.py` keeps the internal snapshot separate from the approved
+set. Only approved opportunities go to translation. A scanner record can
+supply Markdown or RSS only when its edition, source layer, source and
+application URLs, eligible tier and deadline match an approved display entry.
+Editorial records remain separate.
+
+The schema-v2 snapshot keeps display copies in `opportunities` and original
+scanner records in `scanner_opportunities`. An audited scan adds `publication_audit` with the policy
+signature and fingerprints of approved facts, including their evidence.
+`refresh-status` rechecks the rules offline using one evaluation date for the
+run. Status, ranking and translation may change without invalidating approval.
+A changed reviewed fact or policy requires fresh approval. An approved
+announcement can open on the evidenced date and remains open through its
+deadline if all other checks pass. Legacy announcements without this proof
+stay pending until an audited scan.
+
+`record_audit.max_records` limits uncached records per run (80 by default),
+separately from the extraction page budget. Cached results are revalidated
+against the current evidence and rules. Reaching or passing an opening,
+deadline, programme or session date changes the audit cache key. If misses
+exceed the budget, the batch stops before any new record-audit request.
+Production still requires complete audit coverage to replace the last good snapshot.
 
 For product-level reasoning, successful experiments, failed experiments, and
 workflow tradeoffs, see `docs/DEVELOPMENT_LOG.md`.
@@ -305,8 +349,8 @@ DeepSeek does not receive unrestricted browser control. The scanner performs
 the HTTP requests and search calls, enforces budgets and domains, and passes
 only selected evidence snippets to the model. Search failure, missing Brave
 credentials, semantic failure, or follow-up extraction failure cannot abort the
-rule-based scan or remove the initial AI extraction. Broad discovery is a
-separate, explicit Serper stage and never replaces this same-domain refinement.
+rule-based scan or remove the initial AI extraction. Broad discovery is enabled
+separately and uses Serper or the configured Brave fallback.
 
 The extraction prompt now labels page type and registration status, separates
 the primary application/registration deadline from other deadlines, rejects
@@ -355,8 +399,8 @@ AI output is integrated through `ai_home.py`:
 - `site/ai_extractions.json` remains the advisory sidecar. Items include
   `evidence_snippets`, field-level `evidence_ids`, resolved short evidence
   previews, validation warnings, and confidence.
-- Exact URL matches fill only missing or uncertain fields, and field-specific
-  validation warnings block the affected field.
+- The display merge requires unique document ownership. It fills missing or
+  uncertain fields and skips fields with validation warnings.
 - Unmatched pages can become candidates only when `page_type` is explicitly
   `opportunity` or `application`; legacy unclassified outputs, fee pages,
   funding pages, and indexes cannot create standalone opportunities.
@@ -663,14 +707,15 @@ It also writes `site/feed.xml`, an RSS 2.0 feed of curated, funded/low-fee, and 
 
 ## Financial Access Rule
 
-The financial hard condition passes when either:
-
-- participant funding is explicit; or
-- the extracted total fee converts to no more than `maximum_unfunded_fee_eur`, which defaults to EUR 400.
+The low-fee recommendation uses `maximum_unfunded_fee_eur` (EUR 400 by
+default). Participant benefits require explicit evidence. Competitive awards
+are shown separately from guaranteed support. Verified self-funded and
+unstated-cost records use the separate directory checks in `publication.py`.
 
 `extract.py` recognizes common currency codes and symbols, free participation, and fee ranges. For a range it uses the highest amount. Supported currencies are converted through the fixed `financial_access.approximate_currency_to_eur` map in `config/profile.yaml`.
 
-This design keeps scheduled scans free and avoids an exchange-rate API key. The rates are conservative reference values rather than live market rates. If the currency or amount cannot be normalized confidently, the candidate remains a near-match.
+These fixed reference rates require no exchange-rate API. An uncertain
+conversion cannot qualify a programme for a low-fee recommendation.
 
 No backend server is required. The filters operate on HTML `data-*` attributes generated for each table row.
 
@@ -776,13 +821,13 @@ When analytics is disabled, no tracking script is injected. When enabled, the da
 ## Optional Controlled Discovery Search
 
 The default scan does not scrape Google or other search-result pages. Broad
-discovery is optional and uses Serper only when `--include-discovery` is passed.
+discovery requires `--include-discovery` and uses Serper with Brave as a fallback.
 Before fetching, social domains, excluded programme types, explicit past years,
 missing programme signals, and missing official signals are rejected. A small
 set of commercial collection domains can contribute title leads within the
-discovery budget: their pages are never fetched, and Serper performs a second query
+discovery budget. The scanner skips those pages and issues a second query
 to locate a canonical university or institute page. Accepted official results remain labelled as discovery sources
-and still pass normal extraction and hard filters. Serper discovery is separate
+and still pass normal extraction and hard filters. Broad discovery is separate
 from Brave's same-domain field refinement in the AI follow-up stage.
 
 ```powershell
@@ -806,8 +851,8 @@ Without either key, the project still runs normally using fixed sources and
 links already present on official pages.
 
 The GitHub Actions `discovery` checkbox applies to manual `audit` and `ai` modes and
-reads `SERPER_API_KEY` from repository secrets. Local full scans enable discovery;
-status-only local/cloud refreshes never search. The workflow
+requires `SERPER_API_KEY` or `BRAVE_SEARCH_API_KEY` in repository secrets.
+Scheduled local full scans enable discovery. Status refreshes never search. The workflow
 also accepts the compatibility secret name `SERPER_SEARCH_API_KEY`.
 
 Semantic ranking may retain up to 150 pages for evidence analysis. Before the
@@ -849,7 +894,9 @@ A site that renders its listing client-side (a single-page app) returns an empty
 - **SIB** — embedded Bioschemas `Course` / `CourseInstance` records provide exact course dates, modes, locations, fees, and stable detail URLs.
 - **SICSS** — the official locations catalogue is split into independent institutes, preserving each site's dates, location, free-tuition evidence, and application URL.
 
-A collector returns `(candidates, errors)` and never raises, so a single failing structured source does not abort collection. The `collector` field on an enabled `config/sources.yaml` record is the only activation path; disabling that record disables both its source entry and direct collector.
+`api_sources.py` returns `(candidates, errors)` and isolates exceptions per collector.
+The optional `CollectorOutcome` carries fetch health, stale fallback counts
+and evidence pages when available. Disabling a registry entry disables its collector.
 
 Not every JS-rendered site can be reached this way. Some expose no usable data endpoint and load content only after interaction (e.g. CUAHSI). A few sit behind active bot management such as Cloudflare's challenge (e.g. IIASA), which blocks even a real headless browser; these are left disabled rather than circumvented.
 
@@ -876,12 +923,8 @@ Run without network:
 python -m research_school_radar.cli scan --offline-sample
 ```
 
-Useful outputs:
-
-- `reports/YYYY-MM-DD.md`: Markdown report
-- `site/index.html`: public static website
-- `site/candidates.json`: structured candidate data
-- `data/seen.json`: seen-opportunity JSON state
+Look under `logs/offline-sample/` for the report, site, candidate snapshot
+and seen state. Explicit output directory flags override these defaults.
 
 ## Current Limitations
 
@@ -903,7 +946,7 @@ The current implementation is useful but still early.
 High-impact next steps:
 
 1. Add richer field-level confidence scores and public evidence snippets for deadline, funding, duration, and mode.
-2. Continue adding source-specific parsers or direct collectors for high-value sources.
+2. Replay missed editions against existing collectors before adding a parser. Measure extra correct editions and requests.
 3. Add a review command that promotes a candidate from `site/candidates.json` into `data/opportunities.yml`.
 4. Add GitHub Action logic to open an issue or PR when a strong new candidate appears.
 5. Add weekly email, Telegram, or newsletter digest support.
@@ -931,7 +974,7 @@ This would move the project from a daily scanner toward a credible vertical oppo
 - Near-matches are never presented as fully qualified.
 - Deadline and funding evidence should be preserved whenever possible.
 - A simple reliable scanner is better than an opaque autonomous browsing system.
-- LLMs may help with extraction later, but should not become uncontrolled web browsers.
+- DeepSeek assists with extraction, audit and translation. The scanner controls network access.
 - Curated quality matters more than raw volume.
 
 
@@ -970,7 +1013,24 @@ Windows task registration adds three failure retries at 15-minute intervals and 
 Sources may opt into `tls_trust: system` to use native truststore certificate validation (including linked evidence requests), without disabling TLS checks or modifying global SSL. SZN uses its official course catalogue and extracts only Joomla article content to exclude navigation dates. ESSLLI uses the official Tartu 2027 host with a scoped adapter separating instructor proposals/support from student registration; its annual host URL needs edition rollover review.
 
 
-The registry also enables `slmath` and `crm_schools` from `collector_north_america.py`. SLMath reads official JSON with the JSON Accept header and uses a separately dated nomination-opening announcement. CRM follows at most 20 school-only activity routes and requires rendered detail markup. Both retain per-school dates and explicit identities; named SMS and CRM-PIMS probability editions share identity across the two catalogues. TRISEP and Perimeter use narrowly scoped page extraction. See `NORTH_AMERICA_SOURCES.md` for evidence and remaining unknown fields.
+The SLMath pilot uses `collector_north_america.py` and `structured.py` to map
+typed JSON fields directly to dated school records. Each row retains an evidence
+link to its location in the catalogue. A venue by itself cannot establish attendance mode.
+
+For a shared call, `pdf_evidence.py` reads a small annual PDF linked by the official
+catalogue. Requests are restricted to approved HTTPS hosts, with no redirects
+or stale fallback. A validated HTTP 304 can reuse the extracted page text.
+The notice must match the year and contain exactly one schedule entry with
+the full school title and dates. Only then can the collector add residential
+attendance, eligibility and the department's nomination window. Students
+need a nomination by their Director of Graduate Studies. Institutional quotas
+make support for local expenses and partial travel conditional. Extra places
+may be self-funded. Older fee amounts are never carried forward. A missing,
+unreadable or mismatched notice leaves only the catalogue record for review.
+
+CRM follows up to 20 school activity routes and requires rendered detail markup.
+Named SMS and CRM-PIMS probability editions share an identity across the two
+catalogues when dates match. TRISEP and Perimeter use scoped page extraction.
 
 
 `collector_us_modules.py` adds registry-controlled `sismid` and `sisg` collectors. It reads individually selectable modules from dated tables, never concatenating their outer institute window. `us_school_adapters.py` repairs DL4SCI inline text and isolates ORNL NNS programme evidence. Fees expressed as ceilings remain non-exact; conditional registration waivers retain their restrictions. Incapsula error bodies are rejected as transport-content failures.
@@ -996,7 +1056,10 @@ Topics now have primary/secondary roles and supporting excerpts. Matching uses s
 
 The review queue records provisional fees, unsupported funding claims and conditional support needing clarification, alongside a separate field-completeness measure. Legacy extraction confidence remains a heuristic, not a calibrated correctness probability. The whole-record audit checks conditional-support/funded-status contradictions. Publication safety gates and scanner/display separation remain in force.
 
-ALPS joins only explicitly registered same-edition root/application/fee pages. Current homepage corrections live in `data/overrides.yml` with `edition_year` guards; status refresh applies them without modifying full-scan snapshots. Subsequent full scans use the repaired adapters and classifiers. No new paid API call is required for the deterministic regression suite.
+ALPS joins explicitly registered root, application and fee pages for the same
+edition. Refresh applies corrections from `data/overrides.yml` without changing
+the full-scan snapshot. A correction that changes audited facts invalidates
+their approval until they pass another audit.
 
 
 Follow-up validation: `financial_evidence.py` extracts per-benefit evidence facts for accommodation, meals and travel. Negative and contrasting clauses are handled before positive coverage; contradictory coverage fails the public hard gate and enters the record audit. Provisional prices cannot supply a low-fee recommendation or ranking bonus. Self-funded cards/details explicitly label provisional fees. No-network refresh adds `normalization_review` to the private site's review payload; the historical full-scan queue and its AI advisory data are retained, and the source data queue is unchanged. The live view is recomputed so resolved issues disappear. AI enrichment preserves primary classification for legacy tags without inventing supporting evidence for them.
@@ -1021,9 +1084,10 @@ public DNS addresses; HTML fetches have time/size/redirect bounds. Search errors
 visible and fixed-source scanning can continue. The registry is never mutated.
 The existing record audit must affirm official source, research-training identity and
 the fetched application route using valid evidence IDs and literal fetched-page excerpts.
-Missing/failed/budget-skipped audits cannot publish discovery records. Approval is retained
-only on display copies as `discovery_verified`, serialized for no-network refresh; raw
-scanner/RSS copies remain unapproved. Hard rules still determine final publication.
+Discovery records need an evidence-backed audit. The display copy stores
+`discovery_verified`. Offline refresh also checks the snapshot's
+`publication_audit` when present and reruns deterministic publication rules.
+Scanner records never inherit AI text.
 Existing audit sidecars serve as the private rejection record; subsequent scans retry
 through the existing evidence cache. No separate quarantine state machine is introduced.
 
@@ -1081,9 +1145,9 @@ Announced calls use `application_opens` and literal `opening_evidence`, preservi
 both in snapshot serialization. The separate homepage Opening soon section
 requires future opening/deadline evidence, official provenance, acceptable mode
 and duration, and no other hard failures. It does not change open counts or RSS.
-Only an explicitly evidenced opening date is supported in this release; an
-announcement without one stays in review. Status refresh never opens an old call
-solely because its expected opening date arrived; a fresh official scan confirms it.
+An announcement without a documented opening date stays in review. Refresh
+may open a previously audited announcement within its application window
+when its facts, evidence and policy still match the approval.
 
 Bounded discovery reserves up to four of its existing 24 queries for sources with
 at least three consecutive empty scans. Daily rotation prevents starvation, and
@@ -1105,14 +1169,64 @@ page failures, extraction without candidates, empty collectors and actual output
 `?health=repeated-empty` for three or more consecutive successful scans without
 candidates. These counts do not estimate the number of programmes on the web.
 
+A fresh source response or a revalidated 304 counts toward the 70% coverage
+gate. A source page or direct collector relying on `stale_if_error` can still
+supply cached content. It counts as a failed attempt, preserves `last_success`
+and increments `consecutive_failures`. The HTTP counter `stale_fallbacks` counts
+requests, including detail pages. It cannot be subtracted from a source count.
+
 Discovery shares 24 queries across application-cycle families and empty-source
 recovery. It resolves up to eight lead titles, selects at most 40 search pages
 and shares the existing eight one-hop attempts between search and registry links.
-A research school's own page takes precedence over its FAQ within a query.
+Selection rotates across queries. Named calls for the current application season
+outrank previous cohorts and auxiliary pages. Tracking aliases do not consume
+another slot. Programme-specific queries and catalogue anchors stay distinct.
+The discovery client skips non-HTML attachments before allocating slots.
+An unsupported document can still be handled by a configured collector.
 Named partner announcements need a programme-specific outbound path and local
 registration context. Every resulting page still requires the discovery audit.
 The private capture stores rejected stages, link provenance and the three edition
 dates. See [the benchmark procedure](../benchmarks/README.md) for denominator and scope.
+
+Full scans with discovery enabled, including the Windows task, and manual audits
+share `discovery_benchmark.score_capture`. It replays the existing capture
+without new requests. The scan date, query round and result count must agree.
+From `as_of` onward, a programme counts through its own deadline. The December
+sample has 12 active calls on 2027-01-03, 10 on January 4, three on February 1
+and none on February 2. `valid_until` is the last inclusive day with the current
+denominator. Compare runs on the same reference subset.
+
+The manifest's `quality.discovery_sample` stores status and aggregate edition
+hits and recall for search, acceptance, fetch, extraction, audit and publication.
+Live extraction, audit and publication hits require matching start, end and
+deadline dates. A rejected review counts at the audit stage only if its dates
+match. Linked pages can add editions missed in search. The historical replay
+retains its original definitions and complete reference set.
+The private `reports/YYYY-MM-DD.discovery.json` retains matches, misses and
+edition mismatches. An expired or missing reference, interrupted capture or
+absent search results produce a status without recall. A measured zero requires
+actual results. This positive sample cannot measure precision or web-wide recall.
+
+### Call boundaries and scan dates
+
+For a registered `research_training_provider`, the listing and detail stages
+share the same course checks. A dated card needs a single schedule and an
+identifiable deadline to receive priority. A virtual course heading overrides
+incidental mentions of on-site support in a footer. Participant prices retain
+internal separators such as `4.500 €` and `85.50 EUR`.
+
+On discovery pages with sibling programme panels, a single named training call
+can supply its own text, application links and structured dates. Multiple
+matching calls are left unresolved. Teaching ranges exclude labelled application
+periods. Numeric day/month spans need an unambiguous day above 12. An explicit
+opening notice is interpreted against its deadline and the evaluation day.
+Conflicting dates or a separate hold notice prevent automatic reopening.
+
+The Windows runner and manual cloud scan pass the same start day via
+`--scan-date` to the scan and AI validation commands. Worker threads inherit
+that day. A dated validation requires a healthy full manifest, the candidate
+snapshot and four AI output files for that day. Actual fetch and cache times
+continue to use the wall clock. A later status refresh evaluates a new day.
 
 Perimeter's application portal also advertises an internship. For a 403 on the
 school only, a cached school announcement up to 14 days old may be rechecked against

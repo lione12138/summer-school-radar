@@ -7,6 +7,7 @@ from typing import Any
 from urllib.parse import urlencode
 
 import requests
+from .run_date import current_date
 from .extract import _deadline_status, _duration_days, _region_priority, _target_level, _topic_in_text
 from .http_cache import HttpCache, get_with_cache
 from .models import Candidate
@@ -30,7 +31,7 @@ def _api_date(value: Any) -> date | None:
 
 def _pick_edition(editions: list[dict]) -> dict | None:
     """The soonest upcoming, non-cancelled edition (future deadline or start)."""
-    today = date.today()
+    today = current_date(date.today)
     upcoming: list[tuple[date, dict]] = []
     for edition in editions:
         if edition.get("cancelled"):

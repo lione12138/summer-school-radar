@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from datetime import date
 from typing import Any
 
+from .run_date import current_date
 from .scan_quality import persistent_source_failures
 
 
@@ -25,7 +26,7 @@ def site_freshness(
     today: date | None = None,
     maximum_age_days: int = MAX_SOURCE_SCAN_AGE_DAYS,
 ) -> SiteFreshness:
-    today = today or date.today()
+    today = today or current_date(date.today)
     full_scan = latest_full_scan(manifest)
     scanned = _parse_date(full_scan.get("generated")) if full_scan else None
     age = max(0, (today - scanned).days) if scanned else None

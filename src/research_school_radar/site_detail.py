@@ -3,10 +3,12 @@ from __future__ import annotations
 from datetime import date
 from typing import Any
 
+from .evidence import evidence_url
 from .localization import date_zh, financial_summary_zh, mode_zh, status_zh, topics_label_zh
 from .models import Candidate
 from .detail_content import normalize_detail_sections
 from .publication import is_archive_candidate
+from .run_date import current_date
 from .site_assets import render_template
 from .site_components import (
     bilingual,
@@ -58,8 +60,7 @@ def render_opportunity_detail(
     qualification = candidate.recommendation_reason.strip() or financial_summary_short(candidate)
     evidence_items = [
         {"label": label, "title": title, "text": text.strip(),
-         "url": safe_external_url(candidate.evidence_sources.get(key + "_evidence")
-                                  or candidate.evidence_sources.get(key))}
+         "url": safe_external_url(evidence_url(candidate, key))}
         for key, label, title, text in (
             ("deadline", "detail.deadline", "Application deadline", candidate.deadline_evidence),
             ("duration", "table.duration", "Duration", candidate.duration_evidence),
@@ -78,7 +79,7 @@ def render_opportunity_detail(
         f"{candidate.title}. {summary} Dates: {duration}; location: {location}; "
         f"funding or fee: {financial_summary_short(candidate)}."
     )
-    updated = date.today().isoformat()
+    updated = current_date(date.today).isoformat()
     return render_template(
         "detail.html",
         title=candidate.title,

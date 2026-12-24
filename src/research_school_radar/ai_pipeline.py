@@ -429,6 +429,7 @@ def _write_record_audit_outputs(
     *,
     ai_items: list[dict[str, Any]] | None = None,
     cache: AICache | None = None,
+    evidence_candidates: list[Candidate] | None = None,
 ) -> list[dict[str, Any]]:
     audit_config = load_record_audit_config(ai_config)
     if not audit_config.enabled:
@@ -444,6 +445,7 @@ def _write_record_audit_outputs(
         config=audit_config,
         cache=cache,
         ai_items=ai_items,
+        evidence_candidates=evidence_candidates,
     )
     site_path, report_path, markdown_path = write_record_audit_sidecars(
         items,

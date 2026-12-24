@@ -3,6 +3,7 @@ from __future__ import annotations
 import re
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from contextvars import copy_context
 from dataclasses import dataclass, field
 from typing import Callable, Sequence
 from urllib.parse import urljoin, urlsplit, urlunsplit
@@ -407,7 +408,7 @@ def _fetch_tasks(
                 warnings.append(f"follow_up_fetch_failed:{url}:{exc}")
         return fetched, warnings
     with ThreadPoolExecutor(max_workers=workers) as executor:
-        future_to_url = {executor.submit(fetcher, source): url for url, source in valid}
+        future_to_url = {executor.submit(copy_context().run, fetcher, source): url for url, source in valid}
         for future in as_completed(future_to_url):
             url = future_to_url[future]
             try:

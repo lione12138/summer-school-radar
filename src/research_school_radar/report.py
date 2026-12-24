@@ -3,6 +3,7 @@ from __future__ import annotations
 from datetime import date
 from pathlib import Path
 
+from .run_date import current_date
 from .atomic_io import write_text_atomic
 from .models import Candidate
 from .programme_sessions import programme_duration_label
@@ -25,7 +26,7 @@ README_END = "<!-- radar:results:end -->"
 
 def write_report(candidates: list[Candidate], output_dir: Path, errors: list[str] | None = None) -> Path:
     output_dir.mkdir(parents=True, exist_ok=True)
-    path = output_dir / f"{date.today().isoformat()}.md"
+    path = output_dir / f"{current_date(date.today).isoformat()}.md"
     write_text_atomic(path, render_report(candidates, errors or []))
     return path
 
@@ -34,7 +35,7 @@ def render_report(candidates: list[Candidate], errors: list[str]) -> str:
     full = [item for item in candidates if public_tier(item) in {"funded", "low-fee"}][:10]
     competitive = [c for c in candidates if public_tier(c) == "competitive"][:10]
     high = _high_quality(candidates)[:10]
-    lines = [f"# Summa Report - {date.today().isoformat()}", ""]
+    lines = [f"# Summa Report - {current_date(date.today).isoformat()}", ""]
 
     if errors:
         lines.extend(["## Collection Notes", ""])
@@ -81,7 +82,7 @@ def render_readme_section(candidates: list[Candidate]) -> str:
     full = [item for item in candidates if public_tier(item) in {"funded", "low-fee"}][:10]
     high = _high_quality(candidates)[:8]
     lines = [
-        f"_Last scan: {date.today().isoformat()} · "
+        f"_Last scan: {current_date(date.today).isoformat()} · "
         f"{len(full)} funded/low-fee · {len(high)} verified self-funded shown_",
         "",
     ]

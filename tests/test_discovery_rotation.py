@@ -5,6 +5,7 @@ from pathlib import Path
 from research_school_radar import cli
 from research_school_radar.empty_source_recovery import budgeted_pages, discovery_round, grouped_queries, recovery_queries
 from research_school_radar.models import Page, Source
+from research_school_radar.run_date import evaluation_date
 from research_school_radar.search import SearchResult
 from research_school_radar.utils import load_yaml
 
@@ -56,6 +57,23 @@ def test_page_budget_includes_top_hits_from_late_recovery_and_resolution_queries
     assert selected[:32] == hits[::5]
 
 
+def test_budget_prefers_current_calls_to_auxiliary_and_previous_edition_pages():
+    def hit(title, slug, query):
+        return SearchResult(title, f"https://school.edu/{slug}", "", query)
+
+    faq = hit("FAQ | Marine Summer School 2027", "faq", "a")
+    past = hit("Marine Summer School 2026", "archive", "a")
+    first = hit("Marine Summer School", "marine", "a")
+    grants = hit("Grants | Summer School 2027", "travel-grants", "b")
+    call = hit("Applications open for Climate Summer School 2027", "summer-school-2026", "b")
+    second = hit("Ecology Summer School 2027", "eco", "a")
+    hits = [faq, past, first, grants, call, second]
+    today = date(2026, 12, 23)
+    assert budgeted_pages(hits, today=today, limit=3) == [second, call, first]
+    assert len(budgeted_pages(hits, today=today)) == len(hits)
+    assert budgeted_pages([past, first], today=date(2026, 2, 1), limit=1) == [past]
+
+
 def test_private_discovery_report_distinguishes_misses_from_rejections(monkeypatch, tmp_path):
     config_dir = tmp_path / "config"
     config_dir.mkdir()
@@ -66,7 +84,9 @@ def test_private_discovery_report_distinguishes_misses_from_rejections(monkeypat
     monkeypatch.setattr(cli, "_load_sources", lambda *_: [source])
     monkeypatch.setattr(cli, "collect_sources", lambda *_a, **_k: ([Page(url, "", "", "", source, date.today())], []))
     hits = [SearchResult("University summer school", url + suffix, "Application", "test")
-            for suffix in ("", "/unreachable", "/listing")]
+            for suffix in ("?utm_source=search", "/unreachable", "/listing")]
+    hits.append(SearchResult("Vienna BioCenter Summer School 2027", "https://training.vbc.ac.at/summer-school/",
+                             "University summer school application deadline", "test"))
     monkeypatch.setattr(cli, "run_discovery_queries", lambda _: (hits, []))
 
     def fake_fetch(source):
@@ -75,9 +95,22 @@ def test_private_discovery_report_distinguishes_misses_from_rejections(monkeypat
         return Page(source.url, "", "", "", source, date.today())
 
     monkeypatch.setattr(cli, "fetch_discovery_page", fake_fetch)
-    cli.run_scan(config_dir, tmp_path / "data", tmp_path / "reports", tmp_path / "site",
-                 include_discovery=True, generate_site=False, update_readme_latest=False)
+    with evaluation_date(date(2026, 12, 23)):
+        cli.run_scan(config_dir, tmp_path / "data", tmp_path / "reports", tmp_path / "site",
+                     include_discovery=True, generate_site=False, update_readme_latest=False)
     report = json.loads(next((tmp_path / "reports").glob("*.discovery.json")).read_text(encoding="utf-8"))
     assert [item["outcome"] for item in report["outcomes"]] == [
-        "known_source_page", "fetch_failed", "no_extraction",
+        "known_source_page", "fetch_failed", "no_extraction", "no_extraction",
     ]
+    sample = report["discovery_sample"]
+    assert sample["matches"]["fetched"] == ["vbc-open-2027"]
+    assert sample["matches"]["extracted"] == []
+    manifest = json.loads((tmp_path / "data/latest_scan_manifest.json").read_text(encoding="utf-8"))
+    public = manifest["quality"]["discovery_sample"]
+    assert public["status"] == "ok"
+    assert public["sample_size"] == 12
+    assert public["hits"] == sample["hits"]
+    assert public["recall"]["fetched"] == 0.0833
+    assert public["recall"]["extracted"] == 0
+    assert not {"matches", "misses", "edition_mismatch"} & public.keys()
+    assert "vbc" not in json.dumps(public)

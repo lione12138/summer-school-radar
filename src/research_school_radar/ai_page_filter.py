@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from datetime import date
 from urllib.parse import urlsplit
 
+from .run_date import current_date
 from .models import Candidate
 from .semantic import SemanticChunk
 from .programme_scope import PROGRAMME_RE as _PROGRAMME_RE
@@ -44,7 +45,7 @@ def filter_llm_pages(
     *,
     today: date | None = None,
 ) -> LLMPageFilterResult:
-    current = today or date.today()
+    current = today or current_date(date.today)
     by_page: dict[str, list[SemanticChunk]] = defaultdict(list)
     for chunk in chunks:
         by_page[chunk.page_url].append(chunk)

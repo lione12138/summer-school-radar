@@ -7,8 +7,9 @@ from datetime import date
 from pathlib import Path
 from typing import Any, Mapping
 
+from .run_date import current_date
 from .atomic_io import write_text_atomic
-from .discovery_benchmark import DEFAULT_GOLD, evaluate
+from .discovery_benchmark import public_sample, score_capture
 from .utils import ROOT
 
 
@@ -78,7 +79,7 @@ def build_audit_report(site_dir: Path, *, previous_json: Path | None = None) -> 
     )
     report: dict[str, Any] = {
         "schema_version": 1,
-        "generated": date.today().isoformat(),
+        "generated": manifest.get("generated") or current_date(date.today).isoformat(),
         "missing_artifacts": sorted(set(missing)),
         "source_scan": {
             "generated": manifest.get("generated"),
@@ -173,20 +174,19 @@ def build_audit_report(site_dir: Path, *, previous_json: Path | None = None) -> 
         "retention_above_floor": retention_ratio is None or retention_ratio >= 0.35,
         "translation_has_no_warnings": not _as_list(translation.get("warnings")),
     }
-    # Only score the reference set while every sampled application is open.
-    # A missing, old or interrupted capture is not evidence of zero recall.
+    # Measure only the calls still open on the scan day. Preserve their count
+    # even when the capture is unavailable and no recall can be reported.
     scan_date = manifest.get("generated")
     discovery = report["discovery"]
-    reference = ROOT / DEFAULT_GOLD
-    if discovery.get("enabled") and scan_date and reference.is_file():
-        gold = _read_object(reference, [], required=False)
+    if discovery.get("enabled") and scan_date:
         capture_path = site_dir.parent / "reports" / f"{scan_date}.discovery.json"
         capture = _read_object(capture_path, [], required=False)
-        if (gold.get("programmes") and gold["as_of"] <= scan_date <= min(p["deadline"] for p in gold["programmes"])
-                and capture.get("generated") == scan_date and "outcomes" in capture
-                and capture.get("query_round") == discovery.get("query_round")
-                and len(capture.get("results", [])) == discovery.get("results")):
-            report["discovery_sample"] = evaluate(gold, capture)
+        sample = score_capture(capture, scan_date=scan_date, discovery=discovery)
+        report["discovery_sample_status"] = sample["status"]
+        if sample["status"] == "ok":
+            report["discovery_sample"] = sample
+        elif "sample_size" in sample:
+            report["discovery_sample_window"] = public_sample(sample)
     return report
 
 
@@ -246,8 +246,17 @@ def render_markdown(report: Mapping[str, Any]) -> str:
         lines.extend(f"- {stage} · {count}" for stage, count in source["stages"].items())
     sample = report.get("discovery_sample")
     if sample:
-        lines.extend(["", f"## Sample recall ({sample['as_of']})", "",
-                      "Counts refer to distinct reference editions. Linked pages may add hits after search.", ""])
+        lines.extend(["", f"## Sample recall (reference checked {sample['as_of']})", ""])
+    elif report.get("discovery_sample_status"):
+        lines.extend(["", f"Sample recall unavailable ({report['discovery_sample_status']})."])
+    window = sample or report.get("discovery_sample_window")
+    if window and "reference_size" in window and window.get("status") != "not_yet_valid":
+        lines.append(f"Open calls on {window['scan_date']} · {window['sample_size']} of {window['reference_size']}"
+                     f" · {window['excluded_expired']} expired")
+        if window["sample_size"]:
+            lines.append(f"The denominator stays the same through {window['valid_until']}.")
+    if sample:
+        lines.extend(["Counts refer to distinct reference editions. Linked pages may add hits after search.", ""])
         lines.extend(f"- {stage} · {value}/{sample['sample_size']}" for stage, value in sample["hits"].items()
                      if value is not None)
     lines.extend(["", f"## {provider} Prefilter Rejections", ""])

@@ -6,6 +6,7 @@ from typing import Any, Sequence
 
 from dateutil.parser import isoparse, parse
 
+from .run_date import current_date
 from .semantic import SemanticChunk
 from .utils import clean_space
 
@@ -96,7 +97,7 @@ def validate_llm_extraction(
     evidence_snippets: Sequence[dict[str, Any]] | None = None,
     today: date | None = None,
 ) -> tuple[list[str], str]:
-    today = today or date.today()
+    today = today or current_date(date.today)
     warnings: list[str] = []
     snippets = list(evidence_snippets or _snippets_from_chunks(chunks))
     snippet_by_id = {str(snippet.get("id")): str(snippet.get("text", "")) for snippet in snippets}
@@ -193,7 +194,7 @@ def validate_llm_extraction(
 
 
 def reconcile_temporal_status(extraction: dict[str, Any], *, today: date | None = None) -> dict[str, Any]:
-    today = today or date.today()
+    today = today or current_date(date.today)
     deadline_entry = extraction.get("application_deadline")
     deadline = _parse_iso_date(_field_value(deadline_entry))
     if deadline is None or deadline >= today:

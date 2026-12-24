@@ -110,7 +110,10 @@ def _extract_fee(text: str) -> str:
     paid = first_match(
         text,
         [
-            r"\b(?:registration fees?|participation fees?|tuition fees?|course fees?|fees?|costs?)\b[:\s-]+([^.;\n]{1,100})",
+            # A full stop within a price is a thousands or decimal separator,
+            # not the end of the fee clause (e.g. €3.200 or 85.50 EUR).
+            r"\b(?:registration fees?|participation fees?|tuition fees?|course fees?|fees?|costs?)\b[:\s-]+"
+            r"((?:[^.;\n]|(?<=\d)\.(?=\d)){1,100})",
             r"((?:(?:EUR|USD|GBP|CHF|CNY|RMB|JPY|INR|KRW|SGD|AUD|CAD)|[€$£])\s?\d[\d ,.]*\d\s+(?:registration|participation|tuition|course)?\s*(?:fees?|costs?))",
             r"(\d[\d ,.]*\d?\s?(?:EUR|USD|GBP|CHF|CNY|RMB|JPY|INR|KRW|SGD|AUD|CAD|€|\$|£)\s+(?:registration|participation|tuition|course)?\s*(?:fees?|costs?))",
         ],
@@ -122,6 +125,9 @@ def _extract_fee(text: str) -> str:
         return ""
     if paid:
         paid = re.sub(r"^is\s+", "", clean_space(paid), flags=re.IGNORECASE)
+        # Flattened fee cards often start a new, unpunctuated section after
+        # the included costs. Its application year is not a second amount.
+        paid = re.split(r"(?<=\))\s+(?=applications?\b|questions?\b)", paid, maxsplit=1, flags=re.I)[0]
         paid = paid.rstrip(" .;,")
     return paid
 
