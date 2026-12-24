@@ -45,7 +45,7 @@
   window.addEventListener('hashchange', revealAnchor);
   revealAnchor();
   // Bilingual fallback pages live outside /en and /zh. Their return links
-  // must open the directory in the active language, not the root chooser.
+  // must open the directory in the active language.
   if (document.getElementById('lang-toggle') && !document.body.classList.contains('home-page')) {
     const links = [...document.querySelectorAll('a[href*="index.html"]')]
       .map(link => [link,link.getAttribute('href')])

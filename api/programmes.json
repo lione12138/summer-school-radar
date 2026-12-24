@@ -368,7 +368,6 @@
       "summary": "The purpose of this summer school will be to introduce students to the world of tensor categories. We will approach this topic in a variety of ways. Beyond simply exploring the formal definitions, many examples will be introduced and studied, and the natural occurrences of tensor categories “in the wild” will be explored. One such example will be the Temperley-Lieb-Jones category, and the corresponding “quantum” knot invariants.",
       "summary_zh": "本次暑期学校旨在向学生介绍张量范畴领域。我们将通过多种方式探讨这一主题。除了探讨形式定义外，还将介绍并研究许多例子，并探索张量范畴在“实际应用”中的自然出现。其中一个例子是 Temperley-Lieb-Jones 范畴及其对应的“量子”纽结不变量。",
       "topics": [],
-      "primary_topics": [],
       "editions": [
         {
           "id": "slmath:school:1155",
@@ -421,7 +420,8 @@
         "summary": "The purpose of this summer school will be to introduce students to the world of tensor categories. We will approach this topic in a variety of ways. Beyond simply exploring the formal definitions, many examples will be introduced and studied, and the natural occurrences of tensor categories “in the wild” will be explored. One such example will be the Temperley-Lieb-Jones category, and the corresponding “quantum” knot invariants.",
         "summary_zh": "本次暑期学校旨在向学生介绍张量范畴领域。我们将通过多种方式探讨这一主题。除了探讨形式定义外，还将介绍并研究许多例子，并探索张量范畴在“实际应用”中的自然出现。其中一个例子是 Temperley-Lieb-Jones 范畴及其对应的“量子”纽结不变量。",
         "sessions": []
-      }
+      },
+      "primary_topics": []
     },
     {
       "id": "programme:59f0e91b39117381",
@@ -528,7 +528,6 @@
       "summary": "The study of complex projective surfaces is yet to attain the level of realization and widespread prevalence as that of curves. The classification of surfaces is far from complete, and many basic problems remain open. This is particularly pronounced in geometric topology, where understanding of algebraic curves (i.e., Riemann surfaces) is essential knowledge but, for just one example, applications of surface theory to studying the geometric topology of four-dimensional manifolds are very limited at the present moment. The purpose of this summer school is to close the background gap and connect young researchers with different backgrounds that are, perhaps unbeknownst to themselves, well-poised to fruitfully collaborate on important problems at the interface of geometric topology and surface geometry.",
       "summary_zh": "复射影曲面的研究尚未达到曲线研究那样的成熟程度和广泛普及程度。曲面的分类远未完成，许多基本问题仍未解决。这在几何拓扑领域尤为明显：对代数曲线（即黎曼曲面）的理解是必备知识，但仅举一例，目前曲面理论在四维流形几何拓扑研究中的应用非常有限。本次暑期学校旨在弥合背景差距，并让不同背景的青年研究人员建立联系——他们或许尚未意识到，自己非常适合在几何拓扑与曲面几何的交叉领域就重要问题开展富有成效的合作。",
       "topics": [],
-      "primary_topics": [],
       "editions": [
         {
           "id": "slmath:school:1178",
@@ -581,7 +580,8 @@
         "summary": "The study of complex projective surfaces is yet to attain the level of realization and widespread prevalence as that of curves. The classification of surfaces is far from complete, and many basic problems remain open. This is particularly pronounced in geometric topology, where understanding of algebraic curves (i.e., Riemann surfaces) is essential knowledge but, for just one example, applications of surface theory to studying the geometric topology of four-dimensional manifolds are very limited at the present moment. The purpose of this summer school is to close the background gap and connect young researchers with different backgrounds that are, perhaps unbeknownst to themselves, well-poised to fruitfully collaborate on important problems at the interface of geometric topology and surface geometry.",
         "summary_zh": "复射影曲面的研究尚未达到曲线研究那样的成熟程度和广泛普及程度。曲面的分类远未完成，许多基本问题仍未解决。这在几何拓扑领域尤为明显：对代数曲线（即黎曼曲面）的理解是必备知识，但仅举一例，目前曲面理论在四维流形几何拓扑研究中的应用非常有限。本次暑期学校旨在弥合背景差距，并让不同背景的青年研究人员建立联系——他们或许尚未意识到，自己非常适合在几何拓扑与曲面几何的交叉领域就重要问题开展富有成效的合作。",
         "sessions": []
-      }
+      },
+      "primary_topics": []
     },
     {
       "id": "whoi-gfd-summer-program",
@@ -957,9 +957,6 @@
       "topics": [
         "law"
       ],
-      "primary_topics": [
-        "law"
-      ],
       "editions": [
         {
           "id": "slmath:school:1163",
@@ -1020,7 +1017,10 @@
         "summary": "The course will introduce graduate students to the many modern methods to construct minimal surfaces from a variational or min-max principle as well as applications to problems in geometry and topology. Topics include Almgren-Pitts min max theory, Allen-Cahn construction and PDE methods, the proof of the Willmore conjecture, the resolution of Yau’s conjecture on the infinitude of minimal hypersurfaces in general Riemannnian manifolds and corresponding Weyl law and equidistribution results.",
         "summary_zh": "本课程将向研究生介绍通过变分或极小极大原理构造极小曲面的多种现代方法，以及在几何与拓扑问题中的应用。主题包括 Almgren-Pitts 极小极大理论、Allen-Cahn 构造与 PDE 方法、Willmore 猜想的证明、一般黎曼流形中极小超曲面无穷多个的 Yau 猜想的解决，以及相应的 Weyl 律和等分布结果。",
         "sessions": []
-      }
+      },
+      "primary_topics": [
+        "law"
+      ]
     },
     {
       "id": "programme:4fbd68466e104f15",
@@ -1032,7 +1032,6 @@
       "summary": "The summer school will provide a comprehensive introduction to the structure and classification of blocks. Participants will explore the algebraic, homological, combinatorial, categorical, geometric, and computational perspectives that shape the area. Beginning with basic concepts such as defect groups, decomposition numbers, and Cartan matrices, the lectures will develop Morita and derived equivalences and higher representation-theoretic methods, before turning to finite reductive groups and geometric constructions arising from Deligne–Lusztig varieties. Hands-on computational sessions will complement this theoretical material, illustrating how character tables, decomposition matrices, and block invariants can be explored using Julia, and in particular its Chevie package for computations involving finite reductive groups.",
       "summary_zh": "暑期学校将全面介绍块的结构与分类。参与者将探讨塑造该领域的代数、同调、组合、范畴、几何和计算视角。课程从亏群、分解数和Cartan矩阵等基本概念入手，进而讲解Morita等价与导出等价以及更高表示论方法，随后转向有限约化群及由Deligne–Lusztig簇产生的几何构造。实践计算环节将补充理论内容，展示如何利用Julia，特别是其用于有限约化群计算的Chevie包，来探索特征标表、分解矩阵和块不变量。",
       "topics": [],
-      "primary_topics": [],
       "editions": [
         {
           "id": "slmath:school:1177",
@@ -1085,7 +1084,8 @@
         "summary": "The summer school will provide a comprehensive introduction to the structure and classification of blocks. Participants will explore the algebraic, homological, combinatorial, categorical, geometric, and computational perspectives that shape the area. Beginning with basic concepts such as defect groups, decomposition numbers, and Cartan matrices, the lectures will develop Morita and derived equivalences and higher representation-theoretic methods, before turning to finite reductive groups and geometric constructions arising from Deligne–Lusztig varieties. Hands-on computational sessions will complement this theoretical material, illustrating how character tables, decomposition matrices, and block invariants can be explored using Julia, and in particular its Chevie package for computations involving finite reductive groups.",
         "summary_zh": "暑期学校将全面介绍块的结构与分类。参与者将探讨塑造该领域的代数、同调、组合、范畴、几何和计算视角。课程从亏群、分解数和Cartan矩阵等基本概念入手，进而讲解Morita等价与导出等价以及更高表示论方法，随后转向有限约化群及由Deligne–Lusztig簇产生的几何构造。实践计算环节将补充理论内容，展示如何利用Julia，特别是其用于有限约化群计算的Chevie包，来探索特征标表、分解矩阵和块不变量。",
         "sessions": []
-      }
+      },
+      "primary_topics": []
     },
     {
       "id": "programme:74280eccf50ca905",
@@ -1271,9 +1271,6 @@
       "topics": [
         "probability"
       ],
-      "primary_topics": [
-        "probability"
-      ],
       "editions": [
         {
           "id": "crm-pims-probability:2027-07-12:2027-08-06",
@@ -1334,7 +1331,10 @@
         "summary": "The PIMS–CRM Summer Schools in Probability are a highlight of Canadian probability. Launched by PIMS in 2004, they take the form of two main 4-week courses by top researchers in probability theory and related fields, along with a number of keynote addresses and shorter mini-courses. The school is geared primarily at doctoral students and postdoctoral scholars, who are also given the opportunity to present their own research, should they desire. The schools have played a major role in the development of an exceptionally strong community of young probabilists in Canada, North America and overseas. This will be the 14th time this school has run.",
         "summary_zh": "PIMS–CRM 概率暑期学校是加拿大概率论领域的亮点活动。该项目由 PIMS 于 2004 年创办，形式为两门为期 4 周的主要课程，由概率论及相关领域的顶尖研究者讲授，并配有多场主题演讲和较短的迷你课程。暑期学校主要面向博士生和博士后学者，如有意愿，他们也有机会展示自己的研究。这些暑期学校对加拿大、北美及海外异常强大的青年概率学者群体的发展发挥了重要作用。这将是该暑期学校第 14 次举办。",
         "sessions": []
-      }
+      },
+      "primary_topics": [
+        "probability"
+      ]
     },
     {
       "id": "oist-qualia-structure-summer-school",
@@ -1441,7 +1441,6 @@
       "summary": "The school will introduce students to the fundamental problem of resolution of singularities of varieties and schemes. This is a subject that is relevant for all areas of algebraic geometry and commutative algebra. Students will learn algorithms to resolve singularities, and learn how to apply them in specific situations and understand how these techniques can be used in their research.",
       "summary_zh": "本学校将向学生介绍簇与概形的奇点消解这一基本问题。该主题与代数几何和交换代数的各个领域都相关。学生将学习消解奇点的算法，了解如何在具体情形中应用这些算法，并理解这些技术如何用于自己的研究。",
       "topics": [],
-      "primary_topics": [],
       "editions": [
         {
           "id": "slmath:school:1106",
@@ -1494,7 +1493,8 @@
         "summary": "The school will introduce students to the fundamental problem of resolution of singularities of varieties and schemes. This is a subject that is relevant for all areas of algebraic geometry and commutative algebra. Students will learn algorithms to resolve singularities, and learn how to apply them in specific situations and understand how these techniques can be used in their research.",
         "summary_zh": "本学校将向学生介绍簇与概形的奇点消解这一基本问题。该主题与代数几何和交换代数的各个领域都相关。学生将学习消解奇点的算法，了解如何在具体情形中应用这些算法，并理解这些技术如何用于自己的研究。",
         "sessions": []
-      }
+      },
+      "primary_topics": []
     },
     {
       "id": "programme:126f9af843c7423a",
@@ -1506,7 +1506,6 @@
       "summary": "Participants will learn the basic theory of Ricci flow and Ricci solitons—they will learn the fundamental equations and inequalities, how to do basic tensor calculations, how to control the potential function, how to obtain global curvature bounds, how to do bootstrap arguments, how to control the geometry at infinity, how to construct new Ricci solitons, the current cutting edge existence theory for Ricci solitons, including the existence and classification of flying wing solitons. Many arguments involve the maximum principle, integration by parts, and/or bootstrap arguments. In short, the student will learn the art of the a priori estimate. This is one of the main methods for understanding the geometry of Ricci solitons.",
       "summary_zh": "参与者将学习Ricci流与Ricci孤子的基本理论，包括基本方程与不等式、如何进行基本张量计算、如何控制势函数、如何获得全局曲率界、如何进行自举论证、如何控制无穷远处的几何、如何构造新的Ricci孤子，以及当前Ricci孤子存在性理论的前沿，包括飞翼孤子的存在性与分类。许多论证涉及最大值原理、分部积分和/或自举论证。简言之，学生将学习先验估计的艺术。这是理解Ricci孤子几何的主要方法之一。",
       "topics": [],
-      "primary_topics": [],
       "editions": [
         {
           "id": "slmath:school:1175",
@@ -1559,7 +1558,8 @@
         "summary": "Participants will learn the basic theory of Ricci flow and Ricci solitons—they will learn the fundamental equations and inequalities, how to do basic tensor calculations, how to control the potential function, how to obtain global curvature bounds, how to do bootstrap arguments, how to control the geometry at infinity, how to construct new Ricci solitons, the current cutting edge existence theory for Ricci solitons, including the existence and classification of flying wing solitons. Many arguments involve the maximum principle, integration by parts, and/or bootstrap arguments. In short, the student will learn the art of the a priori estimate. This is one of the main methods for understanding the geometry of Ricci solitons.",
         "summary_zh": "参与者将学习Ricci流与Ricci孤子的基本理论，包括基本方程与不等式、如何进行基本张量计算、如何控制势函数、如何获得全局曲率界、如何进行自举论证、如何控制无穷远处的几何、如何构造新的Ricci孤子，以及当前Ricci孤子存在性理论的前沿，包括飞翼孤子的存在性与分类。许多论证涉及最大值原理、分部积分和/或自举论证。简言之，学生将学习先验估计的艺术。这是理解Ricci孤子几何的主要方法之一。",
         "sessions": []
-      }
+      },
+      "primary_topics": []
     },
     {
       "id": "programme:8278167d9a3be0ff",
@@ -1571,10 +1571,6 @@
       "summary": "The aim of this summer school is to introduce students to landmark results in mathematical ecology while emphasizing the modern techniques and ideas developed to address these emerging challenges. The school will begin with a review of classical questions and results, together with a discussion of new problems arising from both novel data sources and changing environmental conditions. Particular emphasis will be placed on identifying ecological questions that are amenable to mathematical formulation. The core of the school will focus on modern dynamical systems approaches. A sequence of lectures will introduce nonautonomous systems, including their attractors, stability theory, and bifurcation structure, with a strong emphasis on transient dynamics and tipping phenomena. This will be complemented by an introduction to ergodic theory and random dynamical systems, providing tools to model and analyse stochastic influences and variability. The final part of the school will return to open problems in ecology, highlighting how these modern mathematical frameworks can be used to address unresolved questions and to formulate new ones.",
       "summary_zh": "本期暑期学校旨在向学生介绍数学生态学领域的里程碑式成果，同时重点讲授为应对这些新兴挑战而发展的现代技术与思想。学校将首先回顾经典问题与成果，并讨论由新型数据来源和不断变化的环境条件所引发的新问题。特别强调识别适合进行数学建模的生态学问题。学校核心内容将聚焦现代动力系统方法。一系列讲座将介绍非自治系统，包括其吸引子、稳定性理论和分岔结构，并重点强调瞬态动力学与临界转变现象。此外还将介绍遍历理论和随机动力系统，为建模和分析随机影响与变异性提供工具。学校最后部分将回到生态学中的开放问题，突出这些现代数学框架如何用于解决尚未解决的问题并提出新问题。",
       "topics": [
-        "ecology",
-        "dynamical systems"
-      ],
-      "primary_topics": [
         "ecology",
         "dynamical systems"
       ],
@@ -1642,7 +1638,11 @@
         "summary": "The aim of this summer school is to introduce students to landmark results in mathematical ecology while emphasizing the modern techniques and ideas developed to address these emerging challenges. The school will begin with a review of classical questions and results, together with a discussion of new problems arising from both novel data sources and changing environmental conditions. Particular emphasis will be placed on identifying ecological questions that are amenable to mathematical formulation. The core of the school will focus on modern dynamical systems approaches. A sequence of lectures will introduce nonautonomous systems, including their attractors, stability theory, and bifurcation structure, with a strong emphasis on transient dynamics and tipping phenomena. This will be complemented by an introduction to ergodic theory and random dynamical systems, providing tools to model and analyse stochastic influences and variability. The final part of the school will return to open problems in ecology, highlighting how these modern mathematical frameworks can be used to address unresolved questions and to formulate new ones.",
         "summary_zh": "本期暑期学校旨在向学生介绍数学生态学领域的里程碑式成果，同时重点讲授为应对这些新兴挑战而发展的现代技术与思想。学校将首先回顾经典问题与成果，并讨论由新型数据来源和不断变化的环境条件所引发的新问题。特别强调识别适合进行数学建模的生态学问题。学校核心内容将聚焦现代动力系统方法。一系列讲座将介绍非自治系统，包括其吸引子、稳定性理论和分岔结构，并重点强调瞬态动力学与临界转变现象。此外还将介绍遍历理论和随机动力系统，为建模和分析随机影响与变异性提供工具。学校最后部分将回到生态学中的开放问题，突出这些现代数学框架如何用于解决尚未解决的问题并提出新问题。",
         "sessions": []
-      }
+      },
+      "primary_topics": [
+        "ecology",
+        "dynamical systems"
+      ]
     },
     {
       "id": "programme:559461c698b17b1b",
@@ -1830,10 +1830,6 @@
         "design",
         "probability"
       ],
-      "primary_topics": [
-        "optimization",
-        "design"
-      ],
       "editions": [
         {
           "id": "slmath:school:1223",
@@ -1904,7 +1900,11 @@
         "summary": "This summer graduate school will introduce students to the mathematical and computational foundations of surrogate modeling and design optimization. Topics will include feedforward neural networks, Gaussian processes, Bayesian optimization, and sensitivity analysis. Lectures will develop essential ideas from basic definitions through advanced methods, emphasizing connections to linear algebra, optimization, probability, and numerical analysis. Students will gain hands-on experience building, evaluating, and applying surrogate models with example datasets using Python. Problem sessions and a final project will allow participants to train models, quantify predictive uncertainty, identify influential parameters, and use surrogate predictions to select new points at which to evaluate the expensive model being emulated.",
         "summary_zh": "本期暑期研究生院将向学生介绍代理建模与设计优化的数学与计算基础。主题包括前馈神经网络、高斯过程、贝叶斯优化和敏感性分析。课程将从基本定义逐步展开至高级方法，阐述核心思想，并强调其与线性代数、优化、概率论和数值分析的联系。学生将使用 Python 和示例数据集，获得构建、评估和应用代理模型的实践经验。习题课和期末项目将使参与者能够训练模型、量化预测不确定性、识别有影响的参数，并利用代理预测来选择新的点，以评估所模拟的高成本模型。",
         "sessions": []
-      }
+      },
+      "primary_topics": [
+        "optimization",
+        "design"
+      ]
     },
     {
       "id": "seminaire-mathematiques-superieures",
@@ -1916,7 +1916,6 @@
       "summary": "The goal of our school is to make connections between different flavors of geometry: euclidean geometry, hyperbolic geometry, translation surfaces and graph theory. We will focus on growth, asymptotics and extremal problems.",
       "summary_zh": "本研讨班旨在建立不同几何领域之间的联系，包括欧几里得几何、双曲几何、平移曲面和图论。我们将重点关注增长、渐近和极值问题。",
       "topics": [],
-      "primary_topics": [],
       "editions": [
         {
           "id": "seminaire-mathematiques-superieures:2027-06-14:2027-06-25",
@@ -1969,7 +1968,8 @@
         "summary": "The goal of our school is to make connections between different flavors of geometry: euclidean geometry, hyperbolic geometry, translation surfaces and graph theory. We will focus on growth, asymptotics and extremal problems.",
         "summary_zh": "本研讨班旨在建立不同几何领域之间的联系，包括欧几里得几何、双曲几何、平移曲面和图论。我们将重点关注增长、渐近和极值问题。",
         "sessions": []
-      }
+      },
+      "primary_topics": []
     },
     {
       "id": "programme:cd47b2478c0a7753",
@@ -1981,11 +1981,6 @@
       "summary": "Tensors play a central role in various areas of mathematics, physics and computer science: from constructing fast matrix multiplication algorithms in algebraic complexity theory to the study of entanglement in quantum information. While matrices (order-two tensors) are very well understood, tensors have a much more intricate structure, and much about them is still unknown, despite much interest. In this lecture series we will discuss foundations and recent advances in the theory of tensors and their applications across computer science and physics.",
       "summary_zh": "张量在数学、物理学和计算机科学的多个领域发挥着核心作用：从代数复杂性理论中构建快速矩阵乘法算法，到量子信息中的纠缠研究。矩阵（二阶张量）已被充分理解，而张量的结构要复杂得多，尽管备受关注，其中仍有许多未知之处。本系列讲座将讨论张量理论的基础与近期进展，及其在计算机科学和物理学中的应用。",
       "topics": [
-        "physics",
-        "quantum information",
-        "mathematics"
-      ],
-      "primary_topics": [
         "physics",
         "quantum information",
         "mathematics"
@@ -2058,7 +2053,12 @@
         "summary": "Tensors play a central role in various areas of mathematics, physics and computer science: from constructing fast matrix multiplication algorithms in algebraic complexity theory to the study of entanglement in quantum information. While matrices (order-two tensors) are very well understood, tensors have a much more intricate structure, and much about them is still unknown, despite much interest. In this lecture series we will discuss foundations and recent advances in the theory of tensors and their applications across computer science and physics.",
         "summary_zh": "张量在数学、物理学和计算机科学的多个领域发挥着核心作用：从代数复杂性理论中构建快速矩阵乘法算法，到量子信息中的纠缠研究。矩阵（二阶张量）已被充分理解，而张量的结构要复杂得多，尽管备受关注，其中仍有许多未知之处。本系列讲座将讨论张量理论的基础与近期进展，及其在计算机科学和物理学中的应用。",
         "sessions": []
-      }
+      },
+      "primary_topics": [
+        "physics",
+        "quantum information",
+        "mathematics"
+      ]
     },
     {
       "id": "viasm-iamp-probability-mathematical-physics",
@@ -4837,7 +4837,6 @@
       "summary": "In situ CLEM at room temperature and in cryo – Course and Conference Office European Molecular Biology Laboratory Home Directory Search Edit EMBO Practical Course In situ CLEM at room temperature and in cryo Overview Speakers Preliminary programme Practical information Sponsors M",
       "summary_zh": "室温及冷冻条件下的原位 CLEM – 课程与会议办公室 European Molecular Biology Laboratory 主页 目录 搜索 编辑 EMBO Practical Course 室温及冷冻条件下的原位 CLEM 概览 讲者 初步日程 实用信息 赞助商 M",
       "topics": [],
-      "primary_topics": [],
       "editions": [
         {
           "id": "edition:330396b581fff5d9",
@@ -4890,7 +4889,8 @@
         "summary": "In situ CLEM at room temperature and in cryo – Course and Conference Office European Molecular Biology Laboratory Home Directory Search Edit EMBO Practical Course In situ CLEM at room temperature and in cryo Overview Speakers Preliminary programme Practical information Sponsors M",
         "summary_zh": "室温及冷冻条件下的原位 CLEM – 课程与会议办公室 European Molecular Biology Laboratory 主页 目录 搜索 编辑 EMBO Practical Course 室温及冷冻条件下的原位 CLEM 概览 讲者 初步日程 实用信息 赞助商 M",
         "sessions": []
-      }
+      },
+      "primary_topics": []
     },
     {
       "id": "programme:259cc91832fad73a",
@@ -5086,7 +5086,6 @@
       "summary": "Microbial metagenomics: a 360º approach – Course and Conference Office European Molecular Biology Laboratory Home Directory Search Edit EMBO Practical Course Microbial metagenomics: a 360º approach Overview Speakers Preliminary programme Practical information Sponsors Media kit O",
       "summary_zh": "微生物宏基因组学：全方位方法——课程与会议办公室 European Molecular Biology Laboratory 主页 目录 搜索 编辑 EMBO Practical Course 微生物宏基因组学：全方位方法 概览 讲者 初步日程 实用信息 赞助商 媒体资料包 O",
       "topics": [],
-      "primary_topics": [],
       "editions": [
         {
           "id": "edition:33b420bb945f1302",
@@ -5139,7 +5138,8 @@
         "summary": "Microbial metagenomics: a 360º approach – Course and Conference Office European Molecular Biology Laboratory Home Directory Search Edit EMBO Practical Course Microbial metagenomics: a 360º approach Overview Speakers Preliminary programme Practical information Sponsors Media kit O",
         "summary_zh": "微生物宏基因组学：全方位方法——课程与会议办公室 European Molecular Biology Laboratory 主页 目录 搜索 编辑 EMBO Practical Course 微生物宏基因组学：全方位方法 概览 讲者 初步日程 实用信息 赞助商 媒体资料包 O",
         "sessions": []
-      }
+      },
+      "primary_topics": []
     },
     {
       "id": "ncts-qft-school",

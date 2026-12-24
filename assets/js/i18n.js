@@ -259,7 +259,12 @@
       for(var k=0;k<labels.length;k++) labels[k].textContent=labels[k].getAttribute('data-label-'+lang);
       var titleKey='pageTitle'+(lang==='zh'?'Zh':'En');
       if(document.body&&document.body.dataset[titleKey]) document.title=document.body.dataset[titleKey];
-      var b=document.getElementById('lang-toggle'); if(b) b.textContent = (lang==='zh')?'EN':'中';
+      var b=document.getElementById('lang-toggle');
+      if(b) {
+        b.textContent = (lang==='zh')?'EN':'中文';
+        b.lang = lang==='zh' ? 'en' : 'zh-Hans';
+        b.setAttribute('aria-label', lang==='zh' ? 'Switch to English' : '切换到中文');
+      }
       try{localStorage.setItem('summa-lang', lang);}catch(e){}
       try{document.dispatchEvent(new CustomEvent('summa:languagechange',{detail:{lang:lang}}));}catch(e){}
     }
