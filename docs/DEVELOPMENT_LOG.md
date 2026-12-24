@@ -877,3 +877,31 @@ including 12 additional distinct URLs passing the prefilter. These were not
 fetched or scored as verified opportunities. Future runs share the existing
 eight resolution slots and 40 page slots. The trial left production snapshots
 unchanged. A full cycle is needed to assess recall.
+
+## 2026-12-24 · Reciprocal evidence for a single edition
+
+Replaying the EERA result corrected our initial diagnosis. The application
+page had the dates in a sidebar outside the cleaned article. That sidebar
+also listed a payment interval and an application window. The directly
+linked overview had the dated name, teaching period and campus. The call
+linked back through its breadcrumb. We kept the article boundary, checked
+explicit sidebar dates for contradictions and joined only reciprocal,
+edition-specific documents. The dated overview and the instructions can
+each be the initial search result. Neither page gets permanent registry trust.
+
+In the first isolated audit the host's role was unclear and the travel
+obligation was absent from the selected excerpts. The revised packet retained
+the venue and participant payment clauses alongside both dates. The second
+audit passed. The two participant rates are preserved and the higher amount
+controls affordability. The travel obligation supplies no funding credit.
+This replay tests extraction and evidence verification, not search recall.
+
+The subsequent full Serper scan returned the application page independently.
+One supplemental request completed one edition. Of three new records audited,
+EERA alone passed. The existing discovery recheck passed separately. The open
+directory retained 26 earlier records and added one low-fee record. Search
+matched one of twelve original references and none of the other fourteen.
+Fixed-source health fell from 171 to 157 of 193. Twelve additional sources
+used stale responses and two timed out. The full scan passed the 70 percent
+gate. No stale response was credited as a successful fetch or used to join
+the EERA pages.

@@ -30,9 +30,13 @@ def public_fetch_url(url):
     return url
 
 
-def fetch_discovery_page(source):
+def fetch_discovery_page(source, *, exact_path=False):
     url = source.url
     for _ in range(6):
+        # A sibling evidence page may canonicalize a trailing slash. It may
+        # not redirect us to a login, a new edition, or a different host.
+        if exact_path and url.rstrip("/") != source.url.rstrip("/"):
+            raise ValueError("Linked evidence redirected outside its edition path")
         public_fetch_url(url)
         with requests.get(url, headers=_HEADERS, timeout=20, allow_redirects=False, stream=True) as response:
             if response.is_redirect:
@@ -55,10 +59,25 @@ def fetch_discovery_page(source):
 
 def verified_discovery_claims(payload, evidence, candidate):
     """Require affirmative claims tied to literal fetched-page excerpts."""
+    from .evidence import document_key, linked_date_sources
+
     claims = payload.get("discovery_verification")
     if payload.get("verdict") != "pass" or not isinstance(claims, dict):
         return False
     by_id = {item["id"]: item for item in evidence if item["kind"] == "official_page"}
+    linked = linked_date_sources(candidate)
+    if linked:
+        schedule = document_key(linked["duration"])
+        deadline = document_key(linked["deadline"])
+        # Recheck the final, budget-limited packet. Field extracts or AI
+        # suggestions cannot stand in for a missing official-page excerpt.
+        if document_key(candidate.application_link) != deadline:
+            return False
+        for doc, raw in ((deadline, candidate.deadline_evidence), (schedule, candidate.duration_evidence)):
+            excerpt = clean_space(raw)
+            if not excerpt or not any(document_key(item["source_url"]) == doc and excerpt in clean_space(item["text"])
+                                      for item in by_id.values()):
+                return False
     for field in ("official_source", "research_training", "application_link"):
         claim = claims.get(field, {})
         if not isinstance(claim, dict) or claim.get("verified") is not True:
@@ -68,7 +87,12 @@ def verified_discovery_claims(payload, evidence, candidate):
             return False
         if any(not isinstance(key, str) or key not in by_id for key in ids):
             return False
-        if not any(quote in clean_space(by_id[key]["text"]) for key in ids):
+        sources = [by_id[key] for key in ids]
+        if linked and field == "application_link":
+            sources = [item for item in sources if document_key(item["source_url"]) == deadline]
+        if not any(quote in clean_space(item["text"]) for item in sources):
             return False
+    if linked:
+        return True
     fetched = {item["source_url"].rstrip("/") for item in by_id.values()}
     return candidate.application_link.rstrip("/") in fetched

@@ -22,6 +22,17 @@ SUPPORTED_FEE_CURRENCIES = {
 
 
 _PRICE = r"(?:EUR|USD|GBP|CHF|CNY|RMB|JPY|INR|KRW|SGD|AUD|CAD|€|\$|£)\s?\d+(?:[.,]\d+)*"
+_COUNTRY_PRICE = rf"(?:{_PRICE}|\d+(?:[.,]\d+)*\s?(?:EUR|USD|GBP|€|\$|£))"
+_COUNTRY_GROUP = (
+    r"for (?:(?:participants|students|applicants) (?:(?:who are )?(?:currently )?(?:living|residing) in|from)"
+    r"|residents of) (?:[a-z-]+ ){1,5}countries\*?"
+)
+_COUNTRY_TIERS = re.compile(
+    r"\b(?P<label>(?:(?:provisional|tentative) )?(?:participation|registration|course|tuition) fee"
+    r"(?: \((?:without|excluding) (?:accommodation|lodging|housing)\))?(?: is|:)?) "
+    rf"(?P<first>{_COUNTRY_PRICE}) (?P<group1>{_COUNTRY_GROUP})(?: and | or |; )"
+    rf"(?P<second>{_COUNTRY_PRICE}) (?P<group2>{_COUNTRY_GROUP})(?:\.(?=\s|$)|$)", re.I,
+)
 _ACADEMIC_PRICES = re.compile(
     rf"\b(?:(?P<student>students?\s*/\s*post-?docs?)\s*:?\s*(?P<student_price>{_PRICE})\s+)?"
     rf"(?P<academic>academia|academic)\s*:?\s*(?P<academic_price>{_PRICE})\s+"
@@ -40,6 +51,24 @@ _PARTICIPATION_CHARGE = re.compile(
     rf"(?:\b(?:course|registration|participation|tuition|programme) |^|[.;!]\s*)"
     rf"fees?\s*(?:is|of|:|-)?\s*(?:{_PRICE}|\d+(?:[.,]\d+)*\s?(?:EUR|USD|GBP|€|\$|£))", re.I,
 )
+
+
+def country_tier_fee(text: str) -> dict[str, str]:
+    """Keep the two quoted rates together so the ordinary EUR conversion uses the upper rate."""
+    tiers = list(_COUNTRY_TIERS.finditer(text))
+    if len(tiers) != 1:
+        return {}
+    match = tiers[0]
+    currency = _fee_currency(match["first"])
+    if not currency or currency != _fee_currency(match["second"]):
+        return {}
+    # The fee options parser reads ISO codes. Keep the source's symbols in the evidence.
+    amounts = [re.sub(r"[^0-9.,]", "", match[key]) for key in ("first", "second")]
+    if any(_parse_amount(amount) is None for amount in amounts):
+        return {}
+    fee = (f"{match['label']} {currency} {amounts[0]} {match['group1']} / "
+           f"{currency} {amounts[1]} {match['group2']}")
+    return {"fee": fee, "fee_evidence": match[0]}
 
 
 def _labelled_prices(text: str) -> tuple[str, list[tuple[str, str]]] | None:
@@ -112,7 +141,7 @@ def _extract_fee(text: str) -> str:
         [
             # A full stop within a price is a thousands or decimal separator,
             # not the end of the fee clause (e.g. €3.200 or 85.50 EUR).
-            r"\b(?:registration fees?|participation fees?|tuition fees?|course fees?|fees?|costs?)\b[:\s-]+"
+            r"\b(?:registration fees?|participation fees?|tuition fees?|course fees?|fees?|costs?)\b(?!\s*/\s*terms\b)[:\s-]+"
             r"((?:[^.;\n]|(?<=\d)\.(?=\d)){1,100})",
             r"((?:(?:EUR|USD|GBP|CHF|CNY|RMB|JPY|INR|KRW|SGD|AUD|CAD)|[€$£])\s?\d[\d ,.]*\d\s+(?:registration|participation|tuition|course)?\s*(?:fees?|costs?))",
             r"(\d[\d ,.]*\d?\s?(?:EUR|USD|GBP|CHF|CNY|RMB|JPY|INR|KRW|SGD|AUD|CAD|€|\$|£)\s+(?:registration|participation|tuition|course)?\s*(?:fees?|costs?))",

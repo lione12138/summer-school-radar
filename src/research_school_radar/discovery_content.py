@@ -99,10 +99,12 @@ def prepare_discovery_page(page: Page) -> Page:
 
 
 def discovery_overrides(page: Page) -> dict[str, str]:
-    """Derive attendance fields separately so evidence remains verbatim."""
+    """Derive structured fields separately so evidence remains verbatim."""
     if page.source.layer != "discovery":
         return {}
+    from .fee_extraction import country_tier_fee
     result = {"organizer": _organizer(page.text), "topic_text": page.text}
+    result.update(country_tier_fee(page.text))
     venue = _VENUE_BEFORE_LINK.search(page.text)
     if venue:
         result["location"] = venue.group(1)

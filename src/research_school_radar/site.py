@@ -32,6 +32,7 @@ from .site_components import (
 from .site_detail import render_opportunity_detail
 from .site_feed import render_feed
 from .site_filters import canonical_topics
+from .topic_taxonomy import overview_browse_topics
 from .site_history import archive_display_copy, refresh_retained_editions
 from .site_home_page import render_site
 from .site_localized_build import sitemap_pages, write_localized_site
@@ -191,7 +192,9 @@ def write_site(
         if is_display_candidate(reviewed):
             feed_records.append(reviewed)
     homepage_candidates = [
-        archive_display_copy(item) if is_archive_candidate(item) else item for item in homepage_candidates
+        archive_display_copy(item) if is_archive_candidate(item) else
+        overview_browse_topics(item, (profile or {}).get("preferred_topics", []))
+        for item in homepage_candidates
     ]
     for item in homepage_candidates:
         item.topic_keywords = canonical_topics(item.topic_keywords)

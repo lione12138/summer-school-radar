@@ -15,6 +15,14 @@ _BENEFITS = {
     'meals': r'\bmeals\b|\bfull board\b',
     'travel': r'\btravel\b|\bairfare\b|国内旅費',
 }
+_PAYER = r'\b(?:applicants?|participants?|students?|attendees?) '
+SELF_PAID_TRAVEL = re.compile(
+    # In "grants for participants cover travel" the grant is the payer.
+    rf'(?:(?:^|(?<=[.!?;:] ))(?:each |all |every )?{_PAYER}'
+    rf'|{_PAYER}(?:must|should|will|have to|need to|are required to|are expected to) )'
+    r'(?:cover|pay for|fund) (?:(?:all|their|the|own|any) ){0,3}'
+    r'(?:travel(?: costs?| expenses?)?|airfare|flights?)\b', re.I,
+)
 _NEGATIVE = re.compile(
     r'\b(?:not|never)\s+(?:be\s+)?(?:covered|provided|reimbursed|included|available)|'
     r'\bno\s+(?:travel\s+)?(?:support|funding)|'
@@ -40,7 +48,7 @@ def benefit_facts(text: str) -> tuple[BenefitFact, ...]:
                 continue
             if re.search(r'not stated|not specified', sentence, re.I):
                 status = 'unknown'
-            elif _NEGATIVE.search(sentence):
+            elif _NEGATIVE.search(sentence) or (benefit == 'travel' and SELF_PAID_TRAVEL.search(sentence)):
                 status = 'not_covered'
             elif _POSITIVE.search(sentence):
                 status = 'conditional' if _CONDITIONAL.search(sentence) else 'covered'

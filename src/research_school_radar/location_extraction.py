@@ -6,6 +6,8 @@ from .utils import clean_space, first_match, sanitize_location
 
 
 _MONTH_DAY = r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+\d{1,2}(?:st|nd|rd|th)?"
+_LANGUAGE = r"(?:English|French|German|Spanish|Italian|Chinese|Japanese|Korean|Portuguese|Arabic|Russian)"
+HELD_IN = rf"(?:take place|be held) in (?!an? (?:online|virtual)|{_LANGUAGE}\b)"
 
 
 def _extract_location(html: str, text: str, fallback_region: str) -> str:
@@ -18,7 +20,7 @@ def _extract_location(html: str, text: str, fallback_region: str) -> str:
             [
                 r"(?:location|venue|place)\s*:\s*([^.;\n]{2,100})",
                 r"hosted in\s+([^.;\n]{2,80})",
-                rf"(?:will\s+)?(?:take place|be held)\s+in\s+(.{{2,80}}?)"
+                rf"(?:will\s+)?{HELD_IN}(.{{2,80}}?)"
                 rf"(?=,?\s+(?:from\b|between\s+{_MONTH_DAY}\s+and\s+{_MONTH_DAY}\b)|[.;])",
             ],
         )

@@ -31,6 +31,7 @@ from .discovery_filter import (
     redirect_title_queries,
 )
 from .discovery_input import fetch_discovery_page
+from .linked_programme import Completion, complete_editions
 from .empty_source_recovery import (
     DISCOVERY_BUDGET, discovery_queue, discovery_round, grouped_query_plan, recovery_queries, same_host_results,
 )
@@ -155,6 +156,7 @@ def run_scan(
     overrides = load_overrides(data_dir / "overrides.yml")
     errors: list[str] = []
     semantic_pages: list[Page] = []
+    linked = Completion([])
     http_cache = HttpCache(data_dir / "http_cache", refresh=refresh_http_cache)
     coverage = SourceCoverage(attempted=0, succeeded=0)
     previous_manifest = load_scan_manifest(data_dir / "latest_scan_manifest.json")
@@ -353,13 +355,18 @@ def run_scan(
             discovery_candidates = [
                 candidate for page in discovery_pages if (candidate := extract_candidate(page, profile))
             ]
+            linked = complete_editions(semantic_pages, discovery_candidates, profile)
+            discovery_candidates = linked.candidates
+            discovery_report["edition_links"] = linked.outcomes
+            discovery_stats["edition_link_attempts"] = len(linked.attempted)
+            discovery_stats["editions_completed"] = len(linked.evidence)
             discovery_stats["candidates_extracted"] = len(discovery_candidates)
             candidates.extend(discovery_candidates)
 
         # Recovered targets remain untrusted discovery inputs and undergo the
         # same evidence audit and deterministic gates as search results.
         from .lead_recovery import recover_lead_pages
-        recovered_pages, recovery_errors = recover_lead_pages(semantic_pages)
+        recovered_pages, recovery_errors = recover_lead_pages(semantic_pages, attempted_urls=linked.attempted)
         semantic_pages = unique_pages([*semantic_pages, *recovered_pages])
         recovered_candidates = [candidate for page in recovered_pages
                                 if (candidate := extract_candidate(page, profile))]
@@ -433,7 +440,10 @@ def run_scan(
         audit_candidates = [row for row in enriched if needs_audit(row)]
         # An application destination must be fetched successfully before an
         # unregistered programme can pass the same final evidence audit.
-        fetched_urls = {page.url for page in semantic_pages}
+        # A schedule or application fetched for one edition supplies audit
+        # evidence only. Do not extract or recursively follow it as a new lead.
+        audit_pages = unique_pages([*semantic_pages, *linked.evidence])
+        fetched_urls = {page.url for page in audit_pages}
         for candidate in audit_candidates:
             if candidate.source_layer != "discovery" or candidate.application_link in fetched_urls:
                 continue
@@ -441,14 +451,14 @@ def run_scan(
                 page = fetch_discovery_page(Source(
                     name="Discovery: application evidence", url=candidate.application_link,
                     layer="discovery", region="global", source_type="search_result"))
-                semantic_pages.append(page)
+                audit_pages.append(page)
                 fetched_urls.add(page.url)
             except Exception as exc:
                 errors.append(f"Discovery application unavailable: {candidate.application_link}: {exc}")
         record_audit_items = _write_record_audit_outputs(
             ai_config_path,
             audit_candidates,
-            semantic_pages,
+            audit_pages,
             site_dir,
             reports_dir,
             ai_items=ai_items,

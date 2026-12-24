@@ -16,7 +16,8 @@ from .date_extraction import (
     strip_edition_dates,
 )
 from .fee_extraction import _extract_fee, _fee_to_eur
-from .location_extraction import _extract_location, _html_label_value as _html_label_value
+from .financial_evidence import SELF_PAID_TRAVEL
+from .location_extraction import HELD_IN, _extract_location, _html_label_value as _html_label_value
 from .models import Candidate, Page, Source
 from .parse import (
     OPPORTUNITY_TERMS, doctoral_training_title, has_programme_signal, has_provider_course_signal,
@@ -93,11 +94,12 @@ FUNDING_OFFER_CUE = re.compile(
 # boilerplate sentence such as "Financial support may be available", so the
 # local negation check above cannot resolve the contradiction on its own.
 PARTICIPANT_PAYMENT_RESPONSIBILITY_PATTERN = (
+    rf"(?:{SELF_PAID_TRAVEL.pattern}|"
     r"\b(?:applicants?|participants?|students?)\s+"
     r"(?:(?:are|remain|will be)\s+responsible\s+for[^.\n]{0,220}"
     r"(?:fees?|costs?|expenses?|travel|accommodation)"
     r"|(?:must|should|will)\s+(?:cover|pay|fund)[^.\n]{0,100}\bown\b[^.\n]{0,80}"
-    r"(?:fees?|costs?|expenses?|travel|accommodation))\b"
+    r"(?:fees?|costs?|expenses?|travel|accommodation))\b)"
 )
 
 # These are concrete participant benefits.  They may coexist with a statement
@@ -213,7 +215,7 @@ IN_PERSON_PATTERNS = [
     r"venue",
     r"hosted in",
     r"will be hosted at",
-    r"will (?:take place|be held) in (?!an? (?:online|virtual))",
+    rf"will {HELD_IN}",
     r"(?:takes?|will take) place at (?:the )?[^.]{1,50}\bsites? in [A-Z]",
     r"course at (?:EMBL|the European Bioinformatics Institute)",
 ]
@@ -334,6 +336,8 @@ def extract_candidate(page: Page, profile: dict, *, as_of: date | None = None) -
         )
         if costs and costs.start() == text.find(payment_responsibility_evidence):
             payment_responsibility_evidence = costs.group()
+        elif SELF_PAID_TRAVEL.match(payment_responsibility_evidence) and ". " in payment_responsibility_evidence:
+            payment_responsibility_evidence = payment_responsibility_evidence.partition(". ")[0] + "."
     if (
         "funding_available" not in overrides
         and payment_responsibility_evidence
@@ -408,7 +412,8 @@ def extract_candidate(page: Page, profile: dict, *, as_of: date | None = None) -
     opening = overrides.get("application_opens")
     opening_evidence = str(overrides.get("opening_evidence", ""))
     status = overrides.get("deadline_status") or _deadline_status_from_text(text, deadline, as_of=as_of)
-    if not opening and status == "not_open" and "deadline_status" not in overrides:
+    dated_call = page.source.layer == "discovery" and status == "open"
+    if not opening and (status == "not_open" or dated_call) and "deadline_status" not in overrides:
         notice = application_opening(text, deadline)
         if notice and not _applications_not_open(text.replace(notice[1], "")):
             opening, opening_evidence = notice
@@ -495,14 +500,22 @@ def sample_candidate(profile: dict) -> Candidate:
 
 def _funding_is_offered(text: str, pattern: str) -> bool:
     """True only when a funding term has nearby evidence of a real offer."""
+    return _funding_offer_match(text, pattern) is not None
+
+
+def _funding_offer_match(text: str, pattern: str) -> re.Match | None:
     for match in re.finditer(pattern, text, flags=re.IGNORECASE):
         before = text[max(0, match.start() - 40):match.start()]
         if NEGATION_BEFORE.search(before):
             continue
-        context = text[max(0, match.start() - 80):min(len(text), match.end() + 120)]
-        if FUNDING_OFFER_CUE.search(context):
-            return True
-    return False
+        # "Cover travel costs" is an expense when the participant is the payer.
+        # Exclude only that clause, retaining separate awards on the same page.
+        start, end = max(0, match.start() - 80), match.end() + 120
+        if any(p.start() <= match.start() < p.end() for p in SELF_PAID_TRAVEL.finditer(text, start, end)):
+            continue
+        if FUNDING_OFFER_CUE.search(SELF_PAID_TRAVEL.sub("", text[start:end])):
+            return match
+    return None
 
 
 def _funding_scope(text: str) -> str:
@@ -548,11 +561,8 @@ def _funding_offer_evidence(text: str) -> str:
     if scope_match:
         return _sentence_window(text, scope_match.start(), scope_match.end())
     for pattern in FUNDING_PATTERNS.values():
-        for match in re.finditer(pattern, text, flags=re.IGNORECASE):
-            before = text[max(0, match.start() - 40):match.start()]
-            context = text[max(0, match.start() - 80):min(len(text), match.end() + 120)]
-            if not NEGATION_BEFORE.search(before) and FUNDING_OFFER_CUE.search(context):
-                return _sentence_window(text, match.start(), match.end())
+        if match := _funding_offer_match(text, pattern):
+            return _sentence_window(text, match.start(), match.end())
     return ""
 
 

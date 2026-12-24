@@ -10,7 +10,7 @@ import re
 from typing import TYPE_CHECKING
 
 from .fee_extraction import _fee_currency, _labelled_prices, _parse_amount
-from .financial_evidence import benefit_facts, benefit_status
+from .financial_evidence import SELF_PAID_TRAVEL, benefit_facts, benefit_status
 
 if TYPE_CHECKING:
     from .models import Candidate
@@ -119,7 +119,10 @@ def financial_terms(candidate: Candidate) -> FinancialTerms:
     if 'conflicting' in {accommodation, meals, travel}:
         status = 'unknown'
     if candidate.funding_available is not True or (status == 'unknown' and _SUPPORT_REFERRAL.search(candidate.funding_evidence)):
-        accommodation = meals = travel = 'unknown'
+        accommodation = meals = 'unknown'
+        # Absence of support does not say who pays. Preserve an explicit payer.
+        if travel != 'not_covered' or not SELF_PAID_TRAVEL.search(candidate.funding_evidence):
+            travel = 'unknown'
     if participant_travel_costs(candidate):
         accommodation = travel = 'not_covered'
         if includes_lunch_and_excursions(candidate):

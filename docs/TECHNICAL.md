@@ -1220,6 +1220,35 @@ inherit the originating family. Extraction counts rule-based candidates before
 AI assistance. A missing observation is distinct from a measured zero. Search
 queries, titles and per-family details stay out of the published manifest.
 
+### Two-page discovery evidence
+
+An incomplete search record can follow one reciprocal link between a dated
+programme overview and its application instructions. The visible programme
+name including its year must match the directory slug. The named link from
+the instructions must lead back to that exact overview. The overview must
+link to a single labelled application child. Only same-origin HTTPS paths
+without a query or fragment qualify. The evidence request accepts only
+trailing-slash redirects. The two documents must independently yield a single
+teaching interval and a single open application deadline respectively.
+Conflicting dates, a competing edition, stale pages, tracks or sessions stop
+the join. An explicit teaching date in a sidebar can invalidate a match.
+
+The scanner first reuses fresh discovery documents already in memory. It
+spends at most four of the existing eight one-hop attempts on these pairs,
+including failed requests. An additional page supplies evidence to the audit
+only. It never generates another lead or another search hit. The original
+search URL stays on the candidate. Dates and venue point to the overview.
+The application route, deadline, fee and support point to the instructions.
+Discovery verification requires both literal date excerpts and a quote
+from the application document itself within the ordinary audit budget.
+Embeddings can rank text for extraction and cannot establish document identity.
+Private reports store pair outcomes under `edition_links`. The scan manifest
+records only `edition_link_attempts` and `editions_completed`. A completed
+pair still requires the normal filters and audit to become publishable.
+If a verified pair lacks subject tags, the site can derive browsing labels
+from the approved overview summary and configured vocabulary. The original
+audited fields, scanner records and RSS source remain unchanged.
+
 Full scans with discovery enabled, including the Windows task, and manual audits
 share `discovery_benchmark.score_capture`. It replays the existing capture
 without new requests. The scan date, query round and result count must agree.

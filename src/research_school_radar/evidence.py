@@ -63,6 +63,16 @@ def evidence_url(candidate: Candidate, field: str) -> str:
     return candidate.source_url
 
 
+def linked_date_sources(candidate: Candidate) -> dict[str, str]:
+    """A schedule and a call joined by discovery need two fetched citations."""
+    schedule = candidate.evidence_sources.get("duration")
+    deadline = evidence_url(candidate, "deadline")
+    if (candidate.source_layer == "discovery" and schedule and deadline
+            and document_key(schedule) != document_key(deadline)):
+        return {"deadline": deadline, "duration": schedule}
+    return {}
+
+
 def record_origin(candidate: Candidate, field: str, url: str) -> None:
     """Replace the citation together with the accepted value, including old aliases."""
     keys = _SOURCE_KEYS.get(field, (field,))

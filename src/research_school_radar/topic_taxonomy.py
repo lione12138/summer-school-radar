@@ -1,14 +1,18 @@
 """Evidence-scoped topic classification; incidental words are not disciplines."""
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import re
+
+from .evidence import linked_date_sources
+from .models import Candidate
 
 
 # Canonical labels, multilingual aliases and maintained broader/related facets.
 # Broader facets inherit the triggering excerpt; they are taxonomy inferences,
 # not claims that the source literally used every label.
 _ALIASES = {
+    'education research': r'\beducation(?:al)? research\b',
     'hydrology': r'\bhydrolog(?:y|ical|ists?)\b|水文学',
     'neutron science': r'\bneutrons?\b|中性子',
     'muon science': r'\bmuons?\b|ミュオン',
@@ -25,6 +29,18 @@ class TopicClassification:
     primary: list[str]
     secondary: list[str]
     evidence: dict[str, str]
+
+
+def overview_browse_topics(candidate: Candidate, vocabulary: list[str]) -> Candidate:
+    """Project missing browse metadata from the audited overview only."""
+    if candidate.topic_keywords or not candidate.discovery_verified:
+        return candidate
+    dates = linked_date_sources(candidate)
+    if not dates or candidate.evidence_sources.get("summary") != dates["duration"]:
+        return candidate
+    result = classify_topics(candidate.title, candidate.summary, vocabulary)
+    return replace(candidate, primary_topics=result.primary, secondary_topics=result.secondary,
+                   topic_keywords=result.primary + result.secondary, topic_evidence=result.evidence)
 
 
 def primary_topic_keywords(candidate) -> list[str]:

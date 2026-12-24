@@ -5,7 +5,7 @@ import re
 from datetime import date
 from typing import Any, Sequence
 
-from .evidence import document_key, document_owners, is_discovery_item, record_origin
+from .evidence import document_key, document_owners, is_discovery_item, linked_date_sources, record_origin
 from .extract import onsite_registration_closed
 from .fee_extraction import _fee_to_eur, fee_conflicts_with_evidence
 from .filter import apply_hard_filters
@@ -106,6 +106,11 @@ def _item_quality(item: dict[str, Any]) -> tuple[int, int, float]:
 
 def _enrich_candidate(candidate: Candidate, item: dict[str, Any], profile: dict[str, Any]) -> None:
     source = str(item.get("page_url") or candidate.source_url).strip()
+    linked = linked_date_sources(candidate)
+    if linked and document_key(source) != document_key(linked["deadline"]):
+        # The overview authenticates the edition and dates. Its advisory
+        # fields cannot override the application page's fees or funding.
+        return
 
     location = _trusted_text(item, "location")
     if location and candidate.location.strip().lower() in {"", "uncertain", "europe", "continental europe", "global"}:
@@ -188,7 +193,7 @@ def _enrich_candidate(candidate: Candidate, item: dict[str, Any], profile: dict[
     existing = safe_external_url(candidate.application_link)
     # A programme landing page is a fallback. Do not replace a specific
     # application destination already supplied by an adapter or maintainer.
-    if application_url and application_url != existing and (
+    if not linked and application_url and application_url != existing and (
         not existing or document_key(existing) == document_key(candidate.source_url)
     ):
         candidate.application_link = application_url

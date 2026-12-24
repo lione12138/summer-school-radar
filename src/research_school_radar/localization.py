@@ -306,7 +306,9 @@ def financial_summary_zh(candidate: Candidate) -> str:
         if candidate.fee_eur == 0:
             return "费用 EUR 0"
         if candidate.has_tiered_fee:
-            return f"费用：{_tiered_fee_zh(candidate.fee)}"
+            from .financial_normalization import financial_terms
+            travel = " · 差旅自理" if financial_terms(candidate).travel_support == "not_covered" else ""
+            return f"费用：{_tiered_fee_zh(candidate.fee)}{travel}"
         if "excl. vat" in candidate.fee.lower() or "excluding vat" in candidate.fee.lower():
             return f"费用 EUR {candidate.fee_eur:.0f}（未含增值税）"
         return f"费用约 EUR {candidate.fee_eur:.0f}"
@@ -367,6 +369,23 @@ def _score_reason_zh(reason: str) -> str:
 
 def _tiered_fee_zh(value: str) -> str:
     currency = r"(?:EUR|USD|GBP|CHF|CNY|RMB|JPY|INR|KRW|SGD|AUD|CAD|[€$£])\s?\d[\d,.]*"
+    if re.match(r"^(?:participation|registration|course|tuition) fee\b", value, re.I):
+        from .financial_normalization import fee_options
+        groups = {"high gdp": "高 GDP ", "low gdp": "低 GDP ",
+                  "low-income": "低收入", "high-income": "高收入"}
+        tiers = []
+        for option in fee_options(value):
+            match = re.fullmatch(
+                r"for (?:(?:participants|students|applicants) (?:(?:who are )?(?:currently )?"
+                r"(?:living|residing) in|(from))|residents of) (.+) countries\*?", option.conditions, re.I)
+            if not match or not (group := groups.get(match[2].casefold())):
+                break
+            origin = "来自" if match[1] else "现居"
+            tiers.append(f"{origin}{group}国家的参与者 {option.currency} {option.amount:g}")
+        else:
+            if len(tiers) == 2:
+                lodging = " · 不含住宿" if re.search(r"\((?:without|excluding) (?:accommodation|lodging|housing)\)", value, re.I) else ""
+                return "按官网分组，" + "，".join(tiers) + lodging
     localized = re.sub(
         rf"(?P<amount>{currency})\s+non-students?\b",
         r"非学生 \g<amount>",
