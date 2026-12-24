@@ -1,6 +1,127 @@
 {
-  "generated": "2026-12-23",
+  "generated": "2026-12-24",
   "review_queue": [
+    {
+      "title": "Advanced Imaging in Neuroscience",
+      "url": "https://cajal-training.org/on-site/advanced-imaging-techniques/",
+      "organizer": "CAJAL",
+      "source_layer": "2",
+      "location": "Bordeaux School of Neuroscience, France",
+      "dates": {
+        "start": "2027-03-30",
+        "end": "2027-04-16",
+        "duration_days": 18
+      },
+      "deadline": "2027-01-03",
+      "deadline_status": "open",
+      "financial_access_status": "self-funded",
+      "fee": "4.500 € (includes tuition fee, accommodation and meals)",
+      "fee_eur": 4500.0,
+      "topics": [
+        "neuroscience",
+        "design"
+      ],
+      "needs_review": [
+        "conditional support needs coverage and eligibility review",
+        "fee exceeds EUR 400 without explicit funding"
+      ],
+      "confidence": 1.0,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 1.0,
+      "financial_terms": {
+        "participation_fee": "4.500 € (includes tuition fee, accommodation and meals)",
+        "fee_eur": 4500.0,
+        "fee_status": "stated",
+        "support_status": "conditional",
+        "support_scope": "",
+        "accommodation": "included",
+        "meals": "included",
+        "travel_support": "conditional",
+        "cost_status": "paid",
+        "fee_options": []
+      },
+      "benefit_facts": [
+        {
+          "benefit": "travel",
+          "status": "conditional",
+          "evidence": "A limited number of travel grants are available for this course.",
+          "source_url": "https://cajal-training.org/on-site/advanced-imaging-techniques/"
+        }
+      ],
+      "topic_evidence": {
+        "design": "ed biosensors, covering all stages of the workflow: experimental design, sample preparation, imaging and analysis. By the end of the course, students will have gained prac",
+        "neuroscience": "Advanced Imaging in Neuroscience - CAJAL Course overview Progress in microscopy is a major driver of new discoveries in neuroscience"
+      },
+      "evidence": {
+        "deadline": "Apply by January 3",
+        "duration": "March 30 – April 16, 2027",
+        "fee": "4.500 € (includes tuition fee, accommodation and meals)",
+        "funding": "A limited number of travel grants are available for this course.",
+        "mode": "on-site catering, social events) and administration and 2"
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
+      "title": "2027 PIMS-CRM Summer School in Probability (Montréal, Canada)",
+      "url": "https://www.slmath.org/summer-schools",
+      "organizer": "SLMath",
+      "source_layer": "1",
+      "location": "Montréal, Canada",
+      "dates": {
+        "start": "2027-07-12",
+        "end": "2027-08-06",
+        "duration_days": 26
+      },
+      "deadline": "2027-02-01",
+      "deadline_status": "open",
+      "financial_access_status": "unresolved",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [
+        "probability"
+      ],
+      "needs_review": [
+        "funding is not explicit and fee is uncertain"
+      ],
+      "confidence": 0.0,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 1.0,
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "conditional",
+        "support_scope": "Nomination by the Director of Graduate Studies is required. Limited support covers local expenses and partial travel. Each summer, full-level academic sponsors up to four, mid-level academic sponsors up to three, entry-level academic sponsors up to two, non-sponsoring U.S. institutions up to one. Additional nominees pay an attendance fee and travel costs.",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "conditional",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [
+        {
+          "benefit": "travel",
+          "status": "covered",
+          "evidence": "SLMath covers local expenses as well as partial travel expenses for accepted students.",
+          "source_url": "https://slmath-production-assets.sfo3.digitaloceanspaces.com/ckeditor_assets/attachments/3315/SLMath_Flyer_-_Summer_Graduate_Schools_2027_-_Nov_30_Update.pdf#page=1"
+        }
+      ],
+      "topic_evidence": {
+        "probability": "The PIMS–CRM Summer Schools in Probability are a highlight of Canadian probability. Launched by PIMS in 2004, they take the form of two main 4"
+      },
+      "evidence": {
+        "deadline": "Graduate students must be nominated by their Director of Graduate Studies during the enrollment period of December7, 2026 through February 1, 2027.",
+        "duration": "2027-07-12 – 2027-08-06",
+        "fee": "",
+        "funding": "SLMath covers local expenses as well as partial travel expenses for accepted students.",
+        "mode": "SLMath Summer Graduate Schools are residential programs, usually two weeks in length, for graduate students from SLMath Academic Sponsors and other U."
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
     {
       "title": "8th Summer School on Theory, Mechanisms and Hierarchical Modelling of Climate Dynamics: Global Waves, Local Extremes",
       "url": "https://indico.ictp.it/event/11444",
@@ -71,6 +192,189 @@
       }
     },
     {
+      "title": "Min-Max Methods in Geometry (UC Berkeley)",
+      "url": "https://www.slmath.org/summer-schools",
+      "organizer": "SLMath",
+      "source_layer": "1",
+      "location": "UC Berkeley",
+      "dates": {
+        "start": "2027-06-21",
+        "end": "2027-07-02",
+        "duration_days": 12
+      },
+      "deadline": "2027-02-01",
+      "deadline_status": "open",
+      "financial_access_status": "unresolved",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [
+        "law"
+      ],
+      "needs_review": [
+        "funding is not explicit and fee is uncertain"
+      ],
+      "confidence": 0.0,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 1.0,
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "conditional",
+        "support_scope": "Nomination by the Director of Graduate Studies is required. Limited support covers local expenses and partial travel. Each summer, full-level academic sponsors up to four, mid-level academic sponsors up to three, entry-level academic sponsors up to two, non-sponsoring U.S. institutions up to one. Additional nominees pay an attendance fee and travel costs.",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "conditional",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [
+        {
+          "benefit": "travel",
+          "status": "covered",
+          "evidence": "SLMath covers local expenses as well as partial travel expenses for accepted students.",
+          "source_url": "https://slmath-production-assets.sfo3.digitaloceanspaces.com/ckeditor_assets/attachments/3315/SLMath_Flyer_-_Summer_Graduate_Schools_2027_-_Nov_30_Update.pdf#page=1"
+        }
+      ],
+      "topic_evidence": {
+        "law": "surfaces in general Riemannnian manifolds and corresponding Weyl law and equidistribution results."
+      },
+      "evidence": {
+        "deadline": "Graduate students must be nominated by their Director of Graduate Studies during the enrollment period of December7, 2026 through February 1, 2027.",
+        "duration": "2027-06-21 – 2027-07-02",
+        "fee": "",
+        "funding": "SLMath covers local expenses as well as partial travel expenses for accepted students.",
+        "mode": "SLMath Summer Graduate Schools are residential programs, usually two weeks in length, for graduate students from SLMath Academic Sponsors and other U."
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
+      "title": "SLMath-NITMB School on Mathematics of Ecological Systems (Chicago, IL)",
+      "url": "https://www.slmath.org/summer-schools",
+      "organizer": "SLMath",
+      "source_layer": "1",
+      "location": "Chicago, IL",
+      "dates": {
+        "start": "2027-06-21",
+        "end": "2027-07-02",
+        "duration_days": 12
+      },
+      "deadline": "2027-02-01",
+      "deadline_status": "open",
+      "financial_access_status": "unresolved",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [
+        "ecology",
+        "dynamical systems"
+      ],
+      "needs_review": [
+        "funding is not explicit and fee is uncertain"
+      ],
+      "confidence": 0.0,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 1.0,
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "conditional",
+        "support_scope": "Nomination by the Director of Graduate Studies is required. Limited support covers local expenses and partial travel. Each summer, full-level academic sponsors up to four, mid-level academic sponsors up to three, entry-level academic sponsors up to two, non-sponsoring U.S. institutions up to one. Additional nominees pay an attendance fee and travel costs.",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "conditional",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [
+        {
+          "benefit": "travel",
+          "status": "covered",
+          "evidence": "SLMath covers local expenses as well as partial travel expenses for accepted students.",
+          "source_url": "https://slmath-production-assets.sfo3.digitaloceanspaces.com/ckeditor_assets/attachments/3315/SLMath_Flyer_-_Summer_Graduate_Schools_2027_-_Nov_30_Update.pdf#page=1"
+        }
+      ],
+      "topic_evidence": {
+        "ecology": "ool is to introduce students to landmark results in mathematical ecology while emphasizing the modern techniques and ideas developed to address these emerging challenges. T",
+        "dynamical systems": "matical formulation. The core of the school will focus on modern dynamical systems approaches. A sequence of lectures will introduce nonautonomous systems, including their attractors"
+      },
+      "evidence": {
+        "deadline": "Graduate students must be nominated by their Director of Graduate Studies during the enrollment period of December7, 2026 through February 1, 2027.",
+        "duration": "2027-06-21 – 2027-07-02",
+        "fee": "",
+        "funding": "SLMath covers local expenses as well as partial travel expenses for accepted students.",
+        "mode": "SLMath Summer Graduate Schools are residential programs, usually two weeks in length, for graduate students from SLMath Academic Sponsors and other U."
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
+      "title": "Surrogate Modeling and Design Optimization (UC Berkeley)",
+      "url": "https://www.slmath.org/summer-schools",
+      "organizer": "SLMath",
+      "source_layer": "1",
+      "location": "UC Berkeley",
+      "dates": {
+        "start": "2027-07-12",
+        "end": "2027-07-23",
+        "duration_days": 12
+      },
+      "deadline": "2027-02-01",
+      "deadline_status": "open",
+      "financial_access_status": "unresolved",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [
+        "optimization",
+        "design",
+        "probability"
+      ],
+      "needs_review": [
+        "funding is not explicit and fee is uncertain"
+      ],
+      "confidence": 0.0,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 1.0,
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "conditional",
+        "support_scope": "Nomination by the Director of Graduate Studies is required. Limited support covers local expenses and partial travel. Each summer, full-level academic sponsors up to four, mid-level academic sponsors up to three, entry-level academic sponsors up to two, non-sponsoring U.S. institutions up to one. Additional nominees pay an attendance fee and travel costs.",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "conditional",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [
+        {
+          "benefit": "travel",
+          "status": "covered",
+          "evidence": "SLMath covers local expenses as well as partial travel expenses for accepted students.",
+          "source_url": "https://slmath-production-assets.sfo3.digitaloceanspaces.com/ckeditor_assets/attachments/3315/SLMath_Flyer_-_Summer_Graduate_Schools_2027_-_Nov_30_Update.pdf#page=1"
+        }
+      ],
+      "topic_evidence": {
+        "probability": "ethods, emphasizing connections to linear algebra, optimization, probability, and numerical analysis. Students will gain hands-on experience building, evaluating, and applying",
+        "optimization": "l and computational foundations of surrogate modeling and design optimization. Topics will include feedforward neural networks, Gaussian processes, Bayesian optimization, and se",
+        "design": "ematical and computational foundations of surrogate modeling and design optimization. Topics will include feedforward neural networks, Gaussian processes, Bayesian optimiz"
+      },
+      "evidence": {
+        "deadline": "Graduate students must be nominated by their Director of Graduate Studies during the enrollment period of December7, 2026 through February 1, 2027.",
+        "duration": "2027-07-12 – 2027-07-23",
+        "fee": "",
+        "funding": "SLMath covers local expenses as well as partial travel expenses for accepted students.",
+        "mode": "SLMath Summer Graduate Schools are residential programs, usually two weeks in length, for graduate students from SLMath Academic Sponsors and other U."
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
       "title": "Strengthening AI in Africa",
       "url": "https://deeplearningindaba.com/",
       "organizer": "Deep Learning Indaba",
@@ -126,6 +430,137 @@
       },
       "ai_advisory": {
         "available": false
+      }
+    },
+    {
+      "title": "Tensors and Their Applications: Foundations and Recent Advances (Columbia University)",
+      "url": "https://www.slmath.org/summer-schools",
+      "organizer": "SLMath",
+      "source_layer": "1",
+      "location": "Columbia University",
+      "dates": {
+        "start": "2027-06-01",
+        "end": "2027-06-11",
+        "duration_days": 11
+      },
+      "deadline": "2027-02-01",
+      "deadline_status": "open",
+      "financial_access_status": "unresolved",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [
+        "physics",
+        "quantum information",
+        "mathematics"
+      ],
+      "needs_review": [
+        "funding is not explicit and fee is uncertain"
+      ],
+      "confidence": 0.0,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 1.0,
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "conditional",
+        "support_scope": "Nomination by the Director of Graduate Studies is required. Limited support covers local expenses and partial travel. Each summer, full-level academic sponsors up to four, mid-level academic sponsors up to three, entry-level academic sponsors up to two, non-sponsoring U.S. institutions up to one. Additional nominees pay an attendance fee and travel costs.",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "conditional",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [
+        {
+          "benefit": "travel",
+          "status": "covered",
+          "evidence": "SLMath covers local expenses as well as partial travel expenses for accepted students.",
+          "source_url": "https://slmath-production-assets.sfo3.digitaloceanspaces.com/ckeditor_assets/attachments/3315/SLMath_Flyer_-_Summer_Graduate_Schools_2027_-_Nov_30_Update.pdf#page=1"
+        }
+      ],
+      "topic_evidence": {
+        "physics": "Tensors play a central role in various areas of mathematics, physics and computer science: from constructing fast matrix multiplication algorithms in algebraic complexi",
+        "quantum information": "s in algebraic complexity theory to the study of entanglement in quantum information. While matrices (order-two tensors) are very well understood, tensors have a much more intricate st",
+        "mathematics": "Tensors play a central role in various areas of mathematics, physics and computer science: from constructing fast matrix multiplication algorithms in algebraic"
+      },
+      "evidence": {
+        "deadline": "Graduate students must be nominated by their Director of Graduate Studies during the enrollment period of December7, 2026 through February 1, 2027.",
+        "duration": "2027-06-01 – 2027-06-11",
+        "fee": "",
+        "funding": "SLMath covers local expenses as well as partial travel expenses for accepted students.",
+        "mode": "SLMath Summer Graduate Schools are residential programs, usually two weeks in length, for graduate students from SLMath Academic Sponsors and other U."
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
+      "title": "Summer Undergraduate Research Program",
+      "url": "https://www.mainehealth.org/education-research-and-innovation/mainehealth-institute-research/education-training/summer-undergraduate-research-program",
+      "organizer": "",
+      "source_layer": "discovery",
+      "location": "",
+      "dates": {
+        "start": "2027-06-01",
+        "end": "2027-08-06",
+        "duration_days": 67
+      },
+      "deadline": "2027-02-01",
+      "deadline_status": "open",
+      "financial_access_status": "funded",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [
+        "public health",
+        "history"
+      ],
+      "needs_review": [
+        "in-person status is uncertain"
+      ],
+      "confidence": 0.75,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.75,
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "offered",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {
+        "public health": "autologous cell-dependent mechanisms of cardiac repair Improving public health messaging through self-affirmation: ​ Understanding the association between alcohol consumption and",
+        "history": "on asks for information about your past employment and education history- you may upload a resume and it will pre-populate much of that application for you. Formal recommen"
+      },
+      "evidence": {
+        "deadline": "February 1 Application Deadline",
+        "duration": "June 1, 2027- August 6, 2027",
+        "fee": "",
+        "funding": "Stipend $18.00/hr currently Duration 10 weeks: June 1, 2027- August 6, 2027.",
+        "mode": ""
+      },
+      "ai_advisory": {
+        "available": true,
+        "validated_confidence": "medium",
+        "validation_warnings": [
+          "location_context_weak",
+          "application_deadline_value_not_in_evidence"
+        ],
+        "chinese_summary": "MaineHealth Institute for Research 的2027年暑期本科生研究项目为期10周，时间为2027年6月1日至8月6日，学生在波特兰地区的MaineHealth研究地点全职参与生物医学研究项目。申请截止日期为2027年2月1日，申请现已开放；录取通知不晚于2027年4月1日。项目目前提供每小时18美元的津贴，学生需自行承担交通和住宿。",
+        "extracted_deadline": "2027-02-01",
+        "extracted_fee": "",
+        "extracted_funding": "Stipend of $18.00/hr currently. Students selected for the MHIR SURP may be eligible to apply as an AHA SURE scholar; MHIR is a host site for the AHA SURE Program, which provides funding and other benefits to support undergraduates working on projects aligned with the AHA mission. Students are responsible for their own transportation and housing, with resources provided to help find housing options.",
+        "evidence_fields": {
+          "deadline": "2027 Program Dates Date Event 1st week of December Application Available Online Monday, February 1 Application Deadline No later than April 1 Notification of Admission April 1 – May 31 Intern Employment Onboarding Tuesday, June 1 Program Orientation & First Day of Summer Program Thursday, August 5 Research Intern Final Presentations & Poster Session Friday, August 6 Last Day of Summer Program Program details and eligibility We welcome applicants | The application deadline for the Summer Undergra",
+          "fee": "",
+          "funding": "Students who are selected for the MHIR SURP may be eligible to apply as an AHA SURE scholar. | Students are responsible for their own transportation and housing, and resources will be provided to help students find housing options. | MHIR is a host site for the American Heart Association (AHA) SURE Program which provides funding and other benefits to support undergraduates working on projects aligned with the AHA mission. | Stipend $18.00/hr currently Duration 10 weeks: June 1, 2027- August 6, 2"
+        }
       }
     },
     {
@@ -193,6 +628,489 @@
           "fee": "There is no registration fee.",
           "funding": "Grants: A limited number of grants are available to support the attendance of selected participants, with priority given to participants from developing countries."
         }
+      }
+    },
+    {
+      "title": "Karthaus summerschool",
+      "url": "https://www.projects.science.uu.nl/iceclimate/karthaus/index.php",
+      "organizer": "Karthaus Summer School",
+      "source_layer": "1.5",
+      "location": "Europe",
+      "dates": {
+        "start": "2027-05-18",
+        "end": "2027-05-27",
+        "duration_days": 10
+      },
+      "deadline": "2027-01-10",
+      "deadline_status": "open",
+      "financial_access_status": "self-funded",
+      "fee": "€1200",
+      "fee_eur": 1200.0,
+      "topics": [
+        "climate",
+        "meteorology",
+        "glaciology",
+        "physics",
+        "chemistry",
+        "mechanics",
+        "history"
+      ],
+      "needs_review": [
+        "conflicting benefit coverage statements",
+        "financial coverage evidence is contradictory",
+        "in-person status is uncertain",
+        "fee exceeds EUR 400 without explicit funding"
+      ],
+      "confidence": 0.5,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.75,
+      "financial_terms": {
+        "participation_fee": "€1200",
+        "fee_eur": 1200.0,
+        "fee_status": "stated",
+        "support_status": "conflicting",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "not_covered",
+        "cost_status": "paid",
+        "fee_options": []
+      },
+      "benefit_facts": [
+        {
+          "benefit": "travel",
+          "status": "not_covered",
+          "evidence": "Travel to and from Karthaus is not covered.",
+          "source_url": "https://www.projects.science.uu.nl/iceclimate/karthaus/application.php"
+        }
+      ],
+      "topic_evidence": {
+        "climate": "Ice and Climate : Karthaus summerschool Karthaus summerschool Ice and Climate Karthaus Course Information Course In",
+        "meteorology": "um mechanics, sliding and hydraulics, numerical modelling, polar meteorology, ice-ocean interaction, ice cores, interaction of ice sheets with the solid earth, etc. The course",
+        "glaciology": "arth, etc. The course is meant for Ph.D. students that work on a glaciology-related climate project. Some places are available for junior scientists. The course corresponds to",
+        "physics": "ng Oceans and Climate Coastal and Shelf Sea Dynamics Atmospheric Physics and Chemistry Publications About IMAU Contact News Staff members Vacancies",
+        "chemistry": "d Climate Coastal and Shelf Sea Dynamics Atmospheric Physics and Chemistry Publications About IMAU Contact News Staff members Vacancies",
+        "mechanics": "h a focus on ice-climate interactions. Topics include: continuum mechanics, sliding and hydraulics, numerical modelling, polar meteorology, ice-ocean interaction, ice cores,",
+        "history": "nformation Course Information How to apply Practical information History Historical background Karthaus book Previous courses Summerschool on Ice Sheets and Glaciers in the"
+      },
+      "evidence": {
+        "deadline": "Deadline for applications is 10 January 2027",
+        "duration": "18 May to 27 May 2027",
+        "fee": "€1200",
+        "funding": "Travel to and from Karthaus is not covered.",
+        "mode": ""
+      },
+      "ai_advisory": {
+        "available": true,
+        "validated_confidence": "low",
+        "validation_warnings": [
+          "location_context_weak"
+        ],
+        "chinese_summary": "Karthaus夏季学校（冰盖与冰川在气候系统中的作用）将于2027年5月18日至27日在意大利北部Karthaus举办，课程介绍冰川和冰盖动力学，侧重冰-气候相互作用，计3个EC学分。申请截止日期为2027年1月10日。",
+        "extracted_deadline": "2027-01-10",
+        "extracted_fee": "",
+        "extracted_funding": "",
+        "evidence_fields": {
+          "deadline": "Deadline for applications is 10 January 2027 .",
+          "fee": "",
+          "funding": ""
+        }
+      }
+    },
+    {
+      "title": "Vienna BioCenter Summer School 2027 Open Program",
+      "url": "https://natur.cuni.cz/en/faculty/foreign-affairs/summer-winter-schools/vienna-biocenter-summer-school-2027-open-program?casChecked=1",
+      "organizer": "",
+      "source_layer": "discovery",
+      "location": "",
+      "dates": {
+        "start": "2027-07-01",
+        "end": "2027-08-31",
+        "duration_days": 62
+      },
+      "deadline": "2027-01-11",
+      "deadline_status": "open",
+      "financial_access_status": "funded",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [],
+      "needs_review": [
+        "in-person status is uncertain"
+      ],
+      "confidence": 0.75,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.75,
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "offered",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "offered",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [
+        {
+          "benefit": "travel",
+          "status": "covered",
+          "evidence": "Program at a glance: Dates: 1 July – 31 August 2027 (9 weeks) Places: 13 Fully funded: stipend, housing and travel are covered Eligibility: BSc students (2nd year or above) and MSc students in the life sciences, with at least 3 months of lab experience.",
+          "source_url": "https://natur.cuni.cz/en/faculty/foreign-affairs/summer-winter-schools/vienna-biocenter-summer-school-2027-open-program?casChecked=1"
+        }
+      ],
+      "topic_evidence": {},
+      "evidence": {
+        "deadline": "Application deadline: 11 January 2027",
+        "duration": "1 July – 31 August 2027",
+        "fee": "",
+        "funding": "Program at a glance: Dates: 1 July – 31 August 2027 (9 weeks) Places: 13 Fully funded: stipend, housing and travel are covered Eligibility: BSc students (2nd year or above) and MSc students in the life sciences, with at least 3 months of lab experience.",
+        "mode": ""
+      },
+      "ai_advisory": {
+        "available": true,
+        "validated_confidence": "high",
+        "validation_warnings": [],
+        "chinese_summary": "维也纳生物中心2027年暑期学校面向生命科学领域的本科二年级及以上学生和硕士生，要求至少3个月实验室经验，所有国籍学生均可申请。项目于2027年7月1日至8月31日举行，共9周，仅有13个名额；提供津贴、住宿和旅费。申请截止日期为2027年1月11日。",
+        "extracted_deadline": "2027-01-11",
+        "extracted_fee": "",
+        "extracted_funding": "Fully funded: stipend, housing and travel are covered.",
+        "evidence_fields": {
+          "deadline": "Application deadline: 11 January 2027 More information and applications: training.vbc.ac.at/summer-school Contact Faculty of Science Charles University Albertov 6 128 00 Prague 2 VAT: 00216208 Dean: doc. | Application deadline: 11 January 2027 More information and applications: tra",
+          "fee": "",
+          "funding": "Program at a glance: Dates: 1 July – 31 August 2027 (9 weeks) Places: 13 Fully funded: stipend, housing and travel are covered Eligibility: BSc students (2nd year or above) and MSc students in the life sciences, with at least 3 months of lab experience."
+        }
+      }
+    },
+    {
+      "title": "Ricci Flow and Ricci Solitons (SLMath)",
+      "url": "https://www.slmath.org/summer-schools",
+      "organizer": "SLMath",
+      "source_layer": "1",
+      "location": "SLMath",
+      "dates": {
+        "start": "2027-06-14",
+        "end": "2027-06-25",
+        "duration_days": 12
+      },
+      "deadline": "2027-02-01",
+      "deadline_status": "open",
+      "financial_access_status": "unresolved",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [],
+      "needs_review": [
+        "funding is not explicit and fee is uncertain"
+      ],
+      "confidence": 0.0,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 1.0,
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "conditional",
+        "support_scope": "Nomination by the Director of Graduate Studies is required. Limited support covers local expenses and partial travel. Each summer, full-level academic sponsors up to four, mid-level academic sponsors up to three, entry-level academic sponsors up to two, non-sponsoring U.S. institutions up to one. Additional nominees pay an attendance fee and travel costs.",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "conditional",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [
+        {
+          "benefit": "travel",
+          "status": "covered",
+          "evidence": "SLMath covers local expenses as well as partial travel expenses for accepted students.",
+          "source_url": "https://slmath-production-assets.sfo3.digitaloceanspaces.com/ckeditor_assets/attachments/3315/SLMath_Flyer_-_Summer_Graduate_Schools_2027_-_Nov_30_Update.pdf#page=1"
+        }
+      ],
+      "topic_evidence": {},
+      "evidence": {
+        "deadline": "Graduate students must be nominated by their Director of Graduate Studies during the enrollment period of December7, 2026 through February 1, 2027.",
+        "duration": "2027-06-14 – 2027-06-25",
+        "fee": "",
+        "funding": "SLMath covers local expenses as well as partial travel expenses for accepted students.",
+        "mode": "SLMath Summer Graduate Schools are residential programs, usually two weeks in length, for graduate students from SLMath Academic Sponsors and other U."
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
+      "title": "Séminaire de Mathématiques Supérieures 2027: Growth, Asymptotics and Extremality in Geometry (Montréal, Canada)",
+      "url": "https://www.slmath.org/summer-schools",
+      "organizer": "SLMath",
+      "source_layer": "1",
+      "location": "Montréal, Canada",
+      "dates": {
+        "start": "2027-06-14",
+        "end": "2027-06-25",
+        "duration_days": 12
+      },
+      "deadline": "2027-02-01",
+      "deadline_status": "open",
+      "financial_access_status": "unresolved",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [],
+      "needs_review": [
+        "funding is not explicit and fee is uncertain"
+      ],
+      "confidence": 0.0,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 1.0,
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "conditional",
+        "support_scope": "Nomination by the Director of Graduate Studies is required. Limited support covers local expenses and partial travel. Each summer, full-level academic sponsors up to four, mid-level academic sponsors up to three, entry-level academic sponsors up to two, non-sponsoring U.S. institutions up to one. Additional nominees pay an attendance fee and travel costs.",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "conditional",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [
+        {
+          "benefit": "travel",
+          "status": "covered",
+          "evidence": "SLMath covers local expenses as well as partial travel expenses for accepted students.",
+          "source_url": "https://slmath-production-assets.sfo3.digitaloceanspaces.com/ckeditor_assets/attachments/3315/SLMath_Flyer_-_Summer_Graduate_Schools_2027_-_Nov_30_Update.pdf#page=1"
+        }
+      ],
+      "topic_evidence": {},
+      "evidence": {
+        "deadline": "Graduate students must be nominated by their Director of Graduate Studies during the enrollment period of December7, 2026 through February 1, 2027.",
+        "duration": "2027-06-14 – 2027-06-25",
+        "fee": "",
+        "funding": "SLMath covers local expenses as well as partial travel expenses for accepted students.",
+        "mode": "SLMath Summer Graduate Schools are residential programs, usually two weeks in length, for graduate students from SLMath Academic Sponsors and other U."
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
+      "title": "Geometric Topology of Complex Surfaces (SLMath)",
+      "url": "https://www.slmath.org/summer-schools",
+      "organizer": "SLMath",
+      "source_layer": "1",
+      "location": "SLMath",
+      "dates": {
+        "start": "2027-06-28",
+        "end": "2027-07-09",
+        "duration_days": 12
+      },
+      "deadline": "2027-02-01",
+      "deadline_status": "open",
+      "financial_access_status": "unresolved",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [],
+      "needs_review": [
+        "funding is not explicit and fee is uncertain"
+      ],
+      "confidence": 0.0,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 1.0,
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "conditional",
+        "support_scope": "Nomination by the Director of Graduate Studies is required. Limited support covers local expenses and partial travel. Each summer, full-level academic sponsors up to four, mid-level academic sponsors up to three, entry-level academic sponsors up to two, non-sponsoring U.S. institutions up to one. Additional nominees pay an attendance fee and travel costs.",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "conditional",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [
+        {
+          "benefit": "travel",
+          "status": "covered",
+          "evidence": "SLMath covers local expenses as well as partial travel expenses for accepted students.",
+          "source_url": "https://slmath-production-assets.sfo3.digitaloceanspaces.com/ckeditor_assets/attachments/3315/SLMath_Flyer_-_Summer_Graduate_Schools_2027_-_Nov_30_Update.pdf#page=1"
+        }
+      ],
+      "topic_evidence": {},
+      "evidence": {
+        "deadline": "Graduate students must be nominated by their Director of Graduate Studies during the enrollment period of December7, 2026 through February 1, 2027.",
+        "duration": "2027-06-28 – 2027-07-09",
+        "fee": "",
+        "funding": "SLMath covers local expenses as well as partial travel expenses for accepted students.",
+        "mode": "SLMath Summer Graduate Schools are residential programs, usually two weeks in length, for graduate students from SLMath Academic Sponsors and other U."
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
+      "title": "Classification of Fusion Categories (SLMath)",
+      "url": "https://www.slmath.org/summer-schools",
+      "organizer": "SLMath",
+      "source_layer": "1",
+      "location": "SLMath",
+      "dates": {
+        "start": "2027-07-12",
+        "end": "2027-07-23",
+        "duration_days": 12
+      },
+      "deadline": "2027-02-01",
+      "deadline_status": "open",
+      "financial_access_status": "unresolved",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [],
+      "needs_review": [
+        "funding is not explicit and fee is uncertain"
+      ],
+      "confidence": 0.0,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 1.0,
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "conditional",
+        "support_scope": "Nomination by the Director of Graduate Studies is required. Limited support covers local expenses and partial travel. Each summer, full-level academic sponsors up to four, mid-level academic sponsors up to three, entry-level academic sponsors up to two, non-sponsoring U.S. institutions up to one. Additional nominees pay an attendance fee and travel costs.",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "conditional",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [
+        {
+          "benefit": "travel",
+          "status": "covered",
+          "evidence": "SLMath covers local expenses as well as partial travel expenses for accepted students.",
+          "source_url": "https://slmath-production-assets.sfo3.digitaloceanspaces.com/ckeditor_assets/attachments/3315/SLMath_Flyer_-_Summer_Graduate_Schools_2027_-_Nov_30_Update.pdf#page=1"
+        }
+      ],
+      "topic_evidence": {},
+      "evidence": {
+        "deadline": "Graduate students must be nominated by their Director of Graduate Studies during the enrollment period of December7, 2026 through February 1, 2027.",
+        "duration": "2027-07-12 – 2027-07-23",
+        "fee": "",
+        "funding": "SLMath covers local expenses as well as partial travel expenses for accepted students.",
+        "mode": "SLMath Summer Graduate Schools are residential programs, usually two weeks in length, for graduate students from SLMath Academic Sponsors and other U."
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
+      "title": "Modular Representation Theory and the Classification of Blocks (SLMath)",
+      "url": "https://www.slmath.org/summer-schools",
+      "organizer": "SLMath",
+      "source_layer": "1",
+      "location": "SLMath",
+      "dates": {
+        "start": "2027-07-26",
+        "end": "2027-08-06",
+        "duration_days": 12
+      },
+      "deadline": "2027-02-01",
+      "deadline_status": "open",
+      "financial_access_status": "unresolved",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [],
+      "needs_review": [
+        "funding is not explicit and fee is uncertain"
+      ],
+      "confidence": 0.0,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 1.0,
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "conditional",
+        "support_scope": "Nomination by the Director of Graduate Studies is required. Limited support covers local expenses and partial travel. Each summer, full-level academic sponsors up to four, mid-level academic sponsors up to three, entry-level academic sponsors up to two, non-sponsoring U.S. institutions up to one. Additional nominees pay an attendance fee and travel costs.",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "conditional",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [
+        {
+          "benefit": "travel",
+          "status": "covered",
+          "evidence": "SLMath covers local expenses as well as partial travel expenses for accepted students.",
+          "source_url": "https://slmath-production-assets.sfo3.digitaloceanspaces.com/ckeditor_assets/attachments/3315/SLMath_Flyer_-_Summer_Graduate_Schools_2027_-_Nov_30_Update.pdf#page=1"
+        }
+      ],
+      "topic_evidence": {},
+      "evidence": {
+        "deadline": "Graduate students must be nominated by their Director of Graduate Studies during the enrollment period of December7, 2026 through February 1, 2027.",
+        "duration": "2027-07-26 – 2027-08-06",
+        "fee": "",
+        "funding": "SLMath covers local expenses as well as partial travel expenses for accepted students.",
+        "mode": "SLMath Summer Graduate Schools are residential programs, usually two weeks in length, for graduate students from SLMath Academic Sponsors and other U."
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
+      "title": "Resolutions of Singularities (Kashiwa, Chiba, Japan)",
+      "url": "https://www.slmath.org/summer-schools",
+      "organizer": "SLMath",
+      "source_layer": "1",
+      "location": "Kashiwa, Chiba, Japan",
+      "dates": {
+        "start": "2027-08-02",
+        "end": "2027-08-13",
+        "duration_days": 12
+      },
+      "deadline": "2027-02-01",
+      "deadline_status": "open",
+      "financial_access_status": "unresolved",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [],
+      "needs_review": [
+        "funding is not explicit and fee is uncertain"
+      ],
+      "confidence": 0.0,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 1.0,
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "conditional",
+        "support_scope": "Nomination by the Director of Graduate Studies is required. Limited support covers local expenses and partial travel. Each summer, full-level academic sponsors up to four, mid-level academic sponsors up to three, entry-level academic sponsors up to two, non-sponsoring U.S. institutions up to one. Additional nominees pay an attendance fee and travel costs.",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "conditional",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [
+        {
+          "benefit": "travel",
+          "status": "covered",
+          "evidence": "SLMath covers local expenses as well as partial travel expenses for accepted students.",
+          "source_url": "https://slmath-production-assets.sfo3.digitaloceanspaces.com/ckeditor_assets/attachments/3315/SLMath_Flyer_-_Summer_Graduate_Schools_2027_-_Nov_30_Update.pdf#page=1"
+        }
+      ],
+      "topic_evidence": {},
+      "evidence": {
+        "deadline": "Graduate students must be nominated by their Director of Graduate Studies during the enrollment period of December7, 2026 through February 1, 2027.",
+        "duration": "2027-08-02 – 2027-08-13",
+        "fee": "",
+        "funding": "SLMath covers local expenses as well as partial travel expenses for accepted students.",
+        "mode": "SLMath Summer Graduate Schools are residential programs, usually two weeks in length, for graduate students from SLMath Academic Sponsors and other U."
+      },
+      "ai_advisory": {
+        "available": false
       }
     },
     {
@@ -328,6 +1246,85 @@
       },
       "ai_advisory": {
         "available": false
+      }
+    },
+    {
+      "title": "Foundations of Machine Learning with Applications in Python",
+      "url": "https://businessdatascience.nl/foundations-of-machine-learning-with-applications-in-python",
+      "organizer": "Tinbergen Institute",
+      "source_layer": "2",
+      "location": "Housing Student Council",
+      "dates": {
+        "start": "2027-07-12",
+        "end": "2027-07-16",
+        "duration_days": 5
+      },
+      "deadline": "2027-06-28",
+      "deadline_status": "open",
+      "financial_access_status": "unresolved",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [
+        "machine learning",
+        "deep learning",
+        "data science",
+        "mathematics",
+        "statistics",
+        "probability",
+        "economics",
+        "literature"
+      ],
+      "needs_review": [
+        "funding is not explicit and fee is uncertain"
+      ],
+      "confidence": 0.75,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.75,
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {
+        "machine learning": "Summer School 2027 Foundations of Machine Learning with Applications in Python Home | Events | Summer School | Foundations of Machine Learning with Ap",
+        "deep learning": "lendar Events Archive Tinbergen Institute Lectures Summer School Deep Learning Meet the Lecturer Tuition Fees and Payment Economics of Blockchain and Digital Currencies Meet the",
+        "data science": "is an Assistant Professor at the Department of Econometrics and Data Science at the School of Business and Economics, Vrije Universiteit Amsterdam. Janneke van Brummelen is an",
+        "mathematics": "ced by some participants as challenging in terms of the relevant mathematics, statistics, and programming skills. Therefore, if you wonder if the course is suitable for you, th",
+        "statistics": "articipants as challenging in terms of the relevant mathematics, statistics, and programming skills. Therefore, if you wonder if the course is suitable for you, the teachers e",
+        "probability": "Jupyter Notebooks, and intermediate knowledge of matrix algebra, probability theory, and statistics. Item Information Academic Director Ronald de Vlaming Degree program Certifi",
+        "economics": "School Deep Learning Meet the Lecturer Tuition Fees and Payment Economics of Blockchain and Digital Currencies Meet the Lecturer Tuition Fees and Payment Foundations of Mach",
+        "literature": ". Unsupervised Learning Day 5. Deep Learning and Neural Networks Literature We recommend the following books for background reading during the course: Hastie, Tibshirani, and"
+      },
+      "evidence": {
+        "deadline": "Application deadline June 28, 2027",
+        "duration": "July 12–16, 2027",
+        "fee": "",
+        "funding": "",
+        "mode": "Venue Tinbergen Institute Amsterdam, Roeterseiland Camp"
+      },
+      "ai_advisory": {
+        "available": true,
+        "validated_confidence": "low",
+        "validation_warnings": [
+          "fee_value_not_in_evidence"
+        ],
+        "chinese_summary": "Tinbergen Institute 在阿姆斯特丹举办的 2027 年机器学习基础及 Python 应用暑期学校，申请截止日期为 2027 年 6 月 28 日；参加至少 80% 课程者可获相当于 3 ECTS 的参与证书。",
+        "extracted_deadline": "2027-06-28",
+        "extracted_fee": "Tuition fees and payment information are referenced, but no fee amount or tier is stated in the evidence.",
+        "extracted_funding": "",
+        "evidence_fields": {
+          "deadline": "Mode Short-term Language English Venue Tinbergen Institute Amsterdam, Roeterseiland Campus, Building E, Roetersstraat 11, 1018 WB Amsterdam, The Netherlands Capacity 30 participants Fees Tuition Fees and Payment Application deadline June 28, 2027 Apply here Application Form Summer School Contact Summer School Contact Summerschool Summer School Team summerschool@tinbergen.nl Business Data Science The research master program in Business Data",
+          "fee": "Mode Short-term Language English Venue Tinbergen Institute Amsterdam, Roeterseiland Campus, Building E, Roetersstraat 11, 1018 WB Amsterdam, The Netherlands Capacity 30 participants Fees Tuition Fees and Payment Application deadline June 28, 2027 Apply here Application Form Summer School Contact Summer School Contact Summerschool Summer School Team summerschool@tinbergen.nl Business Data Science The research master program in Business Data",
+          "funding": ""
+        }
       }
     },
     {
@@ -494,7 +1491,7 @@
       "benefit_facts": [],
       "topic_evidence": {},
       "evidence": {
-        "deadline": "Apply by 15 February 2027 (other dates listed: 2026-11-01)",
+        "deadline": "Apply by 15 February 2027",
         "duration": "24 – 28 May 2027",
         "fee": "",
         "funding": "",
@@ -515,7 +1512,7 @@
         "end": "2027-05-13",
         "duration_days": 5
       },
-      "deadline": "2027-01-31",
+      "deadline": "2027-02-20",
       "deadline_status": "open",
       "financial_access_status": "unresolved",
       "fee": "",
@@ -542,7 +1539,7 @@
       "benefit_facts": [],
       "topic_evidence": {},
       "evidence": {
-        "deadline": "Deadlines FEBS Registration Grants 31 January 2027 (other dates listed: 2027-02-20)",
+        "deadline": "submission deadline 20 February 2027",
         "duration": "May 9–13, 2027",
         "fee": "",
         "funding": "",
@@ -600,7 +1597,7 @@
         "duration": "5 April 2027 – 9 April 2027",
         "fee": "",
         "funding": "Personal Information - Oxford Spring School in Advanced Research Methods 2027 Skip to main content Oxford Spring School in Advanced Research Methods 2027 5 April 2027 – 9 April 2027 Manor Road Building Manor Road Oxford, OX1 3UQ Note that for Spring School 2027, bursaries are not available except for DPIR DPhil students , who have a separate bursary scheme and application process.",
-        "mode": "In-person course Online course * Have you attended the Oxfo | in person at the University of Oxford or participate live o"
+        "mode": "in person at the University of Oxford or participate live o"
       },
       "ai_advisory": {
         "available": true,
@@ -722,7 +1719,7 @@
       "evidence": {
         "deadline": "",
         "duration": "ELLIS events listing: 2027-03-01 to 2027-03-05",
-        "fee": "Double-room occupancy : EUR 875 Single-room occupancy : EUR 1125 No accommodations : EUR 475 The pro",
+        "fee": "",
         "funding": "Partial tuition scholarships may be available for participants with financial need; instructions will be provided to students after they are accepted into the program.",
         "mode": "ELLIS listing location: Friedrich-Schiller-University, Jena"
       },
@@ -1719,60 +2716,6 @@
       }
     },
     {
-      "title": "2027 PIMS-CRM Summer School in Probability (Montréal, Canada)",
-      "url": "https://www.slmath.org/summer-schools",
-      "organizer": "SLMath Summer Graduate Schools",
-      "source_layer": "1",
-      "location": "North America",
-      "dates": {
-        "start": "2027-07-12",
-        "end": "2027-08-06",
-        "duration_days": 26
-      },
-      "deadline": null,
-      "deadline_status": "uncertain",
-      "financial_access_status": "unresolved",
-      "fee": "",
-      "fee_eur": null,
-      "topics": [
-        "probability"
-      ],
-      "needs_review": [
-        "application deadline is uncertain",
-        "in-person status is uncertain",
-        "funding is not explicit and fee is uncertain"
-      ],
-      "confidence": 0.25,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.25,
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "unknown",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "benefit_facts": [],
-      "topic_evidence": {
-        "probability": "2027 PIMS-CRM Summer School in Probability (Montréal, Canada) 2027 PIMS-CRM Summer School in Probability (Montréal, Canada)"
-      },
-      "evidence": {
-        "deadline": "",
-        "duration": "12 July 2027 to 06 August 2027",
-        "fee": "",
-        "funding": "",
-        "mode": ""
-      },
-      "ai_advisory": {
-        "available": false
-      }
-    },
-    {
       "title": "Eastern European Machine Learning Summer School",
       "url": "https://www.eeml.eu/",
       "organizer": "EEML",
@@ -1918,15 +2861,15 @@
       }
     },
     {
-      "title": "SLMath-NITMB School on Mathematics of Ecological Systems (Chicago, IL)",
-      "url": "https://www.slmath.org/summer-schools",
-      "organizer": "SLMath Summer Graduate Schools",
-      "source_layer": "1",
-      "location": "North America",
+      "title": "Locandina ingrandita",
+      "url": "https://www.cism.it/it/event/ductile-failure-bridging-physics-micromechanics-and-practical-applications-8459",
+      "organizer": "cism",
+      "source_layer": "2",
+      "location": "Europe",
       "dates": {
-        "start": "2027-06-21",
-        "end": "2027-07-02",
-        "duration_days": 12
+        "start": "2027-05-17",
+        "end": "2027-05-21",
+        "duration_days": 5
       },
       "deadline": null,
       "deadline_status": "uncertain",
@@ -1934,7 +2877,10 @@
       "fee": "",
       "fee_eur": null,
       "topics": [
-        "mathematics"
+        "physics",
+        "engineering",
+        "mechanics",
+        "economics"
       ],
       "needs_review": [
         "application deadline is uncertain",
@@ -1958,11 +2904,14 @@
       },
       "benefit_facts": [],
       "topic_evidence": {
-        "mathematics": "SLMath-NITMB School on Mathematics of Ecological Systems (Chicago, IL) SLMath-NITMB School on Mathematics of Ecological Systems (Chica"
+        "physics": "Ductile Failure: Bridging Physics, Micromechanics, and Practical Applications | cism Locandina ingrandita Ductile Failure: Bridging P",
+        "engineering": "necting theoretical developments, experimental observations, and engineering applications. Recent advances in experimental characterization, computational methods, and high-per",
+        "mechanics": "ntroduced, including uncoupled fracture models, continuum damage mechanics, and porous plasticity together with micromechanical approaches such as unit-cell simulations and h",
+        "economics": "Technology, Trondheim, Norvegia Cihan Tekoğlu TOBB University of Economics and Technology, Söğütözü, Ankara, Turchia Public documents C2704_Flyer.pdf CoDICE CORSO/EVENTO C270"
       },
       "evidence": {
         "deadline": "",
-        "duration": "21 June 2027 to 02 July 2027",
+        "duration": "17/05/2027 — 21/05/2027",
         "fee": "",
         "funding": "",
         "mode": ""
@@ -1972,15 +2921,15 @@
       }
     },
     {
-      "title": "Surrogate Modeling and Design Optimization (UC Berkeley)",
-      "url": "https://www.slmath.org/summer-schools",
-      "organizer": "SLMath Summer Graduate Schools",
-      "source_layer": "1",
-      "location": "North America",
+      "title": "Locandina ingrandita",
+      "url": "https://www.cism.it/it/event/experimental-vibration-testing-for-nonlinear-system-identification-8446",
+      "organizer": "cism",
+      "source_layer": "2",
+      "location": "Europe",
       "dates": {
-        "start": "2027-07-12",
-        "end": "2027-07-23",
-        "duration_days": 12
+        "start": "2027-04-26",
+        "end": "2027-04-30",
+        "duration_days": 5
       },
       "deadline": null,
       "deadline_status": "uncertain",
@@ -1988,7 +2937,76 @@
       "fee": "",
       "fee_eur": null,
       "topics": [
+        "AI",
+        "computer vision",
+        "physics",
+        "dynamical systems",
+        "engineering"
+      ],
+      "needs_review": [
+        "application deadline is uncertain",
+        "in-person status is uncertain",
+        "funding is not explicit and fee is uncertain"
+      ],
+      "confidence": 0.25,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.25,
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {
+        "AI": "for tracking solution branches, as well as data assimilation and AI-based methods such as physics-informed neural networks. The first topic of the course addresses the",
+        "computer vision": "ndamentals of Operational Modal Analysis, signal processing, and Computer Vision applied to structural vibrations. The lectures will further explore structural response under seism",
+        "physics": "nches, as well as data assimilation and AI-based methods such as physics-informed neural networks. The first topic of the course addresses the vibrational response of struc",
+        "dynamical systems": "res. The third part addresses experimental methods for nonlinear dynamical systems. It explores vibration testing for systems exhibiting strong nonlinearities, with particular emphas",
+        "engineering": "al systems. Although mechanical vibrations are a common topic in engineering curricula, they are usually presented from theoretical and numerical perspectives, while experiment"
+      },
+      "evidence": {
+        "deadline": "",
+        "duration": "26/04/2027 — 30/04/2027",
+        "fee": "",
+        "funding": "",
+        "mode": ""
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
+      "title": "Locandina ingrandita",
+      "url": "https://www.cism.it/it/event/data-driven-modelling-for-fluid-dynamics-8462",
+      "organizer": "cism",
+      "source_layer": "2",
+      "location": "Europe",
+      "dates": {
+        "start": "2027-05-10",
+        "end": "2027-05-14",
+        "duration_days": 5
+      },
+      "deadline": null,
+      "deadline_status": "uncertain",
+      "financial_access_status": "unresolved",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [
+        "uncertainty quantification",
+        "physics",
+        "mathematics",
+        "applied mathematics",
         "optimization",
+        "engineering",
+        "mechanics",
+        "fluid dynamics",
         "design"
       ],
       "needs_review": [
@@ -2013,12 +3031,19 @@
       },
       "benefit_facts": [],
       "topic_evidence": {
-        "optimization": "Surrogate Modeling and Design Optimization (UC Berkeley) Surrogate Modeling and Design Optimization (UC Berkeley)",
-        "design": "Surrogate Modeling and Design Optimization (UC Berkeley) Surrogate Modeling and Design Optimization (UC Berkeley)"
+        "uncertainty quantification": "ngaged in digital twins, real-time simulation, optimization, and uncertainty quantification who need trustworthy, scalable, physically consistent data-driven tools. Participants will also hav",
+        "physics": "izable, and uncertainty-aware. This course offers an integrated, physics-aware framework bridging classical CFD and turbulence modelling with data-driven methods, reduced-o",
+        "mathematics": "e: graduate students, PhD candidates, and researchers in applied mathematics, fluid mechanics, computational physics, and mechanical/aerospace engineering working on RANS/LES/D",
+        "applied mathematics": "audience: graduate students, PhD candidates, and researchers in applied mathematics, fluid mechanics, computational physics, and mechanical/aerospace engineering working on RANS/LES/D",
+        "optimization": "d and data-driven ROMs for many-query CFD applications — design, optimization, control, digital twins — including POD-Galerkin, stability and pressure treatment, hyper-reduction",
+        "engineering": "fluid mechanics, computational physics, and mechanical/aerospace engineering working on RANS/LES/DNS, turbulence closures, projection-based and data-driven ROMs, modal decompos",
+        "mechanics": "s, PhD candidates, and researchers in applied mathematics, fluid mechanics, computational physics, and mechanical/aerospace engineering working on RANS/LES/DNS, turbulence cl",
+        "fluid dynamics": "Data-Driven Modelling for Fluid Dynamics | cism Locandina ingrandita Data-Driven Modelling for Fluid Dynamics 12th CISM-ECCOMAS Advanced Cou",
+        "design": "ion-based and data-driven ROMs for many-query CFD applications — design, optimization, control, digital twins — including POD-Galerkin, stability and pressure treatment, h"
       },
       "evidence": {
         "deadline": "",
-        "duration": "12 July 2027 to 23 July 2027",
+        "duration": "10/05/2027 — 14/05/2027",
         "fee": "",
         "funding": "",
         "mode": ""
@@ -2266,124 +3291,52 @@
       }
     },
     {
-      "title": "[Summer school] Global law and governance of international sports",
-      "url": "https://www.asser.nl/training-programmes/summer-school-global-law-and-governance-of-international-sports/",
-      "organizer": "",
-      "source_layer": "discovery",
-      "location": "Asser Institute",
+      "title": "Monitoring, management and combating antimicrobial resistance",
+      "url": "https://antimicrobialresistance2027.febsevents.org/",
+      "organizer": "FEBS Advanced Courses",
+      "source_layer": "1",
+      "location": "Travel Grants",
       "dates": {
-        "start": null,
-        "end": null,
-        "duration_days": null
+        "start": "2027-05-31",
+        "end": "2027-06-04",
+        "duration_days": 5
       },
       "deadline": null,
       "deadline_status": "uncertain",
-      "financial_access_status": "self-funded",
-      "fee": "€1395 Venue: Asser Institute This summer, we build on our 30 years of expertise in the field of inte",
-      "fee_eur": 1395.0,
-      "topics": [
-        "law",
-        "history"
-      ],
+      "financial_access_status": "unresolved",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [],
       "needs_review": [
         "application deadline is uncertain",
-        "duration is uncertain",
-        "fee exceeds EUR 400 without explicit funding"
+        "funding is not explicit and fee is uncertain"
       ],
       "confidence": 0.5,
       "confidence_kind": "heuristic_not_calibrated_probability",
       "field_completeness": 0.5,
       "financial_terms": {
-        "participation_fee": "€1395 Venue: Asser Institute This summer, we build on our 30 years of expertise in the field of inte",
-        "fee_eur": 1395.0,
-        "fee_status": "stated",
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
         "support_status": "unknown",
         "support_scope": "",
         "accommodation": "unknown",
         "meals": "unknown",
         "travel_support": "unknown",
-        "cost_status": "paid",
-        "fee_options": []
-      },
-      "benefit_facts": [],
-      "topic_evidence": {
-        "law": "[Summer school] Global law and governance of international sports Mon 6 Jul 09:00 - Fri 10 Jul 2026, 18:00 Register Fee: €1395",
-        "history": "xperience of CAS processes. Day 3: The World Anti-Doping Regime: History, institutions and norms History of the anti-doping fight in international sport. Key principles, ru"
-      },
-      "evidence": {
-        "deadline": "",
-        "duration": "",
-        "fee": "€1395 Venue: Asser Institute This summer, we build on our 30 years of expertise in the field of inte",
-        "funding": "",
-        "mode": "Venue: Asser Institute This summer, we build on our 30"
-      },
-      "ai_advisory": {
-        "available": false
-      }
-    },
-    {
-      "title": "2027 Cost and Aid",
-      "url": "https://summer.harvard.edu/high-school-programs/secondary-school-program/cost-and-financial-aid/",
-      "organizer": "",
-      "source_layer": "discovery",
-      "location": "",
-      "dates": {
-        "start": null,
-        "end": null,
-        "duration_days": null
-      },
-      "deadline": null,
-      "deadline_status": "uncertain",
-      "financial_access_status": "funded",
-      "fee": "and Aid The total cost of the Secondary School Program for Summer 2027 depends on the number of cour",
-      "fee_eur": 5937.5,
-      "topics": [],
-      "needs_review": [
-        "application deadline is uncertain",
-        "duration is uncertain"
-      ],
-      "confidence": 0.5,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.5,
-      "financial_terms": {
-        "participation_fee": "and Aid The total cost of the Secondary School Program for Summer 2027 depends on the number of cour",
-        "fee_eur": 5937.5,
-        "fee_status": "stated",
-        "support_status": "offered",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "paid",
+        "cost_status": "unknown",
         "fee_options": []
       },
       "benefit_facts": [],
       "topic_evidence": {},
       "evidence": {
         "deadline": "",
-        "duration": "",
-        "fee": "and Aid The total cost of the Secondary School Program for Summer 2027 depends on the number of cour",
-        "funding": "Financial Aid Scholarships are available to Secondary School Program students with excellent academic records who demonstrate financial need.",
-        "mode": "in-person and online activities such as college admissions"
+        "duration": "31 May – 4 June 2027",
+        "fee": "",
+        "funding": "",
+        "mode": "Venue/Accommodation Travel Location Travel Grants Spons"
       },
       "ai_advisory": {
-        "available": true,
-        "validated_confidence": "low",
-        "validation_warnings": [
-          "missing_evidence_id:title",
-          "fee_value_not_in_evidence",
-          "The evidence does not state the total program fee, application deadline, registration status, location, mode, or dates.",
-          "E13 is truncated after 'you must be a U.S.', so the full financial-aid eligibility condition is unknown."
-        ],
-        "chinese_summary": "该页面介绍哈佛暑期学校中学项目的费用与资助信息：不提供学生申请费减免，但通过哈佛暑期学校附属组织申请的学生可向该组织询问；提供基于需求的奖学金，但通常只覆盖部分项目费用，家庭仍需承担剩余费用及书籍、用品和前往哈佛校园的交通等开支。资助申请位于项目申请门户内，须在提交项目申请前完成，并需提供学生及家长2025年1040税表和W-2表等信息。页面未给出具体项目费用、申请截止日期或付款截止日期。",
-        "extracted_deadline": "",
-        "extracted_fee": "The total program cost is not stated in the evidence. Financial aid awards typically cover only a portion of the program cost; families should expect to contribute the remaining portion plus other expenses such as books, school supplies, and travel to the Harvard campus. Harvard Summer School does not offer application fee waivers for students, though students applying with an organization affiliated with Harvard Summer School may inquire about an application fee waiver.",
-        "extracted_funding": "Need-based financial aid is available to eligible students, but awards typically cover only a portion of the program cost. The financial aid application is located within the program application portal and must be completed before submitting the program application; there is no separate financial aid application. Applicants are asked for information from the student and parent 2025 1040 tax returns and 2025 W-2 forms, plus the value of student and parent assets. Harvard Summer School does not ma",
-        "evidence_fields": {
-          "deadline": "",
-          "fee": "However, if you are a student applying to Harvard Summer School with an organization that is affiliated with Harvard Summer School, you may want to inquire with your organization to see if there is an application fee waiver available. | View More Harvard Summer School does not offer application fee waivers for students. | While we do offer financial aid to eligible students, awards typically cover only a portion of the program cost. | Families should expect to contribute to the remaining portion",
-          "funding": "We do not maintain a list of outside funding sources. | View More When completing the financial aid application, students will be asked for information from the student and parent 2025 1040 tax return and 2025 W-2 forms in addition to the value of student and parent assets. | While we do offer financial aid to eligible students, awards typically cover only a portion of the program cost. | View More The financial aid application for our need-based scholarship is located within the program applica"
-        }
+        "available": false
       }
     },
     {
@@ -2448,406 +3401,6 @@
       }
     },
     {
-      "title": "Ricci Flow and Ricci Solitons (SLMath)",
-      "url": "https://www.slmath.org/summer-schools",
-      "organizer": "SLMath Summer Graduate Schools",
-      "source_layer": "1",
-      "location": "North America",
-      "dates": {
-        "start": "2027-06-14",
-        "end": "2027-06-25",
-        "duration_days": 12
-      },
-      "deadline": null,
-      "deadline_status": "uncertain",
-      "financial_access_status": "unresolved",
-      "fee": "",
-      "fee_eur": null,
-      "topics": [],
-      "needs_review": [
-        "application deadline is uncertain",
-        "in-person status is uncertain",
-        "funding is not explicit and fee is uncertain"
-      ],
-      "confidence": 0.25,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.25,
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "unknown",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "benefit_facts": [],
-      "topic_evidence": {},
-      "evidence": {
-        "deadline": "",
-        "duration": "14 June 2027 to 25 June 2027",
-        "fee": "",
-        "funding": "",
-        "mode": ""
-      },
-      "ai_advisory": {
-        "available": false
-      }
-    },
-    {
-      "title": "Séminaire de Mathématiques Supérieures 2027: Growth, Asymptotics and Extremality in Geometry (Montréal, Canada)",
-      "url": "https://www.slmath.org/summer-schools",
-      "organizer": "SLMath Summer Graduate Schools",
-      "source_layer": "1",
-      "location": "North America",
-      "dates": {
-        "start": "2027-06-14",
-        "end": "2027-06-25",
-        "duration_days": 12
-      },
-      "deadline": null,
-      "deadline_status": "uncertain",
-      "financial_access_status": "unresolved",
-      "fee": "",
-      "fee_eur": null,
-      "topics": [],
-      "needs_review": [
-        "application deadline is uncertain",
-        "in-person status is uncertain",
-        "funding is not explicit and fee is uncertain"
-      ],
-      "confidence": 0.25,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.25,
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "unknown",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "benefit_facts": [],
-      "topic_evidence": {},
-      "evidence": {
-        "deadline": "",
-        "duration": "14 June 2027 to 25 June 2027",
-        "fee": "",
-        "funding": "",
-        "mode": ""
-      },
-      "ai_advisory": {
-        "available": false
-      }
-    },
-    {
-      "title": "Min-Max Methods in Geometry (UC Berkeley)",
-      "url": "https://www.slmath.org/summer-schools",
-      "organizer": "SLMath Summer Graduate Schools",
-      "source_layer": "1",
-      "location": "North America",
-      "dates": {
-        "start": "2027-06-21",
-        "end": "2027-07-02",
-        "duration_days": 12
-      },
-      "deadline": null,
-      "deadline_status": "uncertain",
-      "financial_access_status": "unresolved",
-      "fee": "",
-      "fee_eur": null,
-      "topics": [],
-      "needs_review": [
-        "application deadline is uncertain",
-        "in-person status is uncertain",
-        "funding is not explicit and fee is uncertain"
-      ],
-      "confidence": 0.25,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.25,
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "unknown",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "benefit_facts": [],
-      "topic_evidence": {},
-      "evidence": {
-        "deadline": "",
-        "duration": "21 June 2027 to 02 July 2027",
-        "fee": "",
-        "funding": "",
-        "mode": ""
-      },
-      "ai_advisory": {
-        "available": false
-      }
-    },
-    {
-      "title": "Geometric Topology of Complex Surfaces (SLMath)",
-      "url": "https://www.slmath.org/summer-schools",
-      "organizer": "SLMath Summer Graduate Schools",
-      "source_layer": "1",
-      "location": "North America",
-      "dates": {
-        "start": "2027-06-28",
-        "end": "2027-07-09",
-        "duration_days": 12
-      },
-      "deadline": null,
-      "deadline_status": "uncertain",
-      "financial_access_status": "unresolved",
-      "fee": "",
-      "fee_eur": null,
-      "topics": [],
-      "needs_review": [
-        "application deadline is uncertain",
-        "in-person status is uncertain",
-        "funding is not explicit and fee is uncertain"
-      ],
-      "confidence": 0.25,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.25,
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "unknown",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "benefit_facts": [],
-      "topic_evidence": {},
-      "evidence": {
-        "deadline": "",
-        "duration": "28 June 2027 to 09 July 2027",
-        "fee": "",
-        "funding": "",
-        "mode": ""
-      },
-      "ai_advisory": {
-        "available": false
-      }
-    },
-    {
-      "title": "Classification of Fusion Categories (SLMath)",
-      "url": "https://www.slmath.org/summer-schools",
-      "organizer": "SLMath Summer Graduate Schools",
-      "source_layer": "1",
-      "location": "North America",
-      "dates": {
-        "start": "2027-07-12",
-        "end": "2027-07-23",
-        "duration_days": 12
-      },
-      "deadline": null,
-      "deadline_status": "uncertain",
-      "financial_access_status": "unresolved",
-      "fee": "",
-      "fee_eur": null,
-      "topics": [],
-      "needs_review": [
-        "application deadline is uncertain",
-        "in-person status is uncertain",
-        "funding is not explicit and fee is uncertain"
-      ],
-      "confidence": 0.25,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.25,
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "unknown",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "benefit_facts": [],
-      "topic_evidence": {},
-      "evidence": {
-        "deadline": "",
-        "duration": "12 July 2027 to 23 July 2027",
-        "fee": "",
-        "funding": "",
-        "mode": ""
-      },
-      "ai_advisory": {
-        "available": false
-      }
-    },
-    {
-      "title": "Modular Representation Theory and the Classification of Blocks (SLMath)",
-      "url": "https://www.slmath.org/summer-schools",
-      "organizer": "SLMath Summer Graduate Schools",
-      "source_layer": "1",
-      "location": "North America",
-      "dates": {
-        "start": "2027-07-26",
-        "end": "2027-08-06",
-        "duration_days": 12
-      },
-      "deadline": null,
-      "deadline_status": "uncertain",
-      "financial_access_status": "unresolved",
-      "fee": "",
-      "fee_eur": null,
-      "topics": [],
-      "needs_review": [
-        "application deadline is uncertain",
-        "in-person status is uncertain",
-        "funding is not explicit and fee is uncertain"
-      ],
-      "confidence": 0.25,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.25,
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "unknown",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "benefit_facts": [],
-      "topic_evidence": {},
-      "evidence": {
-        "deadline": "",
-        "duration": "26 July 2027 to 06 August 2027",
-        "fee": "",
-        "funding": "",
-        "mode": ""
-      },
-      "ai_advisory": {
-        "available": false
-      }
-    },
-    {
-      "title": "Resolutions of Singularities (Kashiwa, Chiba, Japan)",
-      "url": "https://www.slmath.org/summer-schools",
-      "organizer": "SLMath Summer Graduate Schools",
-      "source_layer": "1",
-      "location": "North America",
-      "dates": {
-        "start": "2027-08-02",
-        "end": "2027-08-13",
-        "duration_days": 12
-      },
-      "deadline": null,
-      "deadline_status": "uncertain",
-      "financial_access_status": "unresolved",
-      "fee": "",
-      "fee_eur": null,
-      "topics": [],
-      "needs_review": [
-        "application deadline is uncertain",
-        "in-person status is uncertain",
-        "funding is not explicit and fee is uncertain"
-      ],
-      "confidence": 0.25,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.25,
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "unknown",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "benefit_facts": [],
-      "topic_evidence": {},
-      "evidence": {
-        "deadline": "",
-        "duration": "02 August 2027 to 13 August 2027",
-        "fee": "",
-        "funding": "",
-        "mode": ""
-      },
-      "ai_advisory": {
-        "available": false
-      }
-    },
-    {
-      "title": "Tensors and Their Applications: Foundations and Recent Advances (Columbia University)",
-      "url": "https://www.slmath.org/summer-schools",
-      "organizer": "SLMath Summer Graduate Schools",
-      "source_layer": "1",
-      "location": "North America",
-      "dates": {
-        "start": "2027-06-01",
-        "end": "2027-06-11",
-        "duration_days": 11
-      },
-      "deadline": null,
-      "deadline_status": "uncertain",
-      "financial_access_status": "unresolved",
-      "fee": "",
-      "fee_eur": null,
-      "topics": [],
-      "needs_review": [
-        "application deadline is uncertain",
-        "in-person status is uncertain",
-        "funding is not explicit and fee is uncertain"
-      ],
-      "confidence": 0.25,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.25,
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "unknown",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "benefit_facts": [],
-      "topic_evidence": {},
-      "evidence": {
-        "deadline": "",
-        "duration": "01 June 2027 to 11 June 2027",
-        "fee": "",
-        "funding": "",
-        "mode": ""
-      },
-      "ai_advisory": {
-        "available": false
-      }
-    },
-    {
       "title": "Summer Research Programme",
       "url": "https://www.cruk.cam.ac.uk/students/undergraduate-summer-research-programme/",
       "organizer": "",
@@ -2895,70 +3448,6 @@
       },
       "ai_advisory": {
         "available": false
-      }
-    },
-    {
-      "title": "ESERA 2027 Summer School",
-      "url": "https://www.esera.org/2027-esera-doctoral-summer-school-applications-open/",
-      "organizer": "",
-      "source_layer": "discovery",
-      "location": "",
-      "dates": {
-        "start": "2027-06-21",
-        "end": "2027-06-25",
-        "duration_days": 5
-      },
-      "deadline": null,
-      "deadline_status": "uncertain",
-      "financial_access_status": "unresolved",
-      "fee": "",
-      "fee_eur": null,
-      "topics": [],
-      "needs_review": [
-        "application deadline is uncertain",
-        "in-person status is uncertain",
-        "funding is not explicit and fee is uncertain"
-      ],
-      "confidence": 0.25,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.25,
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "unknown",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "benefit_facts": [],
-      "topic_evidence": {},
-      "evidence": {
-        "deadline": "",
-        "duration": "21-25 June 2027",
-        "fee": "",
-        "funding": "",
-        "mode": ""
-      },
-      "ai_advisory": {
-        "available": true,
-        "validated_confidence": "low",
-        "validation_warnings": [
-          "location_context_weak",
-          "application_deadline_value_not_in_evidence"
-        ],
-        "chinese_summary": "ESERA 2027博士生暑期学校将于2027年6月21日至25日在英国南安普顿大学举行，博士生和导师可申请参加，申请截止时间为2027年1月8日17:00 CET。",
-        "extracted_deadline": "2027-01-08",
-        "extracted_fee": "",
-        "extracted_funding": "",
-        "evidence_fields": {
-          "deadline": "Further information and details about the application process, including links to the application forms for doctoral researchers and mentors can be found on the ESERA 2027 Doctoral Summer School website: https://generic.wordpress.soton.ac.uk/esera-doctoral-school-2027/ The application deadline for doctoral researchers and mentors is Friday 8th January 2027, 5pm CET.",
-          "fee": "",
-          "funding": ""
-        }
       }
     }
   ]
