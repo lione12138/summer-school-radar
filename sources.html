@@ -90,11 +90,11 @@
         
         <div class="coverage-bar" aria-hidden="true">
           
-          <span class="coverage-records" style="flex-grow: 97"></span>
+          <span class="coverage-records" style="flex-grow: 86"></span>
           
-          <span class="coverage-empty" style="flex-grow: 74"></span>
+          <span class="coverage-empty" style="flex-grow: 71"></span>
           
-          <span class="coverage-failed" style="flex-grow: 22"></span>
+          <span class="coverage-failed" style="flex-grow: 36"></span>
           
         </div>
         <dl class="source-key">
@@ -102,19 +102,19 @@
           <div>
             <dt><span class="coverage-records" aria-hidden="true"></span><span class="lang-en" lang="en">With candidates</span><span class="lang-zh" lang="zh">已提取候选</span>
 </dt>
-            <dd>97</dd>
+            <dd>86</dd>
           </div>
           
           <div>
             <dt><span class="coverage-empty" aria-hidden="true"></span><span class="lang-en" lang="en">No candidates</span><span class="lang-zh" lang="zh">未提取到候选</span>
 </dt>
-            <dd>74</dd>
+            <dd>71</dd>
           </div>
           
           <div>
             <dt><span class="coverage-failed" aria-hidden="true"></span><span class="lang-en" lang="en">Fetch failed</span><span class="lang-zh" lang="zh">抓取失败</span>
 </dt>
-            <dd>22</dd>
+            <dd>36</dd>
           </div>
           
           <div>
@@ -155,21 +155,21 @@
           
           <option value="" data-label-en="All sources (200)" data-label-zh="全部来源（200）">All sources (200)</option>
           
-          <option value="healthy" data-label-en="Fetch succeeded (171)" data-label-zh="抓取成功（171）">Fetch succeeded (171)</option>
+          <option value="healthy" data-label-en="Fetch succeeded (157)" data-label-zh="抓取成功（157）">Fetch succeeded (157)</option>
           
-          <option value="records" data-label-en="With candidates (97)" data-label-zh="已提取候选（97）">With candidates (97)</option>
+          <option value="records" data-label-en="With candidates (86)" data-label-zh="已提取候选（86）">With candidates (86)</option>
           
-          <option value="empty" data-label-en="No candidates (74)" data-label-zh="未提取到候选（74）">No candidates (74)</option>
+          <option value="empty" data-label-en="No candidates (71)" data-label-zh="未提取到候选（71）">No candidates (71)</option>
           
-          <option value="failed" data-label-en="Fetch failed (22)" data-label-zh="抓取失败（22）">Fetch failed (22)</option>
+          <option value="failed" data-label-en="Fetch failed (36)" data-label-zh="抓取失败（36）">Fetch failed (36)</option>
           
           <option value="unknown" data-label-en="Not measured (0)" data-label-zh="尚未测量（0）">Not measured (0)</option>
           
-          <option value="repeated-empty" data-label-en="No candidates for 3+ scans (74)" data-label-zh="连续至少 3 次无候选（74）">No candidates for 3+ scans (74)</option>
+          <option value="repeated-empty" data-label-en="No candidates for 3+ scans (71)" data-label-zh="连续至少 3 次无候选（71）">No candidates for 3+ scans (71)</option>
           
           <option value="persistent" data-label-en="Failed 5+ consecutive scans (16)" data-label-zh="连续至少 5 次抓取失败（16）">Failed 5+ consecutive scans (16)</option>
           
-          <option value="attention" data-label-en="Needs attention (22)" data-label-zh="异常或尚未确认（22）">Needs attention (22)</option>
+          <option value="attention" data-label-en="Needs attention (36)" data-label-zh="异常或尚未确认（36）">Needs attention (36)</option>
           
           <option value="disabled" data-label-en="Disabled (7)" data-label-zh="已停用（7）">Disabled (7)</option>
           
@@ -191,20 +191,20 @@
             <th scope="col" data-i18n="sources.details">Coverage details</th>
           </tr>
         </thead>
-        <tbody><tr class="source-row" data-source-state="healthy" data-outcome="records">
+        <tbody><tr class="source-row" data-source-state="attention" data-outcome="failed">
   <th scope="row" class="source-name" translate="no"><a href="https://www.ggi.infn.it/single-school.php?id=571" target="_blank" rel="noopener">GGI Theory Meets Experiment</a></th>
   <td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled"><span class="lang-en" lang="en">enabled</span><span class="lang-zh" lang="zh">已启用</span>
 </span></td>
-  <td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span><span class="lang-en" lang="en">Fetch succeeded</span><span class="lang-zh" lang="zh">抓取成功</span>
+  <td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span><span class="lang-en" lang="en">Degraded</span><span class="lang-zh" lang="zh">降级</span>
 </td>
   <td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span>2026-12-24</td>
   <td class="source-extracted">
     <span class="mobile-label"><span class="lang-en" lang="en">Candidates</span><span class="lang-zh" lang="zh">候选数</span></span>
-    1
+    <span aria-hidden="true">—</span><span class="sr-only"><span class="lang-en" lang="en">Not measured</span><span class="lang-zh" lang="zh">尚未测量</span></span>
   </td>
   <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-    <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
-    <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Some candidates found. Coverage may be incomplete.</span><span class="lang-zh" lang="zh">已抽出候选，实际项目可能更多。</span>
+    <dt data-i18n="sources.failures">Failures</dt><dd>1</dd>
+    <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">A request failed. Cached content was used without revalidation.</span><span class="lang-zh" lang="zh">部分请求失败，沿用的缓存内容未经本次核实。</span>
 </dd>
     
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>1</dd>
@@ -220,20 +220,20 @@
 </dd>
   </dl></details></td>
 </tr>
-<tr class="source-row" data-source-state="healthy" data-outcome="records">
+<tr class="source-row" data-source-state="attention" data-outcome="failed">
   <th scope="row" class="source-name" translate="no"><a href="https://www.ggi.infn.it/single-school.php?id=572" target="_blank" rel="noopener">GGI Fundamental Interactions</a></th>
   <td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled"><span class="lang-en" lang="en">enabled</span><span class="lang-zh" lang="zh">已启用</span>
 </span></td>
-  <td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span><span class="lang-en" lang="en">Fetch succeeded</span><span class="lang-zh" lang="zh">抓取成功</span>
+  <td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span><span class="lang-en" lang="en">Degraded</span><span class="lang-zh" lang="zh">降级</span>
 </td>
   <td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span>2026-12-24</td>
   <td class="source-extracted">
     <span class="mobile-label"><span class="lang-en" lang="en">Candidates</span><span class="lang-zh" lang="zh">候选数</span></span>
-    1
+    <span aria-hidden="true">—</span><span class="sr-only"><span class="lang-en" lang="en">Not measured</span><span class="lang-zh" lang="zh">尚未测量</span></span>
   </td>
   <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-    <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
-    <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Some candidates found. Coverage may be incomplete.</span><span class="lang-zh" lang="zh">已抽出候选，实际项目可能更多。</span>
+    <dt data-i18n="sources.failures">Failures</dt><dd>1</dd>
+    <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">A request failed. Cached content was used without revalidation.</span><span class="lang-zh" lang="zh">部分请求失败，沿用的缓存内容未经本次核实。</span>
 </dd>
     
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>1</dd>
@@ -453,20 +453,20 @@
 </dd>
   </dl></details></td>
 </tr>
-<tr class="source-row" data-source-state="healthy" data-outcome="records">
+<tr class="source-row" data-source-state="attention" data-outcome="failed">
   <th scope="row" class="source-name" translate="no"><a href="https://www.viasm.edu.vn/en/hdkh/VIASM-IAMP-PMP-27" target="_blank" rel="noopener">VIASM-IAMP Probability and Mathematical Physics School</a></th>
   <td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled"><span class="lang-en" lang="en">enabled</span><span class="lang-zh" lang="zh">已启用</span>
 </span></td>
-  <td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span><span class="lang-en" lang="en">Fetch succeeded</span><span class="lang-zh" lang="zh">抓取成功</span>
+  <td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span><span class="lang-en" lang="en">Degraded</span><span class="lang-zh" lang="zh">降级</span>
 </td>
   <td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span>2026-12-24</td>
   <td class="source-extracted">
     <span class="mobile-label"><span class="lang-en" lang="en">Candidates</span><span class="lang-zh" lang="zh">候选数</span></span>
-    1
+    <span aria-hidden="true">—</span><span class="sr-only"><span class="lang-en" lang="en">Not measured</span><span class="lang-zh" lang="zh">尚未测量</span></span>
   </td>
   <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-    <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
-    <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Some candidates found. Coverage may be incomplete.</span><span class="lang-zh" lang="zh">已抽出候选，实际项目可能更多。</span>
+    <dt data-i18n="sources.failures">Failures</dt><dd>1</dd>
+    <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">A request failed. Cached content was used without revalidation.</span><span class="lang-zh" lang="zh">部分请求失败，沿用的缓存内容未经本次核实。</span>
 </dd>
     
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>1</dd>
@@ -482,20 +482,20 @@
 </dd>
   </dl></details></td>
 </tr>
-<tr class="source-row" data-source-state="healthy" data-outcome="records">
+<tr class="source-row" data-source-state="attention" data-outcome="failed">
   <th scope="row" class="source-name" translate="no"><a href="https://conference-indico.kek.jp/event/378/" target="_blank" rel="noopener">J-PARC Neutron and Muon School</a></th>
   <td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled"><span class="lang-en" lang="en">enabled</span><span class="lang-zh" lang="zh">已启用</span>
 </span></td>
-  <td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span><span class="lang-en" lang="en">Fetch succeeded</span><span class="lang-zh" lang="zh">抓取成功</span>
+  <td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span><span class="lang-en" lang="en">Degraded</span><span class="lang-zh" lang="zh">降级</span>
 </td>
   <td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span>2026-12-24</td>
   <td class="source-extracted">
     <span class="mobile-label"><span class="lang-en" lang="en">Candidates</span><span class="lang-zh" lang="zh">候选数</span></span>
-    1
+    <span aria-hidden="true">—</span><span class="sr-only"><span class="lang-en" lang="en">Not measured</span><span class="lang-zh" lang="zh">尚未测量</span></span>
   </td>
   <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-    <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
-    <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Some candidates found. Coverage may be incomplete.</span><span class="lang-zh" lang="zh">已抽出候选，实际项目可能更多。</span>
+    <dt data-i18n="sources.failures">Failures</dt><dd>1</dd>
+    <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">A request failed. Cached content was used without revalidation.</span><span class="lang-zh" lang="zh">部分请求失败，沿用的缓存内容未经本次核实。</span>
 </dd>
     
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>1</dd>
@@ -701,7 +701,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Checked 1 page without extracting a candidate.</span><span class="lang-zh" lang="zh">已检查 1 个页面，未提取到候选。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>3</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>4</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
@@ -727,7 +727,7 @@
     <span aria-hidden="true">—</span><span class="sr-only"><span class="lang-en" lang="en">Not measured</span><span class="lang-zh" lang="zh">尚未测量</span></span>
   </td>
   <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-    <dt data-i18n="sources.failures">Failures</dt><dd>13</dd>
+    <dt data-i18n="sources.failures">Failures</dt><dd>14</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Site requires access verification.</span><span class="lang-zh" lang="zh">官网要求访问验证。</span>
 </dd>
     
@@ -818,7 +818,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">No programme page was selected for extraction.</span><span class="lang-zh" lang="zh">未找到可供提取的项目页。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>43</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>44</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
@@ -919,23 +919,23 @@
 </dd>
   </dl></details></td>
 </tr>
-<tr class="source-row" data-source-state="healthy" data-outcome="records">
+<tr class="source-row" data-source-state="attention" data-outcome="failed">
   <th scope="row" class="source-name" translate="no"><a href="https://www.crmath.ca/en/activities/schools/" target="_blank" rel="noopener">CRM Schools</a></th>
   <td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled"><span class="lang-en" lang="en">enabled</span><span class="lang-zh" lang="zh">已启用</span>
 </span></td>
-  <td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span><span class="lang-en" lang="en">Fetch succeeded</span><span class="lang-zh" lang="zh">抓取成功</span>
+  <td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span><span class="lang-en" lang="en">Degraded</span><span class="lang-zh" lang="zh">降级</span>
 </td>
   <td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span>2026-12-24</td>
   <td class="source-extracted">
     <span class="mobile-label"><span class="lang-en" lang="en">Candidates</span><span class="lang-zh" lang="zh">候选数</span></span>
-    3
+    <span aria-hidden="true">—</span><span class="sr-only"><span class="lang-en" lang="en">Not measured</span><span class="lang-zh" lang="zh">尚未测量</span></span>
   </td>
   <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-    <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
-    <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Some candidates found. Coverage may be incomplete.</span><span class="lang-zh" lang="zh">已抽出候选，实际项目可能更多。</span>
+    <dt data-i18n="sources.failures">Failures</dt><dd>1</dd>
+    <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">The source could not be reached.</span><span class="lang-zh" lang="zh">抓取失败，无法判断。</span>
 </dd>
     
-    <dt data-i18n="sources.candidates">Scanner records</dt><dd>1</dd>
+    <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
     <dt data-i18n="sources.region">Region</dt><dd><span class="lang-en" lang="en">North America</span><span class="lang-zh" lang="zh">北美</span>
@@ -989,7 +989,7 @@
     <span aria-hidden="true">—</span><span class="sr-only"><span class="lang-en" lang="en">Not measured</span><span class="lang-zh" lang="zh">尚未测量</span></span>
   </td>
   <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-    <dt data-i18n="sources.failures">Failures</dt><dd>3</dd>
+    <dt data-i18n="sources.failures">Failures</dt><dd>4</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Page unavailable. The live application notice confirmed the cached school dates.</span><span class="lang-zh" lang="zh">官网暂不可访问。已通过当前申请公告核对缓存中的项目日期。</span>
 </dd>
     
@@ -1050,7 +1050,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">No programme page was selected for extraction.</span><span class="lang-zh" lang="zh">未找到可供提取的项目页。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>5</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>6</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
@@ -1079,7 +1079,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">The fetched listing explicitly reported no results.</span><span class="lang-zh" lang="zh">抓取时该目录明确显示暂无结果。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>45</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>46</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
@@ -1108,7 +1108,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">No programme page was selected for extraction.</span><span class="lang-zh" lang="zh">未找到可供提取的项目页。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>45</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>46</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
@@ -1134,7 +1134,7 @@
     <span aria-hidden="true">—</span><span class="sr-only"><span class="lang-en" lang="en">Not measured</span><span class="lang-zh" lang="zh">尚未测量</span></span>
   </td>
   <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-    <dt data-i18n="sources.failures">Failures</dt><dd>73</dd>
+    <dt data-i18n="sources.failures">Failures</dt><dd>74</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Fetch failed (HTTP 403).</span><span class="lang-zh" lang="zh">抓取失败（HTTP 403）。</span>
 </dd>
     
@@ -1195,7 +1195,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Checked 1 page without extracting a candidate.</span><span class="lang-zh" lang="zh">已检查 1 个页面，未提取到候选。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>42</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>43</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
@@ -1209,20 +1209,20 @@
 </dd>
   </dl></details></td>
 </tr>
-<tr class="source-row" data-source-state="healthy" data-outcome="records">
+<tr class="source-row" data-source-state="attention" data-outcome="failed">
   <th scope="row" class="source-name" translate="no"><a href="https://ellis.eu/events" target="_blank" rel="noopener">ELLIS</a></th>
   <td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled"><span class="lang-en" lang="en">enabled</span><span class="lang-zh" lang="zh">已启用</span>
 </span></td>
-  <td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span><span class="lang-en" lang="en">Fetch succeeded</span><span class="lang-zh" lang="zh">抓取成功</span>
+  <td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span><span class="lang-en" lang="en">Degraded</span><span class="lang-zh" lang="zh">降级</span>
 </td>
   <td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span>2026-12-24</td>
   <td class="source-extracted">
     <span class="mobile-label"><span class="lang-en" lang="en">Candidates</span><span class="lang-zh" lang="zh">候选数</span></span>
-    3
+    <span aria-hidden="true">—</span><span class="sr-only"><span class="lang-en" lang="en">Not measured</span><span class="lang-zh" lang="zh">尚未测量</span></span>
   </td>
   <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-    <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
-    <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Some candidates found. Coverage may be incomplete.</span><span class="lang-zh" lang="zh">已抽出候选，实际项目可能更多。</span>
+    <dt data-i18n="sources.failures">Failures</dt><dd>1</dd>
+    <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">A request failed. Cached content was used without revalidation.</span><span class="lang-zh" lang="zh">部分请求失败，沿用的缓存内容未经本次核实。</span>
 </dd>
     
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>3</dd>
@@ -1282,7 +1282,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">No programme page was selected for extraction.</span><span class="lang-zh" lang="zh">未找到可供提取的项目页。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>28</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>29</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>1.5</dd>
@@ -1311,7 +1311,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">The fetched listing explicitly reported no results.</span><span class="lang-zh" lang="zh">抓取时该目录明确显示暂无结果。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>45</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>46</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>1.5</dd>
@@ -1340,7 +1340,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">No programme page was selected for extraction.</span><span class="lang-zh" lang="zh">未找到可供提取的项目页。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>3</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>4</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>1.5</dd>
@@ -1454,9 +1454,9 @@
   </td>
   <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
-    <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">No programme page was selected for extraction.</span><span class="lang-zh" lang="zh">未找到可供提取的项目页。</span>
+    <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Checked 1 page without extracting a candidate.</span><span class="lang-zh" lang="zh">已检查 1 个页面，未提取到候选。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>45</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>46</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>1.5</dd>
@@ -1485,7 +1485,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">No programme page was selected for extraction.</span><span class="lang-zh" lang="zh">未找到可供提取的项目页。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>45</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>46</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>1.5</dd>
@@ -1540,7 +1540,7 @@
     <span aria-hidden="true">—</span><span class="sr-only"><span class="lang-en" lang="en">Not measured</span><span class="lang-zh" lang="zh">尚未测量</span></span>
   </td>
   <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-    <dt data-i18n="sources.failures">Failures</dt><dd>42</dd>
+    <dt data-i18n="sources.failures">Failures</dt><dd>43</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Fetch failed (HTTP 403).</span><span class="lang-zh" lang="zh">抓取失败（HTTP 403）。</span>
 </dd>
     
@@ -1569,7 +1569,7 @@
     <span aria-hidden="true">—</span><span class="sr-only"><span class="lang-en" lang="en">Not measured</span><span class="lang-zh" lang="zh">尚未测量</span></span>
   </td>
   <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-    <dt data-i18n="sources.failures">Failures</dt><dd>48</dd>
+    <dt data-i18n="sources.failures">Failures</dt><dd>49</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Fetch failed (HTTP 403).</span><span class="lang-zh" lang="zh">抓取失败（HTTP 403）。</span>
 </dd>
     
@@ -1598,7 +1598,7 @@
     <span aria-hidden="true">—</span><span class="sr-only"><span class="lang-en" lang="en">Not measured</span><span class="lang-zh" lang="zh">尚未测量</span></span>
   </td>
   <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-    <dt data-i18n="sources.failures">Failures</dt><dd>21</dd>
+    <dt data-i18n="sources.failures">Failures</dt><dd>22</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Fetch failed (HTTP 403).</span><span class="lang-zh" lang="zh">抓取失败（HTTP 403）。</span>
 </dd>
     
@@ -1659,7 +1659,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">No programme page was selected for extraction.</span><span class="lang-zh" lang="zh">未找到可供提取的项目页。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>30</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>31</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
@@ -1746,7 +1746,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Checked 1 page without extracting a candidate.</span><span class="lang-zh" lang="zh">已检查 1 个页面，未提取到候选。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>45</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>46</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
@@ -1773,7 +1773,7 @@
     <span aria-hidden="true">—</span><span class="sr-only"><span class="lang-en" lang="en">Not measured</span><span class="lang-zh" lang="zh">尚未测量</span></span>
   </td>
   <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-    <dt data-i18n="sources.failures">Failures</dt><dd>61</dd>
+    <dt data-i18n="sources.failures">Failures</dt><dd>62</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Fetch failed (HTTP 403).</span><span class="lang-zh" lang="zh">抓取失败（HTTP 403）。</span>
 </dd>
     
@@ -2008,7 +2008,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">No programme page was selected for extraction.</span><span class="lang-zh" lang="zh">未找到可供提取的项目页。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>45</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>46</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
@@ -2095,7 +2095,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Checked 1 page without extracting a candidate.</span><span class="lang-zh" lang="zh">已检查 1 个页面，未提取到候选。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>23</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>24</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
@@ -2153,7 +2153,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Checked 4 pages without extracting a candidate.</span><span class="lang-zh" lang="zh">已检查 4 个页面，未提取到候选。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>45</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>46</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
@@ -2182,7 +2182,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">No programme page was selected for extraction.</span><span class="lang-zh" lang="zh">未找到可供提取的项目页。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>45</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>46</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>1.5</dd>
@@ -2254,20 +2254,20 @@
 </dd>
   </dl></details></td>
 </tr>
-<tr class="source-row" data-source-state="healthy" data-outcome="records">
+<tr class="source-row" data-source-state="attention" data-outcome="failed">
   <th scope="row" class="source-name" translate="no"><a href="https://computerscience.exeter.ac.uk/machine-learning-summer-school/" target="_blank" rel="noopener">Exeter Machine Learning Summer School</a></th>
   <td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled"><span class="lang-en" lang="en">enabled</span><span class="lang-zh" lang="zh">已启用</span>
 </span></td>
-  <td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span><span class="lang-en" lang="en">Fetch succeeded</span><span class="lang-zh" lang="zh">抓取成功</span>
+  <td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span><span class="lang-en" lang="en">Degraded</span><span class="lang-zh" lang="zh">降级</span>
 </td>
   <td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span>2026-12-24</td>
   <td class="source-extracted">
     <span class="mobile-label"><span class="lang-en" lang="en">Candidates</span><span class="lang-zh" lang="zh">候选数</span></span>
-    1
+    <span aria-hidden="true">—</span><span class="sr-only"><span class="lang-en" lang="en">Not measured</span><span class="lang-zh" lang="zh">尚未测量</span></span>
   </td>
   <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-    <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
-    <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Some candidates found. Coverage may be incomplete.</span><span class="lang-zh" lang="zh">已抽出候选，实际项目可能更多。</span>
+    <dt data-i18n="sources.failures">Failures</dt><dd>1</dd>
+    <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">A request failed. Cached content was used without revalidation.</span><span class="lang-zh" lang="zh">部分请求失败，沿用的缓存内容未经本次核实。</span>
 </dd>
     
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>1</dd>
@@ -2298,7 +2298,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Checked 4 pages without extracting a candidate.</span><span class="lang-zh" lang="zh">已检查 4 个页面，未提取到候选。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>45</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>46</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>1.5</dd>
@@ -2327,7 +2327,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">No programme page was selected for extraction.</span><span class="lang-zh" lang="zh">未找到可供提取的项目页。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>45</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>46</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
@@ -2414,7 +2414,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">No programme page was selected for extraction.</span><span class="lang-zh" lang="zh">未找到可供提取的项目页。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>45</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>46</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>2</dd>
@@ -2443,7 +2443,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">No programme page was selected for extraction.</span><span class="lang-zh" lang="zh">未找到可供提取的项目页。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>45</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>46</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>2</dd>
@@ -2501,7 +2501,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">No programme page was selected for extraction.</span><span class="lang-zh" lang="zh">未找到可供提取的项目页。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>45</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>46</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
@@ -2530,7 +2530,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Checked 1 page without extracting a candidate.</span><span class="lang-zh" lang="zh">已检查 1 个页面，未提取到候选。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>25</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>26</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
@@ -2559,7 +2559,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">No programme page was selected for extraction.</span><span class="lang-zh" lang="zh">未找到可供提取的项目页。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>45</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>46</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>1.5</dd>
@@ -2588,7 +2588,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Checked 1 page without extracting a candidate.</span><span class="lang-zh" lang="zh">已检查 1 个页面，未提取到候选。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>45</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>46</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>1.5</dd>
@@ -2614,7 +2614,7 @@
     <span aria-hidden="true">—</span><span class="sr-only"><span class="lang-en" lang="en">Not measured</span><span class="lang-zh" lang="zh">尚未测量</span></span>
   </td>
   <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-    <dt data-i18n="sources.failures">Failures</dt><dd>2</dd>
+    <dt data-i18n="sources.failures">Failures</dt><dd>3</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Fetch failed (HTTP 403).</span><span class="lang-zh" lang="zh">抓取失败（HTTP 403）。</span>
 </dd>
     
@@ -2646,7 +2646,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">No programme page was selected for extraction.</span><span class="lang-zh" lang="zh">未找到可供提取的项目页。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>45</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>46</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
@@ -2660,22 +2660,22 @@
 </dd>
   </dl></details></td>
 </tr>
-<tr class="source-row" data-source-state="healthy" data-outcome="empty" data-repeated-empty>
+<tr class="source-row" data-source-state="attention" data-outcome="failed">
   <th scope="row" class="source-name" translate="no"><a href="https://etrp.wmo.int/" target="_blank" rel="noopener">WMO ETRP</a></th>
   <td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled"><span class="lang-en" lang="en">enabled</span><span class="lang-zh" lang="zh">已启用</span>
 </span></td>
-  <td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span><span class="lang-en" lang="en">Fetch succeeded</span><span class="lang-zh" lang="zh">抓取成功</span>
+  <td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span><span class="lang-en" lang="en">Degraded</span><span class="lang-zh" lang="zh">降级</span>
 </td>
   <td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span>2026-12-24</td>
   <td class="source-extracted">
     <span class="mobile-label"><span class="lang-en" lang="en">Candidates</span><span class="lang-zh" lang="zh">候选数</span></span>
-    0
+    <span aria-hidden="true">—</span><span class="sr-only"><span class="lang-en" lang="en">Not measured</span><span class="lang-zh" lang="zh">尚未测量</span></span>
   </td>
   <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-    <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
-    <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">No programme page was selected for extraction.</span><span class="lang-zh" lang="zh">未找到可供提取的项目页。</span>
+    <dt data-i18n="sources.failures">Failures</dt><dd>1</dd>
+    <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">A request failed. Cached content was used without revalidation.</span><span class="lang-zh" lang="zh">部分请求失败，沿用的缓存内容未经本次核实。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>45</dd>
+    
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
@@ -2704,7 +2704,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">No programme page was selected for extraction.</span><span class="lang-zh" lang="zh">未找到可供提取的项目页。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>45</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>46</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>2</dd>
@@ -2763,7 +2763,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">No programme page was selected for extraction.</span><span class="lang-zh" lang="zh">未找到可供提取的项目页。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>30</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>31</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>2</dd>
@@ -2792,7 +2792,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Checked 1 page without extracting a candidate.</span><span class="lang-zh" lang="zh">已检查 1 个页面，未提取到候选。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>45</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>46</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>2</dd>
@@ -2818,7 +2818,7 @@
     <span aria-hidden="true">—</span><span class="sr-only"><span class="lang-en" lang="en">Not measured</span><span class="lang-zh" lang="zh">尚未测量</span></span>
   </td>
   <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-    <dt data-i18n="sources.failures">Failures</dt><dd>20</dd>
+    <dt data-i18n="sources.failures">Failures</dt><dd>21</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Secure connection failed.</span><span class="lang-zh" lang="zh">安全连接失败。</span>
 </dd>
     
@@ -2937,7 +2937,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">No programme page was selected for extraction.</span><span class="lang-zh" lang="zh">未找到可供提取的项目页。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>12</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>13</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>1.5</dd>
@@ -2966,7 +2966,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">No programme page was selected for extraction.</span><span class="lang-zh" lang="zh">未找到可供提取的项目页。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>30</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>31</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>2</dd>
@@ -2995,7 +2995,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Checked 2 pages without extracting a candidate.</span><span class="lang-zh" lang="zh">已检查 2 个页面，未提取到候选。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>45</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>46</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
@@ -3079,7 +3079,7 @@
     <span aria-hidden="true">—</span><span class="sr-only"><span class="lang-en" lang="en">Not measured</span><span class="lang-zh" lang="zh">尚未测量</span></span>
   </td>
   <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-    <dt data-i18n="sources.failures">Failures</dt><dd>27</dd>
+    <dt data-i18n="sources.failures">Failures</dt><dd>28</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Fetch failed (HTTP 403).</span><span class="lang-zh" lang="zh">抓取失败（HTTP 403）。</span>
 </dd>
     
@@ -3169,7 +3169,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Checked 1 page without extracting a candidate.</span><span class="lang-zh" lang="zh">已检查 1 个页面，未提取到候选。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>45</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>46</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>2</dd>
@@ -3198,7 +3198,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">No programme page was selected for extraction.</span><span class="lang-zh" lang="zh">未找到可供提取的项目页。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>45</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>46</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>2</dd>
@@ -3315,7 +3315,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">No programme page was selected for extraction.</span><span class="lang-zh" lang="zh">未找到可供提取的项目页。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>45</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>46</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>1.5</dd>
@@ -3344,7 +3344,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Checked 1 page without extracting a candidate.</span><span class="lang-zh" lang="zh">已检查 1 个页面，未提取到候选。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>45</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>46</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>1.5</dd>
@@ -3388,22 +3388,22 @@
 </dd>
   </dl></details></td>
 </tr>
-<tr class="source-row" data-source-state="healthy" data-outcome="empty" data-repeated-empty>
+<tr class="source-row" data-source-state="attention" data-outcome="failed">
   <th scope="row" class="source-name" translate="no"><a href="https://academictraining.cern.ch/" target="_blank" rel="noopener">CERN Academic Training</a></th>
   <td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled"><span class="lang-en" lang="en">enabled</span><span class="lang-zh" lang="zh">已启用</span>
 </span></td>
-  <td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span><span class="lang-en" lang="en">Fetch succeeded</span><span class="lang-zh" lang="zh">抓取成功</span>
+  <td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span><span class="lang-en" lang="en">Degraded</span><span class="lang-zh" lang="zh">降级</span>
 </td>
   <td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span>2026-12-24</td>
   <td class="source-extracted">
     <span class="mobile-label"><span class="lang-en" lang="en">Candidates</span><span class="lang-zh" lang="zh">候选数</span></span>
-    0
+    <span aria-hidden="true">—</span><span class="sr-only"><span class="lang-en" lang="en">Not measured</span><span class="lang-zh" lang="zh">尚未测量</span></span>
   </td>
   <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-    <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
-    <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">No programme page was selected for extraction.</span><span class="lang-zh" lang="zh">未找到可供提取的项目页。</span>
+    <dt data-i18n="sources.failures">Failures</dt><dd>1</dd>
+    <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">The source could not be reached.</span><span class="lang-zh" lang="zh">抓取失败，无法判断。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>6</dd>
+    
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>1.5</dd>
@@ -3426,14 +3426,14 @@
   <td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span>2026-12-24</td>
   <td class="source-extracted">
     <span class="mobile-label"><span class="lang-en" lang="en">Candidates</span><span class="lang-zh" lang="zh">候选数</span></span>
-    4
+    3
   </td>
   <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Some candidates found. Coverage may be incomplete.</span><span class="lang-zh" lang="zh">已抽出候选，实际项目可能更多。</span>
 </dd>
     
-    <dt data-i18n="sources.candidates">Scanner records</dt><dd>4</dd>
+    <dt data-i18n="sources.candidates">Scanner records</dt><dd>3</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>1</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
     <dt data-i18n="sources.region">Region</dt><dd><span class="lang-en" lang="en">continental Europe</span><span class="lang-zh" lang="zh">欧洲大陆</span>
@@ -3516,7 +3516,7 @@
     <span aria-hidden="true">—</span><span class="sr-only"><span class="lang-en" lang="en">Not measured</span><span class="lang-zh" lang="zh">尚未测量</span></span>
   </td>
   <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-    <dt data-i18n="sources.failures">Failures</dt><dd>2</dd>
+    <dt data-i18n="sources.failures">Failures</dt><dd>3</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">A request failed. Cached content was used without revalidation.</span><span class="lang-zh" lang="zh">部分请求失败，沿用的缓存内容未经本次核实。</span>
 </dd>
     
@@ -3577,7 +3577,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">No programme page was selected for extraction.</span><span class="lang-zh" lang="zh">未找到可供提取的项目页。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>45</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>46</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>1.5</dd>
@@ -3606,7 +3606,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Checked 4 pages without extracting a candidate.</span><span class="lang-zh" lang="zh">已检查 4 个页面，未提取到候选。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>45</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>46</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>1.5</dd>
@@ -3635,7 +3635,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">No programme page was selected for extraction.</span><span class="lang-zh" lang="zh">未找到可供提取的项目页。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>45</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>46</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>2</dd>
@@ -3661,7 +3661,7 @@
     <span aria-hidden="true">—</span><span class="sr-only"><span class="lang-en" lang="en">Not measured</span><span class="lang-zh" lang="zh">尚未测量</span></span>
   </td>
   <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-    <dt data-i18n="sources.failures">Failures</dt><dd>49</dd>
+    <dt data-i18n="sources.failures">Failures</dt><dd>50</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Fetch failed (HTTP 403).</span><span class="lang-zh" lang="zh">抓取失败（HTTP 403）。</span>
 </dd>
     
@@ -3736,20 +3736,20 @@
 </dd>
   </dl></details></td>
 </tr>
-<tr class="source-row" data-source-state="healthy" data-outcome="records">
+<tr class="source-row" data-source-state="attention" data-outcome="failed">
   <th scope="row" class="source-name" translate="no"><a href="https://digits.ut.ee/esslli-2027/" target="_blank" rel="noopener">ESSLLI</a></th>
   <td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled"><span class="lang-en" lang="en">enabled</span><span class="lang-zh" lang="zh">已启用</span>
 </span></td>
-  <td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span><span class="lang-en" lang="en">Fetch succeeded</span><span class="lang-zh" lang="zh">抓取成功</span>
+  <td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span><span class="lang-en" lang="en">Degraded</span><span class="lang-zh" lang="zh">降级</span>
 </td>
   <td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span>2026-12-24</td>
   <td class="source-extracted">
     <span class="mobile-label"><span class="lang-en" lang="en">Candidates</span><span class="lang-zh" lang="zh">候选数</span></span>
-    1
+    <span aria-hidden="true">—</span><span class="sr-only"><span class="lang-en" lang="en">Not measured</span><span class="lang-zh" lang="zh">尚未测量</span></span>
   </td>
   <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-    <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
-    <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Some candidates found. Coverage may be incomplete.</span><span class="lang-zh" lang="zh">已抽出候选，实际项目可能更多。</span>
+    <dt data-i18n="sources.failures">Failures</dt><dd>1</dd>
+    <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">A request failed. Cached content was used without revalidation.</span><span class="lang-zh" lang="zh">部分请求失败，沿用的缓存内容未经本次核实。</span>
 </dd>
     
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>1</dd>
@@ -3765,22 +3765,22 @@
 </dd>
   </dl></details></td>
 </tr>
-<tr class="source-row" data-source-state="healthy" data-outcome="empty" data-repeated-empty>
+<tr class="source-row" data-source-state="attention" data-outcome="failed">
   <th scope="row" class="source-name" translate="no"><a href="https://www.linguisticsociety.org/content/institute" target="_blank" rel="noopener">LSA Linguistic Institute</a></th>
   <td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled"><span class="lang-en" lang="en">enabled</span><span class="lang-zh" lang="zh">已启用</span>
 </span></td>
-  <td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span><span class="lang-en" lang="en">Fetch succeeded</span><span class="lang-zh" lang="zh">抓取成功</span>
+  <td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span><span class="lang-en" lang="en">Degraded</span><span class="lang-zh" lang="zh">降级</span>
 </td>
   <td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span>2026-12-24</td>
   <td class="source-extracted">
     <span class="mobile-label"><span class="lang-en" lang="en">Candidates</span><span class="lang-zh" lang="zh">候选数</span></span>
-    0
+    <span aria-hidden="true">—</span><span class="sr-only"><span class="lang-en" lang="en">Not measured</span><span class="lang-zh" lang="zh">尚未测量</span></span>
   </td>
   <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-    <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
-    <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">No programme page was selected for extraction.</span><span class="lang-zh" lang="zh">未找到可供提取的项目页。</span>
+    <dt data-i18n="sources.failures">Failures</dt><dd>1</dd>
+    <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">A request failed. Cached content was used without revalidation.</span><span class="lang-zh" lang="zh">部分请求失败，沿用的缓存内容未经本次核实。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>45</dd>
+    
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
@@ -3838,7 +3838,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">No programme page was selected for extraction.</span><span class="lang-zh" lang="zh">未找到可供提取的项目页。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>45</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>46</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>2</dd>
@@ -3896,7 +3896,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">No programme page was selected for extraction.</span><span class="lang-zh" lang="zh">未找到可供提取的项目页。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>45</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>46</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>2</dd>
@@ -4041,7 +4041,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">No programme page was selected for extraction.</span><span class="lang-zh" lang="zh">未找到可供提取的项目页。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>22</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>23</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>2</dd>
@@ -4070,7 +4070,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">No programme page was selected for extraction.</span><span class="lang-zh" lang="zh">未找到可供提取的项目页。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>45</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>46</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>2</dd>
@@ -4099,7 +4099,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Checked 1 page without extracting a candidate.</span><span class="lang-zh" lang="zh">已检查 1 个页面，未提取到候选。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>14</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>15</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
@@ -4157,7 +4157,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">No programme page was selected for extraction.</span><span class="lang-zh" lang="zh">未找到可供提取的项目页。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>45</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>46</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>1.5</dd>
@@ -4171,20 +4171,20 @@
 </dd>
   </dl></details></td>
 </tr>
-<tr class="source-row" data-source-state="healthy" data-outcome="records">
+<tr class="source-row" data-source-state="attention" data-outcome="failed">
   <th scope="row" class="source-name" translate="no"><a href="https://www.cs.uoregon.edu/research/summerschool/" target="_blank" rel="noopener">OPLSS</a></th>
   <td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled"><span class="lang-en" lang="en">enabled</span><span class="lang-zh" lang="zh">已启用</span>
 </span></td>
-  <td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span><span class="lang-en" lang="en">Fetch succeeded</span><span class="lang-zh" lang="zh">抓取成功</span>
+  <td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span><span class="lang-en" lang="en">Degraded</span><span class="lang-zh" lang="zh">降级</span>
 </td>
   <td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span>2026-12-24</td>
   <td class="source-extracted">
     <span class="mobile-label"><span class="lang-en" lang="en">Candidates</span><span class="lang-zh" lang="zh">候选数</span></span>
-    1
+    <span aria-hidden="true">—</span><span class="sr-only"><span class="lang-en" lang="en">Not measured</span><span class="lang-zh" lang="zh">尚未测量</span></span>
   </td>
   <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-    <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
-    <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Some candidates found. Coverage may be incomplete.</span><span class="lang-zh" lang="zh">已抽出候选，实际项目可能更多。</span>
+    <dt data-i18n="sources.failures">Failures</dt><dd>1</dd>
+    <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">A request failed. Cached content was used without revalidation.</span><span class="lang-zh" lang="zh">部分请求失败，沿用的缓存内容未经本次核实。</span>
 </dd>
     
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>1</dd>
@@ -4271,7 +4271,7 @@
     <span aria-hidden="true">—</span><span class="sr-only"><span class="lang-en" lang="en">Not measured</span><span class="lang-zh" lang="zh">尚未测量</span></span>
   </td>
   <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-    <dt data-i18n="sources.failures">Failures</dt><dd>2</dd>
+    <dt data-i18n="sources.failures">Failures</dt><dd>3</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Fetch failed (HTTP 403).</span><span class="lang-zh" lang="zh">抓取失败（HTTP 403）。</span>
 </dd>
     
@@ -4332,7 +4332,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">No programme page was selected for extraction.</span><span class="lang-zh" lang="zh">未找到可供提取的项目页。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>45</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>46</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>2</dd>
@@ -4361,7 +4361,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">No programme page was selected for extraction.</span><span class="lang-zh" lang="zh">未找到可供提取的项目页。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>45</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>46</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>1.5</dd>
@@ -4390,7 +4390,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">No programme page was selected for extraction.</span><span class="lang-zh" lang="zh">未找到可供提取的项目页。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>45</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>46</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>2</dd>
@@ -4419,7 +4419,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">No programme page was selected for extraction.</span><span class="lang-zh" lang="zh">未找到可供提取的项目页。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>20</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>21</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>1.5</dd>
@@ -4448,7 +4448,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">No programme page was selected for extraction.</span><span class="lang-zh" lang="zh">未找到可供提取的项目页。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>45</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>46</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>2</dd>
@@ -4474,7 +4474,7 @@
     <span aria-hidden="true">—</span><span class="sr-only"><span class="lang-en" lang="en">Not measured</span><span class="lang-zh" lang="zh">尚未测量</span></span>
   </td>
   <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-    <dt data-i18n="sources.failures">Failures</dt><dd>59</dd>
+    <dt data-i18n="sources.failures">Failures</dt><dd>60</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Fetch failed (HTTP 403).</span><span class="lang-zh" lang="zh">抓取失败（HTTP 403）。</span>
 </dd>
     
@@ -4506,7 +4506,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">No programme page was selected for extraction.</span><span class="lang-zh" lang="zh">未找到可供提取的项目页。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>45</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>46</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>1.5</dd>
@@ -4535,7 +4535,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">No programme page was selected for extraction.</span><span class="lang-zh" lang="zh">未找到可供提取的项目页。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>45</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>46</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>1.5</dd>
@@ -4561,7 +4561,7 @@
     <span aria-hidden="true">—</span><span class="sr-only"><span class="lang-en" lang="en">Not measured</span><span class="lang-zh" lang="zh">尚未测量</span></span>
   </td>
   <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-    <dt data-i18n="sources.failures">Failures</dt><dd>5</dd>
+    <dt data-i18n="sources.failures">Failures</dt><dd>6</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Fetch failed (HTTP 405).</span><span class="lang-zh" lang="zh">抓取失败（HTTP 405）。</span>
 </dd>
     
@@ -4593,7 +4593,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">No programme page was selected for extraction.</span><span class="lang-zh" lang="zh">未找到可供提取的项目页。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>41</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>42</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>2</dd>
@@ -4677,7 +4677,7 @@
     <span aria-hidden="true">—</span><span class="sr-only"><span class="lang-en" lang="en">Not measured</span><span class="lang-zh" lang="zh">尚未测量</span></span>
   </td>
   <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-    <dt data-i18n="sources.failures">Failures</dt><dd>9</dd>
+    <dt data-i18n="sources.failures">Failures</dt><dd>10</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Fetch failed (HTTP 403).</span><span class="lang-zh" lang="zh">抓取失败（HTTP 403）。</span>
 </dd>
     
@@ -4735,7 +4735,7 @@
     <span aria-hidden="true">—</span><span class="sr-only"><span class="lang-en" lang="en">Not measured</span><span class="lang-zh" lang="zh">尚未测量</span></span>
   </td>
   <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-    <dt data-i18n="sources.failures">Failures</dt><dd>1</dd>
+    <dt data-i18n="sources.failures">Failures</dt><dd>2</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">A request failed. Cached content was used without revalidation.</span><span class="lang-zh" lang="zh">部分请求失败，沿用的缓存内容未经本次核实。</span>
 </dd>
     
@@ -4767,7 +4767,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Checked 3 pages without extracting a candidate.</span><span class="lang-zh" lang="zh">已检查 3 个页面，未提取到候选。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>30</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>31</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>2</dd>
@@ -4793,7 +4793,7 @@
     <span aria-hidden="true">—</span><span class="sr-only"><span class="lang-en" lang="en">Not measured</span><span class="lang-zh" lang="zh">尚未测量</span></span>
   </td>
   <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-    <dt data-i18n="sources.failures">Failures</dt><dd>31</dd>
+    <dt data-i18n="sources.failures">Failures</dt><dd>32</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Fetch failed (HTTP 403).</span><span class="lang-zh" lang="zh">抓取失败（HTTP 403）。</span>
 </dd>
     
@@ -4825,7 +4825,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Checked 1 page without extracting a candidate.</span><span class="lang-zh" lang="zh">已检查 1 个页面，未提取到候选。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>5</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>6</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>2</dd>
@@ -4854,7 +4854,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Checked 5 pages without extracting a candidate.</span><span class="lang-zh" lang="zh">已检查 5 个页面，未提取到候选。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>21</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>22</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>1.5</dd>
@@ -4883,7 +4883,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">The structured listing returned no candidates.</span><span class="lang-zh" lang="zh">结构化目录未返回候选。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>23</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>24</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
@@ -4912,7 +4912,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">No programme page was selected for extraction.</span><span class="lang-zh" lang="zh">未找到可供提取的项目页。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>45</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>46</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>1.5</dd>
@@ -4938,7 +4938,7 @@
     <span aria-hidden="true">—</span><span class="sr-only"><span class="lang-en" lang="en">Not measured</span><span class="lang-zh" lang="zh">尚未测量</span></span>
   </td>
   <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-    <dt data-i18n="sources.failures">Failures</dt><dd>34</dd>
+    <dt data-i18n="sources.failures">Failures</dt><dd>35</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Fetch failed (HTTP 403).</span><span class="lang-zh" lang="zh">抓取失败（HTTP 403）。</span>
 </dd>
     
@@ -4984,20 +4984,20 @@
 </dd>
   </dl></details></td>
 </tr>
-<tr class="source-row" data-source-state="healthy" data-outcome="records">
+<tr class="source-row" data-source-state="attention" data-outcome="failed">
   <th scope="row" class="source-name" translate="no"><a href="https://www.essex.ac.uk/short-courses/social-science-data-analysis" target="_blank" rel="noopener">Essex Summer School</a></th>
   <td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled"><span class="lang-en" lang="en">enabled</span><span class="lang-zh" lang="zh">已启用</span>
 </span></td>
-  <td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span><span class="lang-en" lang="en">Fetch succeeded</span><span class="lang-zh" lang="zh">抓取成功</span>
+  <td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span><span class="lang-en" lang="en">Degraded</span><span class="lang-zh" lang="zh">降级</span>
 </td>
   <td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span>2026-12-24</td>
   <td class="source-extracted">
     <span class="mobile-label"><span class="lang-en" lang="en">Candidates</span><span class="lang-zh" lang="zh">候选数</span></span>
-    5
+    <span aria-hidden="true">—</span><span class="sr-only"><span class="lang-en" lang="en">Not measured</span><span class="lang-zh" lang="zh">尚未测量</span></span>
   </td>
   <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-    <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
-    <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Some candidates found. Coverage may be incomplete.</span><span class="lang-zh" lang="zh">已抽出候选，实际项目可能更多。</span>
+    <dt data-i18n="sources.failures">Failures</dt><dd>1</dd>
+    <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">A request failed. Cached content was used without revalidation.</span><span class="lang-zh" lang="zh">部分请求失败，沿用的缓存内容未经本次核实。</span>
 </dd>
     
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>3</dd>
@@ -5028,7 +5028,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">No programme page was selected for extraction.</span><span class="lang-zh" lang="zh">未找到可供提取的项目页。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>30</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>31</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>2</dd>
@@ -5057,7 +5057,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">No programme page was selected for extraction.</span><span class="lang-zh" lang="zh">未找到可供提取的项目页。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>45</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>46</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>1.5</dd>
@@ -5112,7 +5112,7 @@
     <span aria-hidden="true">—</span><span class="sr-only"><span class="lang-en" lang="en">Not measured</span><span class="lang-zh" lang="zh">尚未测量</span></span>
   </td>
   <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-    <dt data-i18n="sources.failures">Failures</dt><dd>59</dd>
+    <dt data-i18n="sources.failures">Failures</dt><dd>60</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Fetch failed (HTTP 403).</span><span class="lang-zh" lang="zh">抓取失败（HTTP 403）。</span>
 </dd>
     
@@ -5144,7 +5144,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">No programme page was selected for extraction.</span><span class="lang-zh" lang="zh">未找到可供提取的项目页。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>45</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>46</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>2</dd>
@@ -5173,7 +5173,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">No programme page was selected for extraction.</span><span class="lang-zh" lang="zh">未找到可供提取的项目页。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>45</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>46</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>1.5</dd>
@@ -5199,7 +5199,7 @@
     <span aria-hidden="true">—</span><span class="sr-only"><span class="lang-en" lang="en">Not measured</span><span class="lang-zh" lang="zh">尚未测量</span></span>
   </td>
   <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-    <dt data-i18n="sources.failures">Failures</dt><dd>2</dd>
+    <dt data-i18n="sources.failures">Failures</dt><dd>3</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">A request failed. Cached content was used without revalidation.</span><span class="lang-zh" lang="zh">部分请求失败，沿用的缓存内容未经本次核实。</span>
 </dd>
     
@@ -5231,7 +5231,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">No programme page was selected for extraction.</span><span class="lang-zh" lang="zh">未找到可供提取的项目页。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>45</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>46</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>2</dd>
@@ -5274,20 +5274,20 @@
 </dd>
   </dl></details></td>
 </tr>
-<tr class="source-row" data-source-state="healthy" data-outcome="records">
+<tr class="source-row" data-source-state="attention" data-outcome="failed">
   <th scope="row" class="source-name" translate="no"><a href="https://www.earsel.org/" target="_blank" rel="noopener">EARSeL</a></th>
   <td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled"><span class="lang-en" lang="en">enabled</span><span class="lang-zh" lang="zh">已启用</span>
 </span></td>
-  <td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span><span class="lang-en" lang="en">Fetch succeeded</span><span class="lang-zh" lang="zh">抓取成功</span>
+  <td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span><span class="lang-en" lang="en">Degraded</span><span class="lang-zh" lang="zh">降级</span>
 </td>
   <td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span>2026-12-24</td>
   <td class="source-extracted">
     <span class="mobile-label"><span class="lang-en" lang="en">Candidates</span><span class="lang-zh" lang="zh">候选数</span></span>
-    1
+    <span aria-hidden="true">—</span><span class="sr-only"><span class="lang-en" lang="en">Not measured</span><span class="lang-zh" lang="zh">尚未测量</span></span>
   </td>
   <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-    <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
-    <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Some candidates found. Coverage may be incomplete.</span><span class="lang-zh" lang="zh">已抽出候选，实际项目可能更多。</span>
+    <dt data-i18n="sources.failures">Failures</dt><dd>1</dd>
+    <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">A request failed. Cached content was used without revalidation.</span><span class="lang-zh" lang="zh">部分请求失败，沿用的缓存内容未经本次核实。</span>
 </dd>
     
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>1</dd>
@@ -5315,7 +5315,7 @@
     <span aria-hidden="true">—</span><span class="sr-only"><span class="lang-en" lang="en">Not measured</span><span class="lang-zh" lang="zh">尚未测量</span></span>
   </td>
   <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-    <dt data-i18n="sources.failures">Failures</dt><dd>47</dd>
+    <dt data-i18n="sources.failures">Failures</dt><dd>48</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Fetch failed (HTTP 403).</span><span class="lang-zh" lang="zh">抓取失败（HTTP 403）。</span>
 </dd>
     
@@ -5376,7 +5376,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">No programme page was selected for extraction.</span><span class="lang-zh" lang="zh">未找到可供提取的项目页。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>30</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>31</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>1.5</dd>
@@ -5434,7 +5434,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">No programme page was selected for extraction.</span><span class="lang-zh" lang="zh">未找到可供提取的项目页。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>45</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>46</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>2</dd>
@@ -5463,7 +5463,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">No programme page was selected for extraction.</span><span class="lang-zh" lang="zh">未找到可供提取的项目页。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>45</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>46</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>1.5</dd>
@@ -5521,7 +5521,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">No programme page was selected for extraction.</span><span class="lang-zh" lang="zh">未找到可供提取的项目页。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>45</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>46</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>2</dd>
@@ -5579,7 +5579,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">No programme page was selected for extraction.</span><span class="lang-zh" lang="zh">未找到可供提取的项目页。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>45</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>46</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>2</dd>
@@ -5608,7 +5608,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">No programme page was selected for extraction.</span><span class="lang-zh" lang="zh">未找到可供提取的项目页。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>45</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>46</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>2</dd>
@@ -5695,7 +5695,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">No programme page was selected for extraction.</span><span class="lang-zh" lang="zh">未找到可供提取的项目页。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>45</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>46</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>2</dd>
@@ -5927,7 +5927,7 @@
     <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
     <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Checked 2 pages without extracting a candidate.</span><span class="lang-zh" lang="zh">已检查 2 个页面，未提取到候选。</span>
 </dd>
-    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>13</dd>
+    <dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>14</dd>
     <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
     <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
     <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>

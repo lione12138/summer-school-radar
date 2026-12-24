@@ -81,25 +81,25 @@
 </span>
 </div>
 <div aria-hidden="true" class="coverage-bar">
-<span class="coverage-records" style="flex-grow: 97"></span>
-<span class="coverage-empty" style="flex-grow: 74"></span>
-<span class="coverage-failed" style="flex-grow: 22"></span>
+<span class="coverage-records" style="flex-grow: 86"></span>
+<span class="coverage-empty" style="flex-grow: 71"></span>
+<span class="coverage-failed" style="flex-grow: 36"></span>
 </div>
 <dl class="source-key">
 <div>
 <dt><span aria-hidden="true" class="coverage-records"></span>With candidates
 </dt>
-<dd>97</dd>
+<dd>86</dd>
 </div>
 <div>
 <dt><span aria-hidden="true" class="coverage-empty"></span>No candidates
 </dt>
-<dd>74</dd>
+<dd>71</dd>
 </div>
 <div>
 <dt><span aria-hidden="true" class="coverage-failed"></span>Fetch failed
 </dt>
-<dd>22</dd>
+<dd>36</dd>
 </div>
 <div>
 <dt><span aria-hidden="true" class="coverage-unknown"></span>Not measured
@@ -134,14 +134,14 @@ Candidate counts show what the last scan extracted. A source with no results may
 <label for="source-state">Scan result</label>
 <select id="source-state">
 <option value="">All sources (200)</option>
-<option value="healthy">Fetch succeeded (171)</option>
-<option value="records">With candidates (97)</option>
-<option value="empty">No candidates (74)</option>
-<option value="failed">Fetch failed (22)</option>
+<option value="healthy">Fetch succeeded (157)</option>
+<option value="records">With candidates (86)</option>
+<option value="empty">No candidates (71)</option>
+<option value="failed">Fetch failed (36)</option>
 <option value="unknown">Not measured (0)</option>
-<option value="repeated-empty">No candidates for 3+ scans (74)</option>
+<option value="repeated-empty">No candidates for 3+ scans (71)</option>
 <option value="persistent">Failed 5+ consecutive scans (16)</option>
-<option value="attention">Needs attention (22)</option>
+<option value="attention">Needs attention (36)</option>
 <option value="disabled">Disabled (7)</option>
 </select>
 </div>
@@ -161,20 +161,20 @@ Candidate counts show what the last scan extracted. A source with no results may
 <th data-i18n="sources.details" scope="col">Coverage details</th>
 </tr>
 </thead>
-<tbody><tr class="source-row" data-outcome="records" data-source-state="healthy">
+<tbody><tr class="source-row" data-outcome="failed" data-source-state="attention">
 <th class="source-name" scope="row" translate="no"><a href="https://www.ggi.infn.it/single-school.php?id=571" rel="noopener" target="_blank">GGI Theory Meets Experiment</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled">enabled
 </span></td>
-<td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span>Fetch succeeded
+<td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span>Degraded
 </td>
 <td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span>2026-12-24</td>
 <td class="source-extracted">
 <span class="mobile-label">Candidates</span>
-    1
-  </td>
+<span aria-hidden="true">—</span><span class="sr-only">Not measured</span>
+</td>
 <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-<dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Some candidates found. Coverage may be incomplete.
+<dt data-i18n="sources.failures">Failures</dt><dd>1</dd>
+<dt data-i18n="sources.extraction">Extraction coverage</dt><dd>A request failed. Cached content was used without revalidation.
 </dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>1</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
@@ -189,20 +189,20 @@ Candidate counts show what the last scan extracted. A source with no results may
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="records" data-source-state="healthy">
+<tr class="source-row" data-outcome="failed" data-source-state="attention">
 <th class="source-name" scope="row" translate="no"><a href="https://www.ggi.infn.it/single-school.php?id=572" rel="noopener" target="_blank">GGI Fundamental Interactions</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled">enabled
 </span></td>
-<td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span>Fetch succeeded
+<td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span>Degraded
 </td>
 <td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span>2026-12-24</td>
 <td class="source-extracted">
 <span class="mobile-label">Candidates</span>
-    1
-  </td>
+<span aria-hidden="true">—</span><span class="sr-only">Not measured</span>
+</td>
 <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-<dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Some candidates found. Coverage may be incomplete.
+<dt data-i18n="sources.failures">Failures</dt><dd>1</dd>
+<dt data-i18n="sources.extraction">Extraction coverage</dt><dd>A request failed. Cached content was used without revalidation.
 </dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>1</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
@@ -414,20 +414,20 @@ Candidate counts show what the last scan extracted. A source with no results may
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="records" data-source-state="healthy">
+<tr class="source-row" data-outcome="failed" data-source-state="attention">
 <th class="source-name" scope="row" translate="no"><a href="https://www.viasm.edu.vn/en/hdkh/VIASM-IAMP-PMP-27" rel="noopener" target="_blank">VIASM-IAMP Probability and Mathematical Physics School</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled">enabled
 </span></td>
-<td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span>Fetch succeeded
+<td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span>Degraded
 </td>
 <td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span>2026-12-24</td>
 <td class="source-extracted">
 <span class="mobile-label">Candidates</span>
-    1
-  </td>
+<span aria-hidden="true">—</span><span class="sr-only">Not measured</span>
+</td>
 <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-<dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Some candidates found. Coverage may be incomplete.
+<dt data-i18n="sources.failures">Failures</dt><dd>1</dd>
+<dt data-i18n="sources.extraction">Extraction coverage</dt><dd>A request failed. Cached content was used without revalidation.
 </dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>1</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>1</dd>
@@ -442,20 +442,20 @@ Candidate counts show what the last scan extracted. A source with no results may
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="records" data-source-state="healthy">
+<tr class="source-row" data-outcome="failed" data-source-state="attention">
 <th class="source-name" scope="row" translate="no"><a href="https://conference-indico.kek.jp/event/378/" rel="noopener" target="_blank">J-PARC Neutron and Muon School</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled">enabled
 </span></td>
-<td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span>Fetch succeeded
+<td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span>Degraded
 </td>
 <td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span>2026-12-24</td>
 <td class="source-extracted">
 <span class="mobile-label">Candidates</span>
-    1
-  </td>
+<span aria-hidden="true">—</span><span class="sr-only">Not measured</span>
+</td>
 <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-<dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Some candidates found. Coverage may be incomplete.
+<dt data-i18n="sources.failures">Failures</dt><dd>1</dd>
+<dt data-i18n="sources.extraction">Extraction coverage</dt><dd>A request failed. Cached content was used without revalidation.
 </dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>1</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
@@ -654,7 +654,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Checked 1 page without extracting a candidate.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>3</dd>
+<dt>Consecutive scans without candidates</dt><dd>4</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
@@ -680,7 +680,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <span aria-hidden="true">—</span><span class="sr-only">Not measured</span>
 </td>
 <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-<dt data-i18n="sources.failures">Failures</dt><dd>13</dd>
+<dt data-i18n="sources.failures">Failures</dt><dd>14</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Site requires access verification.
 </dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
@@ -768,7 +768,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>No programme page was selected for extraction.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>43</dd>
+<dt>Consecutive scans without candidates</dt><dd>44</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
@@ -866,22 +866,22 @@ Candidate counts show what the last scan extracted. A source with no results may
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="records" data-source-state="healthy">
+<tr class="source-row" data-outcome="failed" data-source-state="attention">
 <th class="source-name" scope="row" translate="no"><a href="https://www.crmath.ca/en/activities/schools/" rel="noopener" target="_blank">CRM Schools</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled">enabled
 </span></td>
-<td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span>Fetch succeeded
+<td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span>Degraded
 </td>
 <td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span>2026-12-24</td>
 <td class="source-extracted">
 <span class="mobile-label">Candidates</span>
-    3
-  </td>
+<span aria-hidden="true">—</span><span class="sr-only">Not measured</span>
+</td>
 <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-<dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Some candidates found. Coverage may be incomplete.
+<dt data-i18n="sources.failures">Failures</dt><dd>1</dd>
+<dt data-i18n="sources.extraction">Extraction coverage</dt><dd>The source could not be reached.
 </dd>
-<dt data-i18n="sources.candidates">Scanner records</dt><dd>1</dd>
+<dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
 <dt data-i18n="sources.region">Region</dt><dd>North America
@@ -934,7 +934,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <span aria-hidden="true">—</span><span class="sr-only">Not measured</span>
 </td>
 <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-<dt data-i18n="sources.failures">Failures</dt><dd>3</dd>
+<dt data-i18n="sources.failures">Failures</dt><dd>4</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Page unavailable. The live application notice confirmed the cached school dates.
 </dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>1</dd>
@@ -993,7 +993,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>No programme page was selected for extraction.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>5</dd>
+<dt>Consecutive scans without candidates</dt><dd>6</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
@@ -1022,7 +1022,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>The fetched listing explicitly reported no results.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>45</dd>
+<dt>Consecutive scans without candidates</dt><dd>46</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
@@ -1051,7 +1051,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>No programme page was selected for extraction.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>45</dd>
+<dt>Consecutive scans without candidates</dt><dd>46</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
@@ -1077,7 +1077,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <span aria-hidden="true">—</span><span class="sr-only">Not measured</span>
 </td>
 <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-<dt data-i18n="sources.failures">Failures</dt><dd>73</dd>
+<dt data-i18n="sources.failures">Failures</dt><dd>74</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Fetch failed (HTTP 403).
 </dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
@@ -1136,7 +1136,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Checked 1 page without extracting a candidate.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>42</dd>
+<dt>Consecutive scans without candidates</dt><dd>43</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
@@ -1150,20 +1150,20 @@ Candidate counts show what the last scan extracted. A source with no results may
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="records" data-source-state="healthy">
+<tr class="source-row" data-outcome="failed" data-source-state="attention">
 <th class="source-name" scope="row" translate="no"><a href="https://ellis.eu/events" rel="noopener" target="_blank">ELLIS</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled">enabled
 </span></td>
-<td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span>Fetch succeeded
+<td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span>Degraded
 </td>
 <td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span>2026-12-24</td>
 <td class="source-extracted">
 <span class="mobile-label">Candidates</span>
-    3
-  </td>
+<span aria-hidden="true">—</span><span class="sr-only">Not measured</span>
+</td>
 <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-<dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Some candidates found. Coverage may be incomplete.
+<dt data-i18n="sources.failures">Failures</dt><dd>1</dd>
+<dt data-i18n="sources.extraction">Extraction coverage</dt><dd>A request failed. Cached content was used without revalidation.
 </dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>3</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>1</dd>
@@ -1221,7 +1221,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>No programme page was selected for extraction.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>28</dd>
+<dt>Consecutive scans without candidates</dt><dd>29</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>1.5</dd>
@@ -1250,7 +1250,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>The fetched listing explicitly reported no results.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>45</dd>
+<dt>Consecutive scans without candidates</dt><dd>46</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>1.5</dd>
@@ -1279,7 +1279,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>No programme page was selected for extraction.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>3</dd>
+<dt>Consecutive scans without candidates</dt><dd>4</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>1.5</dd>
@@ -1390,9 +1390,9 @@ Candidate counts show what the last scan extracted. A source with no results may
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">Extraction coverage</dt><dd>No programme page was selected for extraction.
+<dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Checked 1 page without extracting a candidate.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>45</dd>
+<dt>Consecutive scans without candidates</dt><dd>46</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>1.5</dd>
@@ -1421,7 +1421,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>No programme page was selected for extraction.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>45</dd>
+<dt>Consecutive scans without candidates</dt><dd>46</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>1.5</dd>
@@ -1475,7 +1475,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <span aria-hidden="true">—</span><span class="sr-only">Not measured</span>
 </td>
 <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-<dt data-i18n="sources.failures">Failures</dt><dd>42</dd>
+<dt data-i18n="sources.failures">Failures</dt><dd>43</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Fetch failed (HTTP 403).
 </dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
@@ -1503,7 +1503,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <span aria-hidden="true">—</span><span class="sr-only">Not measured</span>
 </td>
 <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-<dt data-i18n="sources.failures">Failures</dt><dd>48</dd>
+<dt data-i18n="sources.failures">Failures</dt><dd>49</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Fetch failed (HTTP 403).
 </dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
@@ -1531,7 +1531,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <span aria-hidden="true">—</span><span class="sr-only">Not measured</span>
 </td>
 <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-<dt data-i18n="sources.failures">Failures</dt><dd>21</dd>
+<dt data-i18n="sources.failures">Failures</dt><dd>22</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Fetch failed (HTTP 403).
 </dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
@@ -1590,7 +1590,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>No programme page was selected for extraction.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>30</dd>
+<dt>Consecutive scans without candidates</dt><dd>31</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
@@ -1675,7 +1675,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Checked 1 page without extracting a candidate.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>45</dd>
+<dt>Consecutive scans without candidates</dt><dd>46</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
@@ -1702,7 +1702,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <span aria-hidden="true">—</span><span class="sr-only">Not measured</span>
 </td>
 <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-<dt data-i18n="sources.failures">Failures</dt><dd>61</dd>
+<dt data-i18n="sources.failures">Failures</dt><dd>62</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Fetch failed (HTTP 403).
 </dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
@@ -1929,7 +1929,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>No programme page was selected for extraction.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>45</dd>
+<dt>Consecutive scans without candidates</dt><dd>46</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
@@ -2014,7 +2014,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Checked 1 page without extracting a candidate.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>23</dd>
+<dt>Consecutive scans without candidates</dt><dd>24</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
@@ -2071,7 +2071,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Checked 4 pages without extracting a candidate.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>45</dd>
+<dt>Consecutive scans without candidates</dt><dd>46</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
@@ -2100,7 +2100,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>No programme page was selected for extraction.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>45</dd>
+<dt>Consecutive scans without candidates</dt><dd>46</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>1.5</dd>
@@ -2170,20 +2170,20 @@ Candidate counts show what the last scan extracted. A source with no results may
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="records" data-source-state="healthy">
+<tr class="source-row" data-outcome="failed" data-source-state="attention">
 <th class="source-name" scope="row" translate="no"><a href="https://computerscience.exeter.ac.uk/machine-learning-summer-school/" rel="noopener" target="_blank">Exeter Machine Learning Summer School</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled">enabled
 </span></td>
-<td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span>Fetch succeeded
+<td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span>Degraded
 </td>
 <td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span>2026-12-24</td>
 <td class="source-extracted">
 <span class="mobile-label">Candidates</span>
-    1
-  </td>
+<span aria-hidden="true">—</span><span class="sr-only">Not measured</span>
+</td>
 <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-<dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Some candidates found. Coverage may be incomplete.
+<dt data-i18n="sources.failures">Failures</dt><dd>1</dd>
+<dt data-i18n="sources.extraction">Extraction coverage</dt><dd>A request failed. Cached content was used without revalidation.
 </dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>1</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
@@ -2213,7 +2213,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Checked 4 pages without extracting a candidate.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>45</dd>
+<dt>Consecutive scans without candidates</dt><dd>46</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>1.5</dd>
@@ -2242,7 +2242,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>No programme page was selected for extraction.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>45</dd>
+<dt>Consecutive scans without candidates</dt><dd>46</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
@@ -2327,7 +2327,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>No programme page was selected for extraction.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>45</dd>
+<dt>Consecutive scans without candidates</dt><dd>46</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>2</dd>
@@ -2356,7 +2356,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>No programme page was selected for extraction.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>45</dd>
+<dt>Consecutive scans without candidates</dt><dd>46</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>2</dd>
@@ -2413,7 +2413,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>No programme page was selected for extraction.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>45</dd>
+<dt>Consecutive scans without candidates</dt><dd>46</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
@@ -2442,7 +2442,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Checked 1 page without extracting a candidate.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>25</dd>
+<dt>Consecutive scans without candidates</dt><dd>26</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
@@ -2471,7 +2471,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>No programme page was selected for extraction.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>45</dd>
+<dt>Consecutive scans without candidates</dt><dd>46</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>1.5</dd>
@@ -2500,7 +2500,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Checked 1 page without extracting a candidate.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>45</dd>
+<dt>Consecutive scans without candidates</dt><dd>46</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>1.5</dd>
@@ -2526,7 +2526,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <span aria-hidden="true">—</span><span class="sr-only">Not measured</span>
 </td>
 <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-<dt data-i18n="sources.failures">Failures</dt><dd>2</dd>
+<dt data-i18n="sources.failures">Failures</dt><dd>3</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Fetch failed (HTTP 403).
 </dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
@@ -2557,7 +2557,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>No programme page was selected for extraction.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>45</dd>
+<dt>Consecutive scans without candidates</dt><dd>46</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
@@ -2571,22 +2571,21 @@ Candidate counts show what the last scan extracted. A source with no results may
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
+<tr class="source-row" data-outcome="failed" data-source-state="attention">
 <th class="source-name" scope="row" translate="no"><a href="https://etrp.wmo.int/" rel="noopener" target="_blank">WMO ETRP</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled">enabled
 </span></td>
-<td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span>Fetch succeeded
+<td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span>Degraded
 </td>
 <td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span>2026-12-24</td>
 <td class="source-extracted">
 <span class="mobile-label">Candidates</span>
-    0
-  </td>
+<span aria-hidden="true">—</span><span class="sr-only">Not measured</span>
+</td>
 <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-<dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">Extraction coverage</dt><dd>No programme page was selected for extraction.
+<dt data-i18n="sources.failures">Failures</dt><dd>1</dd>
+<dt data-i18n="sources.extraction">Extraction coverage</dt><dd>A request failed. Cached content was used without revalidation.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>45</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
@@ -2615,7 +2614,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>No programme page was selected for extraction.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>45</dd>
+<dt>Consecutive scans without candidates</dt><dd>46</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>2</dd>
@@ -2673,7 +2672,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>No programme page was selected for extraction.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>30</dd>
+<dt>Consecutive scans without candidates</dt><dd>31</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>2</dd>
@@ -2702,7 +2701,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Checked 1 page without extracting a candidate.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>45</dd>
+<dt>Consecutive scans without candidates</dt><dd>46</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>2</dd>
@@ -2728,7 +2727,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <span aria-hidden="true">—</span><span class="sr-only">Not measured</span>
 </td>
 <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-<dt data-i18n="sources.failures">Failures</dt><dd>20</dd>
+<dt data-i18n="sources.failures">Failures</dt><dd>21</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Secure connection failed.
 </dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
@@ -2843,7 +2842,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>No programme page was selected for extraction.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>12</dd>
+<dt>Consecutive scans without candidates</dt><dd>13</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>1.5</dd>
@@ -2872,7 +2871,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>No programme page was selected for extraction.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>30</dd>
+<dt>Consecutive scans without candidates</dt><dd>31</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>2</dd>
@@ -2901,7 +2900,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Checked 2 pages without extracting a candidate.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>45</dd>
+<dt>Consecutive scans without candidates</dt><dd>46</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
@@ -2983,7 +2982,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <span aria-hidden="true">—</span><span class="sr-only">Not measured</span>
 </td>
 <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-<dt data-i18n="sources.failures">Failures</dt><dd>27</dd>
+<dt data-i18n="sources.failures">Failures</dt><dd>28</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Fetch failed (HTTP 403).
 </dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
@@ -3070,7 +3069,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Checked 1 page without extracting a candidate.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>45</dd>
+<dt>Consecutive scans without candidates</dt><dd>46</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>2</dd>
@@ -3099,7 +3098,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>No programme page was selected for extraction.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>45</dd>
+<dt>Consecutive scans without candidates</dt><dd>46</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>2</dd>
@@ -3213,7 +3212,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>No programme page was selected for extraction.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>45</dd>
+<dt>Consecutive scans without candidates</dt><dd>46</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>1.5</dd>
@@ -3242,7 +3241,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Checked 1 page without extracting a candidate.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>45</dd>
+<dt>Consecutive scans without candidates</dt><dd>46</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>1.5</dd>
@@ -3285,22 +3284,21 @@ Candidate counts show what the last scan extracted. A source with no results may
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
+<tr class="source-row" data-outcome="failed" data-source-state="attention">
 <th class="source-name" scope="row" translate="no"><a href="https://academictraining.cern.ch/" rel="noopener" target="_blank">CERN Academic Training</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled">enabled
 </span></td>
-<td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span>Fetch succeeded
+<td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span>Degraded
 </td>
 <td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span>2026-12-24</td>
 <td class="source-extracted">
 <span class="mobile-label">Candidates</span>
-    0
-  </td>
+<span aria-hidden="true">—</span><span class="sr-only">Not measured</span>
+</td>
 <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-<dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">Extraction coverage</dt><dd>No programme page was selected for extraction.
+<dt data-i18n="sources.failures">Failures</dt><dd>1</dd>
+<dt data-i18n="sources.extraction">Extraction coverage</dt><dd>The source could not be reached.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>6</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>1.5</dd>
@@ -3323,13 +3321,13 @@ Candidate counts show what the last scan extracted. A source with no results may
 <td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span>2026-12-24</td>
 <td class="source-extracted">
 <span class="mobile-label">Candidates</span>
-    4
+    3
   </td>
 <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Some candidates found. Coverage may be incomplete.
 </dd>
-<dt data-i18n="sources.candidates">Scanner records</dt><dd>4</dd>
+<dt data-i18n="sources.candidates">Scanner records</dt><dd>3</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>1</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
 <dt data-i18n="sources.region">Region</dt><dd>continental Europe
@@ -3410,7 +3408,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <span aria-hidden="true">—</span><span class="sr-only">Not measured</span>
 </td>
 <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-<dt data-i18n="sources.failures">Failures</dt><dd>2</dd>
+<dt data-i18n="sources.failures">Failures</dt><dd>3</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>A request failed. Cached content was used without revalidation.
 </dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>1</dd>
@@ -3469,7 +3467,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>No programme page was selected for extraction.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>45</dd>
+<dt>Consecutive scans without candidates</dt><dd>46</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>1.5</dd>
@@ -3498,7 +3496,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Checked 4 pages without extracting a candidate.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>45</dd>
+<dt>Consecutive scans without candidates</dt><dd>46</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>1.5</dd>
@@ -3527,7 +3525,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>No programme page was selected for extraction.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>45</dd>
+<dt>Consecutive scans without candidates</dt><dd>46</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>2</dd>
@@ -3553,7 +3551,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <span aria-hidden="true">—</span><span class="sr-only">Not measured</span>
 </td>
 <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-<dt data-i18n="sources.failures">Failures</dt><dd>49</dd>
+<dt data-i18n="sources.failures">Failures</dt><dd>50</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Fetch failed (HTTP 403).
 </dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
@@ -3625,20 +3623,20 @@ Candidate counts show what the last scan extracted. A source with no results may
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="records" data-source-state="healthy">
+<tr class="source-row" data-outcome="failed" data-source-state="attention">
 <th class="source-name" scope="row" translate="no"><a href="https://digits.ut.ee/esslli-2027/" rel="noopener" target="_blank">ESSLLI</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled">enabled
 </span></td>
-<td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span>Fetch succeeded
+<td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span>Degraded
 </td>
 <td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span>2026-12-24</td>
 <td class="source-extracted">
 <span class="mobile-label">Candidates</span>
-    1
-  </td>
+<span aria-hidden="true">—</span><span class="sr-only">Not measured</span>
+</td>
 <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-<dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Some candidates found. Coverage may be incomplete.
+<dt data-i18n="sources.failures">Failures</dt><dd>1</dd>
+<dt data-i18n="sources.extraction">Extraction coverage</dt><dd>A request failed. Cached content was used without revalidation.
 </dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>1</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
@@ -3653,22 +3651,21 @@ Candidate counts show what the last scan extracted. A source with no results may
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
+<tr class="source-row" data-outcome="failed" data-source-state="attention">
 <th class="source-name" scope="row" translate="no"><a href="https://www.linguisticsociety.org/content/institute" rel="noopener" target="_blank">LSA Linguistic Institute</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled">enabled
 </span></td>
-<td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span>Fetch succeeded
+<td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span>Degraded
 </td>
 <td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span>2026-12-24</td>
 <td class="source-extracted">
 <span class="mobile-label">Candidates</span>
-    0
-  </td>
+<span aria-hidden="true">—</span><span class="sr-only">Not measured</span>
+</td>
 <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-<dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">Extraction coverage</dt><dd>No programme page was selected for extraction.
+<dt data-i18n="sources.failures">Failures</dt><dd>1</dd>
+<dt data-i18n="sources.extraction">Extraction coverage</dt><dd>A request failed. Cached content was used without revalidation.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>45</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
@@ -3725,7 +3722,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>No programme page was selected for extraction.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>45</dd>
+<dt>Consecutive scans without candidates</dt><dd>46</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>2</dd>
@@ -3782,7 +3779,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>No programme page was selected for extraction.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>45</dd>
+<dt>Consecutive scans without candidates</dt><dd>46</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>2</dd>
@@ -3923,7 +3920,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>No programme page was selected for extraction.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>22</dd>
+<dt>Consecutive scans without candidates</dt><dd>23</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>2</dd>
@@ -3952,7 +3949,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>No programme page was selected for extraction.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>45</dd>
+<dt>Consecutive scans without candidates</dt><dd>46</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>2</dd>
@@ -3981,7 +3978,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Checked 1 page without extracting a candidate.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>14</dd>
+<dt>Consecutive scans without candidates</dt><dd>15</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
@@ -4038,7 +4035,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>No programme page was selected for extraction.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>45</dd>
+<dt>Consecutive scans without candidates</dt><dd>46</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>1.5</dd>
@@ -4052,20 +4049,20 @@ Candidate counts show what the last scan extracted. A source with no results may
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="records" data-source-state="healthy">
+<tr class="source-row" data-outcome="failed" data-source-state="attention">
 <th class="source-name" scope="row" translate="no"><a href="https://www.cs.uoregon.edu/research/summerschool/" rel="noopener" target="_blank">OPLSS</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled">enabled
 </span></td>
-<td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span>Fetch succeeded
+<td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span>Degraded
 </td>
 <td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span>2026-12-24</td>
 <td class="source-extracted">
 <span class="mobile-label">Candidates</span>
-    1
-  </td>
+<span aria-hidden="true">—</span><span class="sr-only">Not measured</span>
+</td>
 <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-<dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Some candidates found. Coverage may be incomplete.
+<dt data-i18n="sources.failures">Failures</dt><dd>1</dd>
+<dt data-i18n="sources.extraction">Extraction coverage</dt><dd>A request failed. Cached content was used without revalidation.
 </dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>1</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
@@ -4149,7 +4146,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <span aria-hidden="true">—</span><span class="sr-only">Not measured</span>
 </td>
 <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-<dt data-i18n="sources.failures">Failures</dt><dd>2</dd>
+<dt data-i18n="sources.failures">Failures</dt><dd>3</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Fetch failed (HTTP 403).
 </dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
@@ -4208,7 +4205,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>No programme page was selected for extraction.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>45</dd>
+<dt>Consecutive scans without candidates</dt><dd>46</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>2</dd>
@@ -4237,7 +4234,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>No programme page was selected for extraction.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>45</dd>
+<dt>Consecutive scans without candidates</dt><dd>46</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>1.5</dd>
@@ -4266,7 +4263,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>No programme page was selected for extraction.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>45</dd>
+<dt>Consecutive scans without candidates</dt><dd>46</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>2</dd>
@@ -4295,7 +4292,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>No programme page was selected for extraction.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>20</dd>
+<dt>Consecutive scans without candidates</dt><dd>21</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>1.5</dd>
@@ -4324,7 +4321,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>No programme page was selected for extraction.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>45</dd>
+<dt>Consecutive scans without candidates</dt><dd>46</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>2</dd>
@@ -4350,7 +4347,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <span aria-hidden="true">—</span><span class="sr-only">Not measured</span>
 </td>
 <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-<dt data-i18n="sources.failures">Failures</dt><dd>59</dd>
+<dt data-i18n="sources.failures">Failures</dt><dd>60</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Fetch failed (HTTP 403).
 </dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
@@ -4381,7 +4378,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>No programme page was selected for extraction.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>45</dd>
+<dt>Consecutive scans without candidates</dt><dd>46</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>1.5</dd>
@@ -4410,7 +4407,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>No programme page was selected for extraction.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>45</dd>
+<dt>Consecutive scans without candidates</dt><dd>46</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>1.5</dd>
@@ -4436,7 +4433,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <span aria-hidden="true">—</span><span class="sr-only">Not measured</span>
 </td>
 <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-<dt data-i18n="sources.failures">Failures</dt><dd>5</dd>
+<dt data-i18n="sources.failures">Failures</dt><dd>6</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Fetch failed (HTTP 405).
 </dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
@@ -4467,7 +4464,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>No programme page was selected for extraction.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>41</dd>
+<dt>Consecutive scans without candidates</dt><dd>42</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>2</dd>
@@ -4549,7 +4546,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <span aria-hidden="true">—</span><span class="sr-only">Not measured</span>
 </td>
 <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-<dt data-i18n="sources.failures">Failures</dt><dd>9</dd>
+<dt data-i18n="sources.failures">Failures</dt><dd>10</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Fetch failed (HTTP 403).
 </dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
@@ -4605,7 +4602,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <span aria-hidden="true">—</span><span class="sr-only">Not measured</span>
 </td>
 <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-<dt data-i18n="sources.failures">Failures</dt><dd>1</dd>
+<dt data-i18n="sources.failures">Failures</dt><dd>2</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>A request failed. Cached content was used without revalidation.
 </dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>5</dd>
@@ -4636,7 +4633,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Checked 3 pages without extracting a candidate.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>30</dd>
+<dt>Consecutive scans without candidates</dt><dd>31</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>2</dd>
@@ -4662,7 +4659,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <span aria-hidden="true">—</span><span class="sr-only">Not measured</span>
 </td>
 <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-<dt data-i18n="sources.failures">Failures</dt><dd>31</dd>
+<dt data-i18n="sources.failures">Failures</dt><dd>32</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Fetch failed (HTTP 403).
 </dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
@@ -4693,7 +4690,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Checked 1 page without extracting a candidate.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>5</dd>
+<dt>Consecutive scans without candidates</dt><dd>6</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>2</dd>
@@ -4722,7 +4719,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Checked 5 pages without extracting a candidate.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>21</dd>
+<dt>Consecutive scans without candidates</dt><dd>22</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>1.5</dd>
@@ -4751,7 +4748,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>The structured listing returned no candidates.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>23</dd>
+<dt>Consecutive scans without candidates</dt><dd>24</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
@@ -4780,7 +4777,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>No programme page was selected for extraction.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>45</dd>
+<dt>Consecutive scans without candidates</dt><dd>46</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>1.5</dd>
@@ -4806,7 +4803,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <span aria-hidden="true">—</span><span class="sr-only">Not measured</span>
 </td>
 <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-<dt data-i18n="sources.failures">Failures</dt><dd>34</dd>
+<dt data-i18n="sources.failures">Failures</dt><dd>35</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Fetch failed (HTTP 403).
 </dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
@@ -4850,20 +4847,20 @@ Candidate counts show what the last scan extracted. A source with no results may
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="records" data-source-state="healthy">
+<tr class="source-row" data-outcome="failed" data-source-state="attention">
 <th class="source-name" scope="row" translate="no"><a href="https://www.essex.ac.uk/short-courses/social-science-data-analysis" rel="noopener" target="_blank">Essex Summer School</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled">enabled
 </span></td>
-<td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span>Fetch succeeded
+<td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span>Degraded
 </td>
 <td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span>2026-12-24</td>
 <td class="source-extracted">
 <span class="mobile-label">Candidates</span>
-    5
-  </td>
+<span aria-hidden="true">—</span><span class="sr-only">Not measured</span>
+</td>
 <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-<dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Some candidates found. Coverage may be incomplete.
+<dt data-i18n="sources.failures">Failures</dt><dd>1</dd>
+<dt data-i18n="sources.extraction">Extraction coverage</dt><dd>A request failed. Cached content was used without revalidation.
 </dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>3</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
@@ -4893,7 +4890,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>No programme page was selected for extraction.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>30</dd>
+<dt>Consecutive scans without candidates</dt><dd>31</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>2</dd>
@@ -4922,7 +4919,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>No programme page was selected for extraction.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>45</dd>
+<dt>Consecutive scans without candidates</dt><dd>46</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>1.5</dd>
@@ -4976,7 +4973,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <span aria-hidden="true">—</span><span class="sr-only">Not measured</span>
 </td>
 <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-<dt data-i18n="sources.failures">Failures</dt><dd>59</dd>
+<dt data-i18n="sources.failures">Failures</dt><dd>60</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Fetch failed (HTTP 403).
 </dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
@@ -5007,7 +5004,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>No programme page was selected for extraction.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>45</dd>
+<dt>Consecutive scans without candidates</dt><dd>46</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>2</dd>
@@ -5036,7 +5033,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>No programme page was selected for extraction.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>45</dd>
+<dt>Consecutive scans without candidates</dt><dd>46</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>1.5</dd>
@@ -5062,7 +5059,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <span aria-hidden="true">—</span><span class="sr-only">Not measured</span>
 </td>
 <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-<dt data-i18n="sources.failures">Failures</dt><dd>2</dd>
+<dt data-i18n="sources.failures">Failures</dt><dd>3</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>A request failed. Cached content was used without revalidation.
 </dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
@@ -5093,7 +5090,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>No programme page was selected for extraction.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>45</dd>
+<dt>Consecutive scans without candidates</dt><dd>46</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>2</dd>
@@ -5135,20 +5132,20 @@ Candidate counts show what the last scan extracted. A source with no results may
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="records" data-source-state="healthy">
+<tr class="source-row" data-outcome="failed" data-source-state="attention">
 <th class="source-name" scope="row" translate="no"><a href="https://www.earsel.org/" rel="noopener" target="_blank">EARSeL</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled">enabled
 </span></td>
-<td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span>Fetch succeeded
+<td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span>Degraded
 </td>
 <td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span>2026-12-24</td>
 <td class="source-extracted">
 <span class="mobile-label">Candidates</span>
-    1
-  </td>
+<span aria-hidden="true">—</span><span class="sr-only">Not measured</span>
+</td>
 <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-<dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
-<dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Some candidates found. Coverage may be incomplete.
+<dt data-i18n="sources.failures">Failures</dt><dd>1</dd>
+<dt data-i18n="sources.extraction">Extraction coverage</dt><dd>A request failed. Cached content was used without revalidation.
 </dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>1</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
@@ -5175,7 +5172,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <span aria-hidden="true">—</span><span class="sr-only">Not measured</span>
 </td>
 <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-<dt data-i18n="sources.failures">Failures</dt><dd>47</dd>
+<dt data-i18n="sources.failures">Failures</dt><dd>48</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Fetch failed (HTTP 403).
 </dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
@@ -5234,7 +5231,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>No programme page was selected for extraction.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>30</dd>
+<dt>Consecutive scans without candidates</dt><dd>31</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>1.5</dd>
@@ -5291,7 +5288,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>No programme page was selected for extraction.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>45</dd>
+<dt>Consecutive scans without candidates</dt><dd>46</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>2</dd>
@@ -5320,7 +5317,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>No programme page was selected for extraction.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>45</dd>
+<dt>Consecutive scans without candidates</dt><dd>46</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>1.5</dd>
@@ -5377,7 +5374,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>No programme page was selected for extraction.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>45</dd>
+<dt>Consecutive scans without candidates</dt><dd>46</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>2</dd>
@@ -5434,7 +5431,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>No programme page was selected for extraction.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>45</dd>
+<dt>Consecutive scans without candidates</dt><dd>46</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>2</dd>
@@ -5463,7 +5460,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>No programme page was selected for extraction.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>45</dd>
+<dt>Consecutive scans without candidates</dt><dd>46</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>2</dd>
@@ -5548,7 +5545,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>No programme page was selected for extraction.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>45</dd>
+<dt>Consecutive scans without candidates</dt><dd>46</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>2</dd>
@@ -5773,7 +5770,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.failures">Failures</dt><dd>0</dd>
 <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Checked 2 pages without extracting a candidate.
 </dd>
-<dt>Consecutive scans without candidates</dt><dd>13</dd>
+<dt>Consecutive scans without candidates</dt><dd>14</dd>
 <dt data-i18n="sources.candidates">Scanner records</dt><dd>0</dd>
 <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>0</dd>
 <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>

@@ -439,81 +439,6 @@
       "sessions": []
     },
     {
-      "id": "opportunities/spring-college-in-the-physics-of-complex-systems-223446f8",
-      "edition_id": "edition:6024ea4de6c2efb5",
-      "programme_id": "programme:45fcb50a3b1593be",
-      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/spring-college-in-the-physics-of-complex-systems-701c4578.html",
-      "programme_language_urls": {
-        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/spring-college-in-the-physics-of-complex-systems-701c4578.html",
-        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/spring-college-in-the-physics-of-complex-systems-701c4578.html",
-        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/spring-college-in-the-physics-of-complex-systems-701c4578.html"
-      },
-      "url": "https://lione12138.github.io/summer-school-radar/opportunities/spring-college-in-the-physics-of-complex-systems-223446f8.html",
-      "language_urls": {
-        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/spring-college-in-the-physics-of-complex-systems-223446f8.html",
-        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/spring-college-in-the-physics-of-complex-systems-223446f8.html",
-        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/spring-college-in-the-physics-of-complex-systems-223446f8.html"
-      },
-      "official_url": "https://e-applications.ictp.it/applicant/login/4338",
-      "title": "Spring College in the Physics of Complex Systems",
-      "title_zh": "复杂系统物理学春季学院",
-      "type": "spring college",
-      "organizer": "ICTP and SISSA",
-      "organizer_zh": "ICTP and SISSA",
-      "location": "ICTP Kastler Lecture Hall (AGH) Adriatico Guest House - Kastler Lecture Hall Riva Massimiliano e Carlotta, Grignano I - 34151 Trieste (Italy)",
-      "location_zh": "ICTP Kastler Lecture Hall (AGH) Adriatico Guest House - Kastler Lecture Hall Riva Massimiliano e Carlotta, Grignano I - 34151 Trieste (Italy)",
-      "mode": "in-person",
-      "start_date": "2027-02-15",
-      "end_date": "2027-03-12",
-      "duration_days": 26,
-      "flexible_research_dates": false,
-      "application_deadline": "2026-11-01",
-      "application_status": "closed",
-      "directory_tier": "programme-library",
-      "funding_tier": null,
-      "financial_summary": "Fee EUR 0 · A limited number of grants are available to support the attendance of selected participants, with priority given to participants from developing countries.",
-      "fee": "Free registration; competitive grants for selected participants",
-      "fee_eur": 0.0,
-      "funding_available": true,
-      "funding_type": [
-        "competitive grant"
-      ],
-      "funding_scope": "A limited number of grants are available to support the attendance of selected participants, with priority given to participants from developing countries.",
-      "financial_terms": {
-        "participation_fee": "Free registration; competitive grants for selected participants",
-        "fee_eur": 0.0,
-        "fee_status": "stated",
-        "support_status": "conditional",
-        "support_scope": "A limited number of grants are available to support the attendance of selected participants, with priority given to participants from developing countries.",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "free",
-        "fee_options": []
-      },
-      "topics": [
-        "physics",
-        "statistical physics",
-        "engineering",
-        "neuroscience",
-        "economics"
-      ],
-      "primary_topics": [
-        "physics"
-      ],
-      "secondary_topics": [
-        "statistical physics",
-        "engineering",
-        "neuroscience",
-        "economics"
-      ],
-      "summary": "The Spring College on the Physics of Complex Systems aims to expose students to a selection of topics at the forefront of research during an intensive, 4-week programme.",
-      "summary_zh": "复杂系统物理学春季学院旨在通过为期4周的密集课程，让学生接触研究前沿的一系列专题。",
-      "eligibility": "The Spring College is part of the PCS Master programme and it is open to qualified Master and PhD students, and to young researchers.",
-      "eligibility_zh": "春季学院是PCS硕士项目的一部分，面向符合条件的硕士生、博士生和年轻研究人员开放。",
-      "sessions": []
-    },
-    {
       "id": "opportunities/spring-school-on-superstring-theory-and-related-topics-c4b17e46",
       "edition_id": "edition:7b9e693dd982aa85",
       "programme_id": "programme:559461c698b17b1b",
@@ -2613,6 +2538,81 @@
       "summary_zh": "张量在数学、物理学和计算机科学的多个领域发挥着核心作用：从代数复杂性理论中构建快速矩阵乘法算法，到量子信息中的纠缠研究。矩阵（二阶张量）已被充分理解，而张量的结构要复杂得多，尽管备受关注，其中仍有许多未知之处。本系列讲座将讨论张量理论的基础与近期进展，及其在计算机科学和物理学中的应用。",
       "eligibility": "Graduate students from SLMath Academic Sponsoring Institutions or from the Department of Mathematics of any U.S. institution are eligible to be nominated. Graduate students must be nominated by their Director of Graduate Studies during the enrollment period of December7, 2026 through February 1, 2027.",
       "eligibility_zh": "来自 SLMath Academic Sponsoring Institutions 或任何美国机构数学系的研究生均可获得提名。研究生须在 2026 年 12 月 7 日至 2027 年 2 月 1 日的注册期内由其研究生项目主任提名。",
+      "sessions": []
+    },
+    {
+      "id": "opportunities/eera-summer-school-2027-aaf0a8e8",
+      "edition_id": "edition:05e2b7ec8201a391",
+      "programme_id": "programme:7798353b2aab8661",
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/eera-summer-school-2b14cdc9.html",
+      "programme_language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/eera-summer-school-2b14cdc9.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/eera-summer-school-2b14cdc9.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/eera-summer-school-2b14cdc9.html"
+      },
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/eera-summer-school-2027-aaf0a8e8.html",
+      "language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/eera-summer-school-2027-aaf0a8e8.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/eera-summer-school-2027-aaf0a8e8.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/eera-summer-school-2027-aaf0a8e8.html"
+      },
+      "official_url": "https://eera-ecer.de/seasonschools/eera-summer-school-2027/application-/-cost-/-terms-of-registration",
+      "title": "EERA Summer School 2027",
+      "title_zh": "EERA Summer School 2027",
+      "type": "summer school",
+      "organizer": "Vilnius University (local host)",
+      "organizer_zh": "Vilnius University (local host)",
+      "location": "Vilnius University, Lithuania",
+      "location_zh": "Vilnius University，立陶宛",
+      "mode": "in-person",
+      "start_date": "2027-06-28",
+      "end_date": "2027-07-02",
+      "duration_days": 5,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-01-15",
+      "application_status": "open",
+      "directory_tier": "funded-or-low-fee",
+      "funding_tier": "low-fee",
+      "financial_summary": "Participation fee (without accommodation) is EUR 60 for participants who are currently living in Low GDP Countries* / EUR 155 for participants from High GDP countries · Participants pay for travel",
+      "fee": "Participation fee (without accommodation) is EUR 60 for participants who are currently living in Low GDP Countries* / EUR 155 for participants from High GDP countries",
+      "fee_eur": 155.0,
+      "funding_available": false,
+      "funding_type": [],
+      "funding_scope": "",
+      "financial_terms": {
+        "participation_fee": "Participation fee (without accommodation) is EUR 60 for participants who are currently living in Low GDP Countries* / EUR 155 for participants from High GDP countries",
+        "fee_eur": 155.0,
+        "fee_status": "stated",
+        "support_status": "not_offered",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "not_covered",
+        "cost_status": "paid",
+        "fee_options": [
+          {
+            "amount": 60.0,
+            "currency": "EUR",
+            "conditions": "for participants who are currently living in Low GDP Countries*"
+          },
+          {
+            "amount": 155.0,
+            "currency": "EUR",
+            "conditions": "for participants from High GDP countries"
+          }
+        ]
+      },
+      "topics": [
+        "education research"
+      ],
+      "primary_topics": [
+        "education research"
+      ],
+      "secondary_topics": [],
+      "summary": "\"On Meaning and Impact of Educational Research\" The central theme of this year's Summer School is the meaning and impact of educational research. We invite emerging researchers to reflect on their own research projects and their significance for society, educational practice, and their own professional development. By considering ourselves and our research as situated within broader social, cultural, and other contexts, we will explore how educational research can help us make sense of an increasingly complex and uncertain world.",
+      "summary_zh": "“教育研究的意义与影响” 今年暑期学校的核心主题是教育研究的意义与影响。我们邀请新兴研究者反思自身的研究项目及其对社会、教育实践和个人职业发展的意义。通过将我们自身及我们的研究置于更广泛的社会、文化及其他背景之中，我们将探讨教育研究如何帮助我们理解一个日益复杂且不确定的世界。",
+      "eligibility": "doctoral and research students who primarily come from or study in EERA‘s member countries, allthough we welcome applicants from outside Europe as well",
+      "eligibility_zh": "主要来自或就读于 EERA 成员国家的博士生和研究人员，不过我们也欢迎来自欧洲以外的申请者",
       "sessions": []
     },
     {
