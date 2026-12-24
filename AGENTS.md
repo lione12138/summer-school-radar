@@ -70,7 +70,7 @@ Key modules:
 - `src/research_school_radar/site_programme.py` — recurring programme history-page rendering; opportunity detail pages remain individual editions.
 - `src/research_school_radar/site_localization.py` — builds single-language `/en/` and `/zh/` page trees with localized metadata, canonical URLs, reciprocal `hreflang`, and explicit language links.
 - `src/research_school_radar/site_localized_build.py` — prepares localized page metadata, translates JSON-LD text, writes the language trees, and enumerates their sitemap URLs.
-- `src/research_school_radar/site_language_selector.py` — renders the lightweight root `x-default` language choice; the complete homepages live at `/en/` and `/zh/`.
+- The `x-default` root serves the English directory directly. Keep the header language switch available on mobile and desktop and preserve `/en/` and `/zh/` URLs.
 - `src/research_school_radar/site_freshness.py` — separates full source-scan freshness from daily deadline refreshes and merges per-source manifest health.
 - `src/research_school_radar/site_withdrawal.py` — persistent snapshot withdrawal IDs, catalogue removal, and bilingual notices at previously published URLs.
 - `src/research_school_radar/scan_quality.py` — per-source output and unresolved-field metrics, plus persistent-failure warnings.

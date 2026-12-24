@@ -65,7 +65,7 @@ The website combines scanner results with records verified by maintainers. The h
 
 Use the filters to narrow results by country, study stage, deadline month, support type and subject. Only explicitly tagged options are matched. Bookmark the filtered URL or subscribe to the [main RSS channel](https://lione12138.github.io/summer-school-radar/feed.xml) or one of the two funding channels above. Known deadlines include Google Calendar, Outlook and downloadable calendar links. History search covers retained closed editions and displays 15 results at a time.
 
-English and Simplified Chinese have crawlable, single-language URL trees under `/en/` and `/zh/`, with reciprocal `hreflang` links. The root `/` is a lightweight `x-default` language selector, so search snippets do not concatenate two complete language versions. Topic landing pages are generated only when at least two distinct programmes match a maintained theme, avoiding empty or one-record SEO pages.
+English and Simplified Chinese have crawlable, single-language URL trees under `/en/` and `/zh/`, with reciprocal `hreflang` links. The root `/` opens the full English directory. Use the upper-right 中文 or EN link to switch languages on the current page. Topic landing pages are generated only when at least two distinct programmes match a maintained theme, avoiding empty or one-record SEO pages.
 
 ```text
 site/index.html

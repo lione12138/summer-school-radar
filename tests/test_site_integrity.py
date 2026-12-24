@@ -36,7 +36,7 @@ def test_integrity_validation_finds_broken_internal_link_and_public_build_artifa
     _published_site(tmp_path)
     index = tmp_path / "index.html"
     index.write_text(
-        index.read_text(encoding="utf-8").replace('href="en/"', 'href="missing/"'),
+        index.read_text(encoding="utf-8").replace('href="zh/"', 'href="missing/"'),
         encoding="utf-8",
     )
     (tmp_path / "candidates.json").write_text("{}", encoding="utf-8")
@@ -45,3 +45,10 @@ def test_integrity_validation_finds_broken_internal_link_and_public_build_artifa
 
     assert any("broken internal reference" in error for error in errors)
     assert "internal build artifact is public: candidates.json" in errors
+
+
+def test_integrity_rejects_a_root_page_missing_the_english_listings(tmp_path) -> None:
+    _published_site(tmp_path)
+    index = tmp_path / "index.html"
+    index.write_text(index.read_text(encoding="utf-8").replace("data-status=", "data-missing="), encoding="utf-8")
+    assert "root and English homepage editions differ" in validate_site(tmp_path)

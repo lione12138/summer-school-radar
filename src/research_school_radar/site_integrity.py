@@ -164,7 +164,8 @@ def _validate_open_calls(site_dir: Path, api: dict, catalogue: dict) -> list[str
                 continue
             if edition.get("id") not in current or (edition.get("deadline") or as_of) < as_of:
                 errors.append(f"stale programme status: {edition.get('id')}")
-    for lang in ("en", "zh"):
+    homepage_ids = {}
+    for lang in ("", "en", "zh"):
         path = site_dir / lang / "index.html"
         if not path.is_file():
             continue
@@ -176,6 +177,9 @@ def _validate_open_calls(site_dir: Path, api: dict, catalogue: dict) -> list[str
                     or row.get("data-funding") != current.get(identity)):
                 errors.append(f"duplicate, stale or mismatched {lang} card: {identity}")
             seen.add(identity)
+        homepage_ids[lang] = seen
+    if homepage_ids.get("") != homepage_ids.get("en"):
+        errors.append("root and English homepage editions differ")
     for filename, tier in (("feed.xml", None), ("feed-funded.xml", "funded"), ("feed-competitive.xml", "competitive")):
         try:
             feed = ElementTree.parse(site_dir / filename)

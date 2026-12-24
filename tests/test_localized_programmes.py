@@ -11,6 +11,7 @@ from research_school_radar.filter import apply_hard_filters
 from research_school_radar.models import ProgrammeSession
 from research_school_radar.programme_catalog import programme_identity
 from research_school_radar.site import write_site
+from research_school_radar.site_seo import SITE_URL
 from research_school_radar.site_topics import available_topic_pages
 
 
@@ -89,19 +90,36 @@ def test_language_directories_are_single_language_and_reciprocal(tmp_path) -> No
     assert "申请、费用与截止日期" not in event["name"]
 
 
-def test_x_default_root_is_only_a_language_selector(tmp_path) -> None:
-    candidate = _candidate("Example Hydrology School", "edition:selector")
+def test_x_default_root_opens_the_english_directory_without_a_redirect(tmp_path) -> None:
+    candidate = _candidate("Example Hydrology School", "edition:root")
     write_site([candidate], [], tmp_path)
 
     root = BeautifulSoup((tmp_path / "index.html").read_text(encoding="utf-8"), "html.parser")
+    english = BeautifulSoup((tmp_path / "en/index.html").read_text(encoding="utf-8"), "html.parser")
     text = root.get_text(" ", strip=True)
     alternates = {tag["hreflang"]: tag["href"] for tag in root.select('link[rel="alternate"][hreflang]')}
 
-    assert root.select_one('a[href="en/"]') is not None
-    assert root.select_one('a[href="zh/"]') is not None
-    assert candidate.title not in text
+    assert root.html["lang"] == "en"
+    assert root.body["data-language"] == "en"
+    assert not root.select_one('meta[http-equiv="refresh"], .language-options, #lang-toggle')
+    assert text == english.get_text(" ", strip=True)
+    assert candidate.title in text
     assert candidate.title_zh not in text
-    assert "filters.js" not in str(root)
+    switch = root.select_one('.topbar .links > a.toggle')
+    assert switch["href"] == "zh/" and switch.get_text(strip=True) == "中文"
+    assert switch["hreflang"] == switch["lang"] == "zh-Hans"
+    assert root.select_one('a[href="en/sources.html"]')
+    assert root.select_one('a[href^="en/opportunities/"]')
+    assert root.select_one('link[href="assets/css/base.css"]')
+    assert root.select_one('script[src="assets/js/filters.js"]')
+    assert root.select_one('script[src="assets/js/theme-boot.js"]')
+    assert not root.select_one('script[src*="i18n"], [href^="../"], [src^="../"]')
+    assert root.select_one('link[rel="canonical"]')["href"] == SITE_URL
+    assert root.select_one('meta[property="og:url"]')["content"] == SITE_URL
+    schema = json.loads(root.select_one('script[type="application/ld+json"]').string)
+    website = next(item for item in schema if item["@type"] == "WebSite")
+    assert website["url"] == SITE_URL and website["inLanguage"] == "en"
+    assert SITE_URL + "en/opportunities/" in json.dumps(schema)
     assert alternates["x-default"].endswith("/summer-school-radar/")
     assert alternates["en"].endswith("/en/")
     assert alternates["zh-Hans"].endswith("/zh/")

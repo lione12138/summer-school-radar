@@ -2,7 +2,6 @@ from bs4 import BeautifulSoup
 import pytest
 
 from research_school_radar.site_assets import read_static_asset
-from research_school_radar.site_language_selector import render_language_selector
 from research_school_radar.site_localization import localize_html, read_i18n_contract
 from research_school_radar.site_sources_page import render_sources_page
 
@@ -76,11 +75,12 @@ def test_repeated_failure_link_targets_only_enabled_sources_over_the_threshold()
     assert directory.select_one("option[value=persistent]").get_text(strip=True).endswith("（1）")
 
 
-def test_language_choices_are_explicit_accessible_links():
-    root = BeautifulSoup(render_language_selector({}), "html.parser")
-    assert not root.select_one("meta[http-equiv=refresh]")
-    choices = root.select(".language-options a")
-    assert [(item["href"], item["lang"]) for item in choices] == [("en/", "en"), ("zh/", "zh-Hans")]
-    for choice in choices:
-        for attr in ("aria-labelledby", "aria-describedby"):
-            assert all(choice.find(id=token) for token in choice[attr].split())
+@pytest.mark.parametrize("language, target, label, tag", [
+    ("en", "zh", "中文", "zh-Hans"), ("zh", "en", "EN", "en"),
+])
+def test_language_switch_is_a_direct_link_outside_the_collapsible_menu(language, target, label, tag):
+    switch = localized_directory([], language).select_one(".topbar .links > a.toggle")
+    assert switch["href"] == f"../{target}/sources.html"
+    assert switch["lang"] == switch["hreflang"] == tag
+    assert switch.get_text(strip=True) == label
+    assert switch["aria-label"]

@@ -35,7 +35,6 @@ from .site_filters import canonical_topics
 from .site_history import archive_display_copy, refresh_retained_editions
 from .site_home_page import render_site
 from .site_localized_build import sitemap_pages, write_localized_site
-from .site_language_selector import render_language_selector
 from .site_paths import candidate_detail_filename
 from .site_programme import render_programme_page
 from .site_public_api import public_api_payload
@@ -281,7 +280,6 @@ def write_site(
     _copy_og_image(output_dir)
     _copy_verification_files(output_dir)
     tracked_sources = sum(1 for source in sources if source.get("enabled", True) and not source.get("check_manually"))
-    path = output_dir / "index.html"
     index_html = render_site(
         homepage_candidates,
         errors + _manual_source_notes(sources),
@@ -293,7 +291,6 @@ def write_site(
         scan_manifest=scan_manifest,
     )
     warn_localization_issues(index_html, "index.html", i18n_source)
-    write_text_atomic(path, index_html)
     write_localized_site(
         output_dir,
         index_html=index_html,
@@ -303,14 +300,9 @@ def write_site(
         topic_pages=topic_pages,
         i18n_source=i18n_source,
     )
-    # The x-default root is deliberately a lightweight language selector. The
-    # complete, indexable directory lives under the explicit language URLs.
-    write_text_atomic(path, render_language_selector(site_config or {}))
     write_text_atomic(output_dir / "404.html", render_template("not_found.html", root=_SITE_URL))
     write_text_atomic(output_dir / "sitemap.xml", sitemap_xml(sitemap_pages(output_dir)))
-    # Return the English directory page for backwards compatibility with the
-    # Python API: callers historically consumed the substantive homepage from
-    # this return value, while the public x-default root is now only a selector.
+    # Preserve the path returned to existing Python callers.
     return output_dir / "en" / "index.html"
 
 

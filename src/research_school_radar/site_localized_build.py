@@ -4,10 +4,11 @@ from pathlib import Path
 from typing import Any, Callable
 from urllib.parse import quote
 
+from .atomic_io import write_text_atomic
 from .localization import financial_summary_zh
 from .models import Candidate
 from .site_components import public_location, public_location_zh
-from .site_localization import LANGUAGES, read_i18n_contract, write_localized_page
+from .site_localization import LANGUAGES, localize_html, read_i18n_contract, write_localized_page
 from .site_paths import candidate_detail_filename
 from .site_seo import SITE_DESCRIPTION, SITE_TITLE, seo_description
 from .site_topics import TopicFacet
@@ -45,6 +46,15 @@ def write_localized_site(
             "浏览 Summa 持续监测的大学、研究机构和科研网络官方来源。",
         ),
     }
+    # Render the English directory in place, with paths relative to the site
+    # root. This also works under a project subdirectory without JavaScript.
+    write_text_atomic(
+        output_dir / "index.html",
+        localize_html(
+            index_html, language="en", page_path="", root_prefix="", i18n=i18n,
+            title=SITE_TITLE, description=SITE_DESCRIPTION, jsonld_text_map=text_map,
+        ),
+    )
     for language in LANGUAGES:
         title, description = home_metadata[language]
         write_localized_page(

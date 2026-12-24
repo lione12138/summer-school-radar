@@ -66,11 +66,13 @@ def localize_html(
     _translate_ui(soup, language, i18n)
     _select_bilingual_content(soup, language)
     _remove_bilingual_runtime_attributes(soup)
-    _rewrite_local_paths(soup, root_prefix)
-    _replace_language_toggle(soup, language, page_path)
+    at_root = not root_prefix and not page_path
+    _rewrite_local_paths(soup, root_prefix, directory=f"{language}/" if at_root else "")
+    _replace_language_toggle(soup, language, page_path, root_prefix)
     _replace_language_scripts(soup, root_prefix)
-    _set_seo_metadata(soup, language, page_path, title, description)
-    _localize_jsonld(soup, language, title, description, jsonld_text_map or {})
+    home_url = SITE_URL if at_root else SITE_URL + language + "/"
+    _set_seo_metadata(soup, home_url + page_path, page_path, title, description)
+    _localize_jsonld(soup, language, title, description, jsonld_text_map or {}, home_url)
     return str(soup)
 
 
@@ -122,7 +124,7 @@ def _remove_bilingual_runtime_attributes(soup: BeautifulSoup) -> None:
                 del element.attrs[attribute]
 
 
-def _rewrite_local_paths(soup: BeautifulSoup, root_prefix: str) -> None:
+def _rewrite_local_paths(soup: BeautifulSoup, root_prefix: str, *, directory: str) -> None:
     for element in soup.find_all(True):
         for attr in ("href", "src"):
             value = element.get(attr)
@@ -131,6 +133,9 @@ def _rewrite_local_paths(soup: BeautifulSoup, root_prefix: str) -> None:
             normalized = value
             while normalized.startswith("../"):
                 normalized = normalized[3:]
+            if directory and normalized.startswith(("sources.html", "opportunities/", "programmes/", "topics/")):
+                element[attr] = directory + normalized
+                continue
             if (
                 normalized.startswith("assets/")
                 or normalized
@@ -145,18 +150,16 @@ def _rewrite_local_paths(soup: BeautifulSoup, root_prefix: str) -> None:
                 element[attr] = root_prefix + normalized
 
 
-def _replace_language_toggle(soup: BeautifulSoup, language: str, page_path: str) -> None:
+def _replace_language_toggle(soup: BeautifulSoup, language: str, page_path: str, root_prefix: str) -> None:
     toggle = soup.find(id="lang-toggle")
     if not isinstance(toggle, Tag):
         return
     other = "zh" if language == "en" else "en"
-    other_path = f"../../{other}/{page_path}" if "/" in page_path else f"../{other}/{page_path}"
-    if not page_path:
-        other_path = f"../{other}/"
-    link = soup.new_tag("a", href=other_path)
+    link = soup.new_tag("a", href=f"{root_prefix}{other}/{page_path}")
+    link["lang"] = link["hreflang"] = LANGUAGE_TAGS[other]
     link["class"] = toggle.get("class", [])
     link["aria-label"] = "切换到中文" if language == "en" else "Switch to English"
-    link.string = "中" if language == "en" else "EN"
+    link.string = "中文" if language == "en" else "EN"
     toggle.replace_with(link)
 
 
@@ -171,12 +174,11 @@ def _replace_language_scripts(soup: BeautifulSoup, root_prefix: str) -> None:
 
 def _set_seo_metadata(
     soup: BeautifulSoup,
-    language: str,
+    canonical: str,
     page_path: str,
     title: str | None,
     description: str | None,
 ) -> None:
-    canonical = language_urls(page_path)["zh-Hans" if language == "zh" else "en"]
     canonical_tag = soup.find("link", rel="canonical")
     if isinstance(canonical_tag, Tag):
         canonical_tag["href"] = canonical
@@ -209,13 +211,14 @@ def _localize_jsonld(
     title: str | None,
     description: str | None,
     text_map: dict[str, str],
+    home_url: str,
 ) -> None:
     for script in soup.find_all("script", attrs={"type": "application/ld+json"}):
         try:
             payload = json.loads(script.string or "")
         except json.JSONDecodeError:
             continue
-        localized = _walk_jsonld(payload, language, text_map)
+        localized = _walk_jsonld(payload, language, text_map, home_url)
         if isinstance(localized, dict) and localized.get("@type") in {
             "CollectionPage",
             "WebPage",
@@ -227,11 +230,11 @@ def _localize_jsonld(
         script.string = json.dumps(localized, ensure_ascii=False, indent=2)
 
 
-def _walk_jsonld(value: Any, language: str, text_map: dict[str, str]) -> Any:
+def _walk_jsonld(value: Any, language: str, text_map: dict[str, str], home_url: str) -> Any:
     if isinstance(value, list):
-        return [_walk_jsonld(item, language, text_map) for item in value]
+        return [_walk_jsonld(item, language, text_map, home_url) for item in value]
     if isinstance(value, dict):
-        result = {key: _walk_jsonld(item, language, text_map) for key, item in value.items()}
+        result = {key: _walk_jsonld(item, language, text_map, home_url) for key, item in value.items()}
         if "inLanguage" in result:
             result["inLanguage"] = LANGUAGE_TAGS[language]
         return result
@@ -240,7 +243,7 @@ def _walk_jsonld(value: Any, language: str, text_map: dict[str, str]) -> Any:
     if language == "zh" and value in text_map and text_map[value]:
         return text_map[value]
     if value == SITE_URL:
-        return SITE_URL + language + "/"
+        return home_url
     for prefix in ("opportunities/", "programmes/", "topics/", "sources.html"):
         absolute = SITE_URL + prefix
         if value.startswith(absolute):

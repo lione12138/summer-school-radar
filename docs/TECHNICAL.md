@@ -673,7 +673,10 @@ records with unresolved deadlines, mode, duration, title, or link remain fail-cl
 
 Curated opportunities from `data/opportunities.yml` are rendered first. Automatic results are split into funded/accessible recommendations, plainly labelled verified self-funded schools, and capped organizer-balanced ordinary official listings. A separate library shows verified closed editions for discovery. Every edition keeps a permanent detail page and points to a durable programme history page. The programme catalogue is carried across deployments, so a later edition joins the existing programme instead of replacing its history. Unsafe or deadline-uncertain near-matches stay internal.
 
-The root homepage is a lightweight `x-default` language selector. `/en/` and
+The `x-default` homepage renders the English directory directly, links to English
+subpages and shares the upper-right language switch with the localized pages.
+The switch is a normal link and preserves queries and fragments when JavaScript
+is available. Both `/en/` and
 `/zh/` contain the complete single-language directory, have language-specific
 canonical URLs and metadata, and link to one another with reciprocal
 `hreflang`. Detail, programme, topic, and source pages remain available in the
