@@ -10,53 +10,56 @@
     "success_ratio": 0.886
   },
   "http_cache": {
-    "requests": 580,
-    "hits_304": 99,
-    "stale_fallbacks": 5,
-    "stores": 447
+    "requests": 588,
+    "hits_304": 83,
+    "stale_fallbacks": 8,
+    "stores": 469
   },
   "candidates": {
-    "extracted": 266,
-    "published_snapshot": 251
+    "extracted": 271,
+    "published_snapshot": 255
   },
   "ai": {
     "semantic_enabled": true,
     "llm_extraction_enabled": true,
     "broad_discovery_enabled": true,
-    "broad_discovery_provider": "brave",
+    "broad_discovery_provider": "serper",
     "refinement_provider": "brave",
     "broad_discovery": {
       "queries": 24,
-      "results": 150,
-      "unique_results": 142,
-      "results_accepted": 40,
-      "results_rejected": 92,
-      "pages_fetched": 34,
+      "results": 108,
+      "unique_results": 108,
+      "results_accepted": 39,
+      "results_rejected": 49,
+      "pages_fetched": 32,
       "candidates_extracted": 18,
-      "candidates_ranked": 20,
-      "candidates_fully_qualified": 2,
-      "query_round": 2,
+      "candidates_ranked": 19,
+      "candidates_fully_qualified": 3,
+      "query_round": 3,
       "empty_source_recovery_queries": 4,
-      "empty_source_recovery_results": 18,
-      "aggregator_leads": 9,
-      "official_resolution_queries": 8,
-      "official_resolution_results": 37,
-      "prefilter_passed": 58,
-      "already_known": 2,
-      "page_budget_skipped": 16,
-      "rejected_aggregate_listing": 5,
-      "rejected_aggregator_domain": 33,
-      "rejected_excluded_programme_type": 7,
-      "rejected_missing_official_signal": 5,
-      "rejected_missing_programme_signal": 38,
-      "rejected_past_year": 1,
-      "rejected_unsupported_document": 3,
-      "recovered_pages": 3,
+      "empty_source_recovery_results": 3,
+      "aggregator_leads": 3,
+      "official_resolution_queries": 3,
+      "official_resolution_results": 6,
+      "prefilter_passed": 59,
+      "already_known": 0,
+      "page_budget_skipped": 20,
+      "rejected_aggregator_domain": 7,
+      "rejected_excluded_programme_type": 2,
+      "rejected_missing_official_signal": 6,
+      "rejected_missing_programme_signal": 6,
+      "rejected_search_redirect": 17,
+      "rejected_social_domain": 9,
+      "rejected_unsupported_document": 2,
+      "rechecks_requested": 1,
+      "rechecks_fetched": 1,
+      "recovered_pages": 2,
       "candidates_audit_verified": 1,
       "candidates_published": 1,
-      "search_published": 1,
-      "search_audited": 5,
-      "search_linked_pages": 1
+      "search_published": 0,
+      "search_audited": 3,
+      "search_linked_pages": 0,
+      "rechecks_published": 1
     }
   },
   "source_health": [
@@ -311,7 +314,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 2,
+      "consecutive_empty_scans": 3,
       "coverage_stage": "no_extraction",
       "extraction_pages": 1,
       "linked_fetch_failures": 0
@@ -321,7 +324,7 @@
       "status": "failed",
       "last_attempt": "2026-12-24",
       "last_success": "2026-11-27",
-      "consecutive_failures": 12,
+      "consecutive_failures": 13,
       "fetch_health": "failed",
       "scanner_records": 0,
       "extracted_records": 0,
@@ -359,7 +362,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 42,
+      "consecutive_empty_scans": 43,
       "coverage_stage": "no_eligible_page",
       "extraction_pages": 0,
       "linked_fetch_failures": 0
@@ -449,7 +452,7 @@
       "status": "failed",
       "last_attempt": "2026-12-24",
       "last_success": "2026-12-21",
-      "consecutive_failures": 2,
+      "consecutive_failures": 3,
       "cached_announcement_rechecked": true,
       "fetch_health": "failed",
       "scanner_records": 1,
@@ -488,7 +491,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 4,
+      "consecutive_empty_scans": 5,
       "coverage_stage": "no_eligible_page",
       "extraction_pages": 0,
       "linked_fetch_failures": 0
@@ -504,7 +507,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 44,
+      "consecutive_empty_scans": 45,
       "coverage_stage": "listing_empty",
       "extraction_pages": 0,
       "linked_fetch_failures": 0
@@ -520,7 +523,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 44,
+      "consecutive_empty_scans": 45,
       "coverage_stage": "no_eligible_page",
       "extraction_pages": 0,
       "linked_fetch_failures": 0
@@ -530,7 +533,7 @@
       "status": "failed",
       "last_attempt": "2026-12-24",
       "last_success": "2026-07-15",
-      "consecutive_failures": 72,
+      "consecutive_failures": 73,
       "fetch_health": "failed",
       "scanner_records": 0,
       "extracted_records": 0,
@@ -568,7 +571,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 41,
+      "consecutive_empty_scans": 42,
       "coverage_stage": "no_extraction",
       "extraction_pages": 1,
       "linked_fetch_failures": 0
@@ -616,7 +619,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 27,
+      "consecutive_empty_scans": 28,
       "coverage_stage": "no_eligible_page",
       "extraction_pages": 0,
       "linked_fetch_failures": 0
@@ -632,7 +635,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 44,
+      "consecutive_empty_scans": 45,
       "coverage_stage": "listing_empty",
       "extraction_pages": 0,
       "linked_fetch_failures": 0
@@ -648,25 +651,25 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 2,
+      "consecutive_empty_scans": 3,
       "coverage_stage": "no_eligible_page",
       "extraction_pages": 0,
       "linked_fetch_failures": 0
     },
     {
       "name": "Asian Institute of Technology",
-      "status": "failed",
+      "status": "healthy",
       "last_attempt": "2026-12-24",
-      "last_success": "2026-09-23",
-      "consecutive_failures": 41,
-      "fetch_health": "failed",
-      "scanner_records": 0,
-      "extracted_records": 0,
+      "last_success": "2026-12-24",
+      "consecutive_failures": 0,
+      "fetch_health": "healthy",
+      "scanner_records": 2,
+      "extracted_records": 2,
       "public_open_records": 0,
-      "extraction_health": "unavailable",
+      "extraction_health": "records_found",
       "consecutive_empty_scans": 0,
-      "coverage_stage": "http_403",
-      "extraction_pages": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 3,
       "linked_fetch_failures": 0
     },
     {
@@ -712,7 +715,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 44,
+      "consecutive_empty_scans": 45,
       "coverage_stage": "no_eligible_page",
       "extraction_pages": 0,
       "linked_fetch_failures": 0
@@ -728,7 +731,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 44,
+      "consecutive_empty_scans": 45,
       "coverage_stage": "no_eligible_page",
       "extraction_pages": 0,
       "linked_fetch_failures": 0
@@ -754,7 +757,7 @@
       "status": "failed",
       "last_attempt": "2026-12-24",
       "last_success": "2026-09-23",
-      "consecutive_failures": 41,
+      "consecutive_failures": 42,
       "fetch_health": "failed",
       "scanner_records": 0,
       "extracted_records": 0,
@@ -770,7 +773,7 @@
       "status": "failed",
       "last_attempt": "2026-12-24",
       "last_success": "2026-09-11",
-      "consecutive_failures": 47,
+      "consecutive_failures": 48,
       "fetch_health": "failed",
       "scanner_records": 0,
       "extracted_records": 0,
@@ -786,7 +789,7 @@
       "status": "failed",
       "last_attempt": "2026-12-24",
       "last_success": "2026-11-11",
-      "consecutive_failures": 20,
+      "consecutive_failures": 21,
       "fetch_health": "failed",
       "scanner_records": 0,
       "extracted_records": 0,
@@ -824,7 +827,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 29,
+      "consecutive_empty_scans": 30,
       "coverage_stage": "no_eligible_page",
       "extraction_pages": 0,
       "linked_fetch_failures": 0
@@ -872,7 +875,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 44,
+      "consecutive_empty_scans": 45,
       "coverage_stage": "no_extraction",
       "extraction_pages": 1,
       "linked_fetch_failures": 0
@@ -882,7 +885,7 @@
       "status": "failed",
       "last_attempt": "2026-12-24",
       "last_success": null,
-      "consecutive_failures": 60,
+      "consecutive_failures": 61,
       "fetch_health": "failed",
       "scanner_records": 0,
       "extracted_records": 0,
@@ -1016,7 +1019,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 44,
+      "consecutive_empty_scans": 45,
       "coverage_stage": "no_eligible_page",
       "extraction_pages": 0,
       "linked_fetch_failures": 0
@@ -1064,7 +1067,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 22,
+      "consecutive_empty_scans": 23,
       "coverage_stage": "no_extraction",
       "extraction_pages": 1,
       "linked_fetch_failures": 5
@@ -1096,7 +1099,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 44,
+      "consecutive_empty_scans": 45,
       "coverage_stage": "no_extraction",
       "extraction_pages": 4,
       "linked_fetch_failures": 0
@@ -1112,7 +1115,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 44,
+      "consecutive_empty_scans": 45,
       "coverage_stage": "no_eligible_page",
       "extraction_pages": 0,
       "linked_fetch_failures": 0
@@ -1176,7 +1179,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 44,
+      "consecutive_empty_scans": 45,
       "coverage_stage": "no_extraction",
       "extraction_pages": 4,
       "linked_fetch_failures": 0
@@ -1192,7 +1195,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 44,
+      "consecutive_empty_scans": 45,
       "coverage_stage": "no_eligible_page",
       "extraction_pages": 0,
       "linked_fetch_failures": 0
@@ -1220,12 +1223,12 @@
       "last_success": "2026-12-24",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
-      "scanner_records": 0,
-      "extracted_records": 0,
+      "scanner_records": 1,
+      "extracted_records": 1,
       "public_open_records": 0,
-      "extraction_health": "no_records",
-      "consecutive_empty_scans": 44,
-      "coverage_stage": "no_extraction",
+      "extraction_health": "records_found",
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
       "extraction_pages": 1,
       "linked_fetch_failures": 0
     },
@@ -1240,7 +1243,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 44,
+      "consecutive_empty_scans": 45,
       "coverage_stage": "no_eligible_page",
       "extraction_pages": 0,
       "linked_fetch_failures": 0
@@ -1256,7 +1259,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 44,
+      "consecutive_empty_scans": 45,
       "coverage_stage": "no_eligible_page",
       "extraction_pages": 0,
       "linked_fetch_failures": 0
@@ -1288,7 +1291,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 44,
+      "consecutive_empty_scans": 45,
       "coverage_stage": "no_eligible_page",
       "extraction_pages": 0,
       "linked_fetch_failures": 0
@@ -1304,7 +1307,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 24,
+      "consecutive_empty_scans": 25,
       "coverage_stage": "no_extraction",
       "extraction_pages": 1,
       "linked_fetch_failures": 0
@@ -1320,7 +1323,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 44,
+      "consecutive_empty_scans": 45,
       "coverage_stage": "no_eligible_page",
       "extraction_pages": 0,
       "linked_fetch_failures": 0
@@ -1336,7 +1339,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 44,
+      "consecutive_empty_scans": 45,
       "coverage_stage": "no_extraction",
       "extraction_pages": 1,
       "linked_fetch_failures": 0
@@ -1346,7 +1349,7 @@
       "status": "failed",
       "last_attempt": "2026-12-24",
       "last_success": "2026-12-23",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "fetch_health": "failed",
       "scanner_records": 0,
       "extracted_records": 0,
@@ -1368,7 +1371,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 44,
+      "consecutive_empty_scans": 45,
       "coverage_stage": "no_eligible_page",
       "extraction_pages": 0,
       "linked_fetch_failures": 0
@@ -1384,7 +1387,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 44,
+      "consecutive_empty_scans": 45,
       "coverage_stage": "no_eligible_page",
       "extraction_pages": 0,
       "linked_fetch_failures": 0
@@ -1400,7 +1403,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 44,
+      "consecutive_empty_scans": 45,
       "coverage_stage": "no_eligible_page",
       "extraction_pages": 0,
       "linked_fetch_failures": 0
@@ -1416,7 +1419,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 29,
+      "consecutive_empty_scans": 30,
       "coverage_stage": "no_eligible_page",
       "extraction_pages": 0,
       "linked_fetch_failures": 0
@@ -1432,7 +1435,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 44,
+      "consecutive_empty_scans": 45,
       "coverage_stage": "no_extraction",
       "extraction_pages": 1,
       "linked_fetch_failures": 0
@@ -1442,7 +1445,7 @@
       "status": "failed",
       "last_attempt": "2026-12-24",
       "last_success": "2026-11-13",
-      "consecutive_failures": 19,
+      "consecutive_failures": 20,
       "fetch_health": "failed",
       "scanner_records": 0,
       "extracted_records": 0,
@@ -1512,7 +1515,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 11,
+      "consecutive_empty_scans": 12,
       "coverage_stage": "no_eligible_page",
       "extraction_pages": 0,
       "linked_fetch_failures": 0
@@ -1528,7 +1531,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 29,
+      "consecutive_empty_scans": 30,
       "coverage_stage": "no_eligible_page",
       "extraction_pages": 0,
       "linked_fetch_failures": 0
@@ -1544,7 +1547,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 44,
+      "consecutive_empty_scans": 45,
       "coverage_stage": "no_extraction",
       "extraction_pages": 2,
       "linked_fetch_failures": 0
@@ -1586,7 +1589,7 @@
       "status": "failed",
       "last_attempt": "2026-12-24",
       "last_success": "2026-10-28",
-      "consecutive_failures": 26,
+      "consecutive_failures": 27,
       "fetch_health": "failed",
       "scanner_records": 0,
       "extracted_records": 0,
@@ -1640,7 +1643,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 44,
+      "consecutive_empty_scans": 45,
       "coverage_stage": "no_extraction",
       "extraction_pages": 1,
       "linked_fetch_failures": 0
@@ -1656,7 +1659,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 44,
+      "consecutive_empty_scans": 45,
       "coverage_stage": "no_eligible_page",
       "extraction_pages": 0,
       "linked_fetch_failures": 0
@@ -1704,7 +1707,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 44,
+      "consecutive_empty_scans": 45,
       "coverage_stage": "no_eligible_page",
       "extraction_pages": 0,
       "linked_fetch_failures": 0
@@ -1720,7 +1723,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 44,
+      "consecutive_empty_scans": 45,
       "coverage_stage": "no_extraction",
       "extraction_pages": 1,
       "linked_fetch_failures": 0
@@ -1736,7 +1739,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "coverage_stage": "no_eligible_page",
       "extraction_pages": 0,
       "linked_fetch_failures": 0
@@ -1795,7 +1798,7 @@
       "status": "failed",
       "last_attempt": "2026-12-24",
       "last_success": "2026-12-23",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "fetch_health": "failed",
       "scanner_records": 1,
       "extracted_records": 1,
@@ -1833,7 +1836,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 44,
+      "consecutive_empty_scans": 45,
       "coverage_stage": "no_eligible_page",
       "extraction_pages": 0,
       "linked_fetch_failures": 0
@@ -1849,7 +1852,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 44,
+      "consecutive_empty_scans": 45,
       "coverage_stage": "no_extraction",
       "extraction_pages": 4,
       "linked_fetch_failures": 0
@@ -1865,7 +1868,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 44,
+      "consecutive_empty_scans": 45,
       "coverage_stage": "no_eligible_page",
       "extraction_pages": 0,
       "linked_fetch_failures": 0
@@ -1875,7 +1878,7 @@
       "status": "failed",
       "last_attempt": "2026-12-24",
       "last_success": "2026-09-09",
-      "consecutive_failures": 48,
+      "consecutive_failures": 49,
       "fetch_health": "failed",
       "scanner_records": 0,
       "extracted_records": 0,
@@ -1909,13 +1912,13 @@
       "last_success": "2026-12-24",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
-      "scanner_records": 0,
-      "extracted_records": 0,
+      "scanner_records": 1,
+      "extracted_records": 1,
       "public_open_records": 0,
-      "extraction_health": "no_records",
-      "consecutive_empty_scans": 21,
-      "coverage_stage": "no_extraction",
-      "extraction_pages": 1,
+      "extraction_health": "records_found",
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
+      "extraction_pages": 2,
       "linked_fetch_failures": 0
     },
     {
@@ -1945,7 +1948,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 44,
+      "consecutive_empty_scans": 45,
       "coverage_stage": "no_eligible_page",
       "extraction_pages": 0,
       "linked_fetch_failures": 0
@@ -1977,7 +1980,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 44,
+      "consecutive_empty_scans": 45,
       "coverage_stage": "no_eligible_page",
       "extraction_pages": 0,
       "linked_fetch_failures": 0
@@ -2009,7 +2012,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 44,
+      "consecutive_empty_scans": 45,
       "coverage_stage": "no_eligible_page",
       "extraction_pages": 0,
       "linked_fetch_failures": 0
@@ -2089,7 +2092,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 21,
+      "consecutive_empty_scans": 22,
       "coverage_stage": "no_eligible_page",
       "extraction_pages": 0,
       "linked_fetch_failures": 0
@@ -2105,7 +2108,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 44,
+      "consecutive_empty_scans": 45,
       "coverage_stage": "no_eligible_page",
       "extraction_pages": 0,
       "linked_fetch_failures": 0
@@ -2121,7 +2124,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 13,
+      "consecutive_empty_scans": 14,
       "coverage_stage": "no_extraction",
       "extraction_pages": 1,
       "linked_fetch_failures": 1
@@ -2153,7 +2156,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 44,
+      "consecutive_empty_scans": 45,
       "coverage_stage": "no_eligible_page",
       "extraction_pages": 0,
       "linked_fetch_failures": 0
@@ -2195,7 +2198,7 @@
       "status": "failed",
       "last_attempt": "2026-12-24",
       "last_success": "2026-12-23",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "fetch_health": "failed",
       "scanner_records": 0,
       "extracted_records": 0,
@@ -2233,7 +2236,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 44,
+      "consecutive_empty_scans": 45,
       "coverage_stage": "no_eligible_page",
       "extraction_pages": 0,
       "linked_fetch_failures": 0
@@ -2249,7 +2252,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 44,
+      "consecutive_empty_scans": 45,
       "coverage_stage": "no_eligible_page",
       "extraction_pages": 0,
       "linked_fetch_failures": 0
@@ -2265,7 +2268,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 44,
+      "consecutive_empty_scans": 45,
       "coverage_stage": "no_eligible_page",
       "extraction_pages": 0,
       "linked_fetch_failures": 0
@@ -2281,7 +2284,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 19,
+      "consecutive_empty_scans": 20,
       "coverage_stage": "no_eligible_page",
       "extraction_pages": 0,
       "linked_fetch_failures": 0
@@ -2297,7 +2300,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 44,
+      "consecutive_empty_scans": 45,
       "coverage_stage": "no_eligible_page",
       "extraction_pages": 0,
       "linked_fetch_failures": 0
@@ -2307,7 +2310,7 @@
       "status": "failed",
       "last_attempt": "2026-12-24",
       "last_success": "2026-08-03",
-      "consecutive_failures": 58,
+      "consecutive_failures": 59,
       "fetch_health": "failed",
       "scanner_records": 0,
       "extracted_records": 0,
@@ -2329,7 +2332,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 44,
+      "consecutive_empty_scans": 45,
       "coverage_stage": "no_eligible_page",
       "extraction_pages": 0,
       "linked_fetch_failures": 0
@@ -2345,7 +2348,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 44,
+      "consecutive_empty_scans": 45,
       "coverage_stage": "no_eligible_page",
       "extraction_pages": 0,
       "linked_fetch_failures": 0
@@ -2355,7 +2358,7 @@
       "status": "failed",
       "last_attempt": "2026-12-24",
       "last_success": "2026-12-16",
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "fetch_health": "failed",
       "scanner_records": 0,
       "extracted_records": 0,
@@ -2377,7 +2380,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 40,
+      "consecutive_empty_scans": 41,
       "coverage_stage": "no_eligible_page",
       "extraction_pages": 0,
       "linked_fetch_failures": 0
@@ -2419,7 +2422,7 @@
       "status": "failed",
       "last_attempt": "2026-12-24",
       "last_success": "2026-12-07",
-      "consecutive_failures": 8,
+      "consecutive_failures": 9,
       "fetch_health": "failed",
       "scanner_records": 0,
       "extracted_records": 0,
@@ -2448,17 +2451,18 @@
     },
     {
       "name": "CAJAL Training",
-      "status": "healthy",
+      "stale_if_error": true,
+      "status": "failed",
       "last_attempt": "2026-12-24",
       "last_success": "2026-12-24",
-      "consecutive_failures": 0,
-      "fetch_health": "healthy",
+      "consecutive_failures": 1,
+      "fetch_health": "failed",
       "scanner_records": 5,
       "extracted_records": 5,
       "public_open_records": 0,
-      "extraction_health": "records_found",
+      "extraction_health": "unavailable",
       "consecutive_empty_scans": 0,
-      "coverage_stage": "records_found",
+      "coverage_stage": "stale_if_error",
       "extraction_pages": 6,
       "linked_fetch_failures": 0
     },
@@ -2473,7 +2477,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 29,
+      "consecutive_empty_scans": 30,
       "coverage_stage": "no_extraction",
       "extraction_pages": 3,
       "linked_fetch_failures": 2
@@ -2483,7 +2487,7 @@
       "status": "failed",
       "last_attempt": "2026-12-24",
       "last_success": "2026-10-21",
-      "consecutive_failures": 30,
+      "consecutive_failures": 31,
       "fetch_health": "failed",
       "scanner_records": 0,
       "extracted_records": 0,
@@ -2505,7 +2509,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 4,
+      "consecutive_empty_scans": 5,
       "coverage_stage": "no_extraction",
       "extraction_pages": 1,
       "linked_fetch_failures": 0
@@ -2521,7 +2525,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 20,
+      "consecutive_empty_scans": 21,
       "coverage_stage": "no_extraction",
       "extraction_pages": 5,
       "linked_fetch_failures": 0
@@ -2537,7 +2541,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 22,
+      "consecutive_empty_scans": 23,
       "coverage_stage": "collector_empty",
       "extraction_pages": 0,
       "linked_fetch_failures": 0
@@ -2553,7 +2557,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 44,
+      "consecutive_empty_scans": 45,
       "coverage_stage": "no_eligible_page",
       "extraction_pages": 0,
       "linked_fetch_failures": 0
@@ -2563,7 +2567,7 @@
       "status": "failed",
       "last_attempt": "2026-12-24",
       "last_success": "2026-10-14",
-      "consecutive_failures": 33,
+      "consecutive_failures": 34,
       "fetch_health": "failed",
       "scanner_records": 0,
       "extracted_records": 0,
@@ -2617,7 +2621,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 29,
+      "consecutive_empty_scans": 30,
       "coverage_stage": "no_eligible_page",
       "extraction_pages": 0,
       "linked_fetch_failures": 0
@@ -2633,7 +2637,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 44,
+      "consecutive_empty_scans": 45,
       "coverage_stage": "no_eligible_page",
       "extraction_pages": 0,
       "linked_fetch_failures": 0
@@ -2645,12 +2649,12 @@
       "last_success": "2026-12-24",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
-      "scanner_records": 0,
-      "extracted_records": 0,
+      "scanner_records": 1,
+      "extracted_records": 2,
       "public_open_records": 0,
-      "extraction_health": "no_records",
-      "consecutive_empty_scans": 2,
-      "coverage_stage": "no_extraction",
+      "extraction_health": "records_found",
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
       "extraction_pages": 3,
       "linked_fetch_failures": 0
     },
@@ -2659,7 +2663,7 @@
       "status": "failed",
       "last_attempt": "2026-12-24",
       "last_success": "2026-08-03",
-      "consecutive_failures": 58,
+      "consecutive_failures": 59,
       "fetch_health": "failed",
       "scanner_records": 0,
       "extracted_records": 0,
@@ -2681,7 +2685,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 44,
+      "consecutive_empty_scans": 45,
       "coverage_stage": "no_eligible_page",
       "extraction_pages": 0,
       "linked_fetch_failures": 0
@@ -2697,7 +2701,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 44,
+      "consecutive_empty_scans": 45,
       "coverage_stage": "no_eligible_page",
       "extraction_pages": 0,
       "linked_fetch_failures": 0
@@ -2708,7 +2712,7 @@
       "status": "failed",
       "last_attempt": "2026-12-24",
       "last_success": "2026-12-23",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "fetch_health": "failed",
       "scanner_records": 0,
       "extracted_records": 0,
@@ -2730,7 +2734,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 44,
+      "consecutive_empty_scans": 45,
       "coverage_stage": "no_eligible_page",
       "extraction_pages": 0,
       "linked_fetch_failures": 0
@@ -2772,7 +2776,7 @@
       "status": "failed",
       "last_attempt": "2026-12-24",
       "last_success": "2026-09-14",
-      "consecutive_failures": 46,
+      "consecutive_failures": 47,
       "fetch_health": "failed",
       "scanner_records": 0,
       "extracted_records": 0,
@@ -2810,7 +2814,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 29,
+      "consecutive_empty_scans": 30,
       "coverage_stage": "no_eligible_page",
       "extraction_pages": 0,
       "linked_fetch_failures": 0
@@ -2842,7 +2846,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 44,
+      "consecutive_empty_scans": 45,
       "coverage_stage": "no_eligible_page",
       "extraction_pages": 0,
       "linked_fetch_failures": 0
@@ -2858,7 +2862,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 44,
+      "consecutive_empty_scans": 45,
       "coverage_stage": "no_eligible_page",
       "extraction_pages": 0,
       "linked_fetch_failures": 0
@@ -2890,7 +2894,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 44,
+      "consecutive_empty_scans": 45,
       "coverage_stage": "no_eligible_page",
       "extraction_pages": 0,
       "linked_fetch_failures": 0
@@ -2922,7 +2926,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 44,
+      "consecutive_empty_scans": 45,
       "coverage_stage": "no_eligible_page",
       "extraction_pages": 0,
       "linked_fetch_failures": 0
@@ -2938,7 +2942,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 44,
+      "consecutive_empty_scans": 45,
       "coverage_stage": "no_eligible_page",
       "extraction_pages": 0,
       "linked_fetch_failures": 0
@@ -2986,7 +2990,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 44,
+      "consecutive_empty_scans": 45,
       "coverage_stage": "no_eligible_page",
       "extraction_pages": 0,
       "linked_fetch_failures": 0
@@ -3062,12 +3066,12 @@
       "last_success": "2026-12-24",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
-      "scanner_records": 0,
-      "extracted_records": 0,
+      "scanner_records": 1,
+      "extracted_records": 1,
       "public_open_records": 0,
-      "extraction_health": "no_records",
-      "consecutive_empty_scans": 2,
-      "coverage_stage": "no_extraction",
+      "extraction_health": "records_found",
+      "consecutive_empty_scans": 0,
+      "coverage_stage": "records_found",
       "extraction_pages": 3,
       "linked_fetch_failures": 0
     },
@@ -3114,7 +3118,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 12,
+      "consecutive_empty_scans": 13,
       "coverage_stage": "no_extraction",
       "extraction_pages": 2,
       "linked_fetch_failures": 0
@@ -3153,15 +3157,15 @@
     }
   ],
   "quality": {
-    "scanner_records": 251,
+    "scanner_records": 255,
     "public_open_records": 23,
     "archive_records": 36,
-    "review_records": 55,
+    "review_records": 63,
     "missing_fields": {
-      "deadline": 101,
+      "deadline": 106,
       "duration": 26,
-      "mode": 61,
-      "financial_access": 113
+      "mode": 60,
+      "financial_access": 110
     },
     "per_source": {
       "ACAN Neuroscience": {
@@ -3237,10 +3241,10 @@
         "extraction_health": "no_records"
       },
       "Asian Institute of Technology": {
-        "scanner_records": 0,
-        "extracted_records": 0,
+        "scanner_records": 2,
+        "extracted_records": 2,
         "public_open_records": 0,
-        "extraction_health": "no_records"
+        "extraction_health": "records_found"
       },
       "Aspen Center for Physics": {
         "scanner_records": 0,
@@ -3477,10 +3481,10 @@
         "extraction_health": "records_found"
       },
       "DHSI": {
-        "scanner_records": 0,
-        "extracted_records": 0,
+        "scanner_records": 1,
+        "extracted_records": 2,
         "public_open_records": 0,
-        "extraction_health": "no_records"
+        "extraction_health": "records_found"
       },
       "DS3 Data Science Summer School": {
         "scanner_records": 2,
@@ -4017,10 +4021,10 @@
         "extraction_health": "records_found"
       },
       "Les Houches Physics School": {
-        "scanner_records": 0,
-        "extracted_records": 0,
+        "scanner_records": 1,
+        "extracted_records": 1,
         "public_open_records": 0,
-        "extraction_health": "no_records"
+        "extraction_health": "records_found"
       },
       "LxMLS": {
         "scanner_records": 1,
@@ -4041,10 +4045,10 @@
         "extraction_health": "no_records"
       },
       "Mediterranean ML Summer School": {
-        "scanner_records": 0,
-        "extracted_records": 0,
+        "scanner_records": 1,
+        "extracted_records": 1,
         "public_open_records": 0,
-        "extraction_health": "no_records"
+        "extraction_health": "records_found"
       },
       "Methods in Language Sciences": {
         "scanner_records": 0,
@@ -4161,10 +4165,10 @@
         "extraction_health": "no_records"
       },
       "Princeton Winter School in Behavioral Science for Climate Action": {
-        "scanner_records": 0,
-        "extracted_records": 0,
+        "scanner_records": 1,
+        "extracted_records": 1,
         "public_open_records": 0,
-        "extraction_health": "no_records"
+        "extraction_health": "records_found"
       },
       "Prob_AI Hub Winter School": {
         "scanner_records": 1,
@@ -4323,8 +4327,8 @@
         "extraction_health": "no_records"
       },
       "discovery": {
-        "scanner_records": 20,
-        "extracted_records": 20,
+        "scanner_records": 18,
+        "extracted_records": 18,
         "public_open_records": 1,
         "extraction_health": "records_found"
       }
@@ -4338,20 +4342,49 @@
       "excluded_expired": 0,
       "scan_date": "2026-12-24",
       "hits": {
-        "search": 1,
-        "accepted": 1,
-        "fetched": 1,
-        "extracted": 1,
-        "audited": 1,
-        "published": 1
+        "search": 0,
+        "accepted": 0,
+        "selected": 0,
+        "fetched": 0,
+        "extracted": 0,
+        "audited": 0,
+        "published": 0
       },
       "recall": {
-        "search": 0.0833,
-        "accepted": 0.0833,
-        "fetched": 0.0833,
-        "extracted": 0.0833,
-        "audited": 0.0833,
-        "published": 0.0833
+        "search": 0.0,
+        "accepted": 0.0,
+        "selected": 0.0,
+        "fetched": 0.0,
+        "extracted": 0.0,
+        "audited": 0.0,
+        "published": 0.0
+      }
+    },
+    "discovery_holdout": {
+      "status": "ok",
+      "as_of": "2026-12-24",
+      "valid_until": "2027-01-04",
+      "reference_size": 8,
+      "sample_size": 8,
+      "excluded_expired": 0,
+      "scan_date": "2026-12-24",
+      "hits": {
+        "search": 0,
+        "accepted": 0,
+        "selected": 0,
+        "fetched": 0,
+        "extracted": 0,
+        "audited": 0,
+        "published": 0
+      },
+      "recall": {
+        "search": 0.0,
+        "accepted": 0.0,
+        "selected": 0.0,
+        "fetched": 0.0,
+        "extracted": 0.0,
+        "audited": 0.0,
+        "published": 0.0
       }
     },
     "persistent_source_failures": [
@@ -4360,8 +4393,8 @@
       "AMMI",
       "Alan Turing Institute",
       "Argonne ATPESC",
-      "Asian Institute of Technology",
       "CIFAR DLRL Summer School",
+      "CINECA HPC",
       "DAAD Short Courses",
       "EITM Institute",
       "GESIS Fall Seminar in Computational Social Science",
@@ -4375,13 +4408,13 @@
     "coverage_stages": {
       "access_challenge": 1,
       "collector_empty": 1,
-      "http_403": 17,
+      "http_403": 16,
       "http_405": 1,
       "listing_empty": 2,
       "no_eligible_page": 53,
-      "no_extraction": 22,
-      "records_found": 93,
-      "stale_if_error": 2,
+      "no_extraction": 18,
+      "records_found": 97,
+      "stale_if_error": 3,
       "tls_error": 1
     }
   }
