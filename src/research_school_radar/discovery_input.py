@@ -59,25 +59,36 @@ def fetch_discovery_page(source, *, exact_path=False):
 
 def verified_discovery_claims(payload, evidence, candidate):
     """Require affirmative claims tied to literal fetched-page excerpts."""
-    from .evidence import document_key, linked_date_sources
+    from .evidence import document_key, linked_date_sources, required_page_quotes, supplement_sources
 
     claims = payload.get("discovery_verification")
     if payload.get("verdict") != "pass" or not isinstance(claims, dict):
         return False
     by_id = {item["id"]: item for item in evidence if item["kind"] == "official_page"}
     linked = linked_date_sources(candidate)
-    if linked:
-        schedule = document_key(linked["duration"])
-        deadline = document_key(linked["deadline"])
-        # Recheck the final, budget-limited packet. Field extracts or AI
-        # suggestions cannot stand in for a missing official-page excerpt.
-        if document_key(candidate.application_link) != deadline:
+    supplements = supplement_sources(candidate)
+    application = document_key(candidate.application_link)
+    primary = document_key(candidate.source_url)
+    if linked and "deadline" not in supplements and application != document_key(linked["deadline"]):
+        return False
+    # Legacy schedules may be on the overview, but unmarked charges, terms
+    # and deadlines never belong to a separate FAQ, Funding or Dates page.
+    for field in ("deadline", "fee", "funding", "eligibility"):
+        origin = candidate.evidence_sources.get(field)
+        if field not in supplements and origin and document_key(origin) not in {primary, application}:
             return False
-        for doc, raw in ((deadline, candidate.deadline_evidence), (schedule, candidate.duration_evidence)):
-            excerpt = clean_space(raw)
-            if not excerpt or not any(document_key(item["source_url"]) == doc and excerpt in clean_space(item["text"])
-                                      for item in by_id.values()):
-                return False
+    # Recheck the final, budget-limited packet. Field extracts, AI suggestions
+    # or a duplicate quote on another page cannot stand in for official text.
+    documents = {document_key(item["source_url"]) for item in by_id.values()} - {""}
+    if supplements and not {primary, application} <= documents:
+        return False
+    for url, raw in required_page_quotes(candidate):
+        doc, excerpt = document_key(url), clean_space(raw)
+        if not doc or not excerpt or not any(
+            document_key(item["source_url"]) == doc and excerpt in clean_space(item["text"])
+            for item in by_id.values()
+        ):
+            return False
     for field in ("official_source", "research_training", "application_link"):
         claim = claims.get(field, {})
         if not isinstance(claim, dict) or claim.get("verified") is not True:
@@ -88,11 +99,8 @@ def verified_discovery_claims(payload, evidence, candidate):
         if any(not isinstance(key, str) or key not in by_id for key in ids):
             return False
         sources = [by_id[key] for key in ids]
-        if linked and field == "application_link":
-            sources = [item for item in sources if document_key(item["source_url"]) == deadline]
+        if field == "application_link":
+            sources = [item for item in sources if document_key(item["source_url"]) == application]
         if not any(quote in clean_space(item["text"]) for item in sources):
             return False
-    if linked:
-        return True
-    fetched = {item["source_url"].rstrip("/") for item in by_id.values()}
-    return candidate.application_link.rstrip("/") in fetched
+    return application in documents

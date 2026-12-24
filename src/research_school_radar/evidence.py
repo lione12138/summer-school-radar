@@ -6,6 +6,7 @@ from typing import Any, Iterable
 from urllib.parse import urlsplit, urlunsplit
 
 from .models import Candidate
+from .urls import safe_external_url
 
 
 def document_key(url: str) -> str:
@@ -16,7 +17,10 @@ def document_key(url: str) -> str:
     """
     if not url or not url.strip():
         return ""
-    parts = urlsplit(url.strip())
+    try:
+        parts = urlsplit(url.strip())
+    except ValueError:
+        return ""
     tracking = {"fbclid", "gclid", "msclkid", "mc_cid", "mc_eid"}
     query = []
     for part in parts.query.split("&"):
@@ -71,6 +75,40 @@ def linked_date_sources(candidate: Candidate) -> dict[str, str]:
             and document_key(schedule) != document_key(deadline)):
         return {"deadline": deadline, "duration": schedule}
     return {}
+
+
+def supplement_sources(candidate: Candidate) -> dict[str, str]:
+    """Explicit excerpts distinguish supplements from legacy two-page citations."""
+    if candidate.source_layer != "discovery":
+        return {}
+    primary = urlsplit(safe_external_url(candidate.source_url))
+    sources = {}
+    for field in ("deadline", "duration", "fee", "funding", "eligibility"):
+        if field not in candidate.evidence_excerpts:
+            continue
+        url = safe_external_url(candidate.evidence_sources.get(field, ""))
+        parts = urlsplit(url)
+        # Do not fall back to the primary page on a broken or ambiguous origin.
+        aliases = _SOURCE_KEYS.get(field, (field,))
+        doc = document_key(url)
+        if (parts.scheme != "https" or parts.netloc != primary.netloc or parts.username is not None
+                or parts.port not in (None, 443)
+                or any(document_key(candidate.evidence_sources.get(key, url)) != doc for key in aliases)):
+            url = ""
+        sources[field] = url
+    return sources
+
+
+def required_page_quotes(candidate: Candidate) -> list[tuple[str, str]]:
+    """The packet builder and final verifier must require the same literal evidence."""
+    dates = linked_date_sources(candidate)
+    supplements = supplement_sources(candidate)
+    if "deadline" in supplements or "duration" in supplements:
+        # Either date may be on a third page, or both on the same Dates page.
+        dates = {field: evidence_url(candidate, field) for field in ("deadline", "duration")}
+    quotes = [(url, getattr(candidate, field + "_evidence")) for field, url in dates.items()]
+    quotes.extend((url, candidate.evidence_excerpts[field]) for field, url in supplements.items())
+    return quotes
 
 
 def record_origin(candidate: Candidate, field: str, url: str) -> None:

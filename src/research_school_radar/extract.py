@@ -219,7 +219,8 @@ IN_PERSON_PATTERNS = [
     r"(?:takes?|will take) place at (?:the )?[^.]{1,50}\bsites? in [A-Z]",
     r"course at (?:EMBL|the European Bioinformatics Institute)",
 ]
-def extract_candidate(page: Page, profile: dict, *, as_of: date | None = None) -> Candidate | None:
+def extract_candidate(page: Page, profile: dict, *, as_of: date | None = None,
+                      allow_undated_discovery: bool = False) -> Candidate | None:
     from .provider_content import course_body
     page = course_body(page)
     from .asia_adapters import school_body as asian_school_body
@@ -304,7 +305,12 @@ def extract_candidate(page: Page, profile: dict, *, as_of: date | None = None) -
     # an exact single range looks like one opportunity.
     event_count = 1 if structured_dates else max(len(ranges), len(jsonld))
     supplemental_application_page = _applications_not_open(text) or bool(overrides.get("fee") or _extract_fee(text))
-    if (event_count >= 3 and not overrides.get("flexible_research_dates")) or (deadline is None and event_count != 1 and not supplemental_application_page and not overrides.get("flexible_research_dates")):
+    # An explicitly linked Dates page may complete a temporary discovery
+    # record. The caller discards it unless both teaching dates and cutoff resolve.
+    provisional = allow_undated_discovery and page.source.layer == "discovery" and event_count == 0
+    if (not overrides.get("flexible_research_dates")
+            and (event_count >= 3 or (deadline is None and event_count != 1
+                                     and not supplemental_application_page and not provisional))):
         return None
 
     preferred_topics = profile.get("preferred_topics", [])

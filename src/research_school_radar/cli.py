@@ -359,7 +359,9 @@ def run_scan(
             discovery_candidates = linked.candidates
             discovery_report["edition_links"] = linked.outcomes
             discovery_stats["edition_link_attempts"] = len(linked.attempted)
-            discovery_stats["editions_completed"] = len(linked.evidence)
+            completed = [entry for entry in linked.outcomes if entry["outcome"] == "completed"]
+            discovery_stats["editions_completed"] = len({entry["url"] for entry in completed})
+            discovery_stats["supplement_fields_added"] = sum(len(entry.get("fields", [])) for entry in completed)
             discovery_stats["candidates_extracted"] = len(discovery_candidates)
             candidates.extend(discovery_candidates)
 

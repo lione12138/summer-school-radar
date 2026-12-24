@@ -905,3 +905,30 @@ Fixed-source health fell from 171 to 157 of 193. Twelve additional sources
 used stale responses and two timed out. The full scan passed the 70 percent
 gate. No stale response was credited as a successful fetch or used to join
 the EERA pages.
+
+
+## 2026-12-25 · Field evidence from dated programme subpages
+
+Discovery can now use a directly linked calendar, fee schedule, funding
+notice, eligibility page or structured FAQ. Link identity checks live in
+`edition_links.py`. `linked_programme.py` shares the four-request limit
+with overview/application pairs. `linked_fields.py` and `linked_costs.py`
+read bounded claims, preserve field URLs and record literal excerpts.
+A temporary record from an undated overview is discarded if the calendar
+cannot supply an open cutoff and a single teaching interval. A future
+opening phrased as “Applications open on” now prevents premature display.
+
+An offline CLI test used one search result, three linked pages and a stub
+audit response. The audit packet retained five field citations and the
+original application route. A missing or truncated quotation blocked
+verification in separate negative tests. The report counted one completed
+edition. Existing search, model and one-hop budgets were unchanged.
+
+The local replay used nine saved search results and the two EERA documents.
+It retained the single EERA edition and found no additional qualifying
+children. A separate path and link check over 627 cached documents identified
+25 dated programme slugs and 10 matching page titles. No additional child
+qualified. Some FAQ and scholarship links pointed to unrelated institution
+sections. These checks exercise matching and rejection. They do not measure
+live search recall. A status-only site build from the existing snapshots
+retained 27 open listings and passed site integrity checks.

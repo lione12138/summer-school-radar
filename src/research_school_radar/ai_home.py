@@ -5,7 +5,9 @@ import re
 from datetime import date
 from typing import Any, Sequence
 
-from .evidence import document_key, document_owners, is_discovery_item, linked_date_sources, record_origin
+from .evidence import (
+    document_key, document_owners, is_discovery_item, linked_date_sources, record_origin, supplement_sources,
+)
 from .extract import onsite_registration_closed
 from .fee_extraction import _fee_to_eur, fee_conflicts_with_evidence
 from .filter import apply_hard_filters
@@ -107,7 +109,11 @@ def _item_quality(item: dict[str, Any]) -> tuple[int, int, float]:
 def _enrich_candidate(candidate: Candidate, item: dict[str, Any], profile: dict[str, Any]) -> None:
     source = str(item.get("page_url") or candidate.source_url).strip()
     linked = linked_date_sources(candidate)
-    if linked and document_key(source) != document_key(linked["deadline"]):
+    protected = supplement_sources(candidate)
+    if protected and document_key(source) != document_key(candidate.source_url):
+        # A Dates/FAQ page owns individual excerpts, never the whole record.
+        return
+    if linked and "deadline" not in protected and document_key(source) != document_key(linked["deadline"]):
         # The overview authenticates the edition and dates. Its advisory
         # fields cannot override the application page's fees or funding.
         return
@@ -123,7 +129,8 @@ def _enrich_candidate(candidate: Candidate, item: dict[str, Any], profile: dict[
         candidate.mode_evidence = _evidence(item, "mode")
         record_origin(candidate, "mode", source)
 
-    _fill_dates(candidate, item, source)
+    if "duration" not in protected:
+        _fill_dates(candidate, item, source)
 
     deadline_type = _trusted_text(item, "application_deadline_type").lower()
     access_evidence = _joined_evidence(
@@ -135,7 +142,8 @@ def _enrich_candidate(candidate: Candidate, item: dict[str, Any], profile: dict[
     status = _trusted_status(item)
     if accepted_only_registration and status == "open":
         status = "uncertain"
-    if candidate.deadline_status != "closed" and deadline is not None and candidate.deadline is None:
+    if ("deadline" not in protected and candidate.deadline_status != "closed"
+            and deadline is not None and candidate.deadline is None):
         candidate.deadline = deadline
         candidate.deadline_evidence = _evidence(item, "application_deadline")
         record_origin(candidate, "deadline", source)
@@ -161,7 +169,7 @@ def _enrich_candidate(candidate: Candidate, item: dict[str, Any], profile: dict[
     # A missing conversion can also mean multiple unresolved participant tiers.
     # In that case, a single price must not replace the actual fee terms.
     missing_fee = candidate.fee_eur is None and candidate.fee.strip().lower() in _UNKNOWN | {"tba", "tbd"}
-    if ai_fee_display and (missing_fee or false_zero_contradiction):
+    if "fee" not in protected and ai_fee_display and (missing_fee or false_zero_contradiction):
         candidate.fee = ai_fee_display
         candidate.fee_eur = ai_fee_eur
         candidate.fee_evidence = _evidence(item, "fee")
@@ -170,6 +178,7 @@ def _enrich_candidate(candidate: Candidate, item: dict[str, Any], profile: dict[
     funding = _trusted_text(item, "funding")
     if (
         funding
+        and "funding" not in protected
         and candidate.funding_available is None
         and _FUNDING_RE.search(funding)
         and not _VAGUE_FUNDING_RE.search(funding)
@@ -184,7 +193,7 @@ def _enrich_candidate(candidate: Candidate, item: dict[str, Any], profile: dict[
         _merge_topic_evidence(candidate, item, profile)
 
     eligibility = _trusted_text(item, "eligibility")
-    if eligibility and not candidate.eligibility:
+    if "eligibility" not in protected and eligibility and not candidate.eligibility:
         candidate.eligibility = eligibility
         candidate.target_level = _target_level(eligibility)
         record_origin(candidate, "eligibility", source)
@@ -193,7 +202,7 @@ def _enrich_candidate(candidate: Candidate, item: dict[str, Any], profile: dict[
     existing = safe_external_url(candidate.application_link)
     # A programme landing page is a fallback. Do not replace a specific
     # application destination already supplied by an adapter or maintainer.
-    if not linked and application_url and application_url != existing and (
+    if not protected and not linked and application_url and application_url != existing and (
         not existing or document_key(existing) == document_key(candidate.source_url)
     ):
         candidate.application_link = application_url

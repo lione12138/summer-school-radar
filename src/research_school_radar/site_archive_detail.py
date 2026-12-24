@@ -42,7 +42,10 @@ def _url(tag: Tag | None, key: str = "href") -> str:
 
 def _evidence(doc: BeautifulSoup) -> list[dict[str, str]]:
     items = []
-    labels = {"detail.fee.evidence", "detail.funding.evidence", "detail.deadline", "table.duration", "detail.source"}
+    labels = {
+        "detail.fee.evidence", "detail.funding.evidence", "detail.eligibility.evidence",
+        "detail.deadline", "table.duration", "detail.source",
+    }
     for item in doc.select(".evidence-item"):
         heading, quote_tag = item.select_one("summary"), item.select_one("blockquote")
         if not quote_tag or not quote_tag.get_text(strip=True):

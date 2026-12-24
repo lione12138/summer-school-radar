@@ -1220,7 +1220,7 @@ inherit the originating family. Extraction counts rule-based candidates before
 AI assistance. A missing observation is distinct from a measured zero. Search
 queries, titles and per-family details stay out of the published manifest.
 
-### Two-page discovery evidence
+### Cross-page evidence for a single discovery edition
 
 An incomplete search record can follow one reciprocal link between a dated
 programme overview and its application instructions. The visible programme
@@ -1233,18 +1233,35 @@ teaching interval and a single open application deadline respectively.
 Conflicting dates, a competing edition, stale pages, tracks or sessions stop
 the join. An explicit teaching date in a sidebar can invalidate a match.
 
-The scanner first reuses fresh discovery documents already in memory. It
-spends at most four of the existing eight one-hop attempts on these pairs,
-including failed requests. An additional page supplies evidence to the audit
-only. It never generates another lead or another search hit. The original
-search URL stays on the candidate. Dates and venue point to the overview.
-The application route, deadline, fee and support point to the instructions.
-Discovery verification requires both literal date excerpts and a quote
-from the application document itself within the ordinary audit budget.
-Embeddings can rank text for extraction and cannot establish document identity.
-Private reports store pair outcomes under `edition_links`. The scan manifest
-records only `edition_link_attempts` and `editions_completed`. A completed
-pair still requires the normal filters and audit to become publishable.
+An overview in the original search inputs can also link to direct Dates,
+Fees, Funding, Eligibility and FAQ children. The path segment, anchor and
+child title must agree on one role. Each child must link back by edition
+name. A second direct target for the same role blocks that role, including
+its FAQ fallback. The reader pairs structured FAQ questions only with their
+own answers. A named but undated call can enter this step provisionally.
+It survives only with one supported teaching window, an open general cutoff
+and application instructions on the original page. Transport, scholarship
+and early registration dates cannot supply that general cutoff.
+
+The scanner reuses fresh input documents first. Application pairs and
+supplements share at most four of the existing eight one-hop attempts,
+including failed requests. Each eligible overview gets a turn before a
+second supplement is requested for the same record. Fetched evidence never
+seeds more links or counts as an independent search hit.
+
+Every supplement stores its literal excerpt and field URL. The original
+search URL and application route stay separate. The final audit reserves
+space for the required excerpts, including both dates when joined, and
+requires an application claim from the actual application document. Missing,
+truncated or misattributed evidence cannot satisfy verification. Embeddings
+can rank text but cannot establish document identity. Hard filters and
+evidence-backed audit still govern publication. Bilingual edition pages
+and archives link each supported field to its own evidence.
+
+Private reports record URLs, roles, fields and outcomes in `edition_links`.
+The manifest counts network attempts in `edition_link_attempts`, distinct
+completed search records in `editions_completed` and fields filled by the
+five additional child roles in `supplement_fields_added`.
 If a verified pair lacks subject tags, the site can derive browsing labels
 from the approved overview summary and configured vocabulary. The original
 audited fields, scanner records and RSS source remain unchanged.

@@ -90,11 +90,12 @@
         <section class="detail-panel source-evidence" id="official-source" tabindex="-1">
           <h2 data-i18n="detail.source">Official source</h2>
           {% if evidence_items %}<p class="muted" data-i18n="detail.source.original">Original source evidence is retained below for verification.</p>{% endif %}
+          {% set multiple_sources = evidence_items|selectattr("url")|rejectattr("url", "equalto", source_url)|list %}
           {% for item in evidence_items %}
           <details class="evidence-item" id="evidence-{{ loop.index }}" open>
             <summary data-i18n="{{ item.label }}">{{ item.title }}</summary>
-            <blockquote{% if item.url or source_url %} cite="{{ item.url or source_url }}"{% endif %}>{{ item.text }}</blockquote>
-            {% if item.url and item.url != source_url %}<a class="source-link" href="{{ item.url }}" target="_blank" rel="noopener" data-i18n="detail.content.source">Read the official details ↗</a>{% endif %}
+            <blockquote{% if item.url %} cite="{{ item.url }}"{% endif %}>{{ item.text }}</blockquote>
+            {% if item.url and multiple_sources %}<a class="source-link" href="{{ item.url }}" target="_blank" rel="noopener" data-i18n="detail.content.source">Read the official details ↗</a>{% endif %}
           </details>
           {% endfor %}
           {% if source_url %}

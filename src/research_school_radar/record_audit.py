@@ -18,7 +18,10 @@ from .llm_client import BaseLLMClient, LLMUnavailableError
 from .models import Candidate, Page
 from .financial_normalization import financial_terms
 from .discovery_input import verified_discovery_claims
-from .evidence import candidate_documents, document_key, document_owners, evidence_url, is_discovery_item, linked_date_sources
+from .evidence import (
+    candidate_documents, document_key, document_owners, evidence_url, is_discovery_item,
+    linked_date_sources, required_page_quotes, supplement_sources,
+)
 from .utils import clean_space, content_hash, load_yaml
 
 
@@ -128,8 +131,10 @@ def reviewed_facts(candidate: Candidate) -> str:
 
 def record_context(candidate: Candidate) -> dict[str, Any]:
     linked = linked_date_sources(candidate)
+    supplements = supplement_sources(candidate)
     return {
         **({"date_sources": linked} if linked else {}),
+        **({"supplement_sources": supplements} if supplements else {}),
         "audit_date": current_date(date.today).isoformat(),
         "title": candidate.title,
         "organizer": candidate.organizer,
@@ -171,6 +176,53 @@ def record_context(candidate: Candidate) -> dict[str, Any]:
     }
 
 
+def _required_windows(candidate: Candidate, config: RecordAuditConfig) -> tuple[dict[str, list[str]], int]:
+    """Budget for every literal quote and the primary and application documents first."""
+    anchors: dict[str, list[str]] = {}
+    for url, raw in required_page_quotes(candidate):
+        quotes = anchors.setdefault(document_key(url), [])
+        quote = clean_space(raw)
+        if quote and not any(quote in other for other in quotes):
+            quotes[:] = [other for other in quotes if other not in quote]
+            quotes.append(quote)
+    if supplement_sources(candidate):
+        for url in (candidate.source_url, candidate.application_link):
+            anchors.setdefault(document_key(url), [])
+    mandatory = sum(len(q) for quotes in anchors.values() for q in quotes)
+    count = sum(max(1, len(quotes)) for quotes in anchors.values())
+    return anchors, max(0, config.max_total_evidence_chars - mandatory) // max(1, count)
+
+
+def _literal_windows(
+    content: str, quotes: list[str], spare: int, limit: int, *, application: bool, title: str,
+) -> list[str]:
+    if not quotes:
+        # A separate Dates page can hold the deadline, leaving no date anchor
+        # on the application form or the page that identifies the programme.
+        pattern = r"\b(?:apply|application form|submit your application|register|applications? are open)\b"
+        if not application:
+            pattern = re.escape(title)
+        match = re.search(pattern, content, re.I)
+        width = min(limit, spare)
+        focus = match.start() if match else 0
+        start = max(0, min(focus - width // 3, len(content) - width))
+        if application and title and (name := re.search(re.escape(title), content, re.I)):
+            # An overview may double as the call. Include its introduction
+            # when the title and call comfortably fit in the same window.
+            if 0 <= focus - name.start() <= width // 2:
+                start = min(start, name.start())
+        return [content[start:start + width]] if content and width else []
+    windows = []
+    for quote in quotes:
+        pos = content.find(quote)
+        width = min(limit, len(quote) + spare)
+        if pos < 0 or width < len(quote) or any(quote in text for text in windows):
+            continue
+        start = max(0, min(pos - (width - len(quote)) // 3, len(content) - width))
+        windows.append(content[start:start + width])
+    return windows
+
+
 def build_evidence_packet(
     candidate: Candidate,
     pages: Sequence[Page],
@@ -197,31 +249,28 @@ def build_evidence_packet(
     # Free-form page windows and page-level AI snippets have no row identity.
     discovery = candidate.source_layer == "discovery"
     candidate_urls = {doc for doc in candidate_documents(candidate) if (discovery, doc) not in shared_docs}
-    # Reserve the first two official windows for literal, page-owned evidence.
-    # Highly repetitive fee and registration blocks otherwise crowd out dates.
-    anchors = {document_key(url): clean_space(getattr(candidate, field + "_evidence"))
-               for field, url in linked_date_sources(candidate).items()}
-    spare = max(0, config.max_total_evidence_chars - sum(map(len, anchors.values()))) // 2
-    pinned = {}
+    anchors, spare = _required_windows(candidate, config)
+    pinned: dict[str, list[tuple[str, str, str]]] = {}
     for page in pages:
         doc = document_key(page.url)
-        if (page.source.layer == "discovery") != discovery or doc not in candidate_urls:
+        if (page.source.layer == "discovery") != discovery or doc not in candidate_urls or (discovery and page.stale_if_error):
             continue
         windows = _relevant_page_windows(page.text, candidate.title, config)
-        if quote := anchors.get(doc):
+        if doc in anchors:
             content = clean_space(page.text)
-            pos = content.find(quote)
-            width = min(config.max_chars_per_snippet, len(quote) + spare)
-            if pos >= 0 and width >= len(quote):
-                start = max(0, min(pos - (width - len(quote)) // 3, len(content) - width))
-                pinned.setdefault(doc, ("official_page", page.url, content[start:start + width]))
-                windows = [window for window in windows if quote not in window]
+            literals = _literal_windows(
+                content, anchors[doc], spare, config.max_chars_per_snippet,
+                application=doc == document_key(candidate.application_link), title=candidate.title,
+            )
+            if literals:
+                pinned.setdefault(doc, [("official_page", page.url, text) for text in literals])
+                windows = [w for w in windows if not any(q in w for q in anchors[doc])]
             # A payment or exclusion can sit far from the deadline. Prefer
             # its literal sentence over another generic registration window.
             for field in ("fee", "funding", "mode"):
                 fact = clean_space(getattr(candidate, field + "_evidence"))
                 if (not fact or doc != document_key(evidence_url(candidate, field)) or fact not in content
-                        or fact in pinned.get(doc, ("", "", ""))[2]):
+                        or any(fact in text for text in literals)):
                     continue
                 width = config.max_chars_per_snippet
                 offset = max(0, min(content.index(fact) - width // 4, len(content) - width))
@@ -250,7 +299,7 @@ def build_evidence_packet(
 
     if candidate.source_layer == "discovery":
         snippets.sort(key=lambda item: item[0] != "official_page")
-        snippets[:0] = [pinned[doc] for doc in anchors if doc in pinned]
+        snippets[:0] = [item for doc in anchors for item in pinned.get(doc, [])]
     deduplicated: list[tuple[str, str, str]] = []
     seen: set[tuple[str, str, str]] = set()
     total = 0
@@ -760,9 +809,10 @@ def _relevant_page_windows(text: str, title: str, config: RecordAuditConfig) -> 
 
 def _audit_prompt(context: dict[str, Any], evidence: Sequence[dict[str, str]]) -> str:
     linked_rule = (
-        "Confirm that both date_sources describe the same programme and edition. "
+        "Confirm that all cited pages describe the same programme and edition. "
+        "Verify each field against its own URL in date_sources and supplement_sources. "
         "For application_link cite a literal official_page excerpt from the application URL itself.\n"
-        if context.get("date_sources") else ""
+        if context.get("date_sources") or context.get("supplement_sources") else ""
     )
     discovery_schema = (
         ',"discovery_verification":{' + ','.join(
@@ -831,6 +881,7 @@ def _cache_key(
 ) -> str:
     payload = {
         "audit_key": audit_key(candidate),
+        **({"supplement_facts": reviewed_facts(candidate)} if context.get("supplement_sources") else {}),
         "record": {key: value for key, value in context.items() if key != "audit_date"},
         "audit_phase": _audit_phase(context),
         "evidence": [{"kind": item["kind"], "text": item["text"], "url": item["source_url"]} for item in evidence],

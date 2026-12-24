@@ -3,7 +3,7 @@ from __future__ import annotations
 from datetime import date
 from typing import Any
 
-from .evidence import evidence_url
+from .evidence import evidence_url, supplement_sources
 from .localization import date_zh, financial_summary_zh, mode_zh, status_zh, topics_label_zh
 from .models import Candidate
 from .detail_content import normalize_detail_sections
@@ -27,6 +27,33 @@ from .site_paths import candidate_detail_href
 from .site_seo import SITE_URL, event_jsonld_block, seo_description, seo_head
 from .urls import safe_external_url
 from .utils import topics_label
+
+
+def _official_evidence(candidate: Candidate) -> dict[str, dict[str, str]]:
+    """Prefer field-specific quotations, keeping older editions' evidence intact."""
+    items = {}
+    supplements = supplement_sources(candidate)
+    for key, label, title, legacy in (
+        ("deadline", "detail.deadline", "Application deadline", candidate.deadline_evidence),
+        ("duration", "table.duration", "Duration", candidate.duration_evidence),
+        ("fee", "detail.fee.evidence", "Fee evidence", candidate.fee_evidence),
+        ("funding", "detail.funding.evidence", "Funding evidence", candidate.funding_evidence),
+        # The eligibility summary may be editorial or translated, never quote it.
+        ("eligibility", "detail.eligibility.evidence", "Eligibility evidence", ""),
+    ):
+        excerpt = candidate.evidence_excerpts.get(key, "").strip()
+        text = excerpt or legacy.strip()
+        if not text:
+            continue
+        if excerpt and key in supplements:
+            # An unverified supplement must not inherit the main page's URL.
+            url = supplements[key]
+            if not url:
+                continue
+        else:
+            url = safe_external_url(evidence_url(candidate, key))
+        items[key] = {"label": label, "title": title, "text": text, "url": url}
+    return items
 
 
 def render_opportunity_detail(
@@ -53,22 +80,9 @@ def render_opportunity_detail(
     summary = candidate.summary.strip() or candidate.recommendation_reason.strip()
     if not summary:
         summary = f"A {candidate.type or 'research training opportunity'} from {candidate.organizer}."
-    eligibility = (
-        candidate.eligibility.strip()
-        or "No specific eligibility criteria were confirmed in the available evidence."
-    )
+    evidence = _official_evidence(candidate)
+    eligibility = candidate.eligibility.strip() or evidence.get("eligibility", {}).get("text", "")
     qualification = candidate.recommendation_reason.strip() or financial_summary_short(candidate)
-    evidence_items = [
-        {"label": label, "title": title, "text": text.strip(),
-         "url": safe_external_url(evidence_url(candidate, key))}
-        for key, label, title, text in (
-            ("deadline", "detail.deadline", "Application deadline", candidate.deadline_evidence),
-            ("duration", "table.duration", "Duration", candidate.duration_evidence),
-            ("fee", "detail.fee.evidence", "Fee evidence", candidate.fee_evidence),
-            ("funding", "detail.funding.evidence", "Funding evidence", candidate.funding_evidence),
-        )
-        if text.strip()
-    ]
     canonical = SITE_URL + candidate_detail_href(candidate)
     archived = is_archive_candidate(candidate)
     unconfirmed = not archived and (candidate.is_past or candidate.deadline_status != "open")
@@ -110,10 +124,12 @@ def render_opportunity_detail(
         deadline=bilingual(deadline, deadline_cn),
         mode=bilingual(candidate.mode or "Mode uncertain", mode_zh(candidate.mode)),
         summary=bilingual(summary, candidate.summary_zh),
-        eligibility=bilingual(eligibility, candidate.eligibility_zh or (
-            "" if candidate.eligibility.strip() else "现有官方资料中未核实到具体资格限制。")),
+        eligibility=bilingual(
+            eligibility or "No specific eligibility criteria were confirmed in the available evidence.",
+            candidate.eligibility_zh or ("" if eligibility else "现有官方资料中未核实到具体资格限制。"),
+        ),
         qualification=bilingual(qualification, candidate.recommendation_reason_zh or financial_summary_zh(candidate)),
-        evidence_items=evidence_items,
+        evidence_items=evidence.values(),
         detail_sections=[dict(section, paragraphs=list(zip(section['text'].split('\n\n'),
                                                           section['text_zh'].split('\n\n'))))
                          for section in normalize_detail_sections(candidate.detail_sections)],

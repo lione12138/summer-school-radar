@@ -1,4 +1,4 @@
-"""Join a dated discovery overview and its own application instructions.
+"""Complete a search result from reciprocal, edition-specific official documents.
 
 The public site is not a source registry. A dated programme path, visible
 name, reciprocal links and two independently extracted documents are all
@@ -9,18 +9,21 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field, replace
 import re
-from urllib.parse import urljoin, urlsplit
+from itertools import zip_longest
 
 from bs4 import BeautifulSoup
 
-from .date_extraction import _all_deadlines, _date_ranges, _jsonld_events
+from .date_extraction import _date_ranges
 from .discovery_input import fetch_discovery_page
-from .evidence import record_origin
+from .edition_links import (
+    _YEAR, _edition, _peer, _teaching_dates_agree, _unambiguous, _words,
+    child_targets, confirmed_child,
+)
+from .evidence import evidence_url, record_origin
 from .extract import extract_candidate
+from .linked_fields import APPLICATION_ROUTE, missing_roles, supplement
 from .models import Candidate, Page, Source
-from .programme_scope import PROGRAMME_RE
 from .run_date import current_date
-from .urls import safe_external_url
 from .utils import clean_space
 
 
@@ -32,69 +35,6 @@ class Completion:
     outcomes: list[dict] = field(default_factory=list)
 
 
-_APPLICATION = re.compile(
-    r"(?:apply|applications?|registration|how to apply)"
-    r"(?: (?:costs?|fees?|terms|of|and|conditions|registration|information|instructions|process))*"
-)
-_YEAR = re.compile(r"\b20\d{2}\b")
-_AMBIGUOUS = re.compile(r"\b(?:two|multiple|both|different|separate)\s+(?:tracks|sessions|cohorts)\b", re.I)
-
-
-def _words(value: str) -> str:
-    return " ".join(re.findall(r"[^\W_]+", value.casefold()))
-
-
-def _usable(url: str) -> bool:
-    if not safe_external_url(url):
-        return False
-    parts = urlsplit(url)
-    return (parts.scheme == "https" and not parts.query and not parts.fragment
-            and not parts.username and not parts.password and parts.port in (None, 443)
-            and not re.search(r"[%\\]|//|(?:^|/)\.{1,2}(?:/|$)", parts.path))
-
-
-def _edition(title: str, url: str) -> bool:
-    name = _words(title)
-    slug = _words(urlsplit(url).path.rstrip("/").split("/")[-1])
-    # A bare "Summer School 2027" is not a distinctive name.
-    remainder = _YEAR.sub("", PROGRAMME_RE.sub("", name))
-    return (name == slug and len(_YEAR.findall(name)) == 1 and bool(PROGRAMME_RE.search(name))
-            and bool(set(re.findall(r"[a-z]{2,}", remainder)) - {"the", "international", "annual"}))
-
-
-def _links(page: Page):
-    soup = BeautifulSoup(page.html, "html.parser")
-    for a in soup.select("a[href]"):
-        if a.find_parent(["header", "footer", "script", "template"]) or a.find_parent(hidden=True):
-            continue
-        try:
-            target = urljoin(page.url, a["href"])
-        except ValueError:
-            continue
-        if _usable(target) and urlsplit(target).netloc == urlsplit(page.url).netloc:
-            yield target, _words(a.get_text(" ", strip=True))
-
-
-def _peer(page: Page) -> str:
-    """Only a direct named parent and a single labelled application child."""
-    if page.stale_if_error or page.source.layer != "discovery" or not _usable(page.url):
-        return ""
-    root = page.url.rstrip("/") + "/"
-    targets = {}
-    if _edition(page.title, page.url):
-        for url, label in _links(page):
-            if (url.startswith(root) and _APPLICATION.fullmatch(_words(url[len(root):]))
-                    and _APPLICATION.fullmatch(label)):
-                targets[url.rstrip("/")] = url
-    elif _APPLICATION.fullmatch(_words(page.title)):
-        for url, label in _links(page):
-            prefix = url.rstrip("/") + "/"
-            if (root.startswith(prefix) and _APPLICATION.fullmatch(_words(root[len(prefix):]))
-                    and _edition(label, url)):
-                targets[url.rstrip("/")] = url
-    return next(iter(targets.values())) if len(targets) == 1 else ""
-
-
 def _incomplete(row: Candidate) -> bool:
     if (row.source_layer != "discovery" or row.source_conflicts or row.sessions or row.flexible_research_dates
             or row.deadline_status in {"closed", "not_open"} or row.is_online_only):
@@ -103,46 +43,6 @@ def _incomplete(row: Candidate) -> bool:
         (row.deadline and row.deadline >= current_date() and not (row.start_date or row.end_date or row.duration_days))
         or (not row.deadline and row.start_date and row.start_date > current_date() and row.end_date)
     )
-
-
-def _unambiguous(page: Page) -> bool:
-    if (_AMBIGUOUS.search(page.text) or len(_jsonld_events(page.html)) > 1
-            or len(_date_ranges(page.text)) > 1 or len(_all_deadlines(page.text)) > 1):
-        return False
-    # Dates in application prose can belong to the previous calendar year.
-    # A different edition in a programme/call heading is a contradiction.
-    years = _YEAR.findall(_words(urlsplit(page.url).path))
-    if len(years) != 1:
-        return False
-    soup = BeautifulSoup(page.html, "html.parser")
-    for heading in soup.select("h1,h2,h3,h4"):
-        text = clean_space(heading.get_text(" "))
-        if text not in page.text or not (PROGRAMME_RE.search(text) or "application" in text.casefold()):
-            continue
-        if any(year != years[0] for year in _YEAR.findall(text)):
-            return False
-        if (PROGRAMME_RE.search(text) and _YEAR.search(text)
-                and _words(text) not in _words(urlsplit(page.url).path)):
-            return False
-    return True
-
-
-def _teaching_dates_agree(page: Page, start, end) -> bool:
-    """A labelled sidebar date can veto a join, never authorize one."""
-    soup = BeautifulSoup(page.html, "html.parser")
-    for label in soup.select("strong,dt,th"):
-        name = clean_space(label.get_text(" ")).rstrip(":")
-        if not re.fullmatch(r"(?:(?:summer|winter|spring|autumn|training) school|course|program(?:me)?)(?: dates)?", name, re.I):
-            continue
-        if label.find_parent(["header", "footer", "nav"]):
-            continue
-        # Only the next nonempty text node may belong to this label.
-        value = next((s for s in label.next_elements
-                      if isinstance(s, str) and s.strip() and label not in s.parents), "")
-        for first, last, _ in _date_ranges(clean_space(value or "")[:64]):
-            if (first, last) != (start, end):
-                return False
-    return True
 
 
 def _overview_summary(page: Page, fallback: str) -> str:
@@ -219,38 +119,137 @@ def _join(overview: Page, course: Candidate, instructions: Page, form: Candidate
     return joined
 
 
+class _Documents:
+    """Reuse input documents and share one attempt counter across every link type."""
+
+    def __init__(self, pages: list[Page], result: Completion, limit: int):
+        self.result = result
+        self.available = {p.url.rstrip("/"): p for p in pages}
+        self.seen = {url.rstrip("/") for p in pages for url in (p.url, p.source.url)}
+        self.limit = limit
+
+    def obtain(self, owner: str, url: str, role: str = "") -> tuple[Page | None, dict]:
+        key = url.rstrip("/")
+        peer = self.available.get(key)
+        trace = {"url": owner, "evidence_url": url, "reused": bool(peer), "outcome": "unconfirmed"}
+        if role:
+            trace["role"] = role
+        self.result.outcomes.append(trace)
+        if peer is None:
+            if key in self.seen or len(self.result.attempted) >= self.limit:
+                trace["outcome"] = "already_attempted" if key in self.seen else "budget"
+                return None, trace
+            self.result.attempted.add(url)
+            self.seen.add(key)
+            try:
+                peer = fetch_discovery_page(Source("", url, "discovery", "", "search_result"), exact_path=True)
+            except Exception:  # An optional request cannot abort the scan.
+                trace["outcome"] = "fetch_failed"
+                return None, trace
+        if peer.url.rstrip("/") != key or peer.source.url.rstrip("/") != key:
+            return None, trace
+        return peer, trace
+
+
+def _eligible(row: Candidate, parent: Page) -> bool:
+    return (row.source_layer == "discovery" and not row.source_conflicts and not row.sessions
+            and not row.flexible_research_dates and not row.is_online_only
+            and row.deadline_status not in {"closed", "not_open"}
+            and (not row.deadline or row.deadline >= current_date())
+            and (not row.start_date or row.start_date > current_date())
+            and _words(row.title) == _words(parent.title))
+
+
+def _plan(row: Candidate, targets: dict[str, str]):
+    missing = missing_roles(row)
+    needs_faq = bool(targets.get("faq") and missing.difference(targets))
+    if "dates" in missing:
+        if targets.get("dates"):
+            yield "dates"
+        elif "dates" not in targets and needs_faq:
+            yield "faq"
+            needs_faq = False
+        else:
+            return
+    for role in ("fees", "funding", "eligibility"):
+        if role in missing and targets.get(role):
+            yield role
+    if needs_faq:
+        yield "faq"
+
+
+def _supplements(docs: _Documents, profile: dict) -> None:
+    result = docs.result
+    original_count = len(result.candidates)
+    sources = {row.source_url.rstrip("/") for row in result.candidates}
+    plans = []
+    # Only original search results may initiate another request. A fetched
+    # overview may supply facts to an application, never lead to a second hop.
+    for key, page in docs.available.items():
+        if (key in sources or page.source.layer != "discovery" or not _edition(page.title, page.url)
+                or not APPLICATION_ROUTE.search(page.text)
+                or not child_targets(page).get("dates")):
+            continue
+        provisional = extract_candidate(page, profile, allow_undated_discovery=True)
+        if provisional and not (provisional.start_date or provisional.deadline):
+            result.candidates.append(provisional)
+    for index, row in enumerate(result.candidates):
+        parent = docs.available.get(evidence_url(row, "title").rstrip("/"))
+        if not parent or not _eligible(row, parent) or not (targets := child_targets(parent)):
+            continue
+        plans.append([(index, parent, targets, role) for role in _plan(row, targets)])
+    used = set()
+    # Each eligible programme gets a first turn before any gets a second turn.
+    for batch in zip_longest(*plans):
+        for task in batch:
+            if task is None:
+                continue
+            index, parent, targets, role = task
+            row = result.candidates[index]
+            missing = missing_roles(row)
+            allowed = missing.difference(targets) if role == "faq" else missing & {role}
+            if not allowed or row.source_conflicts or "dates" in missing and "dates" not in allowed:
+                continue
+            child, trace = docs.obtain(row.source_url, targets[role], role)
+            if not child or not confirmed_child(parent, child, role):
+                continue
+            year = int(_YEAR.search(_words(parent.title))[0])
+            updated, fields = supplement(row, parent, child, role, allowed, profile, year)
+            if updated.source_conflicts:
+                result.candidates[index] = updated
+                trace["outcome"] = "conflict"
+            elif not fields:
+                trace["outcome"] = "no_supported_fields"
+            elif all(_teaching_dates_agree(p, updated.start_date, updated.end_date) for p in (parent, child)):
+                result.candidates[index] = updated
+                trace.update(outcome="completed", fields=fields)
+                used.add(child.url.rstrip("/"))
+                result.evidence.append(child)
+    result.candidates = [
+        row for i, row in enumerate(result.candidates)
+        if row.source_url.rstrip("/") not in used
+        and (i < original_count or row.start_date and row.end_date and row.deadline)
+    ]
+
+
 def complete_editions(pages: list[Page], candidates: list[Candidate], profile: dict, *, limit: int = 4) -> Completion:
-    """Use existing pages before spending a shared one-hop attempt, even on errors."""
+    """Pair instructions with the overview, then fill gaps from scoped child pages."""
     result = Completion([])
-    available = {p.url.rstrip("/"): p for p in pages}
-    seen = {url.rstrip("/") for p in pages for url in (p.url, p.source.url)}
+    docs = _Documents(pages, result, limit)
     consumed = set()
     for row in candidates:
         source = row.source_url.rstrip("/")
         if source in consumed:
             continue
         result.candidates.append(row)
-        page = available.get(source)
+        page = docs.available.get(source)
         if not page or not _incomplete(row) or not _unambiguous(page) or not (url := _peer(page)):
             continue
         key = url.rstrip("/")
         if key in consumed:
             continue
-        peer = available.get(key)
-        trace = {"url": page.url, "evidence_url": url, "reused": bool(peer), "outcome": "unconfirmed"}
-        result.outcomes.append(trace)
-        if peer is None:
-            if key in seen or len(result.attempted) >= limit:
-                trace["outcome"] = "already_attempted" if key in seen else "budget"
-                continue
-            result.attempted.add(url)
-            seen.add(key)
-            try:
-                peer = fetch_discovery_page(Source("", url, "discovery", "", "search_result"), exact_path=True)
-            except Exception:  # Optional evidence can never abort a scan.
-                trace["outcome"] = "fetch_failed"
-                continue
-        if (peer.url.rstrip("/") != key or _peer(peer).rstrip("/") != source or not _unambiguous(peer)):
+        peer, trace = docs.obtain(page.url, url)
+        if not peer or _peer(peer).rstrip("/") != source or not _unambiguous(peer):
             continue
         other = extract_candidate(peer, profile)
         if other is None or not _incomplete(other):
@@ -262,4 +261,5 @@ def complete_editions(pages: list[Page], candidates: list[Candidate], profile: d
             result.evidence.append(peer)
             consumed.update((key, source))
             trace["outcome"] = "completed"
+    _supplements(docs, profile)
     return result
