@@ -30,6 +30,7 @@
       "detail.coverage": {en:"See the overview for coverage and eligibility", zh:"查看项目概览中的覆盖范围与申请条件"},
       "detail.fee.evidence": {en:"Fee evidence", zh:"费用依据"},
       "detail.funding.evidence": {en:"Funding evidence", zh:"资助依据"},
+      "detail.eligibility.evidence": {en:"Eligibility evidence", zh:"申请资格依据"},
       "sources.search": {en:"Search sources", zh:"搜索来源"},
       "sources.search.placeholder": {en:"Source, region, topic", zh:"来源名称、地区、主题"},
       "sources.details": {en:"Coverage details", zh:"覆盖详情"},
