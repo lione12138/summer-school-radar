@@ -108,7 +108,9 @@ def test_build_audit_report_summarizes_search_and_ai_outputs(tmp_path) -> None:
     _write_json(previous, {"scanner_opportunities": [candidate, candidate]})
     _write_json(
         site_dir / "semantic_chunks.json",
-        {"items": [{"page_url": "https://example.org/a"}, {"page_url": "https://example.org/a"}], "warnings": []},
+        {"items": [{"page_url": "https://example.org/a"}, {"page_url": "https://example.org/a"}], "warnings": [],
+         "metadata": {"pages_considered": 7, "pages_without_blocks": 2, "early_rejections": {"past_candidate": 1},
+                      "pre_cap_filter": {"pages_before": 4, "pages_after": 3}}},
     )
     _write_json(
         site_dir / "ai_extractions.json",
@@ -167,6 +169,9 @@ def test_build_audit_report_summarizes_search_and_ai_outputs(tmp_path) -> None:
     assert report["discovery"]["unique_results"] == 12
     assert report["candidates"]["retention_ratio"] == 0.5
     assert report["semantic"] == {"chunks": 2, "pages": 1, "warnings": 0}
+    assert report["retrieval"]["pre_cap_filter"]["pages_after"] == 3
+    assert report["retrieval"]["pages_without_blocks"] == 2
+    assert report["retrieval"]["early_rejections"] == {"past_candidate": 1}
     assert report["deepseek"]["critical_field_completion"]["application_deadline"] == 1
     assert report["deepseek"]["critical_field_completion"]["fee"] == 0
     assert report["deepseek"]["validation_warnings"] == {"uncertain_location": 1}

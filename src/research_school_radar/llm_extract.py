@@ -18,7 +18,7 @@ from .atomic_io import write_text_atomic
 from .utils import clean_space
 
 
-AI_EXTRACTION_SCHEMA_VERSION = "v8-financial-topic-evidence"
+AI_EXTRACTION_SCHEMA_VERSION = "v9-field-evidence"
 
 _SCHEMA = {
     "page_type": {"value": "unknown", "evidence_ids": [], "resolved_evidence_texts": []},
@@ -381,11 +381,10 @@ def _chunks_by_page(
     max_chunks: int,
 ) -> list[list[SemanticChunk]]:
     grouped: dict[str, list[SemanticChunk]] = defaultdict(list)
-    order: list[str] = []
-    for chunk in sorted(chunks, key=lambda item: item.score, reverse=True):
-        if chunk.page_url not in grouped:
-            order.append(chunk.page_url)
+    for chunk in chunks:
         grouped[chunk.page_url].append(chunk)
+    # Preserve field diversity and follow-up priorities inside each document.
+    order = sorted(grouped, key=lambda url: -max(c.score for c in grouped[url]))
     return [grouped[page_url][:max_chunks] for page_url in order[:max_pages]]
 
 

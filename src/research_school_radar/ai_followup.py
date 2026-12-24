@@ -11,6 +11,8 @@ from urllib.parse import urljoin, urlsplit, urlunsplit
 from bs4 import BeautifulSoup
 
 from .collect import DEFAULT_MAX_WORKERS, fetch_source
+from .evidence import document_key
+from .evidence_signals import strong_signals
 from .models import Page, Source
 from .search import SearchResult, run_refinement_queries
 from .semantic import SemanticChunk
@@ -324,6 +326,27 @@ def collect_follow_up_pages(
     return result
 
 
+def _cover_missing_fields(
+    chunks: Sequence[SemanticChunk], fields: Sequence[str], limit: int,
+) -> list[SemanticChunk]:
+    """Prefer new answers before another highly ranked passage on the same subject."""
+    kinds = {"application_deadline": "deadline", "application_url": "application",
+             "start_date": "date", "end_date": "date"}
+    missing = {kinds.get(field, field) for field in fields}
+    options = [(chunk, strong_signals(chunk.text)) for chunk in chunks]
+    selected = []
+    used = set()
+    while options and len(selected) < limit:
+        best = max(range(len(options)), key=lambda i: (
+            len(missing & options[i][1]), options[i][0].page_url not in used, options[i][0].score,
+        ))
+        chunk, covered = options.pop(best)
+        missing.difference_update(covered)
+        used.add(chunk.page_url)
+        selected.append(chunk)
+    return selected
+
+
 def build_follow_up_chunks(
     initial_chunks: Sequence[SemanticChunk],
     follow_up_chunks: Sequence[SemanticChunk],
@@ -334,30 +357,29 @@ def build_follow_up_chunks(
     initial_by_url: dict[str, list[SemanticChunk]] = defaultdict(list)
     followup_by_url: dict[str, list[SemanticChunk]] = defaultdict(list)
     for chunk in initial_chunks:
-        initial_by_url[_normalize_url(chunk.page_url)].append(chunk)
+        initial_by_url[document_key(chunk.page_url)].append(chunk)
     for chunk in follow_up_chunks:
-        followup_by_url[_normalize_url(chunk.page_url)].append(chunk)
+        followup_by_url[document_key(chunk.page_url)].append(chunk)
 
     merged: list[SemanticChunk] = []
     for parent, pages in collection.pages_by_parent.items():
-        base_chunks = sorted(initial_by_url.get(_normalize_url(parent), []), key=lambda chunk: chunk.score, reverse=True)
+        base_chunks = initial_by_url.get(document_key(parent), [])
         related_chunks = [
             chunk
-            for page in pages
-            for chunk in followup_by_url.get(_normalize_url(page.url), [])
+            for page in pages if not page.stale_if_error
+            for chunk in followup_by_url.get(document_key(page.url), [])
         ]
-        related_chunks.sort(key=lambda chunk: chunk.score, reverse=True)
-        selected = [*base_chunks, *related_chunks[: max(0, max_followup_chunks_per_opportunity)]]
-        if not selected:
+        if not base_chunks or not related_chunks or max_followup_chunks_per_opportunity <= 0:
             continue
-        parent_title = base_chunks[0].page_title if base_chunks else selected[0].page_title
-        source_name = base_chunks[0].source_name if base_chunks else selected[0].source_name
+        selected = base_chunks + _cover_missing_fields(
+            related_chunks, collection.missing_fields_by_parent.get(parent, []), max_followup_chunks_per_opportunity,
+        )
         for index, chunk in enumerate(selected):
             merged.append(
                 SemanticChunk(
                     page_url=parent,
-                    page_title=parent_title,
-                    source_name=source_name,
+                    page_title=base_chunks[0].page_title,
+                    source_name=base_chunks[0].source_name,
                     chunk_index=index,
                     text=f"[Official source page: {chunk.page_url}] {chunk.text}",
                     score=chunk.score,

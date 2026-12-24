@@ -10,7 +10,12 @@ from typing import Any, Iterable, Sequence
 from .run_date import current_date
 from .models import Candidate, Page
 from .atomic_io import write_text_atomic
+from .evidence_signals import detect_signals, strong_signals
+from .hybrid_retrieval import select_blocks
 from .programme_scope import PROGRAMME_RE as _TYPE_OPPORTUNITY_HINT_RE
+from .retrieval_language import has_programme_signal
+from .retrieval_vectors import encode_texts
+from .semantic_sections import section_chunks
 from .utils import clean_space
 
 
@@ -108,8 +113,11 @@ def useful_semantic_chunk(
     lowered = cleaned.lower()
     if _LOW_VALUE_TITLE_RE.search(page_title) or _LOW_VALUE_URL_RE.search(page_url):
         return False
+    if require_programme_signal and not has_programme_signal(combined):
+        return False
+    if strong_signals(cleaned):
+        return True
     core_hits = len(_CORE_OPPORTUNITY_HINT_RE.findall(cleaned))
-    type_hits = len(_TYPE_OPPORTUNITY_HINT_RE.findall(combined))
     boilerplate_hits = sum(1 for hint in _BOILERPLATE_HINTS if hint in lowered)
     low_value = bool(_LOW_VALUE_PAGE_RE.search(combined))
     if "skip to main content" in lowered and core_hits == 0:
@@ -120,7 +128,9 @@ def useful_semantic_chunk(
         return False
     if low_value and core_hits < 2:
         return False
-    return core_hits > 0 and (type_hits > 0 or not require_programme_signal)
+    # A real programme can describe benefits without repeating a heading
+    # or an English keyword in every paragraph. The encoder ranks that prose.
+    return bool(core_hits or detect_signals(cleaned) or len(cleaned) >= 64)
 
 
 def semantic_text_preview(text: str, limit: int = 500) -> str:
@@ -151,6 +161,8 @@ class SemanticRanker:
         min_similarity_score: float,
         require_programme_signal: bool = True,
         model: Any | None = None,
+        field_queries: dict[str, str] | None = None,
+        vector_cache=None,
     ) -> None:
         self.embedding_model = embedding_model
         self.query = query
@@ -160,43 +172,42 @@ class SemanticRanker:
         self.min_similarity_score = min_similarity_score
         self.require_programme_signal = require_programme_signal
         self._model = model
+        self.queries = {"general": query, **(field_queries or {})}
+        self.vector_cache = vector_cache
 
     def rank_pages(self, pages: Sequence[Page], max_pages: int | None = None) -> list[SemanticChunk]:
         selected_pages = list(pages[:max_pages] if max_pages is not None else pages)
         if not selected_pages:
             return []
 
-        query_embedding = self._embed([self.query])[0]
-        ranked: list[SemanticChunk] = []
+        prepared = []
         for page in selected_pages:
-            chunks = [
-                chunk
-                for chunk in chunk_text(page.text, self.chunk_size_chars, self.chunk_overlap_chars)
-                if useful_semantic_chunk(
-                    chunk,
-                    page_title=page.title,
-                    page_url=page.url,
-                    require_programme_signal=self.require_programme_signal,
-                )
-            ]
-            if not chunks:
+            if self.require_programme_signal and not has_programme_signal(f"{page.title} {page.text}"):
                 continue
-            chunk_embeddings = self._embed(chunks)
-            scores = self._cosine_scores(query_embedding, chunk_embeddings)
-            page_chunks = [
-                SemanticChunk(
-                    page_url=page.url,
-                    page_title=page.title,
-                    source_name=page.source.name,
-                    chunk_index=index,
-                    text=chunks[index],
-                    score=float(score),
-                )
-                for index, score in enumerate(scores)
-                if float(score) >= self.min_similarity_score
-            ]
-            page_chunks.sort(key=lambda item: item.score, reverse=True)
-            ranked.extend(page_chunks[: self.top_k_chunks_per_page])
+            chunks = list(dict.fromkeys(
+                text for text in section_chunks(page, self.chunk_size_chars, self.chunk_overlap_chars)
+                if useful_semantic_chunk(text, page.title, page.url, require_programme_signal=False)
+            ))
+            if chunks:
+                prepared.append((page, chunks))
+        if not prepared:
+            return []
+        query_vectors = self._embed(list(self.queries.values()))
+        ranked: list[SemanticChunk] = []
+        # Pool small pages for inference only. Slice back by owner before
+        # computing lexical statistics, relevance or coverage.
+        for offset in range(0, len(prepared), 16):
+            batch = prepared[offset:offset + 16]
+            vectors = self._embed([text for _, blocks in batch for text in blocks])
+            pos = 0
+            for page, chunks in batch:
+                page_vectors = vectors[pos:pos + len(chunks)]
+                pos += len(chunks)
+                similarities = {name: self._cosine_scores(query_vectors[i], page_vectors)
+                                for i, name in enumerate(self.queries)}
+                for index, score in select_blocks(chunks, self.queries, similarities,
+                                                  self.min_similarity_score, self.top_k_chunks_per_page):
+                    ranked.append(SemanticChunk(page.url, page.title, page.source.name, index, chunks[index], score))
         return ranked
 
     def _get_model(self) -> Any:
@@ -214,17 +225,12 @@ class SemanticRanker:
 
     def _embed(self, texts: Sequence[str]) -> Any:
         try:
-            import numpy as np
+            return encode_texts(self._get_model(), self.embedding_model, texts, self.vector_cache)
         except ImportError as exc:  # pragma: no cover - exercised through CLI failure path.
             raise SemanticDependencyError(
                 "semantic ranking requires optional dependencies; install with "
                 'pip install -e ".[dev,semantic]"'
             ) from exc
-        embeddings = self._get_model().encode(list(texts), convert_to_numpy=True)
-        array = np.asarray(embeddings, dtype=float)
-        if array.ndim == 1:
-            array = array.reshape(1, -1)
-        return array
 
     @staticmethod
     def _cosine_scores(query_embedding: Any, chunk_embeddings: Any) -> Any:

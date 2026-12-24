@@ -73,6 +73,7 @@ def build_audit_report(site_dir: Path, *, previous_json: Path | None = None) -> 
     )
     follow_up = _nested_mapping(extractions, "metadata", "follow_up")
     page_prefilter = _nested_mapping(extractions, "metadata", "page_prefilter")
+    retrieval = _mapping(semantic.get("metadata"))
     field_gains = _follow_up_field_gains(ai_items)
     retention_ratio = (
         round(len(scanner_items) / len(previous_scanner), 4) if previous_scanner else None
@@ -118,6 +119,10 @@ def build_audit_report(site_dir: Path, *, previous_json: Path | None = None) -> 
             "pages": len(unique_semantic_pages),
             "warnings": len(_as_list(semantic.get("warnings"))),
         },
+        "retrieval": {name: retrieval[name] for name in (
+            "pages_considered", "early_rejections", "pages_without_blocks", "pre_cap_filter",
+            "pages_recomputed", "pages_selected",
+        ) if name in retrieval},
         "deepseek": {
             "provider": extractions.get("provider"),
             "model": extractions.get("model"),
@@ -214,6 +219,8 @@ def render_markdown(report: Mapping[str, Any]) -> str:
     provider = str(discovery.get("provider") or "none").title()
     candidates = _mapping(report.get("candidates"))
     semantic = _mapping(report.get("semantic"))
+    retrieval = _mapping(report.get("retrieval"))
+    before_cap = _mapping(retrieval.get("pre_cap_filter"))
     deepseek = _mapping(report.get("deepseek"))
     refinement = _mapping(report.get("refinement"))
     record_audit = _mapping(report.get("record_audit"))
@@ -237,6 +244,8 @@ def render_markdown(report: Mapping[str, Any]) -> str:
         f"| Prior open calls | Rechecks attempted / fetched / publishable | {discovery.get('rechecks_requested', 0)} / {discovery.get('rechecks_fetched', 0)} / {discovery.get('rechecks_published', 0)} |",
         f"| {provider} | Extracted / qualified | {discovery.get('candidates_extracted', 0)} / {discovery.get('candidates_fully_qualified', 0)} |",
         f"| Candidates | Scanner / previous | {candidates.get('scanner', 0)} / {candidates.get('previous_scanner', 0)} |",
+        f"| Retrieval | Input pages / no qualifying block | {retrieval.get('pages_considered', '—')} / {retrieval.get('pages_without_blocks', '—')} |",
+        f"| Retrieval | Ranked pages / eligible before caps | {before_cap.get('pages_before', '—')} / {before_cap.get('pages_after', '—')} |",
         f"| Semantic | Pages / chunks | {semantic.get('pages', 0)} / {semantic.get('chunks', 0)} |",
         f"| DeepSeek | Items | {deepseek.get('items', 0)} |",
         f"| DeepSeek | Pages before / after prefilter | {_mapping(deepseek.get('page_prefilter')).get('pages_before', 0)} / {_mapping(deepseek.get('page_prefilter')).get('pages_after', 0)} |",

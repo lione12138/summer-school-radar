@@ -1,10 +1,12 @@
 from __future__ import annotations
 
+from collections import Counter
 from pathlib import Path
 from urllib.parse import urlsplit
 from typing import Any
 
-from .ai_page_filter import filter_llm_pages
+from .ai_page_filter import earliest_rejection, filter_llm_pages
+from .run_date import current_date
 from .ai_cache import (
     AICache,
     semantic_cache_key,
@@ -46,7 +48,7 @@ _SEMANTIC_DEFAULTS = {
     ),
     "chunk_size_chars": 1800,
     "chunk_overlap_chars": 250,
-    "top_k_chunks_per_page": 2,
+    "top_k_chunks_per_page": 3,
     "min_similarity_score": 0.30,
     "max_pages_for_ai": 150,
     "max_pages_per_source": 8,
@@ -64,11 +66,12 @@ def _write_semantic_outputs(
 ) -> tuple[list, bool]:
     config = _load_semantic_config(ai_config)
     chunks = []
+    metrics = {}
     ok = True
     warnings: list[str] = []
     if pages:
         try:
-            chunks = _rank_semantic_pages(config, pages, cache=cache)
+            chunks = _rank_semantic_pages(config, pages, cache=cache, candidates=candidates, metrics=metrics)
         except Exception as exc:  # noqa: BLE001 - semantic ranking is optional sidecar work.
             warning = f"semantic_ranking_skipped:{exc}"
             print(f"Warning: semantic ranking skipped: {exc}")
@@ -84,7 +87,7 @@ def _write_semantic_outputs(
         embedding_model=str(config["embedding_model"]),
         query=str(config["query"]),
         metadata=_with_cache_metadata(
-            _semantic_metadata(config, page_count=len(pages), chunk_count=len(chunks)),
+            {**_semantic_metadata(config, page_count=len(pages), chunk_count=len(chunks)), **metrics},
             cache,
         ),
         warnings=warnings,
@@ -94,22 +97,22 @@ def _write_semantic_outputs(
     return chunks, ok
 
 
-def _rank_semantic_pages(config: dict[str, Any], pages: list[Page], cache: AICache | None = None) -> list:
-    if not pages:
-        return []
-
-    if cache is None or not cache.enabled:
-        chunks = _semantic_ranker(config).rank_pages(pages)
-        return _select_top_semantic_pages(
-            chunks,
-            int(config["max_pages_for_ai"]),
-            max_pages_per_source=int(config["max_pages_per_source"]),
-        )
-
+def _rank_semantic_pages(config: dict[str, Any], pages: list[Page], cache: AICache | None = None, *,
+                         candidates: list[Candidate] | None = None, metrics: dict | None = None) -> list:
+    # A verified follow-up document may only say "Fees". The whole-page
+    # programme gate applies to primary inputs, never those evidence pages.
+    early = Counter()
+    today = current_date()
     chunks: list = []
     pages_to_rank: list[Page] = []
     keys_by_url: dict[str, str] = {}
     for page in pages:
+        if candidates is not None and (reason := earliest_rejection(page, candidates, today=today)):
+            early[reason] += 1
+            continue
+        if not cache or not cache.enabled:
+            pages_to_rank.append(page)
+            continue
         key = semantic_cache_key(page, config)
         keys_by_url[page.url] = key
         cached = semantic_chunks_from_cache(cache.get("semantic", key))
@@ -119,18 +122,32 @@ def _rank_semantic_pages(config: dict[str, Any], pages: list[Page], cache: AICac
             chunks.extend(cached)
 
     if pages_to_rank:
-        fresh_chunks = _semantic_ranker(config).rank_pages(pages_to_rank)
+        ranker = _semantic_ranker(config)
+        ranker.vector_cache = cache
+        fresh_chunks = ranker.rank_pages(pages_to_rank)
         chunks.extend(fresh_chunks)
         fresh_by_url: dict[str, list] = {}
         for chunk in fresh_chunks:
             fresh_by_url.setdefault(chunk.page_url, []).append(chunk)
-        for page in pages_to_rank:
-            cache.set("semantic", keys_by_url[page.url], semantic_chunks_to_cache(fresh_by_url.get(page.url, [])))
-    return _select_top_semantic_pages(
+        if cache and cache.enabled:
+            for page in pages_to_rank:
+                cache.set("semantic", keys_by_url[page.url], semantic_chunks_to_cache(fresh_by_url.get(page.url, [])))
+    # Apply dynamic gates after the cache lookup so deadlines are never frozen.
+    if candidates is not None:
+        filtered = filter_llm_pages(chunks, candidates, today=today)
+        chunks = filtered.chunks
+        if metrics is not None:
+            metrics.update(early_rejections=dict(early), pre_cap_filter=filtered.stats,
+                           pages_recomputed=len(pages_to_rank),
+                           pages_without_blocks=len(pages) - sum(early.values()) - filtered.stats["pages_before"])
+    selected = _select_top_semantic_pages(
         chunks,
         int(config["max_pages_for_ai"]),
         max_pages_per_source=int(config["max_pages_per_source"]),
     )
+    if metrics is not None:
+        metrics["pages_selected"] = len({chunk.page_url for chunk in selected})
+    return selected
 
 
 def _select_top_semantic_pages(chunks: list, max_pages: int, *, max_pages_per_source: int = 3) -> list:
@@ -143,7 +160,7 @@ def _select_top_semantic_pages(chunks: list, max_pages: int, *, max_pages_per_so
             best_by_page[chunk.page_url] = (float(chunk.score), str(chunk.source_name))
     top_pages: set[str] = set()
     source_counts: dict[str, int] = {}
-    for page_url, (_score, source_name) in sorted(best_by_page.items(), key=lambda item: item[1][0], reverse=True):
+    for page_url, (_score, source_name) in sorted(best_by_page.items(), key=lambda item: (-item[1][0], item[0])):
         if len(top_pages) >= max_pages:
             break
         # A missing organizer is not a shared source across unrelated hosts.
@@ -153,7 +170,7 @@ def _select_top_semantic_pages(chunks: list, max_pages: int, *, max_pages_per_so
         top_pages.add(page_url)
         source_counts[source_name] = source_counts.get(source_name, 0) + 1
     selected = [chunk for chunk in chunks if chunk.page_url in top_pages]
-    selected.sort(key=lambda chunk: float(chunk.score), reverse=True)
+    selected.sort(key=lambda chunk: (-best_by_page[chunk.page_url][0], chunk.page_url))
     return selected
 
 
@@ -166,6 +183,7 @@ def _semantic_ranker(config: dict[str, Any]) -> SemanticRanker:
         top_k_chunks_per_page=int(config["top_k_chunks_per_page"]),
         min_similarity_score=float(config["min_similarity_score"]),
         require_programme_signal=bool(config["require_programme_signal"]),
+        field_queries=config.get("field_queries"),
     )
 
 
@@ -191,6 +209,8 @@ def _semantic_metadata(config: dict[str, Any], *, page_count: int, chunk_count: 
         "max_pages_for_ai": int(config["max_pages_for_ai"]),
         "max_pages_per_source": int(config["max_pages_per_source"]),
         "require_programme_signal": bool(config["require_programme_signal"]),
+        "retrieval": "section-bm25-rrf-v1",
+        "field_queries": list(config.get("field_queries", {})),
         "pages_considered": page_count,
         "chunks_selected": chunk_count,
     }

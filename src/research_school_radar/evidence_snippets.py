@@ -1,69 +1,75 @@
+"""Budget evidence by field, preserving the exact source and any attached conditions."""
 from __future__ import annotations
 
 import re
 from typing import Any
 
+from .evidence_signals import detect_signals, strong_signals
 from .utils import clean_space
 
 
-SIGNAL_PATTERNS: dict[str, re.Pattern[str]] = {
-    "deadline": re.compile(
-        r"\b(deadline|apply by|applications? close|application deadline|registration deadline|submit by|"
-        r"closing date|call closes|closes on)\b",
-        flags=re.IGNORECASE,
-    ),
-    "fee": re.compile(
-        r"\b(fees?|tuition|costs?|rates?|registration fees?|participation fees?|charge|free of charge|no fee|waived)\b",
-        flags=re.IGNORECASE,
-    ),
-    "funding": re.compile(
-        r"\b(scholarships?|bursaries|travel grants?|grants?|funding|financial support|waiver|stipend|"
-        r"accommodation covered|travel support)\b",
-        flags=re.IGNORECASE,
-    ),
-    "date": re.compile(
-        r"\b(dates|from|to|held on|takes place|starts|ends|scheduled for)\b",
-        flags=re.IGNORECASE,
-    ),
-    "location": re.compile(
-        r"\b(location|venue|campus|hosted in|takes place in|city|country|online|hybrid|in-person)\b",
-        flags=re.IGNORECASE,
-    ),
-    "eligibility": re.compile(
-        r"\b(eligible|eligibility|applicants|participants|phd|doctoral|master|msc|postdoc|"
-        r"early-career|students|researchers)\b",
-        flags=re.IGNORECASE,
-    ),
-    "application": re.compile(
-        r"\b(apply|application|registration|submit|application form|online application|register)\b",
-        flags=re.IGNORECASE,
-    ),
-}
-
-PRIMARY_SIGNALS = ("deadline", "fee", "funding", "application", "eligibility")
-SECONDARY_SIGNALS = ("date", "location")
 _BOILERPLATE_RE = re.compile(
-    r"\b(cookie|privacy policy|skip to main content|follow us|newsletter|subscribe|terms of use|"
+    r"\b(cookie|privacy policy|follow us|newsletter|subscribe|terms of use|"
     r"social media|all rights reserved|javascript|enable cookies)\b",
     flags=re.IGNORECASE,
 )
-_SENTENCE_SPLIT_RE = re.compile(r"(?<=[.!?])\s+|\n+")
+_SENTENCE_END = re.compile(r"[.!?](?=\s)|[。！？]")
+_DATE_BREAK = re.compile(
+    r"(?:\d\.\s+[^\W\d_]+\s+20\d\d\b|(?:Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.\s+\d)", re.I,
+)
 _SOURCE_MARKER_RE = re.compile(r"^\[Official source page:\s*(https?://[^\]]+)\]\s*", re.I)
+_QUALIFIER = re.compile(
+    r"^(?:(?:no[,.]|only\b|however\b|except\b|unless\b|subject to\b|limited to\b|this (?:offer|support|fee|"
+    r"applies|covers|does not|is (?:limited|not))|(?:all others|other participants|non[- ]members)\b|"
+    r"(?:the )?registration fee (?:for|covers)|(?:travel|accommodation) expenses|"
+    r"(?:students|participants) (?:are responsible for|need to pay)|"
+    r"the (?:directors?|organisers?|organizers?) will consider (?:requests|applications)|"
+    r"(?:one|two|three|\d+)(?: \(\d+\))? (?:full )?registration fee waivers?|"
+    r"(?:the |it )?does not include|(?:travel|meals|accommodation|flights?) "
+    r"(?:is |are )?not (?:included|covered)|(?:applicants|participants) must|priority (?:is|will be) given)|"
+    r"仅限|不含|不包括|但仅|仅适用|ただし|ただし、)",
+    re.I,
+)
+_PENALTY = re.compile(r"\b(?:cancellation|refund|administrative cost|late payment)\b", re.I)
 
 
-def split_into_sentences_or_windows(text: str) -> list[str]:
+def split_into_sentences_or_windows(text: str, *, max_chars: int = 450) -> list[str]:
+    """All returned strings are contiguous in the same whitespace-normalized source."""
     cleaned = clean_space(text)
-    if not cleaned:
+    if not cleaned or max_chars <= 0:
         return []
-    sentences = [clean_space(part) for part in _SENTENCE_SPLIT_RE.split(cleaned) if clean_space(part)]
-    if len(sentences) > 1:
-        return sentences
-    return _windows(cleaned, size=320, overlap=60)
+    result = []
+    start = 0
+    date_breaks = {cleaned.index(".", m.start(), m.end()) for m in _DATE_BREAK.finditer(cleaned)}
+    ends = [m.end() for m in _SENTENCE_END.finditer(cleaned) if m.start() not in date_breaks]
+    for end in [*ends, len(cleaned)]:
+        separator = " " if cleaned[start:start + 1] == " " else ""
+        sentence = cleaned[start:end].strip()
+        start = end
+        if not sentence:
+            continue
+        sessions = (result and re.match(r"session\s+\d+[:.]", sentence, re.I)
+                    and re.search(r"\bsession\s+\d+[:.]", result[-1], re.I))
+        if result and (_QUALIFIER.match(sentence) or result[-1].endswith(("?", "？")) or sessions):
+            # Retain a negative answer or a geographically restricted benefit with its claim.
+            previous = result[-1]
+            joined = previous + separator + sentence
+            if (len(joined) <= max_chars and detect_signals(previous)
+                    and not _BOILERPLATE_RE.search(joined)):
+                result[-1] = joined
+                continue
+        if len(sentence) <= max_chars:
+            result.append(sentence)
+        else:
+            result.extend(_windows(sentence, size=max_chars, overlap=min(110, max_chars // 3)))
+    return result
 
 
 def build_evidence_snippets(chunks: list[Any], max_snippets: int = 20, max_chars: int = 450) -> list[dict]:
+    if max_snippets <= 0 or max_chars <= 0:
+        return []
     candidates: list[dict[str, Any]] = []
-    seen: set[str] = set()
+    seen: set[tuple[str, str]] = set()
     for chunk in chunks:
         page_url = _chunk_attr(chunk, "page_url", "")
         chunk_index = int(_chunk_attr(chunk, "chunk_index", 0) or 0)
@@ -71,37 +77,42 @@ def build_evidence_snippets(chunks: list[Any], max_snippets: int = 20, max_chars
         marker = _SOURCE_MARKER_RE.match(text)
         evidence_page_url = marker.group(1) if marker else str(page_url)
         if marker:
-            text = text[marker.end() :]
-        for sentence in split_into_sentences_or_windows(text):
-            snippet = _shorten(clean_space(sentence), max_chars)
-            if not snippet or _is_boilerplate(snippet):
-                continue
-            signals = detect_signals(snippet)
-            if not signals:
-                continue
-            key = clean_space(snippet).lower()
-            if key in seen:
+            text = text[marker.end():]
+        for snippet in split_into_sentences_or_windows(text, max_chars=max_chars):
+            # A skip link may sit between the title and a labelled date.
+            snippet = re.split(r"\bskip to main content\b", snippet, flags=re.I)[-1].strip()
+            key = (evidence_page_url, snippet.casefold())
+            if key in seen or _BOILERPLATE_RE.search(snippet):
                 continue
             seen.add(key)
-            candidates.append(
-                {
-                    "id": "",
-                    "page_url": evidence_page_url,
-                    "chunk_index": chunk_index,
-                    "text": snippet,
-                    "signals": signals,
-                }
-            )
+            strong = strong_signals(snippet)
+            if not strong and len(snippet.split()) < 4:
+                continue
+            signals = detect_signals(snippet)
+            signals.extend(sorted(strong.difference(signals)))
+            if not signals:
+                continue
+            candidates.append({
+                "page_url": evidence_page_url, "chunk_index": chunk_index, "text": snippet,
+                "signals": signals, "_strong": strong,
+            })
 
+    # A page can have dozens of rates. Reserve slots for the best concrete
+    # evidence of each field before filling the remainder by relevance.
     candidates.sort(key=_snippet_priority, reverse=True)
-    result = candidates[:max_snippets]
+    covered: set[str] = set()
+    reserved, remainder = [], []
+    for item in candidates:
+        concrete = item.pop("_strong")
+        if concrete.difference(covered):
+            reserved.append(item)
+            covered.update(concrete)
+        else:
+            remainder.append(item)
+    result = (reserved + remainder)[:max_snippets]
     for index, item in enumerate(result, start=1):
         item["id"] = f"E{index}"
     return result
-
-
-def detect_signals(text: str) -> list[str]:
-    return [name for name, pattern in SIGNAL_PATTERNS.items() if pattern.search(text)]
 
 
 def _chunk_attr(chunk: Any, name: str, default: Any) -> Any:
@@ -111,46 +122,28 @@ def _chunk_attr(chunk: Any, name: str, default: Any) -> Any:
 
 
 def _snippet_priority(item: dict[str, Any]) -> tuple[int, int, int]:
-    signals = item["signals"]
-    primary = sum(1 for signal in signals if signal in PRIMARY_SIGNALS)
-    secondary = sum(1 for signal in signals if signal in SECONDARY_SIGNALS)
+    fields = item["_strong"]
     text = item["text"]
-    decisive = 0
-    if "fee" in signals and re.search(r"(?:EUR|USD|GBP|CHF|€|\$|£)\s*\d|\d\s*(?:EUR|USD|GBP|CHF)", text, re.I):
-        if re.search(r"\b(course|workshop|student|participant|tuition|weekly)\b", text, re.I):
-            decisive += 3
-    if "deadline" in signals and re.search(r"\b20\d{2}\b", text):
-        decisive += 3
-    if "funding" in signals and re.search(r"\b(no|not|cannot|does not|without)\b", text, re.I):
-        decisive += 2
-    if re.search(r"\b(cancellation|refund|administrative cost|late payment)\b", text, re.I):
-        decisive -= 3
-    return decisive, primary, secondary + len(signals)
-
-
-def _is_boilerplate(text: str) -> bool:
-    if _BOILERPLATE_RE.search(text):
-        return True
-    words = text.split()
-    return len(words) < 4
-
-
-def _shorten(text: str, max_chars: int) -> str:
-    if len(text) <= max_chars:
-        return text
-    shortened = text[:max_chars].rsplit(" ", 1)[0].strip()
-    return shortened or text[:max_chars].strip()
+    direct = len(fields.intersection({"deadline", "fee", "funding"}))
+    if _PENALTY.search(text):
+        direct -= 2
+    return direct, len(fields), len(item["signals"])
 
 
 def _windows(text: str, *, size: int, overlap: int) -> list[str]:
-    if len(text) <= size:
-        return [text]
-    windows: list[str] = []
+    windows = []
     step = max(1, size - overlap)
-    start = 0
-    while start < len(text):
-        windows.append(text[start : start + size])
+    for start in range(0, len(text), step):
+        end = start + size
+        window = text[start:end]
+        # The overlap carries the complete value. Never turn a cut through
+        # "EUR 1500" into the different, seemingly supported charge "EUR 150".
+        if start and text[start - 1].isdigit():
+            window = re.sub(r"^[\d,.]+", "", window)
+        if end < len(text) and re.match(r"[,.]?\d", text[end:end + 2]):
+            window = re.sub(r"[\d,.]+$", "", window)
+        if window.strip():
+            windows.append(window.strip())
         if start + size >= len(text):
             break
-        start += step
     return windows

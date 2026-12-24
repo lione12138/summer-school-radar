@@ -137,3 +137,36 @@ against open editions. For an offline replay, pass
 `--gold benchmarks/discovery-regional-2026-12.json` to the same command.
 Never use reference names or URLs to generate search queries. Compare a full
 four-scan rotation and check the open denominators before drawing conclusions.
+
+
+## Field evidence retrieval
+
+`evidence-fields.json` contains 58 labelled excerpts on 15 official captures
+and two synthetic boundaries. It is the development set. The separate
+`evidence-holdout.json` contains 41 excerpts on 12 other official captures.
+The labels were agent-selected from the stored HTML. They have not been
+independently adjudicated by people. Keep these files out of search,
+training and production ranking. Use fresh captures for a new blind test
+after inspecting or optimizing against holdout errors.
+
+With the semantic dependency installed and BGE-M3 already cached locally,
+run these commands from the repository root.
+
+```powershell
+python -m research_school_radar.evidence_benchmark
+python -m research_school_radar.evidence_benchmark --cases benchmarks/evidence-holdout.json
+```
+
+For the optional experiment, pass `--cross-encoder` with a local Sentence
+Transformers model directory. The experiment scores up to six blocks per
+page against the overview query and returns the same three-block allowance.
+It does not affect scans. The model-free CI check uses tied dense scores
+to test structural extraction, BM25, field selection and source attribution.
+
+A hit requires the exact whitespace-normalized quotation on the right page
+in a single final snippet. The report also counts quotations in the selected
+blocks before snippet selection. This test intentionally bypasses the global
+page competition, calendar expiry, the LLM and publication. A paraphrase or
+a fact split across two snippets can have the right meaning and still miss.
+Search recall, publication precision and unique new listings require their
+own measurements.

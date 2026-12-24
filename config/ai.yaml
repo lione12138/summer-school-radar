@@ -6,9 +6,18 @@ semantic:
     summer research programme application information, including deadline,
     application, registration, dates, location, fee, funding, eligibility,
     topic, target participants, and application procedure
+  field_queries:
+    identity: "Official research school or student programme name, organizers, organizing institutions and host university"
+    date: "Course dates, programme dates, teaching period, dates and duration, selectable sessions, 開催期間, 开课日期"
+    deadline: "Application deadline, registration closing date, apply by, opening date, application form and portal, 申请截止日期, 応募締切"
+    fee: "Registration fee, tuition, participation cost, price, free registration, included charges, 注册费, 学费, 参加費"
+    funding: "Scholarships, stipends, competitive financial support, travel grants, accommodation, meals, waiver, reimbursement, 奖学金, 资助"
+    eligibility: "Who can apply, eligibility, degree requirements, doctoral students, nationality, geographical and institutional restrictions, 申请资格"
+    location: "Venue, host campus, city, country, on-site attendance, in person, hybrid or online format, 举办地点"
+    topics: "Research themes, lectures, fieldwork, scientific programme, courses, lab projects and academic training"
   chunk_size_chars: 1800
   chunk_overlap_chars: 250
-  top_k_chunks_per_page: 2
+  top_k_chunks_per_page: 3
   min_similarity_score: 0.30
   max_pages_for_ai: 150
   max_pages_per_source: 8

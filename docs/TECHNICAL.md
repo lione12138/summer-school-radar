@@ -178,10 +178,33 @@ with `BAAI/bge-m3` via `sentence-transformers`, and writes sidecar
 JSON for maintainers. It does not change `Candidate` records, hard filters,
 `fully_qualified` status, ranking, Markdown report tables, RSS, or public site
 tables. The source of truth for public qualification remains the rule-based
-extractor and hard filters. Semantic ranking is cached under `data/ai_cache/`
-using page URL, page text hash, embedding model, query hash, and chunking
-config. Pages are ranked before the `max_pages_for_ai` limit is applied, and a
-per-source cap keeps one large site from filling the whole review sidecar.
+extractor and hard filters.
+
+The semantic stage removes clearly expired and generic input pages before
+encoding. HTML headings, paragraphs, table rows and FAQ boundaries guide
+splitting only where they align with the normalized page text. Windows of
+1,800 characters with 250 characters of overlap remain the fallback. A
+programme label can appear elsewhere on the same page. Multilingual field
+cues keep short charges, date ranges and support terms eligible.
+
+One overview query and eight field queries share a batched BGE-M3 encoder.
+Each query contributes cosine and page-local BM25 rankings. Reciprocal rank
+fusion combines ranks within the page. The selector rewards new fields,
+specific award conditions and low duplication, keeping up to three blocks.
+Only cosine scores compete across pages. A second quality check runs on
+the selected text before the per-source and overall caps. A dated call
+under a news or event path can qualify for extraction. Real listings and
+expired calls remain excluded.
+
+The page cache includes the HTML, normalized text, model, query set and
+chunk configuration. A separate content cache stores float32 embeddings
+by model and literal text. Each run checks current eligibility outside
+both caches. The semantic sidecar and private audit report distinguish
+early rejections, pages without qualifying blocks, pre-cap filtering and
+final selection. Follow-up retrieval gives missing fields priority and
+retains the original document URL. Each prompt uses up to 20 excerpts of
+450 characters each. Field cues cannot establish document identity,
+confirm funding or authorize publication.
 
 ```powershell
 pip install -e ".[dev,semantic]"
@@ -246,16 +269,14 @@ default resource limits are:
 
 - `max_pages_for_ai: 150`
 - `max_pages_per_source: 8`
-- `max_pages_for_llm: 150`
+- `max_pages_for_llm: 80`
 - `max_chunks_per_page: 3`
 - `max_chars_per_chunk: 2200`
 - `max_total_chars_per_request: 7000`
 
-The 150-page values are exploratory upper bounds for measuring real scheduled-run
-sizes. Actual LLM calls are often fewer because pages must first pass source
-collection, semantic similarity, and the per-source page cap. Once real run
-sizes are known, lower these caps to the smallest values that preserve useful
-recall.
+The initial extraction limit is 80 pages. Follow-up and record audit have
+separate budgets. See [the evidence benchmark](../benchmarks/README.md)
+for an offline comparison with optional cross-encoder reranking.
 
 The extraction schema is evidence-first. Each extractable field uses:
 
@@ -1055,7 +1076,7 @@ The extraction pipeline now separates source fields from a pure financial projec
 
 `FinancialTerms` separates stated/provisional prices, original-currency fee options and their conditions, offered/conditional support, included/covered accommodation and meals, and travel assistance. It is recomputed from the final candidate so merges and advisory edits cannot leave a stale qualification decision. Public API records include this clean projection; scanner evidence remains private. A conditional award alone does not qualify a record as funded or earn funding ranking points. The regular fee still determines low-fee or self-funded access. Clearly marked provisional official prices remain visible within the existing self-funded directory limits and enter review; they are not represented as confirmed prices. Original fee currencies and eligibility-dependent tiers appear in both languages.
 
-Topics now have primary/secondary roles and supporting excerpts. Matching uses scoped programme content and word boundaries, excludes related-content containers, and distinguishes a satellite event from satellite research. A governance programme's AI content becomes secondary AI governance. Topic landing pages use primary topics. Snapshot v2 remains backward compatible through optional fields; older records fall back to legacy topics. DeepSeek topic additions must have resolved official evidence and pass the same context gate; generated summaries cannot supply evidence. The extraction prompt/cache version is `v8-financial-topic-evidence`.
+Topics now have primary/secondary roles and supporting excerpts. Matching uses scoped programme content and word boundaries, excludes related-content containers, and distinguishes a satellite event from satellite research. A governance programme's AI content becomes secondary AI governance. Topic landing pages use primary topics. Snapshot v2 remains backward compatible through optional fields; older records fall back to legacy topics. DeepSeek topic additions must have resolved official evidence and pass the same context gate; generated summaries cannot supply evidence. The extraction prompt/cache version is `v9-field-evidence`.
 
 The review queue records provisional fees, unsupported funding claims and conditional support needing clarification, alongside a separate field-completeness measure. Legacy extraction confidence remains a heuristic, not a calibrated correctness probability. The whole-record audit checks conditional-support/funded-status contradictions. Publication safety gates and scanner/display separation remain in force.
 

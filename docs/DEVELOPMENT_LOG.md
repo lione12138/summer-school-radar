@@ -932,3 +932,46 @@ qualified. Some FAQ and scholarship links pointed to unrelated institution
 sections. These checks exercise matching and rejection. They do not measure
 live search recall. A status-only site build from the existing snapshots
 retained 27 open listings and passed site integrity checks.
+
+
+## 2026-12-25 · Field-aware evidence retrieval
+
+The December 24 run ranked 429 pages, retained 150, then removed 65 before
+the 80-page extraction pass. Fixed English gates and a four-word minimum
+also discarded short prices and date labels. The revised order checks clear
+rejections before encoding and evaluates detail evidence before applying
+the 150-page limit. A replay of the prior 150 ranked pages with only the
+page filter changed kept the original 85 and admitted two additional calls.
+An expired IMISCOE edition stayed excluded.
+
+Tests used the cached BAAI/bge-m3 model on CPU. The previous implementation
+was replayed from commit 985e0304 with two windows. The revised version
+uses three complementary blocks within the existing extraction limits.
+The experiment measures the combined change, including the extra block.
+Each count below is exact quotation retention in an initial evidence snippet.
+
+| Sample | Previous | Hybrid | Hybrid plus MiniLM reranking |
+|---|---:|---:|---:|
+| Development, 17 pages | 38/58 | 58/58 | 55/58 |
+| Held out until ranking was frozen, 12 pages | 10/41 | 27/41 | 26/41 |
+| Scanner literals on 58 cached pages | 60/120 | 105/120 | Not run |
+
+The development and holdout labels are agent annotations. The scanner
+replay separately matched 127 cached pages to the saved ranking, with
+120 unique URL, field and quote triples on 58 pages. It includes noisy
+targets such as capacity text labelled as a price. Of 60 previously
+retained quotes, 59 persisted. The new result gained 46 and lost one
+travel-grant passage where a different grant took the slot.
+
+The holdout preserved 31 quotes at block selection and 27 at snippet
+selection. The final breakdown was 8/10 teaching dates, 8/9 deadlines,
+4/8 eligibility statements, 3/5 charges and 4/9 funding claims. This is
+below the 90 percent target. Prioritize support restrictions and eligibility
+in the next review. Avoid tuning to these 12 pages without a fresh holdout.
+
+The optional cross-encoder/ms-marco-MiniLM-L6-v2 experiment used local
+safetensors from revision 233902d25c440f23af6f7d6e94d2946bac0bee0a.
+Scoring six candidates against the broad query and retaining three lost
+evidence on both splits, so the production path keeps field-aware selection.
+The replay spent no search or DeepSeek calls. It cannot measure additional
+public listings or changes to live publication precision.
