@@ -20,6 +20,8 @@ _BLOCKED_HOSTS = {
     "linkedin.com",
     "reddit.com",
     "tiktok.com",
+    "threads.com",
+    "threads.net",
     "twitter.com",
     "x.com",
     "youtube.com",
@@ -46,6 +48,8 @@ _AGGREGATOR_HOSTS = {
     "opportunitydesk.org",
     "scholarshippositions.com",
     "scholarshiproar.com",
+    "gksscholarships.com",
+    "scholarships.link",
     "scholarships.com",
     "opportunitiesforafricans.com",
     "youthop.com",
@@ -67,11 +71,13 @@ _INSTITUTION_RE = re.compile(
     flags=re.IGNORECASE,
 )
 _YEAR_RE = re.compile(r"\b20\d{2}\b")
+_ACADEMIC_HOST_RE = re.compile(r"(?:\.edu|\.gov|\.ac\.[a-z]{2}|\.edu\.[a-z]{2}|\.int)$")
 _SCHOOL_PUPIL_RE = re.compile(
     r"\b(?:(?:high|secondary) school|pre college) (?:program(?:me)?s?|summer school|courses?)\b", re.I,
 )
 _AUXILIARY_RE = re.compile(
-    r"^(?:frequently asked questions|faqs?|(?:travel )?grants|cost and aid|financial support for enrolled students)\b"
+    r"^(?:frequently asked questions|(?:application )?faqs?|(?:travel )?grants|cost and aid|financial support for enrolled students)\b"
+    r"|\btravel grant (?:application|form)\b"
     r"|\b(?:application guide|guide and funding)\b",
     re.I,
 )
@@ -83,16 +89,41 @@ def discovery_url_key(url: str) -> str:
     return key if "?" in key or "#" in key else key.rstrip("/")
 
 
-def page_priority(hit: SearchResult, today: date) -> tuple[bool, bool, bool]:
+def _resolved_application(hit: SearchResult, current_year: int) -> bool:
+    """Allow specific academic application leads into fetch only.
+
+    A programme-specific application page may simply say 'How to apply'.
+    The resolution query supplies no evidence to extraction or audit.
+    """
+    parts = urlsplit(hit.url)
+    if not _ACADEMIC_HOST_RE.search(parts.hostname or ""):
+        return False
+    if not re.fullmatch(r"(?:how to apply|apply now|applications?)", hit.title.strip(), re.I):
+        return False
+    if not re.search(r"/(?:how-to-apply|apply|applications?)/?$", parts.path, re.I):
+        return False
+    return bool(
+        re.search(r" application -site:\S+$| official university institute application$", hit.query)
+        and _PROGRAMME_RE.search(hit.query)
+        and any(current_year <= int(y) <= current_year + 1 for y in _YEAR_RE.findall(hit.query))
+    )
+
+
+def page_priority(hit: SearchResult, today: date) -> tuple[bool, bool, bool, bool]:
     """Defer auxiliary pages and earlier cohorts without discarding possible leads."""
     title = unescape(re.sub(r"<[^>]+>", "", hit.title)).strip()
-    # URLs may contain last year's slug or the posting date. Title-only
-    # ranking also makes the choice reproducible without storing snippets.
+    # URLs may contain last year's slug or the posting date. Use only the
+    # title for edition years so the ranking can be replayed without snippets.
     years = _YEAR_RE.findall(title)
     cohort = today.year + (today.month >= 10)
     latest = max(map(int, years), default=None)
-    deferred = bool(_AUXILIARY_RE.search(title)) or (latest is not None and latest < cohort)
-    return deferred, not _PROGRAMME_RE.search(title), latest != cohort
+    path = unquote(urlsplit(hit.url).path).lower()
+    auxiliary = _AUXILIARY_RE.search(title) or re.search(r"/(?:past[-_]\w|archives?/|faqs?/?$)", path)
+    deferred = bool(auxiliary) or (latest is not None and latest < cohort)
+    # Keep first-party programme directories with a relevant title near
+    # specific calls, even when a plural form did not match the scope regex.
+    programme = _PROGRAMME_RE.search(title) or re.search(r"\b(?:short courses|(?:winter|summer) schools)\b", title, re.I)
+    return deferred, not (programme or _resolved_application(hit, today.year)), not programme, latest != cohort
 
 
 @dataclass(frozen=True, slots=True)
@@ -177,6 +208,8 @@ def discovery_rejection_reason(result: SearchResult, *, current_year: int) -> st
     if _host_matches(hostname, _AGGREGATOR_HOSTS):
         return "aggregator_domain"
     path = unquote(urlsplit(url).path).casefold()
+    if hostname == "google.com" and path.rstrip("/") in {"/goto", "/url", "/search"}:
+        return "search_redirect"
     # The bounded discovery client only accepts HTML. Structured collectors
     # can still fetch official documents under their own policies.
     if re.search(r"\.(?:pdf|docx?|xlsx?|pptx?|zip|ics)$", path):
@@ -192,14 +225,12 @@ def discovery_rejection_reason(result: SearchResult, *, current_year: int) -> st
     if (_EXCLUDED_TYPE_RE.search(combined) or _SCHOOL_PUPIL_RE.search(re.sub(r"[-_/]+", " ", result.title + " " + path))
             or (_DEGREE_TITLE_RE.search(result.title) and not _PROGRAMME_RE.search(result.title))):
         return "excluded_programme_type"
-    if not _PROGRAMME_RE.search(combined):
+    if not _PROGRAMME_RE.search(combined) and not _resolved_application(result, current_year):
         return "missing_programme_signal"
     years = [int(value) for value in _YEAR_RE.findall(combined)]
     if years and max(years) < current_year:
         return "past_year"
-    institutional_host = bool(
-        re.search(r"(?:\.edu|\.gov|\.ac\.[a-z]{2}|\.edu\.[a-z]{2}|\.int)$", hostname)
-    )
+    institutional_host = bool(_ACADEMIC_HOST_RE.search(hostname))
     has_current_year = any(year >= current_year for year in years)
     if not (institutional_host or has_current_year or _INSTITUTION_RE.search(combined)):
         return "missing_official_signal"

@@ -9,6 +9,7 @@ from urllib.parse import urlsplit
 
 from bs4 import BeautifulSoup
 
+from .evidence import document_key
 from .models import Candidate, Page, Source
 from .publication import is_archive_candidate, is_display_candidate
 from .review import build_review_queue
@@ -97,11 +98,21 @@ def build_scan_quality(
     by_id = {source.source_id: source.name for source in sources}
     by_url.update({page.url.rstrip("/"): page.source.name for page in pages if page.source.layer != "discovery"})
     by_host: dict[str, set[str]] = defaultdict(set)
+    registered: dict[str, list[Source]] = defaultdict(list)
     for source in sources:
         by_host[urlsplit(source.url).hostname or ""].add(source.name)
+        registered[document_key(source.url)].append(source)
 
     def source_name(candidate: Candidate) -> str:
         if candidate.source_layer == "discovery":
+            # A registered programme can deliberately retain discovery trust.
+            # Attribute its statistics without changing the audit or using a
+            # same-host match for unrelated search results.
+            owners = registered.get(document_key(candidate.source_url), [])
+            if len(owners) == 1 and owners[0].layer == "discovery":
+                owner = owners[0]
+                if owner.programme_key and owner.programme_key == candidate.programme_key:
+                    return owner.name
             return "discovery"
         if candidate.registry_id in by_id:
             return by_id[candidate.registry_id]

@@ -1,0 +1,90 @@
+{
+  "as_of": "2026-12-24",
+  "method": "Separate English-language web searches for funded summer research cohorts, international university research programmes and humanities summer schools. Checked eligibility, application status, dates, funding and attendance against official calls before excluding overlaps with the December 23 reference set and December 24 scanner snapshot. Dates refer to the advertised programme span. This small, purposive sample overrepresents US and Japanese undergraduate research. Keep it separate from training cases and report the number still open on the date measured.",
+  "programmes": [
+    {
+      "id": "nig-intern-2027",
+      "title": "National Institute of Genetics NIG-INTERN 2027",
+      "url": "https://www.nig.ac.jp/en/students/nig-intern/",
+      "aliases": [],
+      "deadline": "2027-01-04",
+      "start": "2027-06-14",
+      "end": "2027-07-23",
+      "evidence": "NIG opened applications on December 1, 2026, with a noon JST closing time. Students in their penultimate bachelor's or master's year undertake a supervised project at the institute in Japan. NIG covers insurance and return flights up to JPY 200,000. Participants pay for lodging, domestic travel, meals and any excess airfare."
+    },
+    {
+      "id": "osaka-science-isp-2027",
+      "title": "University of Osaka Graduate School of Science International Summer Program 2027",
+      "url": "https://www.sci.osaka-u.ac.jp/en/international-summer-program-isp/",
+      "aliases": [],
+      "deadline": "2027-01-08",
+      "start": "2027-07-13",
+      "end": "2027-08-24",
+      "evidence": "The November 30 call closes at 17:00 JST. Natural science students must stay enrolled in a bachelor's or master's course outside Japan during the Osaka lab programme. Tuition is JPY 57,600, with limited scholarships and a separate nomination-based partner waiver. Housing costs extra. Travel days and the later assignment are excluded."
+    },
+    {
+      "id": "utsip-kashiwa-2027",
+      "title": "University of Tokyo Summer Internship Program in Kashiwa 2027",
+      "url": "https://www.k.u-tokyo.ac.jp/en/education/for_undergraduate/utsip/",
+      "aliases": [
+        "https://www.k.u-tokyo.ac.jp/en/information/category/news/0031103.html",
+        "https://www.k.u-tokyo.ac.jp/en/education/for_undergraduate/",
+        "https://www.k.u-tokyo.ac.jp/en/education/for_undergraduate/how_to_apply/"
+      ],
+      "deadline": "2027-01-13",
+      "start": "2027-06-21",
+      "end": "2027-08-06",
+      "evidence": "The November 30 overseas call closes at 17:00 Tokyo time. Students must remain undergraduates outside Japan and be considering graduate studies in Japan. Only programme B runs, with campus lab projects and accommodation. The JPY 70,000 participation charge is separate from the JPY 130,000 scholarship. The later domestic call has different timing."
+    },
+    {
+      "id": "eajs-hamburg-2027",
+      "title": "EAJS Summer School 2027: Materiality in Jewish Studies",
+      "url": "https://www.eurojewishstudies.org/homepage-announcements/call-for-applications-10-bursaries-for-the-eajs-summer-school-materiality-in-jewish-studies-university-of-hamburg-26-30-july-2027-deadline-15-january-2027/",
+      "aliases": [],
+      "deadline": "2027-01-15",
+      "start": "2027-07-26",
+      "end": "2027-07-30",
+      "evidence": "The EAJS call invites advanced master's and doctoral researchers in Jewish studies and related fields to submit applications by email. Exceptional undergraduates may apply. The Hamburg collections programme follows an online introduction. Up to ten awards support transport and accommodation. February 15 is the decision date."
+    },
+    {
+      "id": "umich-paris-optics-2027",
+      "title": "Optics in the City of Light Research Experience for Undergraduates 2027",
+      "url": "https://java.engin.umich.edu/parisreu/",
+      "aliases": [],
+      "deadline": "2027-01-18",
+      "start": "2027-05-24",
+      "end": "2027-07-29",
+      "evidence": "The open Michigan call requires both university and ETAP applications. Eligible juniors entering their final undergraduate year need US citizenship or a green card and a valid passport. The required Ann Arbor week precedes optics research in Paris. The stipend is USD 7,000 with travel, housing and food covered."
+    },
+    {
+      "id": "columbia-fusion-reu-2027",
+      "title": "Columbia University Plasma Physics, Plasma Astrophysics and Fusion REU 2027",
+      "url": "https://fusion.columbia.edu/reu-site",
+      "aliases": [],
+      "deadline": "2027-01-31",
+      "start": "2027-06-01",
+      "end": "2027-08-06",
+      "evidence": "Columbia lists the summer call as open and the funded period as expected dates. Physics or related engineering undergraduates aged 18 or older must be US citizens or permanent residents. The New York programme includes on-campus housing, USD 700 weekly and up to USD 500 towards travel. Unpaid extensions are excluded."
+    },
+    {
+      "id": "utah-physics-reu-2027",
+      "title": "University of Utah Physics and Astronomy REU 2027",
+      "url": "https://www.physics.utah.edu/reu-opportunities/",
+      "aliases": [],
+      "deadline": "2027-02-01",
+      "start": "2027-05-27",
+      "end": "2027-07-31",
+      "evidence": "The November 9 portal opening and 23:59 EST application deadline are separate from the programme dates. Students without a completed bachelor's degree who are US citizens, nationals or permanent residents join a research group in Salt Lake City. The package includes a USD 7,000 stipend, university housing and travel."
+    },
+    {
+      "id": "earth-frost-reu-2027",
+      "title": "FROST REU: Fostering Research Opportunities in Sustainable Technologies 2027",
+      "url": "https://erc-earth.ku.edu/frost-reu-fostering-research-opportunities-sustainable-technologies",
+      "aliases": [],
+      "deadline": "2027-03-15",
+      "start": "2027-05-23",
+      "end": "2027-07-23",
+      "evidence": "The December 4 call uses rolling review with an explicit March closing date. US citizens or permanent residents in relevant undergraduate or associate degree programmes conduct research at Notre Dame. The EARTH centre provides USD 6,000, campus lodging, meal assistance and up to USD 600 towards travel."
+    }
+  ]
+}

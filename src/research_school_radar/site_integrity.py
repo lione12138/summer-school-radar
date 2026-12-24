@@ -175,7 +175,7 @@ def _validate_open_calls(site_dir: Path, api: dict, catalogue: dict) -> list[str
             identity = row.get("data-edition")
             if (identity in seen or identity not in current or row.get("data-deadline") != "open"
                     or row.get("data-funding") != current.get(identity)):
-                errors.append(f"duplicate, stale or mismatched {lang} card: {identity}")
+                errors.append(f"duplicate, stale or mismatched {lang or 'root'} card: {identity}")
             seen.add(identity)
         homepage_ids[lang] = seen
     if homepage_ids.get("") != homepage_ids.get("en"):

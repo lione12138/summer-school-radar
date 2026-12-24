@@ -30,7 +30,7 @@ from .discovery_filter import (
 )
 from .discovery_input import fetch_discovery_page
 from .empty_source_recovery import (
-    DISCOVERY_BUDGET, budgeted_pages, discovery_round, grouped_queries, recovery_queries, same_host_results,
+    DISCOVERY_BUDGET, discovery_queue, discovery_round, grouped_queries, recovery_queries, same_host_results,
 )
 from .discovery_outcomes import discovery_outcomes, search_metrics
 from .extract import extract_candidate, sample_candidate
@@ -155,6 +155,9 @@ def run_scan(
     http_cache = HttpCache(data_dir / "http_cache", refresh=refresh_http_cache)
     coverage = SourceCoverage(attempted=0, succeeded=0)
     previous_manifest = load_scan_manifest(data_dir / "latest_scan_manifest.json")
+    previous_candidates_path = data_dir / "latest_candidates.json"
+    previous_snapshot = (json.loads(previous_candidates_path.read_text(encoding="utf-8"))
+                         if previous_candidates_path.exists() else {})
     source_health: list[dict[str, Any]] = []
     sources: list[Source] = []
     discovery_stats = {
@@ -299,7 +302,8 @@ def run_scan(
             known_urls = {discovery_url_key(url) for page in semantic_pages for url in (page.url, page.source.url)}
             unseen = [r for r in filtered_discovery.accepted if discovery_url_key(r.url) not in known_urls]
             discovery_provider = "+".join(sorted({r.provider for r in search_results if r.provider})) or "none"
-            search_results = budgeted_pages(unseen, today=search_date)
+            search_results, rechecks = discovery_queue(unseen, known_urls, previous_snapshot, today=search_date)
+            discovery_report["selected_urls"] = [hit.url for hit in search_results]
             discovery_stats["prefilter_passed"] = len(filtered_discovery.accepted)
             discovery_stats["already_known"] = len(filtered_discovery.accepted) - len(unseen)
             discovery_stats["page_budget_skipped"] = len(unseen) - len(search_results)
@@ -322,11 +326,15 @@ def run_scan(
                     keywords=[],
                     notes=f"Provider: {result.provider or 'search'}; query: {result.query}",
                 )
-                for result in search_results
+                for result in [*search_results, *rechecks]
                 if result.url
             ]
             discovery_pages, discovery_errors = _collect_discovery_sources(discovery_sources, http_cache=http_cache)
-            discovery_stats["pages_fetched"] = len(discovery_pages)
+            recheck_urls = {hit.url for hit in rechecks}
+            search_pages = [p for p in discovery_pages if p.source.url not in recheck_urls]
+            discovery_stats["pages_fetched"] = len(search_pages)
+            discovery_stats["rechecks_requested"] = len(rechecks)
+            discovery_stats["rechecks_fetched"] = len(discovery_pages) - len(search_pages)
             errors.extend(discovery_errors)
             semantic_pages = unique_pages([*semantic_pages, *discovery_pages])
             discovery_candidates = [
@@ -351,11 +359,7 @@ def run_scan(
 
     before_overrides = deepcopy(candidates)
     candidates = apply_overrides(candidates, overrides)
-    previous_candidates_path = data_dir / "latest_candidates.json"
-    carried_withdrawals = (
-        json.loads(previous_candidates_path.read_text(encoding="utf-8")).get("withdrawn_editions", [])
-        if previous_candidates_path.exists() else []
-    )
+    carried_withdrawals = previous_snapshot.get("withdrawn_editions", [])
     override_withdrawals = reconcile_withdrawals(before_overrides, candidates, carried_withdrawals)
     filtered = [apply_hard_filters(candidate, profile) for candidate in candidates]
     ranked = rank_candidates(filtered, profile=profile)
@@ -447,14 +451,23 @@ def run_scan(
             c.source_layer == "discovery" and is_display_candidate(c) for c in approved_display)
         if not offline_sample:
             discovery_report["outcomes"] = discovery_outcomes(
-                discovery_report["accepted_urls"], known_urls, search_results, discovery_pages,
+                discovery_report["accepted_urls"], known_urls, search_results, search_pages,
                 [*discovery_candidates, *recovered_candidates], discovery_ranked, record_audit_items, approved_display,
                 recovered=recovered_pages, enriched=enriched,
             )
             discovery_stats.update(search_metrics(discovery_report["outcomes"]))
-            from .discovery_benchmark import public_sample, score_capture
+            discovery_report["rechecks"] = discovery_outcomes(
+                sorted(recheck_urls), known_urls, rechecks,
+                [p for p in discovery_pages if p.source.url in recheck_urls],
+                discovery_candidates, discovery_ranked, record_audit_items, approved_display, enriched=enriched,
+            )
+            discovery_stats["rechecks_published"] = search_metrics(discovery_report["rechecks"])["search_published"]
+            from .discovery_benchmark import HOLDOUT, public_sample, score_capture
             discovery_report["discovery_sample"] = score_capture(
                 discovery_report, scan_date=search_date.isoformat(), discovery=discovery_stats,
+            )
+            discovery_report["discovery_holdout"] = score_capture(
+                discovery_report, scan_date=search_date.isoformat(), discovery=discovery_stats, reference=HOLDOUT,
             )
             write_text_atomic(discovery_path, json.dumps(discovery_report, ensure_ascii=False, indent=2))
     write_review_queue(data_dir / "review_queue.json", ranked, ai_items=ai_items)
@@ -481,6 +494,7 @@ def run_scan(
     )
     if include_discovery and not offline_sample:
         quality["discovery_sample"] = public_sample(discovery_report["discovery_sample"])
+        quality["discovery_holdout"] = public_sample(discovery_report["discovery_holdout"])
     manifest["quality"] = quality
     broken_sources = persistent_source_failures(source_health)
     manifest["quality"]["persistent_source_failures"] = broken_sources

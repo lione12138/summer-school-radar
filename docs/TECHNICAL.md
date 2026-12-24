@@ -1181,9 +1181,19 @@ requests, including detail pages. It cannot be subtracted from a source count.
 Discovery shares 24 queries across application-cycle families and empty-source
 recovery. It resolves up to eight lead titles, selects at most 40 search pages
 and shares the existing eight one-hop attempts between search and registry links.
-Selection rotates across queries. Named calls for the current application season
-outrank previous cohorts and auxiliary pages. Tracking aliases do not consume
-another slot. Programme-specific queries and catalogue anchors stay distinct.
+Within each priority group, selection rotates across queries. Named calls
+and fresh hosts come before repeated hosts, previous cohorts and auxiliary
+pages. Tracking aliases do not consume another slot. Programme-specific
+queries and catalogue anchors stay distinct. Search wrappers are excluded.
+A dated official-resolution query may lead to a university's application
+page with a generic title. The query itself supplies no publication evidence.
+
+Up to four of the 40 slots can revisit the nearest deadlines from verified,
+still-public discovery records in the previous snapshot. Fixed pages already
+fetched are skipped. Only a URL is reused. Each page needs fresh extraction,
+evidence and publication approval. If the provider also returns the URL,
+it occupies one search slot. Otherwise it is recorded under `rechecks`
+and excluded from the search benchmark. No source is added to the registry.
 The discovery client skips non-HTML attachments before allocating slots.
 An unsupported document can still be handled by a configured collector.
 Named partner announcements need a programme-specific outbound path and local
@@ -1199,8 +1209,11 @@ sample has 12 active calls on 2027-01-03, 10 on January 4, three on February 1
 and none on February 2. `valid_until` is the last inclusive day with the current
 denominator. Compare runs on the same reference subset.
 
-The manifest's `quality.discovery_sample` stores status and aggregate edition
-hits and recall for search, acceptance, fetch, extraction, audit and publication.
+The manifest scores the 12 original calls in `quality.discovery_sample` and
+eight separately collected calls in `quality.discovery_holdout`. Both store
+status and aggregate edition hits and recall for search, acceptance, selection
+within the page budget, fetch, extraction, audit and publication. Older
+captures without `selected_urls` omit the selection metric.
 Live extraction, audit and publication hits require matching start, end and
 deadline dates. A rejected review counts at the audit stage only if its dates
 match. Linked pages can add editions missed in search. The historical replay

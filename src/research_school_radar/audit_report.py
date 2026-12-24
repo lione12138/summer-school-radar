@@ -9,7 +9,7 @@ from typing import Any, Mapping
 
 from .run_date import current_date
 from .atomic_io import write_text_atomic
-from .discovery_benchmark import public_sample, score_capture
+from .discovery_benchmark import HOLDOUT, public_sample, score_capture
 from .utils import ROOT
 
 
@@ -181,12 +181,13 @@ def build_audit_report(site_dir: Path, *, previous_json: Path | None = None) -> 
     if discovery.get("enabled") and scan_date:
         capture_path = site_dir.parent / "reports" / f"{scan_date}.discovery.json"
         capture = _read_object(capture_path, [], required=False)
-        sample = score_capture(capture, scan_date=scan_date, discovery=discovery)
-        report["discovery_sample_status"] = sample["status"]
-        if sample["status"] == "ok":
-            report["discovery_sample"] = sample
-        elif "sample_size" in sample:
-            report["discovery_sample_window"] = public_sample(sample)
+        for key, reference in (("discovery_sample", None), ("discovery_holdout", HOLDOUT)):
+            sample = score_capture(capture, scan_date=scan_date, discovery=discovery, reference=reference)
+            report[key + "_status"] = sample["status"]
+            if sample["status"] == "ok":
+                report[key] = sample
+            elif "sample_size" in sample:
+                report[key + "_window"] = public_sample(sample)
     return report
 
 
@@ -225,6 +226,7 @@ def render_markdown(report: Mapping[str, Any]) -> str:
         f"| {provider} | Results / unique | {discovery.get('results', 0)} / {discovery.get('unique_results', 0)} |",
         f"| {provider} | Prefilter passed / rejected | {discovery.get('prefilter_passed', discovery.get('results_accepted', 0))} / {discovery.get('results_rejected', 0)} |",
         f"| {provider} | Pages fetched | {discovery.get('pages_fetched', 0)} |",
+        f"| Prior open calls | Rechecks attempted / fetched / publishable | {discovery.get('rechecks_requested', 0)} / {discovery.get('rechecks_fetched', 0)} / {discovery.get('rechecks_published', 0)} |",
         f"| {provider} | Extracted / qualified | {discovery.get('candidates_extracted', 0)} / {discovery.get('candidates_fully_qualified', 0)} |",
         f"| Candidates | Scanner / previous | {candidates.get('scanner', 0)} / {candidates.get('previous_scanner', 0)} |",
         f"| Semantic | Pages / chunks | {semantic.get('pages', 0)} / {semantic.get('chunks', 0)} |",
@@ -244,21 +246,22 @@ def render_markdown(report: Mapping[str, Any]) -> str:
     if source.get("stages"):
         lines.extend(["", "## Source outcomes", ""])
         lines.extend(f"- {stage} · {count}" for stage, count in source["stages"].items())
-    sample = report.get("discovery_sample")
-    if sample:
-        lines.extend(["", f"## Sample recall (reference checked {sample['as_of']})", ""])
-    elif report.get("discovery_sample_status"):
-        lines.extend(["", f"Sample recall unavailable ({report['discovery_sample_status']})."])
-    window = sample or report.get("discovery_sample_window")
-    if window and "reference_size" in window and window.get("status") != "not_yet_valid":
-        lines.append(f"Open calls on {window['scan_date']} · {window['sample_size']} of {window['reference_size']}"
-                     f" · {window['excluded_expired']} expired")
-        if window["sample_size"]:
-            lines.append(f"The denominator stays the same through {window['valid_until']}.")
-    if sample:
-        lines.extend(["Counts refer to distinct reference editions. Linked pages may add hits after search.", ""])
-        lines.extend(f"- {stage} · {value}/{sample['sample_size']}" for stage, value in sample["hits"].items()
-                     if value is not None)
+    for key, label in (("discovery_sample", "Sample"), ("discovery_holdout", "Holdout")):
+        sample = report.get(key)
+        if sample:
+            lines.extend(["", f"## {label} recall (reference checked {sample['as_of']})", ""])
+        elif report.get(key + "_status"):
+            lines.extend(["", f"{label} recall unavailable ({report[key + '_status']})."])
+        window = sample or report.get(key + "_window")
+        if window and "reference_size" in window and window.get("status") != "not_yet_valid":
+            lines.append(f"Open calls on {window['scan_date']} · {window['sample_size']} of {window['reference_size']}"
+                         f" · {window['excluded_expired']} expired")
+            if window["sample_size"]:
+                lines.append(f"The denominator stays the same through {window['valid_until']}.")
+        if sample:
+            lines.extend(["Counts refer to distinct reference editions. Linked pages may add hits after search.", ""])
+            lines.extend(f"- {stage} · {value}/{sample['sample_size']}" for stage, value in sample["hits"].items()
+                         if value is not None)
     lines.extend(["", f"## {provider} Prefilter Rejections", ""])
     discovery_rejections = {
         key.removeprefix("rejected_"): value

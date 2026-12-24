@@ -808,3 +808,47 @@ workload only. The first run had warmed the cache. No billing total is inferred.
 The offline status build retained all 179 seeded historical pages. The 26
 open edition IDs, titles, tiers and deadlines matched the full run. All three
 feeds matched by GUID and the cleaned site passed integrity validation.
+
+### 2026-12-24 — English entry, paired search and source recovery
+
+The root now renders the English directory as static HTML at its own URL.
+The header switches between corresponding English and Chinese pages.
+Browser checks at 320, 390, 768 and 1366 pixels covered a Chinese browser
+locale, a previously saved Chinese preference and a JavaScript-disabled visit.
+Both explicit language trees and all 26 open editions were retained.
+
+An invalid local environment variable name had left Serper unavailable.
+After fixing it locally, the same 24 base queries and eight previously
+generated resolution queries used by Brave ran through Serper. This design
+keeps the queries fixed but favors leads previously found by Brave. The
+provider responses were collected several hours apart. Brave recorded 150
+results. Of 148 raw Serper results, 144 met the same host restriction on
+targeted recovery queries. Twenty-seven raw results were Google redirect
+URLs. Those URLs do not identify an official source and are now excluded.
+
+On each channel, one of the original 12 editions appeared directly in the
+results. Neither channel found any of the eight additional reference calls.
+Both matches were for Vienna BioCenter. The earlier Brave queue missed the
+main school page. With the revised 40-slot ranking the Brave replay selected
+the school page and Serper selected its application page. The replay reused
+recorded prefilter decisions where snippets were unavailable. Selection is
+not evidence of extraction or publication. The comparison does not establish
+superior recall for either provider.
+
+The subsequent live Serper run used the next query rotation, with 24 base
+queries and three resolution queries. Of 108 results, 59 passed the prefilter.
+The scanner tried 39 new pages and rechecked one previously published
+discovery. Three new records reached audit and all were rejected. The
+SustainERA recheck passed, preserving its listing without crediting search
+for an additional hit. Neither reference set registered a fresh match.
+
+Sixteen persistently failing sources were retested. Only AIT had a confirmed
+alternative. Its Extension course catalogue covers continuing education and
+retains the source ID of the former events page. A navigation-only webinar
+label no longer determines the format of a course. CINECA reached five
+consecutive failures. CAJAL returned stale data. The successful source count
+stayed at 171 of 193. Sources producing records rose from 93 to 97 and those
+with details but no extraction fell from 22 to 18. The changed set comprises
+three dated candidates (M2L, DHSI, Les Houches) and corrected attribution
+of the closed Princeton call. Neither the review queue nor the benchmark
+can promote an opportunity into the published directory.

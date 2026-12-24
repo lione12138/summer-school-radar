@@ -3,7 +3,9 @@ import json
 from pathlib import Path
 
 from research_school_radar import cli
-from research_school_radar.empty_source_recovery import budgeted_pages, discovery_round, grouped_queries, recovery_queries
+from research_school_radar.empty_source_recovery import (
+    budgeted_pages, discovery_queue, discovery_round, grouped_queries, recovery_queries,
+)
 from research_school_radar.models import Page, Source
 from research_school_radar.run_date import evaluation_date
 from research_school_radar.search import SearchResult
@@ -57,6 +59,52 @@ def test_page_budget_includes_top_hits_from_late_recovery_and_resolution_queries
     assert selected[:32] == hits[::5]
 
 
+def test_titles_and_unseen_hosts_compete_across_queries_before_auxiliary_pages():
+    def hit(title, address, query):
+        return SearchResult(title, "https://" + address, "Summer school 2027", query)
+
+    generic = hit("University news", "news.edu/events", "news")
+    campus = hit("Climate Summer School 2027", "alpha.edu/climate", "climate")
+    duplicate_host = hit("Summer School 2027", "www.alpha.edu/programme", "climate")
+    faq = hit("Application FAQs", "lab.ac.at/summer-school/faq", "resolution")
+    partner = hit("Summer School 2027 Open Positions", "ally.edu/post", "resolution")
+    main = hit("Summer School", "lab.ac.at/summer-school/", "resolution")
+    hits = [generic, campus, duplicate_host, faq, partner, main]
+    day = date(2026, 12, 24)
+    assert budgeted_pages(hits, today=day, limit=3) == [campus, partner, main]
+    assert budgeted_pages(hits, today=day, limit=0) == []
+    assert budgeted_pages(hits, today=day) == [campus, partner, main, generic, duplicate_host, faq]
+
+
+def test_rechecks_reuse_only_open_verified_urls_and_share_the_search_budget():
+    from research_school_radar.candidate_io import candidate_to_dict
+    from research_school_radar.extract import sample_candidate
+    from research_school_radar.filter import apply_hard_filters
+    from research_school_radar.programme_catalog import edition_identity
+
+    today = date(2026, 12, 24)
+    profile = load_yaml(Path("config/profile.yaml"))
+    with evaluation_date(today):
+        item = apply_hard_filters(sample_candidate(profile), profile)
+        item.source_layer = "discovery"
+        item.discovery_verified = True
+        base = candidate_to_dict(item)
+        rows = [dict(base, source_url=f"https://uni.edu/{i}", identity_key=str(i)) for i in range(10)]
+        rows[0]["discovery_verified"] = False
+        rows[1]["deadline"] = "2026-12-23"
+        rows[2]["source_layer"] = "1"
+        item.identity_key = "3"
+        snapshot = {"opportunities": rows, "withdrawn_editions": [{"id": edition_identity(item)}]}
+        results = [SearchResult("Summer School", f"https://example.edu/{i}", "", "test") for i in range(42)]
+        results.append(SearchResult("Summer School", "https://uni.edu/5", "", "test", "brave"))
+        selected, rechecks = discovery_queue(results, {"https://uni.edu/4"}, snapshot, today=today)
+        assert len(selected) + len(rechecks) == 40
+        assert selected[0] == results[-1]
+        assert [r.url for r in rechecks] == [f"https://uni.edu/{i}" for i in (6, 7, 8)]
+        assert all(not r.title and not r.snippet and r.provider == "recheck" for r in rechecks)
+        assert discovery_queue(results, set(), {}, today=today)[1] == []
+
+
 def test_budget_prefers_current_calls_to_auxiliary_and_previous_edition_pages():
     def hit(title, slug, query):
         return SearchResult(title, f"https://school.edu/{slug}", "", query)
@@ -96,6 +144,19 @@ def test_private_discovery_report_distinguishes_misses_from_rejections(monkeypat
 
     monkeypatch.setattr(cli, "fetch_discovery_page", fake_fetch)
     with evaluation_date(date(2026, 12, 23)):
+        from research_school_radar.candidate_io import candidate_to_dict
+        from research_school_radar.extract import sample_candidate
+        from research_school_radar.filter import apply_hard_filters
+
+        profile = load_yaml(Path("config/profile.yaml"))
+        previous = apply_hard_filters(sample_candidate(profile), profile)
+        previous.source_layer = "discovery"
+        previous.discovery_verified = True
+        previous.source_url = "https://another.edu/unreachable"
+        (tmp_path / "data").mkdir()
+        (tmp_path / "data/latest_candidates.json").write_text(
+            json.dumps({"opportunities": [candidate_to_dict(previous)]}), encoding="utf-8"
+        )
         cli.run_scan(config_dir, tmp_path / "data", tmp_path / "reports", tmp_path / "site",
                      include_discovery=True, generate_site=False, update_readme_latest=False)
     report = json.loads(next((tmp_path / "reports").glob("*.discovery.json")).read_text(encoding="utf-8"))
@@ -103,10 +164,21 @@ def test_private_discovery_report_distinguishes_misses_from_rejections(monkeypat
         "known_source_page", "fetch_failed", "no_extraction", "no_extraction",
     ]
     sample = report["discovery_sample"]
+    assert report["rechecks"][0]["outcome"] == "fetch_failed"
+    assert report["rechecks"][0]["url"] == previous.source_url
+    assert previous.source_url not in report["selected_urls"]
+    assert sample["hits"]["published"] == 0
     assert sample["matches"]["fetched"] == ["vbc-open-2027"]
+    assert sample["matches"]["selected"] == ["vbc-open-2027"]
     assert sample["matches"]["extracted"] == []
     manifest = json.loads((tmp_path / "data/latest_scan_manifest.json").read_text(encoding="utf-8"))
     public = manifest["quality"]["discovery_sample"]
+    stats = manifest["ai"]["broad_discovery"]
+    assert stats["rechecks_requested"] == 1 and not stats["rechecks_published"]
+    assert stats["search_published"] == 0
+    holdout = manifest["quality"]["discovery_holdout"]
+    assert holdout["status"] == "not_yet_valid"
+    assert "matches" not in holdout
     assert public["status"] == "ok"
     assert public["sample_size"] == 12
     assert public["hits"] == sample["hits"]

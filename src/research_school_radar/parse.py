@@ -6,6 +6,7 @@ from urllib.parse import urldefrag, urljoin, urlparse
 from bs4 import BeautifulSoup
 
 from .models import Page
+from .evidence import document_key
 from .run_date import current_date
 from .school_listings import school_link_score
 from .utils import clean_space
@@ -133,7 +134,7 @@ def looks_like_opportunity_page(page: Page) -> bool:
     """A domain adapter can recognize a single course without a generic label."""
     if is_virtual_provider_course(page):
         return False
-    if looks_like_opportunity(page.text) or has_provider_course_signal(page):
+    if looks_like_opportunity(page.text) or has_provider_course_signal(page) or doctoral_training_title(page):
         return True
     from .adapters import adapter_for
     adapter = adapter_for(page.url)
@@ -143,6 +144,23 @@ def looks_like_opportunity_page(page: Page) -> bool:
 _NON_COURSE_TITLE = re.compile(r"\b(?:conference|symposium|webinar|workshop|seminar series)\b", re.I)
 _VIRTUAL_COURSE = re.compile(r"\b(?:virtual|online(?:[- ]only)?) course\b", re.I)
 _COURSE_CALL = re.compile(r"\b(?:apply|applications?|registration)\b", re.I)
+_DOCTORAL_HEADING = re.compile(r"^doctoral training:\s+\S", re.I)
+
+
+def doctoral_training_title(page: Page) -> str:
+    """A dated training session with teaching evidence, distinct from recruitment."""
+    if page.source.source_type not in {"summer_school", "research_training_provider"}:
+        return ""
+    title = re.split(r"\s+[|–—-]\s+", page.title, maxsplit=1)[0].strip()
+    if not _DOCTORAL_HEADING.match(title) or title not in page.text:
+        return ""
+    if _NON_COURSE_TITLE.search(title) or is_excluded_programme(page.text):
+        return ""
+    if (re.search(r"\btraining session\b", page.text, re.I)
+            and re.search(r"\b(?:lectures|tutorials)\b", page.text, re.I)
+            and len(_date_ranges(page.text)) == 1):
+        return title
+    return ""
 
 
 def is_virtual_provider_course(page: Page) -> bool:
@@ -179,15 +197,26 @@ def candidate_links(page: Page, limit: int = 25, blocked_domains: list[str] | No
     # HTTP does not send fragments. Local section links must not use the
     # small per-source detail-fetch budget or duplicate the source itself.
     seen = {urldefrag(page.url).url}
+    home = document_key(urldefrag(page.url).url)
     for anchor in soup.find_all("a", href=True):
         label = clean_space(anchor.get_text(" "))
         href = urldefrag(urljoin(page.url, anchor["href"].strip())).url
         if href in seen or not label or not _is_fetchable_page(href, blocked_domains or []):
             continue
+        if document_key(href) == home:
+            continue
         lowered = f"{label} {href}".lower()
         score = sum(2 for term in OPPORTUNITY_TERMS if term in lowered)
         score += sum(1 for term in APPLICATION_TERMS if term in lowered)
         score += school_link_score(page, anchor, href)
+        if (page.source.source_type in {"summer_school", "research_training_provider"}
+                and urlparse(href).netloc == urlparse(page.url).netloc):
+            if _DOCTORAL_HEADING.match(label) and not is_excluded_programme(label):
+                score += 4
+            elif re.search(r"\b20\d{2} will (?:run|take place) from\b", label):
+                spans = _date_ranges(label)
+                if len(spans) == 1 and spans[0][0] > today:
+                    score += 5
         # Compact event cards often label their link only "read more". Use
         # the nearest event's heading, never the surrounding calendar text.
         if label.casefold() in {"read more", "learn more", "details", "more information"}:

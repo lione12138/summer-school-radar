@@ -339,12 +339,14 @@ sources:
     blocked_link_domains: [servir.icimod.org]
     notes: Strong regional water and climate relevance. SERVIR subdomain is skipped because local TLS certificate validation fails.
   - name: Asian Institute of Technology
-    url: https://ait.ac.th/events/
+    id: https://ait.ac.th/events/
+    url: https://extension.ait.ac.th/content/upcoming-courses
     layer: 2
     region: Southeast Asia
-    source_type: university
+    source_type: research_training_provider
     keywords: [water, climate, training, short course]
-    notes: Regional university source.
+    notes: "AIT Extension course calendar. Check each course for its research content, teaching format, application deadline and fees."
+    notes_zh: 亚洲理工学院继续教育部门（AIT Extension）的近期课程，逐门核对科研内容、授课形式、申请截止日期和费用。
   - name: ECMWF Training
     url: https://events.ecmwf.int/category/1/
     layer: 1

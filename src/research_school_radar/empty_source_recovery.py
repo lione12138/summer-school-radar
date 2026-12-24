@@ -4,13 +4,14 @@ from datetime import date
 from itertools import islice, zip_longest
 from urllib.parse import urlsplit
 
-from .discovery_filter import page_priority
+from .discovery_filter import discovery_url_key, page_priority
 from .run_date import current_date
 from .search import SearchResult
 from .site_freshness import latest_full_scan, source_health_by_name
 
 
 DISCOVERY_BUDGET = 24
+PAGE_BUDGET = 40
 
 
 def discovery_round(manifest: object) -> int:
@@ -43,8 +44,8 @@ def grouped_queries(groups: dict, *, today: date, round_number: int, limit: int)
             .replace("{cohort}", cohort) for q in templates]
 
 
-def budgeted_pages(unseen: list[SearchResult], *, today: date | None = None, limit: int = 40) -> list[SearchResult]:
-    """Round-robin by query, spending leftover slots on older or auxiliary pages."""
+def budgeted_pages(unseen: list[SearchResult], *, today: date | None = None, limit: int = PAGE_BUDGET) -> list[SearchResult]:
+    """Share each quality tier across queries, then backfill repeated hosts."""
     today = today or current_date()
     # The input is already deduplicated. Preserve provider order for ties.
     priority = {hit.url: page_priority(hit, today) for hit in unseen}
@@ -54,13 +55,68 @@ def budgeted_pages(unseen: list[SearchResult], *, today: date | None = None, lim
     for group in groups.values():
         group.sort(key=lambda hit: priority[hit.url])
 
-    def rounds(deferred: bool):
-        buckets = [[hit for hit in group if priority[hit.url][0] == deferred] for group in groups.values()]
-        for row in zip_longest(*buckets):
-            yield from (hit for hit in row if hit is not None)
+    # A generic page that matched only in a snippet should not consume a
+    # guaranteed slot ahead of a named programme from a later query.
+    def tier(hit: SearchResult) -> int:
+        deferred, weak_title, *_ = priority[hit.url]
+        return 2 if deferred else int(weak_title)
 
-    hits = (hit for deferred in (False, True) for hit in rounds(deferred))
-    return list(islice(hits, max(0, limit)))
+    def ranked():
+        seen_hosts = set()
+        repeats = []
+        for level in range(3):
+            if level == 2:
+                yield from repeats
+                repeats.clear()
+            buckets = [[hit for hit in group if tier(hit) == level] for group in groups.values()]
+            for row in zip_longest(*buckets):
+                for hit in row:
+                    if hit is None:
+                        continue
+                    host = (urlsplit(hit.url).hostname or "").removeprefix("www.")
+                    if host in seen_hosts:
+                        repeats.append(hit)
+                    else:
+                        seen_hosts.add(host)
+                        yield hit
+        yield from repeats
+
+    return list(islice(ranked(), max(0, limit)))
+
+
+def discovery_queue(unseen, known_urls, snapshot, *, today: date):
+    """Revisit up to four open official pages within the same 40-page budget.
+
+    Only the URL crosses the scan boundary. A missed search result must be
+    fetched, extracted, audited and validated again, and earns no search hit.
+    """
+    from .candidate_io import candidate_from_mapping
+    from .programme_catalog import edition_identity
+    from .publication import is_display_candidate
+    from .urls import safe_external_url
+
+    withdrawn = {row["id"] for row in snapshot.get("withdrawn_editions", [])}
+    eligible = []
+    for row in snapshot.get("opportunities", []):
+        if row.get("source_layer") != "discovery" or row.get("discovery_verified") is not True:
+            continue
+        item = candidate_from_mapping(row)
+        if (item.deadline and item.deadline >= today and edition_identity(item) not in withdrawn
+                and safe_external_url(item.source_url) and is_display_candidate(item)):
+            eligible.append((item.deadline, item.source_url))
+
+    by_url = {discovery_url_key(hit.url): hit for hit in unseen}
+    reserved = {}
+    for _, url in sorted(eligible):
+        key = discovery_url_key(url)
+        if key not in known_urls and key not in reserved:
+            reserved[key] = by_url.get(key) or SearchResult("", url, "", "", "recheck")
+        if len(reserved) == 4:
+            break
+    rest = [hit for hit in unseen if discovery_url_key(hit.url) not in reserved]
+    selected = [hit for key, hit in reserved.items() if key in by_url]
+    selected.extend(budgeted_pages(rest, today=today, limit=PAGE_BUDGET - len(reserved)))
+    return selected, [hit for key, hit in reserved.items() if key not in by_url]
 
 
 def recovery_queries(sources, manifest, *, today=None, limit=4):

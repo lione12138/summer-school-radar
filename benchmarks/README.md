@@ -92,6 +92,9 @@ a search term with a test title would invalidate the comparison.
 
 - Search measures official URLs returned in primary, recovery and resolution queries.
   The accepted stage includes known pages and pages beyond the fetch budget.
+- Selected counts direct provider hits that entered the bounded fetch queue.
+  Older captures lack this observation. Verified open calls that are revisited
+  only because they appeared in the previous snapshot are reported separately.
 - Fetched includes verified destination URLs reached by one-hop partner links, even
   if the provider never returned them directly. Extracted means a deterministic
   candidate was produced. Audited includes records rejected by the audit.
@@ -118,3 +121,10 @@ The [December baseline](discovery-2026-12-baseline.json) contains counts and
 matched sample IDs from three captures. The [scan review](../docs/source-recovery-2026-12.md)
 distinguishes the two runs on December 23, the extra partner link, and the
 unobserved stages in the older capture. Use a fresh holdout for future comparisons.
+
+The [December 24 holdout](discovery-holdout-2026-12.json) adds eight official
+calls outside the original sample and December 24 morning scan. They include
+several US and Japanese undergraduate projects, so the two cohorts are scored
+separately. The full scan and audit report use each call's own closing date.
+Do not use a benchmark URL as an input to discovery. A search result matching
+an official URL does not establish that its edition is open or publishable.

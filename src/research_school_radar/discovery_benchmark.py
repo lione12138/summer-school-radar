@@ -13,6 +13,7 @@ from .urls import safe_external_url
 from .utils import ROOT
 
 DEFAULT_GOLD = Path("benchmarks/discovery-2026-12.json")
+HOLDOUT = ROOT / "benchmarks/discovery-holdout-2026-12.json"
 
 
 def _document(link: str) -> str:
@@ -67,7 +68,10 @@ def evaluate(gold: dict, capture: dict) -> dict:
 
 def _measure(programmes: dict, aliases: dict, capture: dict, *, as_of: str, live: bool) -> dict:
     """Never infer one stage from another. Partner links can bypass search."""
-    stages = ("search", "accepted", "fetched", "extracted", "audited", "published")
+    downstream = ("fetched", "extracted", "audited", "published")
+    # Preserve historical capture schemas. A missing queue is unobserved.
+    queue = ("selected",) if isinstance(capture.get("selected_urls"), list) else ()
+    stages = ("search", "accepted", *queue, *downstream)
     matched = {stage: set() for stage in stages}
     observed = set()
     mismatch = set()
@@ -85,17 +89,19 @@ def _measure(programmes: dict, aliases: dict, capture: dict, *, as_of: str, live
                 continue
             found_documents.add(document)
             matched["search"].add(key)
-        if "accepted_urls" in capture:
-            observed.add("accepted")
-            for url in capture["accepted_urls"]:
+        for stage in ("accepted", *queue):
+            if stage + "_urls" not in capture:
+                continue
+            observed.add(stage)
+            for url in capture[stage + "_urls"]:
                 document = _document(url)
                 if live and document not in found_documents:
                     continue
                 key = _lookup(aliases, document)
                 if key in programmes:
-                    matched["accepted"].add(key)
+                    matched[stage].add(key)
         if "outcomes" in capture:
-            observed.update(stages[2:])
+            observed.update(downstream)
     for row in capture.get("outcomes", []):
         final = row.get("resolved_url", row["url"])
         key = _lookup(aliases, _document(final))

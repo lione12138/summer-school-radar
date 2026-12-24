@@ -83,11 +83,34 @@ def test_live_denominator_only_excludes_closed_calls(day, active, deadline):
     assert score["reference_size"] == 12 and score["excluded_expired"] == 12 - active
     assert score["valid_until"] == deadline
     assert all(len(missed) == active for missed in score["misses"].values())
+    assert "selected" not in score["recall"]  # Older reports did not record the fetch queue.
     assert all(value == 0 for value in score["recall"].values())
     public = public_sample(score)
     assert public["sample_size"] == active and public["excluded_expired"] == 12 - active
     assert public["reference_size"] == 12
     assert not set(public) & {"misses", "matches", "edition_mismatch", "expired_ids"}
+
+
+def test_independent_holdout_measures_fetch_budget_separately_from_search_and_fetch():
+    from research_school_radar.discovery_benchmark import HOLDOUT
+    gold = json.loads(Path("benchmarks/discovery-2026-12.json").read_text(encoding="utf-8"))
+    holdout = json.loads(HOLDOUT.read_text(encoding="utf-8"))
+
+    def urls(sample):
+        return {url for item in sample["programmes"] for url in [item["url"], *item.get("aliases", [])]}
+
+    assert not urls(gold) & urls(holdout)
+    assert all(item["evidence"] and item["title"] for item in holdout["programmes"])
+    first, second = holdout["programmes"][:2]
+    selected = [first["url"]]
+    accepted = [*selected, second["url"]]
+    score = _score("2026-12-24", reference=HOLDOUT, results=[{"url": url} for url in accepted],
+                   accepted_urls=accepted, selected_urls=selected)
+    assert score["sample_size"] == 8
+    assert score["hits"]["search"] == score["hits"]["accepted"] == 2
+    assert score["matches"]["selected"] == [first["id"]]
+    assert not score["hits"]["fetched"]
+    assert _score("2027-01-05", reference=HOLDOUT)["sample_size"] < 8
 
 
 def _outcome(school, **changes):

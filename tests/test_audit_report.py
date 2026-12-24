@@ -56,11 +56,16 @@ def test_report_distinguishes_rolling_recall_from_no_search_or_expired_sample(tm
     assert "10 of 12" in markdown and "2 expired" in markdown and "2027-01-10" in markdown
     assert "search · 1/10" in markdown and "published · 0/10" in markdown
     assert measured["discovery_sample"]["excluded_expired"] == 2
+    assert measured["discovery_holdout"]["sample_size"] == 8
+    assert "Holdout recall" in markdown and "search · 0/8" in markdown
     for report, reason in ((search_report("2027-01-04", 0), "no_queries"),
                            (search_report("2027-02-02"), "expired")):
         message = render_markdown(report)
         assert f"Sample recall unavailable ({reason})" in message
-        assert "search ·" not in message and "published ·" not in message
+        original, _, holdout = message.partition("## Holdout recall")
+        assert "search ·" not in original and "published ·" not in original
+        if reason == "expired":
+            assert report["discovery_holdout"]["sample_size"] == 1 and "search · 0/1" in holdout
         assert not report.get("discovery_sample")
     assert "12 expired" in message
 

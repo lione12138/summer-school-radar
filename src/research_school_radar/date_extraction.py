@@ -32,6 +32,17 @@ _SEP = r"(?:to|-|–|—|until|through)"
 _RANGE_DAY = r"\d{1,2}(?:st|nd|rd|th)?"
 _WEEKDAY = r"(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)"
 _OPTIONAL_WEEKDAY = rf"(?:{_WEEKDAY}\s*,?\s*)?"
+_MONTH_NAME = r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?"
+
+# Explicit heading syntax. Do not borrow a year from unrelated page text,
+# a publication timestamp, or a previous application deadline.
+_EDITION_SPAN = re.compile(
+    rf"\b(?:(?i:(?:summer|winter|spring|autumn|training|doctoral) (?:school|institute|course))\s+"
+    rf"(?P<year>20\d{{2}})(?: will (?:run|take place) from)?"
+    rf"|[A-Z][A-Z0-9]{{1,11}}\s+(?P<acronym_year>20\d{{2}}) will (?:run|take place) from)"
+    rf"\s+({_MONTH_NAME})\s+({_RANGE_DAY})\s*{_SEP}\s*(?:({_MONTH_NAME})\s+)?({_RANGE_DAY})\b"
+    r"(?!,?\s*(?:20\d{2}\b|weeks?\b|months?\b|days?\b))"
+)
 
 # Ranges where both endpoints carry their own month and year.
 _EXPLICIT_RANGE_PATTERNS = [
@@ -105,6 +116,14 @@ def _date_ranges(text: str, *, application_window: bool = False) -> list[tuple[d
         for match in re.finditer(pattern, text):
             start_str, end_str = build(match)
             add(match, _safe_parse_date(start_str), _safe_parse_date(end_str))
+    for match in _EDITION_SPAN.finditer(text):
+        prior = text[max(0, match.start() - 40):match.start()]
+        if re.search(r"\b(?:applications?|registration|deadline|submission)\s+(?:for\s+)?$", prior, re.I):
+            continue
+        school_year, acronym_year, month, first, end_month, last = match.groups()
+        year = school_year or acronym_year
+        add(match, _safe_parse_date(f"{first} {month} {year}"),
+            _safe_parse_date(f"{last} {end_month or month} {year}"))
     for match in _NUMERIC_SPAN.finditer(text):
         # Only a day above 12 disambiguates the order for the whole pair.
         d1, m1, y1, d2, m2, y2 = map(int, match.groups())
@@ -114,6 +133,14 @@ def _date_ranges(text: str, *, application_window: bool = False) -> list[tuple[d
             except ValueError:
                 continue
     return ranges
+
+
+def strip_edition_dates(heading: str) -> str:
+    """Keep an explicit school heading and its year, ahead of the date/location."""
+    span = _EDITION_SPAN.search(heading)
+    if span and span["year"]:
+        return heading[:span.end("year")]
+    return heading
 
 
 def _extract_dates(text: str) -> tuple[date | None, date | None]:
@@ -240,7 +267,6 @@ def _jsonld_sessions(node: dict) -> list[ProgrammeSession]:
 
 # A single date in any common form: "8 March 2026", "1st March 2026",
 # "March 8, 2026", "15 Jan 2026", "2026-03-08", "8/3/2026", "08.03.2026", "11-05-2026".
-_MONTH_NAME = r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?"
 _DAY_NUM = r"\d{1,2}(?:st|nd|rd|th)?"
 _SINGLE_DATE = (
     rf"(?:{_DAY_NUM}\s+{_MONTH_NAME}\s+20\d{{2}}"
@@ -303,6 +329,7 @@ _PAYMENT_DEADLINE_NO_YEAR = re.compile(
     rf"(?:must be paid|payment[^.\n]{{0,20}}(?:due|before))[^.\n]{{0,30}}(?:before|by)?\s*({_NO_YEAR_DATE})\b(?!\s*,?\s*20\d{{2}})",
     flags=re.IGNORECASE,
 )
+_TEACHING_PROPOSAL = re.compile(r"\b(?:course|tutorial|workshop|lecture) proposals?\b", re.I)
 
 
 def _all_deadlines(text: str, event_start: date | None = None) -> list[tuple[date, str]]:
@@ -322,6 +349,8 @@ def _all_deadlines(text: str, event_start: date | None = None) -> list[tuple[dat
             seen.add(parsed)
             found.append((parsed, clean_space(match.group(0))))
     for match in re.finditer(_DEADLINE_PATTERN, text, flags=re.IGNORECASE):
+        if _TEACHING_PROPOSAL.search(match[0]):
+            continue
         if any(item.start() <= match.start() < item.end() for item in date_first):
             continue
         parsed = _safe_parse_date(match.group(1))
@@ -348,6 +377,8 @@ def _no_year_deadlines(text: str, event_start: date) -> list[tuple[date, str]]:
         if parsed:
             found.append((parsed, clean_space(match.group(0))))
     for match in re.finditer(_DEADLINE_NO_YEAR_PATTERN, text, flags=re.IGNORECASE):
+        if _TEACHING_PROPOSAL.search(match[0]):
+            continue
         # If the deadline phrase belongs to a date immediately before it, do
         # not let the forward pattern attach that phrase to the next milestone
         # (for example, an invitation-notification date).

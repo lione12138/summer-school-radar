@@ -10,6 +10,26 @@ def _result(title: str, url: str, snippet: str = "") -> SearchResult:
     return SearchResult(title=title, url=url, snippet=snippet, query="summer school", provider="serper")
 
 
+def test_resolution_can_fetch_specific_academic_application_pages_without_trusting_wrappers():
+    query = "Example Summer School 2027 application -site:study.eu"
+    url = "https://training.institute.ac.at/how-to-apply/"
+    application = SearchResult("How to Apply", url, "", query)
+    hits = [
+        application, _result("How to Apply", url), SearchResult("How to Apply", url, "", query.replace("2027", "2024")),
+        SearchResult("How to Apply", "https://paid.example/how-to-apply/", "", query),
+        SearchResult("How to Apply", "https://school.edu/degrees/", "", query),
+        SearchResult("How to Apply", url, "PhD positions", query),
+        _result("Summer School 2027", "https://www.google.com/goto?url=opaque"),
+        _result("Summer School 2027", "https://threads.com/post"),
+    ]
+    result = filter_discovery_results(hits, today=date(2026, 12, 24))
+    assert result.accepted == [application]
+    assert result.rejected == {
+        "excluded_programme_type": 1, "missing_programme_signal": 4,
+        "search_redirect": 1, "social_domain": 1,
+    }
+
+
 def test_discovery_filter_rejects_social_aggregator_non_programme_and_past_results() -> None:
     result = filter_discovery_results(
         [

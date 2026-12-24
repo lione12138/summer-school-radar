@@ -13,12 +13,13 @@ from .date_extraction import (
     _jsonld_events,
     _select_deadline as _select_deadline,
     application_opening,
+    strip_edition_dates,
 )
 from .fee_extraction import _extract_fee, _fee_to_eur
 from .location_extraction import _extract_location, _html_label_value as _html_label_value
 from .models import Candidate, Page, Source
 from .parse import (
-    OPPORTUNITY_TERMS, has_programme_signal, has_provider_course_signal,
+    OPPORTUNITY_TERMS, doctoral_training_title, has_programme_signal, has_provider_course_signal,
     is_excluded_programme, is_virtual_provider_course, is_workshop_title,
 )
 from .session_extraction import extract_programme_sessions
@@ -217,6 +218,8 @@ IN_PERSON_PATTERNS = [
     r"course at (?:EMBL|the European Bioinformatics Institute)",
 ]
 def extract_candidate(page: Page, profile: dict, *, as_of: date | None = None) -> Candidate | None:
+    from .provider_content import course_body
+    page = course_body(page)
     from .asia_adapters import school_body as asian_school_body
     page = asian_school_body(page)
     from .training_adapters import programme_body
@@ -229,6 +232,9 @@ def extract_candidate(page: Page, profile: dict, *, as_of: date | None = None) -
     if page.source.layer == "discovery":
         from .discovery_content import discovery_overrides
         overrides = {**discovery_overrides(page), **overrides}
+    if teaching_title := doctoral_training_title(page):
+        overrides.setdefault("title", teaching_title)
+        overrides.setdefault("programme_confirmed", True)
     if (
         not _has_opportunity_signal(page.text)
         and not has_provider_course_signal(page)
@@ -693,7 +699,7 @@ def _looks_like_url(title: str) -> str | None:
 
 
 def _clean_title(value: str) -> str:
-    value = clean_space(value)
+    value = strip_edition_dates(clean_space(value))
     # Drop a trailing " | Site Name" / " - Site Name" / " • Site Name" boilerplate
     # segment. The spaced en dash ("–") is left intact because it often joins a
     # real title.
