@@ -16,9 +16,6 @@
         "climate change",
         "climate extremes"
       ],
-      "primary_topics": [
-        "climate"
-      ],
       "editions": [
         {
           "id": "edition:a11b3517431b0473",
@@ -89,7 +86,10 @@
         "summary": "8th Summer School on Theory, Mechanisms and Hierarchical Modelling of Climate Dynamics: Global Waves, Local Extremes | (smr 4370) (12-23 July 2027) Scientific Calendar Event GO TO SCIENTIFIC CALENDAR Europe/Rome English Administration Search Search in Conferences: Overview Scient",
         "summary_zh": "第八届气候动力学理论、机制与分层建模暑期学校：全球波动与局地极端事件 | (smr 4370)（2027年7月12日至23日）科学日历活动 前往科学日历 欧洲/罗马 英语 管理 搜索 在会议中搜索：概览 科学",
         "sessions": []
-      }
+      },
+      "primary_topics": [
+        "climate"
+      ]
     },
     {
       "id": "ait-climate-resilient-digital-agriculture",
@@ -2540,7 +2540,7 @@
           "duration_days": 12,
           "mode": "hybrid",
           "financial_summary": "AUD 1200.00 (non-member general rate; conditional student/member discounts available) · Conditional travel and accommodation grants; eligibility restrictions apply",
-          "financial_summary_zh": "费用：AUD 1200.00 (非会员 general rate; conditional 学生/会员 discounts available) · 差旅资助",
+          "financial_summary_zh": "费用：AUD 1200.00 (非会员 general rate; conditional 学生/会员 discounts available) · 差旅资助（有条件申请，不保证获得）",
           "funding_available": true,
           "fee_eur": 744.0,
           "topics": [
@@ -2580,7 +2580,7 @@
         "duration_days": 12,
         "mode": "hybrid",
         "financial_summary": "AUD 1200.00 (non-member general rate; conditional student/member discounts available) · Conditional travel and accommodation grants; eligibility restrictions apply",
-        "financial_summary_zh": "费用：AUD 1200.00 (非会员 general rate; conditional 学生/会员 discounts available) · 差旅资助",
+        "financial_summary_zh": "费用：AUD 1200.00 (非会员 general rate; conditional 学生/会员 discounts available) · 差旅资助（有条件申请，不保证获得）",
         "funding_available": true,
         "fee_eur": 744.0,
         "topics": [
@@ -2641,7 +2641,7 @@
           "duration_days": 5,
           "mode": "in-person",
           "financial_summary": "AUD 750 including GST (accepted applicants; accommodation and specified meals included) · AINSE is providing flight assistance to attend the ANSTO-HZB-AONSA Neutron School 2026 for students of AINSE affiliated universities who attend a campus outside of Greater Sydney. Note that support is capped based on location of University Campus.",
-          "financial_summary_zh": "费用：AUD 750 including GST (accepted applicants; accommodation and specified meals included) · 差旅资助",
+          "financial_summary_zh": "费用：AUD 750 including GST (accepted applicants; accommodation and specified meals included) · 差旅资助（有条件申请，不保证获得）",
           "funding_available": true,
           "fee_eur": 465.0,
           "topics": [
@@ -2677,7 +2677,7 @@
         "duration_days": 5,
         "mode": "in-person",
         "financial_summary": "AUD 750 including GST (accepted applicants; accommodation and specified meals included) · AINSE is providing flight assistance to attend the ANSTO-HZB-AONSA Neutron School 2026 for students of AINSE affiliated universities who attend a campus outside of Greater Sydney. Note that support is capped based on location of University Campus.",
-        "financial_summary_zh": "费用：AUD 750 including GST (accepted applicants; accommodation and specified meals included) · 差旅资助",
+        "financial_summary_zh": "费用：AUD 750 including GST (accepted applicants; accommodation and specified meals included) · 差旅资助（有条件申请，不保证获得）",
         "funding_available": true,
         "fee_eur": 465.0,
         "topics": [
