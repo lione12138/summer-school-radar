@@ -2,6 +2,7 @@ from dataclasses import replace
 from datetime import date
 
 import pytest
+import requests
 
 from research_school_radar.candidate_io import candidate_from_mapping, candidate_to_dict
 from research_school_radar.discovery_content import prepare_discovery_page
@@ -194,6 +195,82 @@ def test_failed_edition_fetches_retain_original_rows_and_spend_shared_budget(mon
     assert len(set(attempts)) == len(attempts) == 8
 
 
+def test_recheck_recovers_overview_after_timeout_and_spends_two_slots(monkeypatch):
+    from research_school_radar import linked_programme, lead_recovery
+    from test_lead_recovery import lead
+    attempts = []
+
+    def fetch(source, *, exact_path):
+        assert exact_path and source.url == ROOT
+        attempts.append(source.url)
+        if len(attempts) == 1:
+            raise requests.ReadTimeout("private request details")
+        return overview()
+
+    monkeypatch.setattr(linked_programme, "fetch_discovery_page", fetch)
+    monkeypatch.setattr(linked_programme, "sleep", lambda _: None)
+    initial, result = run([application()], recheck_urls={APPLY})
+    [row] = result.candidates
+    assert attempts == [ROOT, ROOT] == result.attempt_log
+    assert not initial[0].start_date
+    assert row.duration_days == 5 and row.mode == "in-person" and not row.discovery_verified
+    assert result.outcomes == [{"url": APPLY, "evidence_url": ROOT, "reused": False,
+                                "outcome": "completed", "attempt_errors": ["ReadTimeout"]}]
+
+    def failed_lead(source):
+        attempts.append(source.url)
+        raise ValueError("failed")
+
+    monkeypatch.setattr(lead_recovery, "fetch_discovery_page", failed_lead)
+    leads = [lead(ROOT), *(lead(f"https://partner{i}.edu/programme") for i in range(12))]
+    lead_recovery.recover_lead_pages(leads, attempted_urls=result.attempt_log)
+    assert len(attempts) == 8 and attempts.count(ROOT) == 2
+
+
+def test_existing_edition_takes_first_turn_in_a_tight_overview_budget(monkeypatch):
+    from research_school_radar import linked_programme
+    other = application(href=ROOT.replace("river", "lake"), label="Lake Summer School 2027",
+                        url=APPLY.replace("river", "lake"))
+    monkeypatch.setattr(linked_programme, "fetch_discovery_page", lambda *a, **k: overview())
+    _, result = run([other, application()], recheck_urls={APPLY}, limit=1)
+    assert result.attempt_log == [ROOT]
+    assert {r["url"]: r["outcome"] for r in result.outcomes} == {APPLY: "completed", other.url: "budget"}
+    assert len(result.candidates) == 2
+
+
+@pytest.mark.parametrize("failure, limit, recheck, attempts", [
+    (requests.ReadTimeout(), 4, True, 2),
+    (requests.ReadTimeout(), 1, True, 1),
+    (requests.ReadTimeout(), 4, False, 1),
+    (requests.exceptions.SSLError(), 4, True, 1),
+    (ValueError("redirect rejected"), 4, True, 1),
+    (403, 4, True, 1),
+    (404, 4, True, 1),
+    (429, 4, True, 1),
+    (502, 4, True, 2),
+    (503, 4, True, 1),
+])
+def test_unavailable_overview_stays_unverified(monkeypatch, failure, limit, recheck, attempts):
+    from research_school_radar import linked_programme
+    if isinstance(failure, int):
+        response = requests.Response()
+        response.status_code = failure
+        if failure == 503:
+            response.headers["Retry-After"] = "60"
+        failure = requests.HTTPError(response=response)
+
+    def unavailable(*args, **kwargs):
+        raise failure
+
+    monkeypatch.setattr(linked_programme, "fetch_discovery_page", unavailable)
+    monkeypatch.setattr(linked_programme, "sleep", lambda _: None)
+    initial, result = run([application()], recheck_urls={APPLY} if recheck else set(), limit=limit)
+    assert result.attempt_log == [ROOT] * attempts
+    assert result.outcomes[0]["outcome"] == "fetch_failed"
+    assert result.candidates == initial and not result.evidence
+    assert not result.candidates[0].discovery_verified and not result.candidates[0].start_date
+
+
 @pytest.mark.parametrize("target", ["https://offsite.edu/login", ROOT.replace("2027", "2026"), ROOT + "?id=2"])
 def test_rejected_redirect_is_not_contacted(monkeypatch, target):
     from research_school_radar import discovery_input
@@ -274,6 +351,32 @@ def test_scan_routes_only_the_joined_edition_to_audit_and_counts_one_search_hit(
     assert report["family_metrics"]["region"]["published"] == 1
     stats = json.loads((tmp_path / "data/latest_scan_manifest.json").read_text(encoding="utf-8"))["ai"]["broad_discovery"]
     assert stats["edition_link_attempts"] == stats["editions_completed"] == stats["pages_fetched"] == 1
+
+    # On the next scan the search result disappears, and the school changes
+    # its dates. Only the re-fetched overview can support the new schedule.
+    previous = candidate_to_dict(replace(seen[0], discovery_verified=True))
+    (tmp_path / "data/latest_candidates.json").write_text(json.dumps({"opportunities": [previous]}), encoding="utf-8")
+    monkeypatch.setattr(cli, "run_discovery_queries", lambda _: ([], []))
+    monkeypatch.setattr(linked_programme, "sleep", lambda _: None)
+    responses = iter([requests.ReadTimeout(), overview(dates="29 June - 3 July 2027")])
+
+    def refetch(source, *, exact_path):
+        response = next(responses)
+        if isinstance(response, Exception):
+            raise response
+        return response
+
+    monkeypatch.setattr(linked_programme, "fetch_discovery_page", refetch)
+    with evaluation_date(date(2026, 12, 25)):
+        cli.run_scan(cfg, tmp_path / "data", tmp_path / "reports", tmp_path / "site", include_discovery=True,
+                     enable_llm_extraction=True, generate_site=False, update_readme_latest=False)
+    report = json.loads((tmp_path / "reports/2026-12-25.discovery.json").read_text(encoding="utf-8"))
+    assert not report["outcomes"] and len(seen) == 2
+    assert report["rechecks"][0]["outcome"] == "published"
+    assert report["rechecks"][0]["start_date"] == "2027-06-29"
+    stats = json.loads((tmp_path / "data/latest_scan_manifest.json").read_text(encoding="utf-8"))["ai"]["broad_discovery"]
+    assert stats["edition_link_attempts"] == 2 and stats["rechecks_published"] == 1
+    assert stats["pages_fetched"] == stats["search_published"] == 0
 
 
 def test_missing_browse_topics_require_a_verified_overview_and_leave_the_snapshot_alone():

@@ -13,7 +13,7 @@ from .atomic_io import write_text_atomic
 from .evidence_signals import detect_signals, strong_signals
 from .hybrid_retrieval import select_blocks
 from .programme_scope import PROGRAMME_RE as _TYPE_OPPORTUNITY_HINT_RE
-from .retrieval_language import has_programme_signal
+from .retrieval_language import dated_training_call, has_programme_signal
 from .retrieval_vectors import encode_texts
 from .semantic_sections import section_chunks
 from .utils import clean_space
@@ -182,7 +182,8 @@ class SemanticRanker:
 
         prepared = []
         for page in selected_pages:
-            if self.require_programme_signal and not has_programme_signal(f"{page.title} {page.text}"):
+            if (self.require_programme_signal and not has_programme_signal(f"{page.title} {page.text}")
+                    and not dated_training_call(page.title, page.text)):
                 continue
             chunks = list(dict.fromkeys(
                 text for text in section_chunks(page, self.chunk_size_chars, self.chunk_overlap_chars)

@@ -49,7 +49,7 @@ def semantic_cache_key(page: Page, config: dict[str, Any]) -> str:
         "page_url": page.url,
         "page_title": page.title,
         "source_name": page.source.name,
-        "signal_version": 3,
+        "signal_version": 5,
         "html_hash": content_hash(page.html or ""),
         "field_queries": config.get("field_queries", {}),
         "page_text_hash": content_hash(clean_space(page.text)),

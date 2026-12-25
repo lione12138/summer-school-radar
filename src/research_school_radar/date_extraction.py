@@ -21,7 +21,7 @@ def _safe_parse_date(value: str) -> date | None:
         except ValueError:
             return None
     # Strip ordinal suffixes so "1st March 2026" parses.
-    cleaned = re.sub(r"(\d{1,2})(?:st|nd|rd|th)\b", r"\1", value, flags=re.IGNORECASE)
+    cleaned = re.sub(r"(\d{1,2})\s?(?:st|nd|rd|th)\b", r"\1", value, flags=re.IGNORECASE)
     try:
         return date_parser.parse(cleaned, dayfirst=True).date()
     except (ValueError, OverflowError):
@@ -267,7 +267,7 @@ def _jsonld_sessions(node: dict) -> list[ProgrammeSession]:
 
 # A single date in any common form: "8 March 2026", "1st March 2026",
 # "March 8, 2026", "15 Jan 2026", "2026-03-08", "8/3/2026", "08.03.2026", "11-05-2026".
-_DAY_NUM = r"\d{1,2}(?:st|nd|rd|th)?"
+_DAY_NUM = r"\d{1,2}(?:\s?(?:st|nd|rd|th)\b)?"
 _SINGLE_DATE = (
     rf"(?:{_DAY_NUM}\s+{_MONTH_NAME}\s+20\d{{2}}"
     rf"|{_MONTH_NAME}\s+{_DAY_NUM},?\s+20\d{{2}}"

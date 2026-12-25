@@ -65,6 +65,7 @@ def test_opaque_redirects_only_supply_named_titles_within_unused_resolution_slot
     assert redirect_title_queries(rows, today=today, remaining=1) == [first]
     assert redirect_title_queries(rows, today=today, remaining=8) == [
         first, "Tokyo Winter School 2027 application official",
+        "Public Finance Summer School 2027 application official",
     ]
     assert not filter_discovery_results(rows, today=today).accepted
     with pytest.raises(ValueError, match="lead-only"):

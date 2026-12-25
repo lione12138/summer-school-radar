@@ -28,7 +28,7 @@ from .collect import DEFAULT_MAX_WORKERS, collect_sources, fetch_source
 from .discovery_benchmark import REFERENCE_SETS, public_sample, score_capture
 from .discovery_filter import (
     aggregator_discovery_leads, discovery_rejection_reason, discovery_url_key, filter_discovery_results,
-    redirect_title_queries,
+    resolution_plan,
 )
 from .discovery_input import fetch_discovery_page
 from .linked_programme import Completion, complete_editions
@@ -49,7 +49,7 @@ from .query_metrics import query_metrics
 from .rank import rank_candidates
 from .report import update_readme, write_report
 from .review import apply_overrides, load_overrides, write_review_queue, with_current_normalization_review
-from .search import RESOLUTION_BUDGET, official_resolution_queries, run_discovery_queries
+from .search import run_discovery_queries
 from .scan_health import (
     SourceCoverage,
     build_source_health,
@@ -282,11 +282,8 @@ def run_scan(
             # Deduplicate promotional variants before spending the eight
             # resolution slots. The lead pool is bounded by the search batch.
             leads = aggregator_discovery_leads(search_results, today=search_date, limit=len(search_results))
-            resolution_queries = official_resolution_queries(leads)
+            resolution_queries, title_queries = resolution_plan(search_results, leads, search_date)
             query_families.update(dict.fromkeys(resolution_queries, "resolution"))
-            title_queries = redirect_title_queries(
-                search_results, today=search_date, remaining=RESOLUTION_BUDGET - len(resolution_queries),
-            )
             resolution_queries.extend(title_queries)
             query_families.update(dict.fromkeys(title_queries, "redirect_resolution"))
             discovery_stats["redirect_resolution_queries"] = len(title_queries)
@@ -355,10 +352,13 @@ def run_scan(
             discovery_candidates = [
                 candidate for page in discovery_pages if (candidate := extract_candidate(page, profile))
             ]
-            linked = complete_editions(semantic_pages, discovery_candidates, profile)
+            linked = complete_editions(
+                semantic_pages, discovery_candidates, profile,
+                recheck_urls={p.url for p in discovery_pages if p.source.url in recheck_urls},
+            )
             discovery_candidates = linked.candidates
             discovery_report["edition_links"] = linked.outcomes
-            discovery_stats["edition_link_attempts"] = len(linked.attempted)
+            discovery_stats["edition_link_attempts"] = len(linked.attempt_log)
             completed = [entry for entry in linked.outcomes if entry["outcome"] == "completed"]
             discovery_stats["editions_completed"] = len({entry["url"] for entry in completed})
             discovery_stats["supplement_fields_added"] = sum(len(entry.get("fields", [])) for entry in completed)
@@ -368,7 +368,7 @@ def run_scan(
         # Recovered targets remain untrusted discovery inputs and undergo the
         # same evidence audit and deterministic gates as search results.
         from .lead_recovery import recover_lead_pages
-        recovered_pages, recovery_errors = recover_lead_pages(semantic_pages, attempted_urls=linked.attempted)
+        recovered_pages, recovery_errors = recover_lead_pages(semantic_pages, attempted_urls=linked.attempt_log)
         semantic_pages = unique_pages([*semantic_pages, *recovered_pages])
         recovered_candidates = [candidate for page in recovered_pages
                                 if (candidate := extract_candidate(page, profile))]

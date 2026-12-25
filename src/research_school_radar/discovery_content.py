@@ -6,6 +6,7 @@ import re
 
 from bs4 import BeautifulSoup
 
+from .eligibility import programme_audience
 from .models import Page
 from .programme_scope import PROGRAMME_RE
 from .utils import clean_space
@@ -30,10 +31,6 @@ _ATTENDANCE_OPTIONS = re.compile(
 )
 _VENUE_BEFORE_LINK = re.compile(
     r"\b(?:Venue|Location):\s*([^.;]{3,92}?)\s+(?:Call for Applications|Application Form|Apply Now)\b", re.I
-)
-_AUDIENCE = re.compile(
-    r"\binvites? applications from ((?:postgraduate|graduate|doctoral|undergraduate|PhD) students[^.;]{0,200})(?=[.;])",
-    re.I,
 )
 
 
@@ -108,9 +105,9 @@ def discovery_overrides(page: Page) -> dict[str, str]:
     venue = _VENUE_BEFORE_LINK.search(page.text)
     if venue:
         result["location"] = venue.group(1)
-    audience = _AUDIENCE.search(page.text)
+    audience = programme_audience(page.text)
     if audience:
-        result["eligibility"] = audience.group(1)
+        result["eligibility"] = audience
     venue_date = re.search(
         r"\b(?:[Ss]chool|[Cc]ourse|[Pp]rogramme)(?: 20\d\d)? will take place on \d{1,2}[-–]\d{1,2} [A-Z][a-z]+ 20\d\d "
         r"in ([A-ZÀ-ÖØ-Þ][\w'’-]*(?: [A-ZÀ-ÖØ-Þ][\w'’-]*){0,3}, [A-ZÀ-ÖØ-Þ][\w'’-]*(?: [A-ZÀ-ÖØ-Þ][\w'’-]*){0,3})[.]",

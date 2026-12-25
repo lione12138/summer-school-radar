@@ -14,6 +14,10 @@ _BOILERPLATE_RE = re.compile(
     flags=re.IGNORECASE,
 )
 _SENTENCE_END = re.compile(r"[.!?](?=\s)|[。！？]")
+_ABBREVIATION = re.compile(
+    r"(?i:\b(?:ph\.d|[mb]\.\s?sc|[mb](?=\.\s+Sc)|i\.?e|e\.g|dr|prof))\.(?=\s+\w)|"
+    r"(?:^|[;:]\s+)(?:I{1,3}|IV|VI{0,3}|IX|X)\.(?=\s+\w)"
+)
 _DATE_BREAK = re.compile(
     r"(?:\d\.\s+[^\W\d_]+\s+20\d\d\b|(?:Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.\s+\d)", re.I,
 )
@@ -22,6 +26,12 @@ _QUALIFIER = re.compile(
     r"^(?:(?:no[,.]|only\b|however\b|except\b|unless\b|subject to\b|limited to\b|this (?:offer|support|fee|"
     r"applies|covers|does not|is (?:limited|not))|(?:all others|other participants|non[- ]members)\b|"
     r"(?:the )?registration fee (?:for|covers)|(?:travel|accommodation) expenses|"
+    r"this (?:requires|is only available)|(?:accommodation|meals|lodging) (?:will be|is|are) provided|"
+    r"(?:online|in[- ]person|on[- ]site) (?:modality|rate|fee)|if the (?:scholarship|grant|award)|"
+    r"the (?:school|course|organisers?|organizers?) will not (?:cover|reimburse)|"
+    r"(?:the )?(?:students|participants) will receive (?:a |an )?(?:salary|stipend|grant)|"
+    r"(?:possess|demonstrate) (?:a |an )?(?:strong|good|working|excellent|advanced) |"
+    r"they (?:are expected to|must|should|need to)|(?:students|participants) (?:must|should) have|"
     r"(?:students|participants) (?:are responsible for|need to pay)|"
     r"the (?:directors?|organisers?|organizers?) will consider (?:requests|applications)|"
     r"(?:one|two|three|\d+)(?: \(\d+\))? (?:full )?registration fee waivers?|"
@@ -33,6 +43,13 @@ _QUALIFIER = re.compile(
 _PENALTY = re.compile(r"\b(?:cancellation|refund|administrative cost|late payment)\b", re.I)
 
 
+def sentence_ends(text: str) -> list[int]:
+    """Offsets into the unmodified text, excluding dates and academic abbreviations."""
+    protected = {text.index(".", m.start(), m.end()) for m in _DATE_BREAK.finditer(text)}
+    protected.update(m.end() - 1 for m in _ABBREVIATION.finditer(text))
+    return [m.end() for m in _SENTENCE_END.finditer(text) if m.start() not in protected]
+
+
 def split_into_sentences_or_windows(text: str, *, max_chars: int = 450) -> list[str]:
     """All returned strings are contiguous in the same whitespace-normalized source."""
     cleaned = clean_space(text)
@@ -40,8 +57,7 @@ def split_into_sentences_or_windows(text: str, *, max_chars: int = 450) -> list[
         return []
     result = []
     start = 0
-    date_breaks = {cleaned.index(".", m.start(), m.end()) for m in _DATE_BREAK.finditer(cleaned)}
-    ends = [m.end() for m in _SENTENCE_END.finditer(cleaned) if m.start() not in date_breaks]
+    ends = sentence_ends(cleaned)
     for end in [*ends, len(cleaned)]:
         separator = " " if cleaned[start:start + 1] == " " else ""
         sentence = cleaned[start:end].strip()
@@ -61,7 +77,14 @@ def split_into_sentences_or_windows(text: str, *, max_chars: int = 450) -> list[
         if len(sentence) <= max_chars:
             result.append(sentence)
         else:
-            result.extend(_windows(sentence, size=max_chars, overlap=min(110, max_chars // 3)))
+            # Flattened HTML can put a complete requirement at the tail of
+            # a long heading. Keep that clause intact for a following condition.
+            tail = re.search(r"\b(?:participants|students|applicants|candidates) (?:should|must|need to)\b",
+                             sentence[-max_chars:], re.I)
+            cut = len(sentence) - max_chars + tail.start() if tail else len(sentence)
+            result.extend(_windows(sentence[:cut], size=max_chars, overlap=min(110, max_chars // 3)))
+            if tail:
+                result.append(sentence[cut:])
     return result
 
 

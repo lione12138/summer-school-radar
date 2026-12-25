@@ -75,6 +75,17 @@ def test_four_supplements_keep_literal_field_evidence_and_single_candidate(monke
         assert not saved.discovery_verified and not is_display_candidate(saved)
 
 
+def test_long_eligibility_page_keeps_programme_rules_separate_from_funding(monkeypatch):
+    terms = "Only doctoral students may apply. Applicants must be enrolled in a partner university."
+    entry = child("Eligibility", terms + " Scholarships are available to residents only. " + "Course materials. " * 40)
+    serve(monkeypatch, entry)
+    initial, done = run([landing(labels=("Eligibility",))])
+    [row] = done.candidates
+    assert not initial[0].eligibility and row.eligibility == terms
+    assert row.evidence_excerpts["eligibility"] == terms
+    assert evidence_url(row, "eligibility") == entry.url and not row.discovery_verified
+
+
 def test_provisional_home_needs_both_dates_and_its_own_application_route():
     dates = child("Important dates", SCHEDULE)
     initial, done = run([landing(CTA, ("Important dates",)), dates], limit=0)

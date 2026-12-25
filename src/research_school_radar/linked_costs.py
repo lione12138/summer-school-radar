@@ -5,6 +5,7 @@ import re
 
 from .extract import FUNDING_PATTERNS, PARTICIPANT_PAYMENT_RESPONSIBILITY_PATTERN, _funding_is_offered
 from .fee_extraction import _COUNTRY_PRICE, _fee_to_eur, country_tier_fee, fee_conflicts_with_evidence
+from .financial_evidence import AWARD_RESTRICTION
 from .financial_normalization import _CONDITIONAL
 
 
@@ -39,7 +40,8 @@ _PREFIX = re.compile(
 def _fees(text: str, profile: dict) -> dict:
     # Split on sentence boundaries, never on a decimal point or a question/answer boundary.
     if re.search(r"\b(?:per (?:day|night|week|month|session)|additional (?:mandatory )?fees?|"
-                 r"applies (?:only )?to|only for|conditions apply|subject to change|other participants pay|"
+                 r"applies (?:only )?to|only for|conditions apply|restrictions apply|restricted to|reserved for|"
+                 r"subject to change|other participants pay|"
                  r"(?:this|the) (?:price|rate|fee) (?:is )?(?:only|exclusively|provisional|tentative))\b", text, re.I):
         return {}
     result = {}
@@ -132,7 +134,7 @@ def _funding(text: str) -> dict:
     if not kinds:
         return {}
     scope = answer
-    if not _CONDITIONAL.search(answer):
+    if not (_CONDITIONAL.search(answer) or AWARD_RESTRICTION.search(answer)):
         if _LIMITED.search(answer):
             # The normalizer needs a conditional marker even for a spelled-out award count.
             scope = f"Not guaranteed. {answer}"

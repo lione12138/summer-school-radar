@@ -10,7 +10,9 @@ from __future__ import annotations
 from dataclasses import dataclass, field, replace
 import re
 from itertools import zip_longest
+from time import sleep
 
+import requests
 from bs4 import BeautifulSoup
 
 from .date_extraction import _date_ranges
@@ -31,8 +33,13 @@ from .utils import clean_space
 class Completion:
     candidates: list[Candidate]
     evidence: list[Page] = field(default_factory=list)
-    attempted: set[str] = field(default_factory=set)
+    attempt_log: list[str] = field(default_factory=list)
     outcomes: list[dict] = field(default_factory=list)
+
+    @property
+    def attempted(self) -> set[str]:
+        """Distinct destinations. Use the full log to charge the shared budget."""
+        return set(self.attempt_log)
 
 
 def _incomplete(row: Candidate) -> bool:
@@ -119,14 +126,43 @@ def _join(overview: Page, course: Candidate, instructions: Page, form: Candidate
     return joined
 
 
+def _temporary_failure(exc: Exception) -> bool:
+    if isinstance(exc, requests.HTTPError) and exc.response is not None:
+        return (exc.response.status_code in {408, 502, 503, 504}
+                and "Retry-After" not in exc.response.headers)
+    if isinstance(exc, (requests.exceptions.SSLError, requests.exceptions.ProxyError)):
+        return False
+    return isinstance(exc, (requests.Timeout, requests.ConnectionError, requests.exceptions.ChunkedEncodingError))
+
+
 class _Documents:
     """Reuse input documents and share one attempt counter across every link type."""
 
-    def __init__(self, pages: list[Page], result: Completion, limit: int):
+    def __init__(self, pages: list[Page], result: Completion, limit: int, recheck_urls: set[str]):
         self.result = result
         self.available = {p.url.rstrip("/"): p for p in pages}
         self.seen = {url.rstrip("/") for p in pages for url in (p.url, p.source.url)}
         self.limit = limit
+        self.rechecks = recheck_urls
+
+    def _fetch(self, owner: str, url: str, trace: dict) -> Page | None:
+        # A recheck can spend one more slot on the same exact path. Always
+        # repeat DNS and redirect checks and never fall back to old evidence.
+        for attempt in range(2):
+            self.result.attempt_log.append(url)
+            try:
+                return fetch_discovery_page(Source("", url, "discovery", "", "search_result"), exact_path=True)
+            except Exception as exc:  # Optional requests cannot abort the scan.
+                error = type(exc).__name__
+                if isinstance(exc, requests.HTTPError) and exc.response is not None:
+                    error = f"HTTP {exc.response.status_code}"
+                trace.setdefault("attempt_errors", []).append(error)
+                if (attempt or owner not in self.rechecks or len(self.result.attempt_log) >= self.limit
+                        or not _temporary_failure(exc)):
+                    break
+                sleep(1)
+        trace["outcome"] = "fetch_failed"
+        return None
 
     def obtain(self, owner: str, url: str, role: str = "") -> tuple[Page | None, dict]:
         key = url.rstrip("/")
@@ -136,15 +172,12 @@ class _Documents:
             trace["role"] = role
         self.result.outcomes.append(trace)
         if peer is None:
-            if key in self.seen or len(self.result.attempted) >= self.limit:
+            if key in self.seen or len(self.result.attempt_log) >= self.limit:
                 trace["outcome"] = "already_attempted" if key in self.seen else "budget"
                 return None, trace
-            self.result.attempted.add(url)
             self.seen.add(key)
-            try:
-                peer = fetch_discovery_page(Source("", url, "discovery", "", "search_result"), exact_path=True)
-            except Exception:  # An optional request cannot abort the scan.
-                trace["outcome"] = "fetch_failed"
+            peer = self._fetch(owner, url, trace)
+            if peer is None:
                 return None, trace
         if peer.url.rstrip("/") != key or peer.source.url.rstrip("/") != key:
             return None, trace
@@ -232,12 +265,15 @@ def _supplements(docs: _Documents, profile: dict) -> None:
     ]
 
 
-def complete_editions(pages: list[Page], candidates: list[Candidate], profile: dict, *, limit: int = 4) -> Completion:
+def complete_editions(pages: list[Page], candidates: list[Candidate], profile: dict, *, limit: int = 4,
+                      recheck_urls: set[str] | None = None) -> Completion:
     """Pair instructions with the overview, then fill gaps from scoped child pages."""
     result = Completion([])
-    docs = _Documents(pages, result, limit)
+    docs = _Documents(pages, result, limit, recheck_urls or set())
     consumed = set()
-    for row in candidates:
+    # Preserve search order within both groups. Rechecks are otherwise
+    # appended last by the scanner and can starve behind new leads.
+    for row in sorted(candidates, key=lambda row: row.source_url not in docs.rechecks):
         source = row.source_url.rstrip("/")
         if source in consumed:
             continue

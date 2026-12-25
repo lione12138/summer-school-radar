@@ -147,7 +147,10 @@ and two synthetic boundaries. It is the development set. The separate
 The labels were agent-selected from the stored HTML. They have not been
 independently adjudicated by people. Keep these files out of search,
 training and production ranking. Use fresh captures for a new blind test
-after inspecting or optimizing against holdout errors.
+after inspecting or optimizing against holdout errors. Both the 12-page split
+and the 8-page, 17-excerpt `access-holdout.json` split now serve as regressions.
+The latter includes two quotations from a multi-event calendar. Keep these
+in the denominator even though the production page gate excludes listings.
 
 With the semantic dependency installed and BGE-M3 already cached locally,
 run these commands from the repository root.
@@ -155,6 +158,7 @@ run these commands from the repository root.
 ```powershell
 python -m research_school_radar.evidence_benchmark
 python -m research_school_radar.evidence_benchmark --cases benchmarks/evidence-holdout.json
+python -m research_school_radar.evidence_benchmark --cases benchmarks/access-holdout.json
 ```
 
 For the optional experiment, pass `--cross-encoder` with a local Sentence

@@ -196,6 +196,21 @@ the selected text before the per-source and overall caps. A dated call
 under a news or event path can qualify for extraction. Real listings and
 expired calls remain excluded.
 
+The selector rewards a compact schedule with an application deadline and
+distinguishes a programme audience from an award restriction. Snippets retain
+academic abbreviations, adjacent prerequisites, exclusions and numbered
+conditions when the original passage fits the same budget. A bare mention of
+a degree never establishes who may enrol. The scanner takes an unambiguous
+literal admission clause or leaves the field available for scoped follow-up.
+Award caps, geographic limits, institution membership and separate applications
+can make support conditional. The page cache uses signal revision 5.
+
+For unfamiliar titles, the retrieval stage can recognize a dated course
+by teaching activity, participants, a schedule span and an application or
+financial signal within a 4,800-character window. It repeats the check on
+selected text. The fallback excludes job, conference, admissions and other
+out-of-scope titles. It changes neither the publication rules nor the caps.
+
 The page cache includes the HTML, normalized text, model, query set and
 chunk configuration. A separate content cache stores float32 embeddings
 by model and literal text. Each run checks current eligibility outside
@@ -1076,7 +1091,7 @@ The extraction pipeline now separates source fields from a pure financial projec
 
 `FinancialTerms` separates stated/provisional prices, original-currency fee options and their conditions, offered/conditional support, included/covered accommodation and meals, and travel assistance. It is recomputed from the final candidate so merges and advisory edits cannot leave a stale qualification decision. Public API records include this clean projection; scanner evidence remains private. A conditional award alone does not qualify a record as funded or earn funding ranking points. The regular fee still determines low-fee or self-funded access. Clearly marked provisional official prices remain visible within the existing self-funded directory limits and enter review; they are not represented as confirmed prices. Original fee currencies and eligibility-dependent tiers appear in both languages.
 
-Topics now have primary/secondary roles and supporting excerpts. Matching uses scoped programme content and word boundaries, excludes related-content containers, and distinguishes a satellite event from satellite research. A governance programme's AI content becomes secondary AI governance. Topic landing pages use primary topics. Snapshot v2 remains backward compatible through optional fields; older records fall back to legacy topics. DeepSeek topic additions must have resolved official evidence and pass the same context gate; generated summaries cannot supply evidence. The extraction prompt/cache version is `v9-field-evidence`.
+Topics now have primary/secondary roles and supporting excerpts. Matching uses scoped programme content and word boundaries, excludes related-content containers, and distinguishes a satellite event from satellite research. A governance programme's AI content becomes secondary AI governance. Topic landing pages use primary topics. Snapshot v2 remains backward compatible through optional fields; older records fall back to legacy topics. DeepSeek topic additions must have resolved official evidence and pass the same context gate; generated summaries cannot supply evidence. The extraction prompt/cache version is `v10-access-evidence`.
 
 The review queue records provisional fees, unsupported funding claims and conditional support needing clarification, alongside a separate field-completeness measure. Legacy extraction confidence remains a heuristic, not a calibrated correctness probability. The whole-record audit checks conditional-support/funded-status contradictions. Publication safety gates and scanner/display separation remain in force.
 
@@ -1213,11 +1228,20 @@ and shares eight one-hop attempts between search and registry links.
 Within each priority group, selection rotates across queries. Named calls
 and fresh hosts come before repeated hosts, previous cohorts and auxiliary
 pages. Tracking aliases do not consume another slot. Programme-specific
-queries and catalogue anchors stay distinct. Catalogue leads get priority for
-official resolution. Unused slots may search for a named programme in the
-display title of a Google redirect returned by a domain-scoped query. The
+queries and catalogue anchors stay distinct. Up to four of the eight resolution
+slots are reserved for named calls in Google redirect titles from scoped queries.
+Remaining slots serve catalogue leads, then additional named titles. The first
+pass rotates across queries. Generic titles and duplicate names are skipped. The
 scanner never decodes or fetches the wrapper destination. The new search
 results pass the ordinary prefilter and do not trigger another search.
+
+An academic result titled “Summer Research Internship” can enter the fetch
+queue with application evidence. Its shorter name requires project work,
+faculty supervision, a dated call and one explicit shared period on the fetched
+page. A stated number of weeks supplies a duration without inventing start
+or end dates. An event-path result must still have a matching scanner cohort
+to use that exception. Discovery verification and publication gates still apply.
+
 A dated official-resolution query may lead to a university's application
 page with a generic title. The query itself supplies no publication evidence.
 
@@ -1266,9 +1290,14 @@ and early registration dates cannot supply that general cutoff.
 
 The scanner reuses fresh input documents first. Application pairs and
 supplements share at most four of the existing eight one-hop attempts,
-including failed requests. Each eligible overview gets a turn before a
-second supplement is requested for the same record. Fetched evidence never
-seeds more links or counts as an independent search hit.
+including failures and retries. Rechecks get priority when pairing an
+application with its overview. A transient connection failure, timeout
+or HTTP 408/502/503/504 on a recheck's linked page permits one retry
+if a slot remains. A `Retry-After` header suppresses that retry. Each
+attempt repeats the public-address and exact-path checks. The scanner
+cannot fill gaps from a previous scan. Each eligible overview gets a
+turn before a second supplement is requested for the same record.
+Fetched evidence never seeds more links or counts as an independent search hit.
 
 Every supplement stores its literal excerpt and field URL. The original
 search URL and application route stay separate. The final audit reserves
@@ -1280,6 +1309,8 @@ evidence-backed audit still govern publication. Bilingual edition pages
 and archives link each supported field to its own evidence.
 
 Private reports record URLs, roles, fields and outcomes in `edition_links`.
+When a request fails, `attempt_errors` keeps its exception type or HTTP
+status even if a retry succeeds. Exception messages stay out of this report.
 The manifest counts network attempts in `edition_link_attempts`, distinct
 completed search records in `editions_completed` and fields filled by the
 five additional child roles in `supplement_fields_added`.

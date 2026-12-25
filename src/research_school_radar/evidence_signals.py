@@ -17,15 +17,18 @@ SIGNAL_PATTERNS = {
     ),
     "fee": _pattern(
         r"\b(?:fees?|tuition|costs?|rates?|prices?|charge|no fee|waived|frais|gebühren|teilnahmegebühr|"
+        r"(?:pay (?:a |the )?|nominal |participant |financial )contribution|"
         r"teilnahmekosten|cuota|matrícula|taxa de inscrição|quota di iscrizione|deelnamekosten|стоимость|"
         r"(?:registration|participation|course|school|programme) (?:is )?(?:not )?free|free registration)\b|"
         r"报名费|注册费|学费|课程费|参加費|受講料|学費|등록비|참가비|免费注册"
     ),
     "funding": _pattern(
         r"\b(?:scholarships?|bursar(?:y|ies)|grants?|funding|fellowships?|financial (?:support|aid|assistance)|waivers?|"
-        r"stipends?|funded|travel support|reimburs\w*|bourses?|stipendi(?:um|en)|becas?|bolsas?|borse di studio|"
+        r"stipends?|funded|travel support|will pay for|reimburs\w*|bourses?|stipendi(?:um|en)|becas?|bolsas?|borse di studio|"
         r"beurzen|стипенди\w*|(?:pay for|cover) (?:their |your )?own travel)\b|"
-        r"(?:accommodation|travel|meals)\b[^.;!?]{0,52}\b(?:not included|covered)\b|"
+        r"\b(?:accommodation|travel|lodging|meals)\b[^.;!?]{0,100}\b(?:not included|covered|provided|"
+        r"own (?:\([^)]+\) )?expense|self[- ]funded)\b|"
+        r"\b(?:employer|home institute|home university)\b[^.;!?]{0,48}\bcovers? (?:their |your )?(?:registration|travel)\b|"
         r"资助|奖学金|补助|报销|奨学金|旅費支援|장학금"
     ),
     "date": _pattern(
@@ -38,8 +41,9 @@ SIGNAL_PATTERNS = {
     ),
     "eligibility": _pattern(
         r"\b(?:eligible|eligibility|applicants?|participants?|ph\.?d|doctoral|master|msc|postdocs?|"
-        r"open to (?:both |all )?(?:\w+ ){0,2}(?:scientists|researchers|students|scholars)|"
-        r"early[- ]career|students|researchers|éligibilité|doctorants?|voraussetzungen|doktorand\w*|"
+        r"open to (?:anyone|anybody|everybody|everyone|(?:both |all )?(?:\w+ ){0,2}(?:scientists|researchers|students|scholars))|"
+        r"early[- ]career|students|researchers|target audience|designed (?:primarily )?for|"
+        r"éligibilité|doctorants?|voraussetzungen|doktorand\w*|"
         r"requisitos|doctorandos?|dottorandi)\b|资格|博士|硕士|研究生|本科生|応募資格|지원 자격"
     ),
     "application": _pattern(
@@ -58,7 +62,8 @@ _MONTH = (
     r"января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря"
 )
 _CALENDAR = _pattern(
-    rf"\b(?:\d{{1,2}}(?:st|nd|rd|th|\.)?\s+(?:de )?(?:{_MONTH})\b|(?:{_MONTH})\.?\s+\d{{1,2}}\b)|"
+    rf"\b(?:\d{{1,2}}(?:\s?(?:st|nd|rd|th)|\.)?\s+(?:de )?(?:{_MONTH})\b|"
+    rf"(?:{_MONTH})\.?\s+\d{{1,2}}(?:st|nd|rd|th)?\b)|"
     r"(?<!\d)(?:20\d\d[-./]\d{1,2}[-./]\d{1,2}|\d{1,2}[-./]\d{1,2}[-./]20\d\d)(?!\d)|"
     r"\d{1,2}\s*(?:月|월)\s*\d{1,2}\s*(?:日|일)"
 )
@@ -68,21 +73,24 @@ _SPAN = _pattern(
     r"[\d日일]\s*[至到～〜–—]\s*\d|(?<![\d-])\d{1,2}\s*-\s*\d{1,2}(?![\d-])|"
     r"\d\s+-\s+(?:\d|[a-z]{3})"
 )
-_DURATION = _pattern(r"(?:^|duration\s*:?\s+)\d{1,2}\s+(?:days?|weeks?)\b")
+_DURATION = _pattern(r"(?:^|duration\s*:?\s+|(?:program(?:me)?|internship) (?:runs|lasts) (?:for )?)\d{1,2}\s+(?:days?|weeks?)\b")
 _PRICE = _pattern(
     r"(?:[€$£¥￥₩₹]|\b(?:eur|usd|gbp|chf|jpy|cad|aud|sek|nok|cny|thb|inr))\s*\d|"
     r"\d\s*(?:[€$£¥￥₩₹元円원]|(?:eur|usd|gbp|chf|jpy|cad|aud|sek|nok|cny|thb|inr|euros?)\b)|"
     r"\b(?:free|no (?:registration |tuition |course )?fees?|waived|gratuit\w*|kostenlos|gratis)\b|免费|無料|무료"
 )
 _AID = _pattern(
-    r"\b(?:no|not|cannot|available|offered|provided|apply for|receive|limited|competitive|eligible|"
-    r"covered|cover|covers|awarded|funded|granted|reimburs\w*|support for|disponibles?|proposées?|"
+    r"\b(?:no|not|cannot|available|offered|provided|apply for|limited|competitive|eligible|"
+    r"receive(?!\b[^.;!?]{0,48}\b(?:updates?|newsletters?|e?news|alerts?)\b)|"
+    r"covered|cover|covers|awarded|funded|granted|reimburs\w*|support for|will pay for|own expense|self[- ]funded|disponibles?|proposées?|"
     r"verfügbar|angeboten|disponíveis|disponibili)\b|提供|不含|可申请|不提供|发放|支給|지원"
 )
 _AUDIENCE = _pattern(
-    r"\b(?:(?:ph\.?d|doctoral|masters?|msc|undergraduate|graduate|early[- ]career) "
+    r"\b(?:(?:ph\.?d\.?|doctoral|master(?:['’]s|s)?|msc|undergraduate|(?:post)?graduate|early[- ]career) "
     r"(?:students?|candidates?|researchers?|scholars?|only|level)|postdocs?|"
-    r"doctorants?|doktorand\w*|doctorandos?|dottorandi|eligible to apply|open to|applicants? must)\b|"
+    r"doctorants?|doktorand\w*|doctorandos?|dottorandi|eligible to apply|open to|applicants? must|"
+    r"target audience|(?:participants|students) (?:must|should) have|"
+    r"(?:aimed at|designed (?:primarily )?for|meant for) (?:postgraduates?|students?|researchers?|[\w-]+ (?:staff|practitioners)))\b|"
     r"博士|硕士|研究生|本科生|仅限|対象者|応募資格|지원 자격"
 )
 _ATTENDANCE = _pattern(
@@ -95,6 +103,13 @@ _ROUTE = _pattern(
     r"submit (?:an? |your )?application|postuler en ligne|jetzt bewerben|inscríbete)\b|"
     r"立即申请|在线申请|申请入口|报名入口|报名已截止|オンライン応募"
 )
+
+
+def has_schedule_span(text: str) -> bool:
+    """Keep the calendar and range cues close together for unnamed courses."""
+    if _DURATION.search(text):
+        return True
+    return any(_SPAN.search(text[max(0, m.start() - 40):m.end() + 40]) for m in _CALENDAR.finditer(text))
 
 
 def _schedule(text: str, labels: set[str]) -> bool:

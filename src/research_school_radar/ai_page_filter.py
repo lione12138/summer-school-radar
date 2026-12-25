@@ -8,7 +8,8 @@ from urllib.parse import urlsplit
 
 from .evidence_signals import strong_signals
 from .models import Candidate, Page
-from .retrieval_language import has_programme_signal
+from .retrieval_language import dated_training_call, has_programme_signal
+from .programme_scope import academic_call
 from .run_date import current_date
 from .semantic import SemanticChunk
 from .utils import clean_space
@@ -132,14 +133,19 @@ def llm_page_rejection_reason(
     text = clean_space(" ".join(chunk.text for chunk in chunks))
     combined = f"{title} {text}"
     article = _ARTICLE_RE.search(path)
-    if _listing(path, title) or (article and not has_programme_signal(title)):
+    # The programme period and the supervision requirement can occur in
+    # different blocks. Require the same page's scanner-validated cohort.
+    cohort = academic_call(title, page_url) and any(
+        c.type == "summer_research_programme" and c.source_url == page_url for c in candidates
+    )
+    if _listing(path, title) or (article and not (cohort or has_programme_signal(title))):
         return "listing_or_generic_page"
     years = [int(value) for value in _YEAR_RE.findall(combined)]
     if years and max(years) < today.year:
         return "past_explicit_year"
     if candidates and all(_candidate_is_past(candidate, today) for candidate in candidates):
         return "past_candidate"
-    if not has_programme_signal(combined):
+    if not cohort and not has_programme_signal(combined) and not dated_training_call(title, text):
         return "weak_programme_signal"
     if _VIRTUAL_TITLE_RE.search(title) and not re.search(r"\b(?:hybrid|in[- ]person|on[- ]site)\b", combined, re.I):
         return "virtual_programme"

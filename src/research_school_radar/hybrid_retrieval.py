@@ -19,6 +19,10 @@ _SUPPORT_TERMS = re.compile(
     r"no (?:funding|grants?|scholarships?|financial)|not (?:covered|available)|"
     r"cover(?:s|ing)? (?:the )?(?:cost|travel|accommodation)|up to [€£$]\s*\d)", re.I,
 )
+_AUDIENCE_TERMS = re.compile(
+    r"\b(?:open to|designed for|aimed at|intended for|who (?:can|may) apply|eligible to apply|"
+    r"must (?:be enrolled|be registered|hold)|eligibility (?:criteria|requirements))\b", re.I,
+)
 
 
 def _terms(text: str) -> Counter[str]:
@@ -78,6 +82,7 @@ def select_blocks(texts: list[str], queries: dict[str, str], similarities: dict[
     # in navigation cannot borrow a price or a negation four paragraphs later.
     signals = []
     support_terms = set()
+    audience_terms = set()
     for index, text in enumerate(texts):
         fields = set()
         for sentence in split_into_sentences_or_windows(text):
@@ -85,6 +90,8 @@ def select_blocks(texts: list[str], queries: dict[str, str], similarities: dict[
             fields.update(local)
             if "funding" in local and _SUPPORT_TERMS.search(sentence):
                 support_terms.add(index)
+            if "eligibility" in local and "funding" not in local and _AUDIENCE_TERMS.search(sentence):
+                audience_terms.add(index)
         signals.append(fields)
     focus = [strong_signals(text[:220]) & fields for text, fields in zip(texts, signals)]
     covered: set[str] = set()
@@ -102,6 +109,14 @@ def select_blocks(texts: list[str], queries: dict[str, str], similarities: dict[
         # Distinguish an entitlement, cap or limitation from application
         # logistics. These are ranking hints, never an award classification.
         terms = 0.16 if "funding" in new and i in support_terms else 0
+        # A participant description and a scholarship restriction can both
+        # mention PhD students. Reserve a chance for the actual audience.
+        if i in audience_terms and audience_terms.isdisjoint(j for j, _ in selected):
+            terms += 0.10
+        # Prefer a compact header containing both dates over an unrelated
+        # discussion of methodology when the other fields are already covered.
+        if {"deadline", "date"} <= focus[i] and not any({"deadline", "date"} <= focus[j] for j, _ in selected):
+            terms += 0.10
         return (relevance + average + 0.05 * gain + 0.035 * focused + terms - 0.18 * overlap, scores[i], -i)
 
     while remaining and len(selected) < limit:

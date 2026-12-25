@@ -19,13 +19,15 @@ from .fee_extraction import _extract_fee, _fee_to_eur
 from .financial_evidence import SELF_PAID_TRAVEL
 from .location_extraction import HELD_IN, _extract_location, _html_label_value as _html_label_value
 from .models import Candidate, Page, Source
+from .eligibility import programme_audience
+from .programme_scope import academic_call, cohort_period, is_summer_research, research_cohort_evidence, supervised_cohort
 from .parse import (
     OPPORTUNITY_TERMS, doctoral_training_title, has_programme_signal, has_provider_course_signal,
     is_excluded_programme, is_virtual_provider_course, is_workshop_title,
 )
 from .session_extraction import extract_programme_sessions
 from .topic_taxonomy import classify_topics, topic_match
-from .utils import clean_space, evidence_window, first_match, sanitize_location
+from .utils import clean_space, evidence_window, sanitize_location
 
 
 FUNDING_PATTERNS = {
@@ -238,8 +240,12 @@ def extract_candidate(page: Page, profile: dict, *, as_of: date | None = None,
     if teaching_title := doctoral_training_title(page):
         overrides.setdefault("title", teaching_title)
         overrides.setdefault("programme_confirmed", True)
+    academic = academic_call(page.title, page.url)
+    if academic and not supervised_cohort(page.text):
+        return None
     if (
         not _has_opportunity_signal(page.text)
+        and not academic
         and not has_provider_course_signal(page)
         and not overrides.get("programme_confirmed")
     ):
@@ -316,12 +322,11 @@ def extract_candidate(page: Page, profile: dict, *, as_of: date | None = None,
     preferred_topics = profile.get("preferred_topics", [])
     topic_text = overrides.get("topic_text") or _topic_source_text(page, title_hint=str(overrides.get("jsonld_name", "")))
     topics = [topic for topic in preferred_topics if _topic_in_text(topic, topic_text)]
-    from .programme_scope import is_summer_research, research_cohort_evidence
     title_hint = page.title + " " + text
     cohort_signals = title_hint + (" Application" if page.source.evidence_urls.get("application") else "")
-    if is_summer_research(title_hint) and not research_cohort_evidence(cohort_signals):
+    if not academic and is_summer_research(title_hint) and not research_cohort_evidence(cohort_signals):
         return None
-    programme_type = "summer_research_programme" if is_summer_research(title_hint) else _programme_type(text)
+    programme_type = "summer_research_programme" if academic or is_summer_research(title_hint) else _programme_type(text)
     if "funding_type" in overrides:
         funding_types = overrides["funding_type"]
     else:
@@ -366,13 +371,7 @@ def extract_candidate(page: Page, profile: dict, *, as_of: date | None = None,
         return None
     classification = classify_topics(title, topic_text, preferred_topics)
     topics = classification.primary + classification.secondary
-    eligibility = first_match(
-        text,
-        [
-            r"(?:eligibility|eligible participants|who should apply)[:\s-]+([^.;\n]{20,220})",
-            r"((?:PhD|doctoral|MSc|master|postdoc|early-career)[^.;\n]{0,160})",
-        ],
-    )
+    eligibility = str(overrides.get("eligibility") or programme_audience(text))
     if "fee" in overrides:
         fee = str(overrides.get("fee", ""))
         fee_eur = overrides.get("fee_eur", _fee_to_eur(fee, profile))
@@ -402,6 +401,9 @@ def extract_candidate(page: Page, profile: dict, *, as_of: date | None = None,
     )
 
     duration_days = overrides.get("duration_days", duration_days)
+    if academic and not (duration_days or sessions or start or end or duration_evidence or overrides.get("flexible_research_dates")):
+        if period := cohort_period(text):
+            duration_days, duration_evidence = period
 
     # Transparent confidence: the fraction of the four high-risk fields that were
     # resolved. This is field completeness, not a calibrated probability that
@@ -452,8 +454,8 @@ def extract_candidate(page: Page, profile: dict, *, as_of: date | None = None,
         primary_topics=classification.primary,
         secondary_topics=classification.secondary,
         topic_evidence=classification.evidence,
-        eligibility=str(overrides.get("eligibility") or eligibility),
-        target_level=_target_level(text),
+        eligibility=eligibility,
+        target_level=_target_level(eligibility),
         fee=fee,
         fee_eur=fee_eur,
         application_link=str(overrides.get("application_link") or page.url),
@@ -557,6 +559,15 @@ def _funding_offer_evidence(text: str) -> str:
     )
     if limited:
         return clean_space(limited[0])
+    # A section heading such as "Duration and Scholarship" may precede
+    # the actual amount and its conditions by a full sentence.
+    award = re.search(
+        r"\b(?:(?:all|selected|admitted|accepted) )?(?:students|participants|interns|fellows) "
+        r"(?:will )?receive (?:an? )?(?:\w+ ){0,3}(?:scholarship|stipend|grant|allowance) "
+        r"(?:of |worth )?(?:[€$£₹¥]|[A-Z]{3} )\d", text, re.I,
+    )
+    if award:
+        return _sentence_window(text, award.start(), award.end())
     salary = re.search(FUNDING_PATTERNS["salary"], text, re.I)
     if salary and not NEGATION_BEFORE.search(text[max(0, salary.start() - 40):salary.start()]):
         preceding = text[max(0, salary.start() - 160):salary.start()]
@@ -606,7 +617,7 @@ def _extract_title(page: Page) -> str:
     raw_candidates: list[str] = []
     # Discovery titles come from the fetched main content. Global navigation
     # and cookie dialogs may otherwise precede the actual programme heading.
-    if page.source.layer == "discovery" and has_programme_signal(page.title):
+    if page.source.layer == "discovery" and (has_programme_signal(page.title) or academic_call(page.title, page.url)):
         raw_candidates.append(page.title)
     if page.html:
         from bs4 import BeautifulSoup
@@ -779,8 +790,8 @@ def _topic_in_text(topic: str, text: str) -> bool:
 def _target_level(text: str) -> str:
     levels = []
     for label, pattern in [
-        ("MSc", r"\bMSc\b|master"),
-        ("PhD", r"\bPhD\b|doctoral"),
+        ("MSc", r"\bM\.?\s?Sc\b|\bmaster\b|\bmasters\b"),
+        ("PhD", r"\bPh\.?D\b|\bdoctoral\b"),
         ("postdoc", r"postdoc"),
         ("early-career researcher", r"early[- ]career"),
     ]:

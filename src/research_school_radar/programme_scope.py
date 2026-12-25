@@ -1,5 +1,42 @@
 """Shared seasonal research vocabulary; generic jobs and semesters stay excluded."""
 import re
+from urllib.parse import urlsplit
+
+
+ACADEMIC_HOST_RE = re.compile(r"(?:\.edu|\.gov|\.ac\.[a-z]{2}|\.edu\.[a-z]{2}|\.int)$")
+ACADEMIC_CALL_RE = re.compile(r"\b(?:summer research internships?|fellowships? for summer research)\b", re.I)
+_PERIOD = re.compile(
+    r"\b(?:program(?:me)?|internship) (?:runs |lasts )(?:for )?([1-9]|1[0-6])[- ]weeks?\b"
+    r"(?!\s*(?:or|to|[-–—])\s*\d)", re.I,
+)
+
+
+def academic_call(title: str, url: str) -> bool:
+    return bool(ACADEMIC_HOST_RE.search(urlsplit(url).hostname or "") and ACADEMIC_CALL_RE.search(title)
+                and not is_summer_research(title)
+                and not re.search(r"\b(?:company|industry|corporate|job|high[- ]school|secondary[- ]school)\b", title, re.I))
+
+
+def cohort_period(text: str) -> tuple[int, str] | None:
+    matches = list(_PERIOD.finditer(text))
+    if len({m[1] for m in matches}) == 1:
+        return int(matches[0][1]) * 7, matches[0][0]
+    return None
+
+
+def supervised_cohort(text: str) -> bool:
+    """Short internship titles need an explicit academic project and a shared period."""
+    return bool(ACADEMIC_CALL_RE.search(text) and not excluded_semester(text)
+                and not re.search(r"\b(?:company|corporate|industry|high[- ]school|secondary[- ]school) "
+                                  r"(?:summer |research )*(?:internships?|students?|jobs?)\b", text, re.I)
+                and not re.search(r"\b(?:choose|select|arrange) (?:their |your )?(?:own )?(?:start )?dates?\b|"
+                                  r"\bflexible (?:start |internship )?dates?\b", text, re.I)
+                and re.search(r"\bresearch (?:projects?|groups?|teams?)\b", text, re.I)
+                and re.search(r"\b(?:faculty (?:supervision|advis[oe]rs?|mentors?)|"
+                              r"supervised by (?:a |the )?professor)\b", text, re.I)
+                and re.search(r"\b(?:application deadline|apply by|deadline for applications)\b", text, re.I)
+                and re.search(r"\b20\d\d\b", text)
+                and cohort_period(text))
 
 # Keep acronym matching bounded. A substring such as "reu" would also match
 # "reuse" and "reunion" in both search results and university menus.

@@ -18,7 +18,7 @@ def _extract_location(html: str, text: str, fallback_region: str) -> str:
         location = first_match(
             text,
             [
-                r"(?:location|venue|place)\s*:\s*([^.;\n]{2,100})",
+                r"\b(?:location|venue|place)\s*:\s*([^.;\n]{2,100})",
                 r"hosted in\s+([^.;\n]{2,80})",
                 rf"(?:will\s+)?{HELD_IN}(.{{2,80}}?)"
                 rf"(?=,?\s+(?:from\b|between\s+{_MONTH_DAY}\s+and\s+{_MONTH_DAY}\b)|[.;])",

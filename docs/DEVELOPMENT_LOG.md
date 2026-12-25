@@ -975,3 +975,53 @@ Scoring six candidates against the broad query and retaining three lost
 evidence on both splits, so the production path keeps field-aware selection.
 The replay spent no search or DeepSeek calls. It cannot measure additional
 public listings or changes to live publication precision.
+
+## 2026-12-25 · Programme access, search leads and rechecks
+
+The scheduled scan found no new published search records. In the December 24
+and 25 captures, 54 of 91 regional results were opaque wrappers. The two
+replayed plans replace generic mobility and date queries with four named calls
+while retaining the eight-query ceiling. Four live Serper queries returned 20
+results. The revised prefilter retained two, including an academic research
+internship. A lead-only directory was excluded. One university returned an
+HTTP error. The other supplied a duration, deadline, participation conditions
+and a conditional scholarship. No exact start or end day was inferred. This
+experiment did not run the final audit or update publication snapshots.
+
+The missing EERA overview was recorded as a fetch failure. The original
+exception type is unknown. In a local fault-injection replay, a single
+timeout followed by success restored the dates and attendance evidence.
+Persistent errors remain closed. No withdrawn record was restored.
+
+### Literal quote recall
+
+The December 25 baseline and revised selector used the same local BGE-M3
+model, three blocks per page and up to 20 excerpts of 450 characters.
+Labels never enter ranking. Scores require the full reference in one
+excerpt from the correct page.
+
+| Sample | Pages | Before | Revised |
+| --- | ---: | ---: | ---: |
+| Development | 17 | 58/58 | 58/58 |
+| Previous field holdout | 12 | 27/41 | 41/41 |
+| Access regression | 8 | 9/17 | 15/17 |
+| Local cached pages, first batch | 11 | 22/38 | 34/38 |
+| Local cached pages, second batch | 8 | 9/21 | 15/21 |
+
+The first access run was unchanged at 9/17. The first cached batch initially
+fell to 20/38 when audience cues displaced schedules. The second batch
+initially stayed at 9/21. All 12 misses came from pages rejected before
+encoding. Aggregate errors informed a structure-based retrieval path.
+The looser version scored 17/21 but admitted generic home and funding pages.
+Requiring a schedule span and rejecting unsuitable titles reduced additional
+ranking inputs from 67 to 43 in a local 691-document cache replay. This
+count is before global caps, date checks and publication. The two remaining
+access-set misses are on a multi-event calendar.
+
+Treat these as diagnostic replays after iteration. The two local batches
+use private cache copies and agent-selected excerpts, and are not packaged.
+Validate future gains on fresh calls. Neither exact quote recall nor a
+successful recheck measures new public opportunities or publication precision.
+Reprojection of the existing snapshot changed three support classifications
+from offered to conditional and corrected two cost components. It added no
+new guaranteed award.

@@ -18,7 +18,7 @@ from .atomic_io import write_text_atomic
 from .utils import clean_space
 
 
-AI_EXTRACTION_SCHEMA_VERSION = "v9-field-evidence"
+AI_EXTRACTION_SCHEMA_VERSION = "v10-access-evidence"
 
 _SCHEMA = {
     "page_type": {"value": "unknown", "evidence_ids": [], "resolved_evidence_texts": []},

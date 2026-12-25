@@ -9,8 +9,8 @@ from urllib.parse import unquote, urlsplit
 
 from .run_date import current_date
 from .evidence import document_key
-from .programme_scope import PROGRAMME_RE as _PROGRAMME_RE
-from .search import SearchResult
+from .programme_scope import ACADEMIC_HOST_RE as _ACADEMIC_HOST_RE, PROGRAMME_RE as _PROGRAMME_RE, academic_call
+from .search import RESOLUTION_BUDGET, SearchResult, official_resolution_queries
 from .urls import safe_external_url
 
 
@@ -29,6 +29,7 @@ _BLOCKED_HOSTS = {
 }
 _AGGREGATOR_HOSTS = {
     "opencallsboard.com",
+    "aspirova.org",
     "usajobs.gov",
     "indeed.com",
     "glassdoor.com",
@@ -76,7 +77,6 @@ _INSTITUTION_RE = re.compile(
     flags=re.IGNORECASE,
 )
 _YEAR_RE = re.compile(r"\b20\d{2}\b")
-_ACADEMIC_HOST_RE = re.compile(r"(?:\.edu|\.gov|\.ac\.[a-z]{2}|\.edu\.[a-z]{2}|\.int)$")
 _SCHOOL_PUPIL_RE = re.compile(
     r"\b(?:(?:high|secondary) school|pre college) (?:program(?:me)?s?|summer school|courses?)\b", re.I,
 )
@@ -128,7 +128,8 @@ def page_priority(hit: SearchResult, today: date) -> tuple[bool, bool, bool, boo
     deferred = bool(auxiliary) or (latest is not None and latest < cohort)
     # Keep first-party programme directories with a relevant title near
     # specific calls, even when a plural form did not match the scope regex.
-    programme = _PROGRAMME_RE.search(title) or re.search(r"\b(?:short courses|(?:winter|summer) schools)\b", title, re.I)
+    programme = (_PROGRAMME_RE.search(title) or academic_call(title, hit.url)
+                 or re.search(r"\b(?:short courses|(?:winter|summer) schools)\b", title, re.I))
     return deferred, not (programme or _resolved_application(hit, today.year)), not programme, latest != cohort
 
 
@@ -152,8 +153,21 @@ def is_search_redirect(url: str) -> bool:
             and unquote(parts.path).casefold().rstrip("/") in {"/goto", "/url", "/search"})
 
 
+_LEAD_FORMAT = re.compile(
+    r"\b(?:summer research internships?|fellowships? for summer research|reu summer program(?:me)?|"
+    r"(?:summer|winter) courses?)\b", re.I,
+)
+_GENERIC_NAME = re.compile(
+    r"\b(?:international|fully|funded|applications?|open|apply|reu|university|students?|registration|fees?|"
+    r"dates?|important|key|deadlines?|details?|overview|calendar|information|other|opportunities|"
+    r"exchange|mobility|contact|faq|program(?:me)?s?|funding|grants?|scholarships?|eligibility|"
+    r"the|for|and|how|from|with|about|january|february|march|april|may|june|july|august|september|"
+    r"october|november|december)\b", re.I,
+)
+
+
 def redirect_title_queries(results: list[SearchResult], *, today: date, remaining: int) -> list[str]:
-    """Spend unused resolution slots on named calls hidden behind result wrappers.
+    """Search named calls hidden behind result wrappers, one per query before seconds.
 
     Only the displayed title and the configured cycle enter a new search. The
     opaque destination is neither decoded nor fetched. Prefer distinct queries.
@@ -161,35 +175,60 @@ def redirect_title_queries(results: list[SearchResult], *, today: date, remainin
     if remaining <= 0:
         return []
     cohort = today.year + (today.month >= 10)
-    choices = {}
+    choices = []
     for hit in results:
         if not hit.query.startswith("site:") or not safe_external_url(hit.url) or not is_search_redirect(hit.url):
             continue
         title = unescape(re.sub(r"<[^>]+>", "", hit.title)).strip()
-        if (not _PROGRAMME_RE.search(title) or _EXCLUDED_TYPE_RE.search(title)
-                or re.search(r"\.\.\.|…|https?://|\bsite:", title, re.I)):
+        if (not (_PROGRAMME_RE.search(title) or _LEAD_FORMAT.search(title)) or _EXCLUDED_TYPE_RE.search(title)
+                or _DEGREE_TITLE_RE.search(title) or re.search(r"\.\.\.|…|https?://|\bsite:", title, re.I)):
             continue
         years = _YEAR_RE.findall(title)
         if years and str(cohort) not in years:
             continue
         # A generic format, date or funding label alone is not a programme name.
-        name = _PROGRAMME_RE.sub(" ", title)
-        name = re.sub(
-            r"\b(?:international|fully|funded|applications?|open|reu|university|students?|registration|fees?"
-            r"|january|february|march|april|may|june|july|august|september|october|november|december)\b",
-            "", name, flags=re.I,
-        )
-        if not re.search(r"[a-z]{3,}", name, re.I):
+        name = _GENERIC_NAME.sub(" ", _LEAD_FORMAT.sub(" ", _PROGRAMME_RE.sub(" ", title)))
+        if not re.search(r"[^\W\d_]{3,}", name):
             continue
         terms = " ".join(re.sub(r"[^\w\s]", " ", _YEAR_RE.sub("", title)).split())
         if not 8 <= len(terms) <= 115:
             continue
         query = f'{terms} {cohort} application official'
         priority = (not years, not _INSTITUTION_RE.search(title))
-        if hit.query not in choices or priority < choices[hit.query][0]:
-            choices[hit.query] = (priority, query)
-    ordered = sorted(choices.values(), key=lambda pair: pair[0])
-    return list(dict.fromkeys(query for _, query in ordered))[:remaining]
+        choices.append((priority, hit.query, query))
+    counts = Counter()
+    seen = set()
+    ordered = []
+    for _, origin, query in sorted(choices, key=lambda row: row[0]):
+        if query.casefold() in seen:
+            continue
+        seen.add(query.casefold())
+        ordered.append((counts[origin], query))
+        counts[origin] += 1
+    ordered.sort(key=lambda pair: pair[0])
+    return [query for _, query in ordered[:remaining]]
+
+
+def _resolution_key(query: str) -> str:
+    name = re.sub(r" (?:application (?:official|-site:\S+)|official university institute application)$", "", query)
+    return " ".join(re.findall(r"\w+", _YEAR_RE.sub("", name).casefold()))
+
+
+def resolution_plan(results: list[SearchResult], leads: list[SearchResult], today: date) -> tuple[list[str], list[str]]:
+    """Share the fixed cap. Prefer the named regional lead to its syndicated copy."""
+    titles = redirect_title_queries(results, today=today, remaining=RESOLUTION_BUDGET)
+    reserved = min(len(titles), RESOLUTION_BUDGET // 2)
+    seen = {_resolution_key(q) for q in titles[:reserved]}
+    syndicated = []
+    for query in official_resolution_queries(leads, limit=len(leads)):
+        key = _resolution_key(query)
+        if key not in seen:
+            syndicated.append(query)
+            seen.add(key)
+        if len(syndicated) >= RESOLUTION_BUDGET - reserved:
+            break
+    titles = titles[:reserved] + [q for q in titles[reserved:] if _resolution_key(q) not in seen]
+    return syndicated, titles[:RESOLUTION_BUDGET - len(syndicated)]
 
 
 def aggregator_discovery_leads(
@@ -277,7 +316,8 @@ def discovery_rejection_reason(result: SearchResult, *, current_year: int) -> st
     if (_EXCLUDED_TYPE_RE.search(combined) or _SCHOOL_PUPIL_RE.search(re.sub(r"[-_/]+", " ", result.title + " " + path))
             or (_DEGREE_TITLE_RE.search(result.title) and not _PROGRAMME_RE.search(result.title))):
         return "excluded_programme_type"
-    if not _PROGRAMME_RE.search(combined) and not _resolved_application(result, current_year):
+    if (not _PROGRAMME_RE.search(combined) and not _resolved_application(result, current_year)
+            and not (academic_call(result.title, url) and re.search(r"\b(?:application|apply|deadline)\b", combined, re.I))):
         return "missing_programme_signal"
     years = [int(value) for value in _YEAR_RE.findall(combined)]
     if years and max(years) < current_year:

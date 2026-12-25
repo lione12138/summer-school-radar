@@ -10,7 +10,7 @@ import re
 from typing import TYPE_CHECKING
 
 from .fee_extraction import _fee_currency, _labelled_prices, _parse_amount
-from .financial_evidence import SELF_PAID_TRAVEL, benefit_facts, benefit_status
+from .financial_evidence import AWARD_RESTRICTION, SELF_PAID_TRAVEL, benefit_facts, benefit_status
 
 if TYPE_CHECKING:
     from .models import Candidate
@@ -41,10 +41,15 @@ class FinancialTerms:
 
 
 _CONDITIONAL = re.compile(
-    r"\b(?:may|might|possible|possibly|limited|competitive|selected participants|"
+    r"\b(?:may|might|possible|possibly|limited|competitive|conditional|selected participants|"
     r"eligible|not guaranteed|subject to|if they meet|depending on financial need|"
     r"demonstrating financial need|needs?[- ]based|will (?:also )?be considered|"
-    r"on merit and need|awarded on merit|apply for (?:a )?(?:grant|scholarship))\b|可能な場合", re.I,
+    r"on merit and need|awarded on merit|apply for (?:a |the )?(?:travel |fee |tuition )?"
+    r"(?:grants?|scholarships?|waivers?|bursar(?:y|ies)))\b|可能な場合", re.I,
+)
+_SEPARATE_AWARD = re.compile(
+    r"(?:^|[.;]\s+)(?:(?:a|the|small|competitive|limited|registration) ){0,3}"
+    r"(?:fee waivers?|tuition waivers?|access fund) (?:is|are|will be) (?:offered|available|provided)\b", re.I,
 )
 _SUPPORT_REFERRAL = re.compile(
     r"\b(?:see|refer to|visit|consult)\b[^.]{0,100}\b(?:support page|funding page|"
@@ -80,6 +85,16 @@ def fee_options(fee: str) -> tuple[FeeOption, ...]:
     return tuple(options)
 
 
+def _broad_restriction(support: str) -> bool:
+    """A condition attached specifically to travel does not limit separate housing."""
+    for clause in re.split(r"(?<=[.!?;])\s+", support):
+        if AWARD_RESTRICTION.search(clause) and not re.search(
+            r"\btravel (?:grants?|funding|support|bursar(?:y|ies))\b", clause, re.I,
+        ):
+            return True
+    return False
+
+
 def financial_terms(candidate: Candidate) -> FinancialTerms:
     # Scope is normalized from evidence by adapters / validated AI. Include both
     # so that dropping 'may' from a scope cannot override the original evidence.
@@ -92,6 +107,8 @@ def financial_terms(candidate: Candidate) -> FinancialTerms:
         status = 'conditional'
     elif _SUPPORT_REFERRAL.search(candidate.funding_evidence):
         status = 'unknown'
+    elif AWARD_RESTRICTION.search(support):
+        status = 'conditional'
     else:
         status = 'offered'
     fee_status = 'stated' if candidate.fee or candidate.fee_eur is not None else 'unknown'
@@ -109,12 +126,21 @@ def financial_terms(candidate: Candidate) -> FinancialTerms:
     # A separately guaranteed housing benefit can coexist with competitive
     # travel support. A limitation applying to the entire award still wins.
     if (accommodation == 'covered' and travel == 'conditional' and candidate.funding_available is True
+            and not _broad_restriction(support)
             and any(fact.benefit == "accommodation"
                     and not _CONDITIONAL.search(fact.evidence) for fact in facts)
             and not re.search(r"\b(?:limited (?:awards|grants|places)|limited number|"
                               r"only (?:selected|eligible)|competitive (?:awards|grants))\b", support, re.I)):
         status = 'offered'
-    if candidate.funding_available is True and facts and all(fact.status in {'not_covered', 'unknown'} for fact in facts):
+    if status == 'conditional':
+        if accommodation == 'covered':
+            accommodation = 'conditional'
+        if meals == 'covered':
+            meals = 'conditional'
+    # A conditional waiver or access fund can coexist with self-paid travel.
+    if (candidate.funding_available is True and facts
+            and all(fact.status in {'not_covered', 'unknown'} for fact in facts)
+            and not (status == 'conditional' and _SEPARATE_AWARD.search(candidate.funding_evidence))):
         status = 'conflicting' if any(fact.status == 'not_covered' for fact in facts) else 'unknown'
     if 'conflicting' in {accommodation, meals, travel}:
         status = 'unknown'

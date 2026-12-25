@@ -197,11 +197,13 @@ def test_redirect_titles_share_resolution_budget_and_only_official_links_are_fet
         cli.run_scan(cfg, tmp_path / "data", tmp_path / "reports", tmp_path / "site",
                      include_discovery=True, generate_site=False, update_readme_latest=False)
     assert list(map(len, calls)) == [2, 8]
-    assert calls[1][-1] == "Climate Summer School 2027 application official"
+    assert calls[1][-2:] == ["Climate Summer School 2027 application official",
+                             "Botany Summer School 2027 application official"]
     assert fetched == [application]
     report = json.loads((tmp_path / "reports/2026-12-24.discovery.json").read_text(encoding="utf-8"))
     assert report["family_metrics"]["redirect_resolution"]["fetched"] == 1
-    assert report["family_metrics"]["resolution"]["queries"] == 7
+    assert report["family_metrics"]["resolution"]["queries"] == 6
+    assert report["family_metrics"]["redirect_resolution"]["queries"] == 2
 
 
 def test_private_discovery_report_distinguishes_misses_from_rejections(monkeypatch, tmp_path):

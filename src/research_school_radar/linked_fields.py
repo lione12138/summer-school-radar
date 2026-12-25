@@ -9,6 +9,7 @@ from bs4 import BeautifulSoup, Tag
 from .date_extraction import _all_deadlines, _date_ranges, _jsonld_events, application_opening
 from .evidence import record_origin
 from .extract import _deadline_status_from_text, _target_level
+from .eligibility import programme_audience
 from .linked_costs import cost_fields
 from .models import Candidate, Page
 from .run_date import current_date
@@ -128,6 +129,10 @@ def _faq(page: Page) -> dict[str, str]:
 
 
 def _eligibility(text: str) -> dict:
+    # A long dedicated page can contain an independent scholarships
+    # section. Keep only a self-contained, unambiguous admission statement.
+    if len(text) > 600 or re.search(r"\b(?:scholarships?|grants?|funding)\b", text, re.I):
+        text = programme_audience(text)
     if (not 20 <= len(text) <= 600 or not _LEVEL.search(text)
             or re.search(r"\b(?:scholarships?|grants?|bursar\w+|funding|waivers?|last (?:year|edition)|"
                          r"previous(?:ly)?|attended|were eligible|to be (?:announced|confirmed))\b", text, re.I)
