@@ -1,7 +1,96 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-24",
+  "generated": "2026-12-25",
   "programmes": [
+    {
+      "id": "programme:9df54597de863fc8",
+      "slug": "8th-summer-school-on-theory-mechanisms-and-hierarchical-mo-56668d21",
+      "title": "8th Summer School on Theory, Mechanisms and Hierarchical Modelling of Climate Dynamics: Global Waves, Local Extremes",
+      "title_zh": "第八届气候动力学理论、机制与分层建模暑期学校：全球波动与局地极端事件",
+      "organizer": "Indico - Conferences and Events",
+      "organizer_zh": "Indico - Conferences and Events",
+      "summary": "8th Summer School on Theory, Mechanisms and Hierarchical Modelling of Climate Dynamics: Global Waves, Local Extremes | (smr 4370) (12-23 July 2027) Scientific Calendar Event GO TO SCIENTIFIC CALENDAR Europe/Rome English Administration Search Search in Conferences: Overview Scient",
+      "summary_zh": "第八届气候动力学理论、机制与分层建模暑期学校：全球波动与局地极端事件 | (smr 4370)（2027年7月12日至23日）科学日历活动 前往科学日历 欧洲/罗马 英语 管理 搜索 在会议中搜索：概览 科学",
+      "topics": [
+        "climate",
+        "climate change",
+        "climate extremes"
+      ],
+      "primary_topics": [
+        "climate"
+      ],
+      "editions": [
+        {
+          "id": "edition:a11b3517431b0473",
+          "title": "8th Summer School on Theory, Mechanisms and Hierarchical Modelling of Climate Dynamics: Global Waves, Local Extremes",
+          "title_zh": "第八届气候动力学理论、机制与分层建模暑期学校：全球波动与局地极端事件",
+          "detail_path": "opportunities/8th-summer-school-on-theory-mechanisms-and-hierarchical-modelling-of-c-dce73604.html",
+          "official_url": "https://indico.ictp.it/event/11444",
+          "location": "Europe",
+          "location_zh": "欧洲",
+          "start_date": "2027-07-12",
+          "end_date": "2027-07-23",
+          "deadline": "2027-03-05",
+          "deadline_status": "open",
+          "duration_days": 12,
+          "mode": "in-person",
+          "financial_summary": "Fee EUR 0",
+          "financial_summary_zh": "费用 EUR 0",
+          "funding_available": null,
+          "fee_eur": 0.0,
+          "topics": [
+            "climate",
+            "climate change",
+            "climate extremes"
+          ],
+          "primary_topics": [
+            "climate"
+          ],
+          "secondary_topics": [
+            "climate change",
+            "climate extremes"
+          ],
+          "summary": "8th Summer School on Theory, Mechanisms and Hierarchical Modelling of Climate Dynamics: Global Waves, Local Extremes | (smr 4370) (12-23 July 2027) Scientific Calendar Event GO TO SCIENTIFIC CALENDAR Europe/Rome English Administration Search Search in Conferences: Overview Scient",
+          "summary_zh": "第八届气候动力学理论、机制与分层建模暑期学校：全球波动与局地极端事件 | (smr 4370)（2027年7月12日至23日）科学日历活动 前往科学日历 欧洲/罗马 英语 管理 搜索 在会议中搜索：概览 科学",
+          "sessions": []
+        }
+      ],
+      "edition_count": 1,
+      "latest_edition": {
+        "id": "edition:a11b3517431b0473",
+        "title": "8th Summer School on Theory, Mechanisms and Hierarchical Modelling of Climate Dynamics: Global Waves, Local Extremes",
+        "title_zh": "第八届气候动力学理论、机制与分层建模暑期学校：全球波动与局地极端事件",
+        "detail_path": "opportunities/8th-summer-school-on-theory-mechanisms-and-hierarchical-modelling-of-c-dce73604.html",
+        "official_url": "https://indico.ictp.it/event/11444",
+        "location": "Europe",
+        "location_zh": "欧洲",
+        "start_date": "2027-07-12",
+        "end_date": "2027-07-23",
+        "deadline": "2027-03-05",
+        "deadline_status": "open",
+        "duration_days": 12,
+        "mode": "in-person",
+        "financial_summary": "Fee EUR 0",
+        "financial_summary_zh": "费用 EUR 0",
+        "funding_available": null,
+        "fee_eur": 0.0,
+        "topics": [
+          "climate",
+          "climate change",
+          "climate extremes"
+        ],
+        "primary_topics": [
+          "climate"
+        ],
+        "secondary_topics": [
+          "climate change",
+          "climate extremes"
+        ],
+        "summary": "8th Summer School on Theory, Mechanisms and Hierarchical Modelling of Climate Dynamics: Global Waves, Local Extremes | (smr 4370) (12-23 July 2027) Scientific Calendar Event GO TO SCIENTIFIC CALENDAR Europe/Rome English Administration Search Search in Conferences: Overview Scient",
+        "summary_zh": "第八届气候动力学理论、机制与分层建模暑期学校：全球波动与局地极端事件 | (smr 4370)（2027年7月12日至23日）科学日历活动 前往科学日历 欧洲/罗马 英语 管理 搜索 在会议中搜索：概览 科学",
+        "sessions": []
+      }
+    },
     {
       "id": "ait-climate-resilient-digital-agriculture",
       "slug": "ait-international-training-on-climate-resilient-digital-ag-55ec208d",
@@ -188,7 +277,7 @@
       "organizer": "Tallinn University",
       "organizer_zh": "Tallinn University",
       "summary": "Organised by Tallinn University within the framework of the EU-funded project ERA Chair in Sustainable Futures (SustainERA), with further support from The Baltic University Programme (BUP) , the SustainERA Summer School 2027 will take place on 7–11 June 2027 in Tallinn, Estonia. We invite PhD students from all disciplines who are affiliated with BUP participating universities and whose research relates to sustainability and the ecosocial transition to apply.",
-      "summary_zh": "SustainERA Summer School 2027由Tallinn University在欧盟资助的ERA Chair in Sustainable Futures（SustainERA）项目框架下组织，并获The Baltic University Programme（BUP）进一步支持，将于2027年6月7日至11日在爱沙尼亚塔林举行。我们邀请所有学科、隶属于BUP参与大学且研究涉及可持续性与生态社会转型的博士生申请。",
+      "summary_zh": "SustainERA Summer School 2027 由 Tallinn University 在欧盟资助项目 ERA Chair in Sustainable Futures（SustainERA）框架下组织，并获 The Baltic University Programme（BUP）进一步支持，将于 2027 年 6 月 7–11 日在爱沙尼亚塔林举行。我们邀请来自所有学科、隶属于 BUP 参与大学且研究涉及可持续性与生态社会转型的博士生申请。",
       "topics": [
         "climate",
         "sustainability"
@@ -222,7 +311,7 @@
           ],
           "secondary_topics": [],
           "summary": "Organised by Tallinn University within the framework of the EU-funded project ERA Chair in Sustainable Futures (SustainERA), with further support from The Baltic University Programme (BUP) , the SustainERA Summer School 2027 will take place on 7–11 June 2027 in Tallinn, Estonia. We invite PhD students from all disciplines who are affiliated with BUP participating universities and whose research relates to sustainability and the ecosocial transition to apply.",
-          "summary_zh": "SustainERA Summer School 2027由Tallinn University在欧盟资助的ERA Chair in Sustainable Futures（SustainERA）项目框架下组织，并获The Baltic University Programme（BUP）进一步支持，将于2027年6月7日至11日在爱沙尼亚塔林举行。我们邀请所有学科、隶属于BUP参与大学且研究涉及可持续性与生态社会转型的博士生申请。",
+          "summary_zh": "SustainERA Summer School 2027 由 Tallinn University 在欧盟资助项目 ERA Chair in Sustainable Futures（SustainERA）框架下组织，并获 The Baltic University Programme（BUP）进一步支持，将于 2027 年 6 月 7–11 日在爱沙尼亚塔林举行。我们邀请来自所有学科、隶属于 BUP 参与大学且研究涉及可持续性与生态社会转型的博士生申请。",
           "sessions": []
         }
       ],
@@ -255,7 +344,7 @@
         ],
         "secondary_topics": [],
         "summary": "Organised by Tallinn University within the framework of the EU-funded project ERA Chair in Sustainable Futures (SustainERA), with further support from The Baltic University Programme (BUP) , the SustainERA Summer School 2027 will take place on 7–11 June 2027 in Tallinn, Estonia. We invite PhD students from all disciplines who are affiliated with BUP participating universities and whose research relates to sustainability and the ecosocial transition to apply.",
-        "summary_zh": "SustainERA Summer School 2027由Tallinn University在欧盟资助的ERA Chair in Sustainable Futures（SustainERA）项目框架下组织，并获The Baltic University Programme（BUP）进一步支持，将于2027年6月7日至11日在爱沙尼亚塔林举行。我们邀请所有学科、隶属于BUP参与大学且研究涉及可持续性与生态社会转型的博士生申请。",
+        "summary_zh": "SustainERA Summer School 2027 由 Tallinn University 在欧盟资助项目 ERA Chair in Sustainable Futures（SustainERA）框架下组织，并获 The Baltic University Programme（BUP）进一步支持，将于 2027 年 6 月 7–11 日在爱沙尼亚塔林举行。我们邀请来自所有学科、隶属于 BUP 参与大学且研究涉及可持续性与生态社会转型的博士生申请。",
         "sessions": []
       },
       "primary_topics": [
@@ -366,7 +455,7 @@
       "organizer": "SLMath",
       "organizer_zh": "SLMath",
       "summary": "The purpose of this summer school will be to introduce students to the world of tensor categories. We will approach this topic in a variety of ways. Beyond simply exploring the formal definitions, many examples will be introduced and studied, and the natural occurrences of tensor categories “in the wild” will be explored. One such example will be the Temperley-Lieb-Jones category, and the corresponding “quantum” knot invariants.",
-      "summary_zh": "本次暑期学校旨在向学生介绍张量范畴领域。我们将通过多种方式探讨这一主题。除了探讨形式定义外，还将介绍并研究许多例子，并探索张量范畴在“实际应用”中的自然出现。其中一个例子是 Temperley-Lieb-Jones 范畴及其对应的“量子”纽结不变量。",
+      "summary_zh": "本次暑期学校旨在向学生介绍张量范畴领域。我们将从多种途径探讨这一主题。除了探讨形式定义外，还将介绍并研究大量实例，并探索张量范畴在“实际应用”中的自然出现。其中一个例子是 Temperley-Lieb-Jones 范畴及其对应的“量子”纽结不变量。",
       "topics": [],
       "editions": [
         {
@@ -391,7 +480,7 @@
           "primary_topics": [],
           "secondary_topics": [],
           "summary": "The purpose of this summer school will be to introduce students to the world of tensor categories. We will approach this topic in a variety of ways. Beyond simply exploring the formal definitions, many examples will be introduced and studied, and the natural occurrences of tensor categories “in the wild” will be explored. One such example will be the Temperley-Lieb-Jones category, and the corresponding “quantum” knot invariants.",
-          "summary_zh": "本次暑期学校旨在向学生介绍张量范畴领域。我们将通过多种方式探讨这一主题。除了探讨形式定义外，还将介绍并研究许多例子，并探索张量范畴在“实际应用”中的自然出现。其中一个例子是 Temperley-Lieb-Jones 范畴及其对应的“量子”纽结不变量。",
+          "summary_zh": "本次暑期学校旨在向学生介绍张量范畴领域。我们将从多种途径探讨这一主题。除了探讨形式定义外，还将介绍并研究大量实例，并探索张量范畴在“实际应用”中的自然出现。其中一个例子是 Temperley-Lieb-Jones 范畴及其对应的“量子”纽结不变量。",
           "sessions": []
         }
       ],
@@ -418,87 +507,10 @@
         "primary_topics": [],
         "secondary_topics": [],
         "summary": "The purpose of this summer school will be to introduce students to the world of tensor categories. We will approach this topic in a variety of ways. Beyond simply exploring the formal definitions, many examples will be introduced and studied, and the natural occurrences of tensor categories “in the wild” will be explored. One such example will be the Temperley-Lieb-Jones category, and the corresponding “quantum” knot invariants.",
-        "summary_zh": "本次暑期学校旨在向学生介绍张量范畴领域。我们将通过多种方式探讨这一主题。除了探讨形式定义外，还将介绍并研究许多例子，并探索张量范畴在“实际应用”中的自然出现。其中一个例子是 Temperley-Lieb-Jones 范畴及其对应的“量子”纽结不变量。",
+        "summary_zh": "本次暑期学校旨在向学生介绍张量范畴领域。我们将从多种途径探讨这一主题。除了探讨形式定义外，还将介绍并研究大量实例，并探索张量范畴在“实际应用”中的自然出现。其中一个例子是 Temperley-Lieb-Jones 范畴及其对应的“量子”纽结不变量。",
         "sessions": []
       },
       "primary_topics": []
-    },
-    {
-      "id": "programme:7798353b2aab8661",
-      "slug": "eera-summer-school-2b14cdc9",
-      "title": "EERA Summer School",
-      "title_zh": "EERA Summer School",
-      "organizer": "Vilnius University (local host)",
-      "organizer_zh": "Vilnius University (local host)",
-      "summary": "\"On Meaning and Impact of Educational Research\" The central theme of this year's Summer School is the meaning and impact of educational research. We invite emerging researchers to reflect on their own research projects and their significance for society, educational practice, and their own professional development. By considering ourselves and our research as situated within broader social, cultural, and other contexts, we will explore how educational research can help us make sense of an increasingly complex and uncertain world.",
-      "summary_zh": "“教育研究的意义与影响” 今年暑期学校的核心主题是教育研究的意义与影响。我们邀请新兴研究者反思自身的研究项目及其对社会、教育实践和个人职业发展的意义。通过将我们自身及我们的研究置于更广泛的社会、文化及其他背景之中，我们将探讨教育研究如何帮助我们理解一个日益复杂且不确定的世界。",
-      "topics": [
-        "education research"
-      ],
-      "editions": [
-        {
-          "id": "edition:05e2b7ec8201a391",
-          "title": "EERA Summer School 2027",
-          "title_zh": "EERA Summer School 2027",
-          "detail_path": "opportunities/eera-summer-school-2027-aaf0a8e8.html",
-          "official_url": "https://eera-ecer.de/seasonschools/eera-summer-school-2027/application-/-cost-/-terms-of-registration",
-          "location": "Vilnius University, Lithuania",
-          "location_zh": "Vilnius University，立陶宛",
-          "start_date": "2027-06-28",
-          "end_date": "2027-07-02",
-          "deadline": "2027-01-15",
-          "deadline_status": "open",
-          "duration_days": 5,
-          "mode": "in-person",
-          "financial_summary": "Participation fee (without accommodation) is EUR 60 for participants who are currently living in Low GDP Countries* / EUR 155 for participants from High GDP countries · Participants pay for travel",
-          "financial_summary_zh": "费用：按官网分组，现居低 GDP 国家的参与者 EUR 60，来自高 GDP 国家的参与者 EUR 155 · 不含住宿 · 差旅自理",
-          "funding_available": false,
-          "fee_eur": 155.0,
-          "topics": [
-            "education research"
-          ],
-          "primary_topics": [
-            "education research"
-          ],
-          "secondary_topics": [],
-          "summary": "\"On Meaning and Impact of Educational Research\" The central theme of this year's Summer School is the meaning and impact of educational research. We invite emerging researchers to reflect on their own research projects and their significance for society, educational practice, and their own professional development. By considering ourselves and our research as situated within broader social, cultural, and other contexts, we will explore how educational research can help us make sense of an increasingly complex and uncertain world.",
-          "summary_zh": "“教育研究的意义与影响” 今年暑期学校的核心主题是教育研究的意义与影响。我们邀请新兴研究者反思自身的研究项目及其对社会、教育实践和个人职业发展的意义。通过将我们自身及我们的研究置于更广泛的社会、文化及其他背景之中，我们将探讨教育研究如何帮助我们理解一个日益复杂且不确定的世界。",
-          "sessions": []
-        }
-      ],
-      "edition_count": 1,
-      "latest_edition": {
-        "id": "edition:05e2b7ec8201a391",
-        "title": "EERA Summer School 2027",
-        "title_zh": "EERA Summer School 2027",
-        "detail_path": "opportunities/eera-summer-school-2027-aaf0a8e8.html",
-        "official_url": "https://eera-ecer.de/seasonschools/eera-summer-school-2027/application-/-cost-/-terms-of-registration",
-        "location": "Vilnius University, Lithuania",
-        "location_zh": "Vilnius University，立陶宛",
-        "start_date": "2027-06-28",
-        "end_date": "2027-07-02",
-        "deadline": "2027-01-15",
-        "deadline_status": "open",
-        "duration_days": 5,
-        "mode": "in-person",
-        "financial_summary": "Participation fee (without accommodation) is EUR 60 for participants who are currently living in Low GDP Countries* / EUR 155 for participants from High GDP countries · Participants pay for travel",
-        "financial_summary_zh": "费用：按官网分组，现居低 GDP 国家的参与者 EUR 60，来自高 GDP 国家的参与者 EUR 155 · 不含住宿 · 差旅自理",
-        "funding_available": false,
-        "fee_eur": 155.0,
-        "topics": [
-          "education research"
-        ],
-        "primary_topics": [
-          "education research"
-        ],
-        "secondary_topics": [],
-        "summary": "\"On Meaning and Impact of Educational Research\" The central theme of this year's Summer School is the meaning and impact of educational research. We invite emerging researchers to reflect on their own research projects and their significance for society, educational practice, and their own professional development. By considering ourselves and our research as situated within broader social, cultural, and other contexts, we will explore how educational research can help us make sense of an increasingly complex and uncertain world.",
-        "summary_zh": "“教育研究的意义与影响” 今年暑期学校的核心主题是教育研究的意义与影响。我们邀请新兴研究者反思自身的研究项目及其对社会、教育实践和个人职业发展的意义。通过将我们自身及我们的研究置于更广泛的社会、文化及其他背景之中，我们将探讨教育研究如何帮助我们理解一个日益复杂且不确定的世界。",
-        "sessions": []
-      },
-      "primary_topics": [
-        "education research"
-      ]
     },
     {
       "id": "programme:59f0e91b39117381",
@@ -603,7 +615,7 @@
       "organizer": "SLMath",
       "organizer_zh": "SLMath",
       "summary": "The study of complex projective surfaces is yet to attain the level of realization and widespread prevalence as that of curves. The classification of surfaces is far from complete, and many basic problems remain open. This is particularly pronounced in geometric topology, where understanding of algebraic curves (i.e., Riemann surfaces) is essential knowledge but, for just one example, applications of surface theory to studying the geometric topology of four-dimensional manifolds are very limited at the present moment. The purpose of this summer school is to close the background gap and connect young researchers with different backgrounds that are, perhaps unbeknownst to themselves, well-poised to fruitfully collaborate on important problems at the interface of geometric topology and surface geometry.",
-      "summary_zh": "复射影曲面的研究尚未达到曲线研究那样的成熟程度和广泛普及程度。曲面的分类远未完成，许多基本问题仍未解决。这在几何拓扑领域尤为明显：对代数曲线（即黎曼曲面）的理解是必备知识，但仅举一例，目前曲面理论在四维流形几何拓扑研究中的应用非常有限。本次暑期学校旨在弥合背景差距，并让不同背景的青年研究人员建立联系——他们或许尚未意识到，自己非常适合在几何拓扑与曲面几何的交叉领域就重要问题开展富有成效的合作。",
+      "summary_zh": "复射影曲面的研究尚未达到曲线研究那样的成熟程度和广泛普及程度。曲面的分类远未完成，许多基本问题仍未解决。这在几何拓扑领域尤为明显：对代数曲线（即黎曼曲面）的理解是必备知识，但仅举一例，目前曲面理论在四维流形几何拓扑研究中的应用非常有限。本次暑期学校旨在弥合背景差距，并让不同背景的青年研究人员建立联系——他们或许尚未意识到，自己正非常适合在几何拓扑与曲面几何的交叉领域就重要问题开展富有成效的合作。",
       "topics": [],
       "editions": [
         {
@@ -628,7 +640,7 @@
           "primary_topics": [],
           "secondary_topics": [],
           "summary": "The study of complex projective surfaces is yet to attain the level of realization and widespread prevalence as that of curves. The classification of surfaces is far from complete, and many basic problems remain open. This is particularly pronounced in geometric topology, where understanding of algebraic curves (i.e., Riemann surfaces) is essential knowledge but, for just one example, applications of surface theory to studying the geometric topology of four-dimensional manifolds are very limited at the present moment. The purpose of this summer school is to close the background gap and connect young researchers with different backgrounds that are, perhaps unbeknownst to themselves, well-poised to fruitfully collaborate on important problems at the interface of geometric topology and surface geometry.",
-          "summary_zh": "复射影曲面的研究尚未达到曲线研究那样的成熟程度和广泛普及程度。曲面的分类远未完成，许多基本问题仍未解决。这在几何拓扑领域尤为明显：对代数曲线（即黎曼曲面）的理解是必备知识，但仅举一例，目前曲面理论在四维流形几何拓扑研究中的应用非常有限。本次暑期学校旨在弥合背景差距，并让不同背景的青年研究人员建立联系——他们或许尚未意识到，自己非常适合在几何拓扑与曲面几何的交叉领域就重要问题开展富有成效的合作。",
+          "summary_zh": "复射影曲面的研究尚未达到曲线研究那样的成熟程度和广泛普及程度。曲面的分类远未完成，许多基本问题仍未解决。这在几何拓扑领域尤为明显：对代数曲线（即黎曼曲面）的理解是必备知识，但仅举一例，目前曲面理论在四维流形几何拓扑研究中的应用非常有限。本次暑期学校旨在弥合背景差距，并让不同背景的青年研究人员建立联系——他们或许尚未意识到，自己正非常适合在几何拓扑与曲面几何的交叉领域就重要问题开展富有成效的合作。",
           "sessions": []
         }
       ],
@@ -655,7 +667,7 @@
         "primary_topics": [],
         "secondary_topics": [],
         "summary": "The study of complex projective surfaces is yet to attain the level of realization and widespread prevalence as that of curves. The classification of surfaces is far from complete, and many basic problems remain open. This is particularly pronounced in geometric topology, where understanding of algebraic curves (i.e., Riemann surfaces) is essential knowledge but, for just one example, applications of surface theory to studying the geometric topology of four-dimensional manifolds are very limited at the present moment. The purpose of this summer school is to close the background gap and connect young researchers with different backgrounds that are, perhaps unbeknownst to themselves, well-poised to fruitfully collaborate on important problems at the interface of geometric topology and surface geometry.",
-        "summary_zh": "复射影曲面的研究尚未达到曲线研究那样的成熟程度和广泛普及程度。曲面的分类远未完成，许多基本问题仍未解决。这在几何拓扑领域尤为明显：对代数曲线（即黎曼曲面）的理解是必备知识，但仅举一例，目前曲面理论在四维流形几何拓扑研究中的应用非常有限。本次暑期学校旨在弥合背景差距，并让不同背景的青年研究人员建立联系——他们或许尚未意识到，自己非常适合在几何拓扑与曲面几何的交叉领域就重要问题开展富有成效的合作。",
+        "summary_zh": "复射影曲面的研究尚未达到曲线研究那样的成熟程度和广泛普及程度。曲面的分类远未完成，许多基本问题仍未解决。这在几何拓扑领域尤为明显：对代数曲线（即黎曼曲面）的理解是必备知识，但仅举一例，目前曲面理论在四维流形几何拓扑研究中的应用非常有限。本次暑期学校旨在弥合背景差距，并让不同背景的青年研究人员建立联系——他们或许尚未意识到，自己正非常适合在几何拓扑与曲面几何的交叉领域就重要问题开展富有成效的合作。",
         "sessions": []
       },
       "primary_topics": []
@@ -852,7 +864,7 @@
       "organizer": "Institute for Artificial Intelligence and Fundamental Interactions (IAIFI)",
       "organizer_zh": "Institute for Artificial Intelligence and Fundamental Interactions (IAIFI)",
       "summary": "The mission of the IAIFI Summer School is to leverage the expertise of IAIFI researchers, affiliates, and partners toward promoting education and workforce development. The Institute for Artificial Intelligence and Fundamental Interactions (IAIFI) is enabling physics discoveries and advancing foundational AI through the development of novel AI approaches that incorporate first principles, best practices, and domain knowledge from fundamental physics. The Summer School will include lectures and events that illustrate interdisciplinary research at the intersection AI and Physics, and encourage global networking. Hands-on code-based tutorials…",
-      "summary_zh": "IAIFI暑期学校的使命是借助IAIFI研究人员、附属机构和合作伙伴的专业知识，推动教育与人才培养。Institute for Artificial Intelligence and Fundamental Interactions (IAIFI)通过开发融合基本原理、最佳实践和基础物理学领域知识的新型AI方法，促进物理学发现并推动基础AI发展。暑期学校将包括讲座和活动，展示AI与物理学交叉领域的跨学科研究，并鼓励全球交流。实践性代码教程……",
+      "summary_zh": "The mission of the IAIFI Summer School is to leverage the expertise of IAIFI researchers, affiliates, and partners toward promoting education and workforce development. The Institute for Artificial Intelligence and Fundamental Interactions (IAIFI) is enabling physics discoveries and advancing foundational AI through the development of novel AI approaches that incorporate first principles, best practices, and domain knowledge from fundamental physics. The Summer School will include lectures and events that illustrate interdisciplinary research at the intersection AI and Physics, and encourage global networking. Hands-on code-based tutorials…",
       "topics": [
         "artificial intelligence",
         "physics"
@@ -886,7 +898,7 @@
           ],
           "secondary_topics": [],
           "summary": "The mission of the IAIFI Summer School is to leverage the expertise of IAIFI researchers, affiliates, and partners toward promoting education and workforce development. The Institute for Artificial Intelligence and Fundamental Interactions (IAIFI) is enabling physics discoveries and advancing foundational AI through the development of novel AI approaches that incorporate first principles, best practices, and domain knowledge from fundamental physics. The Summer School will include lectures and events that illustrate interdisciplinary research at the intersection AI and Physics, and encourage global networking. Hands-on code-based tutorials…",
-          "summary_zh": "IAIFI暑期学校的使命是借助IAIFI研究人员、附属机构和合作伙伴的专业知识，推动教育与人才培养。Institute for Artificial Intelligence and Fundamental Interactions (IAIFI)通过开发融合基本原理、最佳实践和基础物理学领域知识的新型AI方法，促进物理学发现并推动基础AI发展。暑期学校将包括讲座和活动，展示AI与物理学交叉领域的跨学科研究，并鼓励全球交流。实践性代码教程……",
+          "summary_zh": "The mission of the IAIFI Summer School is to leverage the expertise of IAIFI researchers, affiliates, and partners toward promoting education and workforce development. The Institute for Artificial Intelligence and Fundamental Interactions (IAIFI) is enabling physics discoveries and advancing foundational AI through the development of novel AI approaches that incorporate first principles, best practices, and domain knowledge from fundamental physics. The Summer School will include lectures and events that illustrate interdisciplinary research at the intersection AI and Physics, and encourage global networking. Hands-on code-based tutorials…",
           "sessions": [],
           "identity_aliases": [
             "edition:55dc721962d38bf5"
@@ -922,7 +934,7 @@
         ],
         "secondary_topics": [],
         "summary": "The mission of the IAIFI Summer School is to leverage the expertise of IAIFI researchers, affiliates, and partners toward promoting education and workforce development. The Institute for Artificial Intelligence and Fundamental Interactions (IAIFI) is enabling physics discoveries and advancing foundational AI through the development of novel AI approaches that incorporate first principles, best practices, and domain knowledge from fundamental physics. The Summer School will include lectures and events that illustrate interdisciplinary research at the intersection AI and Physics, and encourage global networking. Hands-on code-based tutorials…",
-        "summary_zh": "IAIFI暑期学校的使命是借助IAIFI研究人员、附属机构和合作伙伴的专业知识，推动教育与人才培养。Institute for Artificial Intelligence and Fundamental Interactions (IAIFI)通过开发融合基本原理、最佳实践和基础物理学领域知识的新型AI方法，促进物理学发现并推动基础AI发展。暑期学校将包括讲座和活动，展示AI与物理学交叉领域的跨学科研究，并鼓励全球交流。实践性代码教程……",
+        "summary_zh": "The mission of the IAIFI Summer School is to leverage the expertise of IAIFI researchers, affiliates, and partners toward promoting education and workforce development. The Institute for Artificial Intelligence and Fundamental Interactions (IAIFI) is enabling physics discoveries and advancing foundational AI through the development of novel AI approaches that incorporate first principles, best practices, and domain knowledge from fundamental physics. The Summer School will include lectures and events that illustrate interdisciplinary research at the intersection AI and Physics, and encourage global networking. Hands-on code-based tutorials…",
         "sessions": [],
         "identity_aliases": [
           "edition:55dc721962d38bf5"
@@ -1030,7 +1042,7 @@
       "organizer": "SLMath",
       "organizer_zh": "SLMath",
       "summary": "The course will introduce graduate students to the many modern methods to construct minimal surfaces from a variational or min-max principle as well as applications to problems in geometry and topology. Topics include Almgren-Pitts min max theory, Allen-Cahn construction and PDE methods, the proof of the Willmore conjecture, the resolution of Yau’s conjecture on the infinitude of minimal hypersurfaces in general Riemannnian manifolds and corresponding Weyl law and equidistribution results.",
-      "summary_zh": "本课程将向研究生介绍通过变分或极小极大原理构造极小曲面的多种现代方法，以及在几何与拓扑问题中的应用。主题包括 Almgren-Pitts 极小极大理论、Allen-Cahn 构造与 PDE 方法、Willmore 猜想的证明、一般黎曼流形中极小超曲面无穷多个的 Yau 猜想的解决，以及相应的 Weyl 律和等分布结果。",
+      "summary_zh": "本课程将向研究生介绍通过变分或极小极大原理构造极小曲面的多种现代方法，以及在几何与拓扑问题中的应用。主题包括 Almgren-Pitts 极小极大理论、Allen-Cahn 构造与 PDE 方法、Willmore 猜想的证明、一般黎曼流形中极小超曲面无穷多个这一 Yau 猜想的解决，以及相应的 Weyl 律和等分布结果。",
       "topics": [
         "law"
       ],
@@ -1061,7 +1073,7 @@
           ],
           "secondary_topics": [],
           "summary": "The course will introduce graduate students to the many modern methods to construct minimal surfaces from a variational or min-max principle as well as applications to problems in geometry and topology. Topics include Almgren-Pitts min max theory, Allen-Cahn construction and PDE methods, the proof of the Willmore conjecture, the resolution of Yau’s conjecture on the infinitude of minimal hypersurfaces in general Riemannnian manifolds and corresponding Weyl law and equidistribution results.",
-          "summary_zh": "本课程将向研究生介绍通过变分或极小极大原理构造极小曲面的多种现代方法，以及在几何与拓扑问题中的应用。主题包括 Almgren-Pitts 极小极大理论、Allen-Cahn 构造与 PDE 方法、Willmore 猜想的证明、一般黎曼流形中极小超曲面无穷多个的 Yau 猜想的解决，以及相应的 Weyl 律和等分布结果。",
+          "summary_zh": "本课程将向研究生介绍通过变分或极小极大原理构造极小曲面的多种现代方法，以及在几何与拓扑问题中的应用。主题包括 Almgren-Pitts 极小极大理论、Allen-Cahn 构造与 PDE 方法、Willmore 猜想的证明、一般黎曼流形中极小超曲面无穷多个这一 Yau 猜想的解决，以及相应的 Weyl 律和等分布结果。",
           "sessions": []
         }
       ],
@@ -1092,7 +1104,7 @@
         ],
         "secondary_topics": [],
         "summary": "The course will introduce graduate students to the many modern methods to construct minimal surfaces from a variational or min-max principle as well as applications to problems in geometry and topology. Topics include Almgren-Pitts min max theory, Allen-Cahn construction and PDE methods, the proof of the Willmore conjecture, the resolution of Yau’s conjecture on the infinitude of minimal hypersurfaces in general Riemannnian manifolds and corresponding Weyl law and equidistribution results.",
-        "summary_zh": "本课程将向研究生介绍通过变分或极小极大原理构造极小曲面的多种现代方法，以及在几何与拓扑问题中的应用。主题包括 Almgren-Pitts 极小极大理论、Allen-Cahn 构造与 PDE 方法、Willmore 猜想的证明、一般黎曼流形中极小超曲面无穷多个的 Yau 猜想的解决，以及相应的 Weyl 律和等分布结果。",
+        "summary_zh": "本课程将向研究生介绍通过变分或极小极大原理构造极小曲面的多种现代方法，以及在几何与拓扑问题中的应用。主题包括 Almgren-Pitts 极小极大理论、Allen-Cahn 构造与 PDE 方法、Willmore 猜想的证明、一般黎曼流形中极小超曲面无穷多个这一 Yau 猜想的解决，以及相应的 Weyl 律和等分布结果。",
         "sessions": []
       },
       "primary_topics": [
@@ -1107,7 +1119,7 @@
       "organizer": "SLMath",
       "organizer_zh": "SLMath",
       "summary": "The summer school will provide a comprehensive introduction to the structure and classification of blocks. Participants will explore the algebraic, homological, combinatorial, categorical, geometric, and computational perspectives that shape the area. Beginning with basic concepts such as defect groups, decomposition numbers, and Cartan matrices, the lectures will develop Morita and derived equivalences and higher representation-theoretic methods, before turning to finite reductive groups and geometric constructions arising from Deligne–Lusztig varieties. Hands-on computational sessions will complement this theoretical material, illustrating how character tables, decomposition matrices, and block invariants can be explored using Julia, and in particular its Chevie package for computations involving finite reductive groups.",
-      "summary_zh": "暑期学校将全面介绍块的结构与分类。参与者将探讨塑造该领域的代数、同调、组合、范畴、几何和计算视角。课程从亏群、分解数和Cartan矩阵等基本概念入手，进而讲解Morita等价与导出等价以及更高表示论方法，随后转向有限约化群及由Deligne–Lusztig簇产生的几何构造。实践计算环节将补充理论内容，展示如何利用Julia，特别是其用于有限约化群计算的Chevie包，来探索特征标表、分解矩阵和块不变量。",
+      "summary_zh": "暑期学校将全面介绍块的结构与分类。参与者将探讨塑造该领域的代数、同调、组合、范畴、几何和计算视角。课程从亏群、分解数和Cartan矩阵等基本概念入手，进而发展Morita等价与导出等价以及更高表示论方法，随后转向有限约化群及由Deligne–Lusztig簇产生的几何构造。实践计算环节将补充理论内容，展示如何利用Julia，特别是其用于有限约化群计算的Chevie软件包，来探索特征标表、分解矩阵和块不变量。",
       "topics": [],
       "editions": [
         {
@@ -1132,7 +1144,7 @@
           "primary_topics": [],
           "secondary_topics": [],
           "summary": "The summer school will provide a comprehensive introduction to the structure and classification of blocks. Participants will explore the algebraic, homological, combinatorial, categorical, geometric, and computational perspectives that shape the area. Beginning with basic concepts such as defect groups, decomposition numbers, and Cartan matrices, the lectures will develop Morita and derived equivalences and higher representation-theoretic methods, before turning to finite reductive groups and geometric constructions arising from Deligne–Lusztig varieties. Hands-on computational sessions will complement this theoretical material, illustrating how character tables, decomposition matrices, and block invariants can be explored using Julia, and in particular its Chevie package for computations involving finite reductive groups.",
-          "summary_zh": "暑期学校将全面介绍块的结构与分类。参与者将探讨塑造该领域的代数、同调、组合、范畴、几何和计算视角。课程从亏群、分解数和Cartan矩阵等基本概念入手，进而讲解Morita等价与导出等价以及更高表示论方法，随后转向有限约化群及由Deligne–Lusztig簇产生的几何构造。实践计算环节将补充理论内容，展示如何利用Julia，特别是其用于有限约化群计算的Chevie包，来探索特征标表、分解矩阵和块不变量。",
+          "summary_zh": "暑期学校将全面介绍块的结构与分类。参与者将探讨塑造该领域的代数、同调、组合、范畴、几何和计算视角。课程从亏群、分解数和Cartan矩阵等基本概念入手，进而发展Morita等价与导出等价以及更高表示论方法，随后转向有限约化群及由Deligne–Lusztig簇产生的几何构造。实践计算环节将补充理论内容，展示如何利用Julia，特别是其用于有限约化群计算的Chevie软件包，来探索特征标表、分解矩阵和块不变量。",
           "sessions": []
         }
       ],
@@ -1159,7 +1171,7 @@
         "primary_topics": [],
         "secondary_topics": [],
         "summary": "The summer school will provide a comprehensive introduction to the structure and classification of blocks. Participants will explore the algebraic, homological, combinatorial, categorical, geometric, and computational perspectives that shape the area. Beginning with basic concepts such as defect groups, decomposition numbers, and Cartan matrices, the lectures will develop Morita and derived equivalences and higher representation-theoretic methods, before turning to finite reductive groups and geometric constructions arising from Deligne–Lusztig varieties. Hands-on computational sessions will complement this theoretical material, illustrating how character tables, decomposition matrices, and block invariants can be explored using Julia, and in particular its Chevie package for computations involving finite reductive groups.",
-        "summary_zh": "暑期学校将全面介绍块的结构与分类。参与者将探讨塑造该领域的代数、同调、组合、范畴、几何和计算视角。课程从亏群、分解数和Cartan矩阵等基本概念入手，进而讲解Morita等价与导出等价以及更高表示论方法，随后转向有限约化群及由Deligne–Lusztig簇产生的几何构造。实践计算环节将补充理论内容，展示如何利用Julia，特别是其用于有限约化群计算的Chevie包，来探索特征标表、分解矩阵和块不变量。",
+        "summary_zh": "暑期学校将全面介绍块的结构与分类。参与者将探讨塑造该领域的代数、同调、组合、范畴、几何和计算视角。课程从亏群、分解数和Cartan矩阵等基本概念入手，进而发展Morita等价与导出等价以及更高表示论方法，随后转向有限约化群及由Deligne–Lusztig簇产生的几何构造。实践计算环节将补充理论内容，展示如何利用Julia，特别是其用于有限约化群计算的Chevie软件包，来探索特征标表、分解矩阵和块不变量。",
         "sessions": []
       },
       "primary_topics": []
@@ -1344,7 +1356,7 @@
       "organizer": "SLMath",
       "organizer_zh": "SLMath",
       "summary": "The PIMS–CRM Summer Schools in Probability are a highlight of Canadian probability. Launched by PIMS in 2004, they take the form of two main 4-week courses by top researchers in probability theory and related fields, along with a number of keynote addresses and shorter mini-courses. The school is geared primarily at doctoral students and postdoctoral scholars, who are also given the opportunity to present their own research, should they desire. The schools have played a major role in the development of an exceptionally strong community of young probabilists in Canada, North America and overseas. This will be the 14th time this school has run.",
-      "summary_zh": "PIMS–CRM 概率暑期学校是加拿大概率论领域的亮点活动。该项目由 PIMS 于 2004 年创办，形式为两门为期 4 周的主要课程，由概率论及相关领域的顶尖研究者讲授，并配有多场主题演讲和较短的迷你课程。暑期学校主要面向博士生和博士后学者，如有意愿，他们也有机会展示自己的研究。这些暑期学校对加拿大、北美及海外异常强大的青年概率学者群体的发展发挥了重要作用。这将是该暑期学校第 14 次举办。",
+      "summary_zh": "PIMS–CRM 概率暑期学校是加拿大概率领域的亮点活动。该项目由 PIMS 于 2004 年创办，形式包括由概率论及相关领域顶尖研究人员主讲的两门为期 4 周的主要课程，以及若干主题演讲和较短的迷你课程。暑期学校主要面向博士生和博士后学者，他们如有意愿，也有机会展示自己的研究。这些暑期学校对加拿大、北美及海外异常强大的年轻概率学者群体的发展发挥了重要作用。这将是该暑期学校第 14 次举办。",
       "topics": [
         "probability"
       ],
@@ -1375,7 +1387,7 @@
           ],
           "secondary_topics": [],
           "summary": "The PIMS–CRM Summer Schools in Probability are a highlight of Canadian probability. Launched by PIMS in 2004, they take the form of two main 4-week courses by top researchers in probability theory and related fields, along with a number of keynote addresses and shorter mini-courses. The school is geared primarily at doctoral students and postdoctoral scholars, who are also given the opportunity to present their own research, should they desire. The schools have played a major role in the development of an exceptionally strong community of young probabilists in Canada, North America and overseas. This will be the 14th time this school has run.",
-          "summary_zh": "PIMS–CRM 概率暑期学校是加拿大概率论领域的亮点活动。该项目由 PIMS 于 2004 年创办，形式为两门为期 4 周的主要课程，由概率论及相关领域的顶尖研究者讲授，并配有多场主题演讲和较短的迷你课程。暑期学校主要面向博士生和博士后学者，如有意愿，他们也有机会展示自己的研究。这些暑期学校对加拿大、北美及海外异常强大的青年概率学者群体的发展发挥了重要作用。这将是该暑期学校第 14 次举办。",
+          "summary_zh": "PIMS–CRM 概率暑期学校是加拿大概率领域的亮点活动。该项目由 PIMS 于 2004 年创办，形式包括由概率论及相关领域顶尖研究人员主讲的两门为期 4 周的主要课程，以及若干主题演讲和较短的迷你课程。暑期学校主要面向博士生和博士后学者，他们如有意愿，也有机会展示自己的研究。这些暑期学校对加拿大、北美及海外异常强大的年轻概率学者群体的发展发挥了重要作用。这将是该暑期学校第 14 次举办。",
           "sessions": []
         }
       ],
@@ -1406,7 +1418,7 @@
         ],
         "secondary_topics": [],
         "summary": "The PIMS–CRM Summer Schools in Probability are a highlight of Canadian probability. Launched by PIMS in 2004, they take the form of two main 4-week courses by top researchers in probability theory and related fields, along with a number of keynote addresses and shorter mini-courses. The school is geared primarily at doctoral students and postdoctoral scholars, who are also given the opportunity to present their own research, should they desire. The schools have played a major role in the development of an exceptionally strong community of young probabilists in Canada, North America and overseas. This will be the 14th time this school has run.",
-        "summary_zh": "PIMS–CRM 概率暑期学校是加拿大概率论领域的亮点活动。该项目由 PIMS 于 2004 年创办，形式为两门为期 4 周的主要课程，由概率论及相关领域的顶尖研究者讲授，并配有多场主题演讲和较短的迷你课程。暑期学校主要面向博士生和博士后学者，如有意愿，他们也有机会展示自己的研究。这些暑期学校对加拿大、北美及海外异常强大的青年概率学者群体的发展发挥了重要作用。这将是该暑期学校第 14 次举办。",
+        "summary_zh": "PIMS–CRM 概率暑期学校是加拿大概率领域的亮点活动。该项目由 PIMS 于 2004 年创办，形式包括由概率论及相关领域顶尖研究人员主讲的两门为期 4 周的主要课程，以及若干主题演讲和较短的迷你课程。暑期学校主要面向博士生和博士后学者，他们如有意愿，也有机会展示自己的研究。这些暑期学校对加拿大、北美及海外异常强大的年轻概率学者群体的发展发挥了重要作用。这将是该暑期学校第 14 次举办。",
         "sessions": []
       },
       "primary_topics": [
@@ -1516,7 +1528,7 @@
       "organizer": "SLMath",
       "organizer_zh": "SLMath",
       "summary": "The school will introduce students to the fundamental problem of resolution of singularities of varieties and schemes. This is a subject that is relevant for all areas of algebraic geometry and commutative algebra. Students will learn algorithms to resolve singularities, and learn how to apply them in specific situations and understand how these techniques can be used in their research.",
-      "summary_zh": "本学校将向学生介绍簇与概形的奇点消解这一基本问题。该主题与代数几何和交换代数的各个领域都相关。学生将学习消解奇点的算法，了解如何在具体情形中应用这些算法，并理解这些技术如何用于自己的研究。",
+      "summary_zh": "本研讨班将向学生介绍簇与概形的奇点消解这一基本问题。该主题与代数几何和交换代数的各个领域都相关。学生将学习消解奇点的算法，了解如何在具体情形中应用这些算法，并理解这些技术如何用于自己的研究。",
       "topics": [],
       "editions": [
         {
@@ -1541,7 +1553,7 @@
           "primary_topics": [],
           "secondary_topics": [],
           "summary": "The school will introduce students to the fundamental problem of resolution of singularities of varieties and schemes. This is a subject that is relevant for all areas of algebraic geometry and commutative algebra. Students will learn algorithms to resolve singularities, and learn how to apply them in specific situations and understand how these techniques can be used in their research.",
-          "summary_zh": "本学校将向学生介绍簇与概形的奇点消解这一基本问题。该主题与代数几何和交换代数的各个领域都相关。学生将学习消解奇点的算法，了解如何在具体情形中应用这些算法，并理解这些技术如何用于自己的研究。",
+          "summary_zh": "本研讨班将向学生介绍簇与概形的奇点消解这一基本问题。该主题与代数几何和交换代数的各个领域都相关。学生将学习消解奇点的算法，了解如何在具体情形中应用这些算法，并理解这些技术如何用于自己的研究。",
           "sessions": []
         }
       ],
@@ -1568,7 +1580,7 @@
         "primary_topics": [],
         "secondary_topics": [],
         "summary": "The school will introduce students to the fundamental problem of resolution of singularities of varieties and schemes. This is a subject that is relevant for all areas of algebraic geometry and commutative algebra. Students will learn algorithms to resolve singularities, and learn how to apply them in specific situations and understand how these techniques can be used in their research.",
-        "summary_zh": "本学校将向学生介绍簇与概形的奇点消解这一基本问题。该主题与代数几何和交换代数的各个领域都相关。学生将学习消解奇点的算法，了解如何在具体情形中应用这些算法，并理解这些技术如何用于自己的研究。",
+        "summary_zh": "本研讨班将向学生介绍簇与概形的奇点消解这一基本问题。该主题与代数几何和交换代数的各个领域都相关。学生将学习消解奇点的算法，了解如何在具体情形中应用这些算法，并理解这些技术如何用于自己的研究。",
         "sessions": []
       },
       "primary_topics": []
@@ -1581,7 +1593,7 @@
       "organizer": "SLMath",
       "organizer_zh": "SLMath",
       "summary": "Participants will learn the basic theory of Ricci flow and Ricci solitons—they will learn the fundamental equations and inequalities, how to do basic tensor calculations, how to control the potential function, how to obtain global curvature bounds, how to do bootstrap arguments, how to control the geometry at infinity, how to construct new Ricci solitons, the current cutting edge existence theory for Ricci solitons, including the existence and classification of flying wing solitons. Many arguments involve the maximum principle, integration by parts, and/or bootstrap arguments. In short, the student will learn the art of the a priori estimate. This is one of the main methods for understanding the geometry of Ricci solitons.",
-      "summary_zh": "参与者将学习Ricci流与Ricci孤子的基本理论，包括基本方程与不等式、如何进行基本张量计算、如何控制势函数、如何获得全局曲率界、如何进行自举论证、如何控制无穷远处的几何、如何构造新的Ricci孤子，以及当前Ricci孤子存在性理论的前沿，包括飞翼孤子的存在性与分类。许多论证涉及最大值原理、分部积分和/或自举论证。简言之，学生将学习先验估计的艺术。这是理解Ricci孤子几何的主要方法之一。",
+      "summary_zh": "参与者将学习Ricci流与Ricci孤子的基本理论，包括基本方程与不等式、如何进行基本张量计算、如何控制势函数、如何获得全局曲率界、如何进行自举论证、如何控制无穷远处的几何、如何构造新的Ricci孤子，以及当前关于Ricci孤子存在性的前沿理论，包括飞翼孤子的存在性与分类。许多论证涉及最大值原理、分部积分和/或自举论证。简言之，学生将学习先验估计的艺术。这是理解Ricci孤子几何的主要方法之一。",
       "topics": [],
       "editions": [
         {
@@ -1606,7 +1618,7 @@
           "primary_topics": [],
           "secondary_topics": [],
           "summary": "Participants will learn the basic theory of Ricci flow and Ricci solitons—they will learn the fundamental equations and inequalities, how to do basic tensor calculations, how to control the potential function, how to obtain global curvature bounds, how to do bootstrap arguments, how to control the geometry at infinity, how to construct new Ricci solitons, the current cutting edge existence theory for Ricci solitons, including the existence and classification of flying wing solitons. Many arguments involve the maximum principle, integration by parts, and/or bootstrap arguments. In short, the student will learn the art of the a priori estimate. This is one of the main methods for understanding the geometry of Ricci solitons.",
-          "summary_zh": "参与者将学习Ricci流与Ricci孤子的基本理论，包括基本方程与不等式、如何进行基本张量计算、如何控制势函数、如何获得全局曲率界、如何进行自举论证、如何控制无穷远处的几何、如何构造新的Ricci孤子，以及当前Ricci孤子存在性理论的前沿，包括飞翼孤子的存在性与分类。许多论证涉及最大值原理、分部积分和/或自举论证。简言之，学生将学习先验估计的艺术。这是理解Ricci孤子几何的主要方法之一。",
+          "summary_zh": "参与者将学习Ricci流与Ricci孤子的基本理论，包括基本方程与不等式、如何进行基本张量计算、如何控制势函数、如何获得全局曲率界、如何进行自举论证、如何控制无穷远处的几何、如何构造新的Ricci孤子，以及当前关于Ricci孤子存在性的前沿理论，包括飞翼孤子的存在性与分类。许多论证涉及最大值原理、分部积分和/或自举论证。简言之，学生将学习先验估计的艺术。这是理解Ricci孤子几何的主要方法之一。",
           "sessions": []
         }
       ],
@@ -1633,7 +1645,7 @@
         "primary_topics": [],
         "secondary_topics": [],
         "summary": "Participants will learn the basic theory of Ricci flow and Ricci solitons—they will learn the fundamental equations and inequalities, how to do basic tensor calculations, how to control the potential function, how to obtain global curvature bounds, how to do bootstrap arguments, how to control the geometry at infinity, how to construct new Ricci solitons, the current cutting edge existence theory for Ricci solitons, including the existence and classification of flying wing solitons. Many arguments involve the maximum principle, integration by parts, and/or bootstrap arguments. In short, the student will learn the art of the a priori estimate. This is one of the main methods for understanding the geometry of Ricci solitons.",
-        "summary_zh": "参与者将学习Ricci流与Ricci孤子的基本理论，包括基本方程与不等式、如何进行基本张量计算、如何控制势函数、如何获得全局曲率界、如何进行自举论证、如何控制无穷远处的几何、如何构造新的Ricci孤子，以及当前Ricci孤子存在性理论的前沿，包括飞翼孤子的存在性与分类。许多论证涉及最大值原理、分部积分和/或自举论证。简言之，学生将学习先验估计的艺术。这是理解Ricci孤子几何的主要方法之一。",
+        "summary_zh": "参与者将学习Ricci流与Ricci孤子的基本理论，包括基本方程与不等式、如何进行基本张量计算、如何控制势函数、如何获得全局曲率界、如何进行自举论证、如何控制无穷远处的几何、如何构造新的Ricci孤子，以及当前关于Ricci孤子存在性的前沿理论，包括飞翼孤子的存在性与分类。许多论证涉及最大值原理、分部积分和/或自举论证。简言之，学生将学习先验估计的艺术。这是理解Ricci孤子几何的主要方法之一。",
         "sessions": []
       },
       "primary_topics": []
@@ -1642,11 +1654,11 @@
       "id": "programme:8278167d9a3be0ff",
       "slug": "slmath-nitmb-school-on-mathematics-of-ecological-systems-c-9476d57f",
       "title": "SLMath-NITMB School on Mathematics of Ecological Systems (Chicago, IL)",
-      "title_zh": "SLMath-NITMB 生态系统数学暑期学校（伊利诺伊州芝加哥）",
+      "title_zh": "SLMath-NITMB 生态系统数学暑期学校（Chicago, IL）",
       "organizer": "SLMath",
       "organizer_zh": "SLMath",
       "summary": "The aim of this summer school is to introduce students to landmark results in mathematical ecology while emphasizing the modern techniques and ideas developed to address these emerging challenges. The school will begin with a review of classical questions and results, together with a discussion of new problems arising from both novel data sources and changing environmental conditions. Particular emphasis will be placed on identifying ecological questions that are amenable to mathematical formulation. The core of the school will focus on modern dynamical systems approaches. A sequence of lectures will introduce nonautonomous systems, including their attractors, stability theory, and bifurcation structure, with a strong emphasis on transient dynamics and tipping phenomena. This will be complemented by an introduction to ergodic theory and random dynamical systems, providing tools to model and analyse stochastic influences and variability. The final part of the school will return to open problems in ecology, highlighting how these modern mathematical frameworks can be used to address unresolved questions and to formulate new ones.",
-      "summary_zh": "本期暑期学校旨在向学生介绍数学生态学领域的里程碑式成果，同时重点讲授为应对这些新兴挑战而发展的现代技术与思想。学校将首先回顾经典问题与成果，并讨论由新型数据来源和不断变化的环境条件所引发的新问题。特别强调识别适合进行数学建模的生态学问题。学校核心内容将聚焦现代动力系统方法。一系列讲座将介绍非自治系统，包括其吸引子、稳定性理论和分岔结构，并重点强调瞬态动力学与临界转变现象。此外还将介绍遍历理论和随机动力系统，为建模和分析随机影响与变异性提供工具。学校最后部分将回到生态学中的开放问题，突出这些现代数学框架如何用于解决尚未解决的问题并提出新问题。",
+      "summary_zh": "本期暑期学校旨在向学生介绍数学生态学领域的里程碑式成果，同时重点讲解为应对这些新兴挑战而发展的现代技术与思想。学校将首先回顾经典问题与成果，并讨论由新型数据来源和不断变化的环境条件所引发的新问题。特别强调识别适合进行数学建模的生态学问题。学校核心内容将聚焦现代动力系统方法。一系列讲座将介绍非自治系统，包括其吸引子、稳定性理论和分岔结构，并高度重视瞬态动力学与临界转变现象。此外还将介绍遍历理论和随机动力系统，为建模和分析随机影响与变异性提供工具。学校最后部分将回到生态学中的开放问题，重点说明这些现代数学框架如何用于解决尚未解决的问题并提出新问题。",
       "topics": [
         "ecology",
         "dynamical systems"
@@ -1655,11 +1667,11 @@
         {
           "id": "slmath:school:1196",
           "title": "SLMath-NITMB School on Mathematics of Ecological Systems (Chicago, IL)",
-          "title_zh": "SLMath-NITMB 生态系统数学暑期学校（伊利诺伊州芝加哥）",
+          "title_zh": "SLMath-NITMB 生态系统数学暑期学校（Chicago, IL）",
           "detail_path": "opportunities/slmath-school-1196-7931d762.html",
           "official_url": "https://www.slmath.org/summer-schools",
           "location": "Chicago, IL",
-          "location_zh": "伊利诺伊州芝加哥",
+          "location_zh": "Chicago, IL",
           "start_date": "2027-06-21",
           "end_date": "2027-07-02",
           "deadline": "2027-02-01",
@@ -1680,7 +1692,7 @@
           ],
           "secondary_topics": [],
           "summary": "The aim of this summer school is to introduce students to landmark results in mathematical ecology while emphasizing the modern techniques and ideas developed to address these emerging challenges. The school will begin with a review of classical questions and results, together with a discussion of new problems arising from both novel data sources and changing environmental conditions. Particular emphasis will be placed on identifying ecological questions that are amenable to mathematical formulation. The core of the school will focus on modern dynamical systems approaches. A sequence of lectures will introduce nonautonomous systems, including their attractors, stability theory, and bifurcation structure, with a strong emphasis on transient dynamics and tipping phenomena. This will be complemented by an introduction to ergodic theory and random dynamical systems, providing tools to model and analyse stochastic influences and variability. The final part of the school will return to open problems in ecology, highlighting how these modern mathematical frameworks can be used to address unresolved questions and to formulate new ones.",
-          "summary_zh": "本期暑期学校旨在向学生介绍数学生态学领域的里程碑式成果，同时重点讲授为应对这些新兴挑战而发展的现代技术与思想。学校将首先回顾经典问题与成果，并讨论由新型数据来源和不断变化的环境条件所引发的新问题。特别强调识别适合进行数学建模的生态学问题。学校核心内容将聚焦现代动力系统方法。一系列讲座将介绍非自治系统，包括其吸引子、稳定性理论和分岔结构，并重点强调瞬态动力学与临界转变现象。此外还将介绍遍历理论和随机动力系统，为建模和分析随机影响与变异性提供工具。学校最后部分将回到生态学中的开放问题，突出这些现代数学框架如何用于解决尚未解决的问题并提出新问题。",
+          "summary_zh": "本期暑期学校旨在向学生介绍数学生态学领域的里程碑式成果，同时重点讲解为应对这些新兴挑战而发展的现代技术与思想。学校将首先回顾经典问题与成果，并讨论由新型数据来源和不断变化的环境条件所引发的新问题。特别强调识别适合进行数学建模的生态学问题。学校核心内容将聚焦现代动力系统方法。一系列讲座将介绍非自治系统，包括其吸引子、稳定性理论和分岔结构，并高度重视瞬态动力学与临界转变现象。此外还将介绍遍历理论和随机动力系统，为建模和分析随机影响与变异性提供工具。学校最后部分将回到生态学中的开放问题，重点说明这些现代数学框架如何用于解决尚未解决的问题并提出新问题。",
           "sessions": []
         }
       ],
@@ -1688,11 +1700,11 @@
       "latest_edition": {
         "id": "slmath:school:1196",
         "title": "SLMath-NITMB School on Mathematics of Ecological Systems (Chicago, IL)",
-        "title_zh": "SLMath-NITMB 生态系统数学暑期学校（伊利诺伊州芝加哥）",
+        "title_zh": "SLMath-NITMB 生态系统数学暑期学校（Chicago, IL）",
         "detail_path": "opportunities/slmath-school-1196-7931d762.html",
         "official_url": "https://www.slmath.org/summer-schools",
         "location": "Chicago, IL",
-        "location_zh": "伊利诺伊州芝加哥",
+        "location_zh": "Chicago, IL",
         "start_date": "2027-06-21",
         "end_date": "2027-07-02",
         "deadline": "2027-02-01",
@@ -1713,89 +1725,12 @@
         ],
         "secondary_topics": [],
         "summary": "The aim of this summer school is to introduce students to landmark results in mathematical ecology while emphasizing the modern techniques and ideas developed to address these emerging challenges. The school will begin with a review of classical questions and results, together with a discussion of new problems arising from both novel data sources and changing environmental conditions. Particular emphasis will be placed on identifying ecological questions that are amenable to mathematical formulation. The core of the school will focus on modern dynamical systems approaches. A sequence of lectures will introduce nonautonomous systems, including their attractors, stability theory, and bifurcation structure, with a strong emphasis on transient dynamics and tipping phenomena. This will be complemented by an introduction to ergodic theory and random dynamical systems, providing tools to model and analyse stochastic influences and variability. The final part of the school will return to open problems in ecology, highlighting how these modern mathematical frameworks can be used to address unresolved questions and to formulate new ones.",
-        "summary_zh": "本期暑期学校旨在向学生介绍数学生态学领域的里程碑式成果，同时重点讲授为应对这些新兴挑战而发展的现代技术与思想。学校将首先回顾经典问题与成果，并讨论由新型数据来源和不断变化的环境条件所引发的新问题。特别强调识别适合进行数学建模的生态学问题。学校核心内容将聚焦现代动力系统方法。一系列讲座将介绍非自治系统，包括其吸引子、稳定性理论和分岔结构，并重点强调瞬态动力学与临界转变现象。此外还将介绍遍历理论和随机动力系统，为建模和分析随机影响与变异性提供工具。学校最后部分将回到生态学中的开放问题，突出这些现代数学框架如何用于解决尚未解决的问题并提出新问题。",
+        "summary_zh": "本期暑期学校旨在向学生介绍数学生态学领域的里程碑式成果，同时重点讲解为应对这些新兴挑战而发展的现代技术与思想。学校将首先回顾经典问题与成果，并讨论由新型数据来源和不断变化的环境条件所引发的新问题。特别强调识别适合进行数学建模的生态学问题。学校核心内容将聚焦现代动力系统方法。一系列讲座将介绍非自治系统，包括其吸引子、稳定性理论和分岔结构，并高度重视瞬态动力学与临界转变现象。此外还将介绍遍历理论和随机动力系统，为建模和分析随机影响与变异性提供工具。学校最后部分将回到生态学中的开放问题，重点说明这些现代数学框架如何用于解决尚未解决的问题并提出新问题。",
         "sessions": []
       },
       "primary_topics": [
         "ecology",
         "dynamical systems"
-      ]
-    },
-    {
-      "id": "programme:559461c698b17b1b",
-      "slug": "spring-school-on-superstring-theory-and-related-topics-a4fd3507",
-      "title": "Spring School on Superstring Theory and Related Topics",
-      "title_zh": "超弦理论及相关专题春季学校",
-      "organizer": "ICTP in collaboration with INFN",
-      "organizer_zh": "国际理论物理中心（ICTP）与意大利国家核物理研究所（INFN）",
-      "summary": "The five-day school covers superstring theory and related topics through lectures by specialists in string theory and quantum field theory. Registration is free. The deadline for financial or visa support was 15 December 2026. Only applications without either type of support are due on 15 February 2027.",
-      "summary_zh": "课程为期五天，由弦论与量子场论学者讲授超弦理论及相关专题。免注册费。资助或签证支持申请已于 2026 年 12 月 15 日截止。2027 年 2 月 15 日的截止日期仅适用于无需这两类支持的申请人。",
-      "topics": [
-        "physics"
-      ],
-      "editions": [
-        {
-          "id": "edition:7b9e693dd982aa85",
-          "title": "Spring School on Superstring Theory and Related Topics",
-          "title_zh": "超弦理论及相关专题春季学校",
-          "detail_path": "opportunities/spring-school-on-superstring-theory-and-related-topics-c4b17e46.html",
-          "official_url": "https://indico.ictp.it/event/11419",
-          "location": "Budinich Lecture Hall, ICTP, Trieste, Italy",
-          "location_zh": "意大利的里雅斯特，ICTP 布迪尼奇报告厅",
-          "start_date": "2027-04-05",
-          "end_date": "2027-04-09",
-          "deadline": "2027-02-15",
-          "deadline_status": "open",
-          "duration_days": 5,
-          "mode": "in-person",
-          "financial_summary": "Fee EUR 0",
-          "financial_summary_zh": "免注册费。资助或签证支持申请已于 2026 年 12 月 15 日截止。",
-          "funding_available": null,
-          "fee_eur": 0.0,
-          "topics": [
-            "physics"
-          ],
-          "primary_topics": [
-            "physics"
-          ],
-          "secondary_topics": [],
-          "summary": "The five-day school covers superstring theory and related topics through lectures by specialists in string theory and quantum field theory. Registration is free. The deadline for financial or visa support was 15 December 2026. Only applications without either type of support are due on 15 February 2027.",
-          "summary_zh": "课程为期五天，由弦论与量子场论学者讲授超弦理论及相关专题。免注册费。资助或签证支持申请已于 2026 年 12 月 15 日截止。2027 年 2 月 15 日的截止日期仅适用于无需这两类支持的申请人。",
-          "sessions": []
-        }
-      ],
-      "edition_count": 1,
-      "latest_edition": {
-        "id": "edition:7b9e693dd982aa85",
-        "title": "Spring School on Superstring Theory and Related Topics",
-        "title_zh": "超弦理论及相关专题春季学校",
-        "detail_path": "opportunities/spring-school-on-superstring-theory-and-related-topics-c4b17e46.html",
-        "official_url": "https://indico.ictp.it/event/11419",
-        "location": "Budinich Lecture Hall, ICTP, Trieste, Italy",
-        "location_zh": "意大利的里雅斯特，ICTP 布迪尼奇报告厅",
-        "start_date": "2027-04-05",
-        "end_date": "2027-04-09",
-        "deadline": "2027-02-15",
-        "deadline_status": "open",
-        "duration_days": 5,
-        "mode": "in-person",
-        "financial_summary": "Fee EUR 0",
-        "financial_summary_zh": "免注册费。资助或签证支持申请已于 2026 年 12 月 15 日截止。",
-        "funding_available": null,
-        "fee_eur": 0.0,
-        "topics": [
-          "physics"
-        ],
-        "primary_topics": [
-          "physics"
-        ],
-        "secondary_topics": [],
-        "summary": "The five-day school covers superstring theory and related topics through lectures by specialists in string theory and quantum field theory. Registration is free. The deadline for financial or visa support was 15 December 2026. Only applications without either type of support are due on 15 February 2027.",
-        "summary_zh": "课程为期五天，由弦论与量子场论学者讲授超弦理论及相关专题。免注册费。资助或签证支持申请已于 2026 年 12 月 15 日截止。2027 年 2 月 15 日的截止日期仅适用于无需这两类支持的申请人。",
-        "sessions": []
-      },
-      "primary_topics": [
-        "physics"
       ]
     },
     {
@@ -1820,7 +1755,7 @@
           "title_zh": "DESY 2027 年暑期学生研究项目",
           "detail_path": "opportunities/summer-student-programme-2027-b23e7976.html",
           "official_url": "https://summerstudents.desy.de/application/",
-          "location": "DESY sites in Hamburg and Zeuthen, Germany",
+          "location": "DESY sites in Hamburg and Zeuthen",
           "location_zh": "德国汉堡或措伊滕（Zeuthen）",
           "start_date": "2027-07-20",
           "end_date": "2027-09-09",
@@ -1857,7 +1792,7 @@
         "title_zh": "DESY 2027 年暑期学生研究项目",
         "detail_path": "opportunities/summer-student-programme-2027-b23e7976.html",
         "official_url": "https://summerstudents.desy.de/application/",
-        "location": "DESY sites in Hamburg and Zeuthen, Germany",
+        "location": "DESY sites in Hamburg and Zeuthen",
         "location_zh": "德国汉堡或措伊滕（Zeuthen）",
         "start_date": "2027-07-20",
         "end_date": "2027-09-09",
@@ -1987,21 +1922,21 @@
       "id": "seminaire-mathematiques-superieures",
       "slug": "séminaire-de-mathématiques-supérieures-growth-asymptotics--8fb91c2a",
       "title": "Séminaire de Mathématiques Supérieures: Growth, Asymptotics and Extremality in Geometry (Montréal, Canada)",
-      "title_zh": "Séminaire de Mathématiques Supérieures ：几何中的增长、渐近与极值（加拿大蒙特利尔）",
+      "title_zh": "Séminaire de Mathématiques Supérieures ：几何中的增长、渐近与极值性（Montréal, Canada）",
       "organizer": "SLMath",
       "organizer_zh": "SLMath",
       "summary": "The goal of our school is to make connections between different flavors of geometry: euclidean geometry, hyperbolic geometry, translation surfaces and graph theory. We will focus on growth, asymptotics and extremal problems.",
-      "summary_zh": "本研讨班旨在建立不同几何领域之间的联系，包括欧几里得几何、双曲几何、平移曲面和图论。我们将重点关注增长、渐近和极值问题。",
+      "summary_zh": "本研讨班旨在建立不同几何方向之间的联系，包括欧几里得几何、双曲几何、平移曲面和图论。我们将重点关注增长、渐近和极值问题。",
       "topics": [],
       "editions": [
         {
           "id": "seminaire-mathematiques-superieures:2027-06-14:2027-06-25",
           "title": "Séminaire de Mathématiques Supérieures 2027: Growth, Asymptotics and Extremality in Geometry (Montréal, Canada)",
-          "title_zh": "Séminaire de Mathématiques Supérieures 2027：几何中的增长、渐近与极值（加拿大蒙特利尔）",
+          "title_zh": "Séminaire de Mathématiques Supérieures 2027：几何中的增长、渐近与极值性（Montréal, Canada）",
           "detail_path": "opportunities/seminaire-mathematiques-superieures-2027-06-14-2027-06-25-69e65a2f.html",
           "official_url": "https://www.slmath.org/summer-schools",
           "location": "Montréal, Canada",
-          "location_zh": "加拿大蒙特利尔",
+          "location_zh": "Montréal, Canada",
           "start_date": "2027-06-14",
           "end_date": "2027-06-25",
           "deadline": "2027-02-01",
@@ -2016,7 +1951,7 @@
           "primary_topics": [],
           "secondary_topics": [],
           "summary": "The goal of our school is to make connections between different flavors of geometry: euclidean geometry, hyperbolic geometry, translation surfaces and graph theory. We will focus on growth, asymptotics and extremal problems.",
-          "summary_zh": "本研讨班旨在建立不同几何领域之间的联系，包括欧几里得几何、双曲几何、平移曲面和图论。我们将重点关注增长、渐近和极值问题。",
+          "summary_zh": "本研讨班旨在建立不同几何方向之间的联系，包括欧几里得几何、双曲几何、平移曲面和图论。我们将重点关注增长、渐近和极值问题。",
           "sessions": []
         }
       ],
@@ -2024,11 +1959,11 @@
       "latest_edition": {
         "id": "seminaire-mathematiques-superieures:2027-06-14:2027-06-25",
         "title": "Séminaire de Mathématiques Supérieures 2027: Growth, Asymptotics and Extremality in Geometry (Montréal, Canada)",
-        "title_zh": "Séminaire de Mathématiques Supérieures 2027：几何中的增长、渐近与极值（加拿大蒙特利尔）",
+        "title_zh": "Séminaire de Mathématiques Supérieures 2027：几何中的增长、渐近与极值性（Montréal, Canada）",
         "detail_path": "opportunities/seminaire-mathematiques-superieures-2027-06-14-2027-06-25-69e65a2f.html",
         "official_url": "https://www.slmath.org/summer-schools",
         "location": "Montréal, Canada",
-        "location_zh": "加拿大蒙特利尔",
+        "location_zh": "Montréal, Canada",
         "start_date": "2027-06-14",
         "end_date": "2027-06-25",
         "deadline": "2027-02-01",
@@ -2043,7 +1978,7 @@
         "primary_topics": [],
         "secondary_topics": [],
         "summary": "The goal of our school is to make connections between different flavors of geometry: euclidean geometry, hyperbolic geometry, translation surfaces and graph theory. We will focus on growth, asymptotics and extremal problems.",
-        "summary_zh": "本研讨班旨在建立不同几何领域之间的联系，包括欧几里得几何、双曲几何、平移曲面和图论。我们将重点关注增长、渐近和极值问题。",
+        "summary_zh": "本研讨班旨在建立不同几何方向之间的联系，包括欧几里得几何、双曲几何、平移曲面和图论。我们将重点关注增长、渐近和极值问题。",
         "sessions": []
       },
       "primary_topics": []
@@ -2580,7 +2515,7 @@
       "organizer": "Winter School 2026",
       "organizer_zh": "Winter School 2026",
       "summary": "AMSI Winter School is an annual two-week event designed for postgraduate students, early-career researchers and industry professionals in the mathematical sciences and related disciplines. Explore cutting-edge research and emerging trends alongside national and international experts focusing on the 2026 theme, Geometric Analysis . Hosted by The University of Queensland, from 6-17 July the program includes social events, specialist guest lectures, participants talks and a careers session to promote networking and collaboration.",
-      "summary_zh": "AMSI Winter School 是每年举办、为期两周的活动，面向数学科学及相关学科的研究生、早期职业研究人员和行业专业人士。参与者将与国内外专家一起探索前沿研究和新兴趋势，2026 年的主题为 Geometric Analysis。活动由 The University of Queensland 主办，时间为 7 月 6 日至 17 日，内容包括社交活动、专家特邀讲座、参与者报告和职业发展环节，以促进交流与合作。",
+      "summary_zh": "AMSI Winter School 是每年举办、为期两周的活动，面向数学科学及相关学科的研究生、早期职业研究人员和行业专业人士。参与者将与国内外专家一起探讨前沿研究与新兴趋势，2026年的主题为 Geometric Analysis。活动由 The University of Queensland 主办，时间为7月6日至17日，内容包括社交活动、专家特邀讲座、参与者报告以及职业发展环节，以促进交流与合作。",
       "topics": [
         "artificial intelligence",
         "data science",
@@ -2625,7 +2560,7 @@
           ],
           "secondary_topics": [],
           "summary": "AMSI Winter School is an annual two-week event designed for postgraduate students, early-career researchers and industry professionals in the mathematical sciences and related disciplines. Explore cutting-edge research and emerging trends alongside national and international experts focusing on the 2026 theme, Geometric Analysis . Hosted by The University of Queensland, from 6-17 July the program includes social events, specialist guest lectures, participants talks and a careers session to promote networking and collaboration.",
-          "summary_zh": "AMSI Winter School 是每年举办、为期两周的活动，面向数学科学及相关学科的研究生、早期职业研究人员和行业专业人士。参与者将与国内外专家一起探索前沿研究和新兴趋势，2026 年的主题为 Geometric Analysis。活动由 The University of Queensland 主办，时间为 7 月 6 日至 17 日，内容包括社交活动、专家特邀讲座、参与者报告和职业发展环节，以促进交流与合作。",
+          "summary_zh": "AMSI Winter School 是每年举办、为期两周的活动，面向数学科学及相关学科的研究生、早期职业研究人员和行业专业人士。参与者将与国内外专家一起探讨前沿研究与新兴趋势，2026年的主题为 Geometric Analysis。活动由 The University of Queensland 主办，时间为7月6日至17日，内容包括社交活动、专家特邀讲座、参与者报告以及职业发展环节，以促进交流与合作。",
           "sessions": []
         }
       ],
@@ -2665,7 +2600,7 @@
         ],
         "secondary_topics": [],
         "summary": "AMSI Winter School is an annual two-week event designed for postgraduate students, early-career researchers and industry professionals in the mathematical sciences and related disciplines. Explore cutting-edge research and emerging trends alongside national and international experts focusing on the 2026 theme, Geometric Analysis . Hosted by The University of Queensland, from 6-17 July the program includes social events, specialist guest lectures, participants talks and a careers session to promote networking and collaboration.",
-        "summary_zh": "AMSI Winter School 是每年举办、为期两周的活动，面向数学科学及相关学科的研究生、早期职业研究人员和行业专业人士。参与者将与国内外专家一起探索前沿研究和新兴趋势，2026 年的主题为 Geometric Analysis。活动由 The University of Queensland 主办，时间为 7 月 6 日至 17 日，内容包括社交活动、专家特邀讲座、参与者报告和职业发展环节，以促进交流与合作。",
+        "summary_zh": "AMSI Winter School 是每年举办、为期两周的活动，面向数学科学及相关学科的研究生、早期职业研究人员和行业专业人士。参与者将与国内外专家一起探讨前沿研究与新兴趋势，2026年的主题为 Geometric Analysis。活动由 The University of Queensland 主办，时间为7月6日至17日，内容包括社交活动、专家特邀讲座、参与者报告以及职业发展环节，以促进交流与合作。",
         "sessions": []
       },
       "primary_topics": [
@@ -2684,7 +2619,7 @@
       "organizer": "ANSTO-HZB-AONSA Neutron School",
       "organizer_zh": "ANSTO-HZB-AONSA Neutron School",
       "summary": "The Australian Nuclear Science and Technology Organisation (ANSTO) and the Helmholtz Zentrum Berlin (HZB) together with Asia-Oceania Neutron Scattering Association (AONSA) are pleased to announce the ANSTO-HZB-AONSA Neutron School 2026. This will be held between 16-20 November 2026. This event is a unique combination of two established events, the ANSTO-HZB Training Course and AONSA Neutron School.",
-      "summary_zh": "澳大利亚核科学与技术组织（ANSTO）与Helmholtz Zentrum Berlin（HZB）携手Asia-Oceania Neutron Scattering Association（AONSA）欣然宣布举办ANSTO-HZB-AONSA Neutron School 2026。活动将于2026年11月16日至20日举行。本次活动将两项既有活动——ANSTO-HZB Training Course与AONSA Neutron School——独特地结合在一起。",
+      "summary_zh": "The Australian Nuclear Science and Technology Organisation (ANSTO) and the Helmholtz Zentrum Berlin (HZB) together with Asia-Oceania Neutron Scattering Association (AONSA) are pleased to announce the ANSTO-HZB-AONSA Neutron School 2026. This will be held between 16-20 November 2026. This event is a unique combination of two established events, the ANSTO-HZB Training Course and AONSA Neutron School.",
       "topics": [
         "neutron science",
         "sustainability",
@@ -2698,7 +2633,7 @@
           "detail_path": "opportunities/ansto-hzb-aonsa-neutron-school-2026-dad9602f.html",
           "official_url": "https://www.ansto.gov.au/whats-on/ansto-hzb-aonsa-neutron-school-2026",
           "location": "ANSTO, Lucas Heights, NSW, Australia",
-          "location_zh": "ANSTO，澳大利亚新南威尔士州Lucas Heights",
+          "location_zh": "ANSTO，澳大利亚新南威尔士州 Lucas Heights",
           "start_date": "2026-11-16",
           "end_date": "2026-11-20",
           "deadline": "2026-08-16",
@@ -2722,7 +2657,7 @@
             "physics"
           ],
           "summary": "The Australian Nuclear Science and Technology Organisation (ANSTO) and the Helmholtz Zentrum Berlin (HZB) together with Asia-Oceania Neutron Scattering Association (AONSA) are pleased to announce the ANSTO-HZB-AONSA Neutron School 2026. This will be held between 16-20 November 2026. This event is a unique combination of two established events, the ANSTO-HZB Training Course and AONSA Neutron School.",
-          "summary_zh": "澳大利亚核科学与技术组织（ANSTO）与Helmholtz Zentrum Berlin（HZB）携手Asia-Oceania Neutron Scattering Association（AONSA）欣然宣布举办ANSTO-HZB-AONSA Neutron School 2026。活动将于2026年11月16日至20日举行。本次活动将两项既有活动——ANSTO-HZB Training Course与AONSA Neutron School——独特地结合在一起。",
+          "summary_zh": "The Australian Nuclear Science and Technology Organisation (ANSTO) and the Helmholtz Zentrum Berlin (HZB) together with Asia-Oceania Neutron Scattering Association (AONSA) are pleased to announce the ANSTO-HZB-AONSA Neutron School 2026. This will be held between 16-20 November 2026. This event is a unique combination of two established events, the ANSTO-HZB Training Course and AONSA Neutron School.",
           "sessions": []
         }
       ],
@@ -2734,7 +2669,7 @@
         "detail_path": "opportunities/ansto-hzb-aonsa-neutron-school-2026-dad9602f.html",
         "official_url": "https://www.ansto.gov.au/whats-on/ansto-hzb-aonsa-neutron-school-2026",
         "location": "ANSTO, Lucas Heights, NSW, Australia",
-        "location_zh": "ANSTO，澳大利亚新南威尔士州Lucas Heights",
+        "location_zh": "ANSTO，澳大利亚新南威尔士州 Lucas Heights",
         "start_date": "2026-11-16",
         "end_date": "2026-11-20",
         "deadline": "2026-08-16",
@@ -2758,7 +2693,7 @@
           "physics"
         ],
         "summary": "The Australian Nuclear Science and Technology Organisation (ANSTO) and the Helmholtz Zentrum Berlin (HZB) together with Asia-Oceania Neutron Scattering Association (AONSA) are pleased to announce the ANSTO-HZB-AONSA Neutron School 2026. This will be held between 16-20 November 2026. This event is a unique combination of two established events, the ANSTO-HZB Training Course and AONSA Neutron School.",
-        "summary_zh": "澳大利亚核科学与技术组织（ANSTO）与Helmholtz Zentrum Berlin（HZB）携手Asia-Oceania Neutron Scattering Association（AONSA）欣然宣布举办ANSTO-HZB-AONSA Neutron School 2026。活动将于2026年11月16日至20日举行。本次活动将两项既有活动——ANSTO-HZB Training Course与AONSA Neutron School——独特地结合在一起。",
+        "summary_zh": "The Australian Nuclear Science and Technology Organisation (ANSTO) and the Helmholtz Zentrum Berlin (HZB) together with Asia-Oceania Neutron Scattering Association (AONSA) are pleased to announce the ANSTO-HZB-AONSA Neutron School 2026. This will be held between 16-20 November 2026. This event is a unique combination of two established events, the ANSTO-HZB Training Course and AONSA Neutron School.",
         "sessions": []
       },
       "primary_topics": [
@@ -3212,7 +3147,7 @@
       "organizer": "eveeno",
       "organizer_zh": "eveeno",
       "summary": "https://app.mews.com/distributor/33cf34fb-c729-4549-9740-5e47382de673?mewsVoucherCode=UTN2026 Die Computational Linguistics Fall School ist eine zweijährlich stattfindende Veranstaltung für Masterstudierende und Promovierende in der Anfangsphase aus den Geisteswissenschaften und der Informatik. Sie richtet sich an alle, die ihr Wissen in der Computerlinguistik (Computational Linguistics, CL) und der maschinellen Sprachverarbeitung (Natural Language Processing, NLP) vertiefen möchten. Im Mittelpunkt stehen Kurse zu Themen, die in regulären Studiengängen üblicherweise nicht angeboten werden.",
-      "summary_zh": "https://app.mews.com/distributor/33cf34fb-c729-4549-9740-5e47382de673?mewsVoucherCode=UTN2026 Computational Linguistics Fall School 是每两年举办一次的活动，面向人文科学与信息学领域的硕士生和处于博士阶段初期的博士生。它面向所有希望深入学习计算语言学（Computational Linguistics, CL）和自然语言处理（Natural Language Processing, NLP）知识的人。重点是与常规学位课程通常不提供的主题相关的课程。",
+      "summary_zh": "https://app.mews.com/distributor/33cf34fb-c729-4549-9740-5e47382de673?mewsVoucherCode=UTN2026 Computational Linguistics Fall School 是每两年举办一次的活动，面向人文科学与信息学领域的硕士研究生和处于博士阶段初期的博士生。活动适合所有希望深入学习计算语言学（Computational Linguistics, CL）和自然语言处理（Natural Language Processing, NLP）知识的人士。重点课程涵盖常规学位课程通常不提供的主题。",
       "topics": [
         "linguistics",
         "computational linguistics",
@@ -3252,7 +3187,7 @@
           ],
           "secondary_topics": [],
           "summary": "https://app.mews.com/distributor/33cf34fb-c729-4549-9740-5e47382de673?mewsVoucherCode=UTN2026 Die Computational Linguistics Fall School ist eine zweijährlich stattfindende Veranstaltung für Masterstudierende und Promovierende in der Anfangsphase aus den Geisteswissenschaften und der Informatik. Sie richtet sich an alle, die ihr Wissen in der Computerlinguistik (Computational Linguistics, CL) und der maschinellen Sprachverarbeitung (Natural Language Processing, NLP) vertiefen möchten. Im Mittelpunkt stehen Kurse zu Themen, die in regulären Studiengängen üblicherweise nicht angeboten werden.",
-          "summary_zh": "https://app.mews.com/distributor/33cf34fb-c729-4549-9740-5e47382de673?mewsVoucherCode=UTN2026 Computational Linguistics Fall School 是每两年举办一次的活动，面向人文科学与信息学领域的硕士生和处于博士阶段初期的博士生。它面向所有希望深入学习计算语言学（Computational Linguistics, CL）和自然语言处理（Natural Language Processing, NLP）知识的人。重点是与常规学位课程通常不提供的主题相关的课程。",
+          "summary_zh": "https://app.mews.com/distributor/33cf34fb-c729-4549-9740-5e47382de673?mewsVoucherCode=UTN2026 Computational Linguistics Fall School 是每两年举办一次的活动，面向人文科学与信息学领域的硕士研究生和处于博士阶段初期的博士生。活动适合所有希望深入学习计算语言学（Computational Linguistics, CL）和自然语言处理（Natural Language Processing, NLP）知识的人士。重点课程涵盖常规学位课程通常不提供的主题。",
           "sessions": []
         }
       ],
@@ -3289,7 +3224,7 @@
         ],
         "secondary_topics": [],
         "summary": "https://app.mews.com/distributor/33cf34fb-c729-4549-9740-5e47382de673?mewsVoucherCode=UTN2026 Die Computational Linguistics Fall School ist eine zweijährlich stattfindende Veranstaltung für Masterstudierende und Promovierende in der Anfangsphase aus den Geisteswissenschaften und der Informatik. Sie richtet sich an alle, die ihr Wissen in der Computerlinguistik (Computational Linguistics, CL) und der maschinellen Sprachverarbeitung (Natural Language Processing, NLP) vertiefen möchten. Im Mittelpunkt stehen Kurse zu Themen, die in regulären Studiengängen üblicherweise nicht angeboten werden.",
-        "summary_zh": "https://app.mews.com/distributor/33cf34fb-c729-4549-9740-5e47382de673?mewsVoucherCode=UTN2026 Computational Linguistics Fall School 是每两年举办一次的活动，面向人文科学与信息学领域的硕士生和处于博士阶段初期的博士生。它面向所有希望深入学习计算语言学（Computational Linguistics, CL）和自然语言处理（Natural Language Processing, NLP）知识的人。重点是与常规学位课程通常不提供的主题相关的课程。",
+        "summary_zh": "https://app.mews.com/distributor/33cf34fb-c729-4549-9740-5e47382de673?mewsVoucherCode=UTN2026 Computational Linguistics Fall School 是每两年举办一次的活动，面向人文科学与信息学领域的硕士研究生和处于博士阶段初期的博士生。活动适合所有希望深入学习计算语言学（Computational Linguistics, CL）和自然语言处理（Natural Language Processing, NLP）知识的人士。重点课程涵盖常规学位课程通常不提供的主题。",
         "sessions": []
       },
       "primary_topics": [
@@ -3307,7 +3242,7 @@
       "organizer": "EGU Training Schools",
       "organizer_zh": "EGU Training Schools",
       "summary": "This international one-week course gathers PhD students in Earth-, Engineering- and Social sciences for an introduction to the dynamics and impacts of natural hazards (e.g., floods, droughts, wildfires and earthquakes) as well as disaster risk management and social vulnerability under the umbrella of Disaster Risk Reduction (DRR). Framed by the theme Managing natural hazards in a troubled world , the course underscores the importance of maintaining focus on disaster management amid shifting policy priorities, while also exploring potential synergies across related areas of societal resilience. Through lectures, seminars, and group…",
-      "summary_zh": "这门为期一周的国际课程面向地球科学、工程科学和社会科学领域的博士生，介绍自然灾害（如洪水、干旱、野火和地震）的动态与影响，以及在灾害风险降低（DRR）框架下的灾害风险管理和社会脆弱性。课程以“在动荡世界中管理自然灾害”为主题，强调在政策重点不断变化的情况下仍需持续关注灾害管理，同时探讨相关社会韧性领域之间可能的协同效应。课程通过讲座、研讨会和小组……",
+      "summary_zh": "这门为期一周的国际课程汇集地球科学、工程科学和社会科学领域的博士生，介绍自然灾害（如洪水、干旱、野火和地震）的动态与影响，以及在灾害风险降低（DRR）框架下的灾害风险管理和社会脆弱性。课程以“在动荡世界中管理自然灾害”为主题，强调在政策重点变化之际仍需持续关注灾害管理，同时探讨相关社会韧性领域之间的潜在协同效应。课程通过讲座、研讨会和小组……",
       "topics": [
         "flood",
         "drought",
@@ -3362,7 +3297,7 @@
           ],
           "secondary_topics": [],
           "summary": "This international one-week course gathers PhD students in Earth-, Engineering- and Social sciences for an introduction to the dynamics and impacts of natural hazards (e.g., floods, droughts, wildfires and earthquakes) as well as disaster risk management and social vulnerability under the umbrella of Disaster Risk Reduction (DRR). Framed by the theme Managing natural hazards in a troubled world , the course underscores the importance of maintaining focus on disaster management amid shifting policy priorities, while also exploring potential synergies across related areas of societal resilience. Through lectures, seminars, and group…",
-          "summary_zh": "这门为期一周的国际课程面向地球科学、工程科学和社会科学领域的博士生，介绍自然灾害（如洪水、干旱、野火和地震）的动态与影响，以及在灾害风险降低（DRR）框架下的灾害风险管理和社会脆弱性。课程以“在动荡世界中管理自然灾害”为主题，强调在政策重点不断变化的情况下仍需持续关注灾害管理，同时探讨相关社会韧性领域之间可能的协同效应。课程通过讲座、研讨会和小组……",
+          "summary_zh": "这门为期一周的国际课程汇集地球科学、工程科学和社会科学领域的博士生，介绍自然灾害（如洪水、干旱、野火和地震）的动态与影响，以及在灾害风险降低（DRR）框架下的灾害风险管理和社会脆弱性。课程以“在动荡世界中管理自然灾害”为主题，强调在政策重点变化之际仍需持续关注灾害管理，同时探讨相关社会韧性领域之间的潜在协同效应。课程通过讲座、研讨会和小组……",
           "sessions": []
         }
       ],
@@ -3409,7 +3344,7 @@
         ],
         "secondary_topics": [],
         "summary": "This international one-week course gathers PhD students in Earth-, Engineering- and Social sciences for an introduction to the dynamics and impacts of natural hazards (e.g., floods, droughts, wildfires and earthquakes) as well as disaster risk management and social vulnerability under the umbrella of Disaster Risk Reduction (DRR). Framed by the theme Managing natural hazards in a troubled world , the course underscores the importance of maintaining focus on disaster management amid shifting policy priorities, while also exploring potential synergies across related areas of societal resilience. Through lectures, seminars, and group…",
-        "summary_zh": "这门为期一周的国际课程面向地球科学、工程科学和社会科学领域的博士生，介绍自然灾害（如洪水、干旱、野火和地震）的动态与影响，以及在灾害风险降低（DRR）框架下的灾害风险管理和社会脆弱性。课程以“在动荡世界中管理自然灾害”为主题，强调在政策重点不断变化的情况下仍需持续关注灾害管理，同时探讨相关社会韧性领域之间可能的协同效应。课程通过讲座、研讨会和小组……",
+        "summary_zh": "这门为期一周的国际课程汇集地球科学、工程科学和社会科学领域的博士生，介绍自然灾害（如洪水、干旱、野火和地震）的动态与影响，以及在灾害风险降低（DRR）框架下的灾害风险管理和社会脆弱性。课程以“在动荡世界中管理自然灾害”为主题，强调在政策重点变化之际仍需持续关注灾害管理，同时探讨相关社会韧性领域之间的潜在协同效应。课程通过讲座、研讨会和小组……",
         "sessions": []
       },
       "primary_topics": [
@@ -3604,11 +3539,11 @@
       "id": "iiser-pune-camp",
       "slug": "computational-approaches-to-memory-and-plasticity-camp-a57f3fe7",
       "title": "Computational Approaches to Memory and Plasticity (CAMP)",
-      "title_zh": "记忆与可塑性计算方法（CAMP）",
+      "title_zh": "Computational Approaches to Memory and Plasticity (CAMP)",
       "organizer": "IISER Pune",
       "organizer_zh": "IISER Pune",
       "summary": "We invite Ph.D. students, master’s students, final-year undergraduates, and postdocs worldwide from all backgrounds to CAMP@Pune. At this intensive 15-day course, students will be trained in theoretical and computational modeling of memory and plasticity in the brain, spanning different scales of space, time, and complexity. This year’s flavor of CAMP will be \"Building a memory\". The course will include lectures, hands-on tutorials, and projects geared towards providing a thorough introduction to the exciting and interdisciplinary field of computational neuroscience. Accommodation and meals will be covered for the participants.",
-      "summary_zh": "我们诚邀全球各背景的博士生、硕士生、本科毕业年级学生和博士后参加 CAMP@Pune。在这门为期15天的强化课程中，学生将接受关于大脑记忆与可塑性的理论与计算建模培训，涵盖不同的空间、时间和复杂度尺度。今年 CAMP 的主题是“构建记忆”。课程包括讲座、实践教程和项目，旨在全面介绍计算神经科学这一令人兴奋的跨学科领域。参与者将获得住宿和餐食。",
+      "summary_zh": "我们诚邀全球各地、不同背景的博士生、硕士生、本科毕业年级学生和博士后参加 CAMP@Pune。在这门为期15天的强化课程中，学生将接受关于大脑记忆与可塑性的理论与计算建模培训，涵盖不同的空间、时间和复杂度尺度。今年 CAMP 的主题是“Building a memory”。课程包括讲座、实践教程和项目，旨在全面介绍计算神经科学这一令人兴奋的跨学科领域。参与者将获得住宿和餐食。",
       "topics": [
         "design",
         "computational neuroscience",
@@ -3619,7 +3554,7 @@
         {
           "id": "iiser-pune-camp:2026",
           "title": "Computational Approaches to Memory and Plasticity (CAMP) 2026",
-          "title_zh": "记忆与可塑性计算方法（CAMP）2026",
+          "title_zh": "Computational Approaches to Memory and Plasticity (CAMP) 2026",
           "detail_path": "opportunities/iiser-pune-camp-2026-ce4806a1.html",
           "official_url": "https://camp.iiserpune.ac.in/",
           "location": "IISER Pune, India",
@@ -3648,7 +3583,7 @@
           ],
           "secondary_topics": [],
           "summary": "We invite Ph.D. students, master’s students, final-year undergraduates, and postdocs worldwide from all backgrounds to CAMP@Pune. At this intensive 15-day course, students will be trained in theoretical and computational modeling of memory and plasticity in the brain, spanning different scales of space, time, and complexity. This year’s flavor of CAMP will be \"Building a memory\". The course will include lectures, hands-on tutorials, and projects geared towards providing a thorough introduction to the exciting and interdisciplinary field of computational neuroscience. Accommodation and meals will be covered for the participants.",
-          "summary_zh": "我们诚邀全球各背景的博士生、硕士生、本科毕业年级学生和博士后参加 CAMP@Pune。在这门为期15天的强化课程中，学生将接受关于大脑记忆与可塑性的理论与计算建模培训，涵盖不同的空间、时间和复杂度尺度。今年 CAMP 的主题是“构建记忆”。课程包括讲座、实践教程和项目，旨在全面介绍计算神经科学这一令人兴奋的跨学科领域。参与者将获得住宿和餐食。",
+          "summary_zh": "我们诚邀全球各地、不同背景的博士生、硕士生、本科毕业年级学生和博士后参加 CAMP@Pune。在这门为期15天的强化课程中，学生将接受关于大脑记忆与可塑性的理论与计算建模培训，涵盖不同的空间、时间和复杂度尺度。今年 CAMP 的主题是“Building a memory”。课程包括讲座、实践教程和项目，旨在全面介绍计算神经科学这一令人兴奋的跨学科领域。参与者将获得住宿和餐食。",
           "sessions": []
         }
       ],
@@ -3656,7 +3591,7 @@
       "latest_edition": {
         "id": "iiser-pune-camp:2026",
         "title": "Computational Approaches to Memory and Plasticity (CAMP) 2026",
-        "title_zh": "记忆与可塑性计算方法（CAMP）2026",
+        "title_zh": "Computational Approaches to Memory and Plasticity (CAMP) 2026",
         "detail_path": "opportunities/iiser-pune-camp-2026-ce4806a1.html",
         "official_url": "https://camp.iiserpune.ac.in/",
         "location": "IISER Pune, India",
@@ -3685,7 +3620,7 @@
         ],
         "secondary_topics": [],
         "summary": "We invite Ph.D. students, master’s students, final-year undergraduates, and postdocs worldwide from all backgrounds to CAMP@Pune. At this intensive 15-day course, students will be trained in theoretical and computational modeling of memory and plasticity in the brain, spanning different scales of space, time, and complexity. This year’s flavor of CAMP will be \"Building a memory\". The course will include lectures, hands-on tutorials, and projects geared towards providing a thorough introduction to the exciting and interdisciplinary field of computational neuroscience. Accommodation and meals will be covered for the participants.",
-        "summary_zh": "我们诚邀全球各背景的博士生、硕士生、本科毕业年级学生和博士后参加 CAMP@Pune。在这门为期15天的强化课程中，学生将接受关于大脑记忆与可塑性的理论与计算建模培训，涵盖不同的空间、时间和复杂度尺度。今年 CAMP 的主题是“构建记忆”。课程包括讲座、实践教程和项目，旨在全面介绍计算神经科学这一令人兴奋的跨学科领域。参与者将获得住宿和餐食。",
+        "summary_zh": "我们诚邀全球各地、不同背景的博士生、硕士生、本科毕业年级学生和博士后参加 CAMP@Pune。在这门为期15天的强化课程中，学生将接受关于大脑记忆与可塑性的理论与计算建模培训，涵盖不同的空间、时间和复杂度尺度。今年 CAMP 的主题是“Building a memory”。课程包括讲座、实践教程和项目，旨在全面介绍计算神经科学这一令人兴奋的跨学科领域。参与者将获得住宿和餐食。",
         "sessions": []
       },
       "primary_topics": [
@@ -3798,7 +3733,7 @@
       "organizer": "Berkeley Lab DL4SCI",
       "organizer_zh": "Berkeley Lab DL4SCI",
       "summary": "Hosted by Computing Sciences at Berkeley Lab, the 2026 Deep Learning for Science (DL4SCI) Summer School is a five-day intensive program bringing together researchers and engineers to explore the latest advances in deep learning and generative AI (GenAI), with a special emphasis this year on foundation models, reasoning, and agentic AI for scientific discovery.",
-      "summary_zh": "2026年科学深度学习（DL4SCI）暑期学校由Berkeley Lab计算科学部主办，是一项为期五天的强化项目，汇聚研究人员和工程师，探讨深度学习与生成式人工智能（GenAI）的最新进展，今年特别侧重面向科学发现的基础模型、推理和智能体AI。",
+      "summary_zh": "2026年科学深度学习（DL4SCI）暑期学校由Berkeley Lab计算科学部主办，是一项为期五天的强化项目，汇聚研究人员和工程师，探讨深度学习与生成式人工智能（GenAI）的最新进展，今年特别侧重基础模型、推理以及面向科学发现的智能体AI。",
       "topics": [
         "deep learning",
         "artificial intelligence",
@@ -3836,7 +3771,7 @@
             "design"
           ],
           "summary": "Hosted by Computing Sciences at Berkeley Lab, the 2026 Deep Learning for Science (DL4SCI) Summer School is a five-day intensive program bringing together researchers and engineers to explore the latest advances in deep learning and generative AI (GenAI), with a special emphasis this year on foundation models, reasoning, and agentic AI for scientific discovery.",
-          "summary_zh": "2026年科学深度学习（DL4SCI）暑期学校由Berkeley Lab计算科学部主办，是一项为期五天的强化项目，汇聚研究人员和工程师，探讨深度学习与生成式人工智能（GenAI）的最新进展，今年特别侧重面向科学发现的基础模型、推理和智能体AI。",
+          "summary_zh": "2026年科学深度学习（DL4SCI）暑期学校由Berkeley Lab计算科学部主办，是一项为期五天的强化项目，汇聚研究人员和工程师，探讨深度学习与生成式人工智能（GenAI）的最新进展，今年特别侧重基础模型、推理以及面向科学发现的智能体AI。",
           "sessions": []
         }
       ],
@@ -3872,11 +3807,88 @@
           "design"
         ],
         "summary": "Hosted by Computing Sciences at Berkeley Lab, the 2026 Deep Learning for Science (DL4SCI) Summer School is a five-day intensive program bringing together researchers and engineers to explore the latest advances in deep learning and generative AI (GenAI), with a special emphasis this year on foundation models, reasoning, and agentic AI for scientific discovery.",
-        "summary_zh": "2026年科学深度学习（DL4SCI）暑期学校由Berkeley Lab计算科学部主办，是一项为期五天的强化项目，汇聚研究人员和工程师，探讨深度学习与生成式人工智能（GenAI）的最新进展，今年特别侧重面向科学发现的基础模型、推理和智能体AI。",
+        "summary_zh": "2026年科学深度学习（DL4SCI）暑期学校由Berkeley Lab计算科学部主办，是一项为期五天的强化项目，汇聚研究人员和工程师，探讨深度学习与生成式人工智能（GenAI）的最新进展，今年特别侧重基础模型、推理以及面向科学发现的智能体AI。",
         "sessions": []
       },
       "primary_topics": [
         "deep learning"
+      ]
+    },
+    {
+      "id": "programme:7798353b2aab8661",
+      "slug": "eera-summer-school-2b14cdc9",
+      "title": "EERA Summer School",
+      "title_zh": "EERA Summer School",
+      "organizer": "Vilnius University (local host)",
+      "organizer_zh": "Vilnius University (local host)",
+      "summary": "\"On Meaning and Impact of Educational Research\" The central theme of this year's Summer School is the meaning and impact of educational research. We invite emerging researchers to reflect on their own research projects and their significance for society, educational practice, and their own professional development. By considering ourselves and our research as situated within broader social, cultural, and other contexts, we will explore how educational research can help us make sense of an increasingly complex and uncertain world.",
+      "summary_zh": "“教育研究的意义与影响” 今年暑期学校的核心主题是教育研究的意义与影响。我们邀请新兴研究者反思自身的研究项目及其对社会、教育实践和个人职业发展的意义。通过将我们自身及我们的研究置于更广泛的社会、文化及其他背景之中，我们将探讨教育研究如何帮助我们理解一个日益复杂且不确定的世界。",
+      "topics": [
+        "education research"
+      ],
+      "editions": [
+        {
+          "id": "edition:05e2b7ec8201a391",
+          "title": "EERA Summer School 2027",
+          "title_zh": "EERA Summer School 2027",
+          "detail_path": "opportunities/eera-summer-school-2027-aaf0a8e8.html",
+          "official_url": "https://eera-ecer.de/seasonschools/eera-summer-school-2027/application-/-cost-/-terms-of-registration",
+          "location": "Vilnius University, Lithuania",
+          "location_zh": "Vilnius University，立陶宛",
+          "start_date": "2027-06-28",
+          "end_date": "2027-07-02",
+          "deadline": "2027-01-15",
+          "deadline_status": "uncertain",
+          "duration_days": 5,
+          "mode": "in-person",
+          "financial_summary": "Participation fee (without accommodation) is EUR 60 for participants who are currently living in Low GDP Countries* / EUR 155 for participants from High GDP countries · Participants pay for travel",
+          "financial_summary_zh": "费用：按官网分组，现居低 GDP 国家的参与者 EUR 60，来自高 GDP 国家的参与者 EUR 155 · 不含住宿 · 差旅自理",
+          "funding_available": false,
+          "fee_eur": 155.0,
+          "topics": [
+            "education research"
+          ],
+          "primary_topics": [
+            "education research"
+          ],
+          "secondary_topics": [],
+          "summary": "\"On Meaning and Impact of Educational Research\" The central theme of this year's Summer School is the meaning and impact of educational research. We invite emerging researchers to reflect on their own research projects and their significance for society, educational practice, and their own professional development. By considering ourselves and our research as situated within broader social, cultural, and other contexts, we will explore how educational research can help us make sense of an increasingly complex and uncertain world.",
+          "summary_zh": "“教育研究的意义与影响” 今年暑期学校的核心主题是教育研究的意义与影响。我们邀请新兴研究者反思自身的研究项目及其对社会、教育实践和个人职业发展的意义。通过将我们自身及我们的研究置于更广泛的社会、文化及其他背景之中，我们将探讨教育研究如何帮助我们理解一个日益复杂且不确定的世界。",
+          "sessions": []
+        }
+      ],
+      "edition_count": 1,
+      "latest_edition": {
+        "id": "edition:05e2b7ec8201a391",
+        "title": "EERA Summer School 2027",
+        "title_zh": "EERA Summer School 2027",
+        "detail_path": "opportunities/eera-summer-school-2027-aaf0a8e8.html",
+        "official_url": "https://eera-ecer.de/seasonschools/eera-summer-school-2027/application-/-cost-/-terms-of-registration",
+        "location": "Vilnius University, Lithuania",
+        "location_zh": "Vilnius University，立陶宛",
+        "start_date": "2027-06-28",
+        "end_date": "2027-07-02",
+        "deadline": "2027-01-15",
+        "deadline_status": "uncertain",
+        "duration_days": 5,
+        "mode": "in-person",
+        "financial_summary": "Participation fee (without accommodation) is EUR 60 for participants who are currently living in Low GDP Countries* / EUR 155 for participants from High GDP countries · Participants pay for travel",
+        "financial_summary_zh": "费用：按官网分组，现居低 GDP 国家的参与者 EUR 60，来自高 GDP 国家的参与者 EUR 155 · 不含住宿 · 差旅自理",
+        "funding_available": false,
+        "fee_eur": 155.0,
+        "topics": [
+          "education research"
+        ],
+        "primary_topics": [
+          "education research"
+        ],
+        "secondary_topics": [],
+        "summary": "\"On Meaning and Impact of Educational Research\" The central theme of this year's Summer School is the meaning and impact of educational research. We invite emerging researchers to reflect on their own research projects and their significance for society, educational practice, and their own professional development. By considering ourselves and our research as situated within broader social, cultural, and other contexts, we will explore how educational research can help us make sense of an increasingly complex and uncertain world.",
+        "summary_zh": "“教育研究的意义与影响” 今年暑期学校的核心主题是教育研究的意义与影响。我们邀请新兴研究者反思自身的研究项目及其对社会、教育实践和个人职业发展的意义。通过将我们自身及我们的研究置于更广泛的社会、文化及其他背景之中，我们将探讨教育研究如何帮助我们理解一个日益复杂且不确定的世界。",
+        "sessions": []
+      },
+      "primary_topics": [
+        "education research"
       ]
     },
     {
@@ -6658,7 +6670,7 @@
       "organizer": "ECMWF Events (Indico)",
       "organizer_zh": "ECMWF Events (Indico)",
       "summary": "This 5-day training course focuses on describing Data Assimilation (DA) methods and general aspects of assimilating observations. Aspects of the practical implementation of the assimilation techniques for real-size numerical weather prediction (NWP) systems will also be described. A new focus of the course is describing how Machine Learning techniques are being incorporated in the traditional DA workflow, and discuss what advantages they can bring in terms of both performance and efficiency. As well as lectures, there will be discussion and hands-on sessions. Main topics The fundamental data assimilation concepts Optimal Interpolation,…",
-      "summary_zh": "为期5天的培训课程，重点介绍资料同化（DA）方法及同化观测的一般方面，还将介绍同化技术在实际规模数值天气预报（NWP）系统中的实际应用。课程的新重点是介绍机器学习技术如何融入传统资料同化工作流程，并讨论其在性能和效率方面可带来的优势。除讲座外，还将安排讨论和实操环节。主要主题：资料同化的基本概念、最优插值……",
+      "summary_zh": "为期5天的培训课程，重点介绍资料同化（DA）方法及同化观测的一般方面，还将介绍同化技术在真实规模数值天气预报（NWP）系统中的实际实施。课程的新重点是介绍机器学习技术如何融入传统资料同化工作流程，并讨论其在性能和效率方面可带来的优势。除讲座外，还将安排讨论和实操环节。主要主题：资料同化的基本概念、最优插值……",
       "topics": [
         "machine learning",
         "satellite",
@@ -6696,7 +6708,7 @@
             "AI"
           ],
           "summary": "This 5-day training course focuses on describing Data Assimilation (DA) methods and general aspects of assimilating observations. Aspects of the practical implementation of the assimilation techniques for real-size numerical weather prediction (NWP) systems will also be described. A new focus of the course is describing how Machine Learning techniques are being incorporated in the traditional DA workflow, and discuss what advantages they can bring in terms of both performance and efficiency. As well as lectures, there will be discussion and hands-on sessions. Main topics The fundamental data assimilation concepts Optimal Interpolation,…",
-          "summary_zh": "为期5天的培训课程，重点介绍资料同化（DA）方法及同化观测的一般方面，还将介绍同化技术在实际规模数值天气预报（NWP）系统中的实际应用。课程的新重点是介绍机器学习技术如何融入传统资料同化工作流程，并讨论其在性能和效率方面可带来的优势。除讲座外，还将安排讨论和实操环节。主要主题：资料同化的基本概念、最优插值……",
+          "summary_zh": "为期5天的培训课程，重点介绍资料同化（DA）方法及同化观测的一般方面，还将介绍同化技术在真实规模数值天气预报（NWP）系统中的实际实施。课程的新重点是介绍机器学习技术如何融入传统资料同化工作流程，并讨论其在性能和效率方面可带来的优势。除讲座外，还将安排讨论和实操环节。主要主题：资料同化的基本概念、最优插值……",
           "sessions": []
         }
       ],
@@ -6732,7 +6744,7 @@
           "AI"
         ],
         "summary": "This 5-day training course focuses on describing Data Assimilation (DA) methods and general aspects of assimilating observations. Aspects of the practical implementation of the assimilation techniques for real-size numerical weather prediction (NWP) systems will also be described. A new focus of the course is describing how Machine Learning techniques are being incorporated in the traditional DA workflow, and discuss what advantages they can bring in terms of both performance and efficiency. As well as lectures, there will be discussion and hands-on sessions. Main topics The fundamental data assimilation concepts Optimal Interpolation,…",
-        "summary_zh": "为期5天的培训课程，重点介绍资料同化（DA）方法及同化观测的一般方面，还将介绍同化技术在实际规模数值天气预报（NWP）系统中的实际应用。课程的新重点是介绍机器学习技术如何融入传统资料同化工作流程，并讨论其在性能和效率方面可带来的优势。除讲座外，还将安排讨论和实操环节。主要主题：资料同化的基本概念、最优插值……",
+        "summary_zh": "为期5天的培训课程，重点介绍资料同化（DA）方法及同化观测的一般方面，还将介绍同化技术在真实规模数值天气预报（NWP）系统中的实际实施。课程的新重点是介绍机器学习技术如何融入传统资料同化工作流程，并讨论其在性能和效率方面可带来的优势。除讲座外，还将安排讨论和实操环节。主要主题：资料同化的基本概念、最优插值……",
         "sessions": []
       },
       "primary_topics": [
@@ -6985,7 +6997,7 @@
       "organizer": "ECMWF Events (Indico)",
       "organizer_zh": "ECMWF Events (Indico)",
       "summary": "This 4-day course aims to enhance participants’ ability to examine, assess, and utilise ECMWF forecast products and to provide advanced training on the operational aspects of the ECMWF forecasting system. The training is designed primarily for operational forecasting staff and those who are (or will be) using ECMWF forecast products directly in their role. Main topics The programme combines lectures covering key components of the ECMWF forecasting system and forecast products with interactive, hands-on sessions. Working in small groups alongside expert trainers, participants will analyse forecast case studies to assess forecast performance…",
-      "summary_zh": "本课程为期4天，旨在提升学员检查、评估和利用ECMWF预报产品的能力，并就ECMWF预报系统的业务运行方面提供高级培训。培训主要面向业务预报人员，以及在其岗位中直接使用（或将要使用）ECMWF预报产品的人员。主要主题：课程将涵盖ECMWF预报系统关键组成部分和预报产品的讲座与互动实践环节相结合。学员将分成小组，与专家培训师一起分析预报案例研究，以评估预报表现……",
+      "summary_zh": "本课程为期4天，旨在提升学员检查、评估和利用ECMWF预报产品的能力，并就ECMWF预报系统的业务运行方面提供进阶培训。培训主要面向业务预报人员，以及目前或将来在工作中直接使用ECMWF预报产品的人员。主要内容：课程将讲解ECMWF预报系统及预报产品关键组成部分的讲座与互动实操环节相结合。学员将分成小组，在专家培训师指导下分析预报案例，以评估预报表现……",
       "topics": [
         "machine learning",
         "physics"
@@ -6998,7 +7010,7 @@
           "detail_path": "opportunities/training-course-use-and-interpretation-of-ecmwf-products-c6af8cd6.html",
           "official_url": "https://events.ecmwf.int/event/576/",
           "location": "ECMWF, Reading",
-          "location_zh": "ECMWF, Reading",
+          "location_zh": "ECMWF，Reading",
           "start_date": "2027-01-25",
           "end_date": "2027-01-28",
           "deadline": "2026-09-27",
@@ -7019,7 +7031,7 @@
           ],
           "secondary_topics": [],
           "summary": "This 4-day course aims to enhance participants’ ability to examine, assess, and utilise ECMWF forecast products and to provide advanced training on the operational aspects of the ECMWF forecasting system. The training is designed primarily for operational forecasting staff and those who are (or will be) using ECMWF forecast products directly in their role. Main topics The programme combines lectures covering key components of the ECMWF forecasting system and forecast products with interactive, hands-on sessions. Working in small groups alongside expert trainers, participants will analyse forecast case studies to assess forecast performance…",
-          "summary_zh": "本课程为期4天，旨在提升学员检查、评估和利用ECMWF预报产品的能力，并就ECMWF预报系统的业务运行方面提供高级培训。培训主要面向业务预报人员，以及在其岗位中直接使用（或将要使用）ECMWF预报产品的人员。主要主题：课程将涵盖ECMWF预报系统关键组成部分和预报产品的讲座与互动实践环节相结合。学员将分成小组，与专家培训师一起分析预报案例研究，以评估预报表现……",
+          "summary_zh": "本课程为期4天，旨在提升学员检查、评估和利用ECMWF预报产品的能力，并就ECMWF预报系统的业务运行方面提供进阶培训。培训主要面向业务预报人员，以及目前或将来在工作中直接使用ECMWF预报产品的人员。主要内容：课程将讲解ECMWF预报系统及预报产品关键组成部分的讲座与互动实操环节相结合。学员将分成小组，在专家培训师指导下分析预报案例，以评估预报表现……",
           "sessions": []
         },
         {
@@ -7056,7 +7068,7 @@
         "detail_path": "opportunities/training-course-use-and-interpretation-of-ecmwf-products-c6af8cd6.html",
         "official_url": "https://events.ecmwf.int/event/576/",
         "location": "ECMWF, Reading",
-        "location_zh": "ECMWF, Reading",
+        "location_zh": "ECMWF，Reading",
         "start_date": "2027-01-25",
         "end_date": "2027-01-28",
         "deadline": "2026-09-27",
@@ -7077,7 +7089,7 @@
         ],
         "secondary_topics": [],
         "summary": "This 4-day course aims to enhance participants’ ability to examine, assess, and utilise ECMWF forecast products and to provide advanced training on the operational aspects of the ECMWF forecasting system. The training is designed primarily for operational forecasting staff and those who are (or will be) using ECMWF forecast products directly in their role. Main topics The programme combines lectures covering key components of the ECMWF forecasting system and forecast products with interactive, hands-on sessions. Working in small groups alongside expert trainers, participants will analyse forecast case studies to assess forecast performance…",
-        "summary_zh": "本课程为期4天，旨在提升学员检查、评估和利用ECMWF预报产品的能力，并就ECMWF预报系统的业务运行方面提供高级培训。培训主要面向业务预报人员，以及在其岗位中直接使用（或将要使用）ECMWF预报产品的人员。主要主题：课程将涵盖ECMWF预报系统关键组成部分和预报产品的讲座与互动实践环节相结合。学员将分成小组，与专家培训师一起分析预报案例研究，以评估预报表现……",
+        "summary_zh": "本课程为期4天，旨在提升学员检查、评估和利用ECMWF预报产品的能力，并就ECMWF预报系统的业务运行方面提供进阶培训。培训主要面向业务预报人员，以及目前或将来在工作中直接使用ECMWF预报产品的人员。主要内容：课程将讲解ECMWF预报系统及预报产品关键组成部分的讲座与互动实操环节相结合。学员将分成小组，在专家培训师指导下分析预报案例，以评估预报表现……",
         "sessions": []
       },
       "primary_topics": [
@@ -7512,7 +7524,7 @@
       "organizer": "International Centre for Theoretical Sciences (ICTS-TIFR)",
       "organizer_zh": "International Centre for Theoretical Sciences (ICTS-TIFR)",
       "summary": "Biological physics is poised to make significant advances in the coming decades. As experiments on living systems become ever more quantitative and reproducible, it is imperative to develop models and theoretical frameworks to explain the massive amounts of data. The first decadal survey on biological physics conducted by the National Academies of the USA summarises that “Biological physics, or the physics of living systems, has emerged fully as a field of physics, alongside more traditional fields of astrophysics and cosmology, atomic, molecular and optical physics, condensed matter physics, nuclear physics, particle physics, and plasma…",
-      "summary_zh": "生物物理学有望在未来几十年取得重大进展。随着对生命系统的实验日益定量化和可重复，建立模型和理论框架来解释海量数据变得至关重要。美国国家科学院开展的首次生物物理学十年调查总结道：“生物物理学，即生命系统的物理学，已完全成为物理学的一个领域，与天体物理学和宇宙学、原子、分子和光学物理学、凝聚态物理学、核物理学、粒子物理学和等离子体物理学等更传统的领域并列……",
+      "summary_zh": "生物物理学有望在未来几十年取得重大进展。随着对生命系统的实验日益定量化和可重复，建立模型和理论框架来解释海量数据变得至关重要。美国 National Academies 开展的首个生物物理学十年调查总结道：“生物物理学，即生命系统的物理学，已完全成为一个物理学领域，与天体物理学和宇宙学、原子、分子和光学物理学、凝聚态物理学、核物理学、粒子物理学和等离子体物理学等更传统的领域并列……",
       "topics": [
         "physics",
         "astrophysics",
@@ -7565,7 +7577,7 @@
             "engineering"
           ],
           "summary": "Biological physics is poised to make significant advances in the coming decades. As experiments on living systems become ever more quantitative and reproducible, it is imperative to develop models and theoretical frameworks to explain the massive amounts of data. The first decadal survey on biological physics conducted by the National Academies of the USA summarises that “Biological physics, or the physics of living systems, has emerged fully as a field of physics, alongside more traditional fields of astrophysics and cosmology, atomic, molecular and optical physics, condensed matter physics, nuclear physics, particle physics, and plasma…",
-          "summary_zh": "生物物理学有望在未来几十年取得重大进展。随着对生命系统的实验日益定量化和可重复，建立模型和理论框架来解释海量数据变得至关重要。美国国家科学院开展的首次生物物理学十年调查总结道：“生物物理学，即生命系统的物理学，已完全成为物理学的一个领域，与天体物理学和宇宙学、原子、分子和光学物理学、凝聚态物理学、核物理学、粒子物理学和等离子体物理学等更传统的领域并列……",
+          "summary_zh": "生物物理学有望在未来几十年取得重大进展。随着对生命系统的实验日益定量化和可重复，建立模型和理论框架来解释海量数据变得至关重要。美国 National Academies 开展的首个生物物理学十年调查总结道：“生物物理学，即生命系统的物理学，已完全成为一个物理学领域，与天体物理学和宇宙学、原子、分子和光学物理学、凝聚态物理学、核物理学、粒子物理学和等离子体物理学等更传统的领域并列……",
           "sessions": []
         }
       ],
@@ -7611,7 +7623,7 @@
           "engineering"
         ],
         "summary": "Biological physics is poised to make significant advances in the coming decades. As experiments on living systems become ever more quantitative and reproducible, it is imperative to develop models and theoretical frameworks to explain the massive amounts of data. The first decadal survey on biological physics conducted by the National Academies of the USA summarises that “Biological physics, or the physics of living systems, has emerged fully as a field of physics, alongside more traditional fields of astrophysics and cosmology, atomic, molecular and optical physics, condensed matter physics, nuclear physics, particle physics, and plasma…",
-        "summary_zh": "生物物理学有望在未来几十年取得重大进展。随着对生命系统的实验日益定量化和可重复，建立模型和理论框架来解释海量数据变得至关重要。美国国家科学院开展的首次生物物理学十年调查总结道：“生物物理学，即生命系统的物理学，已完全成为物理学的一个领域，与天体物理学和宇宙学、原子、分子和光学物理学、凝聚态物理学、核物理学、粒子物理学和等离子体物理学等更传统的领域并列……",
+        "summary_zh": "生物物理学有望在未来几十年取得重大进展。随着对生命系统的实验日益定量化和可重复，建立模型和理论框架来解释海量数据变得至关重要。美国 National Academies 开展的首个生物物理学十年调查总结道：“生物物理学，即生命系统的物理学，已完全成为一个物理学领域，与天体物理学和宇宙学、原子、分子和光学物理学、凝聚态物理学、核物理学、粒子物理学和等离子体物理学等更传统的领域并列……",
         "sessions": []
       },
       "primary_topics": [
