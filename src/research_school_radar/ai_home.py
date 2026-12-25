@@ -6,7 +6,8 @@ from datetime import date
 from typing import Any, Sequence
 
 from .evidence import (
-    document_key, document_owners, is_discovery_item, linked_date_sources, record_origin, supplement_sources,
+    document_key, document_owners, is_discovery_item, is_discovery_track, linked_date_sources, record_origin,
+    supplement_sources,
 )
 from .extract import onsite_registration_closed
 from .fee_extraction import _fee_to_eur, fee_conflicts_with_evidence
@@ -73,7 +74,7 @@ def merge_ai_for_homepage(
             matched = owners[key]
             # No row-specific locator accompanies a page-level extraction.
             # Never pick a catalogue row by order, or mint another copy.
-            if matched is not None and not matched.discovery_verified:
+            if matched is not None and not matched.discovery_verified and not is_discovery_track(matched):
                 _enrich_candidate(matched, item, profile)
             continue
         if (not discovery, doc) in owners:

@@ -5,6 +5,14 @@ from .evidence import document_key
 from .record_audit import audit_key
 
 
+def _by_page(records):
+    index = {}
+    for item in records:
+        if item.source_layer == "discovery":
+            index.setdefault(item.source_url, {})[item.identity_key.strip()] = item
+    return index
+
+
 def discovery_outcomes(accepted_urls, known_urls, selected, pages, extracted, ranked, audits, approved,
                        *, recovered=(), enriched=()):
     """Match redirects to requested URLs. Never alter records or publication decisions."""
@@ -13,7 +21,7 @@ def discovery_outcomes(accepted_urls, known_urls, selected, pages, extracted, ra
     links = {p.source.url: p.source.notes.removeprefix("Lead: ") for p in recovered
              if p.source.notes.removeprefix("Lead: ") in fetched.values()}
     fetched.update({p.source.url: p.url for p in recovered if p.source.url in links})
-    initial = {item.source_url for item in extracted}
+    initial = _by_page(extracted)
     pages_seen = []
     for url in dict.fromkeys([*accepted_urls, *links]):
         final = fetched.get(url)
@@ -29,14 +37,12 @@ def discovery_outcomes(accepted_urls, known_urls, selected, pages, extracted, ra
         elif not final:
             row["outcome"] = "fetch_failed"
         pages_seen.append(row)
-    return attribute_outcomes(pages_seen, ranked, audits, approved, enriched=enriched)
+    return attribute_outcomes(pages_seen, ranked, audits, approved, enriched=enriched, initial=initial)
 
 
-def attribute_outcomes(pages_seen, ranked, audits, approved, *, enriched=()):
+def attribute_outcomes(pages_seen, ranked, audits, approved, *, enriched=(), initial=None):
     """Join fresh or saved fetch rows to the corresponding scan's discovery records."""
-    retained = {item.source_url: item for item in ranked if item.source_layer == "discovery"}
-    merged = {item.source_url: item for item in enriched if item.source_layer == "discovery"}
-    verified = {item.source_url: item for item in approved if item.source_layer == "discovery"}
+    retained, merged, verified = map(_by_page, (ranked, enriched, approved))
     by_key = {item["audit_key"]: item for item in audits or [] if item.get("audit_key")}
     outcomes = []
     for page in pages_seen:
@@ -45,36 +51,53 @@ def attribute_outcomes(pages_seen, ranked, audits, approved, *, enriched=()):
             continue
         row = {k: page[k] for k in ("url", "resolved_url", "linked_from", "fetched", "extracted") if k in page}
         final = row.get("resolved_url", row["url"])
-        record = verified.get(final) or merged.get(final) or retained.get(final)
-        # A redirect may land on a fixed collector's URL. Its own audit is
-        # unrelated unless it matches the discovery candidate's record key.
-        audit = by_key.get(audit_key(record)) if record else None
-        row.update(ranked=final in retained, audited=audit is not None)
-        if record:
-            for key in ("start_date", "end_date", "deadline"):
-                value = getattr(record, key, None)
-                row[key] = value.isoformat() if value else None
-        if final in verified:
-            row["outcome"] = "published" if is_display_candidate(verified[final]) else "publication_blocked"
-        elif audit:
-            if audit.get("gate_publication"):
-                row["outcome"] = "audit_rejected"
-            elif audit.get("discovery_verified") is True:
-                row["outcome"] = "publication_blocked"
-            else:
-                row["outcome"] = "unverified"
-            row["audit_warnings"] = audit.get("validation_warnings", [])
-            row["audit_fields"] = sorted({i["field"] for i in audit.get("issues", []) if i.get("field")})
-        elif record:
-            failures = record.failed_hard_conditions
-            row["outcome"] = "hard_conditions" if failures else "not_audited"
-            row["failed_hard_conditions"] = list(failures)
-        elif row["extracted"]:
-            row["outcome"] = "merged_or_removed"
+        originals = (initial or {}).get(final, {})
+        kept, updated, visible = (index.get(final, {}) for index in (retained, merged, verified))
+        keys = originals.keys() or kept.keys() | updated.keys() | visible.keys()
+        if len(keys) > 1:
+            # One URL still occupies just one fetch slot. Never flatten a sibling's
+            # dates and another sibling's audit into the same edition.
+            tracks = [
+                dict(identity_key=key, **_decision(row["extracted"], kept.get(key), updated.get(key),
+                                                   visible.get(key), by_key, originals.get(key)))
+                for key in sorted(keys)
+            ]
+            row.update(tracks=tracks, ranked=any(t["ranked"] for t in tracks),
+                       audited=any(t["audited"] for t in tracks),
+                       outcome="published" if any(t["outcome"] == "published" for t in tracks) else "multiple_tracks")
         else:
-            row["outcome"] = "no_extraction"
+            key = next(iter(keys), "")
+            row.update(_decision(row["extracted"], kept.get(key), updated.get(key), visible.get(key), by_key))
         outcomes.append(row)
     return outcomes
+
+
+def _decision(extracted, retained, merged, verified, by_key, original=None):
+    record = verified or merged or retained
+    audit = by_key.get(audit_key(record)) if record else None
+    row = dict(extracted=extracted, ranked=retained is not None, audited=audit is not None)
+    if record or original:
+        for key in ("start_date", "end_date", "deadline"):
+            value = getattr(record or original, key, None)
+            row[key] = value.isoformat() if value else None
+    if verified:
+        row["outcome"] = "published" if is_display_candidate(verified) else "publication_blocked"
+    elif audit:
+        if audit.get("gate_publication"):
+            row["outcome"] = "audit_rejected"
+        elif audit.get("discovery_verified") is True:
+            row["outcome"] = "publication_blocked"
+        else:
+            row["outcome"] = "unverified"
+        row["audit_warnings"] = audit.get("validation_warnings", [])
+        row["audit_fields"] = sorted({i["field"] for i in audit.get("issues", []) if i.get("field")})
+    elif record:
+        failures = record.failed_hard_conditions
+        row["outcome"] = "hard_conditions" if failures else "not_audited"
+        row["failed_hard_conditions"] = list(failures)
+    else:
+        row["outcome"] = "merged_or_removed" if extracted else "no_extraction"
+    return row
 
 
 def search_metrics(outcomes):

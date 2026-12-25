@@ -1065,3 +1065,29 @@ and extraction changed together. Some candidates are third-party notices.
 The additional eight reference calls are drawn from registry-linked pages.
 Reuse these as regressions and measure complete rotations on fresh calls.
 Neither a URL hit nor a rule extraction demonstrates a publishable listing.
+
+## 2026-12-25 — One application page with separate eligibility tracks
+
+The Vienna BioCenter research school has a yearless banner and a reciprocal
+application guide. Its two mandatory periods start on July 1 and June 1,
+respectively. Taking the first interval or aggregating the date range would
+misstate attendance for one of the groups. Use the labelled admission blocks,
+check the call and milestone dates, and link each track to its named form
+within the official guide. The external form pages returned no readable text
+to the HTTP client. No form was submitted.
+
+In the December 25 trial replay, the same 38 selected search results yielded
+31 fetched pages. One cached application guide within the existing link budget
+increased the rule-based candidates from 21 to 23. Both new records have their
+own evidence and detail path. Exact date matches increased from one to two
+across the four reference sets. Only the Open Program is a benchmark case.
+The two official search hits were unchanged.
+
+The initial audit confused the general invitation with a track restriction.
+Pinning the actual eligibility heading and account instructions exposed a
+second issue. The verifier rejected a literal quote containing both the named
+link and the sentence before it. It now checks inclusion in the exact track
+section and overlap by full containment with that link. Replaying the same
+two DeepSeek responses against identical record and evidence packets passed
+the local publication gates. These are development replays of one school.
+The scan snapshots and public records were left unchanged.

@@ -403,9 +403,12 @@ def run_scan(
     cache = _load_ai_cache(ai_config_path, data_dir=data_dir, refresh=refresh_ai_cache) if (
         enable_semantic or enable_llm_extraction
     ) else None
+    # Multi-route pages are audited per track. A page-level extraction
+    # could otherwise reintroduce a combined record after a failed join.
+    extraction_pages = [p for p in semantic_pages if p.source.layer != "discovery" or p.url not in linked.scoped_urls]
     if enable_semantic:
         semantic_chunks, semantic_ok = _write_semantic_outputs(
-            ai_config_path, semantic_pages, ranked, site_dir, reports_dir, cache=cache
+            ai_config_path, extraction_pages, ranked, site_dir, reports_dir, cache=cache
         )
     if enable_llm_extraction:
         if not semantic_ok:
@@ -423,7 +426,7 @@ def run_scan(
                 ai_config_path,
                 semantic_chunks,
                 ranked,
-                semantic_pages,
+                extraction_pages,
                 site_dir,
                 reports_dir,
                 cache=cache,

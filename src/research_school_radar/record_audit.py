@@ -19,7 +19,7 @@ from .models import Candidate, Page
 from .financial_normalization import financial_terms
 from .discovery_input import verified_discovery_claims
 from .evidence import (
-    candidate_documents, document_key, document_owners, evidence_url, is_discovery_item,
+    candidate_documents, document_key, document_owners, evidence_url, is_discovery_item, is_discovery_track,
     linked_date_sources, required_page_quotes, supplement_sources,
 )
 from .utils import clean_space, content_hash, load_yaml
@@ -135,6 +135,8 @@ def record_context(candidate: Candidate) -> dict[str, Any]:
     return {
         **({"date_sources": linked} if linked else {}),
         **({"supplement_sources": supplements} if supplements else {}),
+        **({"application_track": candidate.evidence_excerpts.get("track_heading", "")}
+           if is_discovery_track(candidate) else {}),
         "audit_date": current_date(date.today).isoformat(),
         "title": candidate.title,
         "organizer": candidate.organizer,
@@ -249,6 +251,13 @@ def build_evidence_packet(
     # Free-form page windows and page-level AI snippets have no row identity.
     discovery = candidate.source_layer == "discovery"
     candidate_urls = {doc for doc in candidate_documents(candidate) if (discovery, doc) not in shared_docs}
+    if is_discovery_track(candidate):
+        # A named track may own literal spans on a shared document. It never
+        # owns arbitrary page windows, even when its sibling was filtered out.
+        from .linked_tracks import track_windows
+        for url, text in track_windows(candidate, pages, config.max_chars_per_snippet):
+            snippets.append(("official_page", url, text))
+        candidate_urls.clear()
     anchors, spare = _required_windows(candidate, config)
     pinned: dict[str, list[tuple[str, str, str]]] = {}
     for page in pages:
@@ -814,6 +823,16 @@ def _audit_prompt(context: dict[str, Any], evidence: Sequence[dict[str, str]]) -
         "For application_link cite a literal official_page excerpt from the application URL itself.\n"
         if context.get("date_sources") or context.get("supplement_sources") else ""
     )
+    if context.get("application_track"):
+        linked_rule += (
+            "This record covers just one application track. Verify its name, required attendance and "
+            "eligibility against that section and check whether any shared benefits apply to it. "
+            "The application_link field points to the fetched instructions. Verify that they provide a usable "
+            "path to the correct form, including any required steps. Quote the full sentence containing the "
+            "named form link and its track name (at least 20 characters). "
+            "A generic overview or an unrelated portal is insufficient. "
+            "If the scope is ambiguous or conflicts with the general call, flag the discrepancy.\n"
+        )
     discovery_schema = (
         ',"discovery_verification":{' + ','.join(
             f'"{field}":{{"verified":false,"evidence_ids":["E1"],"quote":"literal official_page excerpt"}}'

@@ -3,7 +3,7 @@ from __future__ import annotations
 from datetime import date
 from typing import Any
 
-from .evidence import evidence_url, supplement_sources
+from .evidence import evidence_url, is_discovery_track, supplement_sources
 from .localization import date_zh, financial_summary_zh, mode_zh, status_zh, topics_label_zh
 from .models import Candidate
 from .detail_content import normalize_detail_sections
@@ -40,7 +40,13 @@ def _official_evidence(candidate: Candidate) -> dict[str, dict[str, str]]:
         ("funding", "detail.funding.evidence", "Funding evidence", candidate.funding_evidence),
         # The eligibility summary may be editorial or translated, never quote it.
         ("eligibility", "detail.eligibility.evidence", "Eligibility evidence", ""),
+        ("application_instructions", "detail.track.application", "How to apply for this track", ""),
     ):
+        if key == "application_instructions" and (
+            not is_discovery_track(candidate) or not candidate.discovery_verified
+            or candidate.evidence_sources.get(key) != candidate.application_link
+        ):
+            continue
         excerpt = candidate.evidence_excerpts.get(key, "").strip()
         text = excerpt or legacy.strip()
         if not text:

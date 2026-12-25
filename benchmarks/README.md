@@ -161,6 +161,14 @@ the last scan, keeping deadlines on that day. A missing stage in any report
 leaves the combined stage unmeasured. Use the per-scan counts to distinguish
 repeat hits from new editions. The benchmark never issues searches.
 
+When one official URL lists several independently selectable tracks, the
+private outcome keeps a single fetched page with nested track decisions.
+Only a unique match on start, end and deadline can contribute extraction,
+audit or publication credit. For instance, the Vienna BioCenter reference
+covers the Open Program only. A decision for Talents for Future cannot
+satisfy that reference. Keep the other track out of the denominator until
+the reference design supports independent labels on a shared URL.
+
 
 ## Field evidence retrieval
 

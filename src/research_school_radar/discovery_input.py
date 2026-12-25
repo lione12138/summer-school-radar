@@ -59,7 +59,7 @@ def fetch_discovery_page(source, *, exact_path=False):
 
 def verified_discovery_claims(payload, evidence, candidate):
     """Require affirmative claims tied to literal fetched-page excerpts."""
-    from .evidence import document_key, linked_date_sources, required_page_quotes, supplement_sources
+    from .evidence import document_key, is_discovery_track, linked_date_sources, required_page_quotes, supplement_sources
 
     claims = payload.get("discovery_verification")
     if payload.get("verdict") != "pass" or not isinstance(claims, dict):
@@ -101,6 +101,15 @@ def verified_discovery_claims(payload, evidence, candidate):
         sources = [by_id[key] for key in ids]
         if field == "application_link":
             sources = [item for item in sources if document_key(item["source_url"]) == application]
+            if is_discovery_track(candidate):
+                link = candidate.evidence_excerpts.get("application_link", "")
+                section = candidate.evidence_excerpts.get("application_instructions", "")
+                name = candidate.title.rsplit(" – ", 1)[-1]
+                # A literal citation can include the prerequisite sentence
+                # before the link, but cannot come from a different section.
+                if (not link or not name or name not in quote or quote not in section
+                        or not (link in quote or quote in link)):
+                    return False
         if not any(quote in clean_space(item["text"]) for item in sources):
             return False
     return application in documents

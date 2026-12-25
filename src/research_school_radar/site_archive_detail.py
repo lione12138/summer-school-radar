@@ -44,7 +44,7 @@ def _evidence(doc: BeautifulSoup) -> list[dict[str, str]]:
     items = []
     labels = {
         "detail.fee.evidence", "detail.funding.evidence", "detail.eligibility.evidence",
-        "detail.deadline", "table.duration", "detail.source",
+        "detail.deadline", "table.duration", "detail.source", "detail.track.application",
     }
     for item in doc.select(".evidence-item"):
         heading, quote_tag = item.select_one("summary"), item.select_one("blockquote")

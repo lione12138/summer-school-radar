@@ -65,6 +65,33 @@ def test_field_quotes_and_links_survive_localization_and_archiving(school, tmp_p
             assert "noopener" in item.a["rel"]
 
 
+@pytest.mark.parametrize(("language", "label"), [
+    ("en", "How to apply for this track"), ("zh", "该方向的申请步骤"),
+])
+def test_only_verified_track_instructions_are_shown_and_archived(school, tmp_path, language, label):
+    quote = "Foothills Track Application Link Create an account first. Apply at the Foothills Track Link."
+    school.evidence_excerpts["application_instructions"] = quote
+    record_origin(school, "application_instructions", school.application_link)
+    assert quote not in render_opportunity_detail(school)
+    school.identity_key = "discovery-track:foothills:2027"
+    html = render_opportunity_detail(school)
+    target = tmp_path / "track.html"
+    target.write_text(html, encoding="utf-8")
+    edition = {"detail_path": "opportunities/track.html", "deadline_status": "closed"}
+    programme = {"title": school.title, "organizer": school.organizer, "slug": "foothills"}
+    assert refresh_archive_detail(target, edition, programme)
+    for version in (html, target.read_text(encoding="utf-8")):
+        doc = BeautifulSoup(localize_html(
+            version, language=language, page_path=edition["detail_path"], root_prefix="../../",
+            i18n=read_i18n_contract(read_static_asset("js/i18n.js")),
+        ), "html.parser")
+        block = next(item for item in doc.select(".evidence-item") if item.summary.get_text(strip=True) == label)
+        assert block.blockquote.get_text(strip=True) == quote
+        assert block.blockquote["cite"] == block.a["href"] == school.application_link
+    school.discovery_verified = False
+    assert quote not in render_opportunity_detail(school)
+
+
 @pytest.mark.parametrize("origin", [
     "", "javascript:alert(1)", "https://[invalid", "http://example.org/faq", "https://other.org/faq",
 ])

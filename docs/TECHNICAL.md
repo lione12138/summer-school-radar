@@ -1293,6 +1293,24 @@ teaching interval and a single open application deadline respectively.
 Conflicting dates, a competing edition, stale pages, tracks or sessions stop
 the join. An explicit teaching date in a sidebar can invalidate a match.
 
+Named application tracks have a separate, narrower rule. A research school's
+undated landing page must show an open call and a closing day and month, name
+the programme and link to one same-host How to Apply page. The instructions
+must link back, repeat the name, date the call and agree on the deadline.
+Two to four adjacent, named eligibility sections must each own one mandatory
+attendance period, admission evidence and a distinct, labelled form.
+Conflicts with repeated dates or missing track evidence invalidate the split.
+This uses the same one-hop budget. The scanner does not visit form portals.
+
+Each track has its own programme and edition keys. Common benefits require
+whole-cohort wording and an unrestricted heading. Page-level AI cannot fill
+these rows. The audit reconstructs the split from both fresh pages and checks
+literal excerpts within the original snippet budget. Its application citation
+must identify the matching form inside that track's instructions. Approved
+details and archives show those instructions and link to the official guide.
+The private report counts a shared page once and keeps its separate decisions
+under `tracks`. Benchmarks require one unique match on both dates and cutoff.
+
 An overview in the original search inputs can also link to direct Dates,
 Fees, Funding, Eligibility and FAQ children. The path segment, anchor and
 child title must agree on one role. Each child must link back by edition

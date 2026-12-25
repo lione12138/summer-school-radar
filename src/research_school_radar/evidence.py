@@ -34,6 +34,10 @@ def is_discovery_item(item: dict[str, Any]) -> bool:
     return item.get("source_layer") == "discovery" or str(item.get("source_name", "")).startswith("Discovery:")
 
 
+def is_discovery_track(row: Candidate) -> bool:
+    return row.source_layer == "discovery" and row.identity_key.startswith("discovery-track:")
+
+
 def candidate_documents(candidate: Candidate) -> set[str]:
     urls = (candidate.source_url, candidate.application_link, *candidate.evidence_sources.values())
     return {document_key(url) for url in urls} - {""}
@@ -108,6 +112,11 @@ def required_page_quotes(candidate: Candidate) -> list[tuple[str, str]]:
         dates = {field: evidence_url(candidate, field) for field in ("deadline", "duration")}
     quotes = [(url, getattr(candidate, field + "_evidence")) for field, url in dates.items()]
     quotes.extend((url, candidate.evidence_excerpts[field]) for field, url in supplements.items())
+    if is_discovery_track(candidate):
+        quotes.append((candidate.source_url, candidate.summary))
+        for field, text in candidate.evidence_excerpts.items():
+            if field not in supplements:
+                quotes.append((candidate.evidence_sources.get(field, ""), text))
     return quotes
 
 

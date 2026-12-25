@@ -15,6 +15,7 @@ from time import sleep
 import requests
 from bs4 import BeautifulSoup
 
+from .application_tracks import has_track_sections
 from .date_extraction import _date_ranges
 from .discovery_input import fetch_discovery_page
 from .edition_links import (
@@ -24,6 +25,7 @@ from .edition_links import (
 from .evidence import evidence_url, record_origin
 from .extract import extract_candidate
 from .linked_fields import APPLICATION_ROUTE, missing_roles, supplement
+from .linked_tracks import split_tracks, track_target
 from .models import Candidate, Page, Source
 from .run_date import current_date
 from .utils import clean_space
@@ -35,6 +37,7 @@ class Completion:
     evidence: list[Page] = field(default_factory=list)
     attempt_log: list[str] = field(default_factory=list)
     outcomes: list[dict] = field(default_factory=list)
+    scoped_urls: set[str] = field(default_factory=set)
 
     @property
     def attempted(self) -> set[str]:
@@ -219,7 +222,8 @@ def _supplements(docs: _Documents, profile: dict) -> None:
     # Only original search results may initiate another request. A fetched
     # overview may supply facts to an application, never lead to a second hop.
     for key, page in docs.available.items():
-        if (key in sources or page.source.layer != "discovery" or not _edition(page.title, page.url)
+        if (key in sources or page.url in result.scoped_urls
+                or page.source.layer != "discovery" or not _edition(page.title, page.url)
                 or not APPLICATION_ROUTE.search(page.text)
                 or not child_targets(page).get("dates")):
             continue
@@ -265,12 +269,38 @@ def _supplements(docs: _Documents, profile: dict) -> None:
     ]
 
 
+def _named_routes(docs: _Documents, profile: dict) -> None:
+    """Undated parents have no ordinary row. Do not use a generic first range."""
+    result = docs.result
+    pages = [p for p in docs.available.values() if p.source.layer == "discovery"]
+    for page in pages:
+        if has_track_sections(page):
+            result.scoped_urls.add(page.url)
+    for parent in sorted(pages, key=lambda p: p.url not in docs.rechecks):
+        if parent.url in result.scoped_urls or not (url := track_target(parent)):
+            continue
+        result.scoped_urls.add(parent.url)
+        form, trace = docs.obtain(parent.url, url, "application_tracks")
+        if form is None or form.source.layer != "discovery":
+            continue
+        result.scoped_urls.add(form.url)
+        rows = split_tracks(parent, form, profile)
+        if not rows:
+            trace["outcome"] = "unconfirmed_tracks"
+            continue
+        result.evidence.append(form)
+        result.candidates.extend(rows)
+        trace.update(outcome="completed", tracks=len(rows),
+                     fields=["duration", "deadline", "eligibility", "application_link"])
+
+
 def complete_editions(pages: list[Page], candidates: list[Candidate], profile: dict, *, limit: int = 4,
                       recheck_urls: set[str] | None = None) -> Completion:
     """Pair instructions with the overview, then fill gaps from scoped child pages."""
     result = Completion([])
     docs = _Documents(pages, result, limit, recheck_urls or set())
-    consumed = set()
+    _named_routes(docs, profile)
+    consumed = {url.rstrip("/") for url in result.scoped_urls}
     # Preserve search order within both groups. Rechecks are otherwise
     # appended last by the scanner and can starve behind new leads.
     for row in sorted(candidates, key=lambda row: row.source_url not in docs.rechecks):

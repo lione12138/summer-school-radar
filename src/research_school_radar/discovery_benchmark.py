@@ -74,6 +74,10 @@ def evaluate(gold: dict, capture: dict) -> dict:
     return _measure(programmes, aliases, capture, as_of=gold["as_of"], live=False)
 
 
+def _dates(record: dict) -> tuple:
+    return record.get("start_date"), record.get("end_date"), record.get("deadline")
+
+
 def _measure(programmes: dict, aliases: dict, capture: dict, *, as_of: str, live: bool) -> dict:
     """Never infer one stage from another. Partner links can bypass search."""
     downstream = ("fetched", "extracted", "audited", "published")
@@ -121,13 +125,24 @@ def _measure(programmes: dict, aliases: dict, capture: dict, *, as_of: str, live
             continue
         school = programmes[key]
         expected = (school["start"], school["end"], school["deadline"])
-        actual = (row.get("start_date"), row.get("end_date"), row.get("deadline"))
+        fetched = row.get("fetched")
+        if "tracks" in row:
+            # Page totals describe any sibling. Only a unique matching schedule
+            # can identify the benchmark edition and its own downstream stages.
+            tracks = [t for t in row["tracks"] if _dates(t) == expected]
+            if len(tracks) != 1:
+                if fetched and (tracks or not live):
+                    matched["fetched"].add(key)
+                mismatch.add(key)
+                continue
+            row = tracks[0]
+        actual = _dates(row)
         # URLs can be reused annually. A fetch may have no candidate yet,
         # but an explicitly conflicting edition cannot count as this call.
         if live and any(value and value != target for value, target in zip(actual, expected)):
             mismatch.add(key)
             continue
-        if row.get("fetched"):
+        if fetched:
             matched["fetched"].add(key)
         if live and actual != expected:
             if row.get("extracted") or row.get("audited") or row.get("outcome") == "published":
