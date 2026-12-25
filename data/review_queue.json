@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-24",
+  "generated": "2026-12-25",
   "review_queue": [
     {
       "title": "Advanced Imaging in Neuroscience",
@@ -178,14 +178,15 @@
         "available": true,
         "validated_confidence": "low",
         "validation_warnings": [
+          "location_context_weak",
           "funding_context_weak"
         ],
-        "chinese_summary": "第八届气候动力学理论、机制与分层建模暑期学校，主题为全球波动与局地极端事件，于2027年7月12日至23日举行。课程涵盖热带和温带波动、遥相关、极端事件及气候变化中的波动动力学，并包括分析工具实践培训和小组项目。申请截止日期为2027年3月5日，无注册费；有限数量的资助可用于支持入选参与者，优先考虑发展中国家的参与者。",
+        "chinese_summary": "这是第八届气候动力学理论、机制与分层建模暑期学校，主题为全球波动与局地极端事件，于2027年7月12日至23日在意大利的里雅斯特举行。申请开放，截止日期为2027年3月5日；不收取注册费。有限数量的资助可用于支持入选参与者参会，并优先考虑来自发展中国家的参与者。",
         "extracted_deadline": "2027-03-05",
         "extracted_fee": "There is no registration fee.",
         "extracted_funding": "A limited number of grants are available to support the attendance of selected participants, with priority given to participants from developing countries.",
         "evidence_fields": {
-          "deadline": "Poster **DEADLINE: 05/03/2027** Organizers Simona Bordoni (University of Trento, Italy), Daniela Domeisen (University of Lausanne, Switzerland), Vera Melinda Galfi (VU Amsterdam, The Netherlands), Valerio Lembo (ISAC, Italy), Jacopo Riboldi (ETH Zurich, Switzerland), Local Organiser",
+          "deadline": "rignano I - 34151 Trieste (Italy) The call for applications is open Please click on ' Apply here ' to submit your application Deadline: 5 March 2027 An ICTP Meeting We invite applications to the 8th ICTP summer school on Theory, Mechanisms and Hierarchical Modelling of Climate Dynamics. | Poster **DEADLINE: 05/03/2027** Organizers Simona Bordoni (University of Trento, Italy), Daniela Domeisen (University of Lausanne, Switzerland), Vera Melinda Galfi (VU Amsterdam, The Netherlands), Valerio Lembo",
           "fee": "There is no registration fee.",
           "funding": "Grants: A limited number of grants are available to support the attendance of selected participants, with priority given to participants from developing countries."
         }
@@ -375,81 +376,6 @@
       }
     },
     {
-      "title": "Perimeter Institute Undergraduate Summer School 2027",
-      "url": "https://mvungi.ictechmw.com/scholarship?id=243",
-      "organizer": "",
-      "source_layer": "discovery",
-      "location": "",
-      "dates": {
-        "start": "2027-06-14",
-        "end": "2027-06-25",
-        "duration_days": 12
-      },
-      "deadline": "2027-01-17",
-      "deadline_status": "open",
-      "financial_access_status": "funded",
-      "fee": "",
-      "fee_eur": null,
-      "topics": [
-        "geospatial",
-        "GIS",
-        "AI",
-        "data science",
-        "physics",
-        "materials science",
-        "engineering",
-        "mechanics",
-        "architecture"
-      ],
-      "needs_review": [
-        "in-person status is uncertain"
-      ],
-      "confidence": 0.75,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.75,
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "offered",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "conditional",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "benefit_facts": [
-        {
-          "benefit": "travel",
-          "status": "conditional",
-          "evidence": "Selected students receive travel support",
-          "source_url": "https://mvungi.ictechmw.com/scholarship?id=243"
-        }
-      ],
-      "topic_evidence": {
-        "geospatial": "d Engineering · Closes 15 Jan 2027 GeoTech Erasmus Mundus MSc in Geospatial Technologies Scholarship 2027 Geospatial Science and GIS · Closes 07 Jan 2027 QuBiD Erasmus Mundus",
-        "GIS": "Geospatial Technologies Scholarship 2027 Geospatial Science and GIS · Closes 07 Jan 2027 QuBiD Erasmus Mundus Joint Master in Quantitative Biodiversity 2027–2029 Biodi",
-        "AI": "Skip to content Malawi's digital, AI-powered career and workforce platform info@ictechmw.com +265 882 659 516 Perimeter Institute Underg",
-        "data science": "t Master in Quantitative Biodiversity 2027–2029 Biodiversity and Data Science · Closes 15 Jan 2027 Global Youth Biodiversity Network Indigenous Youth Biodiversity Workshop 2027",
-        "physics": "Perimeter Institute Undergraduate Summer School 2027 Theoretical Physics 17 Jan 2027 Join a free theoretical physics school in Waterloo, Canada, 14–25 June 2027. Selected s",
-        "materials science": "ecture and Civil Engineering · Closes 31 Jan 2027 AMASE Advanced Materials Science and Engineering Erasmus Mundus Master 2027 Materials Science and Engineering · Closes 15 Jan 2027 G",
-        "engineering": "nformation Modelling Scholarships 2027/28 Architecture and Civil Engineering · Closes 31 Jan 2027 AMASE Advanced Materials Science and Engineering Erasmus Mundus Master 2027 Ma",
-        "mechanics": "physics studies in 2028 or later and know classical and quantum mechanics before the school. Apply via AcademicJobsOnline with transcripts and the requested supporting mater",
-        "architecture": "an Master in Building Information Modelling Scholarships 2027/28 Architecture and Civil Engineering · Closes 31 Jan 2027 AMASE Advanced Materials Science and Engineering Erasmus"
-      },
-      "evidence": {
-        "deadline": "Application deadline: 2027-01-17",
-        "duration": "14–25 June 2027",
-        "fee": "",
-        "funding": "Selected students receive travel support, accommodation and food.",
-        "mode": ""
-      },
-      "ai_advisory": {
-        "available": false
-      }
-    },
-    {
       "title": "Strengthening AI in Africa",
       "url": "https://deeplearningindaba.com/",
       "organizer": "Deep Learning Indaba",
@@ -619,22 +545,7 @@
         "mode": ""
       },
       "ai_advisory": {
-        "available": true,
-        "validated_confidence": "medium",
-        "validation_warnings": [
-          "location_context_weak",
-          "missing_evidence_id:other_deadlines",
-          "funding_context_weak"
-        ],
-        "chinese_summary": "2027年4月5日至9日在ICTP举办的超弦理论及相关主题春季学校，无注册费；有限数量的资助可用于支持入选参与者，优先考虑来自发展中国家的参与者。申请资助或签证支持者截止2026年12月15日，其他申请者截止2027年2月15日。",
-        "extracted_deadline": "2027-02-15",
-        "extracted_fee": "No registration fee",
-        "extracted_funding": "A limited number of grants are available to support the attendance of selected participants, with priority given to participants from developing countries.",
-        "evidence_fields": {
-          "deadline": "Activity e-mail: smr4345@ictp.it Abstract Templates The deadline for applicants requesting financial and/or visa support is 15 December 2026; the deadline for all other applicants is 15 February 2027. | **DEADLINE: 15/02/2027** Organizers Bissi Agnese (ICTP), Acharya Bobby (ICTP), Benini Francesco (SISSA), Local Organiser: Pavel Putrov (ICTP) Co-sponsors GO TO SCIENTIFIC CALENDAR Facebook Twitter Youtube Instagram L",
-          "fee": "There is no registration fee.",
-          "funding": "Grants: A limited number of grants are available to support the attendance of selected participants, with priority given to participants from developing countries."
-        }
+        "available": false
       }
     },
     {
@@ -708,20 +619,7 @@
         "mode": ""
       },
       "ai_advisory": {
-        "available": true,
-        "validated_confidence": "low",
-        "validation_warnings": [
-          "location_context_weak"
-        ],
-        "chinese_summary": "Karthaus夏季学校（冰盖与冰川在气候系统中的作用）将于2027年5月18日至27日在意大利北部Karthaus举办，课程介绍冰川和冰盖动力学，侧重冰-气候相互作用，计3个EC学分。申请截止日期为2027年1月10日。",
-        "extracted_deadline": "2027-01-10",
-        "extracted_fee": "",
-        "extracted_funding": "",
-        "evidence_fields": {
-          "deadline": "Deadline for applications is 10 January 2027 .",
-          "fee": "",
-          "funding": ""
-        }
+        "available": false
       }
     },
     {
@@ -796,71 +694,6 @@
       }
     },
     {
-      "title": "Contact Us: apro@ucr.edu",
-      "url": "https://apro.ucr.edu/undergrad/msrip",
-      "organizer": "",
-      "source_layer": "discovery",
-      "location": "",
-      "dates": {
-        "start": "2027-06-21",
-        "end": "2027-08-13",
-        "duration_days": 54
-      },
-      "deadline": "2027-01-05",
-      "deadline_status": "open",
-      "financial_access_status": "unresolved",
-      "fee": "",
-      "fee_eur": null,
-      "topics": [
-        "law"
-      ],
-      "needs_review": [
-        "conditional support needs coverage and eligibility review",
-        "in-person status is uncertain",
-        "funding is not explicit and fee is uncertain"
-      ],
-      "confidence": 0.75,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.75,
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "conditional",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "benefit_facts": [],
-      "topic_evidence": {
-        "law": "i.e. master's, doctoral) Must not be applying to medical school, law school, or other professional degree programs Must not have already applied and/or been accepted in"
-      },
-      "evidence": {
-        "deadline": "Application Deadline: Applications will be open from January 5, 2027",
-        "duration": "June 21, 2027-August 13, 2027",
-        "fee": "",
-        "funding": "Research Areas Available (will be based on faculty availability) To view the list of participating faculty for the 2027 academic year, please click here Program Activities Weekly professional development workshops on topics pertinent to the graduate school application process Guidance in developing a research abstract Graduate student experience workshops Successfully presenting your research workshops Cultural and social activities Research Symposium Program Provisions Stipend ($4500); please note stipend is subject to income tax) Program Prohibitions Outside employment during the term of the MSRIP program is prohibited.",
-        "mode": ""
-      },
-      "ai_advisory": {
-        "available": true,
-        "validated_confidence": "low",
-        "validation_warnings": [],
-        "chinese_summary": "MSRIP是面向加州大学河滨分校（UCR）教育和/或经济弱势本科生的八周暑期研究项目。参与者将在教师导师指导下开展导师研究项目，通过工作坊为研究生学习做准备，并在年度研讨会上展示研究成果。2027年项目日期为6月21日至8月13日。",
-        "extracted_deadline": "",
-        "extracted_fee": "",
-        "extracted_funding": "",
-        "evidence_fields": {
-          "deadline": "",
-          "fee": "",
-          "funding": ""
-        }
-      }
-    },
-    {
       "title": "One Health Approach for Emerging Healthcare Challenges through Connecting Human, Animal and Environmental Health",
       "url": "https://extension.ait.ac.th/course/one-health-approach-emerging-healthcare-challenges-through-connecting-human-animal-and",
       "organizer": "Asian Institute of Technology",
@@ -920,7 +753,20 @@
         "mode": ""
       },
       "ai_advisory": {
-        "available": false
+        "available": true,
+        "validated_confidence": "low",
+        "validation_warnings": [
+          "location_context_weak"
+        ],
+        "chinese_summary": "亚洲理工学院（AIT）Extension 于2027年2月15日至19日在泰国举办为期5天的“同一健康”短期培训课程，面向人类与动物健康、农业、食品系统、环境及相关领域的专业人士、政策制定者、研究人员、教育工作者和发展实践者。课程费用为1,500美元（51,000泰铢），包含学费、培训材料、培训日午餐和茶点、考察访问、课程活动当地交通及结业证书。报名截止日期为2027年2月1日。",
+        "extracted_deadline": "2027-02-01",
+        "extracted_fee": "USD 1,500 (THB 51,000). Includes tuition, training materials, lunch and refreshments on training days, study visits, local transport for course activities, and a certificate of completion.",
+        "extracted_funding": "",
+        "evidence_fields": {
+          "deadline": "Registration Deadline: 1 February 2027 Register Here: https://forms.gle/6qSN6XMrS9QYx3mZA For Further Information, Please Contact: Ms.",
+          "fee": "Thanaphorn Thainarong, Program Officer Email: thanaphorn@ait.ac.th | Tel: + 66 80 224 5594 Tuition Fee USD1500.00 Tuition Fee THB ฿ 51000.00 Date Range 15 - 19 Feb 2027 Attachment Attachment Flyer-Integrated One Health Approach_4.pdf Apply Now | Course Fee: USD 1,500 Includes tuition, training materials, lunch and refreshments on training days, the study visits, local transport for course activities and a certificate of completion. | Course Fee: USD 1,500",
+          "funding": ""
+        }
       }
     },
     {
@@ -1317,7 +1163,18 @@
         "mode": "in-person or online and all times are BST. Those applicants"
       },
       "ai_advisory": {
-        "available": false
+        "available": true,
+        "validated_confidence": "low",
+        "validation_warnings": [],
+        "chinese_summary": "牛津高级社会研究方法春季学校提供八门课程选项，学生可选一门或两门，课程可线下或线上参加。参与者还可参加免费的AI社会研究研讨会，内容涵盖访谈、焦点小组、民族志、文本分析等定性研究方法，以及AI在研究过程中的实际应用。",
+        "extracted_deadline": "",
+        "extracted_fee": "",
+        "extracted_funding": "",
+        "evidence_fields": {
+          "deadline": "",
+          "fee": "",
+          "funding": ""
+        }
       }
     },
     {
@@ -1384,19 +1241,138 @@
       },
       "ai_advisory": {
         "available": true,
-        "validated_confidence": "low",
+        "validated_confidence": "medium",
         "validation_warnings": [
-          "fee_value_not_in_evidence"
+          "possibly_past_or_closed"
         ],
-        "chinese_summary": "Tinbergen Institute 在阿姆斯特丹举办的 2027 年机器学习基础及 Python 应用暑期学校，申请截止日期为 2027 年 6 月 28 日；参加至少 80% 课程者可获相当于 3 ECTS 的参与证书。",
+        "chinese_summary": "2027年7月12日至16日在阿姆斯特丹举办的机器学习基础与Python应用暑期课程，面向具有定量背景的研究型硕士生、博士生和博士后，申请截止日期为2027年6月28日。",
         "extracted_deadline": "2027-06-28",
-        "extracted_fee": "Tuition fees and payment information are referenced, but no fee amount or tier is stated in the evidence.",
+        "extracted_fee": "",
         "extracted_funding": "",
         "evidence_fields": {
-          "deadline": "Mode Short-term Language English Venue Tinbergen Institute Amsterdam, Roeterseiland Campus, Building E, Roetersstraat 11, 1018 WB Amsterdam, The Netherlands Capacity 30 participants Fees Tuition Fees and Payment Application deadline June 28, 2027 Apply here Application Form Summer School Contact Summer School Contact Summerschool Summer School Team summerschool@tinbergen.nl Business Data Science The research master program in Business Data",
-          "fee": "Mode Short-term Language English Venue Tinbergen Institute Amsterdam, Roeterseiland Campus, Building E, Roetersstraat 11, 1018 WB Amsterdam, The Netherlands Capacity 30 participants Fees Tuition Fees and Payment Application deadline June 28, 2027 Apply here Application Form Summer School Contact Summer School Contact Summerschool Summer School Team summerschool@tinbergen.nl Business Data Science The research master program in Business Data",
+          "deadline": "Mode Short-term Language English Venue Tinbergen Institute Amsterdam, Roeterseiland Campus, Building E, Roetersstraat 11, 1018 WB Amsterdam, The Netherlands Capacity 30 participants Fees Tuition Fees and Payment Application deadline June 28, 2027 Apply here Application Form Summer School Contact Summer School Contact Summerschool",
+          "fee": "",
           "funding": ""
         }
+      }
+    },
+    {
+      "title": "Summer school \"New avenues for Global Health\"",
+      "url": "https://www.circle-u.eu/open-campus/summer-school-new-avenues-global-health",
+      "organizer": "",
+      "source_layer": "discovery",
+      "location": "Paris",
+      "dates": {
+        "start": null,
+        "end": null,
+        "duration_days": null
+      },
+      "deadline": "2027-02-15",
+      "deadline_status": "open",
+      "financial_access_status": "low-fee",
+      "fee": "free of charge",
+      "fee_eur": 0.0,
+      "topics": [
+        "artificial intelligence"
+      ],
+      "needs_review": [
+        "duration is uncertain"
+      ],
+      "confidence": 0.75,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.75,
+      "financial_terms": {
+        "participation_fee": "free of charge",
+        "fee_eur": 0.0,
+        "fee_status": "stated",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "free",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {
+        "artificial intelligence": "l also introduce discussions on cutting-edge advances, including artificial intelligence and innovative technologies that are shaping the future of global health. All these questions will"
+      },
+      "evidence": {
+        "deadline": "Registration deadline: 15 February 2027",
+        "duration": "",
+        "fee": "free of charge",
+        "funding": "",
+        "mode": "On-site and online Language: English Registration deadlin"
+      },
+      "ai_advisory": {
+        "available": true,
+        "validated_confidence": "medium",
+        "validation_warnings": [
+          "missing_evidence_id:other_deadlines",
+          "start_date_value_not_in_evidence",
+          "end_date_value_not_in_evidence"
+        ],
+        "chinese_summary": "Circle U. 将于2027年6月28日至7月2日在巴黎举办“New avenues for Global Health”暑期学校，采用线下与线上结合形式，免费参加。申请对象为硕士生、博士生或医学博士研究生，且仅限Circle U.大学学生。注册截止日期为2027年2月15日，录取通知预计于2027年3月底前发出。项目提供全球健康研究、情境化理解、批判性思维、团队合作及交流网络等学习内容。",
+        "extracted_deadline": "2027-02-15",
+        "extracted_fee": "{'regular_fee': 'The summer school is free of charge.', 'reduced_fee_eligibility': 'unknown', 'included_costs': 'unknown', 'provisional_prices': 'Université Paris Cité will propose housing at a competitive price for 7 nights.'}",
+        "extracted_funding": "{'support': \"Potential funding opportunities for travel to Paris may be available through the applicant's international/Erasmus office at their home institution; applicants are advised to check for funding opportunities or contact the Circle U. team.\", 'conditions': \"King's College London students are not eligible for Erasmus+ funding but may have access to internal funding.\", 'award_limits': 'unknown', 'residual_participant_payments': 'unknown'}",
+        "evidence_fields": {
+          "deadline": "Facts Date & time: 28 Jun. 2027, 09:00 - 02 Jul. 2027, 17:00 CEST (Europe/Brussels) Place: Paris Format: On-site and online Language: English Registration deadline: 15 February 2027, 23:30 CET (Europe/Brussels) ECTS: 3 Level: Master, PhD Apply now! | Applications are open until 15th of February 2027 Apply",
+          "fee": "Mobility grant and housing The summer school is free of charge. | Université Paris Cité will propose housing at a competitive price for 7 nights.",
+          "funding": "University of Vienna: circle-u@univie.ac.at University of Oslo: oslo@circle-u.eu King’s College London: Students are not eligible for Erasmus+ funding, but may have access to internal funding. | To find out about potential funding opportunities for travel to Paris please reach out to your international/Erasmus office at your home institution: Aarhus University: aarhus@circle-u.eu University of Belgrade: Nikola Savic nikola.savic@rect.bg.ac. | Please check for funding opportunities or contact the"
+        }
+      }
+    },
+    {
+      "title": "Field School, Paid Internships & Volunteers​",
+      "url": "https://www.montpelier.org/archaeology-programs/field-school-paid-internships-volunteers/",
+      "organizer": "",
+      "source_layer": "discovery",
+      "location": "",
+      "dates": {
+        "start": null,
+        "end": null,
+        "duration_days": null
+      },
+      "deadline": "2027-02-26",
+      "deadline_status": "open",
+      "financial_access_status": "funded",
+      "fee": "$100",
+      "fee_eur": 95.0,
+      "topics": [
+        "archaeology"
+      ],
+      "needs_review": [
+        "duration is uncertain"
+      ],
+      "confidence": 0.75,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.75,
+      "financial_terms": {
+        "participation_fee": "$100",
+        "fee_eur": 95.0,
+        "fee_status": "stated",
+        "support_status": "offered",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "paid",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {
+        "archaeology": "Field School, Paid Internships & Volunteers 2027 Archaeology Field School We will be posting applications for the 2027 Field School in early Fall The 2027 Field"
+      },
+      "evidence": {
+        "deadline": "deadline of February 26th, 2027",
+        "duration": "",
+        "fee": "$100",
+        "funding": "Scholarships The Montpelier Foundation offers scholarships for descendants attending the Field School.",
+        "mode": "on-site housing . Scholarships The Montpelier Foundation"
+      },
+      "ai_advisory": {
+        "available": false
       }
     },
     {
@@ -1454,28 +1430,24 @@
       }
     },
     {
-      "title": "Call for Applications: Polar Winter School 2027",
-      "url": "https://www.uarctic.org/news/2026/12/call-for-applications-polar-winter-school-2027/",
-      "organizer": "",
+      "title": "Paris-Saclay Summer School in Economics",
+      "url": "https://ps-econ-summerschool.fr/",
+      "organizer": "VENUE FINANCIAL SUPPORT The Paris-Saclay Summer School",
       "source_layer": "discovery",
-      "location": "Abisko, northern Sweden on 8–14 March 2027",
+      "location": "FINANCIAL SUPPORT",
       "dates": {
-        "start": "2027-03-08",
-        "end": "2027-03-14",
-        "duration_days": 7
+        "start": "2027-07-05",
+        "end": "2027-07-10",
+        "duration_days": 6
       },
-      "deadline": "2027-01-17",
+      "deadline": "2027-01-15",
       "deadline_status": "open",
       "financial_access_status": "unresolved",
       "fee": "",
       "fee_eur": null,
       "topics": [
-        "hydrology",
-        "climate",
-        "remote sensing",
-        "data analysis",
-        "water resources",
-        "geoscience"
+        "economics",
+        "sustainability"
       ],
       "needs_review": [
         "funding is not explicit and fee is uncertain"
@@ -1497,22 +1469,116 @@
       },
       "benefit_facts": [],
       "topic_evidence": {
-        "hydrology": "oup work, covering topics such as snow physical properties, snow hydrology, air pollution, and remote sensing. The course is open to BSc, MSc and PhD students in Earth and En",
-        "climate": "tories” The UArctic Thematic Network on Local-scale Planning for Climate Resilience, in collaboration with the Northern Student’s Association at the University of Al... Wed",
-        "remote sensing": "as snow physical properties, snow hydrology, air pollution, and remote sensing. The course is open to BSc, MSc and PhD students in Earth and Environmental Sciences. A total of 16",
-        "data analysis": "nvironment. The programme combines lectures, field measurements, data analysis and group work, covering topics such as snow physical properties, snow hydrology, air pollution, an",
-        "water resources": "oup work, covering topics such as snow physical properties, snow hydrology, air pollution, and remote sensing. The course is open to BSc, MSc and PhD students in Earth and En",
-        "geoscience": "oup work, covering topics such as snow physical properties, snow hydrology, air pollution, and remote sensing. The course is open to BSc, MSc and PhD students in Earth and En"
+        "sustainability": "omics University Savoie Mont Blanc Keynote Lecture Commitment to Sustainability, Equity, and Inclusion The organizers aim to make the Summer School an enriching and intellectually",
+        "economics": "ZED BY VENUE FINANCIAL SUPPORT The Paris-Saclay Summer School in Economics is an annual initiative of the Centre for Economics at Paris-Saclay (CEPS) , designed to bring toge"
       },
       "evidence": {
-        "deadline": "Application deadline: 17 January 2027",
-        "duration": "8–14 March 2027",
+        "deadline": "Application deadline: January 15, 2027 (other dates listed: 2027-03-01, 2027-07-05)",
+        "duration": "July 5–10, 2027",
         "fee": "",
         "funding": "",
-        "mode": "will take place in Abisko, northern Sweden on 8–14 March 2027. Follow"
+        "mode": "VENUE FINANCIAL SUPPORT The Paris-Saclay Summer School"
       },
       "ai_advisory": {
-        "available": false
+        "available": true,
+        "validated_confidence": "low",
+        "validation_warnings": [
+          "missing_evidence_id:other_deadlines"
+        ],
+        "chinese_summary": "巴黎萨克雷经济学暑期学校面向经济学及相关学科的博士生和高级硕士生，申请者来自巴黎萨克雷、其他法国大学及海外机构。项目为期六天，包括六门高级课程和两场主旨讲座，聚焦经济学研究前沿与方法进展。申请于2026年11月15日开放，申请截止日期为2027年1月15日，录取通知日期为2027年1月31日，注册截止日期为2027年3月1日。活动日期为2027年7月5日至10日。",
+        "extracted_deadline": "2027-01-15",
+        "extracted_fee": "",
+        "extracted_funding": "",
+        "evidence_fields": {
+          "deadline": "Important Dates Applications open: November 15, 2026 Application deadline: January 15, 2027 Notification of acceptance: January 31, 2027 Registration deadline: March 01, 2027",
+          "fee": "",
+          "funding": ""
+        }
+      }
+    },
+    {
+      "title": "Application / Cost / Terms of Registration",
+      "url": "https://eera-ecer.de/seasonschools/eera-summer-school-2027/application-/-cost-/-terms-of-registration",
+      "organizer": "",
+      "source_layer": "discovery",
+      "location": "",
+      "dates": {
+        "start": null,
+        "end": null,
+        "duration_days": null
+      },
+      "deadline": "2027-01-15",
+      "deadline_status": "open",
+      "financial_access_status": "low-fee",
+      "fee": "Participation fee (without accommodation) is EUR 60 for participants who are currently living in Low GDP Countries* / EUR 155 for participants from High GDP countries",
+      "fee_eur": 155.0,
+      "topics": [
+        "education research"
+      ],
+      "needs_review": [
+        "duration is uncertain",
+        "in-person status is uncertain"
+      ],
+      "confidence": 0.5,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.5,
+      "financial_terms": {
+        "participation_fee": "Participation fee (without accommodation) is EUR 60 for participants who are currently living in Low GDP Countries* / EUR 155 for participants from High GDP countries",
+        "fee_eur": 155.0,
+        "fee_status": "stated",
+        "support_status": "not_offered",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "not_covered",
+        "cost_status": "paid",
+        "fee_options": [
+          {
+            "amount": 60.0,
+            "currency": "EUR",
+            "conditions": "for participants who are currently living in Low GDP Countries*"
+          },
+          {
+            "amount": 155.0,
+            "currency": "EUR",
+            "conditions": "for participants from High GDP countries"
+          }
+        ]
+      },
+      "benefit_facts": [
+        {
+          "benefit": "travel",
+          "status": "not_covered",
+          "evidence": "Participants must cover their travel costs.",
+          "source_url": "https://eera-ecer.de/seasonschools/eera-summer-school-2027/application-/-cost-/-terms-of-registration"
+        }
+      ],
+      "topic_evidence": {
+        "education research": "cants from outside Europe as well. Their research must relate to educational research . The summer school aims to support doctoral students interested in bringing participants' voices a"
+      },
+      "evidence": {
+        "deadline": "Application deadline: 15 January 2027",
+        "duration": "",
+        "fee": "Participation fee (without accommodation) is 60 € for participants who are currently living in Low GDP Countries* and 155 € for participants from High GDP countries.",
+        "funding": "Participants must cover their travel costs.",
+        "mode": ""
+      },
+      "ai_advisory": {
+        "available": true,
+        "validated_confidence": "medium",
+        "validation_warnings": [
+          "location_context_weak",
+          "fee_tiers_incomplete"
+        ],
+        "chinese_summary": "EERSS 2027 暑期学校在维尔纽斯举办，申请截止日期为2027年1月15日，申请自2026年11月10日起开放。主要面向博士生和研究学生，优先考虑博士一、二年级学生；部分已获博士学位者也可申请。参与费不含住宿：低GDP居住地参与者60欧元，高GDP参与者155欧元；费用包括学费、茶歇、午餐和社交活动。住宿需自行预订并支付，页面列出的含五晚单人间及城市税的暂定总费用分别为295欧元和390欧元；差旅费由参与者承担。",
+        "extracted_deadline": "2027-01-15",
+        "extracted_fee": "Participation fee without accommodation: EUR 60 for participants currently living in Low GDP countries and EUR 155 for participants from High GDP countries. The reduced Low GDP fee depends on country of residence, not country of origin. Fees include tuition, coffee breaks, lunches and the social programme. Accommodation is not included; participants book and pay for hotel reservations themselves. The page lists provisional total costs with five nights in a single room including city tax: EUR 295",
+        "extracted_funding": "No funding or scholarship is stated. Participants must cover travel costs, and accommodation is not included in the participation fee; participants book and pay for hotel reservations themselves.",
+        "evidence_fields": {
+          "deadline": "Application deadline: 15 January 2027 All applications must be in English.",
+          "fee": "Summer School Costs: Registration Fee + (optional) Hotel Booking Participation fee Participation fee (without accommodation) is 60 € for participants who are currently living in Low GDP Countries* and 155 € for participants from High GDP countries. | As participants will book and pay for their hotel reservations themselves, any hotel cancellations/reimbursements will follow the hotel's cancellation policy. | Low GDP: 60 € (participation fee) + 235 € (5 nights single room hotel including city tax",
+          "funding": "As participants will book and pay for their hotel reservations themselves, any hotel cancellations/reimbursements will follow the hotel's cancellation policy. | Accommodation The EERA Summer School participation fee does not include accommodation. However, the local organisers at the Vilnius University have reserved rooms at a reduced rate for EERSS participants. | Participants must cover their travel costs."
+        }
       }
     },
     {
@@ -1612,72 +1678,6 @@
       }
     },
     {
-      "title": "Summer School 2027: Biodiversity Theory",
-      "url": "https://www.wsl.ch/en/events-and-courses/summer-school-2027-biodiversity-theory/",
-      "organizer": "",
-      "source_layer": "discovery",
-      "location": "Davos, Hotel Shima",
-      "dates": {
-        "start": null,
-        "end": null,
-        "duration_days": null
-      },
-      "deadline": "2027-03-15",
-      "deadline_status": "open",
-      "financial_access_status": "funded",
-      "fee": "",
-      "fee_eur": null,
-      "topics": [],
-      "needs_review": [
-        "duration is uncertain"
-      ],
-      "confidence": 0.75,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.75,
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "offered",
-        "support_scope": "registration fee covered",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "benefit_facts": [],
-      "topic_evidence": {},
-      "evidence": {
-        "deadline": "Application deadline: 15 March 2027",
-        "duration": "",
-        "fee": "",
-        "funding": "Summer school registration fees will be fully waived for selected grantees.",
-        "mode": "will take place in August 2027 in Davos, Switzerland. The summer scho"
-      },
-      "ai_advisory": {
-        "available": true,
-        "validated_confidence": "low",
-        "validation_warnings": [
-          "location_not_supported",
-          "mode_not_supported",
-          "dates_not_supported",
-          "registration_status_not_supported",
-          "fee_not_supported",
-          "application_url_not_supported"
-        ],
-        "chinese_summary": "2027年生物多样性理论暑期学校面向从事生物多样性领域的博士生，申请截止日期为2027年3月15日。申请材料包括简历、最多一页的动机信和博士学位相关材料。项目提供最多两项竞争性旅行资助，每项最高2,000瑞士法郎，用于国际机票、瑞士境内交通、住宿、餐饮及适用签证费用；获资助者的注册费全免。",
-        "extracted_deadline": "2027-03-15",
-        "extracted_fee": "",
-        "extracted_funding": "Up to two competitive travel grants are offered with the support of ETH for Development for participants enrolled or affiliated at an institution in a least-developed, low- or lower-middle income country according to the DAC list of ODA recipients. Each grant provides up to 2,000 CHF towards the total cost of international airfare to Switzerland, local transportation within Switzerland, accommodation, meals, and visa fees where applicable. Grants are awarded based on academic merit and the relev",
-        "evidence_fields": {
-          "deadline": "Deadline: 15 March 2027 Costs ¶ Fees: | Application deadline: 15 March 2027 All applications will be reviewed by a selection committee.",
-          "fee": "",
-          "funding": "Travel grants ¶ With the support of ETH for Development ( link ), we offer up to two competitive travel grants for participants enrolled/affiliated at an institution in a least-developed, low- or lower-middle income country according to the DAC list of ODA recipients . | Each grant provides up to 2,000 CHF towards the total cost of international airfare to Switzerland, local transportation within Switzerland, accommodation, meals, and visa fees where applicable. | Summer school registration fees"
-        }
-      }
-    },
-    {
       "title": "Oxford Spring School in Advanced Research Methods 2027",
       "url": "https://web.cvent.com/event/d36404aa-8342-4105-8a2f-177855f2db17/register?rp=33182c4a-2476-43e3-8972-8929bbd1fb5d",
       "organizer": "Oxford Spring School",
@@ -1730,15 +1730,17 @@
       "ai_advisory": {
         "available": true,
         "validated_confidence": "low",
-        "validation_warnings": [],
-        "chinese_summary": "该页面是牛津高级研究方法春季学校2027的申请信息页面，要求填写个人、教育及职业经历，并说明申请动机；页面未提供日期、费用、地点或资助等具体信息。",
+        "validation_warnings": [
+          "location_context_weak"
+        ],
+        "chinese_summary": "牛津高级研究方法春季学校2027将于2027年4月5日至9日在牛津Manor Road Building举行，报名表提供线下课程和在线课程两种注册类型。2027年不提供助学金，但DPIR DPhil学生有单独的助学金计划和申请流程，且不应通过此表申请。",
         "extracted_deadline": "",
         "extracted_fee": "",
-        "extracted_funding": "",
+        "extracted_funding": "For Spring School 2027, bursaries are not available except for DPIR DPhil students, who have a separate bursary scheme and application process.",
         "evidence_fields": {
           "deadline": "",
           "fee": "",
-          "funding": ""
+          "funding": "Oxford Spring School in Advanced Research Methods 2027 5 April 2027 – 9 April 2027 Manor Road Building Manor Road Oxford, OX1 3UQ Note that for Spring School 2027, bursaries are not available except for DPIR DPhil students , who have a separate bursary scheme and application process."
         }
       }
     },
@@ -1793,6 +1795,58 @@
         "fee": "",
         "funding": "",
         "mode": "Bioschemas courseMode: onsite, synchronous"
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
+      "title": "ANTH-FRSC 3852Y Trent Bioarchaeology Field School (Nova Scotia",
+      "url": "https://www.trentu.ca/anthropology/experience/anth-frsc-3852y-trent-bioarchaeology-field-school-nova-scotia-jul-aug-2027/program",
+      "organizer": "",
+      "source_layer": "discovery",
+      "location": "Fortress of Louisbourg, Louisbourg, NS, Canada",
+      "dates": {
+        "start": "2027-07-10",
+        "end": "2027-08-07",
+        "duration_days": 29
+      },
+      "deadline": null,
+      "deadline_status": "uncertain",
+      "financial_access_status": "funded",
+      "fee": "$500",
+      "fee_eur": 475.0,
+      "topics": [
+        "anthropology"
+      ],
+      "needs_review": [
+        "application deadline is uncertain"
+      ],
+      "confidence": 0.75,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.75,
+      "financial_terms": {
+        "participation_fee": "$500",
+        "fee_eur": 475.0,
+        "fee_status": "stated",
+        "support_status": "offered",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "paid",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {
+        "anthropology": ", students who belong to the Canadian Association for Biological Anthropology can apply for the Field School & Training Course Bursary to help offset costs. Other opportunities"
+      },
+      "evidence": {
+        "deadline": "",
+        "duration": "July 10, 2027 – August 7, 2027",
+        "fee": "$500",
+        "funding": "Additionally, students who belong to the Canadian Association for Biological Anthropology can apply for the Field School & Training Course Bursary to help offset costs.",
+        "mode": "on site at the Fortress. Field staff will not be staying"
       },
       "ai_advisory": {
         "available": false
@@ -1929,83 +1983,6 @@
       }
     },
     {
-      "title": "Quantum Connections in Sweden-17 Summer School",
-      "url": "https://indico.fysik.su.se/event/9919/",
-      "organizer": "",
-      "source_layer": "discovery",
-      "location": "Högberga Gård, Grindstigen 5-6 181 62 Lidingö",
-      "dates": {
-        "start": "2027-06-14",
-        "end": "2027-06-25",
-        "duration_days": 12
-      },
-      "deadline": null,
-      "deadline_status": "uncertain",
-      "financial_access_status": "low-fee",
-      "fee": "€400 for accepted participants",
-      "fee_eur": 400.0,
-      "topics": [
-        "physics",
-        "particle physics"
-      ],
-      "needs_review": [
-        "conditional support needs coverage and eligibility review",
-        "application deadline is uncertain"
-      ],
-      "confidence": 0.75,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.75,
-      "financial_terms": {
-        "participation_fee": "€400 for accepted participants",
-        "fee_eur": 400.0,
-        "fee_status": "stated",
-        "support_status": "conditional",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "conditional",
-        "cost_status": "paid",
-        "fee_options": []
-      },
-      "benefit_facts": [
-        {
-          "benefit": "travel",
-          "status": "conditional",
-          "evidence": "A limited number of need-based grants may be available, including registration fee waivers and partial travel support.",
-          "source_url": "https://indico.fysik.su.se/event/9919/"
-        }
-      ],
-      "topic_evidence": {
-        "physics": "um Connections events are organized jointly by the Department of Physics and Nordita (hosted by Stockholm University , KTH Royal Institute of Technology , and Uppsala Unive",
-        "particle physics": "the frontline quantum matter and information to the forefront of particle physics and all the way to the fundamental structure of matter. School Poster Invited Lecturers • Alexandre"
-      },
-      "evidence": {
-        "deadline": "",
-        "duration": "Jun 14 – 25, 2027",
-        "fee": "€400 for accepted participants",
-        "funding": "A limited number of need-based grants may be available, including registration fee waivers and partial travel support.",
-        "mode": "Venue Högberga Gård, Lidingö, Sweden Scope The Quantum"
-      },
-      "ai_advisory": {
-        "available": true,
-        "validated_confidence": "low",
-        "validation_warnings": [
-          "The evidence does not state the year of the June 13–26 dates, so start_date and end_date are unknown.",
-          "No application deadline is stated in the evidence.",
-          "The evidence does not explicitly state whether registration is open, not yet open, or closed."
-        ],
-        "chinese_summary": "Quantum Connections in Sweden-17 暑期学校面向量子前沿各方向的博士生和青年研究人员，名额严格有限。被录取者需缴纳400欧元注册费，费用涵盖全程参与；学校为非本地参与者提供住宿、餐食和机场接送等当地费用，但参与者自行承担旅费。可能提供有限数量的需求型资助，包括注册费减免和部分旅费支持。申请分两步进行，并需由导师或其他推荐人通过电子邮件发送推荐信。",
-        "extracted_deadline": "",
-        "extracted_fee": "€400 registration fee for accepted participants; the fee covers full participation.",
-        "extracted_funding": "A limited number of need-based grants may be available, including registration fee waivers and partial travel support. The school will cover local expenses (housing, meals, airport transfer) for non-local participants during the school. Participants cover their own travel expenses.",
-        "evidence_fields": {
-          "deadline": "",
-          "fee": "The registration fee is €400 for accepted participants . | The registration fee covers full participation.",
-          "funding": "A limited number of need-based grants may be available, including registration fee waivers and partial travel support. | The school will cover local expenses (housing, meals, airport transfer) for non-local participants during the school. | Participants cover their own travel expenses."
-        }
-      }
-    },
-    {
       "title": "UNSW Economics Summer School 2027 — full program (both courses)",
       "url": "https://www.unsw.edu.au/business/study-with-us/economics-summer-school",
       "organizer": "UNSW Sites",
@@ -2059,77 +2036,6 @@
         "deadline": "",
         "duration": "Full program (both courses): 8-12 February 2027",
         "fee": "AUD 2,250 (regular full program, both courses; student and single-course prices differ)",
-        "funding": "",
-        "mode": ""
-      },
-      "ai_advisory": {
-        "available": true,
-        "validated_confidence": "low",
-        "validation_warnings": [
-          "fee_context_weak",
-          "start_date_value_not_in_evidence",
-          "end_date_value_not_in_evidence"
-        ],
-        "chinese_summary": "UNSW商学院经济学暑期学校，2027年2月8日至12日举行。2027年课程包括前半周的“商业动态宏观经济学”和后半周的“气候计量经济学”。费用：全程（两门课程）常规价2,250澳元，学生价1,350澳元；半程（仅一门课程）常规价每门1,250澳元，学生价每门750澳元。",
-        "extracted_deadline": "",
-        "extracted_fee": "Full program (both courses): Regular $2,250 AUD; Student $1,350 AUD. 1/2 program (one course only): Regular $1,250 AUD per course; Student $750 AUD per course.",
-        "extracted_funding": "",
-        "evidence_fields": {
-          "deadline": "",
-          "fee": "Meet the lecturers 2027 program First half of the week Macroeconomics of Business Dynamism Learn more Second half of the week Climate Econometrics Learn more Key dates 8–12 February, 2027 Prices Full program (both courses) Regular: $2,250 AUD Student: $1,350 AUD 1/2 program (one course only) Regular: $1,250 AUD per course Student: $750 AUD per course Top unsw.edu.au Engage with us Contact us Find an expert Careers at UNSW Education at UNSW",
-          "funding": ""
-        }
-      }
-    },
-    {
-      "title": "Geophysical Fluid Dynamics Summer Program Fellowships 2027",
-      "url": "https://gfd.whoi.edu/gfd-fellowships/",
-      "organizer": "Woods Hole Oceanographic Institution (WHOI)",
-      "source_layer": "1.5",
-      "location": "North America",
-      "dates": {
-        "start": null,
-        "end": null,
-        "duration_days": null
-      },
-      "deadline": "2027-02-05",
-      "deadline_status": "open",
-      "financial_access_status": "unresolved",
-      "fee": "",
-      "fee_eur": null,
-      "topics": [
-        "fluid dynamics",
-        "oceanography"
-      ],
-      "needs_review": [
-        "duration is uncertain",
-        "in-person status is uncertain",
-        "funding is not explicit and fee is uncertain"
-      ],
-      "confidence": 0.25,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.25,
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "unknown",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "benefit_facts": [],
-      "topic_evidence": {
-        "oceanography": "summer, but can also include current open questions in physical oceanography and fluid dynamics. By the middle of the second week, Fellows have selected their project and then",
-        "fluid dynamics": "Fellowships - Geophysical Fluid Dynamics GFD Fellowship Program The application for summer 2027 is now open. Apply by February 5. Overview T"
-      },
-      "evidence": {
-        "deadline": "application for summer 2027 is now open. Apply by February 5.",
-        "duration": "",
-        "fee": "",
         "funding": "",
         "mode": ""
       },
@@ -2251,7 +2157,21 @@
         "mode": "residential program that takes place in serene and beautiful"
       },
       "ai_advisory": {
-        "available": false
+        "available": true,
+        "validated_confidence": "low",
+        "validation_warnings": [
+          "fee_value_not_in_evidence",
+          "index_or_listing_page"
+        ],
+        "chinese_summary": "该页面是研究学校与会议索引页，未提供单一机会的明确日期、地点或申请截止时间。页面说明课程不收取课程费，参与者可向提供课程的挪威大学预注册以获得学分；NORA Research School为活动提供资助，并为会员承担注册费，同时为依赖差旅参会的会员提供有限资助。课程主要面向博士生，也向更广泛受众开放。",
+        "extracted_deadline": "",
+        "extracted_fee": "No course fees; credits can be obtained if participants pre-register with the Norwegian University offering the course.",
+        "extracted_funding": "The NORA Research School provides financial support for the event and covers registration fees for its members. It also provides limited financial support to members who are dependent on travel for attendance.",
+        "evidence_fields": {
+          "deadline": "",
+          "fee": "There are no course fees and credits can be obtained if participants pre-register with the Norwegian University offering the course.",
+          "funding": "The NORA Research School provides financial support for the event and covers registration fees for its members. | The NORA Research School provides limited financial support to members who are dependent on travel for attendance."
+        }
       }
     },
     {
@@ -2306,15 +2226,18 @@
       "ai_advisory": {
         "available": true,
         "validated_confidence": "low",
-        "validation_warnings": [],
-        "chinese_summary": "莱顿语言与语言学暑期学校（LOT）是一个暑期学校项目，主题为语言与语言学。课程可能以混合形式提供，学生需到校参加。关于该项目的具体日期、费用、申请截止日期和申请链接，现有证据未提供。",
+        "validation_warnings": [
+          "Evidence is insufficient to establish the summer school's dates, fees, application deadline, location, or curriculum.",
+          "E3 concerns the separate LOT Winter School 2027 and was not used for the summer school's dates."
+        ],
+        "chinese_summary": "该页面涉及莱顿语言与语言学暑期学校及 LOT 相关资助条件；现有证据未提供该暑期学校的日期、费用、申请截止日期或课程主题。",
         "extracted_deadline": "",
         "extracted_fee": "",
-        "extracted_funding": "Reimbursement of travel and/or accommodation costs may be available for students participating in both the LOT Summer School and the LL in the same summer, but only for one of the two summer schools (conditions apply). PhD candidates are not eligible for this scheme.",
+        "extracted_funding": "Travel and/or accommodation reimbursement may be available for students participating in both the LOT Summer School and the LL in the same summer, but reimbursement may be claimed for only one of the two summer schools and conditions apply.",
         "evidence_fields": {
           "deadline": "",
           "fee": "",
-          "funding": "If a student wishes to participate in both the LOT Summer School as well as the LL in the same summer, then the student may only apply for reimbursement of travel and/or accommodation costs for one of the two summer schools (conditions apply). | PhD candidates are not eligible for this scheme."
+          "funding": "If a student wishes to participate in both the LOT Summer School as well as the LL in the same summer, then the student may only apply for reimbursement of travel and/or accommodation costs for one of the two summer schools (conditions apply). | If a student wishes to participate in both the LOT Summer School as well as the LL in the same summer, then the student may only apply for reimbursement of travel and/or"
         }
       }
     },
@@ -2372,18 +2295,21 @@
         "available": true,
         "validated_confidence": "low",
         "validation_warnings": [
-          "application_deadline year not stated in evidence; cannot resolve to a full date",
-          "location and mode not supported by evidence",
-          "topics not described in evidence"
+          "location_context_weak",
+          "unknown_field_has_evidence_id:application_deadline",
+          "missing_evidence_id:other_deadlines",
+          "fee_value_not_in_evidence",
+          "The evidence gives April 5 and May 8 deadlines without years; the year cannot be resolved from the same edition evidence.",
+          "The fee evidence includes the phrase 'no registration deadline waiver'; its intended meaning is unclear."
         ],
-        "chinese_summary": "第7届克里特语言学暑期学校（CreteLing2026）申请页面，包含学费标准、减免资格、申请与录取通知时间安排及Van Riemsdijk基金会奖学金信息。",
+        "chinese_summary": "第7届克里特语言学暑期学校申请页面，面向全球语言学及相关领域的本科生和研究生。页面列出早鸟与常规注册学费、克里特大学学生及校友学费减免，以及数量有限的Van Riemsdijk Foundation奖学金。",
         "extracted_deadline": "",
-        "extracted_fee": "Students: early registration €400, regular registration €500; Non-students: early registration €500, regular registration €600; UoC students and alumni: regular registration waiver; Retired faculty: no registration deadline waiver; Former CreteLing faculty: no registration deadline waiver",
-        "extracted_funding": "Small number of fellowships from the Van Riemsdijk Foundation; applicants must apply; equally distributed among undergraduate and graduate students",
+        "extracted_fee": "{'currency': 'EUR', 'regular_fee': [{'participant_category': 'Students', 'early_registration': 400, 'regular_registration': 500, 'evidence_ids': ['E1']}, {'participant_category': 'Non-students', 'early_registration': 500, 'regular_registration': 600, 'evidence_ids': ['E1']}], 'reduced_fee_eligibility': [{'category': 'University of Crete students and alumni', 'benefit': 'regular registration waiver', 'evidence_ids': ['E1', 'E11']}, {'category': 'Retired faculty', 'benefit': 'no registration deadl",
+        "extracted_funding": "{'support_type': 'Van Riemsdijk Foundation fellowships', 'availability': 'A small number of fellowships are offered with financial support from the Van Riemsdijk Foundation; funds are limited.', 'conditions': ['Recipients are notified in the letter of acceptance.', 'Applicants receiving financial support from their home institution are asked to consider not applying.'], 'award_limits': 'small number of fellowships', 'residual_participant_payments': 'unknown', 'support_is_possible_only': True, 'e",
         "evidence_fields": {
-          "deadline": "",
+          "deadline": "The tuition fees associated with this early deadline are lower than the tuition fees associated with the regular application deadline ( May 8 ). | Application deadline Acceptance letter Payment Login Early registration April 5 by April 19 deadline mentioned in the letter of acceptance letter with password after payment Regular registration May 8 by May 24",
           "fee": "Registration Tuition fees UoC students and alumni regular registration waiver Students early registration €400 regular registration €500 Non-students early registration €500 regular registration €600 Retired faculty no registration deadline waiver Former CreteLing faculty no registration deadline waiver Accommodations During CreteLing2026, we will not have access to the university dorms because they will be under renovation. | Tuition Waiver: Students and alumni of the University of Crete.",
-          "funding": "Grants: We are happy to announce that we have received financial support from the Van Riemsdijk Foundation to offer a small number of fellowships. | letter) and will be equally distributed among undergraduate and graduate students."
+          "funding": "Kind Request We would like to ask for your discretion on the following matter: If you receive financial support from your home institution to attend CreteLing, please consider not applying for a Van Riemsdijk Foundation fellowship. | Our funds to award such fellowships are limited. | Grants: We are happy to announce that we have received financial support from the Van Riemsdijk Foundation to offer a small number of fellowships. | If you are a recipient of a Van Riemsdijk Foundation fellowship, y"
         }
       }
     },
@@ -2454,16 +2380,20 @@
       },
       "ai_advisory": {
         "available": true,
-        "validated_confidence": "medium",
-        "validation_warnings": [],
-        "chinese_summary": "埃塞克斯暑期学校的社会科学数据分析短期课程。课程费用因课程长度而异，学术机构和非营利组织参与者可享折扣；费用包括必要软件和其他材料。申请将于2027年1月开放，目前尚无具体申请截止日期。",
+        "validated_confidence": "low",
+        "validation_warnings": [
+          "funding_context_weak",
+          "start_date_value_not_in_evidence",
+          "fee_value_not_in_evidence"
+        ],
+        "chinese_summary": "埃塞克斯大学社会科学数据分析暑期学校将于2027年举办第60届，提供线下与线上课程，时间为2027年6月28日至8月13日，申请预计于2027年1月开放。课程面向研究生研究学生，提供社会科学方法培训；课程费用包含必要软件和其他材料，但未公布具体金额。",
         "extracted_deadline": "",
-        "extracted_fee": "Fees differ by course length. A discounted fee is available for participants from academic institutions and non-profit organisations. Course fees include access to necessary software and other materials. A 2026 fee breakdown is provided as a guide. Participants in the Summer School may take Mathematics for Social Scientists free of charge.",
-        "extracted_funding": "",
+        "extracted_fee": "Course fees include access to necessary software and other materials; no fee amount is stated.",
+        "extracted_funding": "Mathematics for Social Scientists is provided free of charge for participants of the Summer School.",
         "evidence_fields": {
           "deadline": "",
-          "fee": "Fees and how to apply Fees differ by length of course and there is a discounted fee for participants from academic institutions and non-profit organisations. | Participants can refresh and enhance their mathematics knowledge in an intensive course, Mathematics for Social Scientists, which is provided free of charge for participants of the Summer School. | We will ensure that each participant has access to the necessary software to participate in their course, along with other materials, as part ",
-          "funding": ""
+          "fee": "We will ensure that each participant has access to the necessary software to participate in their course, along with other materials, as part of your course fees.",
+          "funding": "Participants can refresh and enhance their mathematics knowledge in an intensive course, Mathematics for Social Scientists, which is provided free of charge for participants of the Summer School."
         }
       }
     },
@@ -2532,18 +2462,16 @@
         "available": true,
         "validated_confidence": "low",
         "validation_warnings": [
-          "llm_chunk_truncated:7",
-          "llm_request_truncated:max_total_chars_per_llm_request",
-          "missing_evidence_id:other_deadlines"
+          "start_date_value_not_in_evidence"
         ],
-        "chinese_summary": "埃塞克斯社会科学数据分析暑期学校2027年申请预计于1月开放，目前尚未开放申请。课程费用因课程时长和参与者所属机构类型而异，学术机构及非营利组织参与者可享折扣；早鸟优惠截至2027年3月1日，部分课程不适用。全球南方奖学金面向全球南方政治学博士在读学生，提供两周中级或高级课程学费减免，申请截止2027年4月26日，但入门课程不符合资格。",
+        "chinese_summary": "这是埃塞克斯社会科学数据分析暑期学校的申请页面。2027年申请预计于2027年1月开放，页面提示不要在2027年1月11日前提交申请。课程可线上或线下参加；2027年第一期课程为7月5日至16日。申请需缴纳50英镑押金，单门课程考试注册费为100英镑。",
         "extracted_deadline": "",
-        "extracted_fee": "{'regular_fee': 'unknown', 'reduced_fee': 'Fees differ by length of course, with a discounted fee for participants from academic institutions and non-profit organisations; fee payments vary depending on whether the participant is affiliated with a commercial institution or an academic or not-for-profit organisation.', 'included_costs': 'unknown', 'provisional_prices': 'unknown', 'early_bird': 'Early Bird total saving: £30 + £30 = £60; the Early Bird Discount does not apply to Mathematics courses",
-        "extracted_funding": "{'support_type': 'Global South Scholarship provides a tuition waiver to attend one of the two-week intermediate or advanced sessions in the 2027 Essex Summer School in Social Science Data Analysis.', 'eligibility': 'Open to students currently enrolled in Political Science PhD programs at institutions located in the Global South; introductory courses do not qualify.', 'conditions': 'Applicants must submit a cover letter stating their research area and how their experience at the ESS will assist t",
+        "extracted_fee": "{'regular_fee': 'unknown', 'reduced_fee_eligibility': 'unknown', 'included_costs': 'unknown', 'provisional_prices': [{'description': '£100 fee to be enrolled for a single course exam in any course', 'amount': '£100', 'currency': 'GBP'}, {'description': '£50 deposit required before applications are processed; counts toward tuition and is deducted from the final invoice', 'amount': '£50', 'currency': 'GBP'}]}",
+        "extracted_funding": "",
         "evidence_fields": {
           "deadline": "",
-          "fee": "Early Bird total saving: £30 + £30 = £60 From 1 March 2027 , our standard course fees will apply to all bookings. | The Early Bird Discount does not apply to Mathematics courses 0D and 0E , additional 35hrs courses, courses already offered at reduced rates (including partner and bulk enrolment rates) or students using Proficio funding. | Fees differ by length of course and there is a discounted fee for participants from academic institutions and non-profit organisations. | Fee payments for ESS p",
-          "funding": "Introductory courses do not qualify for the Global South scholarship, but applicants are welcome to enrol in introductory courses at their own expense. | scholarship is open to students currently enrolled in Political Science PhD programs in institutions located in the Global South. | The scholarship provides a tuition waiver to attend one of our two-week intermediate or advanced sessions in the 2027 Essex Summer School in Social Science Data Analysis (ESS). | How to apply Please submit the foll"
+          "fee": "For a fee of £100, students can be enrolled for a single course exam in any course. | – Applications will not be processed until receipt of the £50 deposit. | This processing fee will count towards your tuition this year and will be deducted from your final invoice.",
+          "funding": ""
         }
       }
     },
@@ -2860,7 +2788,18 @@
         "mode": ""
       },
       "ai_advisory": {
-        "available": false
+        "available": true,
+        "validated_confidence": "low",
+        "validation_warnings": [],
+        "chinese_summary": "该页面列出ECMWF培训课程费用：部分课程免费，部分课程收费£780或£980；WMO或WMO国家气象和水文服务人员可享50%费用减免，国际组织及非成员/合作国申请人也可申请但需缴费。",
+        "extracted_deadline": "",
+        "extracted_fee": "Course fees for 2026 include: Use and interpretation of ECMWF Products £780; Machine learning and Destination Earth free of charge; Machine Learning for weather prediction £780; Parametrization of subgrid physical processes £980; Data assimilation & Machine Learning £980; EUMETSAT/ECMWF NWP-SAF satellite data assimilation free of charge; Numerical methods for weather prediction £980; Online Training course: Atos HPC training free of charge. Participants from WMO or WMO National Meteorological an",
+        "extracted_funding": "",
+        "evidence_fields": {
+          "deadline": "",
+          "fee": "ETSAT/ECMWF NWP-SAF satellite data assimilation free of charge Training course: Numerical methods for weather prediction £980 Online Training course: Atos HPC training free of charge | Course title Course fee (2026) Use and interpretation of ECMWF Products £780 Training course: Machine learning and Destination Earth free of charge Machine Learning for weather prediction £780 Training course: Parametrization of subgrid physical processes £980 Training course: Data assimilation & Machine Learning ",
+          "funding": ""
+        }
       }
     },
     {
@@ -3043,62 +2982,6 @@
       }
     },
     {
-      "title": "Doctoral Training: Physics with Trapped Charged Particles",
-      "url": "https://www.houches-school-physics.com/program/program-2027/doctoral-training-physics-with-trapped-charged-particles-1735413.kjsp",
-      "organizer": "Ecole des Houches",
-      "source_layer": "2",
-      "location": "Europe",
-      "dates": {
-        "start": "2027-01-11",
-        "end": "2027-01-22",
-        "duration_days": 12
-      },
-      "deadline": null,
-      "deadline_status": "uncertain",
-      "financial_access_status": "unresolved",
-      "fee": "",
-      "fee_eur": null,
-      "topics": [
-        "physics",
-        "quantum information"
-      ],
-      "needs_review": [
-        "application deadline is uncertain",
-        "in-person status is uncertain",
-        "funding is not explicit and fee is uncertain"
-      ],
-      "confidence": 0.25,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.25,
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "unknown",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "benefit_facts": [],
-      "topic_evidence": {
-        "physics": "Doctoral Training: Physics with Trapped Charged Particles - Ecole des Houches Doctoral Training: Physics with Trapped Charged",
-        "quantum information": "as applications for fundamental physics, precision spectroscopy, quantum information, frequency standards, antimatter. Lectures will be systematically complemented by a series of tutor"
-      },
-      "evidence": {
-        "deadline": "",
-        "duration": "January 11, 2027 - January 22, 2027",
-        "fee": "",
-        "funding": "",
-        "mode": ""
-      },
-      "ai_advisory": {
-        "available": false
-      }
-    },
-    {
       "title": "Exeter Machine Learning Summer School",
       "url": "https://computerscience.exeter.ac.uk/machine-learning-summer-school/",
       "organizer": "University of Exeter",
@@ -3174,17 +3057,18 @@
         "available": true,
         "validated_confidence": "low",
         "validation_warnings": [
-          "location_not_supported",
-          "dates_not_supported",
-          "application_url_not_supported"
+          "llm_chunk_truncated:9",
+          "llm_request_truncated:max_total_chars_per_llm_request",
+          "unknown_field_has_evidence_id:application_deadline",
+          "unknown_field_has_evidence_id:registration_status"
         ],
-        "chinese_summary": "埃克塞特大学机器学习暑期学校，主要面向英国境内本科生，也欢迎相关背景或对机器学习有浓厚兴趣的毕业生、研究生及在职人士申请。费用为1,250英镑，仅涵盖学费及所有讲座和实践课程；住宿、餐饮和前往埃克塞特的交通费用由参与者自行承担。",
+        "chinese_summary": "埃克塞特大学机器学习暑期学校，地点为埃克塞特大学Streatham校区。申请截止日期和项目时长均待定。费用为1,250英镑，仅涵盖学费及所有讲座和实践课程；住宿、餐饮和前往埃克塞特的交通费用由参与者自行承担。申请者须年满18岁且在英国，具备编程经验（最好为Python），并对相关学科有背景或浓厚兴趣。",
         "extracted_deadline": "",
         "extracted_fee": "£1,250; covers tuition and access to all lectures and practical sessions only. Accommodation, food, and travel to Exeter are not included and are the responsibility of participants.",
         "extracted_funding": "",
         "evidence_fields": {
-          "deadline": "",
-          "fee": "To be eligible, you must: be aged 18 or over and based in the UK have prior programming experience, ideally in Python have a background or strong interest in a relevant subject including Computer Science, Data Science, Mathematics, Physics, Statistics, Economics, Engineering, or a related technical or scientific field prior exposure to machine learning concepts is helpful but not required Fees £1,250 This covers tuition and access to all | Accommodation, food, and travel to Exeter are not includ",
+          "deadline": "Programme timeline Application deadline: TBC Programme duration: TBC Location: Streatham Campus, Stocker Rd, University of Exeter, Exeter, Devon, EX4 4PY",
+          "fee": "To be eligible, you must: be aged 18 or over and based in the UK have prior programming experience, ideally in Python have a background or strong interest in a relevant subject including Computer Science, Data Science, Mathematics, Physics, Statistics, Economics, Engineering, or a related technical or scientific field prior exposure to machine learning concepts is helpful but not required Fees £1,250 This covers tuition and access to all lectures | Accommodation, food, and travel to Exeter are n",
           "funding": ""
         }
       }
@@ -3444,6 +3328,77 @@
         "mode": ""
       },
       "ai_advisory": {
+        "available": true,
+        "validated_confidence": "low",
+        "validation_warnings": [
+          "start_date_value_not_in_evidence"
+        ],
+        "chinese_summary": "IPAM 暑期学校，主题为分子景观的学习与采样：人工智能与统计力学的结合，主要面向分子科学、物理学、应用数学和机器学习领域的研究生及博士后研究人员。",
+        "extracted_deadline": "",
+        "extracted_fee": "",
+        "extracted_funding": "",
+        "evidence_fields": {
+          "deadline": "",
+          "fee": "",
+          "funding": ""
+        }
+      }
+    },
+    {
+      "title": "Summer school: Mathematical applications to climate change",
+      "url": "https://www.crmath.ca/en/activities/#/type/activity/id/4137",
+      "organizer": "CRM Schools",
+      "source_layer": "1",
+      "location": "North America",
+      "dates": {
+        "start": "2027-08-09",
+        "end": "2027-08-13",
+        "duration_days": 5
+      },
+      "deadline": null,
+      "deadline_status": "uncertain",
+      "financial_access_status": "unresolved",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [
+        "climate",
+        "climate change",
+        "mathematics"
+      ],
+      "needs_review": [
+        "application deadline is uncertain",
+        "in-person status is uncertain",
+        "funding is not explicit and fee is uncertain"
+      ],
+      "confidence": 0.25,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.25,
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {
+        "climate": "Summer school: Mathematical applications to climate change Summer school: Mathematical applications to climate change August 9 - 13, 2027 School Overvi",
+        "climate change": "Summer school: Mathematical applications to climate change Summer school: Mathematical applications to climate change August 9 - 13, 2027 School Overview Orga",
+        "mathematics": "toral fellows to the interdisciplinary nature of applications of mathematics to important issues related to climate change. The school will consist of lectures by international"
+      },
+      "evidence": {
+        "deadline": "",
+        "duration": "August 9 - 13, 2027",
+        "fee": "",
+        "funding": "",
+        "mode": ""
+      },
+      "ai_advisory": {
         "available": false
       }
     },
@@ -3562,6 +3517,60 @@
       }
     },
     {
+      "title": "Call for applications: The 2027 WHO Summer School",
+      "url": "https://www.who.int/europe/news-room/events/item/2027/07/20/default-calendar/call-for-applications--the-2027-who-summer-school",
+      "organizer": "",
+      "source_layer": "discovery",
+      "location": "",
+      "dates": {
+        "start": "2027-07-20",
+        "end": "2027-07-23",
+        "duration_days": 4
+      },
+      "deadline": null,
+      "deadline_status": "uncertain",
+      "financial_access_status": "unresolved",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [
+        "public health"
+      ],
+      "needs_review": [
+        "application deadline is uncertain",
+        "in-person status is uncertain",
+        "funding is not explicit and fee is uncertain"
+      ],
+      "confidence": 0.25,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.25,
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {
+        "public health": "preventable risk factors and could be avoided through effective public health interventions, and 40% are considered treatable through timely access to high-quality health servic"
+      },
+      "evidence": {
+        "deadline": "",
+        "duration": "20 – 23 July 2027",
+        "fee": "",
+        "funding": "",
+        "mode": ""
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
       "title": "Monitoring, management and combating antimicrobial resistance",
       "url": "https://antimicrobialresistance2027.febsevents.org/",
       "organizer": "FEBS Advanced Courses",
@@ -3659,65 +3668,19 @@
       "ai_advisory": {
         "available": true,
         "validated_confidence": "low",
-        "validation_warnings": [],
-        "chinese_summary": "莱顿大学人口健康管理暑期学校，2027年7月5日开始，为期5天，在海牙健康校区线下举办，面向硕士生、专业人士和博士生，健康相关专业硕士生免费。",
+        "validation_warnings": [
+          "fee_value_not_in_evidence",
+          "The evidence does not specify an end date, application deadline, or fee tiers other than free participation for Master’s students in health related studies."
+        ],
+        "chinese_summary": "莱顿大学2027年人口健康管理暑期学校，为期5天，在海牙健康园区线下举办，面向硕士生、专业人士和博士生，内容为人口健康管理概念导论。健康相关专业硕士生可免费参加，其他费用信息未提供。",
         "extracted_deadline": "",
-        "extracted_fee": "Master’s students in health related studies: free",
+        "extracted_fee": "Master’s students in health related studies: free. Other fee tiers are not specified in the evidence.",
         "extracted_funding": "",
         "evidence_fields": {
           "deadline": "",
           "fee": "Facts & Figures Start date 5-7-2027 Duration 5 days Level Master | Professionals | PhD Location The Hague Course fee Master’s students in health related studies: free.",
           "funding": ""
         }
-      }
-    },
-    {
-      "title": "Hamburg Transcriptomics Winter School 2027",
-      "url": "https://ivory.live/share/opportunities/941c527d-bb39-433a-a382-3640e01e23bb",
-      "organizer": "",
-      "source_layer": "discovery",
-      "location": "Bernhard Nocht Institute for Tropical Medicine, DE",
-      "dates": {
-        "start": "2027-02-01",
-        "end": "2027-02-05",
-        "duration_days": 5
-      },
-      "deadline": null,
-      "deadline_status": "uncertain",
-      "financial_access_status": "unresolved",
-      "fee": "",
-      "fee_eur": null,
-      "topics": [],
-      "needs_review": [
-        "application deadline is uncertain",
-        "funding is not explicit and fee is uncertain"
-      ],
-      "confidence": 0.5,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.5,
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "unknown",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "benefit_facts": [],
-      "topic_evidence": {},
-      "evidence": {
-        "deadline": "",
-        "duration": "",
-        "fee": "",
-        "funding": "",
-        "mode": "in person Free on Ivory Hamburg Transcriptomics Winter Scho"
-      },
-      "ai_advisory": {
-        "available": false
       }
     }
   ]
