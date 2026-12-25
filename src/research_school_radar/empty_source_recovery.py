@@ -4,7 +4,7 @@ from datetime import date
 from itertools import islice, zip_longest
 from urllib.parse import urlsplit
 
-from .discovery_filter import discovery_url_key, page_priority
+from .discovery_filter import discovery_url_key, page_priority, priority_sibling
 from .run_date import current_date
 from .search import SearchResult
 from .site_freshness import latest_full_scan, source_health_by_name
@@ -13,6 +13,7 @@ from .site_freshness import latest_full_scan, source_health_by_name
 DISCOVERY_BUDGET = 24
 RECOVERY_BUDGET = 4
 PAGE_BUDGET = 40
+PRIORITY_SIBLINGS = 2
 
 
 def discovery_round(manifest: object) -> int:
@@ -72,27 +73,44 @@ def budgeted_pages(unseen: list[SearchResult], *, today: date | None = None, lim
     # A generic page that matched only in a snippet should not consume a
     # guaranteed slot ahead of a named programme from a later query.
     def tier(hit: SearchResult) -> int:
-        deferred, weak_title, *_ = priority[hit.url]
-        return 2 if deferred else int(weak_title)
+        deferred, weak_title, undated, indirect = priority[hit.url]
+        if deferred:
+            return 4
+        if weak_title:
+            return 3
+        return 2 if undated else int(indirect)
 
     def ranked():
-        seen_hosts = set()
+        first_by_host = {}
+        served = Counter()
+        siblings = {}
         repeats = []
-        for level in range(3):
-            if level == 2:
+        for level in range(5):
+            if level == 4:
                 yield from repeats
                 repeats.clear()
-            buckets = [[hit for hit in group if tier(hit) == level] for group in groups.values()]
+            # Prioritize queries still unrepresented after stronger tiers,
+            # preserving provider order for equal allocations.
+            order = sorted(groups, key=lambda query: served[query])
+            buckets = [[hit for hit in groups[query] if tier(hit) == level] for query in order]
             for row in zip_longest(*buckets):
                 for hit in row:
                     if hit is None:
                         continue
                     host = (urlsplit(hit.url).hostname or "").removeprefix("www.")
-                    if host in seen_hosts:
-                        repeats.append(hit)
-                    else:
-                        seen_hosts.add(host)
+                    if host not in first_by_host:
+                        first_by_host[host] = hit
+                        served[hit.query] += 1
                         yield hit
+                    elif (level <= 2 and len(siblings) < PRIORITY_SIBLINGS and host not in siblings
+                          and priority_sibling(first_by_host[host], hit, today)):
+                        siblings[host] = hit
+                        served[hit.query] += 1
+                    else:
+                        repeats.append(hit)
+            if level == 2:
+                # All distinct hosts with named calls still take precedence.
+                yield from siblings.values()
         yield from repeats
 
     return list(islice(ranked(), max(0, limit)))

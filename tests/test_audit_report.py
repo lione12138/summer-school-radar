@@ -14,6 +14,7 @@ def test_provider_and_live_edition_scores_come_from_matching_capture_only(tmp_pa
         "quality": {"coverage_stages": {"collector_empty": 2}},
     })
     capture = {"generated": "2026-12-23", "query_round": 7,
+               "provider_metrics": {"brave": {"queries": 24, "results": 1, "accepted": 0}},
                "family_metrics": {"east_asia": {"queries": 2, "results": 7, "accepted": 3, "published": 0}},
                "results": [{"url": "https://training.vbc.ac.at/summer-school/"}],
                "accepted_urls": [], "outcomes": []}
@@ -26,10 +27,12 @@ def test_provider_and_live_edition_scores_come_from_matching_capture_only(tmp_pa
     assert "| Brave | Official resolution queries | 8 |" in render_markdown(report)
     assert "1/12" in render_markdown(report)
     assert "| east_asia | 2 | — | 7 | 3 | — | — | — | — | 0 |" in render_markdown(report)
+    assert "| brave | 24 | — | 1 | 0 |" in render_markdown(report)
     _write_json(path, {**capture, "query_round": 6})
     mismatched = build_audit_report(site)
     assert not mismatched.get("discovery_sample")
     assert "family_metrics" not in mismatched
+    assert "provider_metrics" not in mismatched
     assert mismatched["discovery_sample_status"] == "capture_mismatch"
 
 

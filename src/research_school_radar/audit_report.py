@@ -194,6 +194,8 @@ def build_audit_report(site_dir: Path, *, previous_json: Path | None = None) -> 
                 and len(capture["results"]) == discovery.get("results")
                 and isinstance(capture.get("family_metrics"), dict)):
             report["family_metrics"] = capture["family_metrics"]
+            if isinstance(capture.get("provider_metrics"), dict):
+                report["provider_metrics"] = capture["provider_metrics"]
         for key, (_, reference) in REFERENCE_SETS.items():
             sample = score_capture(capture, scan_date=scan_date, discovery=discovery, reference=reference)
             report[key + "_status"] = sample["status"]
@@ -263,17 +265,19 @@ def render_markdown(report: Mapping[str, Any]) -> str:
     if source.get("stages"):
         lines.extend(["", "## Source outcomes", ""])
         lines.extend(f"- {stage} · {count}" for stage, count in source["stages"].items())
-    if report.get("family_metrics"):
+    for key, dimension in (("family_metrics", "query family"), ("provider_metrics", "provider")):
+        if not report.get(key):
+            continue
         lines.extend([
-            "", "## Search by query family", "",
+            "", f"## Search by {dimension}", "",
             "Each URL is credited once. Followed links count under the originating query. "
             "Rechecks are separate. An empty query has no recorded results and may have failed.",
-            "", "| Family | Queries | Empty | URLs | Accepted | Selected | Fetched | Extracted | Audited | Publishable |",
+            "", f"| {dimension.split()[-1].title()} | Queries | Empty | URLs | Accepted | Selected | Fetched | Extracted | Audited | Publishable |",
             "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         ])
         columns = ("queries", "empty_queries", "results", "accepted", "selected", "fetched",
                    "extracted", "audited", "published")
-        for family, metrics in report["family_metrics"].items():
+        for family, metrics in report[key].items():
             if isinstance(metrics, dict):
                 cells = [str(metrics[k]) if metrics.get(k) is not None else "—" for k in columns]
                 lines.append(f"| {family} | " + " | ".join(cells) + " |")

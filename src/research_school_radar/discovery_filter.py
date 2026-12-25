@@ -115,22 +115,70 @@ def _resolved_application(hit: SearchResult, current_year: int) -> bool:
     )
 
 
+_CALL_TITLE = re.compile(r"\b(?:applications?|apply|register|registration|call (?:is )?(?:now )?open)\b", re.I)
+_EDITION_PATH = re.compile(
+    r"(?:^|[/_-])(?:summer|winter|spring|autumn|field|training)?"
+    r"(?:schools?|program(?:me)?|course|institute|fellowship|studentship|reu|srop)[-_/]?(20\d{2})(?!\d|/\d{1,2}/)"
+)
+
+
+def _named_title(title: str) -> bool:
+    name = _GENERIC_NAME.sub(" ", _PROGRAMME_RE.sub(" ", title))
+    name = re.sub(r"\b(?:now|process|call|instructions?|form|register)\b", "", name, flags=re.I)
+    return bool(re.search(r"[^\W\d_]{3,}", name))
+
+
 def page_priority(hit: SearchResult, today: date) -> tuple[bool, bool, bool, bool]:
-    """Defer auxiliary pages and earlier cohorts without discarding possible leads."""
+    """Prioritize named current calls using only replayable titles and URL paths."""
     title = unescape(re.sub(r"<[^>]+>", "", hit.title)).strip()
-    # URLs may contain last year's slug or the posting date. Use only the
-    # title for edition years so the ranking can be replayed without snippets.
-    years = _YEAR_RE.findall(title)
+    parts = urlsplit(hit.url)
+    path = unquote(parts.path).casefold()
+    # An explicit title supersedes a stale slug. A posting date, tracking
+    # parameter or search query alone cannot establish the edition.
+    years = _YEAR_RE.findall(title) or _EDITION_PATH.findall(path)
     cohort = today.year + (today.month >= 10)
     latest = max(map(int, years), default=None)
-    path = unquote(urlsplit(hit.url).path).lower()
     auxiliary = _AUXILIARY_RE.search(title) or re.search(r"/(?:past[-_]\w|archives?/|faqs?/?$)", path)
     deferred = bool(auxiliary) or (latest is not None and latest < cohort)
     # Keep first-party programme directories with a relevant title near
     # specific calls, even when a plural form did not match the scope regex.
     programme = (_PROGRAMME_RE.search(title) or academic_call(title, hit.url)
                  or re.search(r"\b(?:short courses|(?:winter|summer) schools)\b", title, re.I))
-    return deferred, not (programme or _resolved_application(hit, today.year)), not programme, latest != cohort
+    if (re.search(r"\b(?:now hiring|application reviewers?|call for proposals|info(?:rmation)? session)\b", title, re.I)
+            or (not programme and re.search(r"\bph\.?d\.? program(?:me)?\b", title, re.I))):
+        deferred = True
+    call = bool(_CALL_TITLE.search(title))
+    host = parts.hostname or ""
+    academic = bool(_ACADEMIC_HOST_RE.search(host))
+    dedicated = re.search(r"(?:summer|winter|spring|autumn|field)-?(?:school|students?)", host)
+    # A year in a jobs board, blog or scholarship portal headline alone
+    # should not displace an institution's own undated programme page.
+    indirect = not academic and (re.search(r"^/(?:job|blog|opportunity|scholarship|grant)(?:/|$)", path)
+                                 or re.search(r"scholarship|opportunit|jobs\.", host))
+    current = latest == cohort and (
+        (programme and (call or dedicated or _EDITION_PATH.search(path)))
+        or ((programme or call) and _named_title(title))
+    )
+    strong = programme or current or _resolved_application(hit, today.year)
+    return deferred, bool(indirect) or not strong, not current, not (academic or dedicated or call)
+
+
+def priority_sibling(first: SearchResult, hit: SearchResult, today: date) -> bool:
+    """Allow a second named call or its application page before snippet-only hits."""
+    title = unescape(re.sub(r"<[^>]+>", "", hit.title)).strip()
+    parts = urlsplit(hit.url)
+    path = unquote(parts.path).casefold()
+    if path.rstrip("/") == unquote(urlsplit(first.url).path).casefold().rstrip("/"):
+        return False
+    if not _PROGRAMME_RE.search(title) or not _named_title(title):
+        return False
+    if (_CALL_TITLE.search(title)
+            or re.search(r"/(?:how-to-apply|apply|applications?|registration|register)/?$", path)):
+        return True
+    cohort = str(today.year + (today.month >= 10))
+    return (bool(_ACADEMIC_HOST_RE.search(parts.hostname or ""))
+            and cohort in _YEAR_RE.findall(title) and title.casefold() != first.title.strip().casefold()
+            and not re.search(r"\b(?:partners?|sponsors?|venue|speakers?|committee|contact|faqs?)\b", path))
 
 
 @dataclass(frozen=True, slots=True)
@@ -271,22 +319,22 @@ def aggregator_discovery_leads(
 def filter_discovery_results(
     results: list[SearchResult], *, today: date | None = None
 ) -> DiscoveryFilterResult:
-    current_year = (today or current_date(date.today)).year
-    accepted: list[SearchResult] = []
+    today = today or current_date(date.today)
+    current_year = today.year
+    accepted: dict[str, SearchResult] = {}
     rejected: Counter[str] = Counter()
-    seen_urls: set[str] = set()
     for result in results:
         reason = discovery_rejection_reason(result, current_year=current_year)
         if reason:
             rejected[reason] += 1
             continue
         key = discovery_url_key(result.url)
-        if key in seen_urls:
+        if key in accepted:
             rejected["duplicate_url"] += 1
-            continue
-        seen_urls.add(key)
-        accepted.append(result)
-    return DiscoveryFilterResult(accepted=accepted, rejected=dict(sorted(rejected.items())))
+            if page_priority(result, today) >= page_priority(accepted[key], today):
+                continue
+        accepted[key] = result
+    return DiscoveryFilterResult(accepted=list(accepted.values()), rejected=dict(sorted(rejected.items())))
 
 
 def discovery_rejection_reason(result: SearchResult, *, current_year: int) -> str:

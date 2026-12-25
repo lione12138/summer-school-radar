@@ -3,6 +3,7 @@ from __future__ import annotations
 import os
 import re
 import time
+from collections import Counter
 from dataclasses import dataclass
 from urllib.parse import urlsplit
 
@@ -12,6 +13,7 @@ import requests
 BRAVE_ENDPOINT = "https://api.search.brave.com/res/v1/web/search"
 SERPER_ENDPOINT = "https://google.serper.dev/search"
 RESOLUTION_BUDGET = 8
+TOPIC_DEPTH = 10
 # The Brave Search free plan allows roughly one request per second.
 BRAVE_REQUEST_INTERVAL_SECONDS = 1.1
 
@@ -23,6 +25,50 @@ class SearchResult:
     snippet: str
     query: str
     provider: str = ""
+    position: int = 0
+
+
+def primary_routes(plan: dict[str, str], regions: list[str], round_number: int) -> dict[str, str]:
+    """Split each pair of regional queries. Switch engines on the next four-scan rotation."""
+    serper = bool(_api_key("SERPER_API_KEY") or _api_key("SERPER_SEARCH_API_KEY"))
+    brave = bool(_api_key("BRAVE_SEARCH_API_KEY"))
+    default = "serper" if serper else "brave" if brave else "unavailable"
+    routes = dict.fromkeys(plan, default)
+    if serper and brave:
+        offsets = Counter()
+        # Round five is the first replay of round one's countries.
+        for query, family in plan.items():
+            if family in regions and query.startswith("site:"):
+                if offsets[family] % 2 == ((round_number - 1) // 4) % 2:
+                    routes[query] = "brave"
+                offsets[family] += 1
+    return routes
+
+
+def run_primary_queries(routes: dict[str, str]) -> tuple[list[SearchResult], list[str]]:
+    """A query has one owner. A request failure cannot trigger billable fan-out."""
+    if not routes:
+        return [], []
+    if "unavailable" in routes.values():
+        return run_discovery_queries(list(routes))
+    if set(routes.values()) == {"brave"}:
+        # One batch keeps the pause between requests, including in fallback mode.
+        hits, errors = run_refinement_queries(list(routes))
+        if not (_api_key("SERPER_API_KEY") or _api_key("SERPER_SEARCH_API_KEY")):
+            errors.insert(0, "Discovery used Brave fallback: SERPER_API_KEY is not set.")
+        return hits, errors
+    results, errors = [], []
+    for provider, scoped, depth in (("serper", False, TOPIC_DEPTH), ("serper", True, 5), ("brave", True, 5)):
+        batch = [q for q, owner in routes.items() if owner == provider and q.startswith("site:") == scoped]
+        if batch:
+            search = run_refinement_queries if provider == "brave" else run_discovery_queries
+            hits, warnings = search(batch, max_results_per_query=depth)
+            results.extend(hits)
+            errors.extend(warnings)
+    # Restore the configured interleaving for deduplication and page selection.
+    order = {q: i for i, q in enumerate(routes)}
+    results.sort(key=lambda hit: order[hit.query])
+    return results, errors
 
 
 def run_discovery_queries(queries: list[str], max_results_per_query: int = 5) -> tuple[list[SearchResult], list[str]]:
@@ -56,7 +102,7 @@ def run_discovery_queries(queries: list[str], max_results_per_query: int = 5) ->
         except requests.RequestException as exc:
             errors.append(f"Broad discovery query failed for {query!r}: {exc}")
             continue
-        for item in payload.get("organic", []):
+        for position, item in enumerate(payload.get("organic", [])[:max_results_per_query], 1):
             results.append(
                 SearchResult(
                     title=item.get("title", ""),
@@ -64,6 +110,7 @@ def run_discovery_queries(queries: list[str], max_results_per_query: int = 5) ->
                     snippet=item.get("snippet", ""),
                     query=query,
                     provider="serper",
+                    position=position,
                 )
             )
     return results, errors
@@ -102,7 +149,7 @@ def run_refinement_queries(
         except requests.RequestException as exc:
             errors.append(f"Refinement query failed for {query!r}: {exc}")
             continue
-        for item in payload.get("web", {}).get("results", []):
+        for position, item in enumerate(payload.get("web", {}).get("results", [])[:max_results_per_query], 1):
             results.append(
                 SearchResult(
                     title=item.get("title", ""),
@@ -110,6 +157,7 @@ def run_refinement_queries(
                     snippet=item.get("description", ""),
                     query=query,
                     provider="brave",
+                    position=position,
                 )
             )
     return results, errors

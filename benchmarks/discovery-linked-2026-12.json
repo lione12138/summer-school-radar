@@ -1,0 +1,88 @@
+{
+  "as_of": "2026-12-25",
+  "method": "Independent of search replay. Selected from the 24 December non-discovery full scan and checked against cached official pages. Direct registry entries and the 26 existing search editions are excluded. Linked pages from registry sources are represented, making this a conditional search coverage check only.",
+  "programmes": [
+    {
+      "id": "elias-ellis-brunico-2027",
+      "title": "ELIAS-ELLIS Winter School 2027",
+      "url": "https://elias-ai.eu/event/eliasws2027/",
+      "deadline": "2027-01-04",
+      "start": "2027-01-25",
+      "end": "2027-01-29",
+      "evidence": "Brunico, Italy. Late in-person registration runs 16 December 2026 to 4 January 2027. The later 24 January deadline applies only to virtual participation. ELLIS links to the organizer page.",
+      "aliases": [
+        "https://ellis.eu/events/ellis-winter-school-at-unit-trento-2027"
+      ]
+    },
+    {
+      "id": "embl-inside-flow-core-2027",
+      "title": "Inside the flow core: scientific excellence, facility operations, interpersonal dynamics",
+      "url": "https://www.embl.org/about/info/course-and-conference-office/events/ftf27-01/",
+      "deadline": "2027-01-18",
+      "start": "2027-04-12",
+      "end": "2027-04-16",
+      "evidence": "EMBO practical course at EMBL Heidelberg. The event page offers the application link and lists 18 January as the application cutoff for the 12–16 April course.",
+      "aliases": []
+    },
+    {
+      "id": "ait-extension-wetland-gis-2027",
+      "title": "Wetland Delineation, Mapping and Monitoring Using GIS, Remote Sensing and Google Earth Engine",
+      "url": "https://extension.ait.ac.th/course/wetland-delineation-mapping-and-monitoring-using-gis-remote-sensing-and-google-earth-engine",
+      "deadline": "2027-02-01",
+      "start": "2027-02-15",
+      "end": "2027-02-26",
+      "evidence": "AIT Extension advertises registration through 1 February and a 15–26 February course with a study visit. USD 2,750 tuition. This search target is not a funding recommendation.",
+      "aliases": []
+    },
+    {
+      "id": "claf-saifr-neutrino-2027",
+      "title": "CLAF/ICTP-SAIFR Latin-American School On Neutrino Physics And Astrophysics",
+      "url": "https://www.ictp-saifr.org/claf-saifr-lasnpa2027/",
+      "deadline": "2027-02-02",
+      "start": "2027-05-03",
+      "end": "2027-05-14",
+      "evidence": "São Paulo, Brazil. The organizer provides an online application and 2 February deadline for the 3–14 May school.",
+      "aliases": []
+    },
+    {
+      "id": "ictp-superstring-4345-2027",
+      "title": "Spring School on Superstring Theory and Related Topics",
+      "url": "https://indico.ictp.it/event/11419",
+      "deadline": "2027-02-15",
+      "start": "2027-04-05",
+      "end": "2027-04-09",
+      "evidence": "Trieste, Italy. The general application remains open until 15 February for 5–9 April. The financial or visa support deadline passed on 15 December 2026.",
+      "aliases": []
+    },
+    {
+      "id": "ictp-climate-4370-2027",
+      "title": "8th Summer School on Theory, Mechanisms and Hierarchical Modelling of Climate Dynamics: Global Waves, Local Extremes",
+      "url": "https://indico.ictp.it/event/11444",
+      "deadline": "2027-03-05",
+      "start": "2027-07-12",
+      "end": "2027-07-23",
+      "evidence": "Trieste, Italy. The call explicitly says applications are open. The written deadline of 5 March disambiguates the numeric date for the July school.",
+      "aliases": []
+    },
+    {
+      "id": "ncas-climate-modelling-2027",
+      "title": "Climate Modelling Summer School",
+      "url": "https://ncas.ac.uk/study-with-us/climate-modelling-summer-school/",
+      "deadline": "2027-06-04",
+      "start": "2027-09-05",
+      "end": "2027-09-17",
+      "evidence": "Cambridge, United Kingdom. NCAS explicitly invites applications by 4 June for its 5–17 September school for postdoctoral researchers and PhD students.",
+      "aliases": []
+    },
+    {
+      "id": "bds-amsterdam-ml-python-2027",
+      "title": "Foundations of Machine Learning with Applications in Python",
+      "url": "https://businessdatascience.nl/foundations-of-machine-learning-with-applications-in-python",
+      "deadline": "2027-06-28",
+      "start": "2027-07-12",
+      "end": "2027-07-16",
+      "evidence": "Amsterdam, Netherlands. The July 12–16 course has a named venue and a linked registration form with a June 28 application deadline.",
+      "aliases": []
+    }
+  ]
+}

@@ -1025,3 +1025,43 @@ successful recheck measures new public opportunities or publication precision.
 Reprojection of the existing snapshot changed three support classifications
 from offered to conditional and corrected two cost components. It added no
 new guaranteed award.
+
+## 2026-12-25 — Regional search and application-page selection
+
+Of 91 regional results over two runs, 54 were Google redirect wrappers.
+On the same ten December 25 regional queries, Brave returned 50 results
+and Serper 43. After filtering, 28 and 22 distinct URLs remained, with
+six in common. Split five regional queries to each service and swap the
+assignments after four completed scans. Keep one request per query,
+24 primary searches including recovery, eight resolution searches and
+40 page slots. Replaced two fixed catalogue searches with open-call queries.
+General Serper searches now consider positions six through ten as well.
+
+Compared the scheduled capture with a same-day trial mixing saved and new
+provider responses. Both had 38 search slots after reserving two rechecks.
+The trial used the normal discovery fetcher and replayed saved HTML through
+rule extraction. It omitted model review and snapshot writes.
+
+| Stage | Scheduled | Trial |
+| --- | ---: | ---: |
+| Returned results | 122 | 175 |
+| Unique accepted URLs | 57 | 94 |
+| Selected search URLs | 38 | 38 |
+| Successful fetches | 32 | 31 |
+| Extracted candidates | 17 | 21 |
+| Selected reference calls by sample (12 / 8 / 6 / 8) | 0 / 0 / 0 / 1 | 1 / 0 / 0 / 1 |
+| Extracted reference calls matching all three dates | 0 | 1 |
+
+Fourteen trial selections came from ranks six through ten, ten yielding
+candidates. The VBC call still has two different periods across its pages.
+Keep the conflicting schedule unresolved. ELIAS-ELLIS has several event
+nodes and separate on-site and remote tickets. Matching the visible event
+to its structured identity recovered the regular physical price and cutoff.
+The same physical-ticket parser serves the structured collector. Separate
+regressions cover labelled times and a joint application/reference cutoff.
+
+Only one day was compared. Query wording, provider, result depth, ranking
+and extraction changed together. Some candidates are third-party notices.
+The additional eight reference calls are drawn from registry-linked pages.
+Reuse these as regressions and measure complete rotations on fresh calls.
+Neither a URL hit nor a rule extraction demonstrates a publishable listing.

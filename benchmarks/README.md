@@ -132,11 +132,34 @@ an official URL does not establish that its edition is open or publishable.
 The [regional sample](discovery-regional-2026-12.json) adds six independently
 checked calls from five countries. It is weighted toward Europe. Keep the
 12 original calls, eight holdout calls and six regional calls separate when
-comparing query rotations. All three are scored automatically on each scan
+comparing query rotations. All four sets are scored automatically on each scan
 against open editions. For an offline replay, pass
 `--gold benchmarks/discovery-regional-2026-12.json` to the same command.
 Never use reference names or URLs to generate search queries. Compare a full
 four-scan rotation and check the open denominators before drawing conclusions.
+
+The [linked-page sample](discovery-linked-2026-12.json) contains eight more
+calls in six countries selected from the December 24 non-search scan and
+checked against official cached pages. None was a direct registry entry or
+one of the other 26 editions. This sample favours pages reachable from
+existing sources and English-language European calls. It includes expensive
+programmes to test discovery independently of recommendation. These four
+positive samples cannot estimate open-web recall or publication precision.
+
+Once four consecutive discovery reports are available within a sample's
+window, run the following from the scan checkout.
+
+```powershell
+$captures = Get-ChildItem reports -Filter '*.discovery.json' | Sort-Object Name | Select-Object -Last 4 -ExpandProperty FullName
+python -m research_school_radar.discovery_benchmark --rotation $captures --gold benchmarks/discovery-linked-2026-12.json
+```
+
+Check that the days and round numbers cover the intended deployment.
+The command also accepts a shorter sequence for diagnostics. It counts each
+edition once per stage over distinct scan days and excludes calls closed by
+the last scan, keeping deadlines on that day. A missing stage in any report
+leaves the combined stage unmeasured. Use the per-scan counts to distinguish
+repeat hits from new editions. The benchmark never issues searches.
 
 
 ## Field evidence retrieval

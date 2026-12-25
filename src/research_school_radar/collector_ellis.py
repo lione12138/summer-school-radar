@@ -21,6 +21,9 @@ from .extract import (
 from .http_cache import HttpCache, get_with_cache
 from .models import Candidate
 from .parse import is_workshop_title
+from .registration_tickets import (
+    DAY_MONTH as _NO_YEAR_DATE, VIRTUAL_TICKET as _VIRTUAL_TICKET, physical_registration as _physical_registration,
+)
 from .render import render_page_data
 from .utils import clean_space
 
@@ -77,9 +80,6 @@ def _ellis(profile: dict, http_cache: HttpCache | None = None) -> tuple[list[Can
     return candidates, []
 
 
-_NO_YEAR_DATE = (
-    r"(?:[A-Z][a-z]+\s+\d{1,2}(?:st|nd|rd|th)?|\d{1,2}(?:st|nd|rd|th)?\s+[A-Z][a-z]+)"
-)
 _DEADLINE_NO_YEAR = re.compile(
     r"(?:registration deadline|application deadline|deadline for applications?|applications?\s+deadline"
     r"|apply by|apply before|deadline|closing date)"
@@ -94,33 +94,6 @@ _REGISTRATION_UNTIL_NO_YEAR = re.compile(
     rf"(?:registration|applications?)\s+(?:opens?\s+)?until\s+({_NO_YEAR_DATE})\b(?!\s*,?\s*20\d{{2}})",
     flags=re.IGNORECASE,
 )
-_REGISTRATION_DATE = rf"{_NO_YEAR_DATE},?\s+20\d{{2}}"
-_PHYSICAL_REGISTRATION = re.compile(
-    rf"\b(?:late|regular|in[- ]person|on[- ]?site) registration\s*:?\s*"
-    rf"(?:€|EUR)\s*(?P<fee>\d+(?:[.,]\d{{1,2}})?)\s+"
-    rf"(?:until|through|{_REGISTRATION_DATE}\s*(?:[-–—]|to))\s*(?P<deadline>{_REGISTRATION_DATE})",
-    re.I,
-)
-_VIRTUAL_TICKET = re.compile(
-    r"\b(?:virtual|online)\s+(?:participation|attendance|ticket)\b"
-    r"(?:\s*:?\s*(?:€|EUR)\s*\d+(?:[.,]\d{1,2})?)?"
-    rf"(?:\s+(?:registration )?(?:until|through|deadline:?)\s+{_REGISTRATION_DATE})?",
-    re.I,
-)
-
-
-def _physical_registration(text: str) -> tuple[date, float, str] | None:
-    """Read the price and deadline from a single non-virtual ticket row."""
-    offers = []
-    for match in _PHYSICAL_REGISTRATION.finditer(clean_space(text)):
-        try:
-            deadline = date_parser.parse(match["deadline"]).date()
-        except (ValueError, OverflowError):
-            continue
-        amount = _parse_number(match["fee"])
-        if amount is not None:
-            offers.append((deadline, amount, match[0]))
-    return max(offers, default=None)
 
 
 def _deadline_with_year(text: str, event_start: date | None) -> date | None:

@@ -15,10 +15,12 @@ from .utils import ROOT
 DEFAULT_GOLD = Path("benchmarks/discovery-2026-12.json")
 HOLDOUT = ROOT / "benchmarks/discovery-holdout-2026-12.json"
 REGIONAL = ROOT / "benchmarks/discovery-regional-2026-12.json"
+LINKED = ROOT / "benchmarks/discovery-linked-2026-12.json"
 REFERENCE_SETS = {
     "discovery_sample": ("Sample", ROOT / DEFAULT_GOLD),
     "discovery_holdout": ("Holdout", HOLDOUT),
     "discovery_regional": ("Regional", REGIONAL),
+    "discovery_linked": ("Linked official pages", LINKED),
 }
 
 
@@ -107,7 +109,11 @@ def _measure(programmes: dict, aliases: dict, capture: dict, *, as_of: str, live
                 if key in programmes:
                     matched[stage].add(key)
         if "outcomes" in capture:
-            observed.update(downstream)
+            rows = capture["outcomes"]
+            for stage in downstream:
+                field = "outcome" if stage == "published" else stage
+                if not rows or any(field in row for row in rows):
+                    observed.add(stage)
     for row in capture.get("outcomes", []):
         final = row.get("resolved_url", row["url"])
         key = _lookup(aliases, _document(final))
@@ -124,13 +130,13 @@ def _measure(programmes: dict, aliases: dict, capture: dict, *, as_of: str, live
         if row.get("fetched"):
             matched["fetched"].add(key)
         if live and actual != expected:
-            if row.get("extracted") or row.get("audited") or row["outcome"] == "published":
+            if row.get("extracted") or row.get("audited") or row.get("outcome") == "published":
                 mismatch.add(key)
             continue
         for stage in ("extracted", "audited"):
             if row.get(stage):
                 matched[stage].add(key)
-        if row["outcome"] == "published":
+        if row.get("outcome") == "published":
             if actual == expected:
                 matched["published"].add(key)
             else:
@@ -205,14 +211,51 @@ def public_sample(sample: dict) -> dict:
     return {key: sample[key] for key in fields if key in sample}
 
 
+def evaluate_rotation(gold: dict, captures: list[dict]) -> dict:
+    """Compare consecutive scans on the same open calls, counting each edition once."""
+    programmes, aliases = _index(gold)
+    if not captures:
+        raise ValueError("Expected at least one capture")
+    reports = sorted(captures, key=lambda c: date.fromisoformat(c["generated"]))
+    days = [c["generated"] for c in reports]
+    rounds = [c.get("query_round") for c in reports]
+    if (len(set(days)) != len(days) or not all(isinstance(n, int) for n in rounds)
+            or any(b != a + 1 for a, b in zip(rounds, rounds[1:]))):
+        raise ValueError("Expected distinct scan days and consecutive discovery rounds")
+    if days[0] < gold["as_of"] or not all(c.get("results") for c in reports):
+        raise ValueError("Expected non-empty captures within the reference window")
+    active = {key: row for key, row in programmes.items() if row["deadline"] >= days[-1]}
+    if not active:
+        raise ValueError("No reference editions open for the whole rotation")
+    scores = [_measure(active, aliases, c, as_of=gold["as_of"], live=True) for c in reports]
+    hits = {}
+    for stage in ("search", "accepted", "selected", "fetched", "extracted", "audited", "published"):
+        # A partially observed funnel cannot be compared with a complete rotation.
+        if not all(stage in score["matches"] for score in scores):
+            hits[stage] = None
+            continue
+        hits[stage] = len({key for score in scores for key in score["matches"][stage]})
+    return {
+        "days": days, "rounds": rounds, "sample_size": len(active),
+        "excluded_expired": len(programmes) - len(active), "hits": hits,
+        "recall": {s: None if n is None else round(n / len(active), 4) for s, n in hits.items()},
+        "per_scan": [score["hits"] for score in scores],
+    }
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--capture", type=Path, required=True, help="A private YYYY-MM-DD.discovery.json report")
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--capture", type=Path, help="A private YYYY-MM-DD.discovery.json report")
+    mode.add_argument("--rotation", type=Path, nargs="+", help="Consecutive private discovery reports")
     parser.add_argument("--gold", type=Path, default=DEFAULT_GOLD)
     args = parser.parse_args()
     gold = json.loads(args.gold.read_text(encoding="utf-8"))
-    capture = json.loads(args.capture.read_text(encoding="utf-8"))
-    print(json.dumps(evaluate(gold, capture), ensure_ascii=False, indent=2))
+    if args.rotation:
+        result = evaluate_rotation(gold, [json.loads(p.read_text(encoding="utf-8")) for p in args.rotation])
+    else:
+        result = evaluate(gold, json.loads(args.capture.read_text(encoding="utf-8")))
+    print(json.dumps(result, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

@@ -27,7 +27,7 @@ from .candidate_io import candidate_from_mapping
 from .collect import DEFAULT_MAX_WORKERS, collect_sources, fetch_source
 from .discovery_benchmark import REFERENCE_SETS, public_sample, score_capture
 from .discovery_filter import (
-    aggregator_discovery_leads, discovery_rejection_reason, discovery_url_key, filter_discovery_results,
+    aggregator_discovery_leads, discovery_url_key, filter_discovery_results,
     resolution_plan,
 )
 from .discovery_input import fetch_discovery_page
@@ -45,11 +45,11 @@ from .perimeter_recovery import recover_perimeter
 from .programme_evidence import extract_with_programme_evidence
 from .publication import approved_scanner_records, is_display_candidate
 from .publication_batch import finalize_publication, needs_audit, refresh_scope
-from .query_metrics import query_metrics
+from .query_metrics import capture_results, query_metrics
 from .rank import rank_candidates
 from .report import update_readme, write_report
 from .review import apply_overrides, load_overrides, write_review_queue, with_current_normalization_review
-from .search import run_discovery_queries
+from .search import primary_routes, run_discovery_queries, run_primary_queries
 from .scan_health import (
     SourceCoverage,
     build_source_health,
@@ -267,7 +267,13 @@ def run_scan(
                 round_number=discovery_stats["query_round"], limit=DISCOVERY_BUDGET - len(recovery_plan),
             )
             queries = list(query_families)
-            search_results, search_errors = run_discovery_queries(queries)
+            regions = query_config.get("regional_families", [])
+            if regions:
+                query_providers = primary_routes(query_families, regions, discovery_stats["query_round"])
+                search_results, search_errors = run_primary_queries(query_providers)
+            else:
+                query_providers = {}
+                search_results, search_errors = run_discovery_queries(queries)
             recovery_result_count = 0
             for recovery_source, recovery_query in recovery_plan:
                 recovered, recovery_errors = run_discovery_queries([recovery_query])
@@ -302,9 +308,8 @@ def run_scan(
                 "query_round": discovery_stats["query_round"],
                 "query_families": query_families,
                 "resolution_queries": resolution_queries, "search_errors": search_errors,
-                "results": [{"url": r.url, "title": r.title, "query": r.query, "provider": r.provider,
-                             "rejection": discovery_rejection_reason(r, current_year=search_date.year)}
-                            for r in search_results],
+                **capture_results(search_results, filtered_discovery.accepted, query_providers,
+                                  query_families, search_date.year),
                 "accepted_urls": [r.url for r in filtered_discovery.accepted],
                 "rejected_counts": filtered_discovery.rejected,
             }
@@ -482,6 +487,7 @@ def run_scan(
             )
             discovery_stats.update(search_metrics(discovery_report["outcomes"]))
             discovery_report["family_metrics"] = query_metrics(discovery_report, query_families)
+            discovery_report["provider_metrics"] = query_metrics(discovery_report, discovery_report["query_providers"])
             discovery_report["rechecks"] = discovery_outcomes(
                 sorted(recheck_urls), known_urls, rechecks,
                 [p for p in discovery_pages if p.source.url in recheck_urls],

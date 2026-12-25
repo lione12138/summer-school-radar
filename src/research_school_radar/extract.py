@@ -283,6 +283,9 @@ def extract_candidate(page: Page, profile: dict, *, as_of: date | None = None,
             f"{session.name}: {session.start_date.isoformat()} to {session.end_date.isoformat()}"
             for session in sessions
         )
+    elif page.source.layer == "discovery" and structured_dates and overrides.get("duration_evidence"):
+        # A registration window on the same page is not evidence for the event dates.
+        duration_evidence = str(overrides["duration_evidence"])
     else:
         duration_evidence = ranges[0][2] if ranges else str(overrides.get("duration_evidence", ""))
     if overrides.get("flexible_research_dates"):

@@ -9,6 +9,7 @@ from bs4 import BeautifulSoup
 from .eligibility import programme_audience
 from .models import Page
 from .programme_scope import PROGRAMME_RE
+from .registration_tickets import discovery_tickets
 from .utils import clean_space
 
 
@@ -95,12 +96,12 @@ def prepare_discovery_page(page: Page) -> Page:
     return replace(page, source=source, title=title, text=content, html=html)
 
 
-def discovery_overrides(page: Page) -> dict[str, str]:
+def discovery_overrides(page: Page) -> dict[str, object]:
     """Derive structured fields separately so evidence remains verbatim."""
     if page.source.layer != "discovery":
         return {}
     from .fee_extraction import country_tier_fee
-    result = {"organizer": _organizer(page.text), "topic_text": page.text}
+    result: dict[str, object] = {"organizer": _organizer(page.text), "topic_text": page.text}
     result.update(country_tier_fee(page.text))
     venue = _VENUE_BEFORE_LINK.search(page.text)
     if venue:
@@ -122,4 +123,5 @@ def discovery_overrides(page: Page) -> dict[str, str]:
         result["mode_evidence"] = match.group()
         if match.group("place"):
             result.setdefault("location", match.group("place"))
+    result.update(discovery_tickets(page))
     return result

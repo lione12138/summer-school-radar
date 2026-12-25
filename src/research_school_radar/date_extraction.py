@@ -7,6 +7,7 @@ from datetime import date
 from dateutil import parser as date_parser
 
 from .models import ProgrammeSession
+from .programme_scope import PROGRAMME_RE
 from .utils import clean_space
 
 
@@ -88,6 +89,20 @@ _APPLICATION_RANGE_CONTEXT = re.compile(
     r"(?<!call for )\b(?:applications?|registration|submissions?)"
     r"(?:\s+(?:period|window|dates?|open|from|runs?)){0,3}\s*:?\s*$", re.IGNORECASE
 )
+_NAMED_DATE = rf"(?:{_RANGE_DAY}\s+{_MONTH_NAME}\s+20\d{{2}}|{_MONTH_NAME}\s+{_RANGE_DAY},?\s+20\d{{2}})"
+_TIMED_DATE = rf"({_NAMED_DATE}),?\s+(?:[01]?\d|2[0-3]):[0-5]\d\b"
+_LABELLED_TIMES = re.compile(
+    rf"\bstart date and time\s*:\s*{_TIMED_DATE}\s+end(?: date and time)?\s*:\s*{_TIMED_DATE}", re.I,
+)
+_PROGRAMME_LABEL = r"(20\d{2})\s+program(?:me)?\s+(?:information|details)\s+dates"
+_SCHEDULE_LABEL = re.compile(rf"\b(?:start date and time|{_PROGRAMME_LABEL})\s*:", re.I)
+_PROGRAMME_DATES = re.compile(
+    rf"{_PROGRAMME_LABEL}\s*:\s*({_MONTH_NAME}\s+{_RANGE_DAY})\s*{_SEP}\s*({_MONTH_NAME}\s+{_RANGE_DAY})\b"
+    rf"(?!\s*[,;]?\s*(?:\d|/|{_MONTH_NAME}\b|weeks?\b|days?\b|months?\b|or\b|and\b))", re.I,
+)
+_OTHER_WINDOW = re.compile(
+    r"\b(?:applications?|submission|registration|deadlines?|arrival|departure|housing|session|track|webinar)\b", re.I,
+)
 
 
 def _date_ranges(text: str, *, application_window: bool = False) -> list[tuple[date, date, str]]:
@@ -132,6 +147,26 @@ def _date_ranges(text: str, *, application_window: bool = False) -> list[tuple[d
                 add(match, date(y1, m1, d1), date(y2, m2, d2))
             except ValueError:
                 continue
+    if not application_window and not ranges and ":" in text:
+        # Only adjacent time labels under a single matching programme heading.
+        # Do not pair a start in one card with an end farther down the page.
+        labels = list(_SCHEDULE_LABEL.finditer(text))
+        if len(labels) != 1:
+            return ranges
+        pos = labels[0].start()
+        heading = text[max(0, pos - 120):pos]
+        years = re.findall(r"\b20\d{2}\b", heading)
+        if _OTHER_WINDOW.search(heading) or _NON_EVENT_RANGE_CONTEXT.search(heading):
+            return ranges
+        if match := _LABELLED_TIMES.match(text, pos):
+            start, end = map(_safe_parse_date, match.groups())
+            if (start and end and start.year == end.year and years == [str(start.year)]
+                    and PROGRAMME_RE.search(heading)):
+                add(match, start, end)
+        elif match := _PROGRAMME_DATES.match(text, pos):
+            year, first, last = match.groups()
+            if not years or years == [year]:
+                add(match, _safe_parse_date(f"{first} {year}"), _safe_parse_date(f"{last} {year}"))
     return ranges
 
 
@@ -212,15 +247,13 @@ def _jsonld_location(value: object) -> str:
     return ""
 
 
-def _jsonld_events(html: str) -> list[dict]:
-    """schema.org Event/Course records embedded in the page source. This is the
-    most reliable signal when a site publishes it (machine-readable dates)."""
+def _jsonld_event_nodes(html: str):
+    """Keep the original event identity available for same-page checks."""
     if not html:
-        return []
+        return
     from bs4 import BeautifulSoup
 
     soup = BeautifulSoup(html, "html.parser")
-    events: list[dict] = []
     for tag in soup.find_all("script", attrs={"type": re.compile("ld\\+json", re.IGNORECASE)}):
         raw = tag.string or tag.get_text() or ""
         try:
@@ -232,20 +265,23 @@ def _jsonld_events(html: str) -> list[dict]:
                 continue
             node_type = node.get("@type", "")
             types = node_type if isinstance(node_type, list) else [node_type]
-            if not any(str(value).lower() in _JSONLD_EVENT_TYPES for value in types):
-                continue
-            start = _jsonld_date(node.get("startDate"))
-            if start is None:
-                continue
-            events.append(
-                {
-                    "start_date": start,
-                    "end_date": _jsonld_date(node.get("endDate")) or start,
-                    "location": _jsonld_location(node.get("location")),
-                    "name": clean_space(str(node.get("name", ""))),
-                    "sessions": _jsonld_sessions(node),
-                }
-            )
+            if any(str(value).lower() in _JSONLD_EVENT_TYPES for value in types):
+                yield node
+
+
+def _jsonld_events(html: str) -> list[dict]:
+    """Dated schema.org Event/Course records embedded in the page source."""
+    events = []
+    for node in _jsonld_event_nodes(html):
+        start = _jsonld_date(node.get("startDate"))
+        if start is not None:
+            events.append({
+                "start_date": start,
+                "end_date": _jsonld_date(node.get("endDate")) or start,
+                "location": _jsonld_location(node.get("location")),
+                "name": clean_space(str(node.get("name", ""))),
+                "sessions": _jsonld_sessions(node),
+            })
     return events
 
 
@@ -330,6 +366,36 @@ _PAYMENT_DEADLINE_NO_YEAR = re.compile(
     flags=re.IGNORECASE,
 )
 _TEACHING_PROPOSAL = re.compile(r"\b(?:course|tutorial|workshop|lecture) proposals?\b", re.I)
+_TWO_STEP_START = re.compile(r"\b(?:you )?apply(?: (?:to|for) [^.!?:;]{1,100})? in two steps\s*:", re.I)
+_TWO_STEP_END = re.compile(rf"\bboth steps must be completed by\s+({_NAMED_DATE})(?=\s*(?:[.!?]|$))", re.I)
+_SEPARATE_PROCESS = re.compile(
+    r"\b(?:scholarships?|funding|grants?|bursar(?:y|ies)|travel|visas?|housing|fees?|registration|"
+    r"abstracts?|posters?|proposals?|tracks?|sessions?|early[- ]bird|deadlines?)\b", re.I,
+)
+
+
+def _two_step_deadline(text: str, event_start: date | None) -> tuple[date, str] | None:
+    """Only a joint cutoff for the form and a reference on a single call."""
+    starts = list(_TWO_STEP_START.finditer(text))
+    ends = list(_TWO_STEP_END.finditer(text))
+    if len(starts) != 1 or len(ends) != 1:
+        return None
+    intro, cutoff = starts[0], ends[0]
+    if not 0 < cutoff.start() - intro.end() <= 450 or not PROGRAMME_RE.search(text):
+        return None
+    instructions = text[intro.end():cutoff.start()]
+    context = text[max(0, intro.start() - 60):cutoff.start()]
+    if (_SEPARATE_PROCESS.search(context) or _NON_EVENT_RANGE_CONTEXT.search(context)
+            or not re.search(r"\bapplication form\b", instructions, re.I)
+            or not re.search(r"\b(?:recommendation|reference) letter\b", instructions, re.I)):
+        return None
+    ranges = _date_ranges(text)
+    deadline = _safe_parse_date(cutoff[1])
+    if (len(ranges) == 1 and deadline and deadline <= ranges[0][0]
+            and all(int(year) == ranges[0][0].year for year in re.findall(r"\b20\d{2}\b", intro[0]))
+            and (event_start is None or event_start == ranges[0][0])):
+        return deadline, clean_space(text[intro.start():cutoff.end()])
+    return None
 
 
 def _all_deadlines(text: str, event_start: date | None = None) -> list[tuple[date, str]]:
@@ -362,6 +428,8 @@ def _all_deadlines(text: str, event_start: date | None = None) -> list[tuple[dat
             if parsed and parsed not in seen:
                 seen.add(parsed)
                 found.append((parsed, evidence))
+    if not found and "both steps" in text.lower() and (joint := _two_step_deadline(text, event_start)):
+        found.append(joint)
     found.sort(key=lambda item: item[0])
     return found
 

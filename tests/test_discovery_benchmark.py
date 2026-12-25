@@ -123,7 +123,8 @@ def test_regional_references_are_disjoint_and_expire_independently():
         assert not ids.intersection(editions) and not urls.intersection(aliases)
         ids.update(editions)
         urls.update(aliases)
-    assert len(ids) == 26
+    assert len(ids) == 34
+    assert _score("2026-12-25", reference=REFERENCE_SETS["discovery_linked"][1])["sample_size"] == 8
     assert _score("2026-12-24", reference=REGIONAL)["sample_size"] == 6
     assert _score("2027-01-08", reference=REGIONAL)["sample_size"] == 4
 

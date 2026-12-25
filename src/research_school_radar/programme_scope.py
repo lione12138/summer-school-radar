@@ -41,7 +41,7 @@ def supervised_cohort(text: str) -> bool:
 # Keep acronym matching bounded. A substring such as "reu" would also match
 # "reuse" and "reunion" in both search results and university menus.
 _RESEARCH_NAME = (
-    r"\b(?:summer (?:student(?: research)?|research(?: internship| opportunities)?|undergraduate research) program(?:me)?s?"
+    r"\b(?:summer (?:student(?: research)?|research(?: internship| opportunit(?:y|ies))?|undergraduate research) program(?:me)?s?"
     r"|summer (?:undergraduate )?research (?:fellowships?|studentships?)"
     r"|undergraduate summer research(?! (?:symposium|conference|poster|showcase|workshop)\b)"
     r"|research experiences? for undergraduates?"

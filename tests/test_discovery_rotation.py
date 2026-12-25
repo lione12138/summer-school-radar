@@ -34,8 +34,8 @@ def test_january_scheduled_scans_rotate_groups_and_empty_hosts():
         assert len(visited) == n * 4
         plan = grouped_queries(groups, today=day, round_number=n, limit=20)
         assert len(set(plan)) == 20
-        assert all(any(q.startswith(f"site:{domain} ") for q in plan)
-                   for domain in ("study.eu", "summerschoolsineurope.eu"))
+        assert sum('school 2027"' in q and not q.startswith("site:") for q in plan) == 2
+        assert not any(q.startswith(("site:study.eu ", "site:summerschoolsineurope.eu ")) for q in plan)
         queries.update(plan)
         if n == 4:
             assert len(queries) == sum(map(len, groups.values()))
@@ -204,6 +204,7 @@ def test_redirect_titles_share_resolution_budget_and_only_official_links_are_fet
     assert report["family_metrics"]["redirect_resolution"]["fetched"] == 1
     assert report["family_metrics"]["resolution"]["queries"] == 6
     assert report["family_metrics"]["redirect_resolution"]["queries"] == 2
+    assert report["provider_metrics"]["unavailable"]["queries"] == 10
 
 
 def test_private_discovery_report_distinguishes_misses_from_rejections(monkeypatch, tmp_path):
@@ -253,6 +254,7 @@ def test_private_discovery_report_distinguishes_misses_from_rejections(monkeypat
     assert report["family_metrics"]["quality"]["selected"] == 3
     assert report["family_metrics"]["quality"]["fetched"] == 2
     assert "family_metrics" not in json.loads((tmp_path / "data/latest_scan_manifest.json").read_text(encoding="utf-8"))
+    assert "provider_metrics" not in json.loads((tmp_path / "data/latest_scan_manifest.json").read_text(encoding="utf-8"))
     assert report["rechecks"][0]["url"] == previous.source_url
     assert previous.source_url not in report["selected_urls"]
     assert sample["hits"]["published"] == 0
