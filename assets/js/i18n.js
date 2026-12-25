@@ -31,6 +31,7 @@
       "detail.fee.evidence": {en:"Fee evidence", zh:"费用依据"},
       "detail.funding.evidence": {en:"Funding evidence", zh:"资助依据"},
       "detail.eligibility.evidence": {en:"Eligibility evidence", zh:"申请资格依据"},
+      "detail.track.application": {en:"How to apply for this track", zh:"该方向的申请步骤"},
       "sources.search": {en:"Search sources", zh:"搜索来源"},
       "sources.search.placeholder": {en:"Source, region, topic", zh:"来源名称、地区、主题"},
       "sources.details": {en:"Coverage details", zh:"覆盖详情"},
