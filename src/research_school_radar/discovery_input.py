@@ -8,9 +8,9 @@ import requests
 
 from .collect import _HEADERS
 from .discovery_content import prepare_discovery_page
-from .discovery_filter import _AGGREGATOR_HOSTS, _BLOCKED_HOSTS, _host_matches, is_search_redirect
+from .discovery_filter import _AGGREGATOR_HOSTS, _BLOCKED_HOSTS, _host_matches, discovery_url_key, is_search_redirect
 from .http_cache import declared_html_encoding
-from .models import Page
+from .models import Candidate, Page
 from .page_validation import require_content_page
 from .utils import clean_space
 from .urls import safe_external_url
@@ -57,6 +57,51 @@ def fetch_discovery_page(source, *, exact_path=False):
         require_content_page(html)
         return prepare_discovery_page(Page(url, "", "", html, source, date.today()))
     raise ValueError("Too many discovery redirects")
+
+
+def _html_variants(url: str) -> tuple[str, ...]:
+    """A bare document and its .htm or .html form, without normalizing routing data."""
+    if "?" in url or "#" in url:
+        return ()
+    name = urlsplit(url).path.rsplit("/", 1)[-1]
+    if not name:
+        return (url,)
+    if name.endswith((".htm", ".html")) and name.count(".") == 1:
+        return (url, url.rsplit(".", 1)[0])
+    return (url,) if "." in name else (url, url + ".html", url + ".htm")
+
+
+def discovery_inputs(fetched: list[Page], registered: list[Page], records: list[Candidate]) -> tuple[list[Page], set[str]]:
+    """Extract once per destination. Keep the original requests for private attribution."""
+    by_source = {}
+    for row in records:
+        if row.source_layer != "discovery":
+            by_source.setdefault(row.source_url, []).append(row)
+    fixed = {}
+    for page in registered:
+        rows = by_source.get(page.url, [])
+        if (len(rows) != 1 or page.stale_if_error or page.source.layer == "discovery"
+                or page.source.collector or page.catalogue_links or not page.html.strip()
+                or rows[0].registry_id != page.source.source_id or not _html_variants(page.source.url)):
+            continue
+        fixed[page.url] = (rows[0].title, page.html)
+
+    destinations = {}
+    for page in fetched:
+        destinations.setdefault(page.url, []).append(page)
+    inputs, known = [], set()
+    for url, group in destinations.items():
+        matches = [fixed[key] for key in _html_variants(url) if key in fixed]
+        if len(matches) == 1 and all(
+            p.title and not p.stale_if_error and not p.catalogue_links and _html_variants(p.source.url)
+            and (p.title, p.html) == matches[0] for p in group
+        ):
+            known.update(discovery_url_key(p.source.url) for p in group)
+            continue
+        # Prefer a direct fetch for same-path sibling checks, preserving the
+        # first destination's position in the query budget.
+        inputs.append(next((p for p in group if p.source.url == url), group[0]))
+    return inputs, known
 
 
 def verified_discovery_claims(payload, evidence, candidate):

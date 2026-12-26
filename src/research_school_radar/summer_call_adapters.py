@@ -2,41 +2,20 @@
 import re
 from urllib.parse import urlsplit
 
-from bs4 import BeautifulSoup
-
 from .date_extraction import _date_ranges, _safe_parse_date
 from .models import Page
-from .urls import safe_external_url
+from .school_agenda import residential_agenda
 
 
 def iaifi_school(page: Page) -> dict:
-    if urlsplit(page.url).path.rstrip("/") != "/phd-summer-school":
+    if page.source.layer == "discovery" or urlsplit(page.url).path.rstrip("/") not in {
+        "/phd-summer-school", "/phd-summer-school.html",
+    }:
         return {}
-    # The later workshop and its lodging terms belong to a different event.
-    dates = re.search(r"([A-Z][a-z]+ \d{1,2}\s*[–-]\s*\d{1,2}, 20\d\d) (Boston/Cambridge, MA)\b", page.text)
-    dorm = re.search(r"Costs of dorm accommodations will be reimbursed by IAIFI, contingent upon attendance\.", page.text)
-    if not dates or not dorm or "IAIFI Summer School" not in page.text:
-        return {}
-    fields = {
-        "mode": "in-person", "mode_evidence": dates[0] + " " + dorm[0],
-        "location": dates[2], "organizer": "Institute for Artificial Intelligence and Fundamental Interactions (IAIFI)",
-        "funding_available": True, "funding_type": ["accommodation"],
-        "funding_evidence": dorm[0], "funding_scope": dorm[0],
-    }
-    lunch = re.search(r"Lunch each day[^.]+will be provided during the Summer School[^.]*\.", page.text)
-    if lunch:
-        fields["funding_type"].append("meals")
-        fields["funding_evidence"] += " " + lunch[0]
-    travel = re.search(r"Students for the Summer School are expected to cover the cost of travel\.", page.text)
-    if travel:
-        fields["funding_scope"] += " " + travel[0]
-    for anchor in BeautifulSoup(page.html, "html.parser").select("a[href]"):
-        link = safe_external_url(anchor["href"])
-        if (urlsplit(link).hostname == "app.smartsheet.com" and link.startswith("https://")
-                and re.fullmatch(r"Apply by [A-Za-z]+ \d{1,2}, 20\d\d", anchor.get_text(" ", strip=True))):
-            fields["application_link"] = link
-            break
-    return fields
+    return residential_agenda(
+        page, form_host="app.smartsheet.com", location="Boston/Cambridge, MA",
+        organizer="Institute for Artificial Intelligence and Fundamental Interactions (IAIFI)",
+    )
 
 
 def oist_ocnc(page: Page) -> dict:

@@ -22,6 +22,23 @@ _HOST_CITY = re.compile(
 )
 
 
+def campus_venue(text: str, dates: str) -> dict:
+    """Anchor an institutional venue to the one verified teaching period."""
+    name = r"[A-ZÀ-Þ][\w'’–-]+(?: [A-ZÀ-Þ][\w'’–-]+){0,3}"
+    venue = re.search(
+        r"(?:^|(?<=[.!?]\s))(?i:The (?:summer|winter|spring|autumn|training|doctoral) "
+        r"(?:school|course) will (?:take place|be held) at (?:the )?)"
+        rf"((?:University of {name}|{name} University), {name}),? from {re.escape(dates)}\s*\.", text,
+    )
+    if not venue:
+        return {}
+    if re.search(r"\b(?:location|venue)\s*:|\b(?:take place|be held) (?:at|in)\b|"
+                 r"\b(?:online(?! (?:forms?|applications?|registration)\b)|virtual|remote|hybrid|cancelled|postponed)\b",
+                 text[:venue.start()] + " " + text[venue.end():], re.I):
+        return {"source_conflicts": ["Conflicting location or attendance terms."]}
+    return {"location": venue[1], "mode": "in-person", "mode_evidence": venue[0]}
+
+
 def residential_school(text: str, start: date, end: date) -> dict[str, str]:
     """Require included lodging for the single teaching period and participant activity in the host city."""
     if (re.search(r"\b(?:online|virtual|remote(?:ly)?|hybrid|blended|webinar|optional|venue|location)\b"

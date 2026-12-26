@@ -31,7 +31,7 @@ from .discovery_filter import (
     aggregator_discovery_leads, discovery_url_key, filter_discovery_results,
     resolution_plan,
 )
-from .discovery_input import fetch_discovery_page
+from .discovery_input import discovery_inputs, fetch_discovery_page
 from .linked_programme import Completion, complete_editions
 from .empty_source_recovery import (
     DISCOVERY_BUDGET, discovery_queue, discovery_round, grouped_query_plan, recovery_queries, same_host_results,
@@ -189,6 +189,10 @@ def run_scan(
         if pruned:
             print(f"Pruned {pruned} stale http-cache entr{'ies' if pruned != 1 else 'y'}")
         pages, collection_errors = collect_sources(page_sources, max_workers=max_workers, http_cache=http_cache)
+        # Source retries are owned by the collector. Keep the exact failed
+        # document keys out of later queues without excluding the entire host.
+        unavailable = {discovery_url_key(s.url) for s in page_sources}
+        unavailable.difference_update(discovery_url_key(url) for p in pages for url in (p.url, p.source.url))
         # Transient network errors (timeouts, connection failures) vary run to run
         # on the shared CI runner and are not useful in the public notes; log them
         # but only surface persistent problems. The Sources page lists coverage.
@@ -204,6 +208,7 @@ def run_scan(
             max_links_per_source,
             max_workers=max_workers,
             http_cache=http_cache,
+            unavailable=unavailable,
         )
         # Live applications can corroborate a recent cached announcement,
         # but never turn a failed source request into a successful one.
@@ -231,6 +236,7 @@ def run_scan(
         # their scoped source material with the evidence and audit pipeline.
         collector_pages = [page for outcome in collector_outcomes for page in outcome.evidence_pages]
         semantic_pages = unique_pages([*semantic_pages, *collector_pages])
+        unavailable.difference_update(discovery_url_key(url) for p in semantic_pages for url in (p.url, p.source.url))
         # Stale bodies can still supply evidence, but cannot vouch for uptime.
         fresh_pages = [page for page in pages if not page.stale_if_error]
         coverage = SourceCoverage(
@@ -263,7 +269,8 @@ def run_scan(
             query_config = load_yaml(config_dir / "queries.yaml")
             search_date = current_date(date.today)
             discovery_stats["query_round"] = discovery_round(previous_manifest)
-            recovery_plan = recovery_queries(sources, previous_manifest, today=search_date)
+            live = [s for s in sources if s.name in succeeded_names and s.name not in stale_names]
+            recovery_plan = recovery_queries(live, previous_manifest, today=search_date)
             query_families = grouped_query_plan(
                 query_config.get("queries", {}), today=search_date,
                 round_number=discovery_stats["query_round"], limit=DISCOVERY_BUDGET - len(recovery_plan),
@@ -319,14 +326,17 @@ def run_scan(
             discovery_path = reports_dir / f"{search_date.isoformat()}.discovery.json"
             write_text_atomic(discovery_path, json.dumps(discovery_report, ensure_ascii=False, indent=2))
             known_urls = {discovery_url_key(url) for page in semantic_pages for url in (page.url, page.source.url)}
-            unseen = [r for r in filtered_discovery.accepted if discovery_url_key(r.url) not in known_urls]
+            attempted = known_urls | unavailable
+            unseen = [r for r in filtered_discovery.accepted if discovery_url_key(r.url) not in attempted]
             discovery_provider = "+".join(sorted({r.provider for r in search_results if r.provider})) or "none"
             search_results, rechecks = discovery_queue(
-                unseen, known_urls, previous_snapshot, today=search_date, windows=query_config.get("recheck_windows"),
+                unseen, attempted, previous_snapshot, today=search_date, windows=query_config.get("recheck_windows"),
             )
             discovery_report["selected_urls"] = [hit.url for hit in search_results]
             discovery_stats["prefilter_passed"] = len(filtered_discovery.accepted)
-            discovery_stats["already_known"] = len(filtered_discovery.accepted) - len(unseen)
+            accepted_keys = {discovery_url_key(r.url) for r in filtered_discovery.accepted}
+            discovery_stats["already_known"] = len(accepted_keys & known_urls)
+            discovery_stats["registry_unavailable"] = len(accepted_keys & unavailable)
             discovery_stats["page_budget_skipped"] = len(unseen) - len(search_results)
             discovery_stats["results_accepted"] = len(search_results)
             discovery_stats["results_rejected"] = sum(filtered_discovery.rejected.values())
@@ -357,12 +367,16 @@ def run_scan(
             discovery_stats["rechecks_requested"] = len(rechecks)
             discovery_stats["rechecks_fetched"] = len(discovery_pages) - len(search_pages)
             errors.extend(discovery_errors)
-            semantic_pages = unique_pages([*semantic_pages, *discovery_pages])
+            discovery_documents, known_aliases = discovery_inputs(discovery_pages, fresh_pages, candidates)
+            known_urls.update(known_aliases)
+            discovery_stats["known_after_fetch"] = len(known_aliases)
+            semantic_pages = unique_pages([*semantic_pages, *discovery_documents])
             discovery_candidates = [
-                candidate for page in discovery_pages if (candidate := extract_candidate(page, profile))
+                candidate for page in discovery_documents if (candidate := extract_candidate(page, profile))
             ]
             linked = complete_editions(
                 semantic_pages, discovery_candidates, profile,
+                unavailable=unavailable,
                 recheck_urls={p.url for p in discovery_pages if p.source.url in recheck_urls},
             )
             discovery_candidates = linked.candidates
@@ -377,7 +391,9 @@ def run_scan(
         # Recovered targets remain untrusted discovery inputs and undergo the
         # same evidence audit and deterministic gates as search results.
         from .lead_recovery import recover_lead_pages
-        recovered_pages, recovery_errors = recover_lead_pages(semantic_pages, attempted_urls=linked.attempt_log)
+        recovered_pages, recovery_errors = recover_lead_pages(
+            semantic_pages, attempted_urls=linked.attempt_log, unavailable=unavailable,
+        )
         semantic_pages = unique_pages([*semantic_pages, *recovered_pages])
         recovered_candidates = [candidate for page in recovered_pages
                                 if (candidate := extract_candidate(page, profile))]
@@ -459,7 +475,8 @@ def run_scan(
         audit_pages = unique_pages([*semantic_pages, *linked.evidence])
         fetched_urls = {page.url for page in audit_pages}
         for candidate in audit_candidates:
-            if candidate.source_layer != "discovery" or candidate.application_link in fetched_urls:
+            if (candidate.source_layer != "discovery" or candidate.application_link in fetched_urls
+                    or discovery_url_key(candidate.application_link) in unavailable):
                 continue
             try:
                 page = fetch_discovery_page(Source(
@@ -490,7 +507,7 @@ def run_scan(
             discovery_report["outcomes"] = discovery_outcomes(
                 discovery_report["accepted_urls"], known_urls, search_results, search_pages,
                 [*discovery_candidates, *recovered_candidates], discovery_ranked, record_audit_items, approved_display,
-                recovered=recovered_pages, enriched=enriched,
+                recovered=recovered_pages, enriched=enriched, unavailable=unavailable,
             )
             discovery_stats.update(search_metrics(discovery_report["outcomes"]))
             discovery_report["family_metrics"] = query_metrics(discovery_report, query_families)
@@ -878,6 +895,7 @@ def collect_linked_opportunity_pages(
     max_workers: int = DEFAULT_MAX_WORKERS,
     *,
     http_cache: HttpCache | None = None,
+    unavailable=(),
 ):
     linked_sources = []
     seen_urls = {page.url for page in source_pages}
@@ -887,7 +905,7 @@ def collect_linked_opportunity_pages(
             limit=max_links_per_source,
             blocked_domains=page.source.blocked_link_domains,
         )]):
-            if url in seen_urls:
+            if url in seen_urls or discovery_url_key(url) in unavailable:
                 continue
             seen_urls.add(url)
             linked_source = Source(

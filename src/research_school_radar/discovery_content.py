@@ -106,7 +106,21 @@ def prepare_discovery_page(page: Page) -> Page:
     title = clean_space(soup.title.get_text(" ")) if soup.title else ""
     for node in soup.select(_BOILERPLATE):
         node.decompose()
-    main = soup.select_one("main, [role=main]") or soup.body or soup
+    main = soup.select_one("main, [role=main]")
+    # Some two-column templates leave the main landmark empty. Only use
+    # a single named programme section outside it, never the entire layout.
+    if main and not clean_space(main.get_text(" ")) and soup.body:
+        for node in soup.body.select("footer, aside, body > header, [role=contentinfo]"):
+            node.decompose()
+        for node in soup.body.find_all(style=re.compile(r"display\s*:\s*none|visibility\s*:\s*hidden", re.I)):
+            node.decompose()
+        headings = [h for h in soup.body.select("h1") if PROGRAMME_RE.search(h.get_text(" ", strip=True))]
+        if len(headings) == 1:
+            block = headings[0].find_parent(["article", "section", "div"])
+            if (block and len(block.select("h1")) == 1 and block.select_one("h2")
+                    and not block.select_one("article, [hidden]")):
+                main = block
+    main = main or soup.body or soup
     if main is soup.body or main is soup:
         for node in main.select("body > header, body > footer, head"):
             node.decompose()
@@ -170,15 +184,15 @@ def _call_title(heading: str, document_title: str, text: str) -> str:
 
 def _dated_announcement(page: Page) -> dict:
     """Keep a single schedule, its location and its own application instructions together."""
-    from .date_extraction import _all_deadlines, _date_ranges, _safe_parse_date
-    from .fee_extraction import registration_tier_fee
-    from .location_extraction import residential_school
+    from .date_extraction import _all_deadlines, _date_ranges, _jsonld_events, _safe_parse_date
+    from .fee_extraction import membership_fee, registration_tier_fee
+    from .location_extraction import campus_venue, residential_school
     ranges = _date_ranges(page.text)
     if len(ranges) != 1 or not PROGRAMME_RE.search(page.title):
         return {}
     start, end, dates = ranges[0]
     text = page.text
-    result = {}
+    result = membership_fee(text, start)
     submission = re.findall(
         r"\b(?:fill in|complete) (?:our |the )?(?:online )?application form(?: \([^)]{1,70}\))? "
         r"and (?:add|upload|submit) the following (?:files|documents) by \d{1,2} [A-Z][a-z]+ 20\d{2}\b", text, re.I,
@@ -205,8 +219,19 @@ def _dated_announcement(page: Page) -> dict:
     )
     if when:
         result.update(location=when[1], mode="in-person", mode_evidence=when[0])
+    if "location" not in result and (campus := campus_venue(text, dates)):
+        result.update(campus)
+        events = _jsonld_events(page.html)
+        if len(events) > 1 or any(
+            (event["start_date"], event["end_date"]) != (start, end)
+            or (event["location"] and event["location"] != campus.get("location")) for event in events
+        ):
+            result.setdefault("source_conflicts", []).append("Campus and structured event do not agree.")
     if "location" not in result:
         result.update(residential_school(text, start, end))
+    if "location" not in result and "reimbursed" in text.lower():
+        from .school_agenda import residential_agenda
+        result.update(residential_agenda(page))
     if "location" not in result and not re.search(r"\b(?:venue|location)\b", text, re.I):
         result.update(lab_attendance(page.title, text))
     result.update(registration_tier_fee(text, start))
@@ -293,7 +318,8 @@ def discovery_overrides(page: Page) -> dict[str, object]:
     if audience:
         result["eligibility"] = audience
     result.update(_dated_announcement(page))
-    if result.get("mode") == "in-person" or re.search(r"\bdoctoral summer school\b", page.title, re.I):
+    if "funding_evidence" not in result and (
+            result.get("mode") == "in-person" or re.search(r"\bdoctoral summer school\b", page.title, re.I)):
         result.update(_call_benefits(page.text))
     criteria = re.search(r"\bWho we are looking for (.{20,480}?) What we offer\b", page.text, re.I)
     if criteria and re.search(r"\bstudents\b", criteria[1], re.I):

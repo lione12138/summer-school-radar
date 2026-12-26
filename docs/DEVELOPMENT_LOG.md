@@ -1271,3 +1271,33 @@ CESM entry passed the local semantic and DeepSeek evidence replay using
 six official pages. FORCE qualified as funded. Hi-Intelligent Minds and
 CESM qualified for competitive support. The next full scan must verify
 them again. No experiment data replaced the production snapshot.
+
+### 2026-12-26 — Test partner searches and verify the full application path
+
+The 15 sources without live success on eight observed dates differ from
+the 16 at the five-run alert threshold. On December 25 the latter group
+included 14 access restrictions, one TLS failure and one HTTP 405. No
+equivalent live replacement was verified. Keep all of them visible.
+
+Two engines each answered 12 off-site partner queries. Serper returned
+58 hits and Brave 60. Seven per engine survived the prefilter. Follow-up
+checks included a 2025 call, an undated referral, an unopened cohort and
+unavailable pages. No new publication was verified from the pilot. Leave
+these searches out of the schedule. Use the existing recovery slots for
+live sources and skip repeat requests for failed registry documents.
+
+Two IAIFI results resolved to identical HTML at the same destination.
+The live registry capture already had the same document on the bare path.
+Neither search URL supplies a new programme. The revised financial
+projection keeps the dorm reimbursement and marks travel as self-paid.
+
+A separate EurOMA capture confused the payment year with the price. The
+announcement now preserves both member and non-member rates. Its dedicated
+site had an empty main landmark and a separate, dated heading. The official
+application instructions matched the dates, EUR 550 and EUR 650 fees and
+the April payment date. An intermediate audit rejected the missing society
+name and flagged a relative summary and narrow topics. Corroborating the
+society with the publisher, member rate and edition name, retaining the
+theme and updating subject labels led to a verified self-funded result.
+Schedule a temporary recheck through January 15 within the existing six
+slots. No edition data or AI results are copied into production.

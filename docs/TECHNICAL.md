@@ -1231,7 +1231,7 @@ engine can serve the entire plan. General Serper queries can return ten
 results each. Scoped, recovery, resolution and Brave queries keep a limit of five.
 
 The scanner resolves up to eight lead titles, selects at most 40 search pages
-and shares eight one-hop attempts between search and registry links.
+and shares eight follow-up attempts between search and registry links.
 Within each priority group, selection rotates across queries. Dated calls
 and specific application pages outrank generic news, past cohorts and FAQs.
 After covering distinct hosts, up to two strong additional pages from different
@@ -1323,7 +1323,7 @@ and application instructions on the original page. Transport, scholarship
 and early registration dates cannot supply that general cutoff.
 
 The scanner reuses fresh input documents first. Application pairs and
-supplements share at most four of the existing eight one-hop attempts,
+supplements share at most four of the existing eight follow-up attempts,
 including failures and retries. Rechecks get priority when pairing an
 application with its overview. A transient connection failure, timeout
 or HTTP 408/502/503/504 on a recheck's linked page permits one retry
@@ -1331,7 +1331,8 @@ if a slot remains. A `Retry-After` header suppresses that retry. Each
 attempt repeats the public-address and exact-path checks. The scanner
 cannot fill gaps from a previous scan. Each eligible overview gets a
 turn before a second supplement is requested for the same record.
-Fetched evidence never seeds more links or counts as an independent search hit.
+Evidence does not count as an independent search hit. The only further step
+from a linked school website is the specific application route described below.
 
 Every supplement stores its literal excerpt and field URL. The original
 search URL and application route stay separate. The final audit reserves
@@ -1534,3 +1535,33 @@ fallback and successful visits with zero extractions. The last result
 on a date replaces earlier attempts. A status refresh adds no observation.
 A dated legacy snapshot establishes one date. The run-based warning and
 publication thresholds are unchanged.
+
+The private report groups persistent failures by the latest reason, with
+last success, failed runs and observed dates in separate columns. Only
+live sources are eligible for empty-source queries. If a registry page
+failed to load, the same document cannot consume another slot as a search
+hit, recheck, linked detail or application in this run. Other paths and
+edition parameters on the same host remain eligible.
+
+Discovery retains request and redirect history but extracts each final
+URL once. A bare path and its HTML variant can share a registered record
+only if the current registry fetch is fresh, has one identified record
+and its title and full HTML match. Parameters and fragments rule out this
+shortcut. The private report separates `known_after_fetch` from
+`registry_unavailable`. Neither counts as a discovery publication.
+
+### Application instructions on an edition website
+
+A society announcement can name a dedicated school website using a visible
+URL. Match that link to the society, school and year. Require matching
+dates and city on the website and exactly one same-host application path.
+The instructions must link back and corroborate the opening, application
+deadline, both membership prices and payment deadline. Use the non-member
+rate for classification. Both requests use the existing shared budget.
+The audit needs literal evidence from all three documents. The scanner
+links to the instructions and never opens the submission form in this route.
+Missing documents, a conflicting charge or exhausted budget block publication.
+
+For residential schools, keep attendance requirements with the reimbursement
+quote. Participant-paid travel in the original scope can limit coverage even
+when an older record kept only the accommodation offer in the evidence field.

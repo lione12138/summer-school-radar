@@ -13,6 +13,12 @@ recheck_windows:
       - https://ecologicaleconomicstuscany.ec.unipi.it/summer-schools/summer-school-2027-ecological-economics/
       - https://somgrad.pitt.edu/prospective-students/summer-undergraduate-research-program-surp
       - https://mcdmsummerschool.agh.edu.pl/
+  # A society announcement with a separate university application page.
+  # Previously verified calls keep first claim on the six reserved slots.
+  - start: "2026-12-26"
+    end: "2027-01-15"
+    urls:
+      - https://euroma.org/euroma-summer-school-2027-applications-are-now-open/
 queries:
   east_asia:
     - 'site:ac.kr "summer research program" {cohort} international students stipend'

@@ -122,10 +122,11 @@ def recovery_links(page):
     return links
 
 
-def recover_lead_pages(pages, *, limit=8, attempted_urls=()):
+def recover_lead_pages(pages, *, limit=8, attempted_urls=(), unavailable=()):
     """Bounded serial fetch, public DNS/redirect checks, no recursive crawling."""
     seen = {discovery_url_key(urldefrag(url)[0]) for page in pages for url in (page.url, page.source.url)}
     seen.update(discovery_url_key(url) for url in attempted_urls)
+    seen.update(unavailable)
     recovered, errors = [], []
     attempted = len(attempted_urls)
     def links(search):

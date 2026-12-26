@@ -16,11 +16,12 @@ _BENEFITS = {
     'travel': r'\btravel\b|\bairfare\b|国内旅費',
 }
 _PAYER = r'\b(?:applicants?|participants?|students?|attendees?) '
+_SCHOOL_GROUP = r'for the (?:summer|winter|spring|autumn|fall|training|doctoral) school '
 # In "grants for participants cover travel" the grant is the payer.
 _PAYMENT = (
     rf'(?:(?:^|(?<=[.!?;:] ))(?:each |all |every |other )?{_PAYER}'
-    rf'|{_PAYER}(?:must|should|will|have to|need to|are required to|are expected to) )'
-    r'(?:cover|pay for|fund) (?:(?:all|their|the|own|any) ){0,3}'
+    rf'|(?<!for ){_PAYER}(?:{_SCHOOL_GROUP})?(?:must|should|will|have to|need to|are required to|are expected to) )'
+    r'(?:cover|pay for|fund) (?:(?:all|their|the|own|any) ){0,3}(?:costs? of )?'
 )
 _TRAVEL = r'(?:travel(?: costs?| expenses?)?|airfare|flights?)\b'
 SELF_PAID_TRAVEL = re.compile(_PAYMENT + _TRAVEL, re.I)

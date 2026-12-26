@@ -3,7 +3,7 @@ from __future__ import annotations
 from datetime import date
 import re
 
-from .date_extraction import _NAMED_DATE, _safe_parse_date
+from .date_extraction import _NAMED_DATE, _all_deadlines, _safe_parse_date
 from .utils import clean_space, first_match
 
 
@@ -67,6 +67,44 @@ _REGISTRATION_ROW = re.compile(
     r"\b(early(?:[- ]bird)?|late|regular) registration:\s*([^()]{1,65}?)\s*"
     rf"\(deadline:\s*({_NAMED_DATE})\)", re.I,
 )
+_MEMBERSHIP_RATES = re.compile(
+    rf"\b(?:(?:registration|participation|course|tuition) )?fees?: ({_COUNTRY_PRICE}) "
+    r"for ((?:(?-i:[A-Z][A-Za-z-]{1,25}) )?members) (?:and|or) "
+    rf"({_COUNTRY_PRICE}) for (non[- ]?members), payable by ({_NAMED_DATE})(?:\.(?=\s|$)|$)", re.I,
+)
+
+
+def membership_fee(text: str, start: date) -> dict:
+    """Preserve both eligibility groups without treating a payment date as a price."""
+    if not re.search(r"\bnon[- ]?members, payable by\b", text, re.I):
+        return {}
+    rows = list(_MEMBERSHIP_RATES.finditer(text))
+    conflict = {"fee": "", "source_conflicts": ["Cannot verify membership prices and payment date."]}
+    if len(rows) != 1:
+        return conflict
+    row = rows[0]
+    # A preceding milestone can run into the fee label on a flattened page.
+    # Exclude optional services, deposits, additional charges and mixed rates.
+    prior = text[:row.start()].rstrip()
+    outside = text[:row.start()] + " " + text[row.end():]
+    if ((prior and not re.search(r"(?:[.!?;]|\b20\d\d)$", prior))
+            or _free_participation_fee(text) or re.search(rf"{_COUNTRY_PRICE}(?!\w)", outside, re.I)
+            or len(re.findall(r"\b(?:payable by|payment deadline)\b", text, re.I)) != 1):
+        return conflict
+    due = _safe_parse_date(row[5])
+    currency = _fee_currency(row[1])
+    if (not due or not 0 <= (start - due).days < 365
+            or any(token.startswith("$") or token.endswith("$") for token in (row[1], row[3]))
+            or any(day > due for day, _ in _all_deadlines(text, start))
+            or not currency or currency != _fee_currency(row[3])):
+        return conflict
+    amounts = [re.sub(r"[^\d.,]", "", token) for token in (row[1], row[3])]
+    member, regular = map(_parse_amount, amounts)
+    if member is None or regular is None or not 0 < member <= regular:
+        return conflict
+    # The non-member price governs the public tier, never the member discount.
+    fee = f"{currency} {amounts[0]} for {row[2]} / {currency} {amounts[1]} for {row[4]}"
+    return {"fee": fee, "fee_evidence": row[0]}
 
 
 def registration_tier_fee(text: str, start: date) -> dict:

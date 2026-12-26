@@ -6,7 +6,7 @@ import pytest
 from research_school_radar.audit_report import build_audit_report, render_markdown
 from research_school_radar.run_date import evaluation_date
 from research_school_radar.scan_health import build_source_health, status_refresh_manifest
-from research_school_radar.scan_quality import attach_extraction_health, persistent_source_failures
+from research_school_radar.scan_quality import PERSISTENT_FAILURE_THRESHOLD, attach_extraction_health, persistent_source_failures
 from research_school_radar.source_day_streaks import day_streak_totals
 
 
@@ -94,3 +94,48 @@ def test_legacy_audit_needs_a_known_scan_date():
     assert day_streak_totals(rows, "2026-12-25") == {
         "1": {"scanned": 2, "failed": 1, "stale_if_error": 1, "no_fallback": 0, "empty": 1}
     }
+
+
+def test_failure_actions_use_latest_reason_and_existing_run_threshold(tmp_path):
+    threshold = PERSISTENT_FAILURE_THRESHOLD
+    old = {"status": "failed", "consecutive_failures": threshold, "last_success": "2026-11-20"}
+    rows = [
+        dict(old, name="Late", coverage_stage="http_403", consecutive_failures=threshold + 7),
+        dict(old, name="Early", coverage_stage="access_challenge",
+             observed_days={"scanned": 3, "failed": 2, "stale_if_error": 0, "no_fallback": 1, "empty": 0}),
+        dict(old, name="Old", coverage_stage="http_503", stale_if_error=True),
+        dict(old, name="TLS", coverage_stage="tls_error"),
+        dict(old, name="Name", coverage_stage="dns_error"),
+        dict(old, name="Wait", coverage_stage="timeout"),
+        dict(old, name="Method", coverage_stage="http_405"),
+        dict(old, name="Recent", coverage_stage="http_403", consecutive_failures=threshold - 1),
+        dict(old, name="Recovered", status="healthy"),
+    ]
+    latest = {"mode": "full", "generated": "2026-12-25", "source_health": rows}
+    (tmp_path / "scan-manifest.json").write_text(json.dumps(status_refresh_manifest(latest)), encoding="utf-8")
+    report = build_audit_report(tmp_path)
+    failures = report["source_scan"]["persistent_failures"]
+    assert failures["minimum_runs"] == threshold
+    groups = failures["groups"]
+    assert {key: [r["name"] for r in group["sources"]] for key, group in groups.items()} == {
+        "access": ["Early", "Late"], "network": ["Name", "Wait"], "tls": ["TLS"], "other": ["Method"], "stale": ["Old"],
+    }
+    assert groups["stale"]["sources"][0]["stage"] == "stale_if_error"
+    markdown = render_markdown(report)
+    assert "### Access (2)" in markdown and "### TLS (1)" in markdown
+    assert f"| Early | access_challenge | 2 | {threshold} | 2026-11-20 |" in markdown
+    assert f"| Late | http_403 | 1 | {threshold + 7} | 2026-11-20 |" in markdown
+    assert all(g["action"] in markdown for g in groups.values())
+
+
+def test_persistent_failures_never_disclose_raw_diagnostics_or_invent_dates(tmp_path):
+    secret = "https://example.edu/call?token=private"
+    row = {"name": secret, "coverage_stage": "http_403 " + secret, "status": "failed",
+           "last_success": secret, "error": secret, "consecutive_failures": 17}
+    latest = {"mode": "full", "source_health": [row, None, dict(row, consecutive_failures=secret)],
+              "quality": {"coverage_stages": {secret: 1, "http_403": 2, "tls_error": secret}}}
+    (tmp_path / "scan-manifest.json").write_text(json.dumps(latest), encoding="utf-8")
+    report = build_audit_report(tmp_path)
+    assert report["source_scan"]["stages"] == {"http_403": 2}
+    assert secret not in json.dumps(report) and secret not in render_markdown(report)
+    assert "| Unidentified source | fetch_failed | — | 17 | — |" in render_markdown(report)

@@ -12,7 +12,8 @@ from .atomic_io import write_text_atomic
 from .discovery_benchmark import REFERENCE_SETS, public_sample, score_capture
 from .query_metrics import contribution_summary
 from .scan_health import _latest_full_scan
-from .source_day_streaks import DAY_METRICS, day_streak_totals
+from .scan_quality import PERSISTENT_FAILURE_THRESHOLD
+from .source_day_streaks import DAY_METRICS, day_streak_totals, persistent_failures, stage_totals
 from .utils import ROOT
 
 
@@ -88,8 +89,11 @@ def build_audit_report(site_dir: Path, *, previous_json: Path | None = None) -> 
             "generated": source_scan.get("generated"),
             "healthy": bool(source_scan.get("healthy")),
             "coverage": _mapping(source_scan.get("source_coverage")),
-            "stages": _nested_mapping(source_scan, "quality", "coverage_stages"),
+            "stages": stage_totals(_nested_mapping(source_scan, "quality", "coverage_stages")),
             "observed_day_streaks": day_streak_totals(health, source_scan.get("generated")),
+            "persistent_failures": persistent_failures(
+                health, source_scan.get("generated"), minimum_runs=PERSISTENT_FAILURE_THRESHOLD,
+            ),
             "failed_sources": sum(
                 1
                 for item in health
@@ -311,6 +315,25 @@ def render_markdown(report: Mapping[str, Any]) -> str:
         ])
         for days, counts in streaks.items():
             lines.append(f"| {days}+ | " + " | ".join(str(counts[key]) for key in DAY_METRICS) + " |")
+    failures = source.get("persistent_failures", {})
+    if groups := failures.get("groups"):
+        lines.extend([
+            "", "## Persistent source failures", "",
+            f"Grouped by latest reason after {failures['minimum_runs']} or more consecutive failed runs. "
+            "Days count observed full-scan dates without live success across all reasons. "
+            "A dated legacy snapshot confirms one day. A dash indicates missing history.",
+        ])
+        for key, group in groups.items():
+            rows = group["sources"]
+            heading = key.upper() if key == "tls" else key.title()
+            lines.extend([
+                "", f"### {heading} ({len(rows)})", "", group["action"], "",
+                "| Source | Latest reason | Failed days | Failed runs | Last live success |",
+                "|---|---|---:|---:|---|",
+            ])
+            for row in rows:
+                lines.append(f"| {row['name']} | {row['stage']} | {row['failed_days'] or '—'} "
+                             f"| {row['consecutive_failures']} | {row['last_success'] or '—'} |")
     for key, dimension in (("family_metrics", "query family"), ("provider_metrics", "provider")):
         if not report.get(key):
             continue

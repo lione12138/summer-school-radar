@@ -123,6 +123,12 @@ def financial_terms(candidate: Candidate) -> FinancialTerms:
         included_text = 'meals and accommodation'
     # Read benefit facts from the original evidence, not an optimistic summary.
     facts = benefit_facts(candidate.funding_evidence)
+    # Older captures keep a participant's out-of-pocket cost only in the
+    # scope. It can limit an offer, but cannot substantiate a new award.
+    if (SELF_PAID_TRAVEL.search(candidate.funding_scope)
+            and not SELF_PAID_TRAVEL.search(candidate.funding_evidence)):
+        facts += tuple(f for f in benefit_facts(candidate.funding_scope)
+                       if f.benefit == 'travel' and f.status == 'not_covered')
     accommodation = benefit_status(facts, 'accommodation')
     meals = benefit_status(facts, 'meals')
     travel = benefit_status(facts, 'travel')
@@ -150,7 +156,7 @@ def financial_terms(candidate: Candidate) -> FinancialTerms:
     if candidate.funding_available is not True or (status == 'unknown' and _SUPPORT_REFERRAL.search(candidate.funding_evidence)):
         accommodation = meals = 'unknown'
         # Absence of support does not say who pays. Preserve an explicit payer.
-        if travel != 'not_covered' or not SELF_PAID_TRAVEL.search(candidate.funding_evidence):
+        if travel != 'not_covered' or not SELF_PAID_TRAVEL.search(support):
             travel = 'unknown'
     if participant_travel_costs(candidate):
         accommodation = travel = 'not_covered'

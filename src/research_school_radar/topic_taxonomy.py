@@ -12,6 +12,7 @@ from .models import Candidate
 # Broader facets inherit the triggering excerpt; they are taxonomy inferences,
 # not claims that the source literally used every label.
 _ALIASES = {
+    'operations management': r'\boperations (?:and supply chain )?management\b',
     'education research': r'\beducation(?:al)? research\b',
     'social science methods': r'\bsocial (?:science|research) methods\b',
     'hydrology': r'\bhydrolog(?:y|ical|ists?)\b|水文学',

@@ -14,7 +14,7 @@ def _by_page(records):
 
 
 def discovery_outcomes(accepted_urls, known_urls, selected, pages, extracted, ranked, audits, approved,
-                       *, recovered=(), enriched=()):
+                       *, recovered=(), enriched=(), unavailable=()):
     """Match redirects to requested URLs. Never alter records or publication decisions."""
     requested = {hit.url for hit in selected}
     fetched = {page.source.url: page.url for page in pages}
@@ -32,6 +32,8 @@ def discovery_outcomes(accepted_urls, known_urls, selected, pages, extracted, ra
             row["resolved_url"] = final
         if discovery_url_key(url) in known_urls:
             row["outcome"] = "known_source_page"
+        elif discovery_url_key(url) in unavailable and not final:
+            row["outcome"] = "registry_unavailable"
         elif url not in requested and url not in links:
             row["outcome"] = "page_budget"
         elif not final:

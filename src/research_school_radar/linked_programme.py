@@ -17,6 +17,7 @@ from bs4 import BeautifulSoup
 from .application_tracks import has_track_sections
 from .date_extraction import _date_ranges
 from .discovery_input import fetch_discovery_page
+from .discovery_filter import discovery_url_key
 from .discovery_pdf import fetch_pdf_notice, pdf_target, supplement_pdf
 from .edition_links import (
     _YEAR, _edition, _peer, _teaching_dates_agree, _unambiguous, _words,
@@ -25,6 +26,7 @@ from .edition_links import (
 from .evidence import evidence_url, record_origin
 from .extract import extract_candidate
 from .linked_application import application_target, connect_application
+from .edition_portal import application_path, confirm_portal, portal_notice
 from .linked_fields import APPLICATION_ROUTE, _conflict, missing_roles, supplement, supplement_call, teaching_only
 from .linked_heading import heading_targets, supplement_heading
 from .linked_tracks import split_tracks, track_target
@@ -143,8 +145,9 @@ def _temporary_failure(exc: Exception) -> bool:
 class _Documents:
     """Reuse input documents and share one attempt counter across every link type."""
 
-    def __init__(self, pages: list[Page], result: Completion, limit: int, recheck_urls: set[str]):
+    def __init__(self, pages: list[Page], result: Completion, limit: int, recheck_urls: set[str], unavailable=()):
         self.result = result
+        self.unavailable = unavailable
         self.available = {p.url.rstrip("/"): p for p in pages}
         self.seen = {url.rstrip("/") for p in pages for url in (p.url, p.source.url)}
         self.limit = limit
@@ -177,6 +180,9 @@ class _Documents:
             trace["role"] = role
         self.result.outcomes.append(trace)
         if peer is None:
+            if discovery_url_key(url) in self.unavailable:
+                trace["outcome"] = "registry_unavailable"
+                return None, trace
             if key in self.seen or len(self.result.attempt_log) >= self.limit:
                 trace["outcome"] = "already_attempted" if key in self.seen else "budget"
                 return None, trace
@@ -191,6 +197,9 @@ class _Documents:
     def obtain_pdf(self, parent: Page, url: str) -> tuple[list[Page], dict]:
         trace = {"url": parent.url, "evidence_url": url, "reused": False, "role": "pdf"}
         self.result.outcomes.append(trace)
+        if discovery_url_key(url) in self.unavailable:
+            trace["outcome"] = "registry_unavailable"
+            return [], trace
         if url in self.seen or len(self.result.attempt_log) >= self.limit:
             trace["outcome"] = "already_attempted" if url in self.seen else "budget"
             return [], trace
@@ -368,6 +377,22 @@ def _application_routes(docs: _Documents) -> None:
         if not _eligible(row) or row.source_url in result.scoped_urls:
             continue
         parent = docs.available.get(row.source_url.rstrip("/"))
+        if parent and (portal := portal_notice(parent, row)):
+            url, notice = portal
+            result.candidates[index] = _conflict(row, parent, "Unverified application website")
+            if not url:
+                continue
+            home, trace = docs.obtain(row.source_url, url, "edition_website")
+            if not home or not (path := application_path(home, row)):
+                continue
+            form, route = docs.obtain(row.source_url, path, "application_route")
+            if form and (updated := confirm_portal(row, notice, home, form)):
+                result.candidates[index] = updated
+                result.evidence.extend([home, form])
+                result.scoped_urls.update([home.url, form.url])
+                trace.update(outcome="completed", fields=["application_overview"])
+                route.update(outcome="completed", fields=["application_link"])
+            continue
         if not parent or not (target := application_target(parent, row)):
             continue
         if not target.url:
@@ -390,10 +415,10 @@ def _application_routes(docs: _Documents) -> None:
 
 
 def complete_editions(pages: list[Page], candidates: list[Candidate], profile: dict, *, limit: int = 4,
-                      recheck_urls: set[str] | None = None) -> Completion:
+                      recheck_urls: set[str] | None = None, unavailable=()) -> Completion:
     """Pair instructions with the overview, then fill gaps from scoped child pages."""
     result = Completion([])
-    docs = _Documents(pages, result, limit, recheck_urls or set())
+    docs = _Documents(pages, result, limit, recheck_urls or set(), unavailable)
     _named_routes(docs, profile)
     consumed = {url.rstrip("/") for url in result.scoped_urls}
     # Preserve search order within both groups. Rechecks are otherwise
