@@ -24,7 +24,8 @@ from .edition_links import (
 )
 from .evidence import evidence_url, record_origin
 from .extract import extract_candidate
-from .linked_fields import APPLICATION_ROUTE, missing_roles, supplement, supplement_call, teaching_only
+from .linked_application import application_target, connect_application
+from .linked_fields import APPLICATION_ROUTE, _conflict, missing_roles, supplement, supplement_call, teaching_only
 from .linked_heading import heading_targets, supplement_heading
 from .linked_tracks import split_tracks, track_target
 from .models import Candidate, Page, Source
@@ -360,6 +361,34 @@ def _named_routes(docs: _Documents, profile: dict) -> None:
                      fields=["duration", "deadline", "eligibility", "application_link"])
 
 
+def _application_routes(docs: _Documents) -> None:
+    """Only spend the remaining common budget. Never treat a form as a new lead."""
+    result = docs.result
+    for index, row in enumerate(result.candidates):
+        if not _eligible(row) or row.source_url in result.scoped_urls:
+            continue
+        parent = docs.available.get(row.source_url.rstrip("/"))
+        if not parent or not (target := application_target(parent, row)):
+            continue
+        if not target.url:
+            result.candidates[index] = _conflict(row, parent, "Unresolved application placeholder")
+            continue
+        child, trace = docs.obtain(row.source_url, target.url, "application_route")
+        updated = connect_application(row, parent, target, child) if child else row
+        if updated is row:
+            # A failed or budget-limited check cannot make the old news
+            # article (or a template placeholder) an application route.
+            result.candidates[index] = _conflict(row, parent, "Unverified application route")
+            continue
+        result.candidates[index] = updated
+        result.evidence.append(child)
+        if updated.source_conflicts:
+            trace["outcome"] = "conflict"
+        else:
+            trace.update(outcome="completed", fields=["application_link"])
+            result.scoped_urls.add(child.url)
+
+
 def complete_editions(pages: list[Page], candidates: list[Candidate], profile: dict, *, limit: int = 4,
                       recheck_urls: set[str] | None = None) -> Completion:
     """Pair instructions with the overview, then fill gaps from scoped child pages."""
@@ -394,4 +423,5 @@ def complete_editions(pages: list[Page], candidates: list[Candidate], profile: d
             consumed.update((key, source))
             trace["outcome"] = "completed"
     _supplements(docs, profile)
+    _application_routes(docs)
     return result

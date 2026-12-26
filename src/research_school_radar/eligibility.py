@@ -23,8 +23,10 @@ _INVITE = re.compile(
 )
 _AUDIENCE = re.compile(
     r"\bTo be eligible for (?:the )?[^.!?;,]{1,85}\bprogram(?:me)?, you must (?:be|have)\b|"
+    r"\bthe (?:(?:summer|winter|spring|autumn|doctoral|training) )?school welcomes "
+    r"(?=(?:master|ph\.?d|doctoral|undergraduate|graduate|postgraduate|early[- ]career)\b)|"
     r"\b(?:(?:applications?|the (?:school|course|training|program(?:me)?)) (?:is |are )?"
-    r"(?:open (?:only )?to|intended for|designed (?:primarily )?for|aimed at|meant for|for)|"
+    r"(?:open (?:only )?to|intended for|designed (?:primarily )?for|(?:primarily )?addressed to|aimed at|meant for|for)|"
     r"(?:^|(?<=school )|(?<=course )|(?<=program )|(?<=programme ))open (?:only )?to|"
     r"(?:school|program(?:me)?|course) for (?=(?:ph\.?d|doctoral|(?:post)?graduate|undergraduate)\b)|"
     r"(?:applicants?|candidates?) must (?:be|have|hold|meet)|(?:are )?eligible to apply|"
@@ -37,7 +39,9 @@ _UNRELATED = re.compile(
     r"(?:not|never|no longer) invites?|to be (?:announced|confirmed))\b|https?://", re.I,
 )
 _CONTINUATION = re.compile(
-    r"^(?:only|except|however|priority|preference|applicants? (?:must|should|need|are required)|"
+    r"^(?:only|except|however|priority|preference|(?:admission requirements:? )?applicants? "
+    r"(?:must|should|need|are required)|professionals with equivalent qualifications\b|"
+    r"the call is open for (?:all )?applications from\b|"
     r"they (?:are expected to|must|should)|(?:students|participants|candidates) (?:must|should)|"
     r"(?:possess|demonstrate) (?:a |an )?(?:strong|good|working|excellent|advanced)|"
     r"(?:a |current )?(?:nomination|enrolment|enrollment|membership) (?:is|in)|"
@@ -49,6 +53,14 @@ def programme_audience(text: str) -> str:
     """Keep attached restrictions, including semicolon lists. Never clip at a word budget."""
     if not _LEVEL.search(text):
         return ""
+    # Eligibility may span several paragraphs, including a separate condition
+    # for international applicants. Do not stop at the first GPA requirement.
+    sections = re.findall(
+        r"\b(?:Confirm )?Eligibility:? (Applicants must .{50,1100}?[.!?]) "
+        r"(?=Participation Policy|Application Procedure|How to Apply\b)", text,
+    )
+    if len(sections) == 1 and _LEVEL.search(sections[0]) and not _UNRELATED.search(sections[0]):
+        return sections[0]
     ends = [0, *sentence_ends(text), len(text)]
     sentences = [text[a:b].strip() for a, b in zip(ends, ends[1:]) if a < b]
     matches = []

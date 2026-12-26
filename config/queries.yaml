@@ -11,6 +11,8 @@ recheck_windows:
       - https://eera-ecer.de/seasonschools/2027-histories-of-education-doctoral-summer-school
       - https://springai.ktiml.mff.cuni.cz/
       - https://ecologicaleconomicstuscany.ec.unipi.it/summer-schools/summer-school-2027-ecological-economics/
+      - https://somgrad.pitt.edu/prospective-students/summer-undergraduate-research-program-surp
+      - https://mcdmsummerschool.agh.edu.pl/
 queries:
   east_asia:
     - 'site:ac.kr "summer research program" {cohort} international students stipend'
@@ -78,7 +80,7 @@ queries:
   social_sciences_humanities:
     - '"summer institute" {cohort} social research methods "application deadline"'
     - '"field school" {cohort} archaeology "application deadline" university'
-    - '"summer school" {cohort} economics "financial support" PhD'
+    - '"summer school {cohort}" economics "application deadline" PhD'
     - '"winter school" {cohort} linguistics "application deadline"'
     - '"doctoral school" {cohort} education "research methods" apply'
     - '"summer school" {cohort} law governance "applications"'

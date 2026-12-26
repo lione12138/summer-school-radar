@@ -59,6 +59,10 @@ _NUMERIC_SPAN = re.compile(
 # "9-14 June 2025", or "June 9 – June 14, 2025".
 _COMPACT_RANGE_PATTERNS = [
     (
+        rf"(?<![\d.])(\d{{1,2}})\.\s*{_SEP}\s*(\d{{1,2}})\.\s+({_MONTH_NAME})\s+(20\d{{2}})\b",
+        lambda m: (f"{m[1]} {m[3]} {m[4]}", f"{m[2]} {m[3]} {m[4]}"),
+    ),
+    (
         rf"\bwill start on {_OPTIONAL_WEEKDAY}([A-Z][a-z]+\s+{_RANGE_DAY}) and will end on "
         rf"{_OPTIONAL_WEEKDAY}([A-Z][a-z]+\s+{_RANGE_DAY}),?\s+(20\d{{2}})",
         lambda m: (f"{m.group(1)} {m.group(3)}", f"{m.group(2)} {m.group(3)}"),
@@ -326,9 +330,16 @@ def application_opening(text: str, deadline: date | None) -> tuple[date, str] | 
     if not deadline:
         return None
     matches = list(_DATED_OPENING.finditer(text))
-    if len(matches) != 1:
+    if not matches:
         return None
-    opening = _safe_parse_date(matches[0][1])
+    # A headline and a timeline can repeat the same opening. They must
+    # describe the same process, and every explicit date must agree.
+    if len({m[0].lower().startswith("registration") for m in matches}) > 1:
+        return None
+    dates = {_safe_parse_date(m[1]) for m in matches}
+    if len(dates) != 1:
+        return None
+    opening = dates.pop()
     if opening and 0 <= (deadline - opening).days <= 365:
         return opening, matches[0][0]
     return None
@@ -419,7 +430,8 @@ def _all_deadlines(text: str, event_start: date | None = None) -> list[tuple[dat
     # Keep "all" and require the date immediately after the submission cue.
     # A scholarship, reference or application for a fee waiver has its own cutoff.
     for match in re.finditer(
-        rf"\ball applications must be submitted by\s+{_OPTIONAL_WEEKDAY}({_SINGLE_DATE})\b", text, re.I,
+        rf"(?:\ball applications must be submitted by|(?:^|(?<=[.!?:] )|(?<=20\d\d ))"
+        rf"applications (?:will be|are) accepted through)\s+{_OPTIONAL_WEEKDAY}({_SINGLE_DATE})\b", text, re.I,
     ):
         parsed = _safe_parse_date(match[1])
         if parsed and parsed not in seen:

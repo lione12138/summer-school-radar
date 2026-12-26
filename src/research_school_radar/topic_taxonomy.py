@@ -13,6 +13,7 @@ from .models import Candidate
 # not claims that the source literally used every label.
 _ALIASES = {
     'education research': r'\beducation(?:al)? research\b',
+    'social science methods': r'\bsocial (?:science|research) methods\b',
     'hydrology': r'\bhydrolog(?:y|ical|ists?)\b|水文学',
     'neutron science': r'\bneutrons?\b|中性子',
     'muon science': r'\bmuons?\b|ミュオン',

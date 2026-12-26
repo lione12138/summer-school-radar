@@ -8,6 +8,7 @@ from contextvars import copy_context
 from datetime import date
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 from .run_date import current_date, evaluation_date
 from .ai_pipeline import (
@@ -348,7 +349,7 @@ def run_scan(
                 for result in [*search_results, *rechecks]
                 if result.url
             ]
-            discovery_pages, discovery_errors = _collect_discovery_sources(discovery_sources, http_cache=http_cache)
+            discovery_pages, discovery_errors = _collect_discovery_sources(discovery_sources, max_workers=max_workers)
             recheck_urls = {hit.url for hit in rechecks}
             search_pages = [p for p in discovery_pages if p.source.url not in recheck_urls]
             discovery_stats["pages_fetched"] = len(search_pages)
@@ -842,15 +843,31 @@ def _disabled_translation_config(path: Path, *, data_dir: Path) -> TranslationCo
     return config
 
 
-def _collect_discovery_sources(sources: list[Source], *, http_cache: HttpCache | None = None):
-    pages = []
-    errors = []
-    for source in sources:
-        try:
-            pages.append(fetch_discovery_page(source))
-        except Exception as exc:  # noqa: BLE001 - keep scan resilient to arbitrary result pages.
-            errors.append(f"{source.name}: {exc}")
-    return pages, errors
+def _collect_discovery_sources(sources: list[Source], *, max_workers: int):
+    """Overlap independent hosts without changing search order, retries or URL checks."""
+    groups = {}
+    for index, source in enumerate(sources):
+        host = (urlsplit(source.url).hostname or "").rstrip(".").removeprefix("www.")
+        groups.setdefault(host, []).append(index)
+
+    def collect(indices):
+        for index in indices:
+            source = sources[index]
+            try:
+                results[index] = (fetch_discovery_page(source), None)
+            except Exception as exc:  # noqa: BLE001 - isolate errors from arbitrary result pages.
+                results[index] = (None, f"{source.name}: {exc}")
+
+    results = [None] * len(sources)
+    workers = min(max_workers, 3, len(groups))
+    if workers <= 1:
+        collect(range(len(sources)))
+    else:
+        with ThreadPoolExecutor(max_workers=workers) as executor:
+            jobs = [executor.submit(copy_context().run, collect, indices) for indices in groups.values()]
+            for job in jobs:
+                job.result()
+    return [page for page, _ in results if page is not None], [err for _, err in results if err]
 
 
 def collect_linked_opportunity_pages(

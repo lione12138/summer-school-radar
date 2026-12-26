@@ -8,8 +8,9 @@ from bs4 import BeautifulSoup
 
 from .discovery_catalogue import catalogue_links
 from .eligibility import programme_audience
+from .evidence_snippets import sentence_ends
 from .models import Page
-from .programme_scope import PROGRAMME_RE
+from .programme_scope import PROGRAMME_RE, lab_attendance
 from .registration_tickets import discovery_tickets
 from .utils import clean_space
 
@@ -25,7 +26,14 @@ _ORGANIZER = re.compile(
     r"(?i:\b(?:organi[sz]ed by|hosted by|organi[sz]ers?\s*:|is an? (?:annual )?initiative of)\s+(?:the )?)"
     r"(?P<name>[A-ZÀ-ÖØ-Þ][\w&'’-]*(?: (?:[A-ZÀ-ÖØ-Þ][\w&'’-]*|of|for|the|and|&|in)){0,13}"
     r"(?: at [A-ZÀ-ÖØ-Þ][\w'’-]*(?= \([A-Z]{2,}\)))?)"
-    r"(?=[.,;:]|\s*\(|\s+(?:will|with|within|on|from|at|in|to)\b|$)"
+    r"(?=\s*[.,;:(]|\s+(?:will|with|within|on|from|at|in|to)\b|$)"
+)
+_ACTIVE_ORGANIZER = re.compile(
+    r"(?:^|[.!?] |\b20\d\d |, the )"
+    r"(?P<name>[A-ZÀ-Þ][\w'’-]*(?: (?:[A-ZÀ-Þ][\w'’-]*|of|for|the|in)){1,9}"
+    r"(?: \([A-Z][^().]{2,60}\))?(?: and [A-Z]{2,15})?)"
+    r" (?:is|are) organi[sz]ing (?:the|its(?: first)?) "
+    r"(?P<school>(?:Summer|Spring|Winter|Autumn|Doctoral|Training) School(?: on [^,.;]{4,100})?)(?=[,.;])"
 )
 _ATTENDANCE_OPTIONS = re.compile(
     r"(?i:\b(?:in[- ]person|on[- ]?site))"
@@ -38,7 +46,7 @@ _VENUE_BEFORE_LINK = re.compile(
 )
 
 
-def _organizer(text: str) -> str:
+def _organizer(text: str, title: str) -> str:
     """A publisher, venue, or search headline is not an organizer claim."""
     for match in _ORGANIZER.finditer(text):
         name = match.group("name").rstrip(".")
@@ -46,6 +54,26 @@ def _organizer(text: str) -> str:
             continue
         if re.search(r"\b(?:University|Institute|School|Department|Centre|Center|Academy|Association|College)\b", name):
             return name
+    # A campus, project supervisor or funder cannot stand in for the
+    # programme office. Its administration statement must name this call.
+    acronym = re.search(r"\(([A-Z]{3,10})\)$", title)
+    if acronym:
+        offices = re.findall(
+            rf"\b{acronym[1]} is administered (?:through|by) the "
+            r"(Office of [A-Z][\w -]{1,50} in the [A-Z][\w -]{1,60})\.", text,
+        )
+        if len(offices) == 1 and re.search(r"\b(?:University|Institute|School|College)\b", offices[0]):
+            return offices[0]
+    # Require an institutional subject and a match to this specific call.
+    # An organising network's unnamed members and the venue are not enough.
+    names = {
+        m["name"] for m in _ACTIVE_ORGANIZER.finditer(text)
+        if re.search(r"\b(?:University|Institute|Department|Centre|Center|Academy|Association|COST Action)\b", m["name"])
+        and re.search(rf"\b{re.escape(m['school'])}\b", title)
+        and (" on " in m["school"] or (m["name"].split()[0].isupper() and title.startswith(m["name"].split()[0] + " ")))
+    }
+    if len(names) == 1:
+        return names.pop()
     return ""
 
 
@@ -88,6 +116,14 @@ def prepare_discovery_page(page: Page) -> Page:
     # treating an arbitrary first card on a multi-article listing as the call.
     article = heading.find_parent("article") if heading else None
     root = article or main.select_one("#content-section, [itemprop=articleBody]") or main
+    # Some catalogues embed a second navigation tree inside the main article.
+    # Only remove dense, menu-labelled link lists, never ordinary syllabus lists.
+    for menu in root.select("ul"):
+        if menu.parent is None or not menu.find("ul") or menu.find(["form", "h1", "time", "p", "table"]):
+            continue
+        links = menu.select("li[class*=menu] a[href]")
+        if len(links) >= 8 and sum(len(a.get_text(strip=True)) for a in links) >= .75 * len(menu.get_text(strip=True)):
+            menu.decompose()
     links = catalogue_links(page, root, heading_text or title)
     if links is not None:
         # Mixed cards cannot provide facts to extraction, audit or translation.
@@ -112,7 +148,7 @@ def prepare_discovery_page(page: Page) -> Page:
         if heading_text and heading_text not in content:
             content = clean_space(f"{heading_text} {content}")
         title = _call_title(heading_text, title, content)
-    source = replace(page.source, name=_organizer(content), region="")
+    source = replace(page.source, name=_organizer(content, title), region="")
     return replace(page, source=source, title=title, text=content, html=html)
 
 
@@ -135,6 +171,8 @@ def _call_title(heading: str, document_title: str, text: str) -> str:
 def _dated_announcement(page: Page) -> dict:
     """Keep a single schedule, its location and its own application instructions together."""
     from .date_extraction import _all_deadlines, _date_ranges, _safe_parse_date
+    from .fee_extraction import registration_tier_fee
+    from .location_extraction import residential_school
     ranges = _date_ranges(page.text)
     if len(ranges) != 1 or not PROGRAMME_RE.search(page.title):
         return {}
@@ -167,12 +205,32 @@ def _dated_announcement(page: Page) -> dict:
     )
     if when:
         result.update(location=when[1], mode="in-person", mode_evidence=when[0])
+    if "location" not in result:
+        result.update(residential_school(text, start, end))
+    if "location" not in result and not re.search(r"\b(?:venue|location)\b", text, re.I):
+        result.update(lab_attendance(page.title, text))
+    result.update(registration_tier_fee(text, start))
     return result
 
 
 def _call_benefits(text: str) -> dict:
     """Quote the scope of a participant benefit, including who pays or qualifies."""
+    # An institutional subsidy is not an individual award. Require a separate,
+    # explicit conditional offer and keep any priority criteria in the quote.
+    conditional = re.findall(
+        r"\bSubject to available resources, (?:additional )?(?:financial )?support may be offered to "
+        r"selected (?:applicants|participants) with limited (?:institutional )?funding[^.!?]{0,250}\.", text,
+    )
+    if len(conditional) == 1 and not re.search(
+        r"\b(?:no longer available|exhausted|fully allocated|no financial support)\b", text, re.I,
+    ):
+        return dict(funding_available=True, funding_type=["financial support"],
+                    funding_evidence=conditional[0], funding_scope=conditional[0])
     offers = (
+        (r"\bA stipend of at least \$[\d,]+ will (?:typically )?be paid in \d+ installments\. "
+         r"Travel expenses will be reimbursed(?: \([^)]{1,80}\))?\. "
+         r"Students will be responsible for their own meals and other expenses\s*\.",
+         ["stipend", "travel grant"]),
         (r"\bWhen selected by [^.]{2,80}, the tuition fee is paid by your doctoral school\."
          r" Additional costs[^.]{1,210} at your own expense\.", ["financial support"]),
         (r"\bHotel accommodation \([^)]{1,40}\) with breakfast for the whole week "
@@ -190,15 +248,35 @@ def _call_benefits(text: str) -> dict:
     return dict(funding_available=True, funding_type=labels, funding_evidence=match[0], funding_scope=match[0])
 
 
-def _teaching_section(text: str) -> str:
+def _teaching_section(text: str, title: str) -> str:
     """Use the teaching overview before menus, faculty biographies and eligibility lists."""
     sections = re.findall(
         r"\b(?:Course|About the (?:Summer|Winter|Spring) School|Our aims|What awaits you) "
         r"(.{90,1800}?) (?=Learning Objectives|What to Expect|Program\b|Who we are looking for\b)", text,
     )
-    if len(sections) != 1:
-        return ""
-    return sections[0]
+    if sections:
+        return sections[0] if len(sections) == 1 else ""
+    # Without headings, look for a single direct description of the school.
+    # Later lists of applicant disciplines and optional seminars are separate.
+    ends = [0, *sentence_ends(text), len(text)]
+    for start, end in zip(ends, ends[1:]):
+        sentence = text[start:end].strip()
+        if not (90 <= len(sentence) <= 600 and sentence.endswith(".")):
+            continue
+        if re.search(r"\b(?:previous|last year|formerly|prior edition|20\d\d)\b", sentence, re.I):
+            continue
+        direct = re.match(
+            r"(?:This (?:Doctoral )?(?:Summer|Spring|Winter|Autumn|Training) School "
+            r"(?:explores|examines|focuses on|covers)|The (?:PhD|Doctoral) (?:Summer|Spring|Winter|Autumn) "
+            r"School in [\w /-]{2,60} will bring together [^.]{10,200}program(?:me)? devoted to)\b", sentence, re.I,
+        )
+        named = re.search(
+            r"\b([A-ZÀ-Þ][\w'’-]+ (?:Summer|Spring|Winter|Autumn|Training) School) "
+            r"offers [^.]{1,70}training in\b", sentence,
+        )
+        if direct or (named and named[1] in title):
+            sections.append(sentence)
+    return sections[0] if len(sections) == 1 else ""
 
 
 def discovery_overrides(page: Page) -> dict[str, object]:
@@ -206,7 +284,7 @@ def discovery_overrides(page: Page) -> dict[str, object]:
     if page.source.layer != "discovery":
         return {}
     from .fee_extraction import country_tier_fee
-    result: dict[str, object] = {"organizer": _organizer(page.text), "topic_text": page.text}
+    result: dict[str, object] = {"organizer": _organizer(page.text, page.title), "topic_text": page.text}
     result.update(country_tier_fee(page.text))
     venue = _VENUE_BEFORE_LINK.search(page.text)
     if venue:
@@ -220,7 +298,7 @@ def discovery_overrides(page: Page) -> dict[str, object]:
     criteria = re.search(r"\bWho we are looking for (.{20,480}?) What we offer\b", page.text, re.I)
     if criteria and re.search(r"\bstudents\b", criteria[1], re.I):
         result["eligibility"] = criteria[1]
-    if teaching := _teaching_section(page.text):
+    if teaching := _teaching_section(page.text, page.title):
         result["topic_text"] = teaching
         end = teaching.rfind(". ", 0, 620)
         if len(teaching) < 620:

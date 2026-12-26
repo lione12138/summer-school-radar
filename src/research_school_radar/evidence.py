@@ -116,6 +116,8 @@ def required_page_quotes(candidate: Candidate) -> list[tuple[str, str]]:
         for field in ("mode", "location", "application_link"):
             if field in candidate.evidence_excerpts:
                 quotes.append((candidate.evidence_sources.get(field, ""), candidate.evidence_excerpts[field]))
+    if "application_notice" in candidate.evidence_excerpts:
+        quotes.append((candidate.source_url, candidate.evidence_excerpts["application_notice"]))
     if is_discovery_track(candidate):
         quotes.append((candidate.source_url, candidate.summary))
         for field, text in candidate.evidence_excerpts.items():

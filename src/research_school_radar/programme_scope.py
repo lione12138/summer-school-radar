@@ -95,6 +95,32 @@ def is_summer_research(text: str) -> bool:
 def excluded_semester(text: str) -> bool:
     return bool(re.search(r"\bsemester (?:in biological discovery|programme|program)\b", text, re.I))
 
+
+def assigned_lab_project(text: str) -> re.Match | None:
+    """A mandatory supervised project, not just a list of possible mentors."""
+    return re.search(
+        r"\b(?:fellows|students|participants) will have mentors and projects assigned to them "
+        r"(?:by the program(?:me)? committee )?and are (?:expected|required) to work in the lab(?:oratory)? "
+        r"full[- ]time throughout the \d{1,2}[- ]week program(?:me)?\.", text, re.I,
+    )
+
+
+def lab_attendance(title: str, text: str) -> dict[str, str]:
+    """Require compulsory lab work and corroborate the campus against a participant arrival."""
+    project = assigned_lab_project(text)
+    if not project or not is_summer_research(title) or re.search(
+        r"\b(?:hybrid|remote(?:ly)?|online|virtual(?! information session)|off[- ]campus|"
+        r"other campuses|multiple sites|optional lab)\b", text, re.I,
+    ):
+        return {}
+    cities = re.findall(r"\b(?:their )?arrival in ([A-Z][\w’'-]*(?: [A-Z][\w’'-]*){0,2})\s*[.,]", text)
+    if len(set(cities)) != 1 or not re.search(
+        rf"\bOur campus is (?:situated|located) in [^.!?]{{0,100}}\b{re.escape(cities[0])}\.", text,
+    ):
+        return {}
+    return {"mode": "in-person", "mode_evidence": project[0], "location": cities[0]}
+
+
 def research_cohort_evidence(text: str) -> bool:
     return (is_summer_research(text)
             and not excluded_semester(text)
@@ -103,7 +129,8 @@ def research_cohort_evidence(text: str) -> bool:
                 r"(?:company|corporate|industry) (?:summer )?(?:jobs?|internships?|positions?)|"
                 r"(?:phd|doctoral) (?:positions?|studentships?))\b", text, re.I,
             )
-            and bool(re.search(r"research (?:group|team|project)|research assistant", text, re.I))
+            and bool(re.search(r"research (?:group|team|project)|research assistant", text, re.I)
+                     or assigned_lab_project(text))
             and bool(re.search(r"application|apply|deadline", text, re.I))
             and bool(re.search(r"university|institute|research cent(?:er|re)|HZDR", text, re.I))
             and bool(re.search(r"\b20\d{2}\b", text))

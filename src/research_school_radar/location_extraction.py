@@ -1,13 +1,48 @@
 from __future__ import annotations
 
+from datetime import date
 import re
 
+from .date_extraction import _NAMED_DATE, _safe_parse_date
 from .utils import clean_space, first_match, sanitize_location
 
 
 _MONTH_DAY = r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+\d{1,2}(?:st|nd|rd|th)?"
 _LANGUAGE = r"(?:English|French|German|Spanish|Italian|Chinese|Japanese|Korean|Portuguese|Arabic|Russian)"
 HELD_IN = rf"(?:take place|be held) in (?!an? (?:online|virtual)|{_LANGUAGE}\b)"
+
+_SCHOOL_STAY = re.compile(
+    r"\b(?:the )?(?:registration|participation|course) fee includes:? [^.!?]{0,150}?"
+    r"\b(?:accommodation|lodging) during the (?:(?:summer|winter|autumn|spring|fall) )?(?:school|course)"
+    rf"\b[^.!?]{{0,80}}?\bcheck[- ]in:? ({_NAMED_DATE})[,;] check[- ]out:? ({_NAMED_DATE})\b[.]?", re.I,
+)
+_HOST_CITY = re.compile(
+    r"(?i:\b(?:school|course) (?:is|will be) hosted by [^.;]{0,70}\b(?:university|college|institute)\b"
+    r"[^.;]{0,200}\. (?:Situated|Located) in )([A-ZÀ-ÖØ-Þ][\w'’-]*(?: [A-ZÀ-ÖØ-Þ][\w'’-]*){0,3})[,\.]"
+)
+
+
+def residential_school(text: str, start: date, end: date) -> dict[str, str]:
+    """Require included lodging for the single teaching period and participant activity in the host city."""
+    if (re.search(r"\b(?:online|virtual|remote(?:ly)?|hybrid|blended|webinar|optional|venue|location)\b"
+                  r"|\b(?:take place|be held) (?:in|at)\b", text, re.I)
+            or len(re.findall(r"\bcheck[- ](?:in|out)\b", text, re.I)) != 2):
+        return {}
+    stay = _SCHOOL_STAY.search(text)
+    if not stay or re.search(
+        r"\b(?:not|no|extra|additional|without|excluding|except|only|limited|may|subject to|upon request|"
+        r"staff|lecturers?|instructors?|speakers?|guests?|if)\b", text[stay.start():stay.start(1)], re.I,
+    ):
+        return {}
+    arrival, departure = _safe_parse_date(stay[1]), _safe_parse_date(stay[2])
+    if not (arrival and departure and 0 <= (start - arrival).days <= 1 and 0 <= (departure - end).days <= 1):
+        return {}
+    cities = _HOST_CITY.findall(text)
+    if len(cities) != 1 or not re.search(
+        rf"\bparticipants\b[^.!?]{{0,100}}?\b(?:experience|explore|visit) {re.escape(cities[0])}\b", text, re.I,
+    ):
+        return {}
+    return {"location": cities[0], "mode": "in-person", "mode_evidence": stay[0]}
 
 
 def _extract_location(html: str, text: str, fallback_region: str) -> str:

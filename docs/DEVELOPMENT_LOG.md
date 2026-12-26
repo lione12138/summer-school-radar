@@ -1194,3 +1194,49 @@ one 405, one access challenge and two TLS failures. No reliable replacement
 was confirmed. Keep failures visible and retain normal transport checks.
 The WHOI GFD page and annual flyer are a possible future cross-page case
 when the source becomes reachable again.
+
+## 2026-12-26 — Compare search variants and recover application evidence
+
+Compared the earlier 12 paired queries with 12 alternatives for the same
+families. Each engine returned up to five results per query. Both runs used
+24 requests each. The second run reused nine existing page captures.
+
+| Measurement | Prior queries | Alternatives |
+| --- | ---: | ---: |
+| Raw results | 110 | 114 |
+| Unique accepted URLs outside registry | 63 | 62 |
+| Programme titles with the cohort year in that pool | 32 | 36 |
+| Readable pages out of 40 selected | 36 | 29 |
+| Reference editions found out of 84 | 1 | 0 |
+| Candidate rows on the same captures with 7fb2d017 | 23 | 15 |
+| Candidate rows on the same captures after changes | 23 | 17 |
+| Rows passing hard conditions before cross-page checks, old / new | 8 / 8 | 3 / 5 |
+
+The alternative plan lost reference coverage. Keep the regional rotation
+and the broad calls. Adopt only the economics deadline variant, which
+retained the ecological economics call and surfaced the AGH and field
+experiments pages. These two sets overlap and do not measure global recall.
+The separate trial also surfaced several stale local-language results and
+a Hong Kong programme with contradictory end dates. Leave those out.
+
+Two controlled reviews of the captured pages used the local semantic model,
+DeepSeek field completion and record audit with search follow-up disabled.
+The baseline retained its three approvals. The alternative yielded three,
+one shared. A second pass using just the five URLs as recheck inputs gave
+two funded and three competitive records. Pittsburgh's assigned project
+had been cited as a field extract. Its official page now supplies the
+literal passage within the original evidence budget. AGH's two rates
+remain intact alongside the explicit resource-dependent award.
+Fresh requests for both pages matched the capture text. The other concerns
+still block publication, including the Oxford funding conflict and missing
+organizer evidence. A matching EUPeace form alone did not earn approval.
+
+These five URLs and one prior open call are eligible on December 28 and 30.
+Reserve up to six of the existing 40 slots, returning unused places to search.
+The five temporary URLs expire after December 30. No trial record enters
+the public snapshot, curated data or source registry through this change.
+
+Of the 18 sources without fallback on December 25, 15 had no live success
+across the last eight distinct scan days. Count multiple commits for one
+day once. A native WHOI request also failed before an HTTP response.
+Keep normal certificate checks and avoid extra requests to blocked sites.

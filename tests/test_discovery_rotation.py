@@ -32,9 +32,12 @@ def test_january_scheduled_scans_rotate_groups_and_empty_hosts():
         assert all("2027" in q and "2028" not in q for _, q in recovery)
         visited.update(source.name for source, _ in recovery)
         assert len(visited) == n * 4
-        plan = grouped_queries(groups, today=day, round_number=n, limit=20)
+        plan = grouped_query_plan(groups, today=day, round_number=n, limit=20)
         assert len(set(plan)) == 20
-        assert sum('school 2027"' in q and not q.startswith("site:") for q in plan) == 2
+        # A subject query may also quote a cohort. Count the actual family.
+        calls = [query for query, family in plan.items() if family == "open_calls"]
+        assert len(calls) == 2
+        assert all('school 2027"' in q and not q.startswith("site:") for q in calls)
         assert not any(q.startswith(("site:study.eu ", "site:summerschoolsineurope.eu ")) for q in plan)
         queries.update(plan)
         if n == 4:
@@ -125,12 +128,13 @@ def test_scoped_trial_links_expire_share_slots_and_do_not_inherit_search_credit(
     results = [SearchResult("Winter School 2027", f"https://uni{i}.edu/call", "", "topic") for i in range(50)]
     links = ["http://uni.edu/bad", "https://user@example.edu/x", "https://known.edu/x",
              "https://uni49.edu/call", "https://math.edu/school", "https://math.edu/school/",
-             "https://geo.edu/school", "https://econ.edu/school", "https://ai.edu/", "https://extra.edu/"]
+             "https://geo.edu/school", "https://econ.edu/school", "https://ai.edu/", "https://extra.edu/",
+             "https://six.edu/", "https://overflow.edu/"]
     windows = [None, {"end": "2026-12-30", "urls": links},
                {"start": "2026-12-26", "end": "2026-12-30", "urls": links}]
     selected, extra = discovery_queue(results, {"https://known.edu/x"}, {}, today=today, windows=windows)
-    assert len(extra) == 4 and len(selected) == 36
-    assert [h.url for h in extra] == [links[4], *links[6:9]]
+    assert len(extra) == 6 and len(selected) == 34
+    assert [h.url for h in extra] == [links[4], *links[6:11]]
     assert all(not (h.query or h.title or h.snippet) and h.provider == "recheck" for h in extra)
     assert results[-1] not in selected
     for outside in (date(2026, 12, 25), date(2026, 12, 31)):
@@ -150,7 +154,7 @@ def test_rechecks_reuse_only_open_verified_urls_and_share_the_search_budget():
         item.source_layer = "discovery"
         item.discovery_verified = True
         base = candidate_to_dict(item)
-        rows = [dict(base, source_url=f"https://uni.edu/{i}", identity_key=str(i)) for i in range(10)]
+        rows = [dict(base, source_url=f"https://uni.edu/{i}", identity_key=str(i)) for i in range(12)]
         rows[0]["discovery_verified"] = False
         rows[1]["deadline"] = "2026-12-23"
         rows[2]["source_layer"] = "1"
@@ -161,7 +165,7 @@ def test_rechecks_reuse_only_open_verified_urls_and_share_the_search_budget():
         selected, rechecks = discovery_queue(results, {"https://uni.edu/4"}, snapshot, today=today)
         assert len(selected) + len(rechecks) == 40
         assert selected[0] == results[-1]
-        assert [r.url for r in rechecks] == [f"https://uni.edu/{i}" for i in (6, 7, 8)]
+        assert [r.url for r in rechecks] == [f"https://uni.edu/{i}" for i in (10, 11, 6, 7, 8)]
         assert all(not r.title and not r.snippet and r.provider == "recheck" for r in rechecks)
         assert discovery_queue(results, set(), {}, today=today)[1] == []
 

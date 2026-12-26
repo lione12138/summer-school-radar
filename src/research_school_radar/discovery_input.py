@@ -103,6 +103,12 @@ def verified_discovery_claims(payload, evidence, candidate):
         sources = [by_id[key] for key in ids]
         if field == "application_link":
             sources = [item for item in sources if document_key(item["source_url"]) == application]
+            if "application_notice" in candidate.evidence_excerpts:
+                route = candidate.evidence_excerpts.get("application_link", "")
+                if (not route or route not in quote or not {"duration", "deadline"} <= supplements.keys()
+                        or application == primary
+                        or document_key(candidate.evidence_sources.get(field, "")) != application):
+                    return False
             if is_discovery_track(candidate):
                 link = candidate.evidence_excerpts.get("application_link", "")
                 section = candidate.evidence_excerpts.get("application_instructions", "")

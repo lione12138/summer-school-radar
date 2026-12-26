@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+from datetime import date
 import re
 
+from .date_extraction import _NAMED_DATE, _safe_parse_date
 from .utils import clean_space, first_match
 
 
@@ -56,6 +58,50 @@ _PARTICIPATION_CHARGE = re.compile(
     rf"(?:\b(?:course|registration|participation|tuition|programme) |^|[.;!]\s*)"
     rf"fees?\s*(?:is|of|:|-)?\s*(?:{_PRICE}|\d+(?:[.,]\d+)*\s?(?:EUR|USD|GBP|€|\$|£))", re.I,
 )
+
+_REGISTRATION_ROW = re.compile(
+    r"\b(early(?:[- ]bird)?|late|regular) registration:\s*([^()]{1,65}?)\s*"
+    rf"\(deadline:\s*({_NAMED_DATE})\)", re.I,
+)
+
+
+def registration_tier_fee(text: str, start: date) -> dict:
+    """Keep the two cutoffs in the quote, never as amounts or the application deadline."""
+    rows = list(_REGISTRATION_ROW.finditer(text))
+    if len(rows) < 2 or not rows[0][1].lower().startswith("early"):
+        return {}
+    early, late = rows[:2]
+    blocked = {"fee": "", "fee_eur": None, "source_conflicts": ["Cannot verify early and late registration rates."]}
+    if (len(rows) != 2 or late[1].lower() not in {"late", "regular"}
+            or text[early.end():late.start()].strip(" ;") or _free_participation_fee(text)):
+        return blocked
+    # Restrict the price context to adjacent terms. An edition year followed
+    # by an association acronym in a heading need not be a currency amount.
+    before = text[max(0, early.start() - 100):early.start()].rsplit(". ", 1)[-1]
+    after = re.split(r"\. |\b(?:cancellation policy|refunds?)\b", text[late.end():late.end() + 100], flags=re.I)[0]
+    context = before + " " + after
+    outside = re.sub(r"\beuros?\b", "EUR", text[:early.start()] + " " + text[late.end():], flags=re.I)
+    if (_PARTICIPATION_CHARGE.search(outside)
+            or re.search(_COUNTRY_PRICE, re.sub(r"\beuros?\b", "EUR", context, flags=re.I), re.I)
+            or re.search(r"\b(?:members?|students?|eligible|residents?|discounted|reduced|only|if|subject to|"
+                         r"limited to|subsidised|subsidized|optional|virtual|remote|online)\b", context, re.I)):
+        return blocked
+    cutoffs = [_safe_parse_date(row[3]) for row in rows]
+    if not (all(cutoffs) and cutoffs[0] < cutoffs[1] <= start and (start - cutoffs[0]).days < 365):
+        return blocked
+    for row, cutoff in zip(rows, cutoffs):
+        stated = re.findall(rf"\b{re.escape(row[1])} registration deadline:? ({_NAMED_DATE})\b", text, re.I)
+        if any(_safe_parse_date(value) != cutoff for value in stated):
+            return blocked
+    prices = [re.sub(r"\beuros?\b", "EUR", row[2], flags=re.I) for row in rows]
+    if not all(re.fullmatch(_COUNTRY_PRICE, price, re.I) and _fee_currency(price) == "EUR" for price in prices):
+        return blocked
+    amounts = [re.sub(r"[^\d.,]", "", price) for price in prices]
+    first, second = map(_parse_amount, amounts)
+    if first is None or second is None or not 0 < first <= second:
+        return blocked
+    fee = " / ".join(f"EUR {amount} {row[1].lower()} registration" for row, amount in zip(rows, amounts))
+    return {"fee": fee, "fee_evidence": text[early.start():late.end()]}
 
 
 def country_tier_fee(text: str) -> dict[str, str]:
@@ -167,6 +213,14 @@ def _extract_fee(text: str) -> str:
     # A real participant fee always carries an amount. A digitless match such as
     # "costs related to the workshop are covered" is organiser-covered funding,
     # not a fee, so it must not be reported as one.
+    # A fee-section link can run directly into the next deadline heading.
+    # A calendar year there is not a price. Leave the field open for a
+    # separately verified fee page, without hiding a stated currency.
+    if paid and not _fee_currency(paid) and re.match(
+        r"^(?:(?:tuition|registration|course|participation) fees? )?(?:and payment )?"
+        r"(?:application|registration) deadline\b", paid, re.I,
+    ):
+        return ""
     if paid and not re.search(r"\d", paid):
         return ""
     if paid:

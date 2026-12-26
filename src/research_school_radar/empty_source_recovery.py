@@ -13,6 +13,7 @@ from .site_freshness import latest_full_scan, source_health_by_name
 DISCOVERY_BUDGET = 24
 RECOVERY_BUDGET = 4
 PAGE_BUDGET = 40
+RECHECK_LIMIT = 6
 PRIORITY_SIBLINGS = 2
 
 
@@ -136,7 +137,7 @@ def _temporary_urls(windows, today):
 
 
 def discovery_queue(unseen, known_urls, snapshot, *, today: date, windows=()):
-    """Revisit up to four open official pages within the same 40-page budget.
+    """Revisit verified and time-limited official pages within the same 40-page budget.
 
     Only the URL crosses the scan boundary. A missed search result must be
     fetched, extracted, audited and validated again, and earns no search hit.
@@ -162,12 +163,12 @@ def discovery_queue(unseen, known_urls, snapshot, *, today: date, windows=()):
         key = discovery_url_key(url)
         if key not in known_urls and key not in reserved:
             reserved[key] = by_url.get(key) or SearchResult("", url, "", "", "recheck")
-        if len(reserved) == 4:
+        if len(reserved) == RECHECK_LIMIT:
             break
-    # Previously verified calls have first claim on the four slots. If the
+    # Previously verified calls have first claim on the reserved slots. If the
     # same URL was found organically, leave it in normal search order.
     for url in _temporary_urls(windows, today):
-        if len(reserved) == 4:
+        if len(reserved) == RECHECK_LIMIT:
             break
         key = discovery_url_key(url)
         if key not in known_urls and key not in reserved and key not in by_url:

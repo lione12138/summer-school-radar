@@ -116,6 +116,26 @@ def _resolved_application(hit: SearchResult, current_year: int) -> bool:
 
 
 _CALL_TITLE = re.compile(r"\b(?:applications?|apply|register|registration|call (?:is )?(?:now )?open)\b", re.I)
+_CLOSED_TITLE = re.compile(
+    r"(?:^|[|:–—-]\s*)(?:applications? (?:are )?(?:now )?closed[.!]?$|call for faculty projects\b)"
+    r"|^spring college planning calendar\b", re.I,
+)
+_APPLY_BY_TITLE = re.compile(
+    r"(?:^|[|:–—-]\s*)(?:apply by|applications? close|application deadline)\s*:?\s+"
+    r"(\d{1,2} [a-z]{3,9} 20\d\d|[a-z]{3,9} \d{1,2},? 20\d\d|20\d\d-\d\d-\d\d)[.!]?$", re.I,
+)
+
+
+def _expired_title(title: str, today: date) -> bool:
+    """Only a self-contained, dated application cutoff may demote a result."""
+    from .date_extraction import _safe_parse_date
+    match = _APPLY_BY_TITLE.search(title)
+    if not match or re.search(r"\b(?:early|priority|grant|scholarship|waiver|extended|round)\b", title, re.I):
+        return False
+    cutoff = _safe_parse_date(match[1])
+    return cutoff is not None and cutoff < today
+
+
 _EDITION_PATH = re.compile(
     r"(?:^|[/_-])(?:summer|winter|spring|autumn|field|training)?"
     r"(?:schools?|program(?:me)?|course|institute|fellowship|studentship|reu|srop)[-_/]?(20\d{2})(?!\d|/\d{1,2}/)"
@@ -139,7 +159,8 @@ def page_priority(hit: SearchResult, today: date) -> tuple[bool, bool, bool, boo
     cohort = today.year + (today.month >= 10)
     latest = max(map(int, years), default=None)
     auxiliary = _AUXILIARY_RE.search(title) or re.search(r"/(?:past[-_]\w|archives?/|faqs?/?$)", path)
-    deferred = bool(auxiliary) or (latest is not None and latest < cohort)
+    deferred = bool(auxiliary or _CLOSED_TITLE.search(title)) or (latest is not None and latest < cohort)
+    deferred = deferred or _expired_title(title, today)
     # Keep first-party programme directories with a relevant title near
     # specific calls, even when a plural form did not match the scope regex.
     programme = (_PROGRAMME_RE.search(title) or academic_call(title, hit.url)

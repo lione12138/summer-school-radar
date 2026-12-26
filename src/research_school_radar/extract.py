@@ -381,6 +381,11 @@ def extract_candidate(page: Page, profile: dict, *, as_of: date | None = None,
     if not title or is_workshop_title(title):
         return None
     classification = classify_topics(title, topic_text, preferred_topics)
+    # A focused teaching paragraph can describe activities without repeating
+    # the subject in the heading. Keep the heading as its own verbatim quote.
+    if (page.source.layer == "discovery" and not classification.evidence and topic_text != text
+            and title in page.title and page.title in text):
+        classification = classify_topics(title, title, preferred_topics)
     topics = classification.primary + classification.secondary
     eligibility = str(overrides.get("eligibility") or programme_audience(text))
     if "fee" in overrides:

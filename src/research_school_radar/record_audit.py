@@ -225,6 +225,30 @@ def _literal_windows(
     return windows
 
 
+def _project_windows(candidate: Candidate, text: str, ranked: list[str], limit: int) -> list[str]:
+    """Keep the best application window and use the same page budget for supervision and ownership."""
+    from .programme_scope import assigned_lab_project, is_summer_research
+
+    if not is_summer_research(candidate.title):
+        return ranked
+    content = clean_space(text)
+    project = assigned_lab_project(content)
+    if not project:
+        return ranked
+    office = clean_space(candidate.organizer)
+    # Candidate text is only a locator. Every character must come from the fetched document.
+    quotes = [project[0]]
+    if office and content.count(office) == 1:
+        quotes.append(office)
+    windows = ranked[:1]
+    for quote in quotes:
+        if len(quote) > limit or any(quote in window for window in windows):
+            continue
+        start = max(0, min(content.index(quote) - (limit - len(quote)) // 2, len(content) - limit))
+        windows.append(content[start:start + limit])
+    return windows + ranked[1:]
+
+
 def build_evidence_packet(
     candidate: Candidate,
     pages: Sequence[Page],
@@ -284,6 +308,8 @@ def build_evidence_packet(
                 width = config.max_chars_per_snippet
                 offset = max(0, min(content.index(fact) - width // 4, len(content) - width))
                 windows = [content[offset:offset + width], *(w for w in windows if fact not in w)]
+        if discovery and not anchors and doc == document_key(candidate.source_url):
+            windows = _project_windows(candidate, page.text, windows, config.max_chars_per_snippet)
         if discovery:
             windows = windows[:2] if doc in pinned else windows[:3]
         for text in windows:

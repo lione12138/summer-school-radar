@@ -1258,7 +1258,7 @@ the uniquely identified structured event agree. It retains the early price
 as evidence. Ambiguous tickets block publication. A later virtual deadline
 or a cheaper online ticket cannot replace the in-person terms.
 
-Up to four of the 40 slots can revisit the nearest deadlines from verified,
+Up to six of the 40 slots can revisit the nearest deadlines from verified,
 still-public discovery records in the previous snapshot. Fixed pages already
 fetched are skipped. Only a URL is reused. Each page needs fresh extraction,
 evidence and publication approval. If the provider also returns the URL,
@@ -1473,7 +1473,7 @@ emits aggregate counts. Search matches cannot establish publication eligibility.
 An expiring `recheck_windows` entry in `config/queries.yaml` can supply a
 URL from a separate audit. Previously verified calls have priority. A URL
 found by search keeps its normal ranking. The remaining links share the
-four reserved places within the 40-page limit, undergo normal discovery
+six reserved places within the 40-page limit, undergo normal discovery
 fetch validation and need a new evidence audit. The window controls only
 retrieval. Unconfirmed links disappear after the window closes.
 
@@ -1485,3 +1485,27 @@ machine timestamps must agree. The card supplies the city, the detail page
 supplies the teaching description and the common application page supplies
 the fee and funding restrictions. CIMPA registration is free. Travel funding
 is conditional and may cover only part of the cost.
+
+### Search and application evidence
+
+Discovery ranks closed calls, staff project requests and clearly expired
+application titles after active opportunities. It keeps these results for
+backfill. Snippets cannot establish a deadline. Up to three workers fetch
+the selected URLs. Each original hostname, including its www alias, has a
+serial queue. The scan date and input order survive concurrent requests.
+
+The final step in `complete_editions` can use the remaining shared four
+requests to verify a dated announcement against a specific programme page
+or an institution's public form. Page names, dates, application routes and
+terms must agree. A form without a year also needs matching public metadata
+and the same mandatory document list. No form is submitted. Failed or
+conflicting checks block the announcement. The final audit still needs
+literal evidence from the application destination.
+
+For supervised research cohorts, the audit can reserve space within its
+existing three page windows for project assignment and the administering
+office. The text must be present in the fetched page. A campus address by
+itself cannot establish attendance. Residential schools require matching
+teaching dates, included lodging and local participation evidence. Paired
+registration rates preserve both deadlines and use the higher amount for
+affordability. A selective award does not reduce the stated fee.

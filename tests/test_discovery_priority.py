@@ -126,3 +126,28 @@ def test_dated_syndicated_title_cannot_preempt_a_direct_call_or_disappear():
     direct = hit("Physics Summer School", "physics.edu/training", "late")
     past = hit("Physics Summer School 2026", "prior.edu/course")
     assert budgeted_pages([repost, past, direct], today=DAY) == [direct, repost, past]
+
+
+@pytest.mark.parametrize("suffix", [
+    "Apply by 8 December 2026", "Applications close December 24, 2026",
+    "Application deadline: 2026-12-24", "Call for Faculty Projects",
+    "Applications closed", "Applications are now closed", "Call for Faculty Projects for SURP 2027",
+])
+def test_closed_and_staff_calls_yield_the_last_slot_but_remain_available(suffix):
+    deferred = hit("VISTA Spring School 2027 – " + suffix, "vista.edu/school")
+    other = hit("Methods Spring School", "new.edu/course", "later")
+    assert budgeted_pages([deferred, other], today=DAY) == [other, deferred]
+
+
+@pytest.mark.parametrize("suffix", [
+    "Apply by December 25, 2026", "Apply by December 28, 2026",
+    "Apply by 1 December", "Application deadline: 10/11/2026",
+    "Early application deadline: 8 December 2026", "Applications closed – reopened",
+    "Apply by 8 December 2026 or 15 January 2027", "Apply by 31 November 2026",
+    "Fee waiver application deadline: 8 December 2026", "Scholarship applications closed",
+])
+def test_unresolved_or_partial_deadlines_do_not_demote_a_named_call(suffix):
+    strong = SearchResult("VISTA Spring School 2027 – " + suffix, "https://vista.edu/school",
+                          "Apply by 8 December 2026", "first")
+    other = hit("Methods Spring School", "new.edu/course", "later")
+    assert budgeted_pages([strong, other], today=DAY) == [strong, other]
