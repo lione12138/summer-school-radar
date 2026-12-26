@@ -223,8 +223,11 @@ IN_PERSON_PATTERNS = [
 ]
 def extract_candidate(page: Page, profile: dict, *, as_of: date | None = None,
                       allow_undated_discovery: bool = False) -> Candidate | None:
-    from .provider_content import course_body
+    from .provider_content import course_body, labelled_school, multiple_training_cards
+    from .programme_scope import research_visit
     page = course_body(page)
+    if multiple_training_cards(page):
+        return None
     from .asia_adapters import school_body as asian_school_body
     page = asian_school_body(page)
     from .training_adapters import programme_body
@@ -233,7 +236,10 @@ def extract_candidate(page: Page, profile: dict, *, as_of: date | None = None,
     page = school_body(page)
     from .seasonal_adapters import seasonal_body
     page = seasonal_body(page)
-    overrides = resolve_overrides(page)
+    overrides = {**labelled_school(page), **resolve_overrides(page)}
+    if page.source.programme_key and not overrides:
+        from .registered_call import labelled_call
+        overrides = labelled_call(page)
     if page.source.layer == "discovery":
         from .discovery_content import discovery_overrides
         overrides = {**discovery_overrides(page), **overrides}
@@ -283,7 +289,9 @@ def extract_candidate(page: Page, profile: dict, *, as_of: date | None = None,
             f"{session.name}: {session.start_date.isoformat()} to {session.end_date.isoformat()}"
             for session in sessions
         )
-    elif page.source.layer == "discovery" and structured_dates and overrides.get("duration_evidence"):
+    elif structured_dates and overrides.get("duration_evidence") and (
+        page.source.layer == "discovery" or overrides.get("labelled_period")
+    ):
         # A registration window on the same page is not evidence for the event dates.
         duration_evidence = str(overrides["duration_evidence"])
     else:
@@ -404,6 +412,14 @@ def extract_candidate(page: Page, profile: dict, *, as_of: date | None = None,
     )
 
     duration_days = overrides.get("duration_days", duration_days)
+    if (programme_type == "summer_research_programme" and deadline and len(deadlines) == 1
+            and not (duration_days or start or end or duration_evidence or overrides.get("flexible_research_dates"))
+            and mode in {"uncertain", "in-person"} and (visit := research_visit(text, page.url))):
+        place, days, quote = visit
+        if location == place or not _is_specific_physical_location(location, page.source.region):
+            location, mode = place, "in-person"
+            duration_days, duration_evidence = days, quote
+            overrides.setdefault("mode_evidence", quote)
     if academic and not (duration_days or sessions or start or end or duration_evidence or overrides.get("flexible_research_dates")):
         if period := cohort_period(text):
             duration_days, duration_evidence = period
@@ -516,6 +532,9 @@ def _funding_is_offered(text: str, pattern: str) -> bool:
 
 def _funding_offer_match(text: str, pattern: str) -> re.Match | None:
     for match in re.finditer(pattern, text, flags=re.IGNORECASE):
+        if match[0].casefold() == "scholarships" and text.startswith(" & Awards", match.end()):
+            # Repeated department navigation can be adjacent to a genuine stipend.
+            continue
         before = text[max(0, match.start() - 40):match.start()]
         if NEGATION_BEFORE.search(before):
             continue
@@ -615,8 +634,7 @@ def _programme_type(text: str) -> str:
     return "research training"
 
 
-def _extract_title(page: Page) -> str:
-    """Best opportunity title, or "" if the page only offers generic labels."""
+def _title_candidates(page: Page):
     raw_candidates: list[str] = []
     # Discovery titles come from the fetched main content. Global navigation
     # and cookie dialogs may otherwise precede the actual programme heading.
@@ -630,14 +648,58 @@ def _extract_title(page: Page) -> str:
         raw_candidates.extend(
             sorted(
                 headings,
-                key=lambda value: not any(term in value.casefold() for term in OPPORTUNITY_TERMS),
+                key=lambda value: not (any(term in value.casefold() for term in OPPORTUNITY_TERMS)
+                                       or is_summer_research(value)),
             )
         )
         meta = soup.find("meta", property="og:title")
         if meta and meta.get("content"):
             raw_candidates.append(clean_space(str(meta["content"])))
-    raw_candidates.append(page.title or "")
-    for raw in raw_candidates:
+    yield from raw_candidates
+    yield page.title or ""
+
+    # Some dedicated school pages put the call under a generic "Overview".
+    # Only consider this after every ordinary title has failed validation.
+    if (not page.html or page.source.layer != "1" or page.source.source_type != "summer_school"
+            or not page.source.programme_key or page.stale_if_error):
+        return
+    from .discovery_filter import _named_title
+    from .programme_scope import PROGRAMME_RE
+
+    ranges = _date_ranges(page.text)
+    deadlines = _all_deadlines(page.text)
+    if len(ranges) != 1 or len(deadlines) != 1:
+        return
+    start, end, dates = ranges[0]
+    cutoff, evidence = deadlines[0]
+    if cutoff > start or start.year != end.year:
+        return
+    for node in soup.select(
+        'header, footer, nav, aside, template, noscript, script, style, del, s, [hidden], [aria-hidden="true"], '
+        '.related-events, .related-posts, .sidebar, [role="navigation"], [role="complementary"]'
+    ):
+        node.decompose()
+    for node in soup.find_all(style=re.compile(r"display\s*:\s*none|visibility\s*:\s*hidden", re.I)):
+        node.decompose()
+    headings = [h for h in soup.select("h3") if PROGRAMME_RE.search(_heading_title(h))]
+    if len(headings) != 1 or headings[0].find("a") or headings[0].find_parent("a"):
+        return
+    heading = headings[0]
+    article = heading.find_parent(["article", "main"])
+    title = _heading_title(heading)
+    if (article is None or not _named_title(title) or _clean_title(title) != title
+            or re.findall(r"\b20\d{2}\b", title) != [str(start.year)]
+            or evidence not in clean_space(soup.get_text(" "))):
+        return
+    visible = clean_space(article.get_text(" "))
+    if (f"{title} {dates}" in visible and f"{title} {dates}" in page.text
+            and re.search(rf"{re.escape(title)}(?: \([^)]{{1,24}}\))? (?:invites|welcomes) applications\b", visible, re.I)):
+        yield title
+
+
+def _extract_title(page: Page) -> str:
+    """Best opportunity title, or "" if the page only offers generic labels."""
+    for raw in _title_candidates(page):
         title = _clean_title(raw)
         lowered = title.lower()
         is_section = any(word in lowered for word in _SECTION_TITLE_WORDS)

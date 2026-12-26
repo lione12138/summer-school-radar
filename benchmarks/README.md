@@ -143,8 +143,19 @@ calls in six countries selected from the December 24 non-search scan and
 checked against official cached pages. None was a direct registry entry or
 one of the other 26 editions. This sample favours pages reachable from
 existing sources and English-language European calls. It includes expensive
-programmes to test discovery independently of recommendation. These four
-positive samples cannot estimate open-web recall or publication precision.
+programmes to test discovery independently of recommendation.
+
+The [winter holdout](discovery-winter-2026-12.json) adds eight independently
+selected calls, mostly US research cohorts. The [Asia regression set](discovery-asia-2026-12.json)
+adds three calls already inspected during source trials. Keep the two scores
+separate. For RIKEN, only the lecture course dates count. On December 26 the
+18 reference addresses in these two files were disjoint from configured
+entry and supplementary URLs. A provider listing may still link to one.
+
+There are 45 distinct editions across six positive samples. Each sample
+starts on its own verification date and shrinks as calls close. Report the
+active denominator and keep the measured stages separate. These samples
+cannot estimate open-web recall or publication precision.
 
 Once four consecutive discovery reports are available within a sample's
 window, run the following from the scan checkout.

@@ -45,7 +45,8 @@ def _write_json(path, payload) -> None:
     path.write_text(json.dumps(payload), encoding="utf-8")
 
 
-def test_rolling_provider_measurement_requires_four_consecutive_capture_rounds(tmp_path):
+def test_rolling_provider_measurement_requires_four_consecutive_capture_rounds(tmp_path, capsys):
+    from research_school_radar.audit_report import log_provider_counts
     site = tmp_path / "site"
     _write_json(site / "scan-manifest.json", {
         "generated": "2026-12-27",
@@ -66,8 +67,16 @@ def test_rolling_provider_measurement_requires_four_consecutive_capture_rounds(t
     assert report["provider_contribution"]["known"] == 1
     assert report["provider_rotation"]["new"] == report["provider_rotation"]["shared_new"] == 1
     assert "over four scans" in render_markdown(report)
+    folder = tmp_path / "reports"
+    capture = json.loads((folder / "2026-12-27.discovery.json").read_text(encoding="utf-8"))
+    log_provider_counts(folder, capture)
+    log = capsys.readouterr().out
+    assert "(scan)" in log and "(four_scans)" in log
+    assert '"shared_new": 1' in log and "repeat" not in log and "uni.edu" not in log
     _write_json(tmp_path / "reports/2026-12-26.discovery.json", {"generated": "2026-12-26", "query_round": 4})
     assert "provider_rotation" not in build_audit_report(site)
+    log_provider_counts(folder, capture)
+    assert "(four_scans)" not in capsys.readouterr().out
 
 
 def test_report_distinguishes_rolling_recall_from_no_search_or_expired_sample(tmp_path):

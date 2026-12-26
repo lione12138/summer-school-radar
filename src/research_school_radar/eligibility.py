@@ -17,8 +17,12 @@ _LABEL = re.compile(
     r"who (?:can apply|may apply|should apply|can participate|is eligible(?: to apply)?))"
     r"(?:\s*[:?–—-]\s*|\s+)(?!and |for |to )", re.I,
 )
-_INVITE = re.compile(r"\binvites? applications from\s+", re.I)
+_INVITE = re.compile(
+    r"\binvites? (?:applications from\s+|(?=(?:PhD|doctoral|undergraduate|master) students\b"
+    r"[^.!?]{0,150}\bto (?:apply for|participate in|attend)\b))", re.I,
+)
 _AUDIENCE = re.compile(
+    r"\bTo be eligible for (?:the )?[^.!?;,]{1,85}\bprogram(?:me)?, you must (?:be|have)\b|"
     r"\b(?:(?:applications?|the (?:school|course|training|program(?:me)?)) (?:is |are )?"
     r"(?:open (?:only )?to|intended for|designed (?:primarily )?for|aimed at|meant for|for)|"
     r"(?:^|(?<=school )|(?<=course )|(?<=program )|(?<=programme ))open (?:only )?to|"

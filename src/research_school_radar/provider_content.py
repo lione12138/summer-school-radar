@@ -1,12 +1,106 @@
 """Keep site navigation out of single-course evidence on training portals."""
 from dataclasses import replace
 import re
+from urllib.parse import urljoin
 
 from bs4 import BeautifulSoup
 
-from .date_extraction import _date_ranges
+from .date_extraction import _all_deadlines, _date_ranges, _jsonld_events
 from .models import Page
+from .urls import safe_external_url
 from .utils import clean_space
+
+
+def multiple_training_cards(page: Page) -> bool:
+    """Identical cutoff dates on different cards must not create a single call."""
+    if page.source.source_type != "research_training_provider":
+        return False
+    text = page.text.casefold()
+    return all(text.count(label) > 1 for label in ("start date:", "end date:", "application deadline:"))
+
+
+def _participant_costs(text: str) -> dict:
+    """Keep the complete labelled list, including limits outside the list."""
+    offer = re.search(
+        r"What costs are covered for participants\?(?: (?:Travel|Meals|School fees|Local Transportation|"
+        r"Accommodation)(?: \(for (?:international|local) students\))?){1,6}(?= How to apply\?)", text, re.I,
+    )
+    if not offer or re.search(r"\b(?:self-funded|not covered|not provided|own expenses?|no support)\b", text, re.I):
+        return {}
+    limit = re.search(r"\bSelected participants receive support [^.]{2,150}\.", text, re.I)
+    if not limit and "(" not in offer[0]:
+        # An unqualified list cannot resolve restrictions in surrounding prose.
+        return {}
+    scope = limit[0] if limit else f"Some benefits are conditional. {offer[0]}"
+    return dict(funding_available=True, funding_evidence=offer[0], funding_scope=scope,
+                funding_type=["financial support"])
+
+
+def labelled_school(page: Page) -> dict:
+    """One provider detail with explicit application, teaching and delivery labels."""
+    if (page.source.source_type != "research_training_provider" or "Location (Format):" not in page.text
+            or not re.search(r"\bschool\b", page.title, re.I) or page.stale_if_error
+            or re.search(r"\b(?:either or both|plan [AB]|online.only|applications? (?:are )?closed)\b", page.text, re.I)
+            or _all_deadlines(page.text)):
+        return {}
+    dates = _date_ranges(page.text)
+    calls = _date_ranges(page.text, application_window=True)
+    if len(dates) != 1 or len(calls) != 1:
+        return {}
+    start, end, teaching = dates[0]
+    opening, closing, window = calls[0]
+    if not opening < closing <= start <= end:
+        return {}
+    if any((event["start_date"], event["end_date"]) != (start, end) for event in _jsonld_events(page.html)):
+        return {}
+    soup = BeautifulSoup(page.html, "html.parser")
+    for block in soup.select('[hidden], [aria-hidden="true"], template, del, s, script, style, noscript'):
+        block.decompose()
+    for block in soup.find_all(style=re.compile(r"display\s*:\s*none|visibility\s*:\s*hidden", re.I)):
+        block.decompose()
+    titles = [clean_space(h.get_text(" ")) for h in soup.select("h1")]
+    titles = [t for t in titles if t and t in page.title and t in page.text]
+    if len(titles) != 1:
+        return {}
+    labels = {"Overview:", "Applications:", "Apply", "Event dates:", "Location (Format):", "Open to:", "Status:"}
+    values = {}
+    for node in soup.select("span, dt, th, strong"):
+        label = clean_space(node.get_text(" "))
+        if label not in labels:
+            continue
+        value = node.find_next_sibling()
+        if not value or label in values:
+            return {}
+        values[label] = clean_space(value.get_text(" "))
+        if f"{label} {values[label]}" not in page.text:
+            return {}
+        if label == "Apply":
+            anchors = value.select("a[href]")
+            if len(anchors) != 1:
+                return {}
+            try:
+                target = safe_external_url(urljoin(page.url, anchors[0]["href"]))
+            except ValueError:
+                return {}
+            if not target.startswith("https://") or target.partition("#")[0] == page.url.partition("#")[0]:
+                return {}
+    if (labels != values.keys() or values["Applications:"] != window or values["Event dates:"] != teaching
+            or values["Status:"] != "Open" or not re.search(r"\bschool\b", values["Overview:"], re.I)):
+        return {}
+    place = re.fullmatch(r"([^:;()]{4,90}) \((In-Person|Hybrid)\)", values["Location (Format):"], re.I)
+    visible = clean_space(soup.get_text(" "))
+    audience = visible.rpartition("Who can apply? ")[2].partition(" What costs are covered for participants?")
+    if (not place or not audience[1] or not 10 <= len(audience[0]) <= 800
+            or f"Who can apply? {audience[0]}{audience[1]}" not in page.text):
+        return {}
+    costs = _participant_costs(visible)
+    if costs and costs != _participant_costs(page.text):
+        return {}
+    return dict(title=titles[0], programme_confirmed=True, summary=values["Overview:"],
+                application_opens=opening, opening_evidence=f"Applications: {window}",
+                deadline=closing, deadline_evidence=f"Applications: {window}",
+                location=place[1], mode=place[2].lower(), mode_evidence=f"Location (Format): {place[0]}",
+                eligibility=f"Open to: {values['Open to:']}. {audience[0]}", **costs)
 
 
 def course_body(page: Page) -> Page:

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import threading
 from dataclasses import dataclass
 from datetime import datetime, timezone
@@ -102,7 +103,7 @@ class HttpCache:
             from_cache=True,
         )
 
-    def response_on_error(self, url: str, *, reason: str) -> CachedHttpResponse | None:
+    def response_on_error(self, url: str, *, reason: str, retryable: bool = False) -> CachedHttpResponse | None:
         """Return a recently validated cached response after a transient error.
 
         File mtime is the validation clock: a successful ``200`` writes the
@@ -147,6 +148,7 @@ class HttpCache:
             "http_cache_stale_if_error",
             url=url,
             reason=reason,
+            retryable=retryable,
             age_seconds=age_seconds,
             max_age_seconds=max_age_seconds,
         )
@@ -160,9 +162,9 @@ class HttpCache:
             self.warning_records.append(record)
             self.warnings.append(encoded)
 
-    def _increment_stat(self, name: str) -> None:
+    def _increment_stat(self, name: str, count: int = 1) -> None:
         with self._lock:
-            self.stats[name] += 1
+            self.stats[name] = self.stats.get(name, 0) + count
 
     def store_response(self, url: str, response: requests.Response) -> None:
         if not self.enabled:
@@ -232,6 +234,36 @@ class HttpCache:
         return self.directory / f"{digest}.json"
 
 
+def _interrupted_request(exc: requests.RequestException) -> bool:
+    """Recognize connection interruptions, never HTTP responses or certificate failures."""
+    if exc.response is not None or not isinstance(exc, (requests.ConnectionError, requests.Timeout)):
+        return False
+    message = str(exc).lower()
+    if any(marker in message for marker in ("certificate", "hostname mismatch", "tunnel connection failed")):
+        return False
+    if isinstance(exc, (requests.exceptions.SSLError, requests.exceptions.ProxyError)):
+        return any(marker in message for marker in (
+            "unexpected_eof_while_reading", "eof occurred", "connection reset", "timed out", "remotedisconnected",
+        ))
+    return True
+
+
+def _declared_encoding(response: requests.Response) -> None:
+    """Honor an HTML UTF-8 declaration when requests fell back to Latin-1."""
+    if str(getattr(response, "encoding", "")).casefold() not in {"iso-8859-1", "latin-1"}:
+        return
+    content_type = response.headers.get("Content-Type", "").casefold()
+    if not content_type.startswith("text/html") or "charset" in content_type:
+        return
+    head = response.content[:1024]
+    if re.search(rb"""<meta\b[^>]*\bcharset\s*=\s*['"]?utf-8\b""", head, re.I):
+        try:
+            response.content.decode("utf-8")
+        except UnicodeDecodeError:
+            return
+        response.encoding = "utf-8"
+
+
 def get_with_cache(
     url: str,
     *,
@@ -249,14 +281,16 @@ def get_with_cache(
         response = request_get(url, headers=request_headers, timeout=timeout)
     except requests.RequestException as exc:
         if cache is not None:
-            cached = cache.response_on_error(url, reason=f"exception:{type(exc).__name__}")
+            cached = cache.response_on_error(
+                url, reason=f"exception:{type(exc).__name__}", retryable=_interrupted_request(exc),
+            )
             if cached is not None:
                 return cached
         raise
     status_code = int(getattr(response, "status_code", 200))
     if status_code == 304 and cache is not None:
         cached = cache.response_from_cache(url)
-        if cached is not None:
+        if cached is not None and any(request_headers.get(k) for k in ("If-None-Match", "If-Modified-Since")):
             cache.touch(url)
             cache._increment_stat("hits_304")
             return cached
@@ -266,6 +300,7 @@ def get_with_cache(
         if cached is not None:
             return cached
     response.raise_for_status()
+    _declared_encoding(response)
     if cache is not None:
         cache.store_response(url, response)
     return CachedHttpResponse(

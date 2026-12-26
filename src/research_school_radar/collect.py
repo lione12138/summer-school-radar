@@ -4,7 +4,8 @@ import re
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from contextvars import copy_context
 from datetime import date
-from urllib.parse import urljoin
+from time import sleep
+from urllib.parse import urljoin, urlsplit
 
 import requests
 from bs4 import BeautifulSoup
@@ -17,6 +18,8 @@ from .page_validation import require_content_page
 
 DEFAULT_TIMEOUT = 30
 DEFAULT_MAX_WORKERS = 6
+MAX_SOURCE_RECHECKS = 24
+RECHECK_WORKERS = 3
 
 # A realistic browser header set. Many public pages return 403 to a bare bot
 # User-Agent even though the content is open; a normal browser UA fixes that.
@@ -112,6 +115,51 @@ def collect_sources(
     max_workers: int = DEFAULT_MAX_WORKERS,
     *,
     http_cache: HttpCache | None = None,
+) -> tuple[list[Page], list[str]]:
+    """Give interrupted registry requests one quieter pass after the initial pool drains."""
+    mark = len(http_cache.warning_records) if http_cache else 0
+    pages, errors = _collect_once(sources, max_workers, http_cache=http_cache)
+    if not http_cache:
+        return pages, errors
+
+    # Only a recent fallback from this batch can qualify. Never schedule an
+    # HTTP rejection, rate limit, failed certificate or unverified discovery URL.
+    failures = http_cache.warning_records[mark:]
+    eligible = {record.get("url") for record in failures if record.get("retryable")}
+    eligible.difference_update(record.get("url") for record in failures if not record.get("retryable"))
+    retry = {}
+    hosts = set()
+    for index, page in enumerate(pages):
+        source = page.source
+        if (not page.stale_if_error or source.url not in eligible or source.render
+                or source.collector or source.layer == "discovery"):
+            continue
+        host = urlsplit(source.url).hostname
+        if not host or host in hosts:
+            continue
+        retry[index] = source
+        hosts.add(host)
+        if len(retry) >= MAX_SOURCE_RECHECKS:
+            break
+    if not retry:
+        return pages, errors
+
+    sleep(1)
+    checked, issues = _collect_once(list(retry.values()), min(max_workers, RECHECK_WORKERS), http_cache=http_cache)
+    http_cache._increment_stat("source_rechecks", len(retry))
+    http_cache._increment_stat("sources_recovered", sum(not p.stale_if_error for p in checked))
+    by_url = {page.source.url: page for page in checked}
+    # A second transport failure still yields a stale page. A definitive
+    # refusal or challenge on recheck must supersede the earlier fallback.
+    result = [by_url.get(page.source.url) if i in retry else page for i, page in enumerate(pages)]
+    return [page for page in result if page is not None], [*errors, *issues]
+
+
+def _collect_once(
+    sources: list[Source],
+    max_workers: int,
+    *,
+    http_cache: HttpCache | None,
 ) -> tuple[list[Page], list[str]]:
     if not sources:
         return [], []

@@ -73,7 +73,8 @@ _COMPACT_RANGE_PATTERNS = [
         lambda m: (f"{m.group(2)} {m.group(1)} {m.group(4)}", f"{m.group(3)} {m.group(1)} {m.group(4)}"),
     ),
     (
-        rf"({_RANGE_DAY})\s*{_SEP}\s*{_OPTIONAL_WEEKDAY}({_RANGE_DAY})\s+([A-Z][a-z]+)\s+(20\d{{2}})",
+        # Never read the final two digits of a four-digit year as a second start day.
+        rf"(?<!\d)({_RANGE_DAY})\s*{_SEP}\s*{_OPTIONAL_WEEKDAY}({_RANGE_DAY})\s+([A-Z][a-z]+)\s+(20\d{{2}})",
         lambda m: (f"{m.group(1)} {m.group(3)} {m.group(4)}", f"{m.group(2)} {m.group(3)} {m.group(4)}"),
     ),
 ]
@@ -87,7 +88,8 @@ _NON_EVENT_RANGE_CONTEXT = re.compile(
 )
 _APPLICATION_RANGE_CONTEXT = re.compile(
     r"(?<!call for )\b(?:applications?|registration|submissions?)"
-    r"(?:\s+(?:period|window|dates?|open|from|runs?)){0,3}\s*:?\s*$", re.IGNORECASE
+    r"(?: for (?:summer|winter|spring|autumn) 20\d{2})?"
+    r"(?:\s+(?:period|window|dates?|(?:(?:are|is) )?open|from|runs?)){0,3}\s*:?\s*$", re.IGNORECASE
 )
 _NAMED_DATE = rf"(?:{_RANGE_DAY}\s+{_MONTH_NAME}\s+20\d{{2}}|{_MONTH_NAME}\s+{_RANGE_DAY},?\s+20\d{{2}})"
 _TIMED_DATE = rf"({_NAMED_DATE}),?\s+(?:[01]?\d|2[0-3]):[0-5]\d\b"
@@ -414,6 +416,15 @@ def _all_deadlines(text: str, event_start: date | None = None) -> list[tuple[dat
         if parsed and parsed not in seen:
             seen.add(parsed)
             found.append((parsed, clean_space(match.group(0))))
+    # Keep "all" and require the date immediately after the submission cue.
+    # A scholarship, reference or application for a fee waiver has its own cutoff.
+    for match in re.finditer(
+        rf"\ball applications must be submitted by\s+{_OPTIONAL_WEEKDAY}({_SINGLE_DATE})\b", text, re.I,
+    ):
+        parsed = _safe_parse_date(match[1])
+        if parsed and parsed not in seen:
+            seen.add(parsed)
+            found.append((parsed, clean_space(match[0])))
     for match in re.finditer(_DEADLINE_PATTERN, text, flags=re.IGNORECASE):
         if _TEACHING_PROPOSAL.search(match[0]):
             continue
@@ -437,7 +448,9 @@ def _all_deadlines(text: str, event_start: date | None = None) -> list[tuple[dat
 def _no_year_deadlines(text: str, event_start: date) -> list[tuple[date, str]]:
     # Never reinterpret any part of a complete date as a yearless date.
     # In particular, "15 Nov 2026" must not also match "Nov 20".
-    text = re.sub(_SINGLE_DATE, lambda match: " " * len(match.group()), text, flags=re.IGNORECASE)
+    # Mask with a sentence boundary. Spaces let the remaining start of a
+    # programme range bind to the next label across an erased explicit date.
+    text = re.sub(_SINGLE_DATE, lambda match: "." * len(match.group()), text, flags=re.IGNORECASE)
     found: list[tuple[date, str]] = []
     date_first_matches = list(_DATE_BEFORE_APPLICATION_DEADLINE_NO_YEAR.finditer(text))
     for match in date_first_matches:

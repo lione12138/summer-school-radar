@@ -199,7 +199,7 @@ def build_audit_report(site_dir: Path, *, previous_json: Path | None = None) -> 
                 report["provider_metrics"] = capture["provider_metrics"]
             if contribution := contribution_summary([capture]):
                 report["provider_contribution"] = contribution
-                if rotation := _provider_rotation(capture_path.parent, capture):
+                if rotation := provider_rotation(capture_path.parent, capture):
                     report["provider_rotation"] = rotation
         for key, (_, reference) in REFERENCE_SETS.items():
             sample = score_capture(capture, scan_date=scan_date, discovery=discovery, reference=reference)
@@ -211,7 +211,7 @@ def build_audit_report(site_dir: Path, *, previous_json: Path | None = None) -> 
     return report
 
 
-def _provider_rotation(folder: Path, current: dict) -> dict | None:
+def provider_rotation(folder: Path, current: dict) -> dict | None:
     """Follow exactly three prior snapshot dates. Skip broken or repeated rounds."""
     captures = [current]
     for _ in range(3):
@@ -228,6 +228,16 @@ def _provider_rotation(folder: Path, current: dict) -> dict | None:
             return None
         captures.insert(0, previous)
     return contribution_summary(captures)
+
+
+def log_provider_counts(folder: Path, capture: dict) -> None:
+    """Scheduled scans log aggregate counts only. Unknown baselines stay unknown."""
+    current = contribution_summary([capture])
+    if not current:
+        return
+    for window, summary in (("scan", current), ("four_scans", provider_rotation(folder, capture))):
+        if summary:
+            print(f"Discovery eligible editions ({window}) {json.dumps(summary, sort_keys=True)}")
 
 
 def write_audit_report(report: Mapping[str, Any], output_dir: Path) -> tuple[Path, Path]:

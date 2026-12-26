@@ -1436,3 +1436,31 @@ does not change the shared HTTP cache policy or grant permission to publish.
 ICTP-SAIFR currently points to the [2027 activities](https://www.ictp-saifr.org/2027-activities/)
 listing. Check the next annual list at rollover. SISG uses the dated heading for each
 module table. CSHL matches the course identifier and year to its application form.
+
+### Recovery and single-programme sources
+
+After the first registry pass finishes, a recent cache fallback caused by
+an interrupted connection can trigger one additional conditional request.
+The scanner waits a second, retries at most one URL per host and 24 in total,
+and uses at most three workers. Certificate failures, HTTP rejections,
+rendered sources, discovery and direct collectors do not qualify. Only a
+valid live response or a conditional 304 confirmed against the cache restores
+freshness. Cache counters separate `source_rechecks` and `sources_recovered`.
+
+Set `follow_links: false` for a dedicated call to suppress automatic link
+selection. Explicit `evidence_urls` remain active and identical targets are
+fetched once. Keep the default for listings such as IBRO and Baltic Earth.
+Recheck edition URLs for SAGI, the Max Planck Summer Academy for Legal History,
+the ECSR–CCA–NASP Spring School and ENEOLI at rollover.
+
+`registered_call.py` supplements named registry calls using visible date,
+venue, eligibility and cost statements. A bilingual table needs one open
+cohort. A separate award cannot turn housing into a cash grant. The provider
+parser checks labelled calls individually and rejects combined cards.
+Every record still passes the normal hard filters and publication audit.
+
+Scheduled discovery logs aggregate provider counts for a scan and, when
+available, four consecutive scans. A missing baseline leaves the incremental
+count unknown. Six private reference sets track 45 editions in total. Use
+the active denominator for each set and keep previously inspected regional
+cases separate from fresh holdouts.

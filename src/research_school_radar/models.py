@@ -24,6 +24,7 @@ class Source:
     evidence_urls: dict[str, str] = field(default_factory=dict)
     tls_trust: str = "default"
     registry_id: str = ""
+    follow_links: bool = True
 
     @property
     def source_id(self) -> str:

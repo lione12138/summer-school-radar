@@ -1,0 +1,41 @@
+{
+  "as_of": "2026-12-26",
+  "method": "Independent search for university and research institute training programmes in Asia. Each selected call specifies open applications, fixed on-site dates, eligibility and financial terms on official pages. Direct calls and application links are scored. Excluded sources in the registry, earlier discovery sets, the latest scan and parallel registry changes. These cases have been inspected with the scanner and form a regional regression set, not a blind holdout. For RIKEN only the five-day lecture option counts.",
+  "programmes": [
+    {
+      "id": "riken-cbs-lecture-2027",
+      "title": "RIKEN CBS Summer Program 2027 – Plan B Lecture Course",
+      "url": "https://cbs.riken.jp/en/summer/",
+      "aliases": [
+        "https://www.riken.jp/en/news_pubs/events/lectures/20270608_1/index.html",
+        "https://cbs.riken.jp/en/summer/apply.html"
+      ],
+      "deadline": "2027-01-08",
+      "start": "2027-07-05",
+      "end": "2027-07-09",
+      "evidence": "RIKEN accepts applications until 09:00 JST for the five-day Plan B lecture course in Wako, Japan. Full attendance is required. Applicants must be beyond high school and demonstrate ongoing institutional or employer affiliation. Travel and accommodation assistance requires a separate request and approval. Plan A has a different calendar."
+    },
+    {
+      "id": "technion-summer-science-engineering-2027",
+      "title": "Technion Summer Research Program in Science and Engineering 2027",
+      "url": "https://int.technion.ac.il/programs/summer-research-program-in-science-and-engineering/",
+      "aliases": [
+        "https://int.technion.ac.il/programs/summer-research-program-in-science-and-engineering/application-requirements-and-deadlines/"
+      ],
+      "deadline": "2027-02-22",
+      "start": "2027-06-29",
+      "end": "2027-07-29",
+      "evidence": "The Haifa programme is open to undergraduates with at least two years of study, an average of 80% or 3.0/4 and an interest in postgraduate research. Accepted students receive laboratory mentorship, insurance and arranged lodging. They pay for flights, most meals and transport to and from the institute. The linked Costs and Accommodation page lists these terms."
+    },
+    {
+      "id": "ustc-fusep-research-2027",
+      "title": "2027 FuSEP Summer Research at the University of Science and Technology of China",
+      "url": "https://fusep.ustc.edu.cn/fusep/",
+      "aliases": [],
+      "deadline": "2027-03-20",
+      "start": "2027-06-23",
+      "end": "2027-07-30",
+      "evidence": "The extended application deadline is March 20. Full-time undergraduate and graduate students with two years of relevant university study by the start date and good English can join in-person research in Hefei. Tuition, registration and campus housing are waived. Only fellowship recipients receive travel and meal support."
+    }
+  ]
+}

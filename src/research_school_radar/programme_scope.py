@@ -24,6 +24,31 @@ def cohort_period(text: str) -> tuple[int, str] | None:
     return None
 
 
+_LOCATION = r"[A-ZÀ-ÖØ-Þ][\w’-]*(?: [A-ZÀ-ÖØ-Þ][\w’-]*){0,3}"
+_VISIT = re.compile(
+    rf"(?:^|(?<=[.!?] ))(?:Students|Participants|Fellows) will (?:come|travel) to "
+    rf"(?P<place>{_LOCATION}, {_LOCATION}) for (?P<weeks>[1-9]|1[0-6]) weeks "
+    r"to work on a research project with (?:a |their )(?:faculty )?mentor\."
+)
+
+
+def research_visit(text: str, url: str) -> tuple[str, int, str] | None:
+    """A single compulsory, mentored stay. No calendar dates are implied."""
+    if not ACADEMIC_HOST_RE.search(urlsplit(url).hostname or ""):
+        return None
+    visits = list(_VISIT.finditer(text))
+    if len(visits) != 1 or re.search(
+        r"\b(?:remote|virtual|hybrid|online.only|flexible|optional|(?:choose|select) (?:your |their )?"
+        r"(?:own )?(?:start )?dates?|(?:previous|last) (?:year|summer)|(?:track|session) [a-z12])\b", text, re.I,
+    ):
+        return None
+    visit = visits[0]
+    periods = re.findall(r"\b(\d+)[- ]weeks?\b", text, re.I)
+    if set(periods) != {visit["weeks"]}:
+        return None
+    return visit["place"], 7 * int(visit["weeks"]), visit[0]
+
+
 def supervised_cohort(text: str) -> bool:
     """Short internship titles need an explicit academic project and a shared period."""
     return bool(ACADEMIC_CALL_RE.search(text) and not excluded_semester(text)

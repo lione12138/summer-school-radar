@@ -505,6 +505,8 @@ def run_scan(
                     discovery_report, scan_date=search_date.isoformat(), discovery=discovery_stats, reference=reference,
                 )
             write_text_atomic(discovery_path, json.dumps(discovery_report, ensure_ascii=False, indent=2))
+            from .audit_report import log_provider_counts
+            log_provider_counts(reports_dir, discovery_report)
     write_review_queue(data_dir / "review_queue.json", ranked, ai_items=ai_items)
     report_records = approved_scanner_records(ranked, approved_display)
     report_path = write_report(report_records, reports_dir, errors)
@@ -684,6 +686,7 @@ def _load_sources(path: Path) -> list[Source]:
             programme_key=str(item.get("programme_key", "")),
             evidence_urls=dict(item.get("evidence_urls", {})),
             tls_trust=str(item.get("tls_trust", "default")),
+            follow_links=item.get("follow_links", True) is not False,
         )
         for item in config.get("sources", [])
         if bool(item.get("enabled", True))

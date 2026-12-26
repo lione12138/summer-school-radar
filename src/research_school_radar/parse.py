@@ -103,6 +103,10 @@ def is_excluded_programme(text: str) -> bool:
         return True
     if any(term in lowered for term in DEGREE_RECRUITMENT_TERMS):
         return True
+    if is_summer_research(lowered):
+        # An REU can require ongoing enrolment. Keep rejecting a separate
+        # offer of degree admission on the same page.
+        lowered = re.sub(r"\benrolled (?:in|within) an undergraduate degree program(?:me)?\b", "", lowered)
     if re.search(r"\b(?:full[- ]time\s+)?degree programmes?\b|\b(?:full[- ]time\s+)?degree programs?\b", lowered):
         return not any(term in lowered for term in OPPORTUNITY_TERMS)
     if any(term in lowered for term in LANGUAGE_COURSE_TERMS):
@@ -179,6 +183,9 @@ def has_provider_course_signal(page: Page) -> bool:
     """
     if page.source.source_type != "research_training_provider" or _NON_COURSE_TITLE.search(page.title):
         return False
+    from .provider_content import labelled_school
+    if labelled_school(page) and not is_excluded_programme(page.text):
+        return True
     if not re.search(r"\b(?:course overview|(?:advanced|practical|intensive) course)\b", page.text, re.I):
         return False
     return (bool(_COURSE_CALL.search(page.text)) and not is_excluded_programme(page.text)
@@ -191,6 +198,8 @@ def has_programme_signal(text: str) -> bool:
 
 
 def candidate_links(page: Page, limit: int = 25, blocked_domains: list[str] | None = None) -> list[str]:
+    if not page.source.follow_links:
+        return []
     today = current_date(page.fetched_at)
     soup = BeautifulSoup(page.html, "html.parser")
     scored: list[tuple[int, str]] = []
@@ -227,6 +236,8 @@ def candidate_links(page: Page, limit: int = 25, blocked_domains: list[str] | No
             heading = card.find(["h2", "h3", "h4"]) if card else None
             if heading and has_programme_signal(heading.get_text(" ")):
                 score += 4
+            elif _dated_school_teaser(page, anchor, href):
+                score += 5
         # ICTP exposes real application dates in each card. Upcoming schools
         # with open applications must not lose the eight-link budget to old
         # events appearing earlier in the annual calendar.
@@ -263,6 +274,26 @@ def candidate_links(page: Page, limit: int = 25, blocked_domains: list[str] | No
             scored.append((score, href))
     scored.sort(key=lambda item: item[0], reverse=True)
     return [href for _, href in scored[:limit]]
+
+
+def _dated_school_teaser(page: Page, anchor, href: str) -> bool:
+    """A bare 'read more' in a div needs its own date and matching title slug."""
+    target = urlparse(href)
+    if target.netloc != urlparse(page.url).netloc or target.scheme != "https":
+        return False
+    card = anchor.find_parent("div")
+    if (not card or card.has_attr("hidden") or card.get("aria-hidden") == "true"
+            or len(card.select("a[href]", limit=2)) != 1 or card.select_one('[hidden], [aria-hidden="true"]')):
+        return False
+    titles, dates = card.select("h2, h3, h4", limit=2), card.select("time[datetime]", limit=2)
+    if len(titles) != 1 or len(dates) != 1:
+        return False
+    title = clean_space(titles[0].get_text(" "))
+    slug = re.sub(r"[\W_]+", "-", title.casefold()).strip("-")
+    raw = dates[0]["datetime"]
+    start = _safe_parse_date(raw) if re.fullmatch(r"20\d\d-\d\d-\d\d", raw) else None
+    return bool(start and start > current_date(page.fetched_at) and has_programme_signal(title)
+                and not is_excluded_programme(title) and target.path.rstrip("/").split("/")[-1] == slug)
 
 
 def _dated_training_call(page: Page, anchor) -> int | None:

@@ -36,6 +36,7 @@ _NEGATIVE = re.compile(
     r'\b(?:at (?:an? )?(?:extra|additional) cost|for (?:an? )?(?:extra )?fee)\b', re.I,
 )
 _POSITIVE = re.compile(
+    r'\bwill be provided (?:hotel )?accommodation\b|'
     r'\bcover(?:ed|s)?\b|\breimburs\w+|\b(?:support|assistance|grants?)\b|補助|'
     r'\b(?:travel|airfare) funding is subject to\b|\ballowance for (?:domestic )?travel\b|'
     r'\b(?:meals?|food|accommodation) (?:are|is|will be) provided\b|'

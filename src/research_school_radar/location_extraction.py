@@ -131,6 +131,7 @@ def _clean_label_value(value: str) -> str:
     if not value:
         return ""
     stop_patterns = [
+        r"\bTime\s*:",
         r"\bDate\s*&\s*Time\b",
         r"\bDate\s+and\s+Time\b",
         r"\bContact\b",

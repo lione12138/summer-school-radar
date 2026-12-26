@@ -362,12 +362,13 @@ sources:
     keywords: [remote sensing, earth observation, training, school]
     notes: European Space Agency Earth observation training and education.
   - name: NCAR ASP Colloquia
-    url: https://asp.ucar.edu/asp-colloquia
+    url: https://edec.ucar.edu/advanced-study-program/asp-colloquia
     layer: 1.5
     region: North America
     source_type: research_institute
     keywords: [climate, atmospheric science, summer colloquium]
-    notes: NCAR Advanced Study Program summer colloquia, usually funded for early-career researchers.
+    notes: Official colloquia schedule. A return announcement is not an open application.
+    notes_zh: 以官方暑期研讨班日程为准。预告恢复举办的年份不等于已开放报名。
   - name: PIK Potsdam Events
     url: https://www.pik-potsdam.de/en/news/events
     layer: 1.5
@@ -1214,12 +1215,13 @@ sources:
     notes: CIFAR Deep Learning and Reinforcement Learning Summer School. Automated access may be restricted. Check eligibility and any financial support for each edition.
     notes_zh: CIFAR 深度学习与强化学习暑校。网站可能限制自动访问，申请资格与资助条件以当届公告为准。
   - name: IBRO
-    url: https://ibro.org/
+    url: https://ibro.org/training/?tab=open-calls
     layer: 2
     region: global
-    source_type: scientific_society
+    source_type: research_training_provider
     keywords: [neuroscience, computational neuroscience, brain, training]
-    notes: International Brain Research Organization; runs neuroscience schools worldwide, including computational neuroscience.
+    notes: International Brain Research Organization training calls. Each school sets its own eligibility, dates and support.
+    notes_zh: 国际脑研究组织的培训申请目录。逐校核实申请资格、日期与资助条件。
   - name: ECPR Methods School
     url: https://ecpr.eu/MethodsSchool
     layer: 1.5
@@ -1533,3 +1535,124 @@ sources:
     keywords: [physics, materials science, life sciences, engineering]
     notes: Official eight-week seasonal research cohort. Join current application, dates and programme support evidence; never inherit historical daily allowances or infer travel reimbursement.
     notes_zh: 官方八周暑期科研批次。结合当届申请、日期和项目支持证据核实；不得沿用往年日津贴或推断报销差旅。
+
+  - name: Boulder Solar Alliance REU
+    url: https://lasp.colorado.edu/reu/
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    follow_links: false
+    keywords: [solar physics, space physics, astronomy]
+    notes: Supervised research in Boulder. Verify US eligibility and enrolment requirements. Exact arrival dates are supplied to admitted students.
+    notes_zh: 美国博尔德的太阳物理研究项目。需核对身份与在读要求，具体到校日期由主办方通知。
+  - name: Georgia Tech School of Earth and Atmospheric Sciences
+    url: https://easreu.eas.gatech.edu/
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: gatech-eas-reu
+    follow_links: false
+    keywords: [atmospheric science, oceanography, geoscience]
+    notes: Summer research with faculty supervision. Check US citizenship or permanent residence and undergraduate enrolment before applying.
+    notes_zh: 地球与大气科学暑期科研项目。须满足美国公民或永久居民身份及本科在读要求。
+  - name: University of Missouri FORESAW REU
+    url: https://undergradresearch.missouri.edu/nsf-reu-forecasting-for-resilience-and-strategic-action-in-weather/
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: missouri-foresaw-reu
+    follow_links: false
+    keywords: [weather, hydrology, climate, natural resources]
+    notes: Weather and resilience research in Columbia. Check when the NSF application portal actually opens.
+    notes_zh: 密苏里大学的天气与韧性研究项目。申请开放时间以 NSF 申请系统为准。
+  - name: Indiana University Bloomington Mathematics REU
+    url: https://math.indiana.edu/undergraduate/reu-summer-research-program/index.html
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: indiana-math-reu
+    follow_links: false
+    keywords: [mathematics, applied mathematics]
+    notes: Guided research in Bloomington. The date for full consideration is distinct from an offer acceptance deadline.
+    notes_zh: 布卢明顿校区的导师指导型数学研究项目。优先审理截止日与接受录取的期限不同。
+  - name: University of Tokyo School of Engineering
+    url: https://dia.t.u-tokyo.ac.jp/esep-g/
+    layer: 1
+    region: East Asia
+    source_type: research_training_provider
+    programme_key: utokyo-esep-g
+    follow_links: false
+    keywords: [engineering, materials science]
+    notes: ESEP-G research placements for students at partner universities. Check enrolment, scholarship conditions, insurance and travel costs.
+    notes_zh: 东京大学工学部合作院校暑研项目。核实在读要求、奖学金条件和须自付的保险与差旅。
+  - name: NUS School of Computing Summer Research Internship
+    url: https://www.comp.nus.edu.sg/programmes/pg/events/res-internship/
+    layer: 1
+    region: Southeast Asia
+    source_type: research_training_provider
+    programme_key: nus-computing-sri
+    follow_links: false
+    keywords: [computer science, artificial intelligence, data science]
+    notes: Ten weeks of research with faculty in Singapore. Scholarship payments require programme compliance. Students arrange housing.
+    notes_zh: 新加坡国立大学计算机学院十周暑研。奖学金按项目条件发放，住宿自行安排。
+  - name: ICISE SAGI Summer School
+    url: https://www.icisequynhon.com/conferences/2027/3S27/index.html
+    layer: 1
+    region: Southeast Asia
+    source_type: summer_school
+    programme_key: icise-sagi-summer
+    follow_links: false
+    keywords: [astronomy, astrophysics, physics, instrumentation]
+    notes: Astronomy and instrumentation school in Quy Nhon. Requesting financial assistance does not guarantee an award. Check the edition URL annually.
+    notes_zh: 越南归仁天文仪器暑校。可申请资助，结果以主办方通知为准。每年核对当届网址。
+  - name: University of Bergen
+    url: https://www.uib.no/en/research/research-schools/bergen-summer-research-school
+    layer: 1
+    region: continental Europe
+    source_type: research_training_provider
+    programme_key: bergen-summer-research-school
+    follow_links: false
+    evidence_urls:
+      application: https://www.uib.no/en/research/research-schools/bergen-summer-research-school/apply-to-participate
+      fees: https://www.uib.no/en/research/research-schools/bergen-summer-research-school/apply-to-participate
+    keywords: [global health, inequality, governance, climate]
+    notes: Bergen Summer Research School. Check both parts of the application. Stipends are limited and eligibility differs from admission.
+    notes_zh: 卑尔根大学暑期研究学校。申请分为两步，补助名额有限，申请补助另有资格要求。
+  - name: Max Planck Institute for Legal History and Legal Theory
+    url: https://www.lhlt.mpg.de/4831986/summer-academy-2027
+    layer: 1
+    region: continental Europe
+    source_type: research_training_provider
+    programme_key: mpilhlt-summer-academy
+    follow_links: false
+    keywords: [legal history, law, history]
+    notes: Doctoral research training in Frankfurt. Distinguish included accommodation from limited travel assistance. Check the call for each edition.
+    notes_zh: 法兰克福法律史研究训练。住宿与限额差旅补助分别核对，每年检查当届公告。
+  - name: ECSR, Collegio Carlo Alberto and NASP Spring School
+    url: https://www.nasp.eu/training/other-training-activities/spring-summer-schools/2027-ecsr-cca-nasp-spring-school-cfa.html
+    layer: 1
+    region: continental Europe
+    source_type: research_training_provider
+    programme_key: ecsr-cca-nasp-spring
+    follow_links: false
+    keywords: [sociology, social inequality, employment]
+    notes: Recurring doctoral school. Check admission priorities and the limits on meals and travel in each annual call.
+    notes_zh: 社会学博士生春校。每年核对当届申请优先条件及餐食和交通费用说明。
+  - name: ENEOLI Training School
+    url: https://eneoli.eu/event/3rd-eneoli-training-school-on-lexical-innovation/
+    layer: 1
+    region: continental Europe
+    source_type: research_training_provider
+    programme_key: eneoli-lexical-innovation
+    follow_links: false
+    keywords: [linguistics, language sciences, lexicography]
+    notes: COST training on lexical innovation. Reimbursement is conditional and trainees may need to advance costs. Verify each edition.
+    notes_zh: 词汇创新研究训练。报销有条件，参加者可能需要先垫付费用。按届核对公告。
+  - name: Baltic Earth
+    url: https://baltic.earth/events
+    layer: 1
+    region: continental Europe
+    source_type: research_network
+    keywords: [climate, hydrology, earth system science]
+    notes: Follow named schools in the official events calendar and verify regional eligibility on each call.
+    notes_zh: 从官方活动日历追踪具名学校，按当届公告核对区域资格要求。

@@ -1119,3 +1119,40 @@ Replaying the December 25 private scan yielded zero eligible search additions
 across 57 Serper outcomes. One of two independent rechecks passed. Keeping it
 separate avoids over-crediting search. The earlier captures lack the new
 edition attribution fields. Provider comparisons need more observed rounds.
+
+## 2026-12-26 — Source recovery and measured expansion
+
+A separate check reached 22 of the 23 registry URLs served from fallback
+cache on December 25. The remaining Wellcome request still failed. This
+check happened the next day and cannot predict same-run recovery. Limit
+extra requests to interrupted connections. Leave blocked sources visible
+in health reports. The alternative DAAD listing also returned 403.
+
+Of 15 sources with pages and no extracted records, nine lacked a current
+participant call or adequate details (ACAN, IQMR, IEEE RAS, EurAI, UNICRI,
+IAHR, EUMETSAT, EDUC and Bernstein). ECPR was online and OxML's on-site
+segments were short. Four warranted entry or link review. We updated NCAR
+and IBRO, followed the GEWEX lead to Baltic Earth and left the APECS grants
+database outside the programme pipeline. NCAR's return notice alone yielded
+no record. IBRO produced separate Sri Lanka and Kazakhstan schools.
+
+The registry grew from 193 to 205 enabled sources. Eleven dedicated calls
+disable automatic links. Bergen's two evidence roles share one page.
+The twelfth addition is the Baltic Earth calendar. No change was made to
+the search budget, fee ceilings, source coverage threshold or live snapshots.
+
+With the proposed configuration, a bounded December 26 replay used 14
+entry pages and six cached follow-ups. The prior code at `d62b4567`
+extracted eight candidates. One used the Missouri start as its application
+deadline. The revised parser extracted 14, held Missouri for its unavailable
+portal and held Baltic Earth for inconsistent duration. A separate DeepSeek
+record audit and publication check on the other 12 left four funded, six
+competitive and two with unresolved costs. Six had non-blocking suggestions.
+This trial used selected pages without the full production enrichment,
+translation or deployment steps. It measures neither general recall nor
+actual new public listings.
+
+Eight new winter holdouts and three inspected Asian regression cases extend
+the search reference sets from 34 to 45 distinct editions. Do not rescore
+December 25 as if those calls had already been independently verified.
+The next comparison needs live provider captures and their prior snapshots.
