@@ -5718,7 +5718,8 @@
   },
   {
     "name": "CIMPA",
-    "url": "https://www.cimpa.info/en",
+    "url": "https://cimpa.info/en/node/63",
+    "collector": "school_directory",
     "layer": 2,
     "region": "global",
     "source_type": "research_network",
@@ -5728,8 +5729,8 @@
       "statistics",
       "summer school"
     ],
-    "notes": "CIMPA (Centre International de Math\u00e9matiques Pures et Appliqu\u00e9es); funded mathematics research schools, often in the Global South.",
-    "notes_zh": "CIMPA\uff08Centre International de Math\u00e9matiques Pures et Appliqu\u00e9es\uff09\uff1b\u8d44\u52a9\u6570\u5b66\u7814\u7a76\u5b66\u6821\uff0c\u5e38\u8bbe\u4e8e\u5168\u7403\u5357\u65b9\u3002",
+    "notes": "Mathematics schools. Registration is free. Funding is conditional on eligibility and may be partial.",
+    "notes_zh": "\u6570\u5b66\u7814\u7a76\u5b66\u6821\u514d\u6ce8\u518c\u8d39\u3002\u8d44\u52a9\u6709\u5730\u533a\u9650\u5236\uff0c\u53ef\u80fd\u4ec5\u8986\u76d6\u90e8\u5206\u8d39\u7528\u3002",
     "health": {
       "name": "CIMPA",
       "status": "healthy",
