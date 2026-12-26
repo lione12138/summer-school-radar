@@ -2,6 +2,15 @@
 # scans cover the complete rotation. Domains steer search only. They do not
 # establish an organizer, host country, eligibility or funding.
 regional_families: [east_asia, south_asia_pacific, europe, americas, africa_middle_east]
+# Temporary links from the Dec 26 paired audit. These are retrieval dates,
+# never application deadlines. All facts must be collected again.
+recheck_windows:
+  - start: "2026-12-26"
+    end: "2026-12-30"
+    urls:
+      - https://eera-ecer.de/seasonschools/2027-histories-of-education-doctoral-summer-school
+      - https://springai.ktiml.mff.cuni.cz/
+      - https://ecologicaleconomicstuscany.ec.unipi.it/summer-schools/summer-school-2027-ecological-economics/
 queries:
   east_asia:
     - 'site:ac.kr "summer research program" {cohort} international students stipend'

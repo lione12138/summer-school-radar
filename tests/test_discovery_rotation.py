@@ -120,6 +120,23 @@ def test_titles_and_unseen_hosts_compete_across_queries_before_auxiliary_pages()
     assert budgeted_pages(hits, today=day) == [campus, partner, main, generic, duplicate_host, faq]
 
 
+def test_scoped_trial_links_expire_share_slots_and_do_not_inherit_search_credit():
+    today = date(2026, 12, 28)
+    results = [SearchResult("Winter School 2027", f"https://uni{i}.edu/call", "", "topic") for i in range(50)]
+    links = ["http://uni.edu/bad", "https://user@example.edu/x", "https://known.edu/x",
+             "https://uni49.edu/call", "https://math.edu/school", "https://math.edu/school/",
+             "https://geo.edu/school", "https://econ.edu/school", "https://ai.edu/", "https://extra.edu/"]
+    windows = [None, {"end": "2026-12-30", "urls": links},
+               {"start": "2026-12-26", "end": "2026-12-30", "urls": links}]
+    selected, extra = discovery_queue(results, {"https://known.edu/x"}, {}, today=today, windows=windows)
+    assert len(extra) == 4 and len(selected) == 36
+    assert [h.url for h in extra] == [links[4], *links[6:9]]
+    assert all(not (h.query or h.title or h.snippet) and h.provider == "recheck" for h in extra)
+    assert results[-1] not in selected
+    for outside in (date(2026, 12, 25), date(2026, 12, 31)):
+        assert discovery_queue([], set(), {}, today=outside, windows=windows) == ([], [])
+
+
 def test_rechecks_reuse_only_open_verified_urls_and_share_the_search_budget():
     from research_school_radar.candidate_io import candidate_to_dict
     from research_school_radar.extract import sample_candidate

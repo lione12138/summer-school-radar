@@ -26,6 +26,9 @@ REFERENCE_SETS = {
     "discovery_linked": ("Linked official pages", LINKED),
     "discovery_winter": ("Winter holdout", WINTER),
     "discovery_asia": ("Asia regression", ASIA),
+    "discovery_americas": ("Americas", ROOT / "benchmarks/discovery-americas-2026-12.json"),
+    "discovery_europe": ("Europe", ROOT / "benchmarks/discovery-europe-2026-12.json"),
+    "discovery_international": ("International field schools", ROOT / "benchmarks/discovery-international-2026-12.json"),
 }
 
 

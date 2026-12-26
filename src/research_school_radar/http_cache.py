@@ -248,20 +248,22 @@ def _interrupted_request(exc: requests.RequestException) -> bool:
     return True
 
 
-def _declared_encoding(response: requests.Response) -> None:
+def declared_html_encoding(response: requests.Response, content: bytes) -> str | None:
     """Honor an HTML UTF-8 declaration when requests fell back to Latin-1."""
-    if str(getattr(response, "encoding", "")).casefold() not in {"iso-8859-1", "latin-1"}:
-        return
+    encoding = getattr(response, "encoding", None)
+    if str(encoding).casefold() not in {"iso-8859-1", "latin-1"}:
+        return encoding
     content_type = response.headers.get("Content-Type", "").casefold()
     if not content_type.startswith("text/html") or "charset" in content_type:
-        return
-    head = response.content[:1024]
+        return encoding
+    head = content[:1024]
     if re.search(rb"""<meta\b[^>]*\bcharset\s*=\s*['"]?utf-8\b""", head, re.I):
         try:
-            response.content.decode("utf-8")
+            content.decode("utf-8")
         except UnicodeDecodeError:
-            return
-        response.encoding = "utf-8"
+            return encoding
+        return "utf-8"
+    return encoding
 
 
 def get_with_cache(
@@ -300,7 +302,8 @@ def get_with_cache(
         if cached is not None:
             return cached
     response.raise_for_status()
-    _declared_encoding(response)
+    if encoding := declared_html_encoding(response, getattr(response, "content", b"")):
+        response.encoding = encoding
     if cache is not None:
         cache.store_response(url, response)
     return CachedHttpResponse(

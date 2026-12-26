@@ -101,6 +101,11 @@ def is_excluded_programme(text: str) -> bool:
     lowered = text.lower()
     if excluded_semester(text):
         return True
+    # An explicit progress prerequisite can mention a degree. Leave every
+    # other recruitment signal intact, including a second offer on the page.
+    if re.search(r"\bdoctoral (?:summer|winter|spring|autumn) school\b", lowered):
+        lowered = re.sub(r"\b(?:completed|finished) (?:at least )?(?:one|two|three|[123]) years? "
+                         r"of (?:their|your) doctoral program(?:me)?\b", "", lowered)
     if any(term in lowered for term in DEGREE_RECRUITMENT_TERMS):
         return True
     if is_summer_research(lowered):

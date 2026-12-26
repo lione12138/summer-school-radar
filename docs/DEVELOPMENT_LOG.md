@@ -1156,3 +1156,41 @@ Eight new winter holdouts and three inspected Asian regression cases extend
 the search reference sets from 34 to 45 distinct editions. Do not rescore
 December 25 as if those calls had already been independently verified.
 The next comparison needs live provider captures and their prior snapshots.
+
+## 2026-12-26 — Paired search, application evidence and an open-school directory
+
+We sent the same 12 queries to Serper and Brave at depth five. The selection
+used the first query in each of the ten configured families and the final
+two of round six. All 24 calls returned successfully. Serper returned 56 hits
+and 45 distinct accepted URLs. Brave returned 54 and 25. Of 84 active
+reference editions the union found one (EUPeace, Serper), unchanged at
+depths one, three and five. One small batch cannot rank the providers.
+
+The combined results had 64 accepted URLs. One matched a registry entry.
+We selected 40 and fetched 36. Both revisions used these same pages in an
+isolated replay, taking hard-filter survivors into BGE-M3, DeepSeek extraction
+and record audit without external follow-ups or translation. At `a688f4e3`
+six went to review and none passed the complete replay. On the revised code
+eight went to review and three passed. A separate baseline without AI field
+completion had accepted one. Model outputs vary, so keep the deterministic
+fixtures and avoid treating the difference as a production recall estimate.
+
+The three eligible calls were the AI spring school (Brave), the history of
+education doctoral school (Brave) and ecological economics (Serper). All
+three were outside the positive samples. We queued only their addresses
+through December 30, with room for the existing verified return visit.
+The EUPeace hit did not pass the final audit. The IB application notice
+with a day split between text and a conflicting time tag was dropped.
+
+The CIMPA homepage had no scanner records. Its application map had 15
+dated calls. We cross-checked all 15 schedules separately from the search
+benchmark. All eight earliest calls matched their official detail pages,
+passed a bounded record audit and qualified for the competitive tier.
+The other seven remain outside this round's detail budget. Replacing the
+homepage keeps the registry at 205 enabled entries.
+
+Eighteen other source failures without stale fallback included 14 HTTP 403s,
+one 405, one access challenge and two TLS failures. No reliable replacement
+was confirmed. Keep failures visible and retain normal transport checks.
+The WHOI GFD page and annual flyer are a possible future cross-page case
+when the source becomes reachable again.

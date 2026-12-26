@@ -123,8 +123,9 @@ def test_regional_references_are_disjoint_and_expire_independently():
         assert not ids.intersection(editions) and not urls.intersection(aliases)
         ids.update(editions)
         urls.update(aliases)
-    assert len(ids) == 45
-    for cohort, count in (("discovery_winter", 8), ("discovery_asia", 3)):
+    assert len(ids) == 84
+    for cohort, count in (("discovery_winter", 8), ("discovery_asia", 3), ("discovery_americas", 14),
+                          ("discovery_europe", 14), ("discovery_international", 11)):
         reference = REFERENCE_SETS[cohort][1]
         assert _score("2026-12-25", reference=reference)["status"] == "not_yet_valid"
         assert _score("2026-12-26", reference=reference)["sample_size"] == count

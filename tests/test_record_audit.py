@@ -85,6 +85,8 @@ def test_invalid_json_retry_requests_fresh_schema_compliant_audit():
     assert client.calls == 2
     assert client.prompts[0] != client.prompts[1]
     assert "invalid JSON" in client.prompts[1]
+    assert "shortest sufficient exact quote" in client.prompts[1]
+    assert "Include every material issue" in client.prompts[1]
     assert item["validation_warnings"] == []
 
 

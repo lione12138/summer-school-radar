@@ -147,6 +147,12 @@ def _extract_fee(text: str) -> str:
     participant_fee = _participant_fee(text)
     if participant_fee:
         return participant_fee
+    # An earlier "tuition fee payment" milestone can precede the actual
+    # price. Prefer an explicit statement over a loose label in that case.
+    stated = re.findall(r"\bregistration fees? (?:are|is) "
+                        rf"({_PRICE})(?=, covering tuition\b)", text, re.I)
+    if len(stated) == 1 and len(re.findall(_PRICE, text, re.I)) == 1:
+        return stated[0]
     paid = first_match(
         text,
         [

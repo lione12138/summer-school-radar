@@ -9,6 +9,7 @@ import requests
 from .collect import _HEADERS
 from .discovery_content import prepare_discovery_page
 from .discovery_filter import _AGGREGATOR_HOSTS, _BLOCKED_HOSTS, _host_matches, is_search_redirect
+from .http_cache import declared_html_encoding
 from .models import Page
 from .page_validation import require_content_page
 from .utils import clean_space
@@ -51,7 +52,8 @@ def fetch_discovery_page(source, *, exact_path=False):
                 if size > 2_000_000:
                     raise ValueError("Discovery page exceeds size limit")
                 chunks.append(chunk)
-            html = b"".join(chunks).decode(response.encoding or "utf-8", errors="replace")
+            content = b"".join(chunks)
+            html = content.decode(declared_html_encoding(response, content) or "utf-8", errors="replace")
         require_content_page(html)
         return prepare_discovery_page(Page(url, "", "", html, source, date.today()))
     raise ValueError("Too many discovery redirects")

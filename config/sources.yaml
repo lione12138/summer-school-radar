@@ -1388,12 +1388,14 @@ sources:
     keywords: [particle physics, photon science, physics, summer programme]
     notes: DESY Summer Student Programme; funded research training in particle and photon physics.
   - name: CIMPA
-    url: https://www.cimpa.info/en
+    url: https://cimpa.info/en/node/63
+    collector: school_directory
     layer: 2
     region: global
     source_type: research_network
     keywords: [mathematics, applied mathematics, statistics, summer school]
-    notes: CIMPA (Centre International de Mathématiques Pures et Appliquées); funded mathematics research schools, often in the Global South.
+    notes: Mathematics schools. Registration is free. Funding is conditional on eligibility and may be partial.
+    notes_zh: 数学研究学校免注册费。资助有地区限制，可能仅覆盖部分费用。
   - name: Hague Academy of International Law
     url: https://www.hagueacademy.nl/
     layer: 1.5

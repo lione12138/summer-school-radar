@@ -472,6 +472,9 @@ def run_record_audit(
                     "Include a valid verdict and an issues array of objects, empty if there are no issues. "
                     "Repeat the audit using the schema above. Every object member must have a quoted key. "
                     "For discovery include all three named keys: official_source, research_training, application_link. "
+                    "Keep the JSON compact. Cite the shortest sufficient exact quote for each verification, "
+                    "use evidence IDs for issues and keep each reason to a single sentence. "
+                    "Do not copy full summaries or entire evidence packets. Include every material issue. "
                     "Return a complete JSON object, without commentary or markdown."
                 )
                 continue

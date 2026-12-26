@@ -42,14 +42,15 @@ class FinancialTerms:
 
 _CONDITIONAL = re.compile(
     r"\b(?:may|might|possible|possibly|limited|competitive|conditional|selected participants|"
-    r"eligible|not guaranteed|subject to|if they meet|depending on financial need|"
+    r"eligible|when selected by|not guaranteed|subject to|if they meet|depending on financial need|"
     r"demonstrating financial need|needs?[- ]based|will (?:also )?be considered|"
     r"on merit and need|awarded on merit|apply for (?:a |the )?(?:travel |fee |tuition )?"
     r"(?:grants?|scholarships?|waivers?|bursar(?:y|ies)))\b|可能な場合", re.I,
 )
 _SEPARATE_AWARD = re.compile(
     r"(?:^|[.;]\s+)(?:(?:a|the|small|competitive|limited|registration) ){0,3}"
-    r"(?:fee waivers?|tuition waivers?|access fund) (?:is|are|will be) (?:offered|available|provided)\b", re.I,
+    r"(?:fee waivers?|tuition waivers?|access fund) (?:is|are|will be) (?:offered|available|provided)\b"
+    r"|^When selected by [^.]{2,80}, the tuition fee is paid by your doctoral school\.", re.I,
 )
 _SUPPORT_REFERRAL = re.compile(
     r"\b(?:see|refer to|visit|consult)\b[^.]{0,100}\b(?:support page|funding page|"

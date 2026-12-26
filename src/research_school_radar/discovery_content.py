@@ -18,7 +18,8 @@ _BOILERPLATE = """
     script, style, noscript, template, svg, nav, [role=navigation], [role=banner],
     .breadcrumbs, .breadcrumb, .related-events, .related-posts, .related-news, .other-news,
     .site-header, .site-footer, .footer-banner, .privacy-layer-container, .cookie-banner,
-    .dpir-region__secondary, .dpir-news-share, .person-carousel, #marginal-section
+    .dpir-region__secondary, .dpir-news-share, .person-carousel, #marginal-section,
+    [hidden], [aria-hidden="true"], del, s
 """
 _ORGANIZER = re.compile(
     r"(?i:\b(?:organi[sz]ed by|hosted by|organi[sz]ers?\s*:|is an? (?:annual )?initiative of)\s+(?:the )?)"
@@ -93,16 +94,111 @@ def prepare_discovery_page(page: Page) -> Page:
         return replace(page, source=replace(page.source, name="", region=""),
                        title="", text="", html="", catalogue_links=links)
     isolated = _isolated_call(root)
+    # A date split across a text node and <time> can show "25 March"
+    # while the machine-readable value points to April. Never use a
+    # dangling last digit as the day of a verified application deadline.
+    if not isolated and any(
+        re.search(r"\b(?:application|registration) deadline\s*:\s*\d$", str(node.previous_sibling), re.I)
+        and re.match(r"^\d\b", node.get_text(strip=True))
+        for node in root.select("time[datetime]")
+    ):
+        return replace(page, source=replace(page.source, name="", region=""), title="", text="", html="")
     if isolated:
         # Limit structured dates, application URLs and later audit evidence too.
         title, content, html = isolated
     else:
-        title, html = heading_text or title, page.html
+        html = page.html
         content = clean_space(root.get_text(" "))
         if heading_text and heading_text not in content:
             content = clean_space(f"{heading_text} {content}")
+        title = _call_title(heading_text, title, content)
     source = replace(page.source, name=_organizer(content), region="")
     return replace(page, source=source, title=title, text=content, html=html)
+
+
+def _call_title(heading: str, document_title: str, text: str) -> str:
+    """Resolve a generic h1 from a named document title corroborated by the current schedule."""
+    if not re.fullmatch(r"(?:about(?: us)?|overview|applications?|key dates|our aims|home)", heading, re.I):
+        return heading or document_title
+    from .date_extraction import _date_ranges
+    from .discovery_filter import _named_title
+    ranges = _date_ranges(text)
+    name = re.sub(r"^(?:applications?|about|overview)\s+[–—|-]\s+", "", document_title, flags=re.I)
+    stem = re.sub(r"\s+20\d{2}$", "", name)
+    if (len(ranges) == 1 and PROGRAMME_RE.search(stem) and (_named_title(stem) or re.search(r" of [A-Z]{2,}$", stem))
+            and re.findall(r"\b20\d{2}\b", name) == [str(ranges[0][0].year)]
+            and re.search(rf"\b{re.escape(stem)}(?:\s+20\d{{2}})?\s*:\s*{re.escape(ranges[0][2])}", text, re.I)):
+        return name
+    return heading
+
+
+def _dated_announcement(page: Page) -> dict:
+    """Keep a single schedule, its location and its own application instructions together."""
+    from .date_extraction import _all_deadlines, _date_ranges, _safe_parse_date
+    ranges = _date_ranges(page.text)
+    if len(ranges) != 1 or not PROGRAMME_RE.search(page.title):
+        return {}
+    start, end, dates = ranges[0]
+    text = page.text
+    result = {}
+    submission = re.findall(
+        r"\b(?:fill in|complete) (?:our |the )?(?:online )?application form(?: \([^)]{1,70}\))? "
+        r"and (?:add|upload|submit) the following (?:files|documents) by \d{1,2} [A-Z][a-z]+ 20\d{2}\b", text, re.I,
+    )
+    if len(submission) == 1 and not _all_deadlines(text, start):
+        cutoff = _safe_parse_date(" ".join(submission[0].split()[-3:]))
+        if cutoff and cutoff <= start:
+            result.update(deadline=cutoff, deadline_evidence=submission[0])
+    if re.search(r"\b(?:fully online|online.only|online exclusively|virtual (?:event|school)|hybrid)\b", text, re.I):
+        return result
+    # Headings often encode title, calendar, venue and capacity in that order.
+    caption = re.fullmatch(
+        rf"(.{{8,150}}?)\s+{re.escape(dates)}\s*·\s*([A-ZÀ-Þ][\w'’ -]+, [A-Z][a-z -]+)\s*·\s*\d+ places",
+        page.title,
+    )
+    if (caption and PROGRAMME_RE.search(caption[1]) and page.title in text
+            and re.search(r"\b(?:hotel accommodation|travel reimbursement|travel costs)\b", text, re.I)):
+        result.update(title=caption[1], location=caption[2], mode="in-person", mode_evidence=caption[0])
+    # A second statement may omit the months' year. Match both days to
+    # the complete schedule before using its venue.
+    when = re.search(
+        rf"\b[Ss]chool {start.year} will be held from {start:%B} {start.day}(?: \(\w+day\))? to "
+        rf"{end:%B} {end.day}(?: \(\w+day\))? in ([A-ZÀ-Þ][\w’' -]+ \([^()]*?, [A-Z][a-z ]+\))\.", text,
+    )
+    if when:
+        result.update(location=when[1], mode="in-person", mode_evidence=when[0])
+    return result
+
+
+def _call_benefits(text: str) -> dict:
+    """Quote the scope of a participant benefit, including who pays or qualifies."""
+    offers = (
+        (r"\bWhen selected by [^.]{2,80}, the tuition fee is paid by your doctoral school\."
+         r" Additional costs[^.]{1,210} at your own expense\.", ["financial support"]),
+        (r"\bHotel accommodation \([^)]{1,40}\) with breakfast for the whole week "
+         r"[^.]{1,90}Reimbursement of your travel costs \(according to [^)]{1,60}\)", ["accommodation support", "travel grant"]),
+        (r"\baccommodation, meals, and transportation from [A-Z][a-z]+ are provided at no additional cost\.",
+         ["accommodation support", "meals"]),
+    )
+    matches = [(match, labels) for pattern, labels in offers for match in re.finditer(pattern, text)]
+    if len(matches) != 1:
+        return {}
+    match, labels = matches[0]
+    if re.search(r"\b(?:selected students only|may receive|not covered|subject to|only for|limited to|if approved)\b",
+                 text[max(0, match.start() - 110):match.end() + 60], re.I):
+        return {}
+    return dict(funding_available=True, funding_type=labels, funding_evidence=match[0], funding_scope=match[0])
+
+
+def _teaching_section(text: str) -> str:
+    """Use the teaching overview before menus, faculty biographies and eligibility lists."""
+    sections = re.findall(
+        r"\b(?:Course|About the (?:Summer|Winter|Spring) School|Our aims|What awaits you) "
+        r"(.{90,1800}?) (?=Learning Objectives|What to Expect|Program\b|Who we are looking for\b)", text,
+    )
+    if len(sections) != 1:
+        return ""
+    return sections[0]
 
 
 def discovery_overrides(page: Page) -> dict[str, object]:
@@ -118,6 +214,29 @@ def discovery_overrides(page: Page) -> dict[str, object]:
     audience = programme_audience(page.text)
     if audience:
         result["eligibility"] = audience
+    result.update(_dated_announcement(page))
+    if result.get("mode") == "in-person" or re.search(r"\bdoctoral summer school\b", page.title, re.I):
+        result.update(_call_benefits(page.text))
+    criteria = re.search(r"\bWho we are looking for (.{20,480}?) What we offer\b", page.text, re.I)
+    if criteria and re.search(r"\bstudents\b", criteria[1], re.I):
+        result["eligibility"] = criteria[1]
+    if teaching := _teaching_section(page.text):
+        result["topic_text"] = teaching
+        end = teaching.rfind(". ", 0, 620)
+        if len(teaching) < 620:
+            result["summary"] = teaching
+        elif end > 90:
+            result["summary"] = teaching[:end + 1]
+    aims = re.search(r"\bAim (Upon completion of the [^.]{20,330}\.(?: Students [^.]{10,230}\.)?)", page.text)
+    if aims:
+        result.update(summary=aims[1], topic_text=aims[1])
+    # Hybrid guest lectures do not override an explicit requirement for classes.
+    onsite = re.search(r"\b(?:All )?classes will be exclusively in person\.", page.text, re.I)
+    if onsite and not re.search(r"\b(?:online (?:attendance|participation)|attend online|fully online)\b", page.text, re.I):
+        result.update(mode="in-person", mode_evidence=onsite[0])
+    venue_label = re.search(r"\bVenue ([A-ZÀ-Þ][^.;]{5,140}?) Capacity \d+ participants\b", page.text)
+    if venue_label and re.search(r"\b(?:campus|building|street)\b", venue_label[1], re.I):
+        result["location"] = venue_label[1]
     venue_date = re.search(
         r"\b(?:[Ss]chool|[Cc]ourse|[Pp]rogramme)(?: 20\d\d)? will take place on \d{1,2}[-–]\d{1,2} [A-Z][a-z]+ 20\d\d "
         r"in ([A-ZÀ-ÖØ-Þ][\w'’-]*(?: [A-ZÀ-ÖØ-Þ][\w'’-]*){0,3}, [A-ZÀ-ÖØ-Þ][\w'’-]*(?: [A-ZÀ-ÖØ-Þ][\w'’-]*){0,3})[.]",

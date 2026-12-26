@@ -319,7 +319,9 @@ def run_scan(
             known_urls = {discovery_url_key(url) for page in semantic_pages for url in (page.url, page.source.url)}
             unseen = [r for r in filtered_discovery.accepted if discovery_url_key(r.url) not in known_urls]
             discovery_provider = "+".join(sorted({r.provider for r in search_results if r.provider})) or "none"
-            search_results, rechecks = discovery_queue(unseen, known_urls, previous_snapshot, today=search_date)
+            search_results, rechecks = discovery_queue(
+                unseen, known_urls, previous_snapshot, today=search_date, windows=query_config.get("recheck_windows"),
+            )
             discovery_report["selected_urls"] = [hit.url for hit in search_results]
             discovery_stats["prefilter_passed"] = len(filtered_discovery.accepted)
             discovery_stats["already_known"] = len(filtered_discovery.accepted) - len(unseen)

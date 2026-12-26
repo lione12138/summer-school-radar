@@ -116,7 +116,26 @@ def budgeted_pages(unseen: list[SearchResult], *, today: date | None = None, lim
     return list(islice(ranked(), max(0, limit)))
 
 
-def discovery_queue(unseen, known_urls, snapshot, *, today: date):
+def _temporary_urls(windows, today):
+    """Windows control retrieval only. Never pass metadata or search evidence to the page."""
+    from .urls import safe_external_url
+
+    for window in windows or ():
+        if not isinstance(window, dict) or not isinstance(window.get("urls"), list):
+            continue
+        try:
+            if not date.fromisoformat(window["start"]) <= today <= date.fromisoformat(window["end"]):
+                continue
+        except (KeyError, TypeError, ValueError):
+            continue
+        for raw in window["urls"]:
+            url = safe_external_url(raw)
+            parts = urlsplit(url)
+            if parts.scheme == "https" and not parts.username and not parts.password and parts.port in (None, 443):
+                yield url
+
+
+def discovery_queue(unseen, known_urls, snapshot, *, today: date, windows=()):
     """Revisit up to four open official pages within the same 40-page budget.
 
     Only the URL crosses the scan boundary. A missed search result must be
@@ -145,6 +164,14 @@ def discovery_queue(unseen, known_urls, snapshot, *, today: date):
             reserved[key] = by_url.get(key) or SearchResult("", url, "", "", "recheck")
         if len(reserved) == 4:
             break
+    # Previously verified calls have first claim on the four slots. If the
+    # same URL was found organically, leave it in normal search order.
+    for url in _temporary_urls(windows, today):
+        if len(reserved) == 4:
+            break
+        key = discovery_url_key(url)
+        if key not in known_urls and key not in reserved and key not in by_url:
+            reserved[key] = SearchResult("", url, "", "", "recheck")
     rest = [hit for hit in unseen if discovery_url_key(hit.url) not in reserved]
     selected = [hit for key, hit in reserved.items() if key in by_url]
     selected.extend(budgeted_pages(rest, today=today, limit=PAGE_BUDGET - len(reserved)))

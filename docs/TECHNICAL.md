@@ -1461,6 +1461,27 @@ Every record still passes the normal hard filters and publication audit.
 
 Scheduled discovery logs aggregate provider counts for a scan and, when
 available, four consecutive scans. A missing baseline leaves the incremental
-count unknown. Six private reference sets track 45 editions in total. Use
+count unknown. Nine reference sets track 84 editions in total. Use
 the active denominator for each set and keep previously inspected regional
 cases separate from fresh holdouts.
+
+The manual `paired_search` experiment uses the same configured query round
+for both engines. A full pair uses at most 24 search requests. The normal
+scan does not invoke this experiment. [Offline replay](../benchmarks/README.md#paired-search-comparison)
+emits aggregate counts. Search matches cannot establish publication eligibility.
+
+An expiring `recheck_windows` entry in `config/queries.yaml` can supply a
+URL from a separate audit. Previously verified calls have priority. A URL
+found by search keeps its normal ranking. The remaining links share the
+four reserved places within the 40-page limit, undergo normal discovery
+fetch validation and need a new evidence audit. The window controls only
+retrieval. Unconfirmed links disappear after the window closes.
+
+The `school_directory` collector reads typed school cards with explicit
+application terms. It follows at most eight same-host details by earliest
+active deadline. A record needs matching title, country, schedule, deadline,
+application portal and a link back to the shared terms. Visible dates and
+machine timestamps must agree. The card supplies the city, the detail page
+supplies the teaching description and the common application page supplies
+the fee and funding restrictions. CIMPA registration is free. Travel funding
+is conditional and may cover only part of the cost.

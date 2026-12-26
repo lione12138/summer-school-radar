@@ -152,10 +152,46 @@ separate. For RIKEN, only the lecture course dates count. On December 26 the
 18 reference addresses in these two files were disjoint from configured
 entry and supplementary URLs. A provider listing may still link to one.
 
-There are 45 distinct editions across six positive samples. Each sample
+The [Americas](discovery-americas-2026-12.json), [Europe](discovery-europe-2026-12.json)
+and [international field school](discovery-international-2026-12.json) samples
+add 14, 14 and 11 calls verified on December 26. They skew toward US
+undergraduate research, continental European schools and paid field training.
+Four field calls share a provider. Distinct programmes do not necessarily
+represent distinct website templates. The fixed CIMPA directory trial is
+outside all three samples.
+
+There are 84 distinct editions across nine positive samples. Each sample
 starts on its own verification date and shrinks as calls close. Report the
 active denominator and keep the measured stages separate. These samples
 cannot estimate open-web recall or publication precision.
+
+### Paired search comparison
+
+The normal scheduler gives each query to one provider. To compare identical
+queries, the following optional experiment makes up to 12 requests per search
+provider using the configured rotation. It requires both keys, does not fetch
+results and never updates the production snapshot. Raw search results and
+snippets stay in the ignored local logs directory. The command refuses to
+overwrite an existing day.
+
+```powershell
+python -m research_school_radar.paired_search --collect --depth 5
+```
+
+Replay the same pair offline at the original or a shallower depth using the
+actual capture date. A failed or missing request excludes that pair. A
+successful request with no results remains in the comparison. The report
+counts raw results and distinct accepted URLs separately. Each edition
+gets one hit per provider and one hit in the union, including aliases.
+
+```powershell
+$day = Get-Date -Format yyyy-MM-dd
+$pair = "logs/paired-search/$day"
+python -m research_school_radar.paired_search --serper "$pair/serper.json" --brave "$pair/brave.json" --day $day --depth 5
+```
+
+Only the search and pre-fetch acceptance stages are measured. Evaluate
+the independent evidence audit and actual subsequent publication separately.
 
 Once four consecutive discovery reports are available within a sample's
 window, run the following from the scan checkout.
