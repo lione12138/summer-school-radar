@@ -39,6 +39,8 @@ class Page:
     source: Source
     fetched_at: date
     stale_if_error: bool = False
+    # Discovery catalogues retain only (URL, normalized name, edition year).
+    catalogue_links: tuple[tuple[str, str, int], ...] = ()
 
 
 @dataclass(frozen=True, slots=True)

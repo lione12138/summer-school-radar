@@ -105,6 +105,59 @@ def test_earlier_calendar_year_only_allowed_for_open_cutoff():
     assert done.candidates[0].deadline == date(2026, 12, 30)
 
 
+def test_overview_calendar_call_and_terms_share_four_attempts(monkeypatch):
+    from research_school_radar.evidence import required_page_quotes
+    from research_school_radar.record_audit import RecordAuditConfig, build_evidence_packet
+    home = landing(CTA, ("Dates", "Application", "Fees", "Funding"))
+    calendar = child("Dates", TEACHING)
+    call = child("Application", f"{CUTOFF} Apply via the official application portal.")
+    fees = child("Fees", "Registration fee: EUR 180.")
+    aid = child("Funding", "A limited number of scholarships are available.")
+    calls = serve(monkeypatch, calendar, call, fees, aid)
+    initial, done = run([home])
+    assert not initial and calls == [calendar.url, call.url, fees.url, aid.url]
+    [row] = done.candidates
+    assert row.deadline == date(2027, 1, 15) and row.duration_days == 7 and not row.discovery_verified
+    assert row.fee_eur == 180 and financial_terms(row).support_status == "conditional"
+    assert row.application_link == call.url
+    for field, doc in (("deadline", call), ("duration", calendar), ("fee", fees), ("funding", aid)):
+        assert evidence_url(row, field) == doc.url and row.evidence_excerpts[field] in doc.text
+    packet = build_evidence_packet(row, [home, *done.evidence], None, RecordAuditConfig())
+    for url, quote in required_page_quotes(row):
+        assert any(p["kind"] == "official_page" and p["source_url"] == url and quote in p["text"] for p in packet)
+    assert [t["fields"] for t in done.outcomes[:2]] == [["duration"], ["deadline", "application_link"]]
+
+
+@pytest.mark.parametrize("call", [
+    child("Application", CUTOFF),
+    child("Application", f"{CUTOFF} Apply now.", href=ROOT + "-2026"),
+    child("Application", "Scholarship application deadline: 15 January 2027. Apply now."),
+    child("Application", "Application deadline: 15 August 2027. Apply now."),
+    child("Application", f"{CUTOFF} Apply now. Applications are now closed."),
+    child("Application", f"{CUTOFF} Apply now. Course dates: 5-12 July 2027."),
+    child("Application", f"{CUTOFF} Apply now. Registration fee: EUR 700."),
+    replace(child("Application", f"{CUTOFF} Apply now."), stale_if_error=True),
+])
+def test_partial_calendar_never_escapes_a_failed_application_join(monkeypatch, call):
+    home = landing(CTA, ("Dates", "Application", "Fees"))
+    calendar = child("Dates", TEACHING)
+    calls = serve(monkeypatch, calendar, call)
+    _, done = run([home])
+    assert not done.candidates and not done.evidence
+    assert calls == [calendar.url, call.url]
+
+
+def test_staged_schedule_never_takes_another_programmes_first_slot(monkeypatch):
+    home = landing(CTA, ("Dates", "Application"))
+    calendar = child("Dates", TEACHING)
+    other = landing(CTA, ("Dates",), root="https://second.example.edu/river-summer-school-2027")
+    other_calendar = child("Dates", SCHEDULE, href=other.url, url=other.url + "/dates")
+    calls = serve(monkeypatch, calendar, other_calendar)
+    _, done = run([home, other], limit=2)
+    assert calls == [calendar.url, other_calendar.url]
+    assert [c.source_url for c in done.candidates] == [other.url]
+
+
 @pytest.mark.parametrize("phrase", ["Applications open on", "Registration opens on"])
 def test_opening_day_is_inclusive(phrase):
     from research_school_radar.extract import extract_candidate

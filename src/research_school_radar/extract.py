@@ -214,7 +214,7 @@ IN_PERSON_PATTERNS = [
     r"on[- ]?site",
     r"residential",
     r"field school",
-    r"venue",
+    r"\bvenue\b(?!\s+(?:financial (?:support|aid)|scholarships|registration fees?)\b)",
     r"hosted in",
     r"will be hosted at",
     rf"will {HELD_IN}",

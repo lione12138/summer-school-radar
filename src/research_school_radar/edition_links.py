@@ -158,8 +158,10 @@ def child_targets(parent: Page) -> dict[str, str]:
 
 def confirmed_child(parent: Page, child: Page, role: str) -> bool:
     name = _words(parent.title)
+    matches_role = (_peer(child).rstrip("/") == parent.url.rstrip("/") if role == "application"
+                    else _role(child.title, name) == role)
     if (child.source.layer != "discovery" or child.stale_if_error or not _usable(child.url)
-            or not child.text or _role(child.title, name) != role
+            or not child.text or not matches_role
             or not _unambiguous(child, confirmed_heading=child.title)):
         return False
     links = list(_links(child))

@@ -1341,12 +1341,44 @@ can rank text but cannot establish document identity. Hard filters and
 evidence-backed audit still govern publication. Bilingual edition pages
 and archives link each supported field to its own evidence.
 
+A provisional overview can link directly to both a teaching calendar and an
+application page. Retain the calendar privately until the reciprocal call
+confirms an open general deadline and application route. Each document costs
+one turn. Fee and funding pages can use the remaining turns.
+
+Single-programme domain roots without an edition slug have a separate identity
+check. Both pages must repeat a distinctive title, organizer and exact teaching
+interval in the header and point to the same application form. The form itself
+is never fetched. Reciprocal navigation is required. A later registration date
+is distinct from the general cutoff only when the call limits registration to
+accepted applicants and confirms that date. A named student exemption and
+optional lodging package retain separate conditions. The ordinary external
+price without lodging sets the fee used for classification.
+
+For a dated programme path, a unique, clearly labelled, same-host PDF may
+supply missing fields after dedicated HTML pages. The scanner follows no
+redirects and accepts at most four text pages, 4 MiB transferred and 8 MiB
+decoded. The first page must identify the edition. Each literal field points
+to its physical `#page=N`. Contradictory prices or schedules on validated
+documents block the record. The application route remains HTML.
+
+Multi-school discovery listings supply up to two direct same-host links.
+The catalogue itself supplies no candidate text. Each target must confirm its
+own name, edition, teaching interval and deadline before normal extraction.
+These links share the existing eight attempts with other lead recovery and
+the four-attempt supplement allowance.
+
 Private reports record URLs, roles, fields and outcomes in `edition_links`.
 When a request fails, `attempt_errors` keeps its exception type or HTTP
 status even if a retry succeeds. Exception messages stay out of this report.
 The manifest counts network attempts in `edition_link_attempts`, distinct
-completed search records in `editions_completed` and fields filled by the
-five additional child roles in `supplement_fields_added`.
+completed search records in `editions_completed` and fields filled from
+linked documents in `supplement_fields_added`.
+The private `provider_contribution` summary counts eligible discovery editions
+by provider after audit and publication checks. It compares them with the
+prior eligible snapshot, separates shared and exclusive additions and omits
+independent rechecks. A missing baseline leaves additions unknown. The audit
+report adds `provider_rotation` after four consecutive linked captures.
 If a verified pair lacks subject tags, the site can derive browsing labels
 from the approved overview summary and configured vocabulary. The original
 audited fields, scanner records and RSS source remain unchanged.

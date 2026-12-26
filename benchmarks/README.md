@@ -161,6 +161,16 @@ the last scan, keeping deadlines on that day. A missing stage in any report
 leaves the combined stage unmeasured. Use the per-scan counts to distinguish
 repeat hits from new editions. The benchmark never issues searches.
 
+`--capture` and `--rotation` also report `provider_contribution` from compatible
+private captures. This covers all eligible search editions, independently of
+the gold sample. Count each edition once, including when the URL moved or a
+deadline changed. Independent rechecks do not earn search credit. A shared
+edition counts for both providers and once in the combined total. Use
+`exclusive_new` for the marginal count. A missing prior snapshot leaves
+new counts unknown. Compare only observed providers over comparable rounds.
+These counts measure additions relative to earlier eligible snapshots, not
+global recall or a live check of the deployed website.
+
 When one official URL lists several independently selectable tracks, the
 private outcome keeps a single fetched page with nested track decisions.
 Only a unique match on start, end and deadline can contribute extraction,

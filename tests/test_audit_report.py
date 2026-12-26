@@ -15,6 +15,7 @@ def test_provider_and_live_edition_scores_come_from_matching_capture_only(tmp_pa
     })
     capture = {"generated": "2026-12-23", "query_round": 7,
                "provider_metrics": {"brave": {"queries": 24, "results": 1, "accepted": 0}},
+               "provider_contribution": {"observed": ["brave"], "prior": None, "editions": {"private-id": ["brave"]}},
                "family_metrics": {"east_asia": {"queries": 2, "results": 7, "accepted": 3, "published": 0}},
                "results": [{"url": "https://training.vbc.ac.at/summer-school/"}],
                "accepted_urls": [], "outcomes": []}
@@ -28,17 +29,45 @@ def test_provider_and_live_edition_scores_come_from_matching_capture_only(tmp_pa
     assert "1/12" in render_markdown(report)
     assert "| east_asia | 2 | — | 7 | 3 | — | — | — | — | 0 |" in render_markdown(report)
     assert "| brave | 24 | — | 1 | 0 |" in render_markdown(report)
+    assert "| brave | 1 | — | — |" in render_markdown(report)
+    assert "private-id" not in json.dumps(report)
     _write_json(path, {**capture, "query_round": 6})
     mismatched = build_audit_report(site)
     assert not mismatched.get("discovery_sample")
     assert "family_metrics" not in mismatched
     assert "provider_metrics" not in mismatched
+    assert "provider_contribution" not in mismatched
     assert mismatched["discovery_sample_status"] == "capture_mismatch"
 
 
 def _write_json(path, payload) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(payload), encoding="utf-8")
+
+
+def test_rolling_provider_measurement_requires_four_consecutive_capture_rounds(tmp_path):
+    site = tmp_path / "site"
+    _write_json(site / "scan-manifest.json", {
+        "generated": "2026-12-27",
+        "ai": {"broad_discovery_enabled": True, "broad_discovery_provider": "serper+brave",
+               "broad_discovery": {"results": 1, "query_round": 4}},
+    })
+    for number, day in enumerate(range(24, 28), 1):
+        provider = "brave" if number % 2 else "serper"
+        _write_json(tmp_path / f"reports/2026-12-{day}.discovery.json", {
+            "generated": f"2026-12-{day}", "query_round": number,
+            "results": [{"url": "https://uni.edu/a"}], "outcomes": [], "family_metrics": {},
+            "provider_contribution": {
+                "prior_date": f"2026-12-{day - 1}", "prior": [] if number == 1 else ["repeat"],
+                "observed": [provider], "editions": {"repeat": [provider]},
+            },
+        })
+    report = build_audit_report(site)
+    assert report["provider_contribution"]["known"] == 1
+    assert report["provider_rotation"]["new"] == report["provider_rotation"]["shared_new"] == 1
+    assert "over four scans" in render_markdown(report)
+    _write_json(tmp_path / "reports/2026-12-26.discovery.json", {"generated": "2026-12-26", "query_round": 4})
+    assert "provider_rotation" not in build_audit_report(site)
 
 
 def test_report_distinguishes_rolling_recall_from_no_search_or_expired_sample(tmp_path):

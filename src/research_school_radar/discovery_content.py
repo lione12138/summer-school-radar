@@ -6,6 +6,7 @@ import re
 
 from bs4 import BeautifulSoup
 
+from .discovery_catalogue import catalogue_links
 from .eligibility import programme_audience
 from .models import Page
 from .programme_scope import PROGRAMME_RE
@@ -20,9 +21,10 @@ _BOILERPLATE = """
     .dpir-region__secondary, .dpir-news-share, .person-carousel, #marginal-section
 """
 _ORGANIZER = re.compile(
-    r"(?i:\b(?:organi[sz]ed by|hosted by|organi[sz]ers?\s*:)\s+(?:the )?)"
-    r"(?P<name>[A-ZÀ-ÖØ-Þ][\w&'’-]*(?: (?:[A-ZÀ-ÖØ-Þ][\w&'’-]*|of|for|the|and|&|in)){0,13})"
-    r"(?=[.,;:(]|\s+(?:will|with|within|on|from|at|in|to)\b|$)"
+    r"(?i:\b(?:organi[sz]ed by|hosted by|organi[sz]ers?\s*:|is an? (?:annual )?initiative of)\s+(?:the )?)"
+    r"(?P<name>[A-ZÀ-ÖØ-Þ][\w&'’-]*(?: (?:[A-ZÀ-ÖØ-Þ][\w&'’-]*|of|for|the|and|&|in)){0,13}"
+    r"(?: at [A-ZÀ-ÖØ-Þ][\w'’-]*(?= \([A-Z]{2,}\)))?)"
+    r"(?=[.,;:]|\s*\(|\s+(?:will|with|within|on|from|at|in|to)\b|$)"
 )
 _ATTENDANCE_OPTIONS = re.compile(
     r"(?i:\b(?:in[- ]person|on[- ]?site))"
@@ -39,6 +41,8 @@ def _organizer(text: str) -> str:
     """A publisher, venue, or search headline is not an organizer claim."""
     for match in _ORGANIZER.finditer(text):
         name = match.group("name").rstrip(".")
+        if re.match(r"(?:venue|location|financial support|registration fees?)\b", name, re.I):
+            continue
         if re.search(r"\b(?:University|Institute|School|Department|Centre|Center|Academy|Association|College)\b", name):
             return name
     return ""
@@ -83,6 +87,11 @@ def prepare_discovery_page(page: Page) -> Page:
     # treating an arbitrary first card on a multi-article listing as the call.
     article = heading.find_parent("article") if heading else None
     root = article or main.select_one("#content-section, [itemprop=articleBody]") or main
+    links = catalogue_links(page, root, heading_text or title)
+    if links is not None:
+        # Mixed cards cannot provide facts to extraction, audit or translation.
+        return replace(page, source=replace(page.source, name="", region=""),
+                       title="", text="", html="", catalogue_links=links)
     isolated = _isolated_call(root)
     if isolated:
         # Limit structured dates, application URLs and later audit evidence too.

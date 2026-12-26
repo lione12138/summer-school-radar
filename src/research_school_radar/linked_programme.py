@@ -1,9 +1,8 @@
 """Complete a search result from reciprocal, edition-specific official documents.
 
-The public site is not a source registry. A dated programme path, visible
-name, reciprocal links and two independently extracted documents are all
-required. Similar text, a shared hostname or a search title cannot authorize
-a join. Never feed a supplemental page back into link discovery.
+Confirm the edition from a dated programme path or matching dated headers.
+Similar text, a shared hostname or a search title cannot authorize a join.
+Never feed a supplemental page back into link discovery.
 """
 from __future__ import annotations
 
@@ -18,13 +17,15 @@ from bs4 import BeautifulSoup
 from .application_tracks import has_track_sections
 from .date_extraction import _date_ranges
 from .discovery_input import fetch_discovery_page
+from .discovery_pdf import fetch_pdf_notice, pdf_target, supplement_pdf
 from .edition_links import (
     _YEAR, _edition, _peer, _teaching_dates_agree, _unambiguous, _words,
     child_targets, confirmed_child,
 )
 from .evidence import evidence_url, record_origin
 from .extract import extract_candidate
-from .linked_fields import APPLICATION_ROUTE, missing_roles, supplement
+from .linked_fields import APPLICATION_ROUTE, missing_roles, supplement, supplement_call, teaching_only
+from .linked_heading import heading_targets, supplement_heading
 from .linked_tracks import split_tracks, track_target
 from .models import Candidate, Page, Source
 from .run_date import current_date
@@ -186,25 +187,44 @@ class _Documents:
             return None, trace
         return peer, trace
 
+    def obtain_pdf(self, parent: Page, url: str) -> tuple[list[Page], dict]:
+        trace = {"url": parent.url, "evidence_url": url, "reused": False, "role": "pdf"}
+        self.result.outcomes.append(trace)
+        if url in self.seen or len(self.result.attempt_log) >= self.limit:
+            trace["outcome"] = "already_attempted" if url in self.seen else "budget"
+            return [], trace
+        self.seen.add(url)
+        self.result.attempt_log.append(url)
+        try:
+            return fetch_pdf_notice(parent, url), trace
+        except Exception as exc:
+            trace.update(outcome="fetch_failed", attempt_errors=[type(exc).__name__])
+            return [], trace
 
-def _eligible(row: Candidate, parent: Page) -> bool:
+
+def _eligible(row: Candidate) -> bool:
     return (row.source_layer == "discovery" and not row.source_conflicts and not row.sessions
             and not row.flexible_research_dates and not row.is_online_only
             and row.deadline_status not in {"closed", "not_open"}
             and (not row.deadline or row.deadline >= current_date())
-            and (not row.start_date or row.start_date > current_date())
-            and _words(row.title) == _words(parent.title))
+            and (not row.start_date or row.start_date > current_date()))
 
 
 def _plan(row: Candidate, targets: dict[str, str]):
     missing = missing_roles(row)
     needs_faq = bool(targets.get("faq") and missing.difference(targets))
+    needs_pdf = bool(targets.get("pdf") and missing.difference(targets))
     if "dates" in missing:
         if targets.get("dates"):
             yield "dates"
+            if targets.get("application"):
+                yield "application"
         elif "dates" not in targets and needs_faq:
             yield "faq"
             needs_faq = False
+        elif "dates" not in targets and needs_pdf:
+            yield "pdf"
+            needs_pdf = False
         else:
             return
     for role in ("fees", "funding", "eligibility"):
@@ -212,6 +232,8 @@ def _plan(row: Candidate, targets: dict[str, str]):
             yield role
     if needs_faq:
         yield "faq"
+    if needs_pdf:
+        yield "pdf"
 
 
 def _supplements(docs: _Documents, profile: dict) -> None:
@@ -219,23 +241,35 @@ def _supplements(docs: _Documents, profile: dict) -> None:
     original_count = len(result.candidates)
     sources = {row.source_url.rstrip("/") for row in result.candidates}
     plans = []
+    shared_headers = set()
     # Only original search results may initiate another request. A fetched
     # overview may supply facts to an application, never lead to a second hop.
     for key, page in docs.available.items():
         if (key in sources or page.url in result.scoped_urls
                 or page.source.layer != "discovery" or not _edition(page.title, page.url)
                 or not APPLICATION_ROUTE.search(page.text)
-                or not child_targets(page).get("dates")):
+                or not (child_targets(page).get("dates") or pdf_target(page))):
             continue
         provisional = extract_candidate(page, profile, allow_undated_discovery=True)
         if provisional and not (provisional.start_date or provisional.deadline):
             result.candidates.append(provisional)
     for index, row in enumerate(result.candidates):
         parent = docs.available.get(evidence_url(row, "title").rstrip("/"))
-        if not parent or not _eligible(row, parent) or not (targets := child_targets(parent)):
+        if not parent or not _eligible(row):
             continue
+        targets = heading_targets(parent, row)
+        if targets:
+            shared_headers.add(index)
+        elif _words(row.title) == _words(parent.title):
+            targets = child_targets(parent)
+            if index >= original_count and targets.get("dates") and (call := _peer(parent)):
+                targets["application"] = call
+            if notice := pdf_target(parent):
+                targets["pdf"] = notice
         plans.append([(index, parent, targets, role) for role in _plan(row, targets)])
     used = set()
+    notices = {}
+    schedules = {}
     # Each eligible programme gets a first turn before any gets a second turn.
     for batch in zip_longest(*plans):
         for task in batch:
@@ -244,24 +278,56 @@ def _supplements(docs: _Documents, profile: dict) -> None:
             index, parent, targets, role = task
             row = result.candidates[index]
             missing = missing_roles(row)
-            allowed = missing.difference(targets) if role == "faq" else missing & {role}
+            allowed = missing.difference(targets) if role in {"faq", "pdf"} else missing & {role}
+            if role == "application":
+                if index not in schedules:
+                    continue
+                allowed = {"dates"}
             if not allowed or row.source_conflicts or "dates" in missing and "dates" not in allowed:
                 continue
-            child, trace = docs.obtain(row.source_url, targets[role], role)
-            if not child or not confirmed_child(parent, child, role):
-                continue
-            year = int(_YEAR.search(_words(parent.title))[0])
-            updated, fields = supplement(row, parent, child, role, allowed, profile, year)
+            if role == "pdf":
+                documents, trace = docs.obtain_pdf(parent, targets[role])
+                if not documents:
+                    continue
+                updated, fields = supplement_pdf(row, parent, documents, allowed, profile)
+                if fields:
+                    notices[index] = documents
+            else:
+                child, trace = docs.obtain(row.source_url, targets[role], role)
+                if not child:
+                    continue
+                documents = [child]
+                if index in shared_headers:
+                    updated, fields = supplement_heading(row, parent, child, role, profile)
+                elif confirmed_child(parent, child, role):
+                    year = int(_YEAR.search(_words(parent.title))[0])
+                    if role == "dates" and "application" in targets and teaching_only(row, child, year):
+                        schedules[index] = child, trace
+                        trace["outcome"] = "missing_application"
+                        continue
+                    if role == "application":
+                        calendar, schedule_trace = schedules[index]
+                        documents.append(calendar)
+                        updated, fields = supplement_call(row, parent, calendar, child, profile, year)
+                    else:
+                        updated, fields = supplement(row, parent, child, role, allowed, profile, year)
+                else:
+                    continue
+                if fields and index in notices:
+                    updated, _ = supplement_pdf(updated, parent, notices[index], set(), profile)
             if updated.source_conflicts:
                 result.candidates[index] = updated
                 trace["outcome"] = "conflict"
             elif not fields:
                 trace["outcome"] = "no_supported_fields"
-            elif all(_teaching_dates_agree(p, updated.start_date, updated.end_date) for p in (parent, child)):
+            elif all(_teaching_dates_agree(p, updated.start_date, updated.end_date) for p in (parent, *documents)):
                 result.candidates[index] = updated
                 trace.update(outcome="completed", fields=fields)
-                used.add(child.url.rstrip("/"))
-                result.evidence.append(child)
+                if role == "application":
+                    schedule_trace.update(outcome="completed", fields=["duration"])
+                used.update(p.url.rstrip("/") for p in documents)
+                result.scoped_urls.update(p.url for p in documents)
+                result.evidence.extend(documents)
     result.candidates = [
         row for i, row in enumerate(result.candidates)
         if row.source_url.rstrip("/") not in used

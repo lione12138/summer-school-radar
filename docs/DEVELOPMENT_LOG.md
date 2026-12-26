@@ -1091,3 +1091,31 @@ section and overlap by full containment with that link. Replaying the same
 two DeepSeek responses against identical record and evidence packets passed
 the local publication gates. These are development replays of one school.
 The scan snapshots and public records were left unchanged.
+
+## 2026-12-26 — Cross-page evidence and search contribution
+
+Replayed the 31 fetched pages from the December 25 development trial with
+two direct official documents. The Vienna BioCenter guide still yielded two
+independent tracks. The Paris-Saclay economics school already had a candidate,
+so completing its terms left the total at 23. Its reusable home URL lacks
+a year. A matching dated header, reciprocal navigation and the same form on
+both pages established identity. The application cutoff was January 15.
+March 1 was a registration deadline for accepted applicants. The venue label
+previously ran into a financial support heading. Only the address and campus
+statement on the application page now substantiate this venue.
+
+The table distinguished a restricted student exemption, a €900 external fee
+and a €2,000 package with housing. An isolated DeepSeek record audit passed
+with the required excerpts. The ordinary external price gave a self-funded
+classification. This replay changed no publication snapshot.
+
+Separate cached ELLIS, Leiden, LOT and SZN listings yielded two, two, one and
+zero eligible links respectively. These are leads awaiting independent detail
+checks. No matching catalogue or labelled notice was found in the 31 pages.
+PDF pagination, conflicting prices and separate calendar/application pages
+were tested with fixtures. No new permanent sources or request slots were added.
+
+Replaying the December 25 private scan yielded zero eligible search additions
+across 57 Serper outcomes. One of two independent rechecks passed. Keeping it
+separate avoids over-crediting search. The earlier captures lack the new
+edition attribution fields. Provider comparisons need more observed rounds.

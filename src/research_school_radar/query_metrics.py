@@ -1,8 +1,14 @@
 """Attribute distinct discovery pages to query families in private captures."""
 from collections import defaultdict
+from datetime import date
 
+from .candidate_io import candidate_from_mapping
 from .discovery_filter import discovery_rejection_reason, discovery_url_key
+from .programme_catalog import programme_identity
+from .publication import is_display_candidate
+from .run_date import evaluation_date
 from .search import SearchResult
+from .utils import content_hash
 
 
 def capture_results(results: list[SearchResult], retained: list[SearchResult], routes: dict[str, str],
@@ -110,3 +116,114 @@ def query_metrics(capture: dict, families: dict[str, str]) -> dict:
     columns = ("queries", "empty_queries", "results", "accepted", "selected", *fields, "published")
     return {label: {k: len(row[k]) if k in observed else None for k in columns}
             for label, row in counts.items()}
+
+
+def _edition(row) -> str:
+    # A changed deadline or a moved call should not earn another discovery.
+    # A structured track ID still wins over a shared programme and calendar.
+    programme = programme_identity(row) if row.organizer or row.programme_key else _key(row.source_url)
+    return content_hash(row.identity_key.strip() or f"{programme}|{row.start_date}|{row.end_date}")[:24]
+
+
+def _prior_eligible(snapshot: dict, day: date) -> list[str] | None:
+    """Compare against the prior eligible display pool, never the scanner pool."""
+    from .record_audit import reviewed_facts
+    from .snapshot_validation import SnapshotValidationError, validate_audit_scope
+
+    try:
+        previous = date.fromisoformat(snapshot["generated"])
+        if previous >= day or not isinstance(snapshot["opportunities"], list):
+            return None
+        proof = snapshot.get("publication_audit")
+        if "publication_audit" in snapshot:
+            validate_audit_scope(proof)
+            approved = set(proof.get("approved", [])) | set(proof.get("legacy_public", []))
+        with evaluation_date(previous):
+            rows = (candidate_from_mapping(r) for r in snapshot["opportunities"])
+            return sorted({_edition(r) for r in rows if is_display_candidate(r)
+                           and (proof is None or reviewed_facts(r) in approved)})
+    except (KeyError, TypeError, ValueError, AttributeError, OverflowError, SnapshotValidationError):
+        return None
+
+
+def provider_contribution(capture: dict, eligible: list, previous: dict) -> dict | None:
+    """Record a private, replayable set of reached editions after publication gates.
+
+    Query metrics assign one URL owner. For marginal coverage, keep *every*
+    provider with a passing hit on the fetched path, including tracking aliases.
+    """
+    hits, outcomes = capture.get("results"), capture.get("outcomes")
+    if (not hits or not isinstance(outcomes, list) or any(not o.get("outcome") for o in outcomes)
+            or set(capture.get("accepted_urls", [])) - {o.get("url") for o in outcomes}):
+        return None
+    providers = defaultdict(set)
+    observed = set()
+    for hit in hits:
+        owner = hit.get("provider") or capture.get("query_providers", {}).get(hit.get("query"))
+        if owner not in {"serper", "brave"}:
+            return None
+        observed.add(owner)
+        if not hit.get("rejection"):
+            providers[_key(hit["url"])].add(owner)
+    reached = defaultdict(set)
+    for row in sorted(outcomes, key=lambda r: bool(r.get("linked_from"))):
+        if not row.get("fetched"):
+            continue
+        url = _key(row["url"])
+        final = _key(row.get("resolved_url") or url)
+        path = reached[_key(row["linked_from"])] if row.get("linked_from") else providers[url]
+        reached[url].update(path)
+        reached[final].update(path)
+    published = {_key(o.get("resolved_url") or o["url"]) for o in outcomes if o["outcome"] == "published"}
+    day = date.fromisoformat(capture["generated"])
+    editions = defaultdict(set)
+    matched = set()
+    with evaluation_date(day):
+        for record in eligible:
+            url = _key(record.source_url)
+            if url in published and record.source_layer == "discovery" and is_display_candidate(record):
+                matched.add(url)
+                editions[_edition(record)].update(reached[url])
+    if published != matched or not all(editions.values()):
+        return None
+    prior = _prior_eligible(previous, day)
+    return {"observed": sorted(observed), "prior": prior,
+            "prior_date": previous["generated"] if prior is not None else None,
+            "editions": {key: sorted(owners) for key, owners in editions.items()}}
+
+
+def contribution_summary(captures: list[dict]) -> dict | None:
+    """Combine consecutive captures in chronological order without summing repeats."""
+    if not captures:
+        return None
+    reached, observed, prior, new = defaultdict(set), set(), set(), set()
+    baseline = True
+    for index, capture in enumerate(captures):
+        part = capture.get("provider_contribution")
+        if (not isinstance(part, dict) or not isinstance(part.get("editions"), dict)
+                or not isinstance(part.get("observed"), list) or not part["observed"]
+                or any(p not in ("brave", "serper") for p in part["observed"])):
+            return None
+        observed.update(part["observed"])
+        baseline = baseline and isinstance(part.get("prior"), list) and all(
+            isinstance(key, str) for key in part["prior"]
+        ) and (index == 0 or part.get("prior_date") == captures[index - 1]["generated"])
+        if baseline:
+            prior.update(part["prior"])
+        for key, names in part["editions"].items():
+            if not isinstance(names, list) or not names or any(n not in part["observed"] for n in names):
+                return None
+            if key not in reached and key not in prior:
+                new.add(key)
+            reached[key].update(names)
+
+    def count(keys):
+        return len(keys) if baseline else None
+
+    sole = {key for key, names in reached.items() if len(names) == 1}
+    totals = {}
+    for name in sorted(observed):
+        keys = {key for key, names in reached.items() if name in names}
+        totals[name] = {"eligible": len(keys), "new": count(keys & new), "exclusive_new": count(keys & new & sole)}
+    return {"eligible": len(reached), "known": count(reached.keys() - new), "new": count(new),
+            "shared_new": count(new - sole), "providers": totals}

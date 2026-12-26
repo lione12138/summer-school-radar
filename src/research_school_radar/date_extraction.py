@@ -313,7 +313,7 @@ _SINGLE_DATE = (
 _NO_YEAR_DATE = rf"\b(?:{_MONTH_NAME}\s+{_DAY_NUM}|{_DAY_NUM}\s+{_MONTH_NAME})\b"
 
 _DATED_OPENING = re.compile(
-    rf"\b(?:applications?|registration)\s+(?:will open|open(?:s)?|can be made beginning)\s+(?:on\s+)?{_OPTIONAL_WEEKDAY}"
+    rf"\b(?:applications?|registration)\s+(?:will open|open(?:s)?|can be made beginning):?\s+(?:on\s+)?{_OPTIONAL_WEEKDAY}"
     rf"({_MONTH_NAME}\s+{_DAY_NUM},?\s+20\d{{2}}|{_DAY_NUM}\s+{_MONTH_NAME}\s+20\d{{2}}|20\d{{2}}-\d{{2}}-\d{{2}})\b",
     re.I,
 )

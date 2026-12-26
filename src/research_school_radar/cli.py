@@ -45,7 +45,7 @@ from .perimeter_recovery import recover_perimeter
 from .programme_evidence import extract_with_programme_evidence
 from .publication import approved_scanner_records, is_display_candidate
 from .publication_batch import finalize_publication, needs_audit, refresh_scope
-from .query_metrics import capture_results, query_metrics
+from .query_metrics import capture_results, provider_contribution, query_metrics
 from .rank import rank_candidates
 from .report import update_readme, write_report
 from .review import apply_overrides, load_overrides, write_review_queue, with_current_normalization_review
@@ -497,6 +497,9 @@ def run_scan(
                 discovery_candidates, discovery_ranked, record_audit_items, approved_display, enriched=enriched,
             )
             discovery_stats["rechecks_published"] = search_metrics(discovery_report["rechecks"])["search_published"]
+            discovery_report["provider_contribution"] = provider_contribution(
+                discovery_report, approved_display, previous_snapshot,
+            )
             for key, (_, reference) in REFERENCE_SETS.items():
                 discovery_report[key] = score_capture(
                     discovery_report, scan_date=search_date.isoformat(), discovery=discovery_stats, reference=reference,

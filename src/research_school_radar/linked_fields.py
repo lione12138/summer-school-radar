@@ -8,7 +8,7 @@ from bs4 import BeautifulSoup, Tag
 
 from .date_extraction import _all_deadlines, _date_ranges, _jsonld_events, application_opening
 from .evidence import record_origin
-from .extract import _deadline_status_from_text, _target_level
+from .extract import _applications_closed, _deadline_status_from_text, _target_level
 from .eligibility import programme_audience
 from .linked_costs import cost_fields
 from .models import Candidate, Page
@@ -150,8 +150,42 @@ def _conflict(row: Candidate, page: Page, text: str) -> Candidate:
     return result
 
 
+def closed_call(text: str) -> bool:
+    """A persistent 'Apply now' button must not outweigh a direct closure notice."""
+    return _applications_closed(text) or bool(re.search(
+        r"\bapplications? (?:are |is |have )?(?:now )?closed\b", text, re.I,
+    ))
+
+
+def teaching_only(row: Candidate, page: Page, year: int) -> dict:
+    """A provisional schedule can only be used with a separately verified application."""
+    if row.start_date or row.deadline or _all_deadlines(page.text) or closed_call(page.text):
+        return {}
+    return _dates(page.text, row, year, faq=False)
+
+
+def supplement_call(row: Candidate, parent: Page, calendar: Page, call: Page,
+                    profile: dict, year: int) -> tuple[Candidate, list[str]]:
+    """Stage the teaching interval privately until the separate application passes every check."""
+    dates = teaching_only(row, calendar, year)
+    if (not dates or not APPLICATION_ROUTE.search(call.text) or closed_call(call.text) or closed_call(parent.text)
+            or _date_ranges(call.text) or len(_all_deadlines(call.text)) != 1
+            or re.search(r"\b(?:fees?|tuition|funding|scholarships?|grants?|online.only|virtual|hybrid)\b",
+                         f"{calendar.text} {call.text}", re.I)):
+        return row, []
+    staged, fields = apply_supplement(row, calendar, dates)
+    if fields != ["duration"]:
+        return row, []
+    result, added = supplement(staged, parent, call, "dates", {"dates"}, profile, year, schedule=calendar)
+    if added != ["deadline"]:
+        return row, []
+    result.application_link = call.url
+    record_origin(result, "application_link", call.url)
+    return result, ["deadline", "application_link"]
+
+
 def supplement(row: Candidate, parent: Page, page: Page, role: str, allowed: set[str],
-               profile: dict, year: int) -> tuple[Candidate, list[str]]:
+               profile: dict, year: int, *, schedule: Page | None = None) -> tuple[Candidate, list[str]]:
     """Return an independent candidate. Any directly contradictory schedule blocks publication."""
     content = page.text
     # A title such as "River Summer School 2027 – Fees" is identity, not part
@@ -189,7 +223,9 @@ def supplement(row: Candidate, parent: Page, page: Page, role: str, allowed: set
         parent.text, re.I,
     ) and values["fee_eur"] != 0:
         return _conflict(row, page, values["fee_evidence"]), []
-    for doc in (parent, page):
+    for doc in (parent, page, schedule):
+        if doc is None:
+            continue
         for first, last, quote in _date_ranges(doc.text):
             if (first, last) != (start, end):
                 return _conflict(row, doc, quote), []
@@ -205,6 +241,13 @@ def supplement(row: Candidate, parent: Page, page: Page, role: str, allowed: set
         if (opening and opening[0] > current_date()
                 or _deadline_status_from_text(doc.text, deadline) != "open"):
             return row, []
+    return apply_supplement(row, page, values)
+
+
+def apply_supplement(row: Candidate, page: Page, values: dict) -> tuple[Candidate, list[str]]:
+    """Attach validated claims and their verbatim excerpts to a private copy."""
+    if not values:
+        return row, []
     fields = [key for key in ("duration", "deadline", "fee", "funding") if key + "_evidence" in values]
     if "eligibility" in values:
         fields.append("eligibility")

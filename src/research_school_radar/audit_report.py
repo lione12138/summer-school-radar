@@ -10,6 +10,7 @@ from typing import Any, Mapping
 from .run_date import current_date
 from .atomic_io import write_text_atomic
 from .discovery_benchmark import REFERENCE_SETS, public_sample, score_capture
+from .query_metrics import contribution_summary
 from .utils import ROOT
 
 
@@ -196,6 +197,10 @@ def build_audit_report(site_dir: Path, *, previous_json: Path | None = None) -> 
             report["family_metrics"] = capture["family_metrics"]
             if isinstance(capture.get("provider_metrics"), dict):
                 report["provider_metrics"] = capture["provider_metrics"]
+            if contribution := contribution_summary([capture]):
+                report["provider_contribution"] = contribution
+                if rotation := _provider_rotation(capture_path.parent, capture):
+                    report["provider_rotation"] = rotation
         for key, (_, reference) in REFERENCE_SETS.items():
             sample = score_capture(capture, scan_date=scan_date, discovery=discovery, reference=reference)
             report[key + "_status"] = sample["status"]
@@ -204,6 +209,25 @@ def build_audit_report(site_dir: Path, *, previous_json: Path | None = None) -> 
             elif "sample_size" in sample:
                 report[key + "_window"] = public_sample(sample)
     return report
+
+
+def _provider_rotation(folder: Path, current: dict) -> dict | None:
+    """Follow exactly three prior snapshot dates. Skip broken or repeated rounds."""
+    captures = [current]
+    for _ in range(3):
+        newest = captures[0]
+        prior = _mapping(newest.get("provider_contribution")).get("prior_date")
+        try:
+            day = date.fromisoformat(prior).isoformat()
+        except (ValueError, TypeError):
+            return None
+        previous = _read_object(folder / f"{day}.discovery.json", [], required=False)
+        if (previous.get("generated") != day or day >= newest["generated"]
+                or not isinstance(newest.get("query_round"), int)
+                or previous.get("query_round") != newest["query_round"] - 1):
+            return None
+        captures.insert(0, previous)
+    return contribution_summary(captures)
 
 
 def write_audit_report(report: Mapping[str, Any], output_dir: Path) -> tuple[Path, Path]:
@@ -281,6 +305,25 @@ def render_markdown(report: Mapping[str, Any]) -> str:
             if isinstance(metrics, dict):
                 cells = [str(metrics[k]) if metrics.get(k) is not None else "—" for k in columns]
                 lines.append(f"| {family} | " + " | ".join(cells) + " |")
+    def value(item, key):
+        return str(item[key]) if item.get(key) is not None else "—"
+
+    for key, span in (("provider_contribution", "this scan"), ("provider_rotation", "over four scans")):
+        if not (contribution := report.get(key)):
+            continue
+        lines.extend([
+            "", f"## Eligible search editions {span}", "",
+            "New means absent from the prior eligible snapshots before the first qualifying search hit in this window. "
+            "Rechecks are excluded. "
+            "Only observed providers are shown. Shared hits appear under each provider and once in the total. "
+            "Different queries and budgets limit comparisons.",
+            "",
+            f"Eligible {contribution['eligible']} · Previously eligible {value(contribution, 'known')} "
+            f"· New {value(contribution, 'new')} · New via multiple providers {value(contribution, 'shared_new')}",
+            "", "| Provider | Eligible | New | New via this provider alone |", "|---|---:|---:|---:|",
+        ])
+        for name, item in contribution["providers"].items():
+            lines.append(f"| {name} | {item['eligible']} | {value(item, 'new')} | {value(item, 'exclusive_new')} |")
     for key, (label, _) in REFERENCE_SETS.items():
         sample = report.get(key)
         if sample:

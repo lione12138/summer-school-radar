@@ -9,6 +9,7 @@ import re
 from urllib.parse import urlsplit
 
 from .evidence import document_key
+from .query_metrics import contribution_summary
 from .urls import safe_external_url
 from .utils import ROOT
 
@@ -71,7 +72,10 @@ def evaluate(gold: dict, capture: dict) -> dict:
     missing dates. Keep those stage counts comparable across frozen runs.
     """
     programmes, aliases = _index(gold)
-    return _measure(programmes, aliases, capture, as_of=gold["as_of"], live=False)
+    result = _measure(programmes, aliases, capture, as_of=gold["as_of"], live=False)
+    if contribution := contribution_summary([capture]):
+        result["provider_contribution"] = contribution
+    return result
 
 
 def _dates(record: dict) -> tuple:
@@ -255,6 +259,7 @@ def evaluate_rotation(gold: dict, captures: list[dict]) -> dict:
         "excluded_expired": len(programmes) - len(active), "hits": hits,
         "recall": {s: None if n is None else round(n / len(active), 4) for s, n in hits.items()},
         "per_scan": [score["hits"] for score in scores],
+        "provider_contribution": contribution_summary(reports),
     }
 
 

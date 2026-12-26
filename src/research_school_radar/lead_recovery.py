@@ -7,9 +7,10 @@ from urllib.parse import urldefrag, urljoin, urlsplit
 from bs4 import BeautifulSoup
 
 from .date_extraction import _all_deadlines, _date_ranges, _jsonld_events
+from .discovery_catalogue import confirmed_catalogue_child
 from .discovery_filter import _AGGREGATOR_HOSTS, _BLOCKED_HOSTS, _host_matches, discovery_url_key
 from .discovery_input import fetch_discovery_page
-from .extract import _extract_title
+from .extract import _applications_closed, _applications_not_open, _extract_title
 from .models import Source
 from .parse import has_programme_signal, looks_like_opportunity
 from .urls import safe_external_url
@@ -68,6 +69,10 @@ def _single_call(parent, result):
 
 def recovery_links(page):
     """Only inspect explicit programme/official links on plausible lead pages."""
+    if page.catalogue_links:
+        if page.stale_if_error or page.source.layer != "discovery":
+            return []
+        return [target for target, _, _ in page.catalogue_links]
     host = (urlsplit(page.url).hostname or "").removeprefix("www.")
     if not looks_like_opportunity(page.text):
         return []
@@ -124,10 +129,14 @@ def recover_lead_pages(pages, *, limit=8, attempted_urls=()):
     recovered, errors = [], []
     attempted = len(attempted_urls)
     def links(search):
+        second_choices = []
         for page in pages:
             if (page.source.layer == "discovery") == search:
-                for url in recovery_links(page):
-                    yield page, url
+                urls = recovery_links(page)
+                if urls:
+                    yield page, urls[0]
+                    second_choices.extend((page, url) for url in urls[1:])
+        yield from second_choices
 
     # Share attempts across input streams, even when fixed registries already
     # supplied more than eight partner links. Failed requests consume a slot.
@@ -148,7 +157,14 @@ def recover_lead_pages(pages, *, limit=8, attempted_urls=()):
                 region="global", source_type="search_result", notes=f"Lead: {page.url}",
             )
             try:
-                result = fetch_discovery_page(source)
+                if page.catalogue_links:
+                    result = fetch_discovery_page(source, exact_path=True)
+                    name, year = next((name, year) for target, name, year in page.catalogue_links if target == url)
+                    if (not confirmed_catalogue_child(result, url, name, year)
+                            or _applications_closed(result.text) or _applications_not_open(result.text)):
+                        continue
+                else:
+                    result = fetch_discovery_page(source)
                 if _application_url(page.url, url):
                     result = _single_call(page, result)
                     if result is None:

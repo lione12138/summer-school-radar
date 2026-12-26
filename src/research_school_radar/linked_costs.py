@@ -3,10 +3,14 @@ from __future__ import annotations
 
 import re
 
+from bs4 import BeautifulSoup
+
 from .extract import FUNDING_PATTERNS, PARTICIPANT_PAYMENT_RESPONSIBILITY_PATTERN, _funding_is_offered
-from .fee_extraction import _COUNTRY_PRICE, _fee_to_eur, country_tier_fee, fee_conflicts_with_evidence
+from .fee_extraction import _COUNTRY_PRICE, _fee_currency, _fee_to_eur, country_tier_fee, fee_conflicts_with_evidence
 from .financial_evidence import AWARD_RESTRICTION
 from .financial_normalization import _CONDITIONAL
+from .models import Page
+from .utils import clean_space
 
 
 _LABEL = r"(?:registration|participation|course|tuition|program(?:me)?) fees?"
@@ -35,6 +39,65 @@ _PREFIX = re.compile(
     rf"(?:{_QUESTION} (?:the )?(?:{_LABEL}|fees?)\? )?"
     rf"(?:(?:{_QUESTION}|there (?:is|are)|participants pay) )?(?:(?:the|a|an) )?", re.I,
 )
+
+
+_UNCLEAR_TABLE = re.compile(
+    r"\b(?:provisional|tentative|preliminary|estimated?|indicative|draft|subject to change|early[- ]bird|"
+    r"mandatory|compulsory|surcharges?|deposits?|extra|additional|must pay|to be confirmed|"
+    r"(?:processing|administrative|application|service) (?:fees?|charges?)|"
+    r"per (?:day|night|week|month|session)|plus tax|excluding tax|waivers?|discounts?)\b", re.I,
+)
+
+
+def external_fee_table(page: Page, profile: dict) -> dict:
+    """Only a named student exemption and two explicit external housing options."""
+    if page.stale_if_error or _UNCLEAR_TABLE.search(page.text) or len(_MONEY.findall(page.text)) != 2:
+        return {}
+    soup = BeautifulSoup(page.html, "html.parser")
+    for hidden in soup.select('script, style, template, noscript, [hidden], [aria-hidden="true" i], del, s, strike'):
+        hidden.decompose()
+    for hidden in soup.find_all(style=re.compile(r"display\s*:\s*none|visibility\s*:\s*hidden", re.I)):
+        hidden.decompose()
+    tables = soup.find_all("table")
+    if len(tables) != 1 or tables[0].select_one("[rowspan], [colspan]"):
+        return {}
+    table = tables[0]
+    rows = [[clean_space(cell.get_text(" ")) for cell in tr.find_all(["th", "td"], recursive=False)]
+            for tr in table.find_all("tr")]
+    if (len(rows) != 4 or any(len(row) != 2 for row in rows)
+            or rows[0][0].lower() != "participant" or not re.fullmatch(_LABEL, rows[0][1], re.I)):
+        return {}
+    quote = clean_space(table.get_text(" "))
+    if quote != " ".join(cell for row in rows for cell in row) or page.text.count(quote) != 1:
+        return {}
+    tiers = {}
+    for label, price in rows[1:]:
+        if (re.fullmatch(r"Students of (?:the )?[A-ZÀ-ÖØ-Þ][^\d:;*]{2,85}", label)
+                and re.search(r"\b(?:universit\w*|institute|college|school)\b", label, re.I)
+                and not re.search(r"\b(?:or|except|only|if|unless)\b", label, re.I)
+                and price.lower() == "free"):
+            tiers["student"] = (label, price)
+            continue
+        option = re.fullmatch(
+            r"External participants\s*[-–—:]\s*(with|without) (?:accommodation|housing)\*?", label, re.I,
+        )
+        if not option or not _MONEY.fullmatch(price):
+            return {}
+        tiers[option[1].lower()] = (label.rstrip("*"), price)
+    if len(tiers) != 3:
+        return {}
+    base, package = tiers["without"][1], tiers["with"][1]
+    amount, bundled = _fee_to_eur(base, profile), _fee_to_eur(package, profile)
+    if not amount or not bundled or amount >= bundled or _fee_currency(base) != _fee_currency(package):
+        return {}
+    suffix = page.text.partition(quote)[2]
+    proof = re.match(r".{0,160}?Fee eligibility is subject to proof of status[^.!?]{0,140}[.!]", suffix, re.I)
+    if proof:
+        quote += proof[0]
+    if quote not in clean_space(soup.get_text(" ")):
+        return {}
+    fee = " / ".join(" ".join(tiers[k]) for k in ("without", "with", "student"))
+    return {"fee": fee, "fee_eur": amount, "fee_evidence": quote}
 
 
 def _fees(text: str, profile: dict) -> dict:

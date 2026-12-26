@@ -71,7 +71,7 @@ def fee_options(fee: str) -> tuple[FeeOption, ...]:
             FeeOption(amount, currency, label.casefold())
             for label, token in prices[1]
             if (currency := _fee_currency(token))
-            and (amount := _parse_amount(re.sub(r"^[^\d]+", "", token))) is not None
+            and (amount := _parse_amount(re.sub(r"^[^\d]+|[^\d]+$", "", token))) is not None
         )
     matches = list(_MONEY.finditer(fee))
     options = []

@@ -112,6 +112,10 @@ def required_page_quotes(candidate: Candidate) -> list[tuple[str, str]]:
         dates = {field: evidence_url(candidate, field) for field in ("deadline", "duration")}
     quotes = [(url, getattr(candidate, field + "_evidence")) for field, url in dates.items()]
     quotes.extend((url, candidate.evidence_excerpts[field]) for field, url in supplements.items())
+    if supplements and not is_discovery_track(candidate):
+        for field in ("mode", "location", "application_link"):
+            if field in candidate.evidence_excerpts:
+                quotes.append((candidate.evidence_sources.get(field, ""), candidate.evidence_excerpts[field]))
     if is_discovery_track(candidate):
         quotes.append((candidate.source_url, candidate.summary))
         for field, text in candidate.evidence_excerpts.items():

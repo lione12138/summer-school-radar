@@ -42,6 +42,11 @@ _EDUCATIONAL_PRICES = re.compile(
     rf"\bfull (?:academic )?price\s*:\s*(?P<full>{_PRICE})\s+"
     rf"educational (?:discounted )?price\s*:\s*(?P<education>{_PRICE})", re.I,
 )
+_EXTERNAL_OPTIONS = re.compile(
+    rf"(External participants\s*[-–—:]\s*without (?:accommodation|housing)) ({_COUNTRY_PRICE}) / "
+    rf"(External participants\s*[-–—:]\s*with (?:accommodation|housing)) ({_COUNTRY_PRICE}) / "
+    r"(Students of [^/\d]{3,90}) Free", re.I,
+)
 _OTHER_PAYMENT = re.compile(
     r"\b(?:salar(?:y|ies)|stipends?|wages?|reimbursements?|cancell?ations?|refunds?|"
     r"administrati(?:on|ve) (?:fees?|charges?)|processing fee|penalt(?:y|ies)|"
@@ -73,6 +78,12 @@ def country_tier_fee(text: str) -> dict[str, str]:
 
 def _labelled_prices(text: str) -> tuple[str, list[tuple[str, str]]] | None:
     """Preserve adjacent ticket prices and their audiences in the same record."""
+    # Canonical table output. Keep the ordinary external price first even
+    # when the optional package costs more and a named group is exempt.
+    if match := _EXTERNAL_OPTIONS.fullmatch(text):
+        currency = _fee_currency(match[2])
+        if currency and currency == _fee_currency(match[4]):
+            return text, [(match[1], match[2]), (match[3], match[4]), (match[5], f"{currency} 0")]
     match = _ACADEMIC_PRICES.search(text)
     if match:
         prices = [(match["academic"], match["academic_price"]), ("industry", match["industry_price"])]

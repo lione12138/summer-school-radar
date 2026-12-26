@@ -88,6 +88,9 @@ def _html_label_value(html: str, labels: list[str]) -> str:
         "fee",
         "fees",
         "funding",
+        "financial support",
+        "financial aid",
+        "scholarships",
         # Sibling fields in an info block — never part of the location value.
         "course fee",
         "course fees",
