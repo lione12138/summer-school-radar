@@ -672,7 +672,19 @@ def _title_candidates(page: Page):
         from bs4 import BeautifulSoup
 
         soup = BeautifulSoup(page.html, "html.parser")
+        if page.source.programme_key:
+            # A menu, search dialog or alumni sidebar can have its own H1.
+            # Use only a unique programme heading in the article's main region.
+            main = soup.select("main h1")
+            if len(main) == 1:
+                heading = _heading_title(main[0])
+                if has_programme_signal(heading):
+                    raw_candidates.append(re.sub(r"^Home (?=.+\bREU Site\b)", "", heading))
         headings = [_heading_title(item) for item in soup.find_all(["h1", "h2"], limit=8)]
+        if (page.source.programme_key and (has_programme_signal(_clean_title(page.title))
+                or re.fullmatch(r"[\w -]+ REU Summer 20\d{2}", _clean_title(page.title)))
+                and not any(has_programme_signal(h) for h in headings)):
+            raw_candidates.append(page.title)
         raw_candidates.extend(
             sorted(
                 headings,

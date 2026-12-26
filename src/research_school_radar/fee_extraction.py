@@ -55,6 +55,8 @@ _EXTERNAL_OPTIONS = re.compile(
 )
 _OTHER_PAYMENT = re.compile(
     r"\b(?:salar(?:y|ies)|stipends?|wages?|reimbursements?|cancell?ations?|refunds?|"
+    r"receive [\$£€][\d,.]+ in (?:their|your|a) research account|"
+    r"travel costs? to/from [^.;]{1,120} will be provided|"
     r"administrati(?:on|ve) (?:fees?|charges?)|processing fee|penalt(?:y|ies)|"
     r"(?:registration|travel) grants?|scholarships?|bursar(?:y|ies)|funds (?:will )?cover)\b", re.I,
 )

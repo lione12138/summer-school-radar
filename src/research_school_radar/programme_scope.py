@@ -121,6 +121,20 @@ def lab_attendance(title: str, text: str) -> dict[str, str]:
     return {"mode": "in-person", "mode_evidence": project[0], "location": cities[0]}
 
 
+_PROJECT = re.compile(
+    r"\bresearch (?:groups?|teams?|projects?|assistants?)\b|"
+    r"\b(?:faculty[- ]mentored research|hands-on research and mentorship|"
+    r"research questions alongside faculty and graduate-student mentors|"
+    r"work with (?:one|two|a) faculty mentors? on a (?:real )?project|"
+    r"independent projects are also welcome, with the support of a faculty mentor|"
+    r"(?:students|interns|participants|fellows) (?:in this program(?:me)? )?(?:are|will be) (?:paired with mentors? "
+    r"specializing in [^.;]{1,60} research|mentored by a [\w-]+ scientist)|"
+    r"(?:students|participants) (?:will engage in research with|work closely with) "
+    r"(?:a |an )?(?:[\w-]+ ){0,3}faculty mentor)\b",
+    re.I,
+)
+
+
 def research_cohort_evidence(text: str) -> bool:
     return (is_summer_research(text)
             and not excluded_semester(text)
@@ -129,9 +143,9 @@ def research_cohort_evidence(text: str) -> bool:
                 r"(?:company|corporate|industry) (?:summer )?(?:jobs?|internships?|positions?)|"
                 r"(?:phd|doctoral) (?:positions?|studentships?))\b", text, re.I,
             )
-            and bool(re.search(r"research (?:group|team|project)|research assistant", text, re.I)
-                     or assigned_lab_project(text))
+            and bool(_PROJECT.search(text) or assigned_lab_project(text))
             and bool(re.search(r"application|apply|deadline", text, re.I))
             and bool(re.search(r"university|institute|research cent(?:er|re)|HZDR", text, re.I))
             and bool(re.search(r"\b20\d{2}\b", text))
-            and bool(re.search(r"\b\d+[- ]weeks?\b|\b(?:June|July|August|September)\b", text, re.I)))
+            and bool(re.search(r"\b\d+[- ]weeks?\b|\b(?:June|July|August|September)\b|"
+                               r"\bMay \d{1,2}\b", text, re.I)))

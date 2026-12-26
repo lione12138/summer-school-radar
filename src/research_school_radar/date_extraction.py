@@ -93,7 +93,7 @@ _NON_EVENT_RANGE_CONTEXT = re.compile(
 _APPLICATION_RANGE_CONTEXT = re.compile(
     r"(?<!call for )\b(?:applications?|registration|submissions?)"
     r"(?: for (?:summer|winter|spring|autumn) 20\d{2})?"
-    r"(?:\s+(?:period|window|dates?|(?:(?:are|is) )?open|from|runs?)){0,3}\s*:?\s*$", re.IGNORECASE
+    r"(?:\s+(?:period|window|dates?|(?:(?:are|is) )?open|(?:are|will be) accepted|from|runs?)){0,3}\s*:?\s*$", re.IGNORECASE
 )
 _NAMED_DATE = rf"(?:{_RANGE_DAY}\s+{_MONTH_NAME}\s+20\d{{2}}|{_MONTH_NAME}\s+{_RANGE_DAY},?\s+20\d{{2}})"
 _TIMED_DATE = rf"({_NAMED_DATE}),?\s+(?:[01]?\d|2[0-3]):[0-5]\d\b"
@@ -108,6 +108,14 @@ _PROGRAMME_DATES = re.compile(
 )
 _OTHER_WINDOW = re.compile(
     r"\b(?:applications?|submission|registration|deadlines?|arrival|departure|housing|session|track|webinar)\b", re.I,
+)
+_PAIRED_DATES = re.compile(
+    rf"\bstart date:\s*({_NAMED_DATE})\s+end date:\s*({_NAMED_DATE})\b", re.I,
+)
+_COHORT_DATES = re.compile(
+    rf"\b(20\d{{2}}) program(?:me)? dates:\s*{_OPTIONAL_WEEKDAY}({_MONTH_NAME}\s+{_RANGE_DAY})"
+    rf"(?: \(Orientation\))?\s*{_SEP}\s*{_OPTIONAL_WEEKDAY}({_MONTH_NAME}\s+{_RANGE_DAY})"
+    r"\b(?!,?\s*(?:\d|weeks?|months?|days?|or|and)\b|,?\s*20\d{2})", re.I,
 )
 
 
@@ -153,6 +161,20 @@ def _date_ranges(text: str, *, application_window: bool = False) -> list[tuple[d
                 add(match, date(y1, m1, d1), date(y2, m2, d2))
             except ValueError:
                 continue
+    if not ranges and not application_window and PROGRAMME_RE.search(text):
+        # Only adjacent labelled endpoints. A payroll date, residency window
+        # or reference deadline elsewhere on the page cannot supply the year.
+        labelled = [*_PAIRED_DATES.finditer(text), *_COHORT_DATES.finditer(text)]
+        if len(labelled) == 1:
+            match = labelled[0]
+            context = text[max(0, match.start() - 42):match.start()].rstrip()
+            if match.re is _COHORT_DATES:
+                context = re.sub(r"\bDates and Deadlines$", "", context, flags=re.I)
+            if not (_OTHER_WINDOW.search(context) or _APPLICATION_RANGE_CONTEXT.search(context)):
+                first, last = match.groups()[-2:]
+                if match.re is _COHORT_DATES:
+                    first, last = f"{first} {match[1]}", f"{last} {match[1]}"
+                add(match, _safe_parse_date(first), _safe_parse_date(last))
     if not application_window and not ranges and ":" in text:
         # Only adjacent time labels under a single matching programme heading.
         # Do not pair a start in one card with an end farther down the page.
@@ -385,6 +407,9 @@ _SEPARATE_PROCESS = re.compile(
     r"\b(?:scholarships?|funding|grants?|bursar(?:y|ies)|travel|visas?|housing|fees?|registration|"
     r"abstracts?|posters?|proposals?|tracks?|sessions?|early[- ]bird|deadlines?)\b", re.I,
 )
+_ACCEPTED_WINDOW = re.compile(
+    rf"\bapplications (?:are|will be) accepted from\s+({_NAMED_DATE})\s*{_SEP}\s*({_NAMED_DATE})\b", re.I,
+)
 
 
 def _two_step_deadline(text: str, event_start: date | None) -> tuple[date, str] | None:
@@ -427,6 +452,31 @@ def _all_deadlines(text: str, event_start: date | None = None) -> list[tuple[dat
         if parsed and parsed not in seen:
             seen.add(parsed)
             found.append((parsed, clean_space(match.group(0))))
+    # A deadline heading can introduce an entire application window. Keep
+    # the closing endpoint and never read its opening as another deadline.
+    windows = list(_ACCEPTED_WINDOW.finditer(text))
+    for window in windows:
+        if re.search(r"\b(?:funding|scholarship|grant|waiver|visa|housing|financial aid)\s+$",
+                     text[max(0, window.start() - 30):window.start()], re.I):
+            continue
+        opens, closes = map(_safe_parse_date, window.groups())
+        if opens and closes and opens < closes and closes not in seen:
+            seen.add(closes)
+            found.append((closes, clean_space(window[0])))
+    for match in re.finditer(
+        rf"\b(?:applications for summer (20\d{{2}}) are due|application materials due:|"
+        rf"applications must be submitted (?:before|no later than))\s+{_OPTIONAL_WEEKDAY}({_NAMED_DATE})\b",
+        text, re.I,
+    ):
+        if re.search(r"\b(?:funding|scholarship|grant|waiver|visa|housing|financial aid)\s+$",
+                     text[max(0, match.start() - 30):match.start()], re.I):
+            continue
+        if match[1] and event_start and int(match[1]) != event_start.year:
+            continue
+        parsed = _safe_parse_date(match[2])
+        if parsed and parsed not in seen:
+            seen.add(parsed)
+            found.append((parsed, clean_space(match[0])))
     # Keep "all" and require the date immediately after the submission cue.
     # A scholarship, reference or application for a fee waiver has its own cutoff.
     for match in re.finditer(
@@ -438,6 +488,8 @@ def _all_deadlines(text: str, event_start: date | None = None) -> list[tuple[dat
             seen.add(parsed)
             found.append((parsed, clean_space(match[0])))
     for match in re.finditer(_DEADLINE_PATTERN, text, flags=re.IGNORECASE):
+        if any(item.start() <= match.start(1) < item.end() for item in windows):
+            continue
         if _TEACHING_PROPOSAL.search(match[0]):
             continue
         if any(item.start() <= match.start() < item.end() for item in date_first):

@@ -1347,3 +1347,27 @@ leaving 199 attempts and 212 in the publication denominator. The next
 scheduled full scan after the wait is January 25. The five oldest
 observations lack HTTP reason codes, so the history establishes only
 that the sources were repeatedly unavailable.
+
+## 2026-12-26 — Expanding single-programme coverage
+
+Reviewed 136 programme entries and enabled 103 across 111 distinct captured
+URLs. The 315 active entries include 37 additional US research cohorts,
+25 UK and North American programmes, 22 further schools across several
+regions and 19 continental European calls. The new entries disable link
+expansion. They use ordinary programme identities and the existing evidence
+pipeline. The search holdout URLs were excluded.
+
+Replayed the same 103 inputs at 2026-12-26 against a98f6bbd and the revised
+rules, without model calls. Dated candidates rose from 56 to 67 and candidates
+with a deadline from 26 to 36. Nineteen records reached a provisional
+publication channel, including one upcoming programme. This selected sample
+measures extraction yield. It cannot estimate population recall or the final
+number of approved listings. Thirty-six calls still lacked an extractable
+edition. Some announced the next cohort without a complete schedule.
+
+Common errors included a menu heading preceding the programme name, a
+deadline label introducing an entire application period and allowances
+being interpreted as fees. Regression tests cover the distinct milestones,
+mentored project evidence and the original exclusions. The production limit
+for uncached final audits rises from 80 to 120 to accommodate a cold start.
+The extraction, search, concurrency and retry budgets stay unchanged.

@@ -56,6 +56,7 @@ _POSITIVE = re.compile(
 # the restrictions and the list of covered costs are in separate sentences.
 AWARD_RESTRICTION = re.compile(
     r'\b(?:restricted to|reserved for|only (?:to|for|if)|eligibility restrictions apply|'
+    r'with (?:particular|special) attention to underrepresented groups|'
     r'(?:some|selected|a subset of) (?:of the )?(?:participants|students|applicants|attendees)|'
     r'(?:participants|students|applicants|researchers|attendees) (?:from|based in|residing in|enrolled at|affiliated with)|'
     r'(?:member|partner|affiliated) (?:universities|institutions)|for early-career participants|'

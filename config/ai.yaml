@@ -39,7 +39,8 @@ record_audit:
   # Final, evidence-gated review of every record that would receive a public
   # card or recurring-programme-library row. It never mutates scanner/RSS data.
   enabled: true
-  max_records: 80
+  # Allow for a cold audit cache after expanding the official registry.
+  max_records: 120
   max_workers: 4
   max_attempts: 2
   max_evidence_snippets: 9

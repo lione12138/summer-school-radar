@@ -74,7 +74,9 @@ def residential_call(page: Page, soup: BeautifulSoup, text: str) -> dict:
 
 def _research_timeline(soup, text, headings, deadline) -> dict:
     schedules = [h for h in headings if "Program Dates:" in h]
-    if len(schedules) != 1 or _date_ranges(text):
+    # The shared parser now recognises the heading itself. Any range
+    # elsewhere on the page is still an ambiguous second schedule.
+    if len(schedules) != 1 or _date_ranges(text.replace(schedules[0], ".", 1)):
         return {}
     year = re.fullmatch(r"(20\d\d) Program Dates: ([A-Za-z]+ \d{1,2}(?:st|nd|rd|th)? through "
                         r"[A-Za-z]+ \d{1,2}(?:st|nd|rd|th)?)", schedules[0])

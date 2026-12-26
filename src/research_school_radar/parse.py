@@ -106,12 +106,17 @@ def is_excluded_programme(text: str) -> bool:
     if re.search(r"\bdoctoral (?:summer|winter|spring|autumn) school\b", lowered):
         lowered = re.sub(r"\b(?:completed|finished) (?:at least )?(?:one|two|three|[123]) years? "
                          r"of (?:their|your) doctoral program(?:me)?\b", "", lowered)
-    if any(term in lowered for term in DEGREE_RECRUITMENT_TERMS):
+    # A navigation link to "Postdoctoral Programs" is not doctoral recruitment.
+    if any(re.search(r"\b" + re.escape(term), lowered) for term in DEGREE_RECRUITMENT_TERMS):
         return True
     if is_summer_research(lowered):
         # An REU can require ongoing enrolment. Keep rejecting a separate
         # offer of degree admission on the same page.
         lowered = re.sub(r"\benrolled (?:in|within) an undergraduate degree program(?:me)?\b", "", lowered)
+        lowered = re.sub(
+            r"\benrolled (?:as an undergraduate )?in a degree program(?:me)? "
+            r"(?:\(part-time or full-time\) )?leading to a (?:baccalaureate|bachelor|associate)\b", "", lowered,
+        )
         lowered = re.sub(
             r"\benrolled as an undergraduate student (?:in good standing )?and "
             r"plan to complete an undergraduate degree program(?:me)? at (?:a |an )?", "", lowered,

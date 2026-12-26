@@ -1759,3 +1759,1057 @@ sources:
     keywords: [social sciences, climate change, humanities, sustainability]
     notes: Trier interdisciplinary research school. Verify admission by abstract, the teaching dates and the separate accommodation period. Travel is self-funded.
     notes_zh: 特里尔跨学科暑校。区分申请摘要和录取后论文的提交期限，分别核对授课与住宿日期。差旅自理。
+
+  # Verified single-programme calls. University research programmes and methods schools
+  - name: University of Warwick Statistics
+    url: https://warwick.ac.uk/fac/sci/statistics/research/summer_research_experience/
+    layer: 1
+    region: UK
+    source_type: research_training_provider
+    programme_key: warwick-statistics-sre
+    follow_links: false
+    keywords: [statistics, mathematics]
+    notes: Separate the URSS funding deadline from the research placement application.
+    notes_zh: 统计系暑研，区分 URSS 资助和项目本身的申请截止日。
+  - name: University of Leeds
+    url: https://www.leeds.ac.uk/leeds-international-summer-school/doc/leeds-summer-research-programme
+    layer: 1
+    region: UK
+    source_type: research_training_provider
+    programme_key: leeds-summer-research
+    follow_links: false
+    keywords: [interdisciplinary research]
+    notes: Check project prerequisites, fees and the summer research calendar.
+    notes_zh: 按导师课题核对申请条件、费用与暑研日期。
+  - name: University of Cambridge Sainsbury Laboratory
+    url: https://www.slcu.cam.ac.uk/careers/undergraduates/summer-research-projects
+    layer: 1
+    region: UK
+    source_type: research_training_provider
+    programme_key: slcu-undergraduate-research
+    follow_links: false
+    keywords: [plant science]
+    notes: Check the undergraduate project period and the opening date of the form.
+    notes_zh: 核对本科生暑研档期及表格开放日期。
+  - name: Lancaster University STOR-i
+    url: https://www.lancaster.ac.uk/stor-i/summer-research-projects/
+    layer: 1
+    region: UK
+    source_type: research_training_provider
+    programme_key: lancaster-stor-i
+    follow_links: false
+    keywords: [statistics, operations research]
+    notes: Check both selection rounds and the separate cost of accommodation.
+    notes_zh: 统计与运筹学暑研，核对两轮选拔和住宿费用。
+  - name: Cancer Research UK Cambridge Institute
+    url: https://www.cruk.cam.ac.uk/students/undergraduate-summer-research-programme/
+    layer: 1
+    region: UK
+    source_type: research_training_provider
+    programme_key: cruk-cambridge-summer
+    follow_links: false
+    keywords: [cancer research]
+    notes: Track the next call and distinguish residence dates from the research period.
+    notes_zh: 跟踪下一次招募，区分住宿和研究日期。
+  - name: University of Manchester Methods School
+    url: https://methods.manchester.ac.uk/events/methods-schools/
+    layer: 1
+    region: UK
+    source_type: research_training_provider
+    programme_key: manchester-methods-school
+    follow_links: false
+    keywords: [social sciences, research methods]
+    notes: Check individual methods courses, enrolment and fees for the summer week.
+    notes_zh: 核对暑期研究方法课程、选课条件和费用。
+  - name: University of Warwick Centre for the Study of the Renaissance
+    url: https://warwick.ac.uk/fac/arts/ren/languages/phdsummerschool2027/
+    layer: 1
+    region: UK
+    source_type: research_training_provider
+    programme_key: warwick-urbino-renaissance
+    follow_links: false
+    keywords: [history, humanities]
+    notes: The Urbino school takes expressions of interest separately from applications.
+    notes_zh: 乌尔比诺文艺复兴研究博士暑校，意向登记和正式申请分开核对。
+  - name: University of Toronto Statistical Sciences
+    url: https://utssrp.statistics.utoronto.ca/
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: toronto-utssrp
+    follow_links: false
+    keywords: [statistics, data science]
+    notes: Separate academic dates from arrival, departure and travel support.
+    notes_zh: 区分统计学暑研的教学日期、抵离安排和差旅支持。
+  - name: Canadian Institute for Theoretical Astrophysics
+    url: https://www.cita.utoronto.ca/summer-undergraduate-research-fellowship-surf/
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: cita-surf
+    follow_links: false
+    keywords: [astrophysics, physics]
+    notes: Check Toronto fellowship eligibility, supervisor choices and appointment length.
+    notes_zh: 核对理论天体物理暑研的申请资格、导师选择和实际研究周期。
+  - name: University of Toronto Astronomy and Astrophysics
+    url: https://www.astro.utoronto.ca/surp-in-astronomy-and-astrophysics-2027/
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: toronto-astronomy-surp
+    follow_links: false
+    keywords: [astronomy, astrophysics]
+    notes: Check summer project choices and funding restrictions by student status.
+    notes_zh: 核对天文暑研的课题选择及不同学籍对应的资助条件。
+  - name: Ocean Frontier Institute
+    url: https://www.ofi.ca/training/good-oars-summer-school-2027
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: ofi-good-oars
+    follow_links: false
+    keywords: [oceanography, climate change]
+    notes: Check eligibility, travel support and the two Nova Scotia teaching sites.
+    notes_zh: 核对海洋暑校的申请资格、差旅支持和新斯科舍省两处授课地点。
+  - name: Indiana University Bloomington
+    url: https://undergradresearch.indiana.edu/programs/summer-research.html
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: indiana-bloomington-summer-research
+    follow_links: false
+    keywords: [interdisciplinary research]
+    notes: Check summer research dates, enrolment and the opening of applications.
+    notes_zh: 核对暑研时间、在读要求和申请开放时间。
+  - name: Carnegie Mellon University Neuroscience Institute
+    url: https://www.cmu.edu/ni/academics/undergrad/summer-research-program-neural-computation
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: cmu-neural-computation
+    follow_links: false
+    keywords: [computational neuroscience]
+    notes: Check the residential programme, faculty projects and application receipt date.
+    notes_zh: 核对计算神经科学驻校训练、导师课题和材料送达日期。
+  - name: University of Pittsburgh Center for Neuroscience
+    url: https://www.cnup.pitt.edu/training-programs/summer-undergraduate-research-program
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: pitt-cnup-summer
+    follow_links: false
+    keywords: [neuroscience]
+    notes: Check orientation, project presentations and the application receipt date.
+    notes_zh: 核对神经科学暑研的入学说明会、结题报告和申请收件日期。
+  - name: Northwestern University Graduate School
+    url: https://www.tgs.northwestern.edu/success/thoughtful-recruitment/summer-research-opportunity-program/
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: northwestern-srop
+    follow_links: false
+    keywords: [interdisciplinary research]
+    notes: Distinguish remote preparation from attendance in Evanston.
+    notes_zh: 区分前期远程准备和埃文斯顿驻校研究。
+  - name: Stanford University Biosciences
+    url: https://biosciences.stanford.edu/pathways/ssrp-amgen-scholars-program/
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: stanford-ssrp-amgen
+    follow_links: false
+    keywords: [life sciences]
+    notes: Check lab assignment, attendance and Amgen Scholars eligibility.
+    notes_zh: 核对实验室分配、到校时间和安进学者资格条件。
+  - name: NSF Center for Computer Assisted Synthesis
+    url: https://ccas.nd.edu/outreach/surf-program/
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: ccas-surf
+    follow_links: false
+    keywords: [computational chemistry]
+    notes: Check participating host labs and the student application closing date.
+    notes_zh: 核对计算化学暑研的接收实验室和学生申请截止日。
+  - name: Rockefeller University
+    url: https://www.rockefeller.edu/education-and-training/surf/application-information/
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: rockefeller-surf
+    follow_links: false
+    keywords: [life sciences]
+    notes: Check student eligibility, the fellowship amount and housing conditions.
+    notes_zh: 核对暑研申请资格、津贴金额和住宿条件。
+  - name: Stanford University Engineering
+    url: https://engineering.stanford.edu/SURF
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: stanford-engineering-surf
+    follow_links: false
+    keywords: [engineering]
+    notes: Check faculty projects, the application window and full attendance requirements.
+    notes_zh: 核对工程暑研的导师课题、申请窗口和全程参与要求。
+  - name: Salk Institute
+    url: https://www.salk.edu/about/our-community/research-and-training-opportunities/summer-research-opportunities/
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: salk-surf
+    follow_links: false
+    keywords: [life sciences]
+    notes: Separate virtual orientation from the residential research period.
+    notes_zh: 区分线上入学准备和驻校研究阶段。
+  - name: University of Florida Engineering
+    url: https://www.eng.ufl.edu/surf/
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: florida-engineering-surf
+    follow_links: false
+    keywords: [engineering]
+    notes: Check research supervision and the undergraduate fellowship calendar.
+    notes_zh: 核对工程暑研的导师指导和本科生项目日程。
+  - name: University of California Irvine Graduate Division
+    url: https://grad.uci.edu/prospective-students/graduate-preparation-programs/summer-undergraduate-research-fellowship/
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: uci-surf
+    follow_links: false
+    keywords: [interdisciplinary research]
+    notes: Verify provisional dates and participating academic departments.
+    notes_zh: 核对暑研暂定日期及当届参与院系。
+  - name: University of Arizona College of Medicine Phoenix
+    url: https://phoenixmed.arizona.edu/research/summer-internship
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: arizona-flinn-summer
+    follow_links: false
+    keywords: [medical research]
+    notes: Check the Flinn student application separately from the reference deadline.
+    notes_zh: 区分弗林暑研的学生申请截止日和推荐信截止日。
+  - name: University of Pittsburgh School of Medicine
+    url: https://somgrad.pitt.edu/prospective-students/summer-undergraduate-research-program-surp
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: pitt-medicine-surp
+    follow_links: false
+    keywords: [biomedical research]
+    notes: Check the research period, mentor assignment and campus arrival dates.
+    notes_zh: 分别核对医学院暑研时间、导师分配和到校日期。
+  - name: MaineHealth Institute for Research
+    url: https://www.mainehealth.org/education-research-and-innovation/mainehealth-institute-research/education-training/summer-undergraduate-research-program
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: mainehealth-surp
+    follow_links: false
+    keywords: [medical research]
+    notes: Check student requirements and separate onboarding from the research period.
+    notes_zh: 核对暑研资格，区分入职手续和研究起止日期。
+
+  # Verified single-programme calls. Research Experiences for Undergraduates and related institutes
+  - name: University of Kansas Physics and Astronomy REU
+    url: https://physastroreu.ku.edu/
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: ku-physics-astronomy-reu
+    follow_links: false
+    keywords: [physics, astronomy]
+    notes: Research in Lawrence with a stipend, housing and meals. Check when the application opens.
+    notes_zh: 劳伦斯校区物理与天文暑研，含津贴和食宿。核对当届申请开放时间。
+  - name: University of Alabama in Huntsville CSPAR REU
+    url: https://www.uah.edu/cspar/reu
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: uah-cspar-reu
+    follow_links: false
+    keywords: [solar physics, space science]
+    notes: Heliophysics research in Huntsville. Confirm tentative dates and separate the conference allowance from the summer stipend.
+    notes_zh: 亨茨维尔日球物理暑研。核实暂定日期，区分暑期津贴和会议补助。
+  - name: University of Southern California Robotics and Autonomous Systems REU
+    url: https://www.cs.usc.edu/REU/
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: usc-robotics-reu
+    follow_links: false
+    keywords: [robotics, autonomous systems]
+    notes: Robotics research with a stipend and meals and housing provided. Check the application deadline separately from offer dates.
+    notes_zh: 机器人与自主系统暑研，含津贴和食宿。区分申请截止日和录取通知日。
+  - name: University of Southern California Institute for Creative Technologies REU
+    url: https://ict.usc.edu/reu/
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: usc-ict-reu
+    follow_links: false
+    keywords: [computer science, virtual reality]
+    notes: Research in Los Angeles. The allowance combines pay, food and transport. Shared housing is included, with a surcharge for a single room.
+    notes_zh: 洛杉矶创意技术暑研。津贴总额含餐费和交通补助，提供双人间，单人间另收费。
+  - name: Oregon State University Robots in the Real World REU
+    url: https://engineering.oregonstate.edu/research/CoRIS/reu-robots-real-world
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: oregon-state-robotics-reu
+    follow_links: false
+    keywords: [robotics, engineering]
+    notes: Robotics research in Corvallis. Check the stipend, travel and living allowances and the dormitory arrangements for nonlocal participants.
+    notes_zh: 科瓦利斯机器人暑研。分别核对津贴、交通和生活补助及外地学生宿舍安排。
+  - name: Union College Engineering REU
+    url: https://www.union.edu/me/engineering-reu-site
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: union-college-engineering-reu
+    follow_links: false
+    keywords: [engineering, mechanical engineering]
+    notes: Eight weeks in Schenectady with a stipend, accommodation and food support. Late applications depend on remaining places.
+    notes_zh: 斯克内克塔迪八周工程暑研，提供津贴、住宿和餐费补助。截止后仅在尚有名额时考虑申请。
+  - name: University of Florida Astronomy REU
+    url: https://astro.ufl.edu/reu/
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: uf-astronomy-reu
+    follow_links: false
+    keywords: [astronomy, astrophysics]
+    notes: Check both application components. The ten-week research period depends on campus housing availability.
+    notes_zh: 天文暑研申请包含两部分。十周研究日程需等校内住宿安排确认。
+  - name: Southern Methodist University Public Interest Data Science REU
+    url: https://www.smu.edu/provost/saes/academic-enrichment/engaged-learning/research/research-experiences-undergraduates
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: smu-public-interest-data-reu
+    follow_links: false
+    keywords: [data science, environmental science, economics]
+    notes: Dallas research teams study environmental and economic problems. Check year of study and residency rules for the paid residential programme.
+    notes_zh: 达拉斯团队研究环境和经济问题，提供津贴及食宿。核对本科年级和身份限制。
+  - name: Florida State University Applied Mathematics REU
+    url: https://artsandsciences.fsu.edu/event/reu-2027-applied-mathematics-real-world-applications
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: fsu-applied-math-reu
+    follow_links: false
+    keywords: [applied mathematics, mathematical modelling]
+    notes: Eight weeks of applied mathematics research. Check eligibility for funded places and the separate stipend, meal and lodging terms.
+    notes_zh: 八周应用数学暑研。核对资助名额资格以及津贴、餐补和住宿条款。
+  - name: East Carolina University Coastal Resilience Across Communities REU
+    url: https://coastal.ecu.edu/reu/
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: ecu-coastal-resilience-reu
+    follow_links: false
+    keywords: [coastal science, climate change, geography]
+    notes: North Carolina coastal research with a stipend and living and travel allowances. The information session has its own date.
+    notes_zh: 北卡罗来纳州海岸韧性研究，提供津贴、生活和差旅补助。宣讲会日期与申请截止日分开核对。
+  - name: University of North Dakota Interdisciplinary Renewable and Environmental Collaborative REU
+    url: https://arts-sciences.und.edu/academics/chemistry/und-reu-irec/index.html
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: und-irec-reu
+    follow_links: false
+    keywords: [chemistry, renewable energy, environmental science]
+    notes: Research for second- and third-year undergraduates. Housing and meals are included. Check travel reimbursement separately.
+    notes_zh: 面向本科二、三年级的能源与环境研究，提供食宿。差旅报销条件另行核对。
+  - name: University of Oklahoma Earth and Sky REU
+    url: https://www.ou.edu/ags/reu
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: ou-earth-and-sky-reu
+    follow_links: false
+    keywords: [meteorology, geography, environmental science]
+    notes: Research in Norman with furnished campus housing. Separate conference travel support from the summer stipend.
+    notes_zh: 诺曼校区气象与地理暑研，提供带家具的校内公寓。参会差旅补助与暑期津贴分开核对。
+  - name: Louisiana State University Center for Computation and Technology REU
+    url: https://reu.cct.lsu.edu/
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: lsu-cct-reu
+    follow_links: false
+    keywords: [scientific computing, computer science]
+    notes: Research in Baton Rouge with a stipend, travel allowance and housing. Check tentative dates against the current cohort, separate from archived projects.
+    notes_zh: 巴吞鲁日计算科学暑研，提供津贴、交通补助和住宿。按当届安排核对暂定日期，区分往届项目。
+  - name: Princeton University Computer Science REU
+    url: https://www.cs.princeton.edu/diversity-and-outreach/princeton-research-experience-undergraduate-students
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: princeton-computer-science-reu
+    follow_links: false
+    keywords: [computer science]
+    notes: Residential computer science research for visiting undergraduates. Check age and citizenship requirements. Current Princeton students are excluded.
+    notes_zh: 计算机科学驻校暑研。核对年龄和身份限制，普林斯顿大学本校学生不能申请。
+  - name: University of Wyoming Astronomy REU
+    url: https://www.uwyo.edu/physics/reu-info.html
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: wyoming-astronomy-reu
+    follow_links: false
+    keywords: [astronomy, astrophysics]
+    notes: Observatory research with a weekly stipend, housing, meals and travel support. Verify observing and arrival dates.
+    notes_zh: 天文台科研训练，提供周津贴、住宿、餐补和交通补助。核对观测和报到日期。
+  - name: Northwestern University Materials Research Science and Engineering Center REU
+    url: https://mrsec.northwestern.edu/education/undergraduate-opportunities.html
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: northwestern-mrsec-reu
+    follow_links: false
+    keywords: [materials science, engineering]
+    notes: Summer research includes a stipend and travel allowance. Shared campus housing is required. Check citizenship or permanent residence.
+    notes_zh: 材料科学暑研含津贴和差旅补助，须入住校内双人间。核对公民或永久居民条件。
+  - name: University of Illinois Urbana-Champaign Center for Digital Agriculture REU
+    url: https://digitalag.illinois.edu/education/reu-program/
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: illinois-digital-agriculture-reu
+    follow_links: false
+    keywords: [data science, artificial intelligence, agriculture]
+    notes: Ten weeks of digital agriculture research with a stipend and arranged housing. Check student eligibility and the application time zone.
+    notes_zh: 十周数字农业暑研，含津贴及统一安排的住宿。核对在读资格与申请截止时区。
+  - name: University of Colorado Boulder Physics and JILA REU
+    url: https://www.colorado.edu/physics-jila-reu/
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: cu-boulder-physics-jila-reu
+    follow_links: false
+    keywords: [physics, optics]
+    notes: Physics research with a faculty mentor in Boulder. Check the current call for eligibility and financial support.
+    notes_zh: 博尔德校区导师指导的物理暑研。按当届公告核实报名资格和资助条款。
+  - name: University of Wisconsin–Madison Astronomy REU
+    url: https://www.astro.wisc.edu/undergraduate-program/uw-madison-reu-program/
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: wisconsin-astronomy-reu
+    follow_links: false
+    keywords: [astronomy, astrophysics]
+    notes: Madison astronomy research. The listed amount combines the stipend and food allowance. Travel is separate.
+    notes_zh: 麦迪逊天文暑研。公布的金额包含津贴和餐补，差旅支持另计。
+  - name: Montana State University Solar Physics REU
+    url: https://solar.physics.montana.edu/reu/index.html
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: montana-state-solar-physics-reu
+    follow_links: false
+    keywords: [solar physics, astrophysics]
+    notes: Research in Bozeman with set dates, a stipend and a fixed number of meals. Check eligibility and domestic travel coverage.
+    notes_zh: 博兹曼太阳物理暑研，日期固定，提供津贴和定额校内餐食。核对身份要求及美国境内交通补助。
+  - name: Carnegie Mellon University Software Engineering REUSE
+    url: https://www.cmu.edu/scs/s3d/reuse/index.html
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: cmu-software-engineering-reuse
+    follow_links: false
+    keywords: [software engineering, computer science]
+    notes: Pittsburgh research programme with housing, a stipend, a meal allowance and travel support. Check age and expected graduation date.
+    notes_zh: 匹兹堡软件工程暑研，含住宿、津贴、餐补和交通支持。核对年龄与预计毕业时间。
+  - name: Montana State University Electrical and Computer Engineering REU
+    url: https://ece.montana.edu/research/ece_reu/
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: montana-state-ece-reu
+    follow_links: false
+    keywords: [electrical engineering, remote sensing, computer engineering]
+    notes: Remote sensing and smart devices research in Bozeman. Check the remaining enrolment requirement and support for travel and living costs.
+    notes_zh: 博兹曼遥感与智能设备研究。核对项目结束后的在读要求及交通和生活补助。
+  - name: University of Wisconsin–Madison Materials Research Science and Engineering Center REU
+    url: https://reumaterials.mrsec.wisc.edu/
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: wisconsin-mrsec-reu
+    follow_links: false
+    keywords: [materials science, physics, chemistry]
+    notes: Madison materials research with a stipend and meal allowance. Check travel and housing terms for the materials track.
+    notes_zh: 麦迪逊材料科学暑研，含津贴和餐补。按材料方向核实住宿和交通条款。
+  - name: University of Washington Quantum Information Science REU
+    url: https://quantumreu.cs.washington.edu/
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: uw-quantum-information-reu
+    follow_links: false
+    keywords: [quantum physics, computer science]
+    notes: Quantum information research with housing and capped travel support. Confirm current programme dates and eligibility on the application portal.
+    notes_zh: 量子信息暑研，提供住宿和限额差旅支持。通过报名系统核实当届日程和申请资格。
+  - name: University of Utah Chemistry REU
+    url: https://www.chemistry.utah.edu/research/reu/
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: utah-chemistry-reu
+    follow_links: false
+    keywords: [chemistry, materials science]
+    notes: Visiting and local students have separate deadlines. Travel and campus housing are for nonlocal students.
+    notes_zh: 化学暑研，本校与外校申请截止日不同。交通补助和校内住宿面向外地学生。
+  - name: University of Arizona ARISE REU
+    url: https://ecse.engineering.arizona.edu/events/arise-reu-summer-2027
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: arizona-arise-reu
+    follow_links: false
+    keywords: [artificial intelligence, computer engineering]
+    notes: Paid ten-week research in Tucson with two mentors. Check award amounts and living expenses in the current call.
+    notes_zh: 图森十周人工智能与硬件暑研，双导师指导。按当届公告核对津贴金额和生活开支。
+  - name: University of Arkansas Physics REU
+    url: https://physics.uark.edu/undergraduate/reu-program/
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: arkansas-physics-reu
+    follow_links: false
+    keywords: [physics, astrophysics]
+    notes: Check tentative research dates and distinguish the NSF fellowship from the separate astronomy internships.
+    notes_zh: 物理暑研日程暂定。分别核对 NSF 资助与独立天文实习的资格条款。
+  - name: Northeastern University Home Embodied AI and Robot Technology REU
+    url: https://www.khoury.northeastern.edu/undergraduate-research/home-embodied-ai-and-robot-technology-heart-reu-site/
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: northeastern-heart-reu
+    follow_links: false
+    keywords: [artificial intelligence, robotics]
+    notes: Boston research with a stipend, meals, housing and capped travel support. The information session precedes the application deadline.
+    notes_zh: 波士顿具身智能与机器人暑研，含津贴、食宿和限额交通补助。区分宣讲会与申请截止日。
+  - name: Rochester Institute of Technology STEM Education Research REU
+    url: https://www.rit.edu/castle/research-experience-undergraduates
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: rit-stem-education-reu
+    follow_links: false
+    keywords: [education, STEM education]
+    notes: Nine weeks of residential research in Rochester. Check the separate spring preparation session, stipend and travel support.
+    notes_zh: 罗切斯特九周驻校科学教育暑研。核对春季准备活动、暑期津贴和交通补助。
+  - name: West Virginia University Translational Research in Behavior Science REU
+    url: https://psychology.wvu.edu/behavior-science-reu
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: wvu-behavior-science-reu
+    follow_links: false
+    keywords: [psychology, behavioral science]
+    notes: Morgantown summer research includes lodging, food support and a weekly stipend. Check major and class-year requirements.
+    notes_zh: 摩根敦行为科学暑研，提供住宿、餐补和周津贴。核对专业与年级要求。
+  - name: University of Alaska Anchorage Cold Climate Engineering and Science REU
+    url: https://www.uaa.alaska.edu/academics/college-of-engineering/departments/mechanical-engineering/reu.cshtml
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: uaa-cold-climate-reu
+    follow_links: false
+    keywords: [civil engineering, mechanical engineering, climate science]
+    notes: Anchorage lab, field and modelling projects. Distinguish the participant stipend, travel and food allowances from research expenses.
+    notes_zh: 安克雷奇寒区工程暑研涵盖实验、野外调查和建模。区分个人津贴、差旅餐补与项目研究经费。
+  - name: Texas A&M University Multifunctional Materials REU
+    url: https://engineering.tamu.edu/materials/undergraduate-research/multifunctional-materials.html
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: tamu-multifunctional-materials-reu
+    follow_links: false
+    keywords: [materials science, engineering]
+    notes: Rolling review for materials research. Students receive a stipend, housing and travel support but pay for food themselves.
+    notes_zh: 多功能材料暑研采用滚动审核。提供津贴、住宿和交通支持，餐费自理。审核开始日并非截止日。
+  - name: Duke University and Triangle Universities Nuclear Laboratory Physics REU
+    url: https://tunl.duke.edu/education/reu
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: duke-tunl-physics-reu
+    follow_links: false
+    keywords: [particle physics, physics]
+    notes: Ten weeks of research and lectures. Only students selected for the Duke high-energy group spend part of the programme at CERN.
+    notes_zh: 十周物理研究与讲座。仅入选杜克大学高能物理组的学生在欧洲核子研究中心完成部分项目。
+  - name: University of Utah Intelligent Systems REU
+    url: https://www.ece.utah.edu/reu-site-program/
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: utah-intelligent-systems-reu
+    follow_links: false
+    keywords: [computer engineering, electrical engineering, artificial intelligence]
+    notes: Check stipend selection and the separate travel and housing rules for nonlocal students. Research ends before move-out.
+    notes_zh: 智能系统暑研。单独核对津贴评选和外地学生交通、住宿条件。研究结束日早于退宿日。
+  - name: Santa Fe Institute Undergraduate Complexity Research
+    url: https://santafe.edu/engage/learn/programs/undergraduate-complexity-research
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: sfi-undergraduate-complexity-research
+    follow_links: false
+    keywords: [complex systems, mathematical modelling]
+    notes: Ten weeks of in-person research in Santa Fe with a stipend, meals, accommodation and travel. Full attendance is required.
+    notes_zh: 圣塔菲研究所复杂系统本科暑研。须全程参加十周线下研究，提供津贴、食宿及差旅支持。
+  - name: Montana State University Chemistry REU
+    url: https://chemistry.montana.edu/reu/index.html
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: montana-state-chemistry-reu
+    follow_links: false
+    keywords: [chemistry, materials science]
+    notes: Summer research in Bozeman with housing, a meal allocation and travel support. Recommendation letters must also arrive by the deadline.
+    notes_zh: 博兹曼化学暑研，含住宿、定额餐食和交通支持。推荐信也须在申请截止前送达。
+  - name: University of Rhode Island Plastics Initiative REU
+    url: https://web.uri.edu/plastics-reu/apply/
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: uri-plastics-reu
+    follow_links: false
+    keywords: [environmental science, materials science, pollution]
+    notes: Plastic pollution research in Kingston. Ten weeks of attendance are required. Check the weekly meal allocation and travel reimbursement limit.
+    notes_zh: 金斯顿塑料污染暑研，须全程参加十周。核对每周供餐次数和差旅报销上限。
+
+  # Verified single-programme calls. Research schools across Asia, Africa and the Americas
+  - name: Federal University of São Carlos Marine Genomics Advanced School
+    url: https://www.lmpb.ufscar.br/ESCA/
+    layer: 1
+    region: Latin America
+    source_type: research_training_provider
+    programme_key: ufscar-spsas-marine-genomics
+    follow_links: false
+    evidence_urls:
+      fees: https://www.lmpb.ufscar.br/ESCA/faq.html
+    keywords: [marine science, genomics, oceanography]
+    notes: The Ubatuba field school covers travel, lodging and meals for selected students. Check visa and airport transfer exclusions in the FAQ.
+    notes_zh: 乌巴图巴海洋基因组学课程为入选者提供差旅、住宿和餐食。签证及机场接送的例外情况见常见问题。
+  - name: TReND in Africa CaMinA Summer School
+    url: https://trendinafrica.org/trend-camina/the-course/
+    layer: 1
+    region: Africa
+    source_type: research_training_provider
+    programme_key: trend-africa-camina
+    follow_links: false
+    keywords: [computational neuroscience, machine learning, data science]
+    notes: Residential training in computational neuroscience for early-career African researchers. Check this edition’s location, travel coverage and GMT closing time.
+    notes_zh: 面向非洲青年研究者的计算神经科学住宿制课程。按当届公告核对地点、差旅支持及格林尼治时间的截止时刻。
+  - name: International Public Policy Association Saint-Louis Summer School
+    url: https://www.ippapublicpolicy.org/summerschool/summer-school-saint-louis-edition-2027/76
+    layer: 1
+    region: Africa
+    source_type: research_training_provider
+    programme_key: ippa-saint-louis-public-policy
+    follow_links: false
+    evidence_urls:
+      application: https://www.ippapublicpolicy.org/summerschool/summer-school-saint-louis-edition-2027/howToApply/76
+      fees: https://www.ippapublicpolicy.org/summerschool/summer-school-saint-louis-edition-2027/summerFees/76
+      support: https://www.ippapublicpolicy.org/summerschool/summer-school-saint-louis-edition-2027/summerGrant/76
+    keywords: [public policy, social sciences, research methods]
+    notes: The Saint-Louis fee includes accommodation and meals. PhD students and postdocs without institutional support face an earlier deadline for partial travel grants.
+    notes_zh: 圣路易公共政策暑校的费用含食宿。无单位资助的博士生及博士后可另申请部分差旅补助，资助申请提前截止。
+  - name: The University of Hong Kong Graduate School Summer Research Programme
+    url: https://gradsch.hku.hk/news_and_events/news_and_future_events/summer-research-programme-2027
+    layer: 1
+    region: East Asia
+    source_type: research_training_provider
+    programme_key: hku-graduate-school-srp
+    follow_links: false
+    keywords: [summer research, undergraduate research, interdisciplinary research]
+    notes: The award depends on successful completion. Check the on-site requirement, travel reimbursement restrictions and accommodation cap separately from future PhD scholarships.
+    notes_zh: 港大研究生院暑研奖学金须完成项目后领取。核实到校要求、机票报销限制和住宿上限，另列后续博士奖学金。
+  - name: ShanghaiTech University Summer Lab for International Students
+    url: https://www.shanghaitech.edu.cn/en/2026/1127/c5242a1130278/page.htm
+    layer: 1
+    region: East Asia
+    source_type: research_training_provider
+    programme_key: shanghaitech-summer-lab
+    follow_links: false
+    keywords: [physics, engineering, life sciences, computer science]
+    notes: Research placements for eligible overseas undergraduates from partner or invited institutions. The waiver covers tuition and registration only.
+    notes_zh: 面向合作或受邀院校中符合条件的外籍本科生。免学费和注册费，其他费用另核。
+  - name: Tohoku University STEM Research Internship Program
+    url: https://www.insc.tohoku.ac.jp/english/short/tsrip2025/
+    layer: 1
+    region: East Asia
+    source_type: research_training_provider
+    programme_key: tohoku-stem-research-internship
+    follow_links: false
+    keywords: [science, engineering, undergraduate research]
+    notes: Six-week research placements for senior undergraduates from listed partners. JASSO scholarships are selective. Check the current schedule despite the legacy URL.
+    notes_zh: 面向指定合作院校高年级本科生的六周暑研。JASSO 奖学金择优发放，项目日期按页面当届安排核对。
+  - name: Computational Physics Spring School Organizing Committee
+    url: https://compphysschool.github.io/2027/en/
+    layer: 1
+    region: East Asia
+    source_type: research_training_provider
+    programme_key: compphys-spring-school
+    follow_links: false
+    evidence_urls:
+      application: https://compphysschool.github.io/2027/en/registration.html
+    keywords: [computational physics, physics, scientific computing]
+    notes: Use the in-person application window and check possible early closure. Separate lecture and hackathon tracks. Travel support requires explicit confirmation.
+    notes_zh: 以线下报名期限为准，注意满额提前关闭。分别核实讲座与编程实践安排，差旅支持需有明确公告。
+  - name: National Centre for Physics International School on Physics and Allied Disciplines
+    url: https://ncp.edu.pk/ispad-2027.php
+    layer: 1
+    region: South Asia
+    source_type: research_training_provider
+    programme_key: ncp-ictp-ispad
+    follow_links: false
+    keywords: [physics, high energy physics, plasma physics]
+    notes: Islamabad school with ICTP. Check local and foreign applicant rules and distinguish possible outstation travel reimbursement from guaranteed support.
+    notes_zh: 伊斯兰堡国家物理中心与 ICTP 合办。区分本地和境外申请规则，异地参加者的差旅报销须单独核实。
+  - name: University of Delhi INFIERI International Summer School
+    url: https://physics.du.ac.in/infieri2027/
+    layer: 1
+    region: South Asia
+    source_type: research_training_provider
+    programme_key: infieri-international-summer-school
+    follow_links: false
+    keywords: [physics, signal processing, instrumentation, engineering]
+    notes: Hands-on laboratories and lectures in New Delhi. Check when registration opens and verify fees and student support for this edition.
+    notes_zh: 新德里实验实训与讲座课程。等待当届报名公告，单独核对学费和学生支持。
+  - name: Institute for Astronomy and Space Quantum Communications and Tay Nguyen University Astronomy Summer School
+    url: https://ias-quantum.com/itass-2027/
+    layer: 1
+    region: Southeast Asia
+    source_type: research_training_provider
+    programme_key: ias-tnu-astronomy-school
+    follow_links: false
+    keywords: [astronomy, astrophysics]
+    notes: The Buon Ma Thuot astronomy school publishes registration and course dates separately. Wait for explicit fees and support terms.
+    notes_zh: 邦美蜀天文暑校分别列出报名期限与上课日期。费用和资助条件以当届明确公告为准。
+  - name: Vietnam Institute for Advanced Study in Mathematics and ICTP Bayesian Analysis Summer School
+    url: https://viasm.edu.vn/hdkh/somsaml2027
+    layer: 1
+    region: Southeast Asia
+    source_type: research_training_provider
+    programme_key: viasm-ictp-bayesian-processes
+    follow_links: false
+    keywords: [mathematics, statistics, probability, stochastic processes]
+    notes: Bayesian analysis and stochastic processes in Quy Nhon. Confirm registration dates and application links when the organizers post them.
+    notes_zh: 归仁的贝叶斯分析与随机过程暑校。报名日期及申请链接待主办方公布后核实。
+  - name: Australian Centre for Robotic Vision Robotic Vision Summer School
+    url: https://www.rvss.org.au/
+    layer: 1
+    region: Australia and New Zealand
+    source_type: research_training_provider
+    programme_key: acrv-robotic-vision-summer-school
+    follow_links: false
+    evidence_urls:
+      application: https://www.rvss.org.au/registration/
+      fees: https://www.rvss.org.au/registration/
+    keywords: [robotics, computer vision, machine learning]
+    notes: Kioloa residential school. Verify the edition against the dated programme. Student rates include board and the return transfer from Sydney.
+    notes_zh: 基奥洛阿机器人视觉暑校。按具体课程日期核实届次，学生收费包含食宿及悉尼往返接驳。
+  - name: The University of Tokyo Institute for Cosmic Ray Research Spring School
+    url: https://www.icrr.u-tokyo.ac.jp/event/18582/
+    layer: 1
+    region: East Asia
+    source_type: research_training_provider
+    programme_key: utokyo-icrr-spring-school
+    follow_links: false
+    keywords: [particle physics, astrophysics, cosmology]
+    notes: Kashiwa residential school for third-year students planning advanced study. Meals are self-funded. Travel assistance is capped and limited to distant participants.
+    notes_zh: 柏校区住宿制春校面向有升学意向的大三学生。餐费自理，仅远途参加者可申请有上限的交通补助。
+  - name: International Public Policy Association Nairobi Summer School
+    url: https://www.ippapublicpolicy.org/summerschool/summer-school-nairobi-edition-2027/75
+    layer: 1
+    region: Africa
+    source_type: research_training_provider
+    programme_key: ippa-nairobi-public-policy
+    follow_links: false
+    keywords: [public policy, social sciences, research methods]
+    notes: Nairobi public policy research school. Track this edition’s own call and funding terms separately from those in Saint-Louis.
+    notes_zh: 内罗毕公共政策研究暑校。按本届独立公告核对报名和资助条件，不套用圣路易项目的期限或收费。
+  - name: Florida International University Tropical Botany Course
+    url: https://environment.fiu.edu/ictb/tropical-botany-course/
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: fiu-tropical-botany
+    follow_links: false
+    keywords: [botany, ecology, plant systematics]
+    notes: Four-week residential field course in Miami. Housing and course fees are separate. Check scholarship requirements and wait for exact dates.
+    notes_zh: 迈阿密四周植物学野外课程。住宿与课程各自收费，核实奖学金要求及最终日期。
+  - name: Hohai University International Summer School on AI and Water Disaster Prevention
+    url: https://ie.hhu.edu.cn/2026/1221/c14686a339187/page.htm
+    layer: 1
+    region: East Asia
+    source_type: research_training_provider
+    programme_key: hohai-ai-water-disaster-prevention
+    follow_links: false
+    keywords: [water resources, climate change, artificial intelligence]
+    notes: Hohai covers programme costs, Nanjing accommodation and medical insurance for admitted international students. Airfare subsidies are selective.
+    notes_zh: 河海大学为录取的国际学生承担项目费、南京住宿及在华医疗保险。国际机票补助择优发放。
+  - name: Peking University M-Talents Summer School
+    url: https://www.mse.pku.edu.cn/en/info/1365/2255.htm
+    layer: 1
+    region: East Asia
+    source_type: research_training_provider
+    programme_key: pku-m-talents-materials-science
+    follow_links: false
+    keywords: [materials science, chemistry, life sciences]
+    notes: Laboratory training in materials science. Tuition includes campus accommodation and meal subsidies. Keep the application fee and competitive awards separate.
+    notes_zh: 材料科学实验训练。学费含校内住宿和餐补，报名费与结课后择优发放的奖学金分开核实。
+  - name: Northwestern University in Qatar SHAMS Summer School
+    url: https://www.qatar.northwestern.edu/research/ias_nuq/2026-11-CFA-SHAMS-Summer-School-2027.html
+    layer: 1
+    region: Africa
+    source_type: research_training_provider
+    programme_key: nuq-shams-summer-school
+    follow_links: false
+    keywords: [media studies, social sciences, research methods]
+    notes: The school takes place in Casablanca. The organizers cover meals and lodging and book economy flights only after participants submit a research draft.
+    notes_zh: 项目在卡萨布兰卡举办。主办方提供食宿，须按要求提交研究稿后才安排往返经济舱机票。
+  - name: World Decolonization Forum Decolonial Circles Summer School
+    url: https://www.decolonizationforum.org/summer-school
+    layer: 1
+    region: Western Asia
+    source_type: research_training_provider
+    programme_key: wdf-decolonial-circles
+    follow_links: false
+    keywords: [social sciences, humanities, history]
+    notes: Doctoral school in Istanbul. Tuition is waived and lunch is provided. Participants pay for travel, accommodation, visas and insurance.
+    notes_zh: 伊斯坦布尔跨学科博士生暑校。免学费并提供午餐，差旅、住宿、签证和保险自理。
+  - name: University of Chile Center for Mathematical Modeling Summer School in Probabilities and Stochastic Processes
+    url: https://eventos.cmm.uchile.cl/escuelappe2027/
+    layer: 1
+    region: Latin America
+    source_type: research_training_provider
+    programme_key: uchile-cmm-probability-summer-school
+    follow_links: false
+    evidence_urls:
+      application: https://eventos.cmm.uchile.cl/escuelappe2027/registration/
+      support: https://eventos.cmm.uchile.cl/escuelappe2027/registration/
+    keywords: [mathematics, probability, stochastic processes]
+    notes: Check school dates apart from the earlier PISA workshop. Students, postdocs and early-career researchers can request travel or accommodation support when registering.
+    notes_zh: 暑校与提前举行的 PISA 研讨会日期分开。学生、博士后及青年研究人员可在报名时申请差旅或住宿补助。
+  - name: Huazhong University of Science and Technology China-EU Institute for Clean and Renewable Energy Summer School
+    url: https://icare.hust.edu.cn/info/1012/9512.htm
+    layer: 1
+    region: East Asia
+    source_type: research_training_provider
+    programme_key: hust-icare-renewable-energy
+    follow_links: false
+    keywords: [engineering, renewable energy, sustainability]
+    notes: Two weeks of engineering training in Wuhan. Check partner university requirements. Tuition is waived, but international airfare and visa costs are self-funded.
+    notes_zh: 武汉两周工程实训。核对合作院校资格要求，免学费，国际机票和签证费用自理。
+  - name: Nanyang Technological University Lee Kong Chian School of Medicine Intelligence in Healthcare Summer School
+    url: https://www.ntu.edu.sg/medicine/education/graduate-programmes/summer-school--intelligence-in-healthcare
+    layer: 1
+    region: Southeast Asia
+    source_type: research_training_provider
+    programme_key: ntu-lkc-healthcare-intelligence
+    follow_links: false
+    keywords: [data science, artificial intelligence, public health]
+    notes: Check when the application portal opens. The expression of interest does not count as an application. Fees exclude meals and accommodation.
+    notes_zh: 新加坡医疗智能暑校。意向登记不能代替正式申请，需核实申请系统开放时间。学费不含食宿。
+
+  # Verified single-programme calls. European research schools and summer cohorts
+  - name: Max Planck Institute for Astronomy Summer Internship
+    url: https://www.mpia.de/en/careers/internships/summer
+    layer: 1
+    region: continental Europe
+    source_type: research_training_provider
+    programme_key: mpia-student-summer-internship
+    follow_links: false
+    keywords: [astronomy, astrophysics, instrumentation]
+    notes: Research projects in Heidelberg. Check project duration, salary and travel support. Housing search assistance does not cover rent.
+    notes_zh: 海德堡天文学暑研。逐项核实项目时长、薪酬与差旅支持，协助找房不代表承担房租。
+  - name: European Organization for Nuclear Research (CERN) openlab Summer Student Programme
+    url: https://openlab-wp.web.cern.ch/cern-openlab-summer-student-programme
+    layer: 1
+    region: continental Europe
+    source_type: research_training_provider
+    programme_key: cern-openlab-summer-students
+    follow_links: false
+    keywords: [computer science, scientific computing, data science]
+    notes: Nine-week computing projects. Check the openlab application separately from the general CERN programme and distinguish the daily allowance from help finding housing.
+    notes_zh: 为期九周的计算机暑研，独立于 CERN 常规暑研。分别核对日津贴、差旅补贴和找房协助。
+  - name: University of Münster Summer School on Calculus of Variations
+    url: https://www.uni-muenster.de/MathematicsMuenster/events/2027/su_sc_calculus_variations.shtml
+    layer: 1
+    region: continental Europe
+    source_type: research_training_provider
+    programme_key: munster-calculus-variations
+    follow_links: false
+    keywords: [mathematics, calculus of variations, analysis]
+    notes: Check the earlier application deadline for accommodation support and posters separately from general registration. Housing funding is selective.
+    notes_zh: 变分法暑校。住宿资助须申请，资助和海报申请早于普通注册截止。
+  - name: Critical Theory in Berlin International Summer School
+    url: https://criticaltheoryinberlin.de/en/summer_school/international-summer-school-in-critical-theory-2027-expropriation-and-socialization/
+    layer: 1
+    region: continental Europe
+    source_type: research_training_provider
+    programme_key: berlin-critical-theory-summer-school
+    follow_links: false
+    keywords: [critical theory, social sciences, philosophy]
+    notes: Application dates differ for Berlin and external students. Participation is free. Participants arrange travel and accommodation.
+    notes_zh: 柏林批判理论暑校。柏林本地与外校学生的申请时间不同。免参与费，食宿差旅需另行核对。
+  - name: Institut des Hautes Études Scientifiques Summer School on Local Systems in Algebraic Geometry
+    url: https://www.ihes.fr/indico_plugin_event/2027-ihes-summer-school-local-systems-in-algebraic-geometry/
+    layer: 1
+    region: continental Europe
+    source_type: research_training_provider
+    programme_key: ihes-algebraic-geometry-local-systems
+    follow_links: false
+    keywords: [mathematics, algebraic geometry, local systems]
+    notes: Research school in Bures-sur-Yvette. Verify the application date and avoid inferring financial support from the host institution.
+    notes_zh: 法国代数几何局部系统暑校。核对申请日期，资助须以当届明确公告为准。
+  - name: Torino World Affairs Institute TOASEAN Summer School
+    url: https://www.twai.it/toasean-summer-school/
+    layer: 1
+    region: continental Europe
+    source_type: research_training_provider
+    programme_key: twai-toasean-summer-school
+    follow_links: false
+    keywords: [southeast asian studies, political economy, international relations]
+    notes: Turin school on Southeast Asia. Check admission and payment deadlines separately. Fees differ for enrolled students and professionals.
+    notes_zh: 都灵东南亚研究暑校。核实申请及缴费时间，在读学生和在职人士适用不同费率。
+  - name: OpenLB Spring School on Lattice Boltzmann Methods
+    url: https://www.openlb.net/spring-school-2027/
+    layer: 1
+    region: continental Europe
+    source_type: research_training_provider
+    programme_key: openlb-lattice-boltzmann-spring-school
+    follow_links: false
+    keywords: [computational fluid dynamics, scientific computing, simulation]
+    notes: Numerical methods and software lab. Check academic and industry rates separately. Early prices do not establish a final registration deadline.
+    notes_zh: 数值流体力学春校。区分学术界和企业费率，早鸟价截止日不代表最终报名日期。
+  - name: University of Angers Molecular Materials Summer School
+    url: https://summerschools.univ-angers.fr/en/summer-schools/molecular-materials-the-next-frontiers.html
+    layer: 1
+    region: continental Europe
+    source_type: research_training_provider
+    programme_key: angers-molecular-materials
+    follow_links: false
+    keywords: [materials science, chemistry, physics]
+    notes: Doctoral school in Angers. Check partner university status, tuition tiers and which meals are included with shared accommodation.
+    notes_zh: 昂热大学分子材料博士生暑校。按合作院校身份核对收费，分别核实合住宿舍和餐食范围。
+  - name: Netherlands Institute for Radio Astronomy and Joint Institute for VLBI ERIC Summer Research Programme
+    url: https://www.astron.nl/education/summer-research-programme/
+    layer: 1
+    region: continental Europe
+    source_type: research_training_provider
+    programme_key: astron-jive-summer-research
+    follow_links: false
+    keywords: [astronomy, radio astronomy, physics, computer science]
+    notes: Supervised summer research at ASTRON and JIVE. Verify graduate eligibility, travel reimbursement, accommodation and the stipend period.
+    notes_zh: ASTRON 与 JIVE 联合暑研。核实硕士阶段资格、差旅报销、住宿和津贴期限。
+  - name: University of Münster Pre-PhD Spring School in Battery Research
+    url: https://stellen.uni-muenster.de/jobposting/bdf0c5f7749f58b39e51511da7785deac3fb9c56
+    layer: 1
+    region: continental Europe
+    source_type: research_training_provider
+    programme_key: munster-battery-research-spring-school
+    follow_links: false
+    keywords: [battery research, materials science, engineering, chemistry]
+    notes: Short pre-doctoral research school for final-year or recent master’s students. Check travel reimbursement limits, shared hotel rooms and included meals.
+    notes_zh: 面向硕士毕业年级或近期毕业生的电池研究春校。核对差旅报销限额、酒店合住及餐食安排。
+  - name: ETH Zurich Amgen Scholars Program
+    url: https://ethz.ch/en/studies/non-degree-courses/summer-offers/summer-projects/amgen-scholars.html
+    layer: 1
+    region: continental Europe
+    source_type: research_training_provider
+    programme_key: eth-zurich-amgen-scholars
+    follow_links: false
+    keywords: [undergraduate research, life sciences, biotechnology]
+    notes: Summer laboratory research at ETH Zurich. Check European undergraduate eligibility and the local deadline for this host.
+    notes_zh: 苏黎世联邦理工学院本科生暑研。核实欧洲高校在读要求及本校申请截止时间。
+  - name: University of Sassari International Summer School on Biometrics, Behavior and Vision
+    url: https://biometrics.uniss.it/apply-page/
+    layer: 1
+    region: continental Europe
+    source_type: research_training_provider
+    programme_key: sassari-biometrics-behavior-vision
+    follow_links: false
+    keywords: [computer vision, machine learning, signal processing]
+    notes: Alghero school with separate on-site and online rates. Check provisional fees and competitive partial scholarships and travel grants.
+    notes_zh: 阿尔盖罗暑校。区分现场与线上费率，核实暂定收费，部分奖学金和差旅补助须竞争申请。
+  - name: University of Groningen Islands as Lighthouses for Sustainability Summer School
+    url: https://www.rug.nl/education/summer-winter-schools/islands-and-sustainability/
+    layer: 1
+    region: continental Europe
+    source_type: research_training_provider
+    programme_key: groningen-islas-summer-school
+    follow_links: false
+    keywords: [sustainability, geography, island studies]
+    notes: Research master’s and doctoral school in the Faroe Islands. Tuition includes lunch and an excursion. Flights and accommodation are self-funded.
+    notes_zh: 法罗群岛可持续发展暑校，面向研究型硕士和博士生。含午餐及考察，机票住宿自理。
+  - name: Forschungszentrum Jülich JUNIQ and EPIQ Spring School on Quantum Computing
+    url: https://www.fz-juelich.de/en/jsc/systems/quantum-computing/juniq-facility/training/spring-school-2027
+    layer: 1
+    region: continental Europe
+    source_type: research_training_provider
+    programme_key: juelich-juniq-epiq-spring-school
+    follow_links: false
+    keywords: [quantum computing, physics, computer science]
+    notes: Five-day research school in Jülich. Participation is free and some meals are included for external attendees. Accommodation is separate.
+    notes_zh: 于利希量子计算春校。免参与费，外部学员享有部分餐食，住宿需自行安排。
+  - name: European Organization for Nuclear Research (CERN) Summer Student Programme
+    url: https://careers.cern/jobs/cern-summer-student-programme-2026-member-and-non-member-state/
+    layer: 1
+    region: continental Europe
+    source_type: research_training_provider
+    programme_key: cern-summer-students
+    follow_links: false
+    keywords: [physics, engineering, computer science]
+    notes: The current cohort is identified by the call heading and dates, even when the job URL retains an earlier year. Check allowances and insurance for nationally funded participants.
+    notes_zh: CERN 常规暑研。招募网址保留旧年份，须以正文标题和日期确认当届。单独核对由本国机构资助者的津贴与保险。
+  - name: European Association of Technology Enhanced Learning Summer School
+    url: https://ea-tel.eu/jtelss27
+    layer: 1
+    region: continental Europe
+    source_type: research_training_provider
+    programme_key: eatel-jtelss
+    follow_links: false
+    evidence_urls:
+      application: https://ea-tel.eu/jtelss27/call-for-participants
+    keywords: [education, learning analytics, educational technology]
+    notes: Research school in Zadar. Check the participant application separately from workshop proposals and distinguish course dates from payment dates.
+    notes_zh: 扎达尔教育技术研究暑校。区分学员报名与工作坊提案，分别核实授课及缴费时间。
+  - name: European University for Well-Being EU External Action Summer School
+    url: https://www.euniwell.eu/education/course-catalogue/eu-external-action-bip-2627
+    layer: 1
+    region: continental Europe
+    source_type: research_training_provider
+    programme_key: euniwell-eu-external-action
+    follow_links: false
+    keywords: [international relations, political science, european studies]
+    notes: Separate the on-site teaching week from the preparatory online meetings. Mobility funding and selection rules vary by home university.
+    notes_zh: 欧洲对外行动暑校。线下教学周与线上预备课分开计算。流动经费和选拔条件以所在高校为准。
+  - name: National Technical University of Athens EURO PhD School on Sustainable Supply Chains
+    url: https://orlog.simor.ntua.gr/index.php/phd-school-2027
+    layer: 1
+    region: continental Europe
+    source_type: research_training_provider
+    programme_key: ntua-euro-sustainable-supply-chains
+    follow_links: false
+    keywords: [operations research, supply chains, sustainability]
+    notes: The four training days are followed by an optional conference. Check included lodging and meals separately from travel and insurance.
+    notes_zh: 雅典供应链运筹学博士生暑校。四天培训之后的会议为选修活动。分别核对食宿范围、自付交通及保险。
+  - name: Leipzig University and Stony Brook University Summer School in Classical German Philosophy
+    url: https://www.sozphil.uni-leipzig.de/en/institut-fuer-philosophie/newsdetail/artikel/leipzig-stony-brook-summer-school-in-classical-german-philosophy-the-demand-of-the-absolute-2026-12-17
+    layer: 1
+    region: continental Europe
+    source_type: research_training_provider
+    programme_key: leipzig-stony-brook-classical-german-philosophy
+    follow_links: false
+    keywords: [philosophy, german idealism, humanities]
+    notes: Research school in Leipzig. Check the application materials and submission date. Registration is free, with travel and lodging at participants’ expense.
+    notes_zh: 莱比锡德国古典哲学研究暑校。核查申请材料与提交时间。免注册费，差旅及住宿自理。

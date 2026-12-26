@@ -152,7 +152,15 @@ announcement can open on the evidenced date and remains open through its
 deadline if all other checks pass. Legacy announcements without this proof
 stay pending until an audited scan.
 
-`record_audit.max_records` limits uncached records per run (80 by default),
+The registry includes individually verified cohort pages. A single-programme
+entry uses a stable `programme_key`, disables link expansion and fetches only
+the root and any explicit evidence URLs. The extractor prefers a unique
+programme heading in `main` over navigation headings. It treats application
+windows, research dates and financial support as separate evidence. A fetched
+page without an extractable edition remains observable in source health.
+
+`record_audit.max_records` limits uncached records per run (120 in the
+production profile, 80 when omitted),
 separately from the extraction page budget. Cached results are revalidated
 against the current evidence and rules. Reaching or passing an opening,
 deadline, programme or session date changes the audit cache key. If misses

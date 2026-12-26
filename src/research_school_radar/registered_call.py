@@ -234,6 +234,31 @@ def labelled_call(page: Page) -> dict:
     if len(periods) > 1:
         return {}
     result = _attendance(text, soup, periods[0][2]) if periods else {}
+    if (len(periods) == 1 and re.fullmatch(r"[^|]{5,100} Advanced School 20\d{2}", page.title)
+            and page.title.endswith(str(periods[0][0].year)) and page.title in page.text
+            and re.search(r"\bscientific program(?:me)?\b", text, re.I)
+            and re.search(r"\bapplication deadline\b", text, re.I)):
+        result.update(title=page.title, programme_confirmed=True)
+        venue = re.search(rf"\bWhen {re.escape(periods[0][2])} Where ([^.;:]{{5,95}}) How to apply\b", text)
+        if venue and "," in venue[1] and not re.search(r"\b(?:online|virtual|hybrid|remote)\b", text, re.I):
+            result.update(location=venue[1], mode="in-person", mode_evidence=venue[0])
+        offer = re.search(
+            r"\bNo costs for selected students: [A-Z]{2,12} covers travel, accommodation and meals "
+            r"for all selected participants\.", text,
+        )
+        if offer:
+            result.update(funding_evidence=offer[0], funding_available=True,
+                          funding_type=["travel grant", "accommodation support", "meal support"])
+    if len(periods) == 1 and not result.get("title"):
+        # A slogan can be the only heading. Require the programme to
+        # identify itself explicitly in its own visible description.
+        descriptions = re.findall(
+            r"\b([A-Z][A-Za-z0-9]+-[A-Z][A-Za-z0-9]+) is an? (?:intensive, )?"
+            r"(?:fully funded )?(?:residential )?(summer|winter|spring|autumn) school\b", text,
+        )
+        if len(descriptions) == 1 and text.count(descriptions[0][0]) >= 2:
+            name, season = descriptions[0]
+            result["title"] = f"{name} {season.title()} School"
     if periods and "submit an abstract" in text.lower() and not _jsonld_events(page.html):
         from .residential_call import school_submission
         result.update(school_submission(soup, text, periods[0]))
@@ -266,6 +291,12 @@ def labelled_call(page: Page) -> dict:
             and re.search(r"\b(?:applications?|how to apply)\b", text, re.I)):
         result["programme_confirmed"] = True
     if is_summer_research(text):
+        fellowships = re.findall(
+            r"\bThe ((?:[A-Z][\w'-]+ ){1,4}Summer Undergraduate Research Fellowship \(SURF\)) "
+            r"program at (?:The )?[A-Z][\w'-]+ University\b", text,
+        )
+        if len(fellowships) == 1 and len(periods) == 1 and research_cohort_evidence(text):
+            result.setdefault("title", fellowships[0])
         if len(periods) == 1 and research_cohort_evidence(text):
             from .cohort_terms import cohort_terms
             result.update(cohort_terms(soup, text, periods[0][2]))
