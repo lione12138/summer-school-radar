@@ -30,7 +30,7 @@ def _safe_parse_date(value: str) -> date | None:
 
 
 _SEP = r"(?:to|-|–|—|until|through)"
-_RANGE_DAY = r"\d{1,2}(?:st|nd|rd|th)?"
+_RANGE_DAY = r"\d{1,2}(?:\s?(?:st|nd|rd|th)\b)?"
 _WEEKDAY = r"(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)"
 _OPTIONAL_WEEKDAY = rf"(?:{_WEEKDAY}\s*,?\s*)?"
 _MONTH_NAME = r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?"
@@ -47,8 +47,10 @@ _EDITION_SPAN = re.compile(
 
 # Ranges where both endpoints carry their own month and year.
 _EXPLICIT_RANGE_PATTERNS = [
-    rf"({_RANGE_DAY}\s+[A-Z][a-z]+\s+20\d{{2}})\s*{_SEP}\s*{_OPTIONAL_WEEKDAY}({_RANGE_DAY}\s+[A-Z][a-z]+\s+20\d{{2}})",
-    rf"([A-Z][a-z]+\s+{_RANGE_DAY},?\s+20\d{{2}}),?\s*{_SEP}\s*{_OPTIONAL_WEEKDAY}([A-Z][a-z]+\s+{_RANGE_DAY},?\s+20\d{{2}})",
+    rf"(?<!\d)({_RANGE_DAY}\s+{_MONTH_NAME},?\s+20\d{{2}})\s*{_SEP}\s*{_OPTIONAL_WEEKDAY}"
+    rf"({_RANGE_DAY}\s+{_MONTH_NAME},?\s+20\d{{2}})\b",
+    rf"\b({_MONTH_NAME}\s+{_RANGE_DAY}\s*,?\s+20\d{{2}}),?\s*{_SEP}\s*{_OPTIONAL_WEEKDAY}"
+    rf"({_MONTH_NAME}\s+{_RANGE_DAY}\s*,?\s+20\d{{2}})\b",
     rf"(20\d{{2}}-\d{{2}}-\d{{2}})\s*{_SEP}\s*(20\d{{2}}-\d{{2}}-\d{{2}})",
 ]
 _NUMERIC_SPAN = re.compile(
@@ -68,17 +70,17 @@ _COMPACT_RANGE_PATTERNS = [
         lambda m: (f"{m.group(1)} {m.group(3)}", f"{m.group(2)} {m.group(3)}"),
     ),
     (
-        rf"([A-Z][a-z]+\s+{_RANGE_DAY}|{_RANGE_DAY}\s+[A-Z][a-z]+)\s*{_SEP}\s*{_OPTIONAL_WEEKDAY}"
-        rf"([A-Z][a-z]+\s+{_RANGE_DAY}|{_RANGE_DAY}\s+[A-Z][a-z]+),?\s+(20\d{{2}})",
+        rf"\b({_MONTH_NAME}\s+{_RANGE_DAY}|{_RANGE_DAY}\s+{_MONTH_NAME})\s*{_SEP}\s*{_OPTIONAL_WEEKDAY}"
+        rf"({_MONTH_NAME}\s+{_RANGE_DAY}|{_RANGE_DAY}\s+{_MONTH_NAME})\s*,?\s+(20\d{{2}})\b",
         lambda m: (f"{m.group(1)} {m.group(3)}", f"{m.group(2)} {m.group(3)}"),
     ),
     (
-        rf"([A-Z][a-z]+)\s+({_RANGE_DAY})\s*{_SEP}\s*{_OPTIONAL_WEEKDAY}({_RANGE_DAY}),?\s+(20\d{{2}})",
+        rf"\b({_MONTH_NAME})\s+({_RANGE_DAY})\s*{_SEP}\s*{_OPTIONAL_WEEKDAY}({_RANGE_DAY})\s*,?\s+(20\d{{2}})\b",
         lambda m: (f"{m.group(2)} {m.group(1)} {m.group(4)}", f"{m.group(3)} {m.group(1)} {m.group(4)}"),
     ),
     (
         # Never read the final two digits of a four-digit year as a second start day.
-        rf"(?<!\d)({_RANGE_DAY})\s*{_SEP}\s*{_OPTIONAL_WEEKDAY}({_RANGE_DAY})\s+([A-Z][a-z]+)\s+(20\d{{2}})",
+        rf"(?<!\d)({_RANGE_DAY})\s*{_SEP}\s*{_OPTIONAL_WEEKDAY}({_RANGE_DAY})\s+({_MONTH_NAME})\s*,?\s+(20\d{{2}})\b",
         lambda m: (f"{m.group(1)} {m.group(3)} {m.group(4)}", f"{m.group(2)} {m.group(3)} {m.group(4)}"),
     ),
 ]
@@ -113,9 +115,14 @@ _PAIRED_DATES = re.compile(
     rf"\bstart date:\s*({_NAMED_DATE})\s+end date:\s*({_NAMED_DATE})\b", re.I,
 )
 _COHORT_DATES = re.compile(
-    rf"\b(20\d{{2}}) program(?:me)? dates:\s*{_OPTIONAL_WEEKDAY}({_MONTH_NAME}\s+{_RANGE_DAY})"
+    rf"\b(?=Summer 20\d{{2}} dates:|20\d{{2}} program(?:me)? dates:)"
+    rf"(?:Summer )?(20\d{{2}}) (?:program(?:me)? )?dates:\s*{_OPTIONAL_WEEKDAY}({_MONTH_NAME}\s+{_RANGE_DAY})"
     rf"(?: \(Orientation\))?\s*{_SEP}\s*{_OPTIONAL_WEEKDAY}({_MONTH_NAME}\s+{_RANGE_DAY})"
     r"\b(?!,?\s*(?:\d|weeks?|months?|days?|or|and)\b|,?\s*20\d{2})", re.I,
+)
+_COHORT_NARRATIVE = re.compile(
+    rf"\bprogram(?:me)? (?:starting|begins? on) ({_MONTH_NAME}\s+{_RANGE_DAY}) "
+    rf"and (?:ending|ends? on) ({_MONTH_NAME}\s+{_RANGE_DAY}),?\s+(20\d{{2}})\b", re.I,
 )
 
 
@@ -133,6 +140,11 @@ def _date_ranges(text: str, *, application_window: bool = False) -> list[tuple[d
         if (start, end) in seen:
             return
         context = text[max(0, match.start() - 60):match.start()]
+        # A flattened next heading can look like a trailing year, including
+        # after an abbreviated month. Never resolve a conflicting edition.
+        heading = re.search(rf"\b{_PROGRAMME_LABEL}\s*:\s*$", context, re.I)
+        if heading and (start.year != int(heading[1]) or end.year != start.year):
+            return
         if _NON_EVENT_RANGE_CONTEXT.search(context) or bool(_APPLICATION_RANGE_CONTEXT.search(context)) != application_window:
             return
         seen.add((start, end))
@@ -164,7 +176,7 @@ def _date_ranges(text: str, *, application_window: bool = False) -> list[tuple[d
     if not ranges and not application_window and PROGRAMME_RE.search(text):
         # Only adjacent labelled endpoints. A payroll date, residency window
         # or reference deadline elsewhere on the page cannot supply the year.
-        labelled = [*_PAIRED_DATES.finditer(text), *_COHORT_DATES.finditer(text)]
+        labelled = [*_PAIRED_DATES.finditer(text), *_COHORT_DATES.finditer(text), *_COHORT_NARRATIVE.finditer(text)]
         if len(labelled) == 1:
             match = labelled[0]
             context = text[max(0, match.start() - 42):match.start()].rstrip()
@@ -174,6 +186,8 @@ def _date_ranges(text: str, *, application_window: bool = False) -> list[tuple[d
                 first, last = match.groups()[-2:]
                 if match.re is _COHORT_DATES:
                     first, last = f"{first} {match[1]}", f"{last} {match[1]}"
+                elif match.re is _COHORT_NARRATIVE:
+                    first, last = f"{match[1]} {match[3]}", f"{match[2]} {match[3]}"
                 add(match, _safe_parse_date(first), _safe_parse_date(last))
     if not application_window and not ranges and ":" in text:
         # Only adjacent time labels under a single matching programme heading.

@@ -124,6 +124,10 @@ def lab_attendance(title: str, text: str) -> dict[str, str]:
 _PROJECT = re.compile(
     r"\bresearch (?:groups?|teams?|projects?|assistants?)\b|"
     r"\b(?:faculty[- ]mentored research|hands-on research and mentorship|"
+    r"hands-on research under (?:your|a) (?:research |faculty )?mentor[’']s direction|"
+    r"collaborate closely with faculty mentors|"
+    r"participants are assigned to labs|"
+    r"personalized research mentorship[^.;]{0,110}conduct laboratory research|"
     r"research questions alongside faculty and graduate-student mentors|"
     r"work with (?:one|two|a) faculty mentors? on a (?:real )?project|"
     r"independent projects are also welcome, with the support of a faculty mentor|"
@@ -135,8 +139,12 @@ _PROJECT = re.compile(
 )
 
 
-def research_cohort_evidence(text: str) -> bool:
-    return (is_summer_research(text)
+def research_cohort_evidence(text: str, *, registered_title: str = "") -> bool:
+    named_cohort = bool(registered_title and re.search(
+        r"\bsummer (?:enrichment research experience|undergraduate research institute|"
+        r"undergrad research fellows|scholars program(?:me)?|program(?:me)?)\b", registered_title, re.I,
+    ))
+    return ((named_cohort if registered_title else is_summer_research(text))
             and not excluded_semester(text)
             and not re.search(
                 r"\b(?:(?:high|secondary)[- ]school (?:students?|pupils?|summer|research|REU)|"

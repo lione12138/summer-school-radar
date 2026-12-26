@@ -131,6 +131,8 @@ GENERIC_TITLES = {
     "top menu", "main menu", "menu", "navigation", "application", "applications",
     "apply", "register", "registration", "read more", "skip to main content",
     "student support", "opportunities", "vacancies", "about", "about us",
+    "benefits", "quicklinks", "quick links", "page content", "for whom?", "global main menu", "search",
+    "when and where?", "how to apply...", "how to apply",
     "contact", "contact us", "events archive", "upcoming events", "our events",
     "mobile menu", "our use of cookies", "cookies", "cookie settings", "newsletter", "featured", "featured posts",
 }
@@ -338,7 +340,8 @@ def extract_candidate(page: Page, profile: dict, *, as_of: date | None = None,
     cohort_signals = title_hint + (" Application" if page.source.evidence_urls.get("application") else "")
     if not academic and is_summer_research(title_hint) and not research_cohort_evidence(cohort_signals):
         return None
-    programme_type = "summer_research_programme" if academic or is_summer_research(title_hint) else _programme_type(text)
+    cohort = academic or is_summer_research(title_hint) or overrides.get("registered_cohort")
+    programme_type = "summer_research_programme" if cohort else _programme_type(text)
     if "funding_type" in overrides:
         funding_types = overrides["funding_type"]
     else:
@@ -683,7 +686,7 @@ def _title_candidates(page: Page):
                     raw_candidates.append(re.sub(r"^Home (?=.+\bREU Site\b)", "", heading))
         headings = [_heading_title(item) for item in soup.find_all(["h1", "h2"], limit=8)]
         if (page.source.programme_key and (has_programme_signal(_clean_title(page.title))
-                or re.fullmatch(r"[\w -]+ REU Summer 20\d{2}", _clean_title(page.title)))
+                or re.fullmatch(r"[\w -]+ REU(?: Summer 20\d{2})?", _clean_title(page.title)))
                 and not any(has_programme_signal(h) for h in headings)):
             raw_candidates.append(page.title)
         raw_candidates.extend(

@@ -9,8 +9,9 @@ from bs4 import BeautifulSoup
 from .date_extraction import _NAMED_DATE, _all_deadlines, _date_ranges, _jsonld_events, _safe_parse_date
 from .edition_links import visible_programme_html
 from .financial_evidence import CAMPUS_AWARD
+from .localized_school import localized_school
 from .models import Page
-from .programme_scope import is_summer_research, research_cohort_evidence
+from .programme_scope import ACADEMIC_HOST_RE, is_summer_research, research_cohort_evidence
 from .urls import safe_external_url
 from .utils import clean_space
 
@@ -216,6 +217,8 @@ def labelled_call(page: Page) -> dict:
     """Read only literal, visible claims. Never derive a year or location from a registry label."""
     if not page.html or page.stale_if_error or not page.source.programme_key or page.source.layer not in {"1", "1.5"}:
         return {}
+    if local := localized_school(page):
+        return local
     soup = visible_programme_html(page)
     text = _text(soup)
     if "Program Dates:" in text or "Summer Research Course:" in text:
@@ -234,6 +237,37 @@ def labelled_call(page: Page) -> dict:
     if len(periods) > 1:
         return {}
     result = _attendance(text, soup, periods[0][2]) if periods else {}
+    # A faculty may brand a supervised research cohort as a Scholars
+    # Program. Require its own title, application and single teaching period.
+    if (periods and page.url == page.source.url and not is_summer_research(page.title)
+            and re.split(r" [|–] ", page.title)[0] in text
+            and ACADEMIC_HOST_RE.search(urlsplit(page.url).hostname or "")
+            and re.search(r"\b(?:undergraduates?|college students?)\b", text, re.I)
+            and not re.search(r"\b(?:high school|secondary school|industry|corporate|"
+                              r"flexible dates|job openings|semester|study abroad)\b", text, re.I)
+            and research_cohort_evidence(text, registered_title=page.title)):
+        result.update(registered_cohort=True, programme_confirmed=True, title=re.split(r" [|–] ", page.title)[0])
+    if periods and page.url == page.source.url:
+        # A retrospective or all-caps banner can rank above the active call.
+        # Prefer the document title only when its edition matches the schedule.
+        name = page.title.partition(" | ")[0].strip()
+        year = str(periods[0][0].year)
+        if (re.findall(r"\b20\d{2}\b", name) == [year] and name in page.text
+                and (is_summer_research(name) or re.search(r"\bSummer School\b", name))
+                and not re.search(r"\b(?:past|previous|archive|recap|cancelled)\b", name, re.I)):
+            result.setdefault("title", name)
+        elif name.casefold().rstrip(".") == "how to apply":
+            calls = re.findall(rf"\bThe (Summer School [^.,;]{{4,90}}), Edition {year}, will take place\b", text)
+            if len(calls) == 1 and f" | {calls[0].removeprefix('Summer School ')} | " in page.title:
+                result["title"] = calls[0]
+    if (periods and page.url == page.source.url and re.search(r"\bfield camp\b", page.title, re.I)
+            and re.search(r"\b(?:geolog(?:y|ical)|geosciences?)\b", text, re.I)
+            and re.search(r"\b(?:mapping (?:projects?|exercises?|techniques?)|geologic(?:al)? mapping|"
+                          r"(?:geological|geoscience) field methods)\b", text, re.I)
+            and re.search(r"\b(?:students|undergraduates)\b", text, re.I)
+            and re.search(r"\b(?:apply|application|enroll(?:ment)?)\b", text, re.I)
+            and not re.search(r"\b(?:high school|secondary school|youth|recreational|jobs?)\b", text, re.I)):
+        result.update(title=page.title, programme_confirmed=True)
     if (len(periods) == 1 and re.fullmatch(r"[^|]{5,100} Advanced School 20\d{2}", page.title)
             and page.title.endswith(str(periods[0][0].year)) and page.title in page.text
             and re.search(r"\bscientific program(?:me)?\b", text, re.I)

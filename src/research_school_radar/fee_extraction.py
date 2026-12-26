@@ -54,7 +54,9 @@ _EXTERNAL_OPTIONS = re.compile(
     r"(Students of [^/\d]{3,90}) Free", re.I,
 )
 _OTHER_PAYMENT = re.compile(
-    r"\b(?:salar(?:y|ies)|stipends?|wages?|reimbursements?|cancell?ations?|refunds?|"
+    r"\b(?:salar(?:y|ies)|stipends?|studentships?|wages?|reimbursements?|cancell?ations?|refunds?|"
+    r"receive (?:approximately )?[£€$][\d,.]+ per (?:week|month|day)|"
+    r"receive (?:a |an )?(?:maximum )?award of [£€$][\d,.]+|"
     r"receive [\$£€][\d,.]+ in (?:their|your|a) research account|"
     r"travel costs? to/from [^.;]{1,120} will be provided|"
     r"administrati(?:on|ve) (?:fees?|charges?)|processing fee|penalt(?:y|ies)|"
@@ -261,7 +263,8 @@ def _extract_fee(text: str) -> str:
         [
             # A full stop within a price is a thousands or decimal separator,
             # not the end of the fee clause (e.g. €3.200 or 85.50 EUR).
-            r"\b(?:registration fees?|participation fees?|tuition fees?|course fees?|fees?|costs?)\b(?!\s*/\s*terms\b)[:\s-]+"
+            r"\b(?:registration fees?|participation fees?|tuition fees?|course fees?|fees?|costs?)\b"
+            r"(?!\s*/\s*terms\b|\s+to (?:them|the participants)\b)[:\s-]+"
             r"((?:[^.;\n]|(?<=\d)\.(?=\d)){1,100})",
             r"((?:(?:EUR|USD|GBP|CHF|CNY|RMB|JPY|INR|KRW|SGD|AUD|CAD)|[€$£])\s?\d[\d ,.]*\d\s+(?:registration|participation|tuition|course)?\s*(?:fees?|costs?))",
             r"(\d[\d ,.]*\d?\s?(?:EUR|USD|GBP|CHF|CNY|RMB|JPY|INR|KRW|SGD|AUD|CAD|€|\$|£)\s+(?:registration|participation|tuition|course)?\s*(?:fees?|costs?))",

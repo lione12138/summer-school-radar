@@ -1385,3 +1385,26 @@ price even when EUR normalization is missing. A notice that the interest
 form is not an application and that the portal will open later also blocks
 an open status. The 2027 NTU edition was excluded. Corrected venue, mode
 and organizer facts on four other editions need fresh audit approval.
+
+## 2026-12-27 — Expanding coverage to 600 enabled sources
+
+The review covered 345 distinct single-programme entries. We added 285
+across 270 hostnames and kept the ten previously disabled sources disabled.
+The new entries have eight explicit additional evidence URLs. They never
+expand to an institution-wide crawl. We set aside conflicting calendars,
+misleading membership and partial-award prices, mixed project schedules
+and other weak or ambiguous calls. The 403 retry interval is unchanged.
+
+Replaying the final 285 entries on the same saved pages at 2026-12-27 gave
+100 dated candidates under 36504a07 and 116 with the updated rules. Explicit
+deadlines increased from 42 to 47. Fourteen candidates reached a preliminary
+public tier before AI enrichment and audit, up from thirteen. These are
+measurements on the expansion sample, not independent recall estimates or
+counts of live opportunities. The other 102 extracted records stayed in
+review, and 169 inputs still lacked an extractable edition.
+
+The first regression run caught a compact abbreviated month range taking
+its year from the next programme heading. A conflicting edition label now
+blocks that reading. Student awards and weekly stipends are checked separately
+from participation charges. The deployment retains the audit and snapshot
+validation requirements.

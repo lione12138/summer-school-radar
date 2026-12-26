@@ -159,6 +159,16 @@ programme heading in `main` over navigation headings. It treats application
 windows, research dates and financial support as separate evidence. A fetched
 page without an extractable edition remains observable in source health.
 
+The December 2026 expansion brought the enabled registry to 600 entries.
+The 285 additional calls have 8 explicit supporting pages. Supporting pages
+are evidence for their parent programme and do not count as new sources.
+For registered single programmes, a dated field camp needs student intake
+and geological fieldwork evidence. An academic summer scholars programme
+needs a research project or supervision, a single period and an application
+signal. Portuguese and Spanish school pages use labelled teaching periods
+separate from enrolment dates. Unresolved sessions stay out of this path.
+Weekly stipends and student awards do not establish participant fees.
+
 `record_audit.max_records` limits uncached records per run (120 in the
 production profile, 80 when omitted),
 separately from the extraction page budget. Cached results are revalidated

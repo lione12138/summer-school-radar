@@ -52,6 +52,80 @@ def test_cohort_schedule_requires_adjacent_endpoints():
     assert not _date_ranges(call + "Applications will be accepted from May 1, 2027 to June 1, 2027")
 
 
+def test_edited_calendar_typography_preserves_event_evidence():
+    for text, first, last in (
+        ("May 24 th – July 30 th , 2027", (5, 24), (7, 30)),
+        ("June 7 th through Friday, July 9 th , 2027", (6, 7), (7, 9)),
+        ("12-16 July , 2027", (7, 12), (7, 16)),
+        ("Jun. 7 – Aug. 6, 2027", (6, 7), (8, 6)),
+        ("June 7, 2027 – Aug. 6, 2027", (6, 7), (8, 6)),
+    ):
+        assert _date_ranges(text) == [(date(2027, *first), date(2027, *last), text)]
+        assert not _date_ranges("Registration period: " + text)
+        assert not _date_ranges("Hotel booking " + text)
+
+
+def test_cohort_label_only_governs_its_own_span():
+    call = "Example Summer Research Program. "
+    for schedule in ("Summer 2027 dates: June 21 to August 27",
+                     "program starting June 21 and ending August 27, 2027"):
+        assert _date_ranges(call + schedule) == [(date(2027, 6, 21), date(2027, 8, 27), schedule)]
+        assert not _date_ranges(call + "Application " + schedule)
+    assert not _date_ranges(call + "2027 dates: June 21 to August 27")
+    assert not _date_ranges(call + "Summer 2027 dates: June 21 to August 27 or September 1")
+
+
+def test_registered_science_cohort_requires_supervised_research():
+    title = "Neuroscience Summer Scholars Program"
+    call = (f"{title} at Example University. Undergraduates receive personalized research mentorship, "
+            "conduct laboratory research and present their findings. June 1 – July 30, 2027. "
+            "Application deadline: February 2, 2027.")
+    row, = extract_with_programme_evidence([_page(title, call)], {})
+    assert row.type == "summer_research_programme" and row.deadline == date(2027, 2, 2)
+    assert row.title == title
+    for bad in (call.replace("conduct laboratory research", "attend a lecture"),
+                call + " High school students only.", call + " Flexible dates.",
+                call + " June 1 – July 20, 2027.", call.replace("Application deadline", "Payment due")):
+        assert not extract_with_programme_evidence([_page(title, bad)], {})
+
+
+def test_current_registered_title_wins_over_retrospective():
+    title = "2027 Lab Research Experience for Undergraduates"
+    text = (f"{title} at Example University. Faculty-mentored research. June 1 – July 30, 2027. "
+            "Application deadline: February 2, 2027.")
+    html = f"<main><h1>Training through our 2026 REU Program</h1><p>{text}</p></main>"
+    row, = extract_with_programme_evidence([_page(title + " | Lab", text, html)], {})
+    assert row.title == title and row.identity_key == "example-school:2027"
+
+
+def test_application_heading_needs_a_matching_named_course():
+    title = "How To Apply... | Data Science | Example University"
+    text = ("The Summer School Data Science, Edition 2027, will take place from 12-16 July , 2027. "
+            "Application deadline: February 8, 2027.")
+    row, = extract_with_programme_evidence([_page(title, text)], {})
+    assert row.title == "Summer School Data Science"
+
+
+def test_field_camp_needs_geological_fieldwork_and_student_intake():
+    title = "Geoscience Field Camp"
+    text = (f"{title}. University students complete weekly mapping projects. "
+            "May 17 - June 18, 2027. Application deadline: February 8, 2027.")
+    row, = extract_with_programme_evidence([_page(title, text)], {})
+    assert row.title == title and row.duration_days == 33
+    for bad in (text.replace("mapping projects", "hikes"), text + " Youth activities.",
+                text.replace("Application deadline", "Payment due")):
+        assert not extract_with_programme_evidence([_page(title, bad)], {})
+
+
+def test_student_income_is_not_an_admission_charge():
+    for text in ("Accepted students receive approximately $600 per week in financial support.",
+                 "Studentship: £500 per week, paid in two instalments.",
+                 "Each student will receive a maximum award of $7,000.",
+                 "Research at no cost to them - and publish more than 400 peer-reviewed publications."):
+        assert not _extract_fee(text)
+        assert "850" in _extract_fee(text + " Registration fee: €850.")
+
+
 def test_programme_deadlines_require_application_context():
     assert _extract_deadline("Application Materials Due: February 1, 2027") == date(2027, 2, 1)
     assert _extract_deadline("Applications must be submitted before January 15, 2027.") == date(2027, 1, 15)
