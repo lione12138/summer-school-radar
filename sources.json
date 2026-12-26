@@ -980,6 +980,7 @@
   {
     "name": "DAAD Short Courses",
     "url": "https://www.daad.de/en/study-and-research-in-germany/scholarships/daad-scholarships/",
+    "monthly_on_403": true,
     "layer": 1,
     "region": "continental Europe",
     "source_type": "funding_body",
@@ -1434,6 +1435,7 @@
   {
     "name": "GESIS Summer School",
     "url": "https://www.gesis.org/en/gesis-training/what-we-offer/summer-school-in-survey-methodology",
+    "monthly_on_403": true,
     "layer": 1,
     "region": "continental Europe",
     "source_type": "research_training_provider",
@@ -1466,6 +1468,7 @@
   {
     "name": "GESIS Fall Seminar in Computational Social Science",
     "url": "https://www.gesis.org/en/gesis-training/what-we-offer/fall-seminar-in-computational-social-science",
+    "monthly_on_403": true,
     "layer": 1,
     "region": "continental Europe",
     "source_type": "research_training_provider",
@@ -1498,6 +1501,7 @@
   {
     "name": "GESIS Spring Seminar",
     "url": "https://www.gesis.org/en/gesis-training/what-we-offer/spring-seminar-cutting-edge-methods",
+    "monthly_on_403": true,
     "layer": 1.5,
     "region": "continental Europe",
     "source_type": "research_training_provider",
@@ -1690,6 +1694,7 @@
   {
     "name": "EITM Institute",
     "url": "https://eitminstitute.org/",
+    "monthly_on_403": true,
     "layer": 1.5,
     "region": "global",
     "source_type": "research_training_provider",
@@ -3110,6 +3115,7 @@
   {
     "name": "Lamont-Doherty",
     "url": "https://lamont.columbia.edu/events",
+    "monthly_on_403": true,
     "layer": 1.5,
     "region": "North America",
     "source_type": "research_institute",
@@ -3682,7 +3688,7 @@
   },
   {
     "name": "Cyprus Institute",
-    "url": "https://www.cyi.ac.cy/index.php/education/graduate-school/summer-schools.html",
+    "url": "https://www.cyi.ac.cy/index.php/education/training-programs/summer-winter-schools.html",
     "layer": 2,
     "region": "continental Europe",
     "source_type": "research_institute",
@@ -3694,7 +3700,6 @@
       "summer school"
     ],
     "notes": "The Cyprus Institute graduate school runs summer schools in climate, computational science, and machine learning.",
-    "notes_zh": "The Cyprus Institute \u7814\u7a76\u751f\u9662\u5f00\u8bbe\u6c14\u5019\u3001\u8ba1\u7b97\u79d1\u5b66\u4e0e\u673a\u5668\u5b66\u4e60\u6691\u671f\u5b66\u6821\u3002",
     "health": {
       "name": "Cyprus Institute",
       "status": "healthy",
@@ -3715,6 +3720,7 @@
   {
     "name": "AGU",
     "url": "https://www.agu.org/",
+    "monthly_on_403": true,
     "layer": 1,
     "region": "North America",
     "source_type": "scientific_society",
@@ -3843,7 +3849,7 @@
   },
   {
     "name": "LSA Linguistic Institute",
-    "url": "https://www.linguisticsociety.org/content/institute",
+    "url": "https://center.uoregon.edu/LSA/2027/",
     "layer": 1,
     "region": "North America",
     "source_type": "scientific_society",
@@ -3853,8 +3859,8 @@
       "language",
       "summer institute"
     ],
-    "notes": "The Linguistic Society of America's biennial summer Linguistic Institute, a major funded linguistics training school.",
-    "notes_zh": "\u7f8e\u56fd\u8bed\u8a00\u5b66\u4f1a\u6bcf\u4e24\u5e74\u4e3e\u529e\u4e00\u6b21\u7684\u590f\u5b63\u8bed\u8a00\u5b66\u8bb2\u4e60\u73ed\uff0c\u662f\u4e00\u4e2a\u91cd\u8981\u7684\u6709\u8d44\u52a9\u7684\u8bed\u8a00\u5b66\u57f9\u8bad\u5b66\u6821\u3002",
+    "notes": "The University of Oregon hosts the 2027 Linguistic Institute. Check fellowship deadlines separately from registration and review the host URL for the next edition.",
+    "notes_zh": "\u4fc4\u52d2\u5188\u5927\u5b66\u627f\u529e 2027 \u5e74\u8bed\u8a00\u5b66\u6691\u671f\u5b66\u9662\u3002\u5956\u5b66\u91d1\u7533\u8bf7\u548c\u8bfe\u7a0b\u6ce8\u518c\u7684\u65f6\u95f4\u4e0d\u540c\uff0c\u4e0b\u5c4a\u9700\u6838\u5bf9\u627f\u529e\u5b66\u6821\u3002",
     "health": {
       "name": "LSA Linguistic Institute",
       "status": "healthy",
@@ -4495,18 +4501,20 @@
   },
   {
     "name": "Friday Harbor Laboratories",
-    "url": "https://fhl.uw.edu/",
-    "layer": 2,
+    "url": "https://fhl.uw.edu/courses/summer-research-internships/",
+    "layer": 1,
     "region": "North America",
-    "source_type": "university_institute",
+    "source_type": "research_training_provider",
+    "programme_key": "uw-friday-harbor-reu-blinks",
+    "follow_links": false,
     "keywords": [
       "marine biology",
       "oceanography",
       "ecology",
-      "field course"
+      "marine science"
     ],
-    "notes": "University of Washington Friday Harbor Labs; funded marine science field courses and summer programmes.",
-    "notes_zh": "University of Washington Friday Harbor Labs\uff1b\u63d0\u4f9b\u8d44\u52a9\u7684\u6d77\u6d0b\u79d1\u5b66\u91ce\u5916\u8bfe\u7a0b\u548c\u6691\u671f\u9879\u76ee\u3002",
+    "notes": "University of Washington REU\u2013Blinks research placements. Funding eligibility differs by track. The separate summer courses for credit have their own costs and application dates.",
+    "notes_zh": "\u534e\u76db\u987f\u5927\u5b66\u6d77\u6d0b\u79d1\u5b66\u6691\u7814\u3002REU \u4e0e Blinks \u4e24\u7c7b\u8d44\u52a9\u7684\u7533\u8bf7\u8d44\u683c\u4e0d\u540c\u3002\u53e6\u8bbe\u7684\u6691\u671f\u5b66\u5206\u8bfe\u6709\u72ec\u7acb\u7684\u6536\u8d39\u548c\u7533\u8bf7\u65e5\u671f\u3002",
     "health": {
       "name": "Friday Harbor Laboratories",
       "status": "healthy",
@@ -4590,6 +4598,7 @@
   {
     "name": "Argonne ATPESC",
     "url": "https://extremecomputingtraining.anl.gov/",
+    "monthly_on_403": true,
     "layer": 2,
     "region": "North America",
     "source_type": "agency",
@@ -4814,6 +4823,7 @@
   {
     "name": "MBL Courses",
     "url": "https://www.mbl.edu/education/courses",
+    "monthly_on_403": true,
     "layer": 1.5,
     "region": "North America",
     "source_type": "research_institute",
@@ -4939,6 +4949,7 @@
   {
     "name": "CIFAR DLRL Summer School",
     "url": "https://dlrl.ca/",
+    "monthly_on_403": true,
     "layer": 2,
     "region": "North America",
     "source_type": "summer_school",
@@ -5095,6 +5106,7 @@
   {
     "name": "Summer School in Social Sciences Methods",
     "url": "https://www.ssm.usi.ch/en/course-list/hybrid-methods",
+    "monthly_on_403": true,
     "layer": 1.5,
     "region": "continental Europe",
     "source_type": "research_training_provider",
@@ -5288,6 +5300,7 @@
   {
     "name": "IHR History",
     "url": "https://www.history.ac.uk/",
+    "monthly_on_403": true,
     "layer": 2,
     "region": "UK",
     "source_type": "research_institute",
@@ -5413,18 +5426,18 @@
   },
   {
     "name": "Physalia Courses",
-    "url": "https://www.physalia-courses.org/",
+    "url": "https://www.physalia-courses.org/courses-workshops/",
     "layer": 2,
     "region": "continental Europe",
-    "source_type": "research_network",
+    "source_type": "research_training_provider",
     "keywords": [
       "bioinformatics",
       "data analysis",
       "computational biology",
       "statistics"
     ],
-    "notes": "Physalia-Courses; intensive bioinformatics and data-analysis courses for the life sciences.",
-    "notes_zh": "Physalia-Courses\uff1b\u9762\u5411\u751f\u547d\u79d1\u5b66\u7684\u5bc6\u96c6\u578b\u751f\u7269\u4fe1\u606f\u5b66\u4e0e\u6570\u636e\u5206\u6790\u8bfe\u7a0b\u3002",
+    "notes": "Check the venue on each course. Separate course-only rates from optional lodging and meals and confirm the registration deadline.",
+    "notes_zh": "\u6309\u8bfe\u7a0b\u6838\u5b9e\u7ebf\u4e0b\u5730\u70b9\u548c\u6ce8\u518c\u622a\u6b62\u65e5\uff0c\u533a\u5206\u8bfe\u7a0b\u8d39\u548c\u53ef\u9009\u98df\u5bbf\u5957\u9910\u3002",
     "health": {
       "name": "Physalia Courses",
       "status": "healthy",
@@ -5507,6 +5520,7 @@
   {
     "name": "Alan Turing Institute",
     "url": "https://www.turing.ac.uk/events",
+    "monthly_on_403": true,
     "layer": 1.5,
     "region": "UK",
     "source_type": "research_institute",
@@ -5662,18 +5676,20 @@
   },
   {
     "name": "KITP",
-    "url": "https://www.kitp.ucsb.edu/activities/upcoming-programs",
+    "url": "https://www.kitp.ucsb.edu/activities/qbio-m27",
     "layer": 1.5,
     "region": "North America",
-    "source_type": "research_institute",
+    "source_type": "research_training_provider",
+    "programme_key": "kitp-qbio-school",
+    "follow_links": false,
     "keywords": [
       "theoretical physics",
       "condensed matter",
       "astrophysics",
       "biophysics"
     ],
-    "notes": "Kavli Institute for Theoretical Physics (UC Santa Barbara); programmes and schools across theoretical physics.",
-    "notes_zh": "Kavli Institute for Theoretical Physics\uff08UC Santa Barbara\uff09\uff1b\u6db5\u76d6\u7406\u8bba\u7269\u7406\u5404\u65b9\u5411\u7684\u9879\u76ee\u4e0e\u6691\u671f\u5b66\u6821\u3002",
+    "notes": "KITP Santa Barbara Advanced School of Quantitative Biology. Review the edition annually on the QBio calendar. Count required room and board separately from any requested assistance.",
+    "notes_zh": "\u52a0\u5dde\u5927\u5b66\u5723\u5854\u82ad\u82ad\u62c9\u5206\u6821 KITP \u5b9a\u91cf\u751f\u7269\u5b66\u9ad8\u7ea7\u5b66\u6821\u3002\u6bcf\u5e74\u6838\u5bf9\u5f53\u5c4a\u9879\u76ee\uff0c\u5c06\u5fc5\u7f34\u98df\u5bbf\u8d39\u548c\u9700\u7533\u8bf7\u7684\u8d44\u52a9\u5206\u522b\u5217\u660e\u3002",
     "health": {
       "name": "KITP",
       "status": "healthy",
@@ -6504,5 +6520,89 @@
     ],
     "notes": "Annual research school. Tuition support and competitive travel and accommodation grants have different eligibility rules.",
     "notes_zh": "\u673a\u5668\u5b66\u4e60\u4e0e\u4eba\u5de5\u667a\u80fd\u5de5\u7a0b\u6691\u6821\u3002\u5b66\u8d39\u51cf\u514d\u548c\u7ade\u4e89\u6027\u5dee\u65c5\u3001\u4f4f\u5bbf\u8865\u52a9\u7684\u8d44\u683c\u6761\u4ef6\u4e0d\u540c\u3002"
+  },
+  {
+    "name": "European Southern Observatory",
+    "url": "https://www.eso.org/sci/meetings/2027/SummerResearch2027.html",
+    "layer": 1,
+    "region": "continental Europe",
+    "source_type": "research_training_provider",
+    "programme_key": "eso-summer-research",
+    "follow_links": false,
+    "evidence_urls": {
+      "application": "https://www.eso.org/sci/meetings/2027/SummerResearch2027/eligibilitydates.html"
+    },
+    "keywords": [
+      "astronomy",
+      "astrophysics",
+      "cosmology"
+    ],
+    "notes": "Check the annual Garching programme and eligibility together. Travel is covered. Students pay for arranged accommodation and living costs from their stipend.",
+    "notes_zh": "\u6bcf\u5e74\u540c\u6b65\u6838\u5bf9\u5fb7\u56fd\u52a0\u5174\u6691\u7814\u9879\u76ee\u4e0e\u62a5\u540d\u6761\u4ef6\u3002\u4e3b\u529e\u65b9\u627f\u62c5\u5f80\u8fd4\u4ea4\u901a\uff0c\u5b66\u751f\u4ece\u6d25\u8d34\u4e2d\u652f\u4ed8\u98df\u5bbf\u8d39\u7528\u3002\u533a\u5206\u56fd\u7c4d\u4f18\u5148\u4e0e\u56fd\u7c4d\u9650\u5236\u3002"
+  },
+  {
+    "name": "Texas Advanced Computing Center",
+    "url": "https://tacc.utexas.edu/education/undergraduates-graduates/reu/",
+    "layer": 1,
+    "region": "North America",
+    "source_type": "research_training_provider",
+    "programme_key": "tacc-cyberinfrastructure-reu",
+    "follow_links": false,
+    "keywords": [
+      "high performance computing",
+      "data science",
+      "artificial intelligence"
+    ],
+    "notes": "UT Austin undergraduate research. Check enrolment, age and U.S. citizenship or permanent residence. Any exception depends on funding. Conference travel is a separate award.",
+    "notes_zh": "\u5f97\u5dde\u5927\u5b66\u5965\u65af\u6c40\u5206\u6821\u672c\u79d1\u6691\u7814\u3002\u6838\u5bf9\u5728\u8bfb\u3001\u5e74\u9f84\u3001\u7f8e\u56fd\u516c\u6c11\u6216\u6c38\u4e45\u5c45\u6c11\u6761\u4ef6\u3002\u4f8b\u5916\u540d\u989d\u89c6\u7ecf\u8d39\u800c\u5b9a\uff0c\u4f1a\u8bae\u5dee\u65c5\u8d44\u52a9\u53e6\u884c\u8bc4\u9009\u3002"
+  },
+  {
+    "name": "Washington University in St. Louis Department of Physics",
+    "url": "https://physics.washu.edu/reu",
+    "layer": 1,
+    "region": "North America",
+    "source_type": "research_training_provider",
+    "programme_key": "washu-physics-reu",
+    "follow_links": false,
+    "keywords": [
+      "physics",
+      "artificial intelligence",
+      "machine learning"
+    ],
+    "notes": "Faculty-led summer research in St. Louis. Verify citizenship and undergraduate status. Check accommodation separately from the weekly stipend and travel coverage.",
+    "notes_zh": "\u5723\u8def\u6613\u65af\u534e\u76db\u987f\u5927\u5b66\u7269\u7406\u6691\u7814\u3002\u6838\u5b9e\u56fd\u7c4d\u6216\u6c38\u4e45\u5c45\u7559\u8d44\u683c\u548c\u672c\u79d1\u5728\u8bfb\u8981\u6c42\uff0c\u5206\u522b\u6838\u5bf9\u4f4f\u5bbf\u3001\u5468\u6d25\u8d34\u4e0e\u5dee\u65c5\u3002"
+  },
+  {
+    "name": "European University Viadrina",
+    "url": "https://www.rewi.europa-uni.de/en/studium/summer-school/index.html",
+    "layer": 1,
+    "region": "continental Europe",
+    "source_type": "summer_school",
+    "programme_key": "viadrina-european-human-rights",
+    "follow_links": false,
+    "keywords": [
+      "human rights",
+      "international law",
+      "law"
+    ],
+    "notes": "European human rights summer course in Frankfurt (Oder). Check scholarship availability, expenses outside tuition and separate application routes.",
+    "notes_zh": "\u5965\u5f97\u6cb3\u7554\u6cd5\u5170\u514b\u798f\u7684\u6b27\u6d32\u4eba\u6743\u6691\u671f\u8bfe\u7a0b\u3002\u6309\u5f53\u5c4a\u8bf4\u660e\u786e\u8ba4\u662f\u5426\u63d0\u4f9b\u5956\u5b66\u91d1\u3001\u5b66\u8d39\u4e0d\u542b\u7684\u5f00\u652f\u548c\u4e0d\u540c\u5b66\u751f\u7684\u7533\u8bf7\u6e20\u9053\u3002"
+  },
+  {
+    "name": "Leibniz Science Campus RECOMENT",
+    "url": "https://www.lwc-recoment.de/en/events/international-summer-school-programme/summer-school-trier-2027",
+    "layer": 1,
+    "region": "continental Europe",
+    "source_type": "research_training_provider",
+    "programme_key": "recoment-trier-summer-school",
+    "follow_links": false,
+    "keywords": [
+      "social sciences",
+      "climate change",
+      "humanities",
+      "sustainability"
+    ],
+    "notes": "Trier interdisciplinary research school. Verify admission by abstract, the teaching dates and the separate accommodation period. Travel is self-funded.",
+    "notes_zh": "\u7279\u91cc\u5c14\u8de8\u5b66\u79d1\u6691\u6821\u3002\u533a\u5206\u7533\u8bf7\u6458\u8981\u548c\u5f55\u53d6\u540e\u8bba\u6587\u7684\u63d0\u4ea4\u671f\u9650\uff0c\u5206\u522b\u6838\u5bf9\u6388\u8bfe\u4e0e\u4f4f\u5bbf\u65e5\u671f\u3002\u5dee\u65c5\u81ea\u7406\u3002"
   }
 ]
