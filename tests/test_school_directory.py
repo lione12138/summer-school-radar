@@ -47,7 +47,7 @@ def html(i, *, detail=False):
     return f'<main><article class="node--type-school">{body}{dates}</article></main>'
 
 
-def collect(monkeypatch, listing, transform=lambda body: body, *, today=DAY):
+def collect(monkeypatch, listing, transform=lambda body: body, *, today=DAY, topics=()):
     requested = []
     def fetch(source, http_cache):
         requested.append(source.url)
@@ -61,16 +61,16 @@ def collect(monkeypatch, listing, transform=lambda body: body, *, today=DAY):
     monkeypatch.setattr(directory, "fetch_source", fetch)
     outcomes = []
     with evaluation_date(today):
-        rows, errors = collect_api_candidates({}, [SOURCE], outcomes=outcomes)
+        rows, errors = collect_api_candidates({"preferred_topics": list(topics)}, [SOURCE], outcomes=outcomes)
     return requested, rows, errors, outcomes[0]
 
 
 def test_nearest_deadlines_first_and_shared_rules_have_their_own_citation(monkeypatch):
-    listing = TERMS + "".join(html(i) for i in range(10, 0, -1))
+    listing = TERMS + "".join(html(i) for i in range(19, 0, -1))
     visits, rows, errors, result = collect(monkeypatch, listing, today=date(2027, 2, 2))
-    assert not errors and result.succeeded and len(result.evidence_pages) == len(visits) == 9
-    assert [r.deadline.day for r in rows] == list(range(2, 10))
-    assert len({r.identity_key for r in rows}) == 8
+    assert not errors and result.succeeded and len(result.evidence_pages) == len(visits) == 16
+    assert [r.deadline.day for r in rows] == list(range(2, 17))
+    assert len({r.identity_key for r in rows}) == 15
     first = rows[0]
     assert first.application_link == FORM and first.location == "Rome, Italy"
     assert first.duration_days == 9 and first.mode == "in-person"
@@ -100,3 +100,53 @@ def test_no_guessing_from_missing_shared_terms_or_ambiguous_links(monkeypatch):
     visits, rows, _, _ = collect(monkeypatch, TERMS + html(1) + html(1) +
                                  html(2).replace('href="/2"', 'href="https://elsewhere.test/2"'))
     assert visits == [ROOT] and not rows
+
+
+def test_classification_uses_overview_and_retains_independent_mentions(monkeypatch):
+    def course(markup):
+        return markup.replace(
+            "Lectures will cover hybrid approaches to geometry.",
+            "Its main applications are in mathematical physics and applied mathematics. "
+            "Later we consider software architecture."
+        ).replace("To apply", field("courses", "Design. Lecture on particle physics.") + "To apply")
+
+    vocabulary = ("physics", "mathematical physics", "architecture", "design", "particle physics",
+                  "mathematics", "applied mathematics")
+    _, rows, _, _ = collect(monkeypatch, TERMS + html(1), course, topics=vocabulary)
+    row = rows[0]
+    assert row.topic_keywords == ["mathematical physics", "applied mathematics"]
+    assert row.evidence_sources["topic_evidence"] == row.source_url
+    assert all(value in row.summary for value in row.topic_evidence.values())
+
+    _, rows, _, _ = collect(monkeypatch, TERMS + html(1),
+                            lambda m: course(m).replace("complex manifolds", "physics and complex manifolds"),
+                            topics=vocabulary)
+    assert "physics" in rows[0].topic_keywords
+    _, rows, _, _ = collect(monkeypatch, TERMS + html(1), course, topics=["design"])
+    assert not rows[0].topic_keywords and "topic_evidence" not in rows[0].evidence_sources
+    _, rows, _, _ = collect(monkeypatch, TERMS + html(1), course, topics=["mathematical geometry"])
+    assert rows[0].topic_evidence == {"mathematical geometry": rows[0].title}
+
+
+def test_named_organizers_require_complete_unambiguous_roles_and_exclude_contacts(monkeypatch):
+    def labelled(key, label, value):
+        return field(key, value).replace('<div class="field__item">',
+                                         f'<div class="field__label">{label}</div><div class="field__item">')
+
+    local = labelled("local-organizer", "Local organizer", "Jo Lee")
+    external = labelled("external-organizer", "External organizer", "Alba Ruiz")
+    roles = (external + labelled("affiliation-ext-org", "Affiliation external organizer", "Institute A")
+             + field("email-local-organizer", "support@example.org")
+             + local + labelled("affiliation-loc-org", "Affiliation local organizer", "Institute B"))
+
+    def organizer(extra):
+        _, rows, _, _ = collect(monkeypatch, TERMS + html(1), lambda m: m.replace("To apply", extra + "To apply"))
+        return rows[0].organizer
+
+    assert organizer(roles) == (
+        "Math Institute · External organizer Alba Ruiz (Institute A) · Local organizer Jo Lee (Institute B)"
+    )
+    for ambiguous in (roles + external, roles.replace(local, ""), roles.replace("Local organizer", "Contact"),
+                      roles.replace("Jo Lee", "Jo Lee contact@example.org"),
+                      roles.replace("Institute B", "Institute B +12 345 6789")):
+        assert organizer(ambiguous) == SOURCE.name

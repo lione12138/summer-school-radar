@@ -11,9 +11,12 @@ from .date_extraction import _safe_parse_date
 from .extract import _region_priority
 from .models import Candidate, Page
 from .run_date import current_date
-from .topic_taxonomy import classify_topics
+from .topic_taxonomy import classify_topics, topic_match
 from .urls import safe_external_url
 from .utils import clean_space
+
+
+MAX_SCHOOL_DETAILS = 15
 
 
 @dataclass(frozen=True)
@@ -106,6 +109,53 @@ def _shared_terms(listing, soup):
     return fee, support[0], audience[0], portals
 
 
+def _organizers(article, network):
+    """Use the two explicitly labelled roles, never adjacent contact fields."""
+    parts = [network]
+    for role, suffix in (("External organizer", "ext"), ("Local organizer", "loc")):
+        values = []
+        for key, label in ((role.lower().replace(" ", "-"), role),
+                           (f"affiliation-{suffix}-org", f"Affiliation {role.lower()}")):
+            field = _field(article, key)
+            if not field or _text(field.select_one(".field__label")) != label:
+                return network
+            items = field.select(".field__item", limit=2)
+            if len(items) != 1 or items[0].find(True):
+                return network
+            value = _text(items[0])
+            if (not value or len(value) > 100 or len(re.findall(r"\d", value)) > 4
+                    or re.search(r"@|://|\b(?:tel|email|contact|phone)\b", value, re.I)):
+                return network
+            values.append(value)
+        name, affiliation = values
+        if len(name.split()) < 2 or not all(c.isalpha() or c in " .’'-" for c in name):
+            return network
+        parts.append(f"{role} {name} ({affiliation})")
+    return " · ".join(parts)
+
+
+def _school_topics(title, overview, vocabulary):
+    """Keep the subject of the school separate from individual lecture titles."""
+    # A short term nested in a more specific discipline is not independent
+    # evidence. Keep both when the short term also appears on its own.
+    # Keep the heading and description on different lines so an evidence
+    # excerpt cannot silently join two non-adjacent parts of the source.
+    text = f"{title}\n{overview}"
+    matches = [term for term in vocabulary if topic_match(term, text)]
+    nested = set()
+    for term in matches:
+        longer = [other for other in matches if term != other and topic_match(term, other)]
+        if longer:
+            pattern = r"(?<!\w)(?:" + "|".join(map(re.escape, longer)) + r")(?!\w)"
+            if not topic_match(term, re.sub(pattern, " ", text, flags=re.I)):
+                nested.add(term)
+    topics = classify_topics(title, text, [term for term in vocabulary if term not in nested])
+    for term, excerpt in topics.evidence.items():
+        if "\n" in excerpt:
+            topics.evidence[term] = title if topic_match(term, title) else excerpt.split("\n", 1)[1]
+    return topics
+
+
 def _school(listing, detail, card, terms, profile):
     title, city, schedule = card
     soup = _document(detail)
@@ -132,14 +182,17 @@ def _school(listing, detail, card, terms, profile):
     if not body or len(_text(body)) < 60:
         return None
     start, end = schedule.start, schedule.end
-    topics = classify_topics(title, _text(body), profile.get("preferred_topics", []))
     # The opening two sentences normally introduce the audience and topic.
     # Leave out the longer syllabus and duplicate restatements farther down.
     overview = " ".join(re.split(r"(?<=[.!?])\s+(?=[A-ZÀ-Þ])", _text(body), maxsplit=2)[:2])
     if len(overview) > 650:
         overview = overview[:650].rsplit(" ", 1)[0] + "…"
+    topics = _school_topics(title, overview, profile.get("preferred_topics", []))
+    origins = {field: listing.url for field in ("location", "eligibility", "funding", "funding_scope", "fee")}
+    if topics.evidence:
+        origins["topic_evidence"] = detail.url
     return Candidate(
-        title=title, type="research training", organizer=listing.source.name,
+        title=title, type="research training", organizer=_organizers(article, listing.source.name),
         source_layer=listing.source.layer, region_priority=_region_priority(listing.source.region, profile),
         location=f"{city}, {schedule.country}", mode="in-person", mode_evidence=_text(_field(article, "info-address")),
         start_date=start, end_date=end, duration_days=(end - start).days + 1,
@@ -152,7 +205,7 @@ def _school(listing, detail, card, terms, profile):
         eligibility=eligibility, target_level="uncertain", summary=overview,
         source_url=detail.url, application_link=next(iter(portals)), recommendation_reason="", risk_points="",
         identity_key=f"{detail.url}#{start.isoformat()}",
-        evidence_sources={field: listing.url for field in ("location", "eligibility", "funding", "funding_scope", "fee")},
+        evidence_sources=origins,
     )
 
 
@@ -165,7 +218,7 @@ def school_directory(profile, http_cache=None, *, source, pages):
     terms = _shared_terms(listing, soup)
     records, errors = [], []
     pages.append(listing)
-    for url, card in cards[:8]:
+    for url, card in cards[:MAX_SCHOOL_DETAILS]:
         try:
             detail: Page = fetch_source(replace(source, url=url, registry_id=source.source_id), http_cache=http_cache)
             if detail.url == url and not detail.stale_if_error:

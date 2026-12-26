@@ -41,6 +41,8 @@ def render_sources_page(
             ("unknown", "Not measured", "尚未测量"),
         ]
     ]
+    if outcomes["deferred"]:
+        coverage.append(("deferred", outcomes["deferred"], "Retry scheduled", "等待复查"))
     repeated_empty = sum(_repeated_empty(s, outcome) for s, (_, outcome) in zip(registry, classifications))
     choices = [
         ("", len(registry), "All sources", "全部来源"),
@@ -110,6 +112,8 @@ def _source_classification(source: dict[str, Any]) -> tuple[str, str]:
     if not source.get("enabled", True):
         return "disabled", "disabled"
     health = source.get("health") or {}
+    if health.get("deferred_until"):
+        return "attention", "deferred"
     if health.get("status") == "failed" or int(health.get("consecutive_failures", 0) or 0) > 0:
         return "attention", "failed"
     if health.get("status") != "healthy":
@@ -142,7 +146,7 @@ def _source_row(source: dict[str, Any], state: str, outcome: str) -> str:
     keywords_cn = "、".join(topic_zh(value) for value in keyword_values)
     notes = str(source.get("notes", ""))
     notes_cn = str(source.get("notes_zh", ""))
-    health_status, last_success, failures = _health_fields(source)
+    health_status, last_success, failures = _health_fields(source, outcome)
     health = source.get("health") or {}
     blocked_domains = _list_value(source.get("blocked_link_domains"))
     if blocked_domains:
@@ -167,8 +171,8 @@ def _source_row(source: dict[str, Any], state: str, outcome: str) -> str:
         extraction_health=_extraction_label(outcome, health),
         last_success=last_success,
         failures=failures,
-        scanner_records=health.get("scanner_records", "—"),
-        public_records=health.get("public_open_records", "—"),
+        scanner_records="—" if outcome == "deferred" else health.get("scanner_records", "—"),
+        public_records="—" if outcome == "deferred" else health.get("public_open_records", "—"),
         layer=str(source.get("layer", "")),
         region=bilingual(str(source.get("region", "")), region_zh(str(source.get("region", "")))),
         source_type=bilingual(
@@ -180,13 +184,16 @@ def _source_row(source: dict[str, Any], state: str, outcome: str) -> str:
     )
 
 
-def _health_fields(source: dict[str, Any]) -> tuple[str, str | None, int | str]:
+def _health_fields(source: dict[str, Any], outcome: str) -> tuple[str, str | None, int | str]:
     health = source.get("health")
     if not isinstance(health, dict):
         return bilingual("Not scanned yet", "尚未扫描"), None, "—"
     failures = int(health.get("consecutive_failures", 0) or 0)
     last_success = str(health["last_success"]) if health.get("last_success") else None
-    if failures == 0 and str(health.get("status")) == "healthy":
+    if outcome == "deferred":
+        label_en = "Retry scheduled"
+        label_zh = "等待复查"
+    elif failures == 0 and str(health.get("status")) == "healthy":
         label_en = "Fetch succeeded"
         label_zh = "抓取成功"
     elif failures >= PERSISTENT_FAILURE_THRESHOLD:
@@ -206,6 +213,10 @@ def _health_fields(source: dict[str, Any]) -> tuple[str, str | None, int | str]:
 
 def _extraction_label(outcome: str, health: dict) -> str:
     stage = health.get("coverage_stage")
+    if outcome == "deferred":
+        last, retry = health.get("last_attempt", "—"), health["deferred_until"]
+        return bilingual(f"HTTP 403 on {last}. Retry on or after {retry}.",
+                         f"{last} 请求返回 HTTP 403，最早于 {retry} 复查。")
     if outcome == "failed":
         if health.get("cached_announcement_rechecked"):
             return bilingual("Page unavailable. The live application notice confirmed the cached school dates.",

@@ -55,6 +55,7 @@ html[lang|="zh"] .source-intro h1 { letter-spacing: .03em; }
 .coverage-records { background: var(--masthead-text); }
 .coverage-empty { background: color-mix(in srgb, var(--masthead-muted) 56%, var(--masthead)); }
 .coverage-failed { background: var(--masthead-notice); }
+.coverage-deferred { background: repeating-linear-gradient(120deg, var(--masthead-muted) 0 2px, transparent 2px 4px); }
 .coverage-unknown { outline: 1px solid var(--masthead-muted); outline-offset: -1px; }
 .source-key {
   margin: 0;
@@ -178,6 +179,7 @@ html[lang|="zh"] .source-intro h1 { letter-spacing: .03em; }
 .registry-table td.source-extracted { text-align: right; font-weight: 600; }
 .source-row[data-outcome="unknown"] .source-extracted,
 .source-row[data-outcome="failed"] .source-extracted,
+.source-row[data-outcome="deferred"] .source-extracted,
 .source-row[data-outcome="disabled"] .source-extracted { color: var(--muted); }
 .sources-page tbody tr:is(:hover, :focus-within) { background: var(--panel-2); }
 .sources-page .source-name {

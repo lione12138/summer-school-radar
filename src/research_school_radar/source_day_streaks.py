@@ -79,7 +79,7 @@ def day_streak_totals(health: list[dict], generated: object = None) -> dict[str,
     """Count sources meeting each minimum. Omit windows with no observable history."""
     rows = [
         _observed(row) for row in health
-        if isinstance(row, dict) and row.get("status") in ("healthy", "failed")
+        if isinstance(row, dict) and not row.get("deferred_until") and row.get("status") in ("healthy", "failed")
         and _day(row.get("last_attempt") or generated)
     ]
     return {

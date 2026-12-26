@@ -65,6 +65,7 @@ from .site import write_site
 from .site_withdrawal import reconcile_withdrawals
 from .site_freshness import source_health_by_name
 from .source_day_streaks import day_streak_totals
+from .source_schedule import deferred_sources
 from .storage import prepare_seen, write_seen
 from .translation import TranslationConfig, load_translation_config
 from .utils import ROOT, load_yaml
@@ -158,6 +159,7 @@ def run_scan(
     overrides = load_overrides(data_dir / "overrides.yml")
     errors: list[str] = []
     semantic_pages: list[Page] = []
+    unavailable: set[str] = set()
     linked = Completion([])
     http_cache = HttpCache(data_dir / "http_cache", refresh=refresh_http_cache)
     coverage = SourceCoverage(attempted=0, succeeded=0)
@@ -182,7 +184,9 @@ def run_scan(
     if offline_sample:
         candidates = [sample_candidate(profile)]
     else:
-        sources = _load_sources(config_dir / "sources.yaml")
+        registered = _load_sources(config_dir / "sources.yaml")
+        deferred = deferred_sources(registered, previous_manifest, today=current_date(date.today))
+        sources = [s for s in registered if s.name not in deferred]
         page_sources = [source for source in sources if not source.collector]
         configured_collectors = {source.collector: source for source in sources if source.collector}
         pruned = http_cache.prune()
@@ -191,7 +195,7 @@ def run_scan(
         pages, collection_errors = collect_sources(page_sources, max_workers=max_workers, http_cache=http_cache)
         # Source retries are owned by the collector. Keep the exact failed
         # document keys out of later queues without excluding the entire host.
-        unavailable = {discovery_url_key(s.url) for s in page_sources}
+        unavailable = {discovery_url_key(s.url) for s in registered if not s.collector}
         unavailable.difference_update(discovery_url_key(url) for p in pages for url in (p.url, p.source.url))
         # Transient network errors (timeouts, connection failures) vary run to run
         # on the shared CI runner and are not useful in the public notes; log them
@@ -242,6 +246,7 @@ def run_scan(
         coverage = SourceCoverage(
             attempted=len(page_sources) + len(configured_collectors),
             succeeded=len(fresh_pages) + sum(outcome.succeeded for outcome in collector_outcomes),
+            deferred=len(deferred),
         )
         coverage.require_healthy()
         collector_success = {outcome.name: outcome.succeeded for outcome in collector_outcomes}
@@ -451,6 +456,7 @@ def run_scan(
                 reports_dir,
                 cache=cache,
                 max_workers=max_workers,
+                unavailable=unavailable,
             )
     if enable_llm_extraction and not offline_sample:
         discovery_urls = {page.url for page in semantic_pages if page.source.layer == "discovery"}
@@ -554,8 +560,6 @@ def run_scan(
         for key in REFERENCE_SETS:
             quality[key] = public_sample(discovery_report[key])
     manifest["quality"] = quality
-    broken_sources = persistent_source_failures(source_health)
-    manifest["quality"]["persistent_source_failures"] = broken_sources
     attach_extraction_health(source_health, quality, previous_manifest)
     if not offline_sample:
         quality["observed_day_streaks"] = day_streak_totals(source_health)
@@ -563,6 +567,11 @@ def run_scan(
             source_health, sources, [*candidate_pages, *collector_pages], collection_errors, _linked_errors, collector_outcomes,
             listings=pages,
         )
+        # Carry the last failure for the source directory only after measuring
+        # this scan. Deferred entries have no new fetch or extraction outcome.
+        source_health.extend(deferred.values())
+    broken_sources = persistent_source_failures(source_health)
+    manifest["quality"]["persistent_source_failures"] = broken_sources
     manifest["source_health"] = source_health
     if broken_sources:
         print(f"Warning: {len(broken_sources)} sources have failed at least 5 consecutive scans: {', '.join(broken_sources)}")
@@ -709,6 +718,7 @@ def _load_sources(path: Path) -> list[Source]:
             evidence_urls=dict(item.get("evidence_urls", {})),
             tls_trust=str(item.get("tls_trust", "default")),
             follow_links=item.get("follow_links", True) is not False,
+            monthly_on_403=item.get("monthly_on_403") is True,
         )
         for item in config.get("sources", [])
         if bool(item.get("enabled", True))

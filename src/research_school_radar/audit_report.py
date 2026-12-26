@@ -97,7 +97,7 @@ def build_audit_report(site_dir: Path, *, previous_json: Path | None = None) -> 
             "failed_sources": sum(
                 1
                 for item in health
-                if isinstance(item, dict) and item.get("status") == "failed"
+                if isinstance(item, dict) and item.get("status") == "failed" and not item.get("deferred_until")
             ),
         },
         "discovery": {
@@ -278,6 +278,7 @@ def render_markdown(report: Mapping[str, Any]) -> str:
         "| Stage | Metric | Value |",
         "|---|---|---:|",
         f"| Sources | Success | {coverage.get('succeeded', 0)}/{coverage.get('attempted', 0)} |",
+        f"| Sources | Deferred after persistent HTTP 403 | {coverage.get('deferred', 0)} |",
         f"| {provider} | Search queries | {discovery.get('queries', 0)} |",
         f"| {provider} | Official resolution queries | {discovery.get('official_resolution_queries', 0)} |",
         f"| {provider} | Results / unique | {discovery.get('results', 0)} / {discovery.get('unique_results', 0)} |",

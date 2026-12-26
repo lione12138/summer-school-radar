@@ -460,6 +460,10 @@ def _topic_keywords(item: dict[str, Any], profile: dict[str, Any]) -> list[str]:
 
 
 def _merge_topic_evidence(candidate: Candidate, item: dict[str, Any], profile: dict[str, Any]) -> None:
+    # A collector can scope topics to the official overview. Lecture titles
+    # elsewhere in a long syllabus must not replace that classification.
+    if candidate.topic_evidence and candidate.evidence_sources.get("topic_evidence"):
+        return
     evidence = ' '.join(_evidence(item, field) for field in ('title', 'topics') if _trusted_text(item, field))
     if not evidence:
         return

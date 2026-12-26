@@ -1214,6 +1214,16 @@ supply cached content. It counts as a failed attempt, preserves `last_success`
 and increments `consecutive_failures`. The HTTP counter `stale_fallbacks` counts
 requests, including detail pages. It cannot be subtracted from a source count.
 
+Reviewed page sources can opt into `monthly_on_403`. After at least five
+consecutive failures, a latest HTTP 403 without a stale fallback defers the
+entry for 30 days from its last real attempt. The next full scan on or after
+that date retries it. Success restores normal scanning. This rule excludes
+direct collectors. The manifest keeps the last failure, `retry_url` and
+`deferred_until`. Deferred entries consume no follow-up slots and do not count
+as new attempts or observations. The source directory lists them separately.
+`source_coverage.success_ratio` measures attempts. The 70% gate uses
+`configured_success_ratio` with deferred sources included in the denominator.
+
 Discovery rotates 80 English query templates in ten families across four
 completed discovery scans. Each scan runs ten regional queries, six subject
 queries, two fixed-cohort research queries and two open-call queries. The 40
@@ -1480,13 +1490,24 @@ fetch validation and need a new evidence audit. The window controls only
 retrieval. Unconfirmed links disappear after the window closes.
 
 The `school_directory` collector reads typed school cards with explicit
-application terms. It follows at most eight same-host details by earliest
+application terms. It follows at most 15 same-host details by earliest
 active deadline. A record needs matching title, country, schedule, deadline,
 application portal and a link back to the shared terms. Visible dates and
 machine timestamps must agree. The card supplies the city, the detail page
 supplies the teaching description and the common application page supplies
 the fee and funding restrictions. CIMPA registration is free. Travel funding
 is conditional and may cover only part of the cost.
+Labelled external and local organizers require complete role and affiliation
+pairs. Where the school title and overview provide explicit topic evidence,
+lecture headings cannot override it. The full page remains available to audit.
+
+Single-cohort calls preserve complete eligibility lists. Inferring on-site
+attendance from housing requires corroborating research at the same campus.
+A meal card does not imply full board. One visible NSF ETAP application link
+can identify a specific award on an academic REU page. A scholarship quota
+is conditional even if each award covers the full cost. Abstract submissions
+must explicitly concern admission to the school. Teaching dates are separate
+from lodging and post-admission paper submissions.
 
 ### Search and application evidence
 

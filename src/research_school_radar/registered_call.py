@@ -184,6 +184,16 @@ def _portal(page: Page, soup: BeautifulSoup, text: str, year: int) -> str:
     """Require the application instruction, literal address and link target to agree."""
     parent = urlsplit(page.url)
     links = set()
+    if (parent.scheme == "https" and parent.hostname and parent.hostname.endswith(".edu")
+            and research_cohort_evidence(text) and re.search(r"\b(?:NSF|REU)\b", text)):
+        # Ignore generic ETAP login pages. A second distinct award means the
+        # individual destination cannot be assigned to this cohort safely.
+        targets = [a for a in soup.select("a[href]") if re.fullmatch(
+            r"https://etap\.nsf\.gov/award/\d+/opportunity/\d+/?", a["href"],
+        )]
+        if (len({a["href"] for a in targets}) == 1
+                and any(re.fullmatch(r"Apply (?:now|here)", _text(a), re.I) for a in targets)):
+            links.add(targets[0]["href"])
     for anchor in soup.select("a[href]"):
         url = safe_external_url(anchor["href"])
         if not url.startswith("https://") or _text(anchor).rstrip(" ↗") != url or url not in page.text:
@@ -208,6 +218,10 @@ def labelled_call(page: Page) -> dict:
         return {}
     soup = visible_programme_html(page)
     text = _text(soup)
+    if "Program Dates:" in text or "Summer Research Course:" in text:
+        from .residential_call import residential_call
+        if residential := residential_call(page, soup, text):
+            return residential
     if " Tutorial " in page.title and "venue" in page.source.evidence_urls:
         from .practical_tutorial import tutorial_call
         return tutorial_call(page, soup, text)
@@ -220,6 +234,9 @@ def labelled_call(page: Page) -> dict:
     if len(periods) > 1:
         return {}
     result = _attendance(text, soup, periods[0][2]) if periods else {}
+    if periods and "submit an abstract" in text.lower() and not _jsonld_events(page.html):
+        from .residential_call import school_submission
+        result.update(school_submission(soup, text, periods[0]))
     if periods and not result and _DUE.search(text) and not _jsonld_events(page.html):
         result.update(_campus_terms(soup, text, periods[0]))
     place = re.search(r"\barrival in ([A-Z][a-z]{3,})\b", text)
@@ -249,6 +266,9 @@ def labelled_call(page: Page) -> dict:
             and re.search(r"\b(?:applications?|how to apply)\b", text, re.I)):
         result["programme_confirmed"] = True
     if is_summer_research(text):
+        if len(periods) == 1 and research_cohort_evidence(text):
+            from .cohort_terms import cohort_terms
+            result.update(cohort_terms(soup, text, periods[0][2]))
         if len(periods) == 1 and (link := _portal(page, soup, text, periods[0][0].year)):
             result["application_link"] = link
         if re.search(r"\bapplications must be submitted using [^.]{1,80}\bportal\s*,? "

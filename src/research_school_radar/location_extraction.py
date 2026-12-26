@@ -73,7 +73,8 @@ def _extract_location(html: str, text: str, fallback_region: str) -> str:
                 r"\b(?:location|venue|place)\s*:\s*([^.;\n]{2,100})",
                 r"hosted in\s+([^.;\n]{2,80})",
                 rf"(?:will\s+)?{HELD_IN}(.{{2,80}}?)"
-                rf"(?=,?\s+(?:from\b|between\s+{_MONTH_DAY}\s+and\s+{_MONTH_DAY}\b)|[.;])",
+                rf"(?=,?\s+(?:from\b|between\s+(?:{_MONTH_DAY}\s+and\s+{_MONTH_DAY}\b|"
+                r"\d{1,2}\s*[-–—]\s*\d{1,2}\s+[a-z]+\s+20\d{2}\b))|[.;])",
             ],
         )
     location = _clean_label_value(location)

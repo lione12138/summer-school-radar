@@ -82,6 +82,8 @@ def explain_coverage(health, sources, candidate_pages, collection_errors, linked
             stage = "linked_fetch_failed"
         else:
             stage = "no_eligible_page"
+        if source.monthly_on_403 and stage == "http_403":
+            item["retry_url"] = source.url
         item.update(coverage_stage=stage, extraction_pages=inputs[name], linked_fetch_failures=failures[name])
     return mark_empty_listings(health, listings)
 

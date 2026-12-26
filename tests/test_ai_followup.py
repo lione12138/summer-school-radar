@@ -162,6 +162,24 @@ def test_controlled_search_keeps_results_on_official_domain() -> None:
     assert result.search_queries
 
 
+def test_unavailable_registry_page_is_not_fetched_via_ai_links_portal_or_search() -> None:
+    parent = "https://school.example.org/2027/"
+    blocked = parent + "apply"
+    item = _item(parent)
+    item["llm_extraction"]["application_url"] = {"value": blocked, "evidence_ids": ["E1"]}
+    base = _page(parent, '<a href="apply/">Apply by deadline</a><a href="fees">Fees</a>')
+
+    def search(queries, _count):
+        return [SearchResult("Portal", blocked + "?utm_source=search", "", queries[0])], []
+
+    result = collect_follow_up_pages(
+        [item], [base], FollowUpConfig(max_rounds=1, max_pages_per_opportunity=2), max_workers=1,
+        fetcher=lambda source: _page(source.url, ""), searcher=search, unavailable={blocked},
+    )
+    assert result.search_queries
+    assert [page.url for page in result.pages_by_parent[parent]] == [parent + "fees"]
+
+
 def test_follow_up_chunks_preserve_parent_and_source_page() -> None:
     parent = "https://school.example.org/2027/"
     related = _page("https://school.example.org/2027/fees", "")

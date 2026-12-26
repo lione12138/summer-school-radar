@@ -272,6 +272,7 @@ sources:
     notes: NASA Applied Remote Sensing Training. Unreachable from the GitHub runner but loads from a residential connection; most ARSET trainings are online so expect mostly near-matches.
   - name: DAAD Short Courses
     url: https://www.daad.de/en/study-and-research-in-germany/scholarships/daad-scholarships/
+    monthly_on_403: true
     layer: 1
     region: continental Europe
     source_type: funding_body
@@ -385,6 +386,7 @@ sources:
     notes: Helmholtz Information and Data Science Academy events, including schools for environmental data science.
   - name: GESIS Summer School
     url: https://www.gesis.org/en/gesis-training/what-we-offer/summer-school-in-survey-methodology
+    monthly_on_403: true
     layer: 1
     region: continental Europe
     source_type: research_training_provider
@@ -392,6 +394,7 @@ sources:
     notes: Official recurring survey methodology and data-analysis summer school; the scanner follows its current course catalogue.
   - name: GESIS Fall Seminar in Computational Social Science
     url: https://www.gesis.org/en/gesis-training/what-we-offer/fall-seminar-in-computational-social-science
+    monthly_on_403: true
     layer: 1
     region: continental Europe
     source_type: research_training_provider
@@ -399,6 +402,7 @@ sources:
     notes: Official recurring computational-social-science methods school. Courses may be online or in person and are evaluated separately; the public financial-access gate still applies because GESIS does not currently provide its own scholarships.
   - name: GESIS Spring Seminar
     url: https://www.gesis.org/en/gesis-training/what-we-offer/spring-seminar-cutting-edge-methods
+    monthly_on_403: true
     layer: 1.5
     region: continental Europe
     source_type: research_training_provider
@@ -441,6 +445,7 @@ sources:
     notes: Official Syracuse University IQMR page, including recurring open-pool competitions for graduate students and early-career researchers from several world regions.
   - name: EITM Institute
     url: https://eitminstitute.org/
+    monthly_on_403: true
     layer: 1.5
     region: global
     source_type: research_training_provider
@@ -774,6 +779,7 @@ sources:
     notes: Official annual school listing in São Paulo. Review the year URL when the next annual calendar is available. Individual school pages govern dates, deadlines and limited travel support.
   - name: Lamont-Doherty
     url: https://lamont.columbia.edu/events
+    monthly_on_403: true
     layer: 1.5
     region: North America
     source_type: research_institute
@@ -919,7 +925,7 @@ sources:
     keywords: [ocean observation, oceanography, climate, capacity development]
     notes: Partnership for Observation of the Global Ocean; funded ocean-observation training and fellowships.
   - name: Cyprus Institute
-    url: https://www.cyi.ac.cy/index.php/education/graduate-school/summer-schools.html
+    url: https://www.cyi.ac.cy/index.php/education/training-programs/summer-winter-schools.html
     layer: 2
     region: continental Europe
     source_type: research_institute
@@ -927,6 +933,7 @@ sources:
     notes: The Cyprus Institute graduate school runs summer schools in climate, computational science, and machine learning.
   - name: AGU
     url: https://www.agu.org/
+    monthly_on_403: true
     layer: 1
     region: North America
     source_type: scientific_society
@@ -954,12 +961,13 @@ sources:
     keywords: [logic, language, computation, computational linguistics, summer school]
     notes: Official University of Tartu host page for ESSLLI 2027; registration starts in spring 2027. Instructor proposal support is not participant funding. Review the annual host URL when the next edition is announced.
   - name: LSA Linguistic Institute
-    url: https://www.linguisticsociety.org/content/institute
+    url: https://center.uoregon.edu/LSA/2027/
     layer: 1
     region: North America
     source_type: scientific_society
     keywords: [linguistics, computational linguistics, language, summer institute]
-    notes: The Linguistic Society of America's biennial summer Linguistic Institute, a major funded linguistics training school.
+    notes: The University of Oregon hosts the 2027 Linguistic Institute. Check fellowship deadlines separately from registration and review the host URL for the next edition.
+    notes_zh: 俄勒冈大学承办 2027 年语言学暑期学院。奖学金申请和课程注册的时间不同，下届需核对承办学校。
   - name: LOT School
     url: https://lotschool.nl/
     layer: 1.5
@@ -1107,12 +1115,15 @@ sources:
     keywords: [artificial intelligence, machine learning, AI, advanced course]
     notes: EurAI Advanced Course on Artificial Intelligence (ACAI); the European AI society's advanced school.
   - name: Friday Harbor Laboratories
-    url: https://fhl.uw.edu/
-    layer: 2
+    url: https://fhl.uw.edu/courses/summer-research-internships/
+    layer: 1
     region: North America
-    source_type: university_institute
-    keywords: [marine biology, oceanography, ecology, field course]
-    notes: University of Washington Friday Harbor Labs; funded marine science field courses and summer programmes.
+    source_type: research_training_provider
+    programme_key: uw-friday-harbor-reu-blinks
+    follow_links: false
+    keywords: [marine biology, oceanography, ecology, marine science]
+    notes: University of Washington REU–Blinks research placements. Funding eligibility differs by track. The separate summer courses for credit have their own costs and application dates.
+    notes_zh: 华盛顿大学海洋科学暑研。REU 与 Blinks 两类资助的申请资格不同。另设的暑期学分课有独立的收费和申请日期。
   - name: SOLAS
     url: https://www.solas-int.org/
     layer: 1.5
@@ -1129,6 +1140,7 @@ sources:
     notes: Swiss National Supercomputing Centre (CSCS); summer school on HPC and effective scientific computing.
   - name: Argonne ATPESC
     url: https://extremecomputingtraining.anl.gov/
+    monthly_on_403: true
     layer: 2
     region: North America
     source_type: agency
@@ -1186,6 +1198,7 @@ sources:
     notes_zh: 冲绳科学技术大学院大学计算神经科学课程。2027 年学费含食宿，差旅支持仅面向日本国内 J-PEAKS 合作机构的学生和博士后。
   - name: MBL Courses
     url: https://www.mbl.edu/education/courses
+    monthly_on_403: true
     layer: 1.5
     region: North America
     source_type: research_institute
@@ -1214,6 +1227,7 @@ sources:
     notes: Bernstein Network Computational Neuroscience (Germany); schools and courses in computational neuroscience.
   - name: CIFAR DLRL Summer School
     url: https://dlrl.ca/
+    monthly_on_403: true
     layer: 2
     region: North America
     source_type: summer_school
@@ -1252,6 +1266,7 @@ sources:
     notes: University of Michigan ICPSR Summer Program in Quantitative Methods of Social Research; a flagship social-science methods school.
   - name: Summer School in Social Sciences Methods
     url: https://www.ssm.usi.ch/en/course-list/hybrid-methods
+    monthly_on_403: true
     layer: 1.5
     region: continental Europe
     source_type: research_training_provider
@@ -1297,6 +1312,7 @@ sources:
     notes: Digital Humanities Summer Institute (Victoria); training at the intersection of humanities and computing.
   - name: IHR History
     url: https://www.history.ac.uk/
+    monthly_on_403: true
     layer: 2
     region: UK
     source_type: research_institute
@@ -1324,12 +1340,13 @@ sources:
     keywords: [bioinformatics, computational biology, genomics, data analysis]
     notes: Wellcome Connecting Science advanced courses and conferences; genomics and computational biology training, many with bursaries.
   - name: Physalia Courses
-    url: https://www.physalia-courses.org/
+    url: https://www.physalia-courses.org/courses-workshops/
     layer: 2
     region: continental Europe
-    source_type: research_network
+    source_type: research_training_provider
     keywords: [bioinformatics, data analysis, computational biology, statistics]
-    notes: Physalia-Courses; intensive bioinformatics and data-analysis courses for the life sciences.
+    notes: Check the venue on each course. Separate course-only rates from optional lodging and meals and confirm the registration deadline.
+    notes_zh: 按课程核实线下地点和注册截止日，区分课程费和可选食宿套餐。
   - name: CISM
     url: https://cism.it/en/activities/courses/
     layer: 2
@@ -1346,6 +1363,7 @@ sources:
     notes: European Association of Remote Sensing Laboratories; remote-sensing summer schools and training.
   - name: Alan Turing Institute
     url: https://www.turing.ac.uk/events
+    monthly_on_403: true
     layer: 1.5
     region: UK
     source_type: research_institute
@@ -1380,12 +1398,15 @@ sources:
     keywords: [physics, astrophysics, condensed matter, summer program]
     notes: Aspen Center for Physics; summer workshops and programmes across physics and astrophysics.
   - name: KITP
-    url: https://www.kitp.ucsb.edu/activities/upcoming-programs
+    url: https://www.kitp.ucsb.edu/activities/qbio-m27
     layer: 1.5
     region: North America
-    source_type: research_institute
+    source_type: research_training_provider
+    programme_key: kitp-qbio-school
+    follow_links: false
     keywords: [theoretical physics, condensed matter, astrophysics, biophysics]
-    notes: Kavli Institute for Theoretical Physics (UC Santa Barbara); programmes and schools across theoretical physics.
+    notes: KITP Santa Barbara Advanced School of Quantitative Biology. Review the edition annually on the QBio calendar. Count required room and board separately from any requested assistance.
+    notes_zh: 加州大学圣塔芭芭拉分校 KITP 定量生物学高级学校。每年核对当届项目，将必缴食宿费和需申请的资助分别列明。
   - name: DESY Summer Student
     url: https://summerstudents.desy.de/
     layer: 2
@@ -1686,3 +1707,55 @@ sources:
     keywords: [machine learning, artificial intelligence, computer science]
     notes: Annual research school. Tuition support and competitive travel and accommodation grants have different eligibility rules.
     notes_zh: 机器学习与人工智能工程暑校。学费减免和竞争性差旅、住宿补助的资格条件不同。
+  - name: European Southern Observatory
+    url: https://www.eso.org/sci/meetings/2027/SummerResearch2027.html
+    layer: 1
+    region: continental Europe
+    source_type: research_training_provider
+    programme_key: eso-summer-research
+    follow_links: false
+    evidence_urls:
+      application: https://www.eso.org/sci/meetings/2027/SummerResearch2027/eligibilitydates.html
+    keywords: [astronomy, astrophysics, cosmology]
+    notes: Check the annual Garching programme and eligibility together. Travel is covered. Students pay for arranged accommodation and living costs from their stipend.
+    notes_zh: 每年同步核对德国加兴暑研项目与报名条件。主办方承担往返交通，学生从津贴中支付食宿费用。区分国籍优先与国籍限制。
+  - name: Texas Advanced Computing Center
+    url: https://tacc.utexas.edu/education/undergraduates-graduates/reu/
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: tacc-cyberinfrastructure-reu
+    follow_links: false
+    keywords: [high performance computing, data science, artificial intelligence]
+    notes: UT Austin undergraduate research. Check enrolment, age and U.S. citizenship or permanent residence. Any exception depends on funding. Conference travel is a separate award.
+    notes_zh: 得州大学奥斯汀分校本科暑研。核对在读、年龄、美国公民或永久居民条件。例外名额视经费而定，会议差旅资助另行评选。
+  - name: Washington University in St. Louis Department of Physics
+    url: https://physics.washu.edu/reu
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: washu-physics-reu
+    follow_links: false
+    keywords: [physics, artificial intelligence, machine learning]
+    notes: Faculty-led summer research in St. Louis. Verify citizenship and undergraduate status. Check accommodation separately from the weekly stipend and travel coverage.
+    notes_zh: 圣路易斯华盛顿大学物理暑研。核实国籍或永久居留资格和本科在读要求，分别核对住宿、周津贴与差旅。
+  - name: European University Viadrina
+    url: https://www.rewi.europa-uni.de/en/studium/summer-school/index.html
+    layer: 1
+    region: continental Europe
+    source_type: summer_school
+    programme_key: viadrina-european-human-rights
+    follow_links: false
+    keywords: [human rights, international law, law]
+    notes: European human rights summer course in Frankfurt (Oder). Check scholarship availability, expenses outside tuition and separate application routes.
+    notes_zh: 奥得河畔法兰克福的欧洲人权暑期课程。按当届说明确认是否提供奖学金、学费不含的开支和不同学生的申请渠道。
+  - name: Leibniz Science Campus RECOMENT
+    url: https://www.lwc-recoment.de/en/events/international-summer-school-programme/summer-school-trier-2027
+    layer: 1
+    region: continental Europe
+    source_type: research_training_provider
+    programme_key: recoment-trier-summer-school
+    follow_links: false
+    keywords: [social sciences, climate change, humanities, sustainability]
+    notes: Trier interdisciplinary research school. Verify admission by abstract, the teaching dates and the separate accommodation period. Travel is self-funded.
+    notes_zh: 特里尔跨学科暑校。区分申请摘要和录取后论文的提交期限，分别核对授课与住宿日期。差旅自理。

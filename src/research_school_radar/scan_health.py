@@ -22,6 +22,7 @@ class ScanHealthError(RuntimeError):
 class SourceCoverage:
     attempted: int
     succeeded: int
+    deferred: int = 0
 
     @property
     def failed(self) -> int:
@@ -32,6 +33,10 @@ class SourceCoverage:
         if self.attempted <= 0:
             return 1.0
         return min(max(self.succeeded / self.attempted, 0.0), 1.0)
+
+    @property
+    def configured(self) -> int:
+        return self.attempted + self.deferred
 
     def require_healthy(
         self,
@@ -46,19 +51,24 @@ class SourceCoverage:
             raise ScanHealthError(
                 "No configured sources were attempted; refusing to replace the last successful snapshot."
             )
-        if self.success_ratio < threshold:
+        # A skipped attempt reduces network traffic, never the publication gate.
+        ratio = self.succeeded / self.configured
+        if ratio < threshold:
             raise ScanHealthError(
                 "Source coverage is too low to replace the last successful snapshot: "
-                f"{self.succeeded}/{self.attempted} ({self.success_ratio:.0%}) succeeded; "
+                f"{self.succeeded}/{self.configured} ({ratio:.0%}) succeeded; "
                 f"minimum is {threshold:.0%}."
             )
 
-    def to_dict(self) -> dict[str, int | float]:
+    def to_dict(self) -> dict[str, int | float | None]:
         return {
             "attempted": self.attempted,
             "succeeded": self.succeeded,
             "failed": self.failed,
             "success_ratio": round(self.success_ratio, 4),
+            "configured": self.configured,
+            "deferred": self.deferred,
+            "configured_success_ratio": round(self.succeeded / self.configured, 4) if self.configured else None,
         }
 
 

@@ -1301,3 +1301,49 @@ society with the publisher, member rate and edition name, retaining the
 theme and updating subject labels led to a verified self-funded result.
 Schedule a temporary recheck through January 15 within the existing six
 slots. No edition data or AI results are copied into production.
+
+### 2026-12-26 — Prioritize official calls and reduce repeat requests
+
+The December 25 full scan had 65 live sources without records. Of these,
+57 had the same outcome on all eight observed dates. The 65 included 48
+with no eligible input, 15 with 28 pages but no extraction, one empty
+listing and one empty direct collector. A successful response could still
+be an Anubis challenge or a missing-page notice.
+
+Five new entries bring the enabled registry from 207 to 212. ESO combines
+the overview and dated eligibility notice. The two US undergraduate
+programmes preserve enrolment and nationality restrictions and link to
+distinct NSF ETAP awards. Trier accepts abstracts for admission and covers
+some local costs for early-career participants. Viadrina explicitly denies
+scholarships this year. It qualified only for the self-funded directory.
+
+We changed five existing entry points. Friday Harbor now follows the
+REU–Blinks programme, scheduled to open January 11. Its separate credit
+courses have different fees and dates. KITP's compulsory room and board
+exceeded the limit. The Physalia directory yielded one on-site course
+without a closing date. Both stayed out of public listings. The Cyprus
+and LSA links now target institutional programme pages. The alternate
+ORNL page returned 403 and was left out.
+
+All seven remaining CIMPA cards matched their individual pages. The
+directory can now check up to 15 same-host details, in deadline order.
+The earlier eight and the additional seven share the same conditional
+funding rules. We kept the full documents for audit and scoped subject
+classification to the title and overview where supported.
+
+An isolated December 26 replay of the five additions, 15 CIMPA schools
+and Friday Harbor used 23 captured pages, BGE-M3 and DeepSeek with network
+follow-ups disabled. It yielded three funded, 16 competitive, one
+self-funded and one upcoming entry. Twenty records received a pass and
+one a non-blocking session suggestion. The latter counts individual
+instructors' lectures within a single school. They have no separately
+selectable enrolment periods. These are pre-publication checks on a
+selected sample. Eight of the 15 CIMPA schools were already in the
+previous replay. No live snapshot was replaced.
+
+Thirteen reviewed page entries now wait 30 days after a persistent 403
+without fallback. Replaying the last manifest deferred 13 on December 28,
+leaving 199 attempts and 212 in the publication denominator. The next
+scheduled full scan after the wait is January 25. The five oldest
+observations lack HTTP reason codes, so the history establishes only
+that the sources were repeatedly unavailable.

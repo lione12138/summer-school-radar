@@ -25,6 +25,7 @@ class Source:
     tls_trust: str = "default"
     registry_id: str = ""
     follow_links: bool = True
+    monthly_on_403: bool = False
 
     @property
     def source_id(self) -> str:

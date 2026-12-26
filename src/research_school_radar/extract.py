@@ -539,6 +539,12 @@ def _funding_is_offered(text: str, pattern: str) -> bool:
     return _funding_offer_match(text, pattern) is not None
 
 
+_DECLINED_AWARD = re.compile(
+    r"\b(?:can['’]t|cannot|can not|do not|don['’]t|unable to|will not|won['’]t) "
+    r"(?:offer|provide|award) (?:any |a |the )?(?:scholarships?|bursaries|grants?|financial support)\b", re.I,
+)
+
+
 def _funding_offer_match(text: str, pattern: str) -> re.Match | None:
     for match in re.finditer(pattern, text, flags=re.IGNORECASE):
         if match[0].casefold() == "scholarships" and text.startswith(" & Awards", match.end()):
@@ -554,7 +560,18 @@ def _funding_offer_match(text: str, pattern: str) -> re.Match | None:
             continue
         if any(p.start() < match.end() and match.start() < p.end() for p in FEE_INCLUSION.finditer(text, start, end)):
             continue
-        if FUNDING_OFFER_CUE.search(SELF_PAID_TRAVEL.sub("", text[start:end])):
+        # A question and the negative answer may both mention the award.
+        # A denied offer must supply neither the award nor its positive verb.
+        denials = list(_DECLINED_AWARD.finditer(text, start, end))
+        if any((m.start() < match.end() and match.start() < m.end()) or (
+            m.start() >= match.end() and re.fullmatch(
+                r"[^.!?]{0,48}\?\s*(?:A:\s*)?(?:Sadly,\s*)?(?:we\s+)?",
+                text[match.end():m.start()], re.I,
+            )
+        ) for m in denials):
+            continue
+        context = _DECLINED_AWARD.sub("", text[start:end]) if denials else text[start:end]
+        if FUNDING_OFFER_CUE.search(SELF_PAID_TRAVEL.sub("", context)):
             return match
     return None
 

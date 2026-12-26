@@ -112,6 +112,10 @@ def is_excluded_programme(text: str) -> bool:
         # An REU can require ongoing enrolment. Keep rejecting a separate
         # offer of degree admission on the same page.
         lowered = re.sub(r"\benrolled (?:in|within) an undergraduate degree program(?:me)?\b", "", lowered)
+        lowered = re.sub(
+            r"\benrolled as an undergraduate student (?:in good standing )?and "
+            r"plan to complete an undergraduate degree program(?:me)? at (?:a |an )?", "", lowered,
+        )
     if re.search(r"\b(?:full[- ]time\s+)?degree programmes?\b|\b(?:full[- ]time\s+)?degree programs?\b", lowered):
         return not any(term in lowered for term in OPPORTUNITY_TERMS)
     if any(term in lowered for term in LANGUAGE_COURSE_TERMS):
@@ -272,13 +276,50 @@ def candidate_links(page: Page, limit: int = 25, blocked_domains: list[str] | No
             if "training course" in label.lower():
                 score += 4
         if page.source.source_type == "research_training_provider":
-            score += _training_provider_link_score(page, anchor, label, href)
-            score += sum(3 for term in DATA_TRAINING_TERMS if term in lowered)
+            compact = _compact_course_card(page, anchor, label, href)
+            if compact is False:
+                continue
+            if compact:
+                score += 8
+            else:
+                score += _training_provider_link_score(page, anchor, label, href)
+                score += sum(3 for term in DATA_TRAINING_TERMS if term in lowered)
         if score > 0:
             seen.add(href)
             scored.append((score, href))
     scored.sort(key=lambda item: item[0], reverse=True)
     return [href for _, href in scored[:limit]]
+
+
+def _compact_course_card(page: Page, anchor, label: str, href: str) -> bool | None:
+    """Read title, venue and dates only within a single course directory card."""
+    root, target = urlparse(page.url), urlparse(href)
+    path = root.path.rstrip("/") + "/"
+    if (target.scheme != "https" or target.netloc != root.netloc
+            or not path.endswith(("/courses/", "/courses-workshops/"))
+            or not target.path.startswith(path)):
+        return None
+    if anchor.find_parent(["nav", "footer", "header"]):
+        return False
+    if anchor.parent.name != "p":
+        return None
+    card = anchor.parent.parent
+    if card.name != "div":
+        return None
+    parts = card.find_all(recursive=False, limit=5)
+    if (not 2 <= len(parts) <= 4 or any(p.name != "p" for p in parts)
+            or any(a["href"] != anchor["href"] for a in card.select("a[href]"))):
+        return None
+    rows = [clean_space(p.get_text(" ")) for p in parts]
+    if (any(re.match(r"(?:online|virtual|remote)\b", row, re.I) for row in rows)
+            or _NON_COURSE_TITLE.search(label) or card.has_attr("hidden") or card.get("aria-hidden") == "true"
+            or card.select_one('[hidden], [aria-hidden="true"]')):
+        return False
+    if len(rows) != 3 or rows[0] != label or not re.fullmatch(r"[^()]{3,80} \([^()]{2,40}\)", rows[1]):
+        return None
+    dates = _date_ranges(rows[2])
+    return bool(len(dates) == 1 and dates[0][2] == rows[2] and dates[0][0] > current_date(page.fetched_at)
+                and not is_excluded_programme(label) and not _VIRTUAL_COURSE.search(label))
 
 
 def _dated_school_teaser(page: Page, anchor, href: str) -> bool:

@@ -11,6 +11,7 @@ from urllib.parse import urljoin, urlsplit, urlunsplit
 from bs4 import BeautifulSoup
 
 from .collect import DEFAULT_MAX_WORKERS, fetch_source
+from .discovery_filter import discovery_url_key
 from .evidence import document_key
 from .evidence_signals import strong_signals
 from .models import Page, Source
@@ -148,6 +149,7 @@ def follow_up_links(
     *,
     limit: int,
     official_domains_only: bool = True,
+    unavailable=(),
 ) -> list[str]:
     if limit <= 0 or not page.html:
         return []
@@ -161,7 +163,8 @@ def follow_up_links(
     for anchor in soup.find_all("a", href=True):
         label = clean_space(anchor.get_text(" "))
         href = _normalize_url(urljoin(page.url, str(anchor.get("href", ""))))
-        if not href or href == _normalize_url(page.url) or not _fetchable_url(href):
+        if (not href or href == _normalize_url(page.url) or not _fetchable_url(href)
+                or discovery_url_key(href) in unavailable):
             continue
         if official_domains_only and not _same_official_domain(page.url, href):
             continue
@@ -181,6 +184,7 @@ def collect_follow_up_pages(
     max_workers: int = DEFAULT_MAX_WORKERS,
     fetcher: Callable[[Source], Page] = fetch_source,
     searcher: Callable[[list[str], int], tuple[list[SearchResult], list[str]]] = run_refinement_queries,
+    unavailable=(),
 ) -> FollowUpCollection:
     if not config.enabled or config.max_total_followup_pages <= 0:
         return FollowUpCollection()
@@ -226,6 +230,7 @@ def collect_follow_up_pages(
                     and application_url
                     and application_url != _normalize_url(parent)
                     and _fetchable_url(application_url)
+                    and discovery_url_key(application_url) not in unavailable
                     and (
                         not config.official_domains_only
                         or _same_official_domain(parent, application_url)
@@ -244,6 +249,7 @@ def collect_follow_up_pages(
                     result.missing_fields_by_parent[parent],
                     limit=capacity,
                     official_domains_only=config.official_domains_only,
+                    unavailable=unavailable,
                 )
                 for url in links:
                     normalized = _normalize_url(url)
@@ -296,7 +302,8 @@ def collect_follow_up_pages(
                 if not parent or len(result.pages_by_parent[parent]) >= config.max_pages_per_opportunity:
                     continue
                 url = _normalize_url(search_result.url)
-                if not url or not _fetchable_url(url) or url in seen_by_parent[parent]:
+                if (not url or not _fetchable_url(url) or url in seen_by_parent[parent]
+                        or discovery_url_key(url) in unavailable):
                     continue
                 if config.official_domains_only and not _same_official_domain(parent, url):
                     continue

@@ -295,6 +295,7 @@ def _write_llm_outputs(
     *,
     cache: AICache | None = None,
     max_workers: int = DEFAULT_MAX_WORKERS,
+    unavailable=(),
 ) -> list[dict[str, Any]]:
     config = _load_llm_config(ai_config)
     client_config = _client_config(config)
@@ -336,6 +337,7 @@ def _write_llm_outputs(
             pages,
             follow_up_config,
             max_workers=max_workers,
+            unavailable=unavailable,
         )
         if collection_warning:
             follow_up_warnings.append(collection_warning)
@@ -537,9 +539,10 @@ def _collect_follow_up_safely(
     config: FollowUpConfig,
     *,
     max_workers: int,
+    unavailable=(),
 ) -> tuple[FollowUpCollection | None, str]:
     try:
-        return collect_follow_up_pages(items, pages, config, max_workers=max_workers), ""
+        return collect_follow_up_pages(items, pages, config, max_workers=max_workers, unavailable=unavailable), ""
     except Exception as exc:  # noqa: BLE001 - advisory retrieval must not abort the scan.
         return None, f"follow_up_collection_failed:{exc}"
 

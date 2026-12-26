@@ -19,9 +19,10 @@ _PAYER = r'\b(?:applicants?|participants?|students?|attendees?) '
 _SCHOOL_GROUP = r'for the (?:summer|winter|spring|autumn|fall|training|doctoral) school '
 # In "grants for participants cover travel" the grant is the payer.
 _PAYMENT = (
+    rf'(?:{_PAYER}are asked to make their own travel arrangements and cover their |'
     rf'(?:(?:^|(?<=[.!?;:] ))(?:each |all |every |other )?{_PAYER}'
     rf'|(?<!for ){_PAYER}(?:{_SCHOOL_GROUP})?(?:must|should|will|have to|need to|are required to|are expected to) )'
-    r'(?:cover|pay for|fund) (?:(?:all|their|the|own|any) ){0,3}(?:costs? of )?'
+    r'(?:cover|pay for|fund) (?:(?:all|their|the|own|any) ){0,3}(?:costs? of )?)'
 )
 _TRAVEL = r'(?:travel(?: costs?| expenses?)?|airfare|flights?)\b'
 SELF_PAID_TRAVEL = re.compile(_PAYMENT + _TRAVEL, re.I)
@@ -46,7 +47,7 @@ _NEGATIVE = re.compile(
 )
 _POSITIVE = re.compile(
     r'\bwill be provided (?:hotel )?accommodation\b|'
-    r'\bcover(?:ed|s)?\b|\breimburs\w+|\b(?:support|assistance|grants?)\b|補助|'
+    r'\bcover(?:ed|s)?\b|\bscholarships?,? covering\b|\breimburs\w+|\b(?:support|assistance|grants?)\b|補助|'
     r'\b(?:travel|airfare) funding is subject to\b|\ballowance for (?:domestic )?travel\b|'
     r'\b(?:meals?|food|accommodation) (?:are|is|will be) provided\b|'
     r'\baccommodation (?:at [\w -]{2,50} will be provided|provided free[ -]of[ -](?:charge|cost))\b', re.I,
@@ -57,9 +58,11 @@ AWARD_RESTRICTION = re.compile(
     r'\b(?:restricted to|reserved for|only (?:to|for|if)|eligibility restrictions apply|'
     r'(?:some|selected|a subset of) (?:of the )?(?:participants|students|applicants|attendees)|'
     r'(?:participants|students|applicants|researchers|attendees) (?:from|based in|residing in|enrolled at|affiliated with)|'
-    r'(?:member|partner|affiliated) (?:universities|institutions)|'
+    r'(?:member|partner|affiliated) (?:universities|institutions)|for early-career participants|'
+    # A $6,300 stipend is an amount, not a limit of 300 awards.
+    r'(?<!\d[,.])(?<![$€£¥])(?<![$€£¥] )(?<!USD )(?<!EUR )(?<!GBP )'
     r'(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|several|a few) '
-    r'(?:(?:full|partial|registration|tuition|fee|travel) ){0,3}'
+    r'(?:(?:full|partial|fully funded|partially funded|registration|tuition|fee|travel) ){0,3}'
     r'(?:scholarships?|grants?|waivers?|bursar(?:y|ies)|fellowships?|stipends?|awards?))\b', re.I,
 )
 _CONDITIONAL = re.compile(
@@ -77,16 +80,35 @@ CAMPUS_AWARD = re.compile(
 )
 
 
+RESIDENTIAL_AWARD = re.compile(
+    r"Participants will be provided with financial support to meet costs of "
+    r"room, board and round[- ]trip travel, plus a stipend \(\$[1-9][\d,]*/week\)\."
+)
+
+
+STIPEND_HOUSING = re.compile(
+    r"Participants will receive: A \$[1-9]\d*(?:,\d{3})* stipend\. "
+    r"Housing (?:\+|and) \$[\d,]+ meal card at (?:The |the )?"
+    r"((?:University of |College of )[A-Z][\w'-]+(?: (?:at|[A-Z][\w'-]+)){0,6})\."
+)
+
+
 def benefit_facts(text: str) -> tuple[BenefitFact, ...]:
     facts = []
-    for sentence in re.split(r'(?<=[.!?。])\s+|;\s*|\s+(?:but|while|whereas)\s+|,\s*(?=travel\b|meals\b|accommodation\b)', text, flags=re.I):
+    # A capped meal card does not promise full board.
+    if STIPEND_HOUSING.fullmatch(text.strip()):
+        facts.append(BenefitFact('accommodation', 'covered', text.strip()))
+    # "Accommodation (incl. breakfast) ... will be covered" is one promise.
+    for sentence in re.split(r'(?<!\bincl\.)(?<=[.!?。])\s+|;\s*|\s+(?:but|while|whereas)\s+'
+                             r'|,\s*(?=travel\b|meals\b|accommodation\b)', text, flags=re.I):
         payment = _SELF_PAID_COSTS.search(sentence)
         included = FEE_INCLUSION.search(sentence)
         package = CAMPUS_AWARD.search(sentence)
         if package and re.search(r"\b(?:not|never|no|formerly|last year)\b", sentence[:package.start()], re.I):
             package = None
+        residential = RESIDENTIAL_AWARD.fullmatch(sentence.strip())
         for benefit, pattern in _BENEFITS.items():
-            promised = package and benefit in {"travel", "accommodation"}
+            promised = residential or (package and benefit in {"travel", "accommodation"})
             if not promised and not re.search(pattern, sentence, re.I):
                 continue
             if included or re.search(r'not stated|not specified', sentence, re.I):

@@ -44,6 +44,30 @@ def test_empty_directory_does_not_present_an_unmeasured_coverage_chart():
     assert "暂无扫描日期" in directory.select_one(".source-meta").get_text()
 
 
+@pytest.mark.parametrize("lang, label, option", [
+    ("en", "Retry scheduled", "Retry scheduled (1)"), ("zh", "等待复查", "等待复查（1）"),
+])
+def test_scheduled_retries_keep_previous_failures_out_of_current_results(lang, label, option):
+    previous = {"status": "failed", "coverage_stage": "http_403", "consecutive_failures": 8,
+                "last_attempt": "2026-12-25", "deferred_until": "2027-01-24",
+                "scanner_records": 27, "public_open_records": 17}
+    directory = localized_directory([
+        {"name": "Waiting", "health": previous},
+        {"name": "Current failure", "health": {"status": "failed", "coverage_stage": "http_403"}},
+        {"name": "Disabled", "enabled": False, "health": previous},
+    ], lang)
+    assert [int(item.get_text()) for item in directory.select(".source-key dd")] == [0, 0, 1, 0, 1]
+    assert directory.select_one("#source-state [value=deferred]").get_text(strip=True) == option
+    assert directory.select_one(".coverage-bar .coverage-deferred")["style"] == "flex-grow: 1"
+    assert len(directory.select('tr[data-outcome="failed"]')) == 1
+    row = directory.select_one('tr[data-source-state="attention"][data-outcome="deferred"][data-persistent]')
+    assert label in row.select_one(".source-health").get_text()
+    assert "—" in row.select_one(".source-extracted").get_text()
+    details = [x.get_text(strip=True) for x in row.select("details dd")]
+    assert all(term in details[1] for term in ("HTTP 403", "2026-12-25", "2027-01-24"))
+    assert details[2:4] == ["—", "—"]
+
+
 def test_coverage_details_distinguish_listing_and_extraction_failures_without_raw_errors():
     sources = [
         {"name": "Listing", "health": {"status": "healthy", "extracted_records": 0,
