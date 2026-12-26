@@ -1240,3 +1240,34 @@ Of the 18 sources without fallback on December 25, 15 had no live success
 across the last eight distinct scan days. Count multiple commits for one
 day once. A native WHOI request also failed before an HTTP response.
 Keep normal certificate checks and avoid extra requests to blocked sites.
+
+### 2026-12-26 — Compare topic retrieval and separate participant costs from awards
+
+The next untested subject, research and open-call rotation had ten paired
+queries at depth five. Serper returned 50 hits and Brave 41. Initially the
+filter kept 39 distinct URLs. After removing one school-pupil result and
+three syndicated pages, 23 Serper and 15 Brave URLs remained, three in
+common. Two syndicated titles still qualify for the bounded official
+lookup. The new routing also selected the Brave-only AGH call in this
+replay. No extra search request is needed in a scheduled round.
+
+None of those ten pairs hit the 84 active reference editions. Replaying
+all three independent query batches captured today at depth five gave
+34 distinct pairs, 146 accepted URLs, 17 shared and just one reference
+edition. This shows different index coverage. It does not establish a
+gain in programme recall or publication precision.
+
+The GOOD-OARS call requires USD 800. Its package includes accommodation.
+The prior extraction missed the fee and inferred a housing grant. The
+replay now keeps the amount and withholds funding. Its uncertain deadline
+and attendance still block publication. A browser verification page also
+returned HTTP 200 in the sample. Validate the body before cache replacement.
+
+The December 25 snapshot has 193 observations, 23 stale responses, 18
+failures without fallback and 65 live sources with no extraction. The new
+diagnostic counts distinct observed dates without guessing older history.
+The registry now has 207 enabled sources. Two new calls and a corrected
+CESM entry passed the local semantic and DeepSeek evidence replay using
+six official pages. FORCE qualified as funded. Hi-Intelligent Minds and
+CESM qualified for competitive support. The next full scan must verify
+them again. No experiment data replaced the production snapshot.

@@ -13,7 +13,7 @@ from bs4 import BeautifulSoup
 
 from .date_extraction import _DATED_OPENING, _all_deadlines, _date_ranges, _jsonld_events, application_opening
 from .discovery_filter import _named_title
-from .edition_links import _AMBIGUOUS, _YEAR, _teaching_dates_agree, _usable, _words
+from .edition_links import _AMBIGUOUS, _YEAR, _teaching_dates_agree, _usable, _words, visible_programme_html
 from .evidence import record_origin
 from .extract import _applications_not_open
 from .fee_extraction import _PARTICIPATION_CHARGE, _extract_fee
@@ -33,10 +33,8 @@ class Application:
 
 
 def _visible(page: Page):
-    soup = BeautifulSoup(page.html, "html.parser")
-    for node in soup.select("nav, footer, aside, del, s, template, noscript, [hidden], [aria-hidden=true]"):
-        node.decompose()
-    for node in soup.find_all(style=re.compile(r"display\s*:\s*none|visibility\s*:\s*hidden", re.I)):
+    soup = visible_programme_html(page)
+    for node in soup.select("aside"):
         node.decompose()
     for node in soup.select("a[href], h1, h2, h3"):
         text = clean_space(node.get_text(" "))

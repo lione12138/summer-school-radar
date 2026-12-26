@@ -96,6 +96,18 @@ def test_equal_depth_across_permuted_queries_and_disjoint_samples(refs):
                    (QUERY, BASE, "unpublished", "private-id", TITLE, "fetched", "published"))
 
 
+def test_accepted_urls_measure_complementarity_outside_reference_sets(refs):
+    a = row("serper", "new-1", "common/", "new-1?utm_source=duplicate")
+    b = row("brave", "common?utm_source=test", "new-2", "ignored")
+    b["results"][-1]["title"] = "Summer School 2023"
+    report = compare([a], [b], day=DAY, depth=3, references=refs)
+    assert report["accepted_url_counts"] == {
+        "serper": 2, "brave": 2, "shared": 1, "serper_only": 1, "brave_only": 1, "union": 3,
+    }
+    assert report["total"]["accepted"]["union"] == 0
+    assert "new-1" not in json.dumps(report)
+
+
 def test_no_credit_from_other_years_or_an_expired_anchor_on_a_live_document(refs):
     a = row("serper", "b", "b?utm_medium=second", "a#old", "d")
     a["results"][0]["title"] = "Summer School 2026"
@@ -112,12 +124,14 @@ def test_failed_and_unmatched_queries_do_not_contribute_hits_or_empty_observatio
     missing = compare(a, b, day=DAY, depth=5, references=refs)
     assert missing["paired_queries"] == 0 and missing["excluded_queries"] == 3
     assert missing["result_counts"] is None
+    assert missing["accepted_url_counts"] is None
     assert missing["total"]["status"] == "no_paired_queries"
     assert missing["total"]["search"] is missing["samples"]["base"]["accepted"] is None
     a.append(row("serper", query="empty"))
     b.append(row("brave", query="empty"))
     empty = compare(a, b, day=DAY, depth=5, references=refs)
     assert empty["paired_queries"] == 1 and empty["excluded_queries"] == 3
+    assert empty["accepted_url_counts"]["union"] == 0
     assert empty["total"]["search"]["union"] == empty["total"]["accepted"]["union"] == 0
 
 

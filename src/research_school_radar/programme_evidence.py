@@ -13,6 +13,7 @@ import re
 from .date_extraction import _safe_parse_date
 from .extract import _deadline_status_from_text, extract_candidate
 from .models import Candidate, Page
+from .partner_award import partner_award
 from .run_date import current_date
 from .seasonal_adapters import seasonal_body
 from .topic_taxonomy import classify_topics
@@ -62,6 +63,24 @@ def extract_with_programme_evidence(pages: list[Page], profile: dict) -> list[Ca
         primary.evidence_sources = {field: root.url for fields in ROLE_FIELDS.values() for field in fields
                                     if getattr(primary, field) not in (None, "", "uncertain", [])}
         by_url = {p.url: p for p in group}
+        application = by_url.get(root.source.evidence_urls.get("application"))
+        if award := partner_award(primary, root, application, profile):
+            output.append(award)
+            continue
+        if " Tutorial " in primary.title and set(root.source.evidence_urls) == {"venue", "application"}:
+            from .practical_tutorial import tutorial_evidence
+            venue = by_url.get(root.source.evidence_urls["venue"])
+            if application and venue and (terms := tutorial_evidence(primary, application, venue)):
+                address, quote, cutoff = terms
+                _copy_role(primary, "venue", venue.url, {"location": address})
+                primary.evidence_excerpts["location"] = quote
+                _copy_role(primary, "application", application.url, {
+                    "deadline": primary.deadline, "deadline_evidence": cutoff, "application_link": application.url,
+                })
+            else:
+                primary.source_conflicts.append("Unconfirmed tutorial application or venue.")
+            output.append(primary)
+            continue
         for role, url in root.source.evidence_urls.items():
             page = by_url.get(url)
             if role not in ROLE_FIELDS or page is None:

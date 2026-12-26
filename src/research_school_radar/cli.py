@@ -64,6 +64,7 @@ from .scan_quality import build_scan_quality, persistent_source_failures, attach
 from .site import write_site
 from .site_withdrawal import reconcile_withdrawals
 from .site_freshness import source_health_by_name
+from .source_day_streaks import day_streak_totals
 from .storage import prepare_seen, write_seen
 from .translation import TranslationConfig, load_translation_config
 from .utils import ROOT, load_yaml
@@ -540,6 +541,7 @@ def run_scan(
     manifest["quality"]["persistent_source_failures"] = broken_sources
     attach_extraction_health(source_health, quality, previous_manifest)
     if not offline_sample:
+        quality["observed_day_streaks"] = day_streak_totals(source_health)
         quality["coverage_stages"] = explain_coverage(
             source_health, sources, [*candidate_pages, *collector_pages], collection_errors, _linked_errors, collector_outcomes,
             listings=pages,

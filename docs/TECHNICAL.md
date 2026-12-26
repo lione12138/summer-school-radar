@@ -1223,9 +1223,10 @@ additional searches for empty sources. Unused recovery slots can supplement
 the core rotation without changing its stride. A status refresh does not
 advance the rotation. The cohort year rolls over in October.
 
-With both keys, each of the five regional families assigns one core query
-to Brave and one to Serper. The providers switch on the next four-scan
-rotation. Each query goes to just one engine, even on failure. One configured
+With both keys, each of the ten families assigns one core query to Brave
+and one to Serper. The next four-scan rotation swaps the providers. Over
+eight rounds each engine sees all 80 templates once. Each query goes to
+just one engine per round, even on failure. One configured
 engine can serve the entire plan. General Serper queries can return ten
 results each. Scoped, recovery, resolution and Brave queries keep a limit of five.
 
@@ -1509,3 +1510,27 @@ itself cannot establish attendance. Residential schools require matching
 teaching dates, included lodging and local participation evidence. Paired
 registration rates preserve both deadlines and use the higher amount for
 affordability. A selective award does not reduce the stated fee.
+
+Registered calls, applications and venue notices share a visible HTML
+filter that removes hidden and withdrawn statements. Verify the edition
+and reciprocal application links before joining evidence. A separate
+teaching address retains its own citation within the audit budget. Research
+tutorials need dated in-person teaching, practical sessions, a live form
+and a matching venue. This does not enable generic tutorial searches.
+For CESM, recheck the logistics URL each year.
+
+Keep the stated currency when a payment instruction includes an ISO code
+and a dollar sign. A fee covering meals or housing is a participant cost.
+An independent offer is required to report funding. A general tuition
+waiver does not extend a restricted travel award to all participants.
+
+### Full-scan diagnostics
+
+The HTML collector checks for access challenges before storing a response,
+renewing a 304 hit or returning stale content. A stale fallback still counts
+as a failed live fetch. The private audit reports consecutive observed
+full-scan dates per source for failures, stale fallback, failures without
+fallback and successful visits with zero extractions. The last result
+on a date replaces earlier attempts. A status refresh adds no observation.
+A dated legacy snapshot establishes one date. The run-based warning and
+publication thresholds are unchanged.

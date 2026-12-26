@@ -29,16 +29,17 @@ class SearchResult:
 
 
 def primary_routes(plan: dict[str, str], regions: list[str], round_number: int) -> dict[str, str]:
-    """Split each pair of regional queries. Switch engines on the next four-scan rotation."""
+    """Split core pairs within each family and swap engines on the next four-scan cycle."""
     serper = bool(_api_key("SERPER_API_KEY") or _api_key("SERPER_SEARCH_API_KEY"))
     brave = bool(_api_key("BRAVE_SEARCH_API_KEY"))
     default = "serper" if serper else "brave" if brave else "unavailable"
     routes = dict.fromkeys(plan, default)
     if serper and brave:
         offsets = Counter()
-        # Round five is the first replay of round one's countries.
+        # Keep regional scopes intact. Also alternate unscoped calls rather
+        # than sending every research topic to the same index forever.
         for query, family in plan.items():
-            if family in regions and query.startswith("site:"):
+            if family in regions or not query.startswith("site:"):
                 if offsets[family] % 2 == ((round_number - 1) // 4) % 2:
                     routes[query] = "brave"
                 offsets[family] += 1
@@ -58,8 +59,10 @@ def run_primary_queries(routes: dict[str, str]) -> tuple[list[SearchResult], lis
             errors.insert(0, "Discovery used Brave fallback: SERPER_API_KEY is not set.")
         return hits, errors
     results, errors = [], []
-    for provider, scoped, depth in (("serper", False, TOPIC_DEPTH), ("serper", True, 5), ("brave", True, 5)):
-        batch = [q for q, owner in routes.items() if owner == provider and q.startswith("site:") == scoped]
+    # Brave topics and regional searches share one rate-limited batch.
+    for provider, scoped, depth in (("serper", False, TOPIC_DEPTH), ("serper", True, 5), ("brave", None, 5)):
+        batch = [q for q, owner in routes.items() if owner == provider
+                 and (scoped is None or q.startswith("site:") == scoped)]
         if batch:
             search = run_refinement_queries if provider == "brave" else run_discovery_queries
             hits, warnings = search(batch, max_results_per_query=depth)

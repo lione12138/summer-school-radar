@@ -79,6 +79,7 @@ def fetch_source(
         timeout=DEFAULT_TIMEOUT,
         cache=http_cache,
         request_get=request_get,
+        validate_text=require_content_page,
     )
     stale_if_error = response.stale_if_error
     html = response.text
@@ -90,10 +91,10 @@ def fetch_source(
             timeout=DEFAULT_TIMEOUT,
             cache=http_cache,
             request_get=request_get,
+            validate_text=require_content_page,
         )
         stale_if_error = stale_if_error or response.stale_if_error
         html = response.text
-    require_content_page(html)
     soup = BeautifulSoup(html, "html.parser")
     for element in soup(["script", "style", "noscript"]):
         element.decompose()

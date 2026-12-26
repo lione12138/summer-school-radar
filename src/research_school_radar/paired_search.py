@@ -9,7 +9,7 @@ from pathlib import Path
 from time import sleep
 
 from .discovery_benchmark import REFERENCE_SETS, _document, _index, _measure
-from .discovery_filter import filter_discovery_results
+from .discovery_filter import discovery_url_key, filter_discovery_results
 from .empty_source_recovery import DISCOVERY_BUDGET, RECOVERY_BUDGET, discovery_round, grouped_query_plan
 from .search import BRAVE_REQUEST_INTERVAL_SECONDS, SearchResult, _api_key, run_discovery_queries, run_refinement_queries
 from .utils import ROOT, load_yaml
@@ -59,6 +59,11 @@ def _references(references: dict, day: date) -> tuple[dict, dict, dict]:
     return samples, active, aliases
 
 
+def _overlap(a: set, b: set) -> dict[str, int]:
+    return {"serper": len(a), "brave": len(b), "shared": len(a & b),
+            "serper_only": len(a - b), "brave_only": len(b - a), "union": len(a | b)}
+
+
 def _counts(keys: set, hits: dict, status: str) -> dict:
     if status == "ok" and not hits:
         status = "no_paired_queries"
@@ -67,10 +72,7 @@ def _counts(keys: set, hits: dict, status: str) -> dict:
         for stage in ("search", "accepted"):
             a = hits["serper"][stage] & keys
             b = hits["brave"][stage] & keys
-            result[stage] = {
-                "serper": len(a), "brave": len(b), "shared": len(a & b),
-                "serper_only": len(a - b), "brave_only": len(b - a), "union": len(a | b),
-            }
+            result[stage] = _overlap(a, b)
     return result
 
 
@@ -82,11 +84,12 @@ def compare(serper: list, brave: list, *, day: date, depth: int, references=REFE
     queries = sources["serper"].keys() | sources["brave"].keys()
     paired = sorted(q for q in queries if all(rows.get(q) is not None for rows in sources.values()))
     samples, active, aliases = _references(references, day)
-    result_counts, hits = {}, {}
+    result_counts, hits, urls = {}, {}, {}
     if paired:
         for provider, rows in sources.items():
             raw = [hit for q in paired for hit in rows[q][:depth]]
             accepted = filter_discovery_results(raw, today=day).accepted
+            urls[provider] = {discovery_url_key(hit.url) for hit in accepted}
             result_counts[provider] = {"search": len(raw), "accepted": len(accepted)}
             hits[provider] = {}
             # Match the retained titles again. A rejected current-year result must
@@ -101,6 +104,7 @@ def compare(serper: list, brave: list, *, day: date, depth: int, references=REFE
     return {
         "day": day.isoformat(), "depth": depth, "paired_queries": len(paired),
         "excluded_queries": len(queries) - len(paired), "result_counts": result_counts or None,
+        "accepted_url_counts": _overlap(urls["serper"], urls["brave"]) if paired else None,
         "total": _counts(set(active), hits, "ok" if active else "no_active_sample"),
         "samples": {name: _counts(keys, hits, status) for name, (keys, status) in samples.items()},
     }

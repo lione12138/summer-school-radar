@@ -48,6 +48,7 @@ _AGGREGATOR_HOSTS = {
     "petersons.com",
     "persmind.com",
     "phdportal.com",
+    "researchdecode.com",
     "studygraduate.com",
     "opportunitiesforyouth.org",
     "opportunitiescorners.com",
@@ -80,6 +81,17 @@ _YEAR_RE = re.compile(r"\b20\d{2}\b")
 _SCHOOL_PUPIL_RE = re.compile(
     r"\b(?:(?:high|secondary) school|pre college) (?:program(?:me)?s?|summer school|courses?)\b", re.I,
 )
+_PUPIL_TITLE_RE = re.compile(
+    r"\b(?:research program(?:me)?s?|summer schools?) for (?:high|secondary) school"
+    r"(?=\s*(?:20\d\d\b|[|:·–—-]|$))", re.I,
+)
+
+
+def _pupil_title(title: str) -> bool:
+    title = unescape(re.sub(r"<[^>]+>", "", title))
+    return bool(_SCHOOL_PUPIL_RE.search(title.replace("-", " ")) or _PUPIL_TITLE_RE.search(title))
+
+
 _AUXILIARY_RE = re.compile(
     r"^(?:undergraduate )?summer research (?:program(?:me)?s|opportunities)\s*(?:$|[|–—-])|"
     r"^(?:frequently asked questions|(?:application )?faqs?|(?:travel )?grants|cost and aid|financial support for enrolled students)\b"
@@ -250,7 +262,7 @@ def redirect_title_queries(results: list[SearchResult], *, today: date, remainin
             continue
         title = unescape(re.sub(r"<[^>]+>", "", hit.title)).strip()
         if (not (_PROGRAMME_RE.search(title) or _LEAD_FORMAT.search(title)) or _EXCLUDED_TYPE_RE.search(title)
-                or _DEGREE_TITLE_RE.search(title) or re.search(r"\.\.\.|…|https?://|\bsite:", title, re.I)):
+                or _pupil_title(title) or _DEGREE_TITLE_RE.search(title) or re.search(r"\.\.\.|…|https?://|\bsite:", title, re.I)):
             continue
         years = _YEAR_RE.findall(title)
         if years and str(cohort) not in years:
@@ -324,7 +336,8 @@ def aggregator_discovery_leads(
         # A general ranking page often mentions a school only in its snippet.
         # The second query is built from the title, so require a named lead.
         title = re.sub(r"<[^>]+>", "", result.title)
-        if not _PROGRAMME_RE.search(title) or (years and max(years) < current_year):
+        if (not _PROGRAMME_RE.search(title) or (years and max(years) < current_year)
+                or _pupil_title(title) or _EXCLUDED_TYPE_RE.search(title)):
             continue
         if re.search(r"^(?:top |best )?\d{1,3}\s+(?!weeks?\b)", title, re.I):
             continue
@@ -382,7 +395,7 @@ def discovery_rejection_reason(result: SearchResult, *, current_year: int) -> st
     combined = _search_text(result)
     # Degree level in an eligibility snippet is not degree recruitment: e.g.
     # ICTP's short Spring College explicitly invites masters and PhD students.
-    if (_EXCLUDED_TYPE_RE.search(combined) or _SCHOOL_PUPIL_RE.search(re.sub(r"[-_/]+", " ", result.title + " " + path))
+    if (_EXCLUDED_TYPE_RE.search(combined) or _pupil_title(result.title) or _SCHOOL_PUPIL_RE.search(re.sub(r"[-_/]+", " ", path))
             or (_DEGREE_TITLE_RE.search(result.title) and not _PROGRAMME_RE.search(result.title))):
         return "excluded_programme_type"
     if (not _PROGRAMME_RE.search(combined) and not _resolved_application(result, current_year)

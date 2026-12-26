@@ -43,12 +43,24 @@ def _edition(title: str, url: str) -> bool:
             and bool(set(re.findall(r"[a-z]{2,}", remainder)) - {"the", "international", "annual"}))
 
 
-def _links(page: Page):
+def visible_programme_html(page: Page, *, keep_navigation: bool = False) -> BeautifulSoup:
+    """Keep links and their visible context together, excluding withdrawn or hidden material."""
     soup = BeautifulSoup(page.html, "html.parser")
+    for node in soup.select("footer, script, style, template, noscript, del, s, [hidden], [aria-hidden=true]"):
+        node.decompose()
+    for node in soup.find_all(style=re.compile(r"display\s*:\s*none|visibility\s*:\s*hidden", re.I)):
+        node.decompose()
+    if not keep_navigation:
+        for node in soup.select("nav"):
+            node.decompose()
+    return soup
+
+
+def _links(page: Page, *, soup: BeautifulSoup | None = None):
+    if soup is None:
+        soup = visible_programme_html(page, keep_navigation=True)
     for a in soup.select("a[href]"):
-        if (a.has_attr("hidden") or a.find_parent(["header", "footer", "script", "template", "noscript"])
-                or a.find_parent(hidden=True) or a.find_parent(attrs={"aria-hidden": "true"})
-                or a.get("aria-hidden") == "true"):
+        if a.find_parent("header"):
             continue
         try:
             target = urljoin(page.url, a["href"])

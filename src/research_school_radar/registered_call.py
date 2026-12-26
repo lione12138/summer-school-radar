@@ -6,7 +6,9 @@ from urllib.parse import urlsplit
 
 from bs4 import BeautifulSoup
 
-from .date_extraction import _all_deadlines, _date_ranges, _jsonld_events, _safe_parse_date
+from .date_extraction import _NAMED_DATE, _all_deadlines, _date_ranges, _jsonld_events, _safe_parse_date
+from .edition_links import visible_programme_html
+from .financial_evidence import CAMPUS_AWARD
 from .models import Page
 from .programme_scope import is_summer_research, research_cohort_evidence
 from .urls import safe_external_url
@@ -113,6 +115,71 @@ def _attendance(body: str, soup: BeautifulSoup, when: str) -> dict:
     return {}
 
 
+_DUE = re.compile(
+    rf"\bThe (?:online )?application is due by ({_NAMED_DATE})"
+    r"(?: at (?:1[0-2]|0?[1-9]):[0-5]\d [ap]m [A-Z]{2,5})?(?=\s*(?:\.|$))",
+)
+
+
+def _campus_terms(soup: BeautifulSoup, text: str, period) -> dict:
+    """Tie a paid journey to the on-campus teaching period, never to a standalone travel award."""
+    start, _, when = period
+    paragraphs = [_text(node) for node in soup.select("p")]
+    calls = [p for p in paragraphs if when in p]
+    if len(calls) != 1 or re.search(
+        r"\b(?:online.only|fully online|hybrid|remote option|virtual attendance|optional|"
+        r"subject to|only selected|if approved|limited to|depending on|not covered|"
+        r"awardees only|venue:|location:)(?=\s|[.,;]|$)", text, re.I,
+    ):
+        return {}
+    schedule = re.search(
+        rf"\bThe in-person portion of the (?:\w+ )?(?:school|course|program(?:me)?) will run from {re.escape(when)}\s*\.",
+        calls[0],
+    )
+    # Keep the three adjacent claims together. Intervening text can change the
+    # scope of the award or identify a separate bursary application.
+    benefits = schedule and CAMPUS_AWARD.match(calls[0][schedule.end():].lstrip())
+    due = benefits and _DUE.match(calls[0].partition(benefits[0])[2].lstrip())
+    if not due or len(CAMPUS_AWARD.findall(text)) != 1:
+        return {}
+    # A later application section can repeat the cutoff, including its local
+    # time. A different time or a conflicting deadline blocks this reading.
+    cutoff = _safe_parse_date(due[1])
+    cutoffs = [m[0] for m in _DUE.finditer(text)]
+    if (not cutoff or not 0 <= (start - cutoff).days < 365
+            or len(cutoffs) != len(re.findall(r"\bapplication is due by\b", text, re.I))
+            or set(cutoffs) != {due[0]}
+            or any(day != cutoff for day, _ in _all_deadlines(text, start))):
+        return {}
+    intros = [p for p in paragraphs if "announce the " in p]
+    if len(intros) != 1:
+        return {}
+    intro = re.match(
+        rf"(?:The )?([^.!?]{{5,110}}\bUniversity) is (?:proud |pleased )?to announce the "
+        rf"({start.year} [^.!?]{{0,55}}\bSchool(?: on [^.!?]{{2,90}})?)\.", intros[0],
+    )
+    sections = [h for h in soup.select("h2,h3,h4") if _text(h).lower() == "eligibility"]
+    if not intro or len(sections) != 1:
+        return {}
+    parts = []
+    for sibling in sections[0].find_next_siblings():
+        if sibling.name in {"h2", "h3", "h4"}:
+            break
+        if sibling.name != "p":
+            return {}
+        parts.append(_text(sibling))
+    entry = " ".join(parts)
+    if not (entry in text and re.search(r"\b(?:students?|applicants?)\b", entry, re.I)):
+        return {}
+    awards = ["travel grant", "accommodation support"]
+    if benefits["stipend"]:
+        awards.append("stipend")
+    return dict(title=intro[2], organizer=intro[1], topic_text=intros[0], summary=intros[0],
+                mode="in-person", mode_evidence=schedule[0], location=benefits["city"], eligibility=entry,
+                funding_available=True, funding_evidence=benefits[0], funding_type=awards,
+                deadline=cutoff, deadline_evidence=due[0])
+
+
 def _portal(page: Page, soup: BeautifulSoup, text: str, year: int) -> str:
     """Require the application instruction, literal address and link target to agree."""
     parent = urlsplit(page.url)
@@ -139,12 +206,11 @@ def labelled_call(page: Page) -> dict:
     """Read only literal, visible claims. Never derive a year or location from a registry label."""
     if not page.html or page.stale_if_error or not page.source.programme_key or page.source.layer not in {"1", "1.5"}:
         return {}
-    soup = BeautifulSoup(page.html, "html.parser")
-    for node in soup.select("script, style, template, nav, footer, [hidden], [aria-hidden=true], del, s, noscript"):
-        node.decompose()
-    for node in soup.find_all(style=re.compile(r"display\s*:\s*none|visibility\s*:\s*hidden", re.I)):
-        node.decompose()
+    soup = visible_programme_html(page)
     text = _text(soup)
+    if " Tutorial " in page.title and "venue" in page.source.evidence_urls:
+        from .practical_tutorial import tutorial_call
+        return tutorial_call(page, soup, text)
     if "program period" in text.lower() and soup.select_one("table"):
         result = _cohort_table(soup, page, text)
         if result and (link := _portal(page, soup, text, result["start_date"].year)):
@@ -154,6 +220,8 @@ def labelled_call(page: Page) -> dict:
     if len(periods) > 1:
         return {}
     result = _attendance(text, soup, periods[0][2]) if periods else {}
+    if periods and not result and _DUE.search(text) and not _jsonld_events(page.html):
+        result.update(_campus_terms(soup, text, periods[0]))
     place = re.search(r"\barrival in ([A-Z][a-z]{3,})\b", text)
     if place and f"own accommodation in {place[1]}." in text:
         result.setdefault("location", place[1])

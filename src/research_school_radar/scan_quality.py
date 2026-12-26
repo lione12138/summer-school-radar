@@ -13,6 +13,7 @@ from .evidence import document_key
 from .models import Candidate, Page, Source
 from .publication import is_archive_candidate, is_display_candidate
 from .review import build_review_queue
+from .source_day_streaks import observe_scan_day
 
 
 PERSISTENT_FAILURE_THRESHOLD = 5
@@ -160,3 +161,4 @@ def attach_extraction_health(health: list[dict], quality: dict, previous: object
             int(by_name.get(item['name'], {}).get('consecutive_empty_scans', 0)) + 1
             if success and empty else 0
         )
+        observe_scan_day(item, by_name.get(item['name'], {}), prior.get('generated'))

@@ -7,7 +7,7 @@ import threading
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 import requests
 
@@ -273,7 +273,9 @@ def get_with_cache(
     timeout: int,
     cache: HttpCache | None = None,
     request_get=None,
+    validate_text: Callable[[str], None] | None = None,
 ) -> CachedHttpResponse:
+    """Validate page bodies before replacing or extending the lifetime of cached evidence."""
     request_get = request_get or requests.get
     request_headers = dict(headers)
     if cache is not None:
@@ -287,12 +289,16 @@ def get_with_cache(
                 url, reason=f"exception:{type(exc).__name__}", retryable=_interrupted_request(exc),
             )
             if cached is not None:
+                if validate_text:
+                    validate_text(cached.text)
                 return cached
         raise
     status_code = int(getattr(response, "status_code", 200))
     if status_code == 304 and cache is not None:
         cached = cache.response_from_cache(url)
         if cached is not None and any(request_headers.get(k) for k in ("If-None-Match", "If-Modified-Since")):
+            if validate_text:
+                validate_text(cached.text)
             cache.touch(url)
             cache._increment_stat("hits_304")
             return cached
@@ -300,10 +306,14 @@ def get_with_cache(
     if (status_code == 429 or status_code >= 500) and cache is not None:
         cached = cache.response_on_error(url, reason=f"http:{status_code}")
         if cached is not None:
+            if validate_text:
+                validate_text(cached.text)
             return cached
     response.raise_for_status()
     if encoding := declared_html_encoding(response, getattr(response, "content", b"")):
         response.encoding = encoding
+    if validate_text:
+        validate_text(response.text)
     if cache is not None:
         cache.store_response(url, response)
     return CachedHttpResponse(

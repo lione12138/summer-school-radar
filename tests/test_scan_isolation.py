@@ -66,6 +66,9 @@ def test_fallback_pages_and_collectors_never_count_as_fresh(tmp_path, monkeypatc
         assert health[name]["coverage_stage"] == "stale_if_error"
         assert "缓存" in _extraction_label("failed", health[name])
     assert health["live-api"]["consecutive_failures"] == 0
+    assert manifest["quality"]["observed_day_streaks"] == {
+        "1": {"scanned": 7, "failed": 2, "stale_if_error": 2, "no_fallback": 0, "empty": 5}
+    }
 
 
 def test_offline_sample_defaults_are_separate_from_scan_and_explicit_paths_win(tmp_path, monkeypatch):

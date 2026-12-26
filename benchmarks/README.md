@@ -183,6 +183,10 @@ actual capture date. A failed or missing request excludes that pair. A
 successful request with no results remains in the comparison. The report
 counts raw results and distinct accepted URLs separately. Each edition
 gets one hit per provider and one hit in the union, including aliases.
+Use `accepted_url_counts` to compare overlap and URLs unique to each
+provider after tracking parameters and duplicates are removed. These
+counts include pages outside the benchmark. Use `total.accepted` for
+matches against active reference editions.
 
 ```powershell
 $day = Get-Date -Format yyyy-MM-dd

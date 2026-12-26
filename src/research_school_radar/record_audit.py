@@ -284,10 +284,18 @@ def build_evidence_packet(
         candidate_urls.clear()
     anchors, spare = _required_windows(candidate, config)
     pinned: dict[str, list[tuple[str, str, str]]] = {}
+    location = clean_space(candidate.evidence_excerpts.get("location", ""))
     for page in pages:
         doc = document_key(page.url)
         if (page.source.layer == "discovery") != discovery or doc not in candidate_urls or (discovery and page.stale_if_error):
             continue
+        # A registered venue can sit behind several high-scoring windows
+        # from the call. Cite its own literal statement within the same cap.
+        if (location and not discovery and not page.stale_if_error
+                and doc == document_key(evidence_url(candidate, "location"))
+                and candidate.location and candidate.location in location
+                and len(location) <= config.max_chars_per_snippet and location in clean_space(page.text)):
+            snippets.insert(0, ("location_evidence", page.url, location))
         windows = _relevant_page_windows(page.text, candidate.title, config)
         if doc in anchors:
             content = clean_space(page.text)

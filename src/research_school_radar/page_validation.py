@@ -11,5 +11,8 @@ def require_content_page(html: str) -> None:
     }:
         raise ValueError(f"Source returned an access challenge instead of content: {title}")
     text = soup.get_text(' ', strip=True).casefold()
+    if (title.partition('|')[0].strip() in {'browser verification', 'verify your browser'}
+            and ('running browser verification' in text or 'verification status javascript required' in text)):
+        raise ValueError("Source returned a browser access challenge instead of content")
     if 'request unsuccessful' in text and 'incapsula incident id' in text:
         raise ValueError("Source returned an Incapsula access challenge instead of content")

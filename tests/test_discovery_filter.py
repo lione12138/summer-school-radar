@@ -15,6 +15,21 @@ def _result(title: str, url: str, snippet: str = "") -> SearchResult:
     return SearchResult(title=title, url=url, snippet=snippet, query="summer school", provider="serper")
 
 
+def test_only_suitable_syndicated_titles_use_the_official_resolution_budget():
+    good = _result("Sky Summer Research Programme 2027", "https://researchdecode.com/sky")
+    award = _result("Travel Award 2027", "https://researchdecode.com/grants", "For the Sky Summer School")
+    title = "Summer Research Programs for <strong>High School</strong> 2027 · Careers"
+    secondary = _result(title, "https://researchdecode.com/pupils")
+    direct = _result(title, "https://uni.edu/summer-school")
+    teacher = _result("Ecology Summer School for High School Teachers 2027", "https://uni.edu/teaching")
+    hits = [good, award, secondary, direct, teacher]
+    day = date(2026, 12, 26)
+    assert filter_discovery_results(hits, today=day).accepted == [teacher]
+    assert aggregator_discovery_leads(hits, today=day) == [good]
+    wrapper = SearchResult(title, "https://google.com/url?q=1", "", "site:edu summer school")
+    assert redirect_title_queries([wrapper], today=day, remaining=1) == []
+
+
 def test_resolution_can_fetch_specific_academic_application_pages_without_trusting_wrappers():
     query = "Example Summer School 2027 application -site:study.eu"
     url = "https://training.institute.ac.at/how-to-apply/"

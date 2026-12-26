@@ -11,6 +11,8 @@ from .run_date import current_date
 from .atomic_io import write_text_atomic
 from .discovery_benchmark import REFERENCE_SETS, public_sample, score_capture
 from .query_metrics import contribution_summary
+from .scan_health import _latest_full_scan
+from .source_day_streaks import DAY_METRICS, day_streak_totals
 from .utils import ROOT
 
 
@@ -69,9 +71,8 @@ def build_audit_report(site_dir: Path, *, previous_json: Path | None = None) -> 
         str(item.get("page_url")) for item in semantic_items if item.get("page_url")
     }
     manifest_ai = manifest.get("ai", {}) if isinstance(manifest.get("ai"), dict) else {}
-    source_coverage = (
-        manifest.get("source_coverage", {}) if isinstance(manifest.get("source_coverage"), dict) else {}
-    )
+    source_scan = _latest_full_scan(manifest) or manifest
+    health = _as_list(source_scan.get("source_health"))
     follow_up = _nested_mapping(extractions, "metadata", "follow_up")
     page_prefilter = _nested_mapping(extractions, "metadata", "page_prefilter")
     retrieval = _mapping(semantic.get("metadata"))
@@ -84,13 +85,14 @@ def build_audit_report(site_dir: Path, *, previous_json: Path | None = None) -> 
         "generated": manifest.get("generated") or current_date(date.today).isoformat(),
         "missing_artifacts": sorted(set(missing)),
         "source_scan": {
-            "generated": manifest.get("generated"),
-            "healthy": bool(manifest.get("healthy")),
-            "coverage": source_coverage,
-            "stages": _nested_mapping(manifest, "quality", "coverage_stages"),
+            "generated": source_scan.get("generated"),
+            "healthy": bool(source_scan.get("healthy")),
+            "coverage": _mapping(source_scan.get("source_coverage")),
+            "stages": _nested_mapping(source_scan, "quality", "coverage_stages"),
+            "observed_day_streaks": day_streak_totals(health, source_scan.get("generated")),
             "failed_sources": sum(
                 1
-                for item in _as_list(manifest.get("source_health"))
+                for item in health
                 if isinstance(item, dict) and item.get("status") == "failed"
             ),
         },
@@ -164,7 +166,7 @@ def build_audit_report(site_dir: Path, *, previous_json: Path | None = None) -> 
     }
     report["review_signals"] = {
         "complete_artifacts": not missing,
-        "source_coverage_healthy": bool(manifest.get("healthy")),
+        "source_coverage_healthy": bool(source_scan.get("healthy")),
         "semantic_output_present": bool(semantic_items),
         "deepseek_output_present": bool(ai_items),
         "record_audit_complete": (
@@ -299,6 +301,16 @@ def render_markdown(report: Mapping[str, Any]) -> str:
     if source.get("stages"):
         lines.extend(["", "## Source outcomes", ""])
         lines.extend(f"- {stage} · {count}" for stage, count in source["stages"].items())
+    if streaks := source.get("observed_day_streaks"):
+        lines.extend([
+            "", "## Consecutive full-scan days", "",
+            "Each source counts once per observed date, using the last attempt. "
+            "No live fetch includes both fallback and outright failures. Each column tracks its own streak.",
+            "", "| Days | Sources observed | No live fetch | Stale fallback | No fallback | Live with zero extractions |",
+            "|---:|---:|---:|---:|---:|---:|",
+        ])
+        for days, counts in streaks.items():
+            lines.append(f"| {days}+ | " + " | ".join(str(counts[key]) for key in DAY_METRICS) + " |")
     for key, dimension in (("family_metrics", "query family"), ("provider_metrics", "provider")):
         if not report.get(key):
             continue

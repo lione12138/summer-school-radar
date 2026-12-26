@@ -15,8 +15,8 @@ from .date_extraction import (
     application_opening,
     strip_edition_dates,
 )
-from .fee_extraction import _extract_fee, _fee_to_eur
-from .financial_evidence import SELF_PAID_TRAVEL
+from .fee_extraction import _extract_fee, _fee_to_eur, required_participant_fee
+from .financial_evidence import FEE_INCLUSION, SELF_PAID_TRAVEL
 from .location_extraction import HELD_IN, _extract_location, _html_label_value as _html_label_value
 from .models import Candidate, Page, Source
 from .eligibility import programme_audience
@@ -388,6 +388,10 @@ def extract_candidate(page: Page, profile: dict, *, as_of: date | None = None,
         classification = classify_topics(title, title, preferred_topics)
     topics = classification.primary + classification.secondary
     eligibility = str(overrides.get("eligibility") or programme_audience(text))
+    if "fee" not in overrides and (charge := required_participant_fee(text)):
+        if "source_conflicts" in charge:
+            charge["source_conflicts"] = [*overrides.get("source_conflicts", []), *charge["source_conflicts"]]
+        overrides.update(charge)
     if "fee" in overrides:
         fee = str(overrides.get("fee", ""))
         fee_eur = overrides.get("fee_eur", _fee_to_eur(fee, profile))
@@ -547,6 +551,8 @@ def _funding_offer_match(text: str, pattern: str) -> re.Match | None:
         # Exclude only that clause, retaining separate awards on the same page.
         start, end = max(0, match.start() - 80), match.end() + 120
         if any(p.start() <= match.start() < p.end() for p in SELF_PAID_TRAVEL.finditer(text, start, end)):
+            continue
+        if any(p.start() < match.end() and match.start() < p.end() for p in FEE_INCLUSION.finditer(text, start, end)):
             continue
         if FUNDING_OFFER_CUE.search(SELF_PAID_TRAVEL.sub("", text[start:end])):
             return match

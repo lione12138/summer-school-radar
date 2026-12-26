@@ -24,6 +24,14 @@ _PAYMENT = (
 )
 _TRAVEL = r'(?:travel(?: costs?| expenses?)?|airfare|flights?)\b'
 SELF_PAID_TRAVEL = re.compile(_PAYMENT + _TRAVEL, re.I)
+# A price can cover a service without the host paying for it. Match the
+# payer and predicate only, so an independent grant remains eligible.
+FEE_INCLUSION = re.compile(
+    r"\b(?:fees?|price|tuition)(?: of (?:[A-Z]{3} )?[€$£]?\s*\d[\d,.]*)? "
+    r"(?:(?:also|will|fully) ){0,2}covers?\b|"
+    r"\bcovered (?:by|in) (?:(?:the|this|your|course|registration|tuition|participation) ){0,3}(?:fees?|price)\b",
+    re.I,
+)
 # Stop before a new predicate, e.g. "and accommodation is covered by the host".
 _COST = rf'(?:{_TRAVEL}|accommodations?\b|lodging\b|meals\b)(?! (?:is|are|will be)\b)'
 _SELF_PAID_COSTS = re.compile(
@@ -58,19 +66,33 @@ _CONDITIONAL = re.compile(
     r'apply for|conditional|not guaranteed)\b|可能', re.I,
 )
 
+# Only the explicit list of benefits promised to admitted participants.
+# "Housing" in a campus guide and the travel destination alone prove nothing.
+CAMPUS_AWARD = re.compile(
+    r"\b(?:[Ss]uccessful applicants|[Aa]dmitted students|[Aa]ll participants) will receive paid round[- ]trip travel to "
+    r"(?P<city>[A-Z][\w'-]*(?: [A-Z][\w'-]*){0,3}, [A-Z]{2}), (?:and )?on[- ]campus housing for the duration "
+    r"of the (?:school|course|program(?:me)?)(?P<stipend>, and a stipend totall?ing "
+    r"\$[1-9]\d*(?:,\d{3})*(?: for the \w+ weeks)?)?\.(?!\d)"
+)
+
 
 def benefit_facts(text: str) -> tuple[BenefitFact, ...]:
     facts = []
     for sentence in re.split(r'(?<=[.!?。])\s+|;\s*|\s+(?:but|while|whereas)\s+|,\s*(?=travel\b|meals\b|accommodation\b)', text, flags=re.I):
         payment = _SELF_PAID_COSTS.search(sentence)
+        included = FEE_INCLUSION.search(sentence)
+        package = CAMPUS_AWARD.search(sentence)
+        if package and re.search(r"\b(?:not|never|no|formerly|last year)\b", sentence[:package.start()], re.I):
+            package = None
         for benefit, pattern in _BENEFITS.items():
-            if not re.search(pattern, sentence, re.I):
+            promised = package and benefit in {"travel", "accommodation"}
+            if not promised and not re.search(pattern, sentence, re.I):
                 continue
-            if re.search(r'not stated|not specified', sentence, re.I):
+            if included or re.search(r'not stated|not specified', sentence, re.I):
                 status = 'unknown'
             elif _NEGATIVE.search(sentence) or (payment and re.search(pattern, payment['costs'], re.I)):
                 status = 'not_covered'
-            elif _POSITIVE.search(sentence):
+            elif promised or _POSITIVE.search(sentence):
                 status = 'conditional' if _CONDITIONAL.search(sentence) or AWARD_RESTRICTION.search(sentence) else 'covered'
             else:
                 continue

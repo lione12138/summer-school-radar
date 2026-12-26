@@ -15,7 +15,7 @@ from research_school_radar.utils import load_yaml
 DAY = date(2026, 12, 25)
 
 
-def test_every_region_alternates_between_engines_without_duplicate_requests(monkeypatch):
+def test_every_family_alternates_between_engines_without_duplicate_requests(monkeypatch):
     config = load_yaml(Path("config/queries.yaml"))
     monkeypatch.setattr(search, "_api_key", lambda _: "test")
     rounds = {}
@@ -23,32 +23,32 @@ def test_every_region_alternates_between_engines_without_duplicate_requests(monk
         plan = grouped_query_plan(config["queries"], today=DAY, round_number=n, limit=20)
         routes = search.primary_routes(plan, config["regional_families"], n)
         assert list(routes) == list(plan)
-        assert list(routes.values()).count("brave") == 5
-        for family in config["regional_families"]:
+        assert list(routes.values()).count("brave") == 10
+        for family in config["queries"]:
             assert {routes[q] for q in plan if plan[q] == family} == {"serper", "brave"}
         for query, provider in routes.items():
-            if query.startswith("site:"):
-                rounds.setdefault(query, []).append(provider)
-            else:
-                assert provider == "serper"
-    assert len(rounds) == 40
+            rounds.setdefault(query, []).append(provider)
+    assert len(rounds) == 80
     assert all(sorted(owners) == ["brave", "serper"] for owners in rounds.values())
 
 
 @responses.activate
 def test_routed_batches_keep_provider_positions_and_cap_oversized_payloads(monkeypatch):
     monkeypatch.setattr(search, "_api_key", lambda _: "test")
-    monkeypatch.setattr(search.time, "sleep", lambda _: None)
+    pauses = []
+    monkeypatch.setattr(search.time, "sleep", pauses.append)
     payload = [{"title": f"Call {n}", "link": f"https://uni.edu/{n}", "url": f"https://uni.edu/{n}"}
                for n in range(15)]
     responses.add(responses.POST, search.SERPER_ENDPOINT, json={"organic": payload})
     responses.add(responses.GET, search.BRAVE_ENDPOINT, json={"web": {"results": payload}})
-    routes = {"site:ac.uk school": "brave", "site:at school": "serper", "graduate school": "serper"}
+    routes = {"site:ac.uk school": "brave", "site:at school": "serper",
+              "graduate school": "serper", "summer research": "brave"}
     rows, errors = search.run_primary_queries(routes)
-    assert len(responses.calls) == 3 and not errors
+    assert len(responses.calls) == 4 and not errors
+    assert pauses == [search.BRAVE_REQUEST_INTERVAL_SECONDS]
     assert [(row.query, row.provider, row.position) for row in rows] == [
         (query, provider, position) for query, provider in routes.items()
-        for position in range(1, 6 if query.startswith("site:") else 11)
+        for position in range(1, 6 if query.startswith("site:") or provider == "brave" else 11)
     ]
 
 

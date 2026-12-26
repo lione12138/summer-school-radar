@@ -83,6 +83,43 @@ def test_interrupted_entries_rechecked_after_other_sources_in_registry_order(cac
     assert cache.stats["requests"] == 9 and cache.stats["hits_304"] == 1
 
 
+@pytest.mark.parametrize("heading", ["Verify your browser", "Browser Verification | University IT", "Just a moment..."])
+def test_200_challenge_cannot_replace_a_valid_source_or_trigger_a_retry(cache, monkeypatch, heading):
+    item = source("blocked")
+    seed(cache, item)
+    challenge = response(item.url, title=heading)
+    challenge._content += b"<p>Running browser verification... JavaScript required</p>"
+    challenge.headers["ETag"] = '"challenge"'
+    monkeypatch.setattr(requests, "get", lambda *args, **kwargs: challenge)
+    pages, errors = collect.collect_sources([item], 1, http_cache=cache)
+    assert not pages and len(errors) == 1 and "access challenge" in errors[0]
+    assert cache.stats["requests"] == cache.stats["stores"] == 1
+    assert cache.stats["stale_fallbacks"] == 0
+    assert cache.get(item.url)["etag"] == '"v1"'
+    assert "Old call" in cache.get(item.url)["text"]
+
+
+def test_challenge_in_legacy_cache_cannot_be_revalidated_by_304(cache, monkeypatch):
+    item = source("legacy")
+    previous = response(item.url, title="Human verification")
+    previous.headers["ETag"] = '"invalid"'
+    cache.store_response(item.url, previous)
+    monkeypatch.setattr(requests, "get", lambda *args, **kw: response(item.url, 304))
+    monkeypatch.setattr(cache, "touch", lambda *_: pytest.fail("renewed a failed response"))
+    with pytest.raises(ValueError, match="access challenge"):
+        collect.fetch_source(item, http_cache=cache)
+    assert cache.stats["hits_304"] == 0
+
+
+def test_real_call_with_browser_advice_still_counts(cache, monkeypatch):
+    item = source("live")
+    page = response(item.url, title="Digital Research Summer School")
+    page._content += b"<p>Verify your browser before you submit the application.</p>"
+    monkeypatch.setattr(requests, "get", lambda *args, **kw: page)
+    assert collect.fetch_source(item, http_cache=cache).title == "Digital Research Summer School"
+    assert cache.stats["stores"] == 1
+
+
 @pytest.mark.parametrize("failure", [
     requests.exceptions.SSLError("certificate verify failed"),
     requests.exceptions.SSLError("unsupported protocol"),

@@ -1135,12 +1135,18 @@ sources:
     keywords: [high performance computing, extreme-scale computing, scientific computing, training]
     notes: Argonne Training Program on Extreme-Scale Computing (ATPESC); funded intensive HPC training.
   - name: CESM Tutorial
-    url: https://www.cesm.ucar.edu/events/tutorials
+    url: https://www.cesm.ucar.edu/events/tutorials/cesm
     layer: 1.5
     region: North America
-    source_type: research_institute
+    source_type: research_training_provider
+    programme_key: cesm-tutorial
+    follow_links: false
+    evidence_urls:
+      application: https://www.cesm.ucar.edu/events/tutorials/cesm/apply
+      venue: https://www.cesm.ucar.edu/events/497/logistics
     keywords: [climate, climate modelling, earth system model, training]
-    notes: NCAR Community Earth System Model (CESM) tutorial; hands-on climate-model training, usually funded for participants.
+    notes: NCAR climate modelling tutorial. Verify the logistics page for each edition. Travel funding has separate eligibility conditions.
+    notes_zh: NCAR 地球系统模式培训。每届核对后勤页与授课地点，差旅资助另有资格要求。
   - name: GEOMAR
     url: https://www.geomar.de/en/
     layer: 1.5
@@ -1658,3 +1664,25 @@ sources:
     keywords: [climate, hydrology, earth system science]
     notes: Follow named schools in the official events calendar and verify regional eligibility on each call.
     notes_zh: 从官方活动日历追踪具名学校，按当届公告核对区域资格要求。
+  - name: ASU FORCE Summer School
+    url: https://force.asu.edu/high-pressure-summer-school/
+    layer: 1.5
+    region: North America
+    source_type: summer_school
+    programme_key: asu-force-summer-school
+    follow_links: false
+    keywords: [high pressure research, physics, geoscience, materials science]
+    notes: Arizona State University research school. Check citizenship, residency and graduation restrictions in each call.
+    notes_zh: 亚利桑那州立大学高压研究暑校。按当届公告核对国籍、居留身份和毕业时间限制。
+  - name: University of Hildesheim Hi-Intelligent Minds
+    url: https://hi-cs.eu/summer/
+    layer: 1
+    region: continental Europe
+    source_type: research_training_provider
+    programme_key: hi-intelligent-minds
+    follow_links: false
+    evidence_urls:
+      application: https://hi-cs.eu/summer/apply/
+    keywords: [machine learning, artificial intelligence, computer science]
+    notes: Annual research school. Tuition support and competitive travel and accommodation grants have different eligibility rules.
+    notes_zh: 机器学习与人工智能工程暑校。学费减免和竞争性差旅、住宿补助的资格条件不同。

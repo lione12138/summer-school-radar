@@ -35,6 +35,7 @@ TOPIC_ZH = {
     "artificial intelligence": "人工智能",
     "atmospheric science": "大气科学",
     "battery research": "电池研究",
+    "high pressure research": "高压研究",
     "biomedical research": "生物医学研究",
     "multiple criteria decision analysis": "多准则决策分析",
     "chemistry": "化学",

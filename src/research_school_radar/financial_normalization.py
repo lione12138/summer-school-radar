@@ -74,6 +74,8 @@ def fee_options(fee: str) -> tuple[FeeOption, ...]:
             if (currency := _fee_currency(token))
             and (amount := _parse_amount(re.sub(r"^[^\d]+|[^\d]+$", "", token))) is not None
         )
+    # Normalize only the local parsing copy, preserving the quoted fee.
+    fee = re.sub(r'\b(USD|CAD|AUD|SGD)\s*\$\s*(?=\d)', r'\1 ', fee, flags=re.I)
     matches = list(_MONEY.finditer(fee))
     options = []
     for index, match in enumerate(matches):

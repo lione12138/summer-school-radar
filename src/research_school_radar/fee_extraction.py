@@ -23,7 +23,11 @@ SUPPORTED_FEE_CURRENCIES = {
 }
 
 
-_PRICE = r"(?:EUR|USD|GBP|CHF|CNY|RMB|JPY|INR|KRW|SGD|AUD|CAD|€|\$|£)\s?\d+(?:[.,]\d+)*"
+_PRICE = r"(?:EUR|GBP|CHF|CNY|RMB|JPY|INR|KRW|(?:USD|SGD|AUD|CAD)(?:\s?\$)?|€|\$|£)\s?\d+(?:[.,]\d+)*"
+_REQUIRED_FEE = re.compile(
+    r"(?:^|(?<=[.,!?;]\s))participants (?:must|(?:are|will be) required to) pay (?:a |the )?"
+    rf"(?:registration|participation|course|tuition) fee of ({_PRICE})(?=\s*(?:\.(?:\s|$)|$))", re.I,
+)
 _COUNTRY_PRICE = rf"(?:{_PRICE}|\d+(?:[.,]\d+)*\s?(?:EUR|USD|GBP|€|\$|£))"
 _COUNTRY_GROUP = (
     r"for (?:(?:participants|students|applicants) (?:(?:who are )?(?:currently )?(?:living|residing) in|from)"
@@ -56,7 +60,7 @@ _OTHER_PAYMENT = re.compile(
 )
 _PARTICIPATION_CHARGE = re.compile(
     rf"(?:\b(?:course|registration|participation|tuition|programme) |^|[.;!]\s*)"
-    rf"fees?\s*(?:is|of|:|-)?\s*(?:{_PRICE}|\d+(?:[.,]\d+)*\s?(?:EUR|USD|GBP|€|\$|£))", re.I,
+    rf"fees?\s*(?:is|of|:|-)?\s*(?P<price>{_COUNTRY_PRICE})", re.I,
 )
 
 _REGISTRATION_ROW = re.compile(
@@ -166,6 +170,19 @@ def fee_conflicts_with_evidence(fee: str, evidence: str) -> bool:
     numbers = re.findall(r"\d+(?:[.,]\d+)*", fee)
     allowed = {_parse_amount(n) for n in re.findall(r"\d+(?:[.,]\d+)*", retained)}
     return any(_parse_amount(n) not in allowed for n in numbers)
+
+
+def required_participant_fee(text: str) -> dict:
+    """Use a complete payment instruction before loose fee headings or table cells."""
+    rates = list(_REQUIRED_FEE.finditer(text))
+    if not rates:
+        return {}
+    # Do not select the first price of a multi-rate call or treat it as free.
+    price = rates[0][1]
+    if (any(r[1] != price for r in rates) or _free_participation_fee(text)
+            or any(m["price"] != price for m in _PARTICIPATION_CHARGE.finditer(text))):
+        return {"fee": "", "source_conflicts": ["Conflicting mandatory participation charges."]}
+    return {"fee": price, "fee_evidence": rates[0][0]}
 
 
 def _extract_fee(text: str) -> str:
