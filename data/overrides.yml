@@ -22,6 +22,28 @@
 # corrections and exclusions may match a recurring URL without a cohort.
 require_edition_scope: true
 overrides:
+  - identity_key: ntu-lkc-healthcare-intelligence:2027
+    status: exclude
+    note: The short form registers interest only. Full course fees are SGD 2725 including GST, above the directory ceiling.
+  - identity_key: montana-state-ece-reu:2027
+    note: The travel and lodging paragraph names Bozeman. The department directions in the footer are not a venue.
+    fields:
+      location: Bozeman, Montana, USA
+      location_zh: 美国蒙大拿州博兹曼
+  - identity_key: uah-cspar-reu:2027
+    note: The invitation specifies ten weeks in Huntsville. Keep the tourism description out of the address.
+    fields:
+      location: Huntsville, Alabama, USA
+      location_zh: 美国阿拉巴马州亨茨维尔
+  - identity_key: euniwell-eu-external-action:2027
+    note: EUniWell lists two preparatory online sessions followed by five days on site.
+    fields:
+      mode: hybrid
+  - identity_key: rockefeller-surf:2027
+    note: The SURF application introduction names The Rockefeller University. Education and Training is the site's navigation section.
+    fields:
+      organizer: The Rockefeller University
+      organizer_zh: 洛克菲勒大学
   - url: https://www.ictp-saifr.org/sarlw2027/
     edition_year: 2027
     fields:

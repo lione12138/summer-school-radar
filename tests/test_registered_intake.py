@@ -4,13 +4,15 @@ from datetime import date
 import pytest
 
 from research_school_radar.date_extraction import _all_deadlines, _date_ranges, _extract_deadline
-from research_school_radar.extract import _extract_title
-from research_school_radar.fee_extraction import _extract_fee
+from research_school_radar.extract import _deadline_status_from_text, _extract_title, sample_candidate
+from research_school_radar.fee_extraction import _extract_fee, _fee_to_eur
+from research_school_radar.filter import apply_hard_filters
 from research_school_radar.financial_evidence import AWARD_RESTRICTION
 from research_school_radar.models import Page, Source
 from research_school_radar.parse import is_excluded_programme
 from research_school_radar.programme_evidence import extract_with_programme_evidence
 from research_school_radar.programme_scope import research_cohort_evidence
+from research_school_radar.publication import is_found_opportunity
 from research_school_radar.run_date import evaluation_date
 
 
@@ -91,3 +93,27 @@ def test_advanced_school_uses_visible_venue_and_support():
     assert row.location == "Ubatuba, Brazil"
     assert row.funding_evidence in text and row.funding_available
     assert row.mode_evidence in text and row.mode == "in-person"
+
+
+def test_expression_of_interest_does_not_open_applications():
+    text = ("Applications close on 14 May 2027. This is not an application form and does not constitute "
+            "an offer of admission. We'll be in touch once the application portal opens.")
+    day = date(2026, 12, 26)
+    deadline = date(2027, 5, 14)
+    assert _deadline_status_from_text(text, deadline, as_of=day) == "not_open"
+    assert _deadline_status_from_text("Applications are open. Apply now.", deadline, as_of=day) == "open"
+
+
+def test_compact_currency_amount_cannot_fall_through_to_ordinary_directory():
+    fee = _extract_fee("Full Course Fees : SGD2,725.00 (incl. GST)* *Does not include meals.")
+    assert "SGD2,725.00 (incl. GST)" in fee
+    assert _fee_to_eur(fee, {"financial_access": {"approximate_currency_to_eur": {"SGD": 0.72}}}) == 1962
+    with evaluation_date(date(2026, 12, 26)):
+        row = sample_candidate({})
+        row.source_layer = "1"
+        row.funding_available, row.funding_type, row.funding_evidence = None, [], ""
+        row.fee, row.fee_eur = "", None
+        apply_hard_filters(row, {})
+        assert is_found_opportunity(row)
+        row.fee = "SGD2,725.00 (incl"
+        assert not is_found_opportunity(row)

@@ -343,6 +343,8 @@ def _course_fee_table_fee(text: str) -> str:
         fee = clean_space(token)
         amount = _fee_to_eur(fee, identity_rates)
         if amount is not None and amount >= 20:
+            if len(tokens) == 1 and (tax := re.search(re.escape(token) + r"\s*\(incl\.\s*(?:GST|VAT)\)", block, re.I)):
+                fee = clean_space(tax[0])
             fees.append((amount, fee))
     if not fees:
         return ""
@@ -406,7 +408,8 @@ def _fee_to_eur(fee: str, profile: dict) -> float | None:
 
 
 def _fee_currency(fee: str) -> str | None:
-    code = re.search(r"\b(" + "|".join(sorted(SUPPORTED_FEE_CURRENCIES)) + r")\b", fee, re.IGNORECASE)
+    # A digit can immediately follow the code in e.g. SGD2,725.00.
+    code = re.search(r"\b(" + "|".join(sorted(SUPPORTED_FEE_CURRENCIES)) + r")(?=\b|\d)", fee, re.IGNORECASE)
     if code:
         return code.group(1).upper()
     if "€" in fee:

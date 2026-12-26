@@ -1371,3 +1371,17 @@ being interpreted as fees. Regression tests cover the distinct milestones,
 mentored project evidence and the original exclusions. The production limit
 for uncached final audits rises from 80 to 120 to accommodate a cold start.
 The extraction, search, concurrency and retry budgets stay unchanged.
+
+The 2026-12-26 production run reached all 103 new sources. Across the full
+registry it fetched 291 of 302 attempted entries successfully and deferred
+13 under the existing 403 rule. All 140 requested records were audited,
+including 102 cache misses. Four follow-up fetches failed. Two of the 27
+audited records from the new entries had blocking issues.
+
+Post-scan review found a high-price interest form in the ordinary directory.
+The scanner now recognizes a price like SGD2,725.00 without a space and
+keeps an explicit tax qualifier. The ordinary directory rejects a recognized
+price even when EUR normalization is missing. A notice that the interest
+form is not an application and that the portal will open later also blocks
+an open status. The 2027 NTU edition was excluded. Corrected venue, mode
+and organizer facts on four other editions need fresh audit approval.

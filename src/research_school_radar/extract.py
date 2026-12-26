@@ -180,6 +180,7 @@ _WEAK_CLOSED_PATTERNS = [
     r"registration[^.]{0,25}(?:is\s+)?closed",
 ]
 _NOT_OPEN_PATTERNS = [
+    r"\bnot an application form\b[^.!?]{0,120}[.!?]\s+[^.!?]{0,65}\bonce the application portal opens\b",
     r"applications?[^.\n]{0,40}(?:not yet|not currently)\s+open",
     r"registration[^.\n]{0,40}(?:not yet|not currently)\s+open",
     r"applications?[^.\n]{0,40}(?:are|is)\s+not\s+open(?:ed)?(?:\s+yet)?",

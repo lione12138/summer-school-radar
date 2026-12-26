@@ -6,7 +6,7 @@ from urllib.parse import urlsplit
 
 from .run_date import current_date
 from .models import Candidate
-from .financial_normalization import financial_terms, recommendation_funding
+from .financial_normalization import fee_options, financial_terms, recommendation_funding
 from .urls import safe_external_url
 from .utils import DISPLAY_MIN_DURATION_DAYS, is_too_short
 from .discovery_filter import _AGGREGATOR_HOSTS, _host_matches
@@ -129,7 +129,8 @@ def is_found_opportunity(candidate: Candidate) -> bool:
     # Known paid programmes must qualify for the explicitly labelled
     # self-funded tier. The ordinary directory is for official programmes whose
     # fee/funding is not stated, not a back door for costly commercial courses.
-    return candidate.financial_access_status == "unresolved" and candidate.fee_eur is None
+    return (candidate.financial_access_status == "unresolved"
+            and candidate.fee_eur is None and not fee_options(candidate.fee))
 
 
 def is_competitive_funding_candidate(candidate: Candidate) -> bool:
