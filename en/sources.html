@@ -75,7 +75,7 @@
 </div>
 <div class="source-overview">
 <div class="source-totals">
-<strong>193 enabled
+<strong>205 enabled
 </strong>
 <span>7 disabled
 </span>
@@ -84,6 +84,7 @@
 <span class="coverage-records" style="flex-grow: 87"></span>
 <span class="coverage-empty" style="flex-grow: 65"></span>
 <span class="coverage-failed" style="flex-grow: 41"></span>
+<span class="coverage-unknown" style="flex-grow: 12"></span>
 </div>
 <dl class="source-key">
 <div>
@@ -104,7 +105,7 @@
 <div>
 <dt><span aria-hidden="true" class="coverage-unknown"></span>Not measured
 </dt>
-<dd>0</dd>
+<dd>12</dd>
 </div>
 </dl>
 </div>
@@ -133,21 +134,21 @@ Candidate counts show what the last scan extracted. A source with no results may
 <div>
 <label for="source-state">Scan result</label>
 <select id="source-state">
-<option value="">All sources (200)</option>
+<option value="">All sources (212)</option>
 <option value="healthy">Fetch succeeded (152)</option>
 <option value="records">With candidates (87)</option>
 <option value="empty">No candidates (65)</option>
 <option value="failed">Fetch failed (41)</option>
-<option value="unknown">Not measured (0)</option>
+<option value="unknown">Not measured (12)</option>
 <option value="repeated-empty">No candidates for 3+ scans (61)</option>
 <option value="persistent">Failed 5+ consecutive scans (16)</option>
-<option value="attention">Needs attention (41)</option>
+<option value="attention">Needs attention (53)</option>
 <option value="disabled">Disabled (7)</option>
 </select>
 </div>
 <button data-i18n="filter.reset" id="source-reset" type="button">Clear filters</button>
 </div>
-<p aria-live="polite" id="source-count" role="status">200 sources</p>
+<p aria-live="polite" id="source-count" role="status">212 sources</p>
 <p data-i18n="sources.empty" hidden="" id="source-empty">No sources match these filters.</p>
 <div class="registry-table">
 <table aria-describedby="extraction-guide" aria-labelledby="source-title">
@@ -1376,7 +1377,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 </dl></details></td>
 </tr>
 <tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
-<th class="source-name" scope="row" translate="no"><a href="https://asp.ucar.edu/asp-colloquia" rel="noopener" target="_blank">NCAR ASP Colloquia</a></th>
+<th class="source-name" scope="row" translate="no"><a href="https://edec.ucar.edu/advanced-study-program/asp-colloquia" rel="noopener" target="_blank">NCAR ASP Colloquia</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled">enabled
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span>Fetch succeeded
@@ -1400,7 +1401,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 </dd>
 <dt data-i18n="sources.keywords">Keywords</dt><dd>climate, atmospheric science, summer colloquium
 </dd>
-<dt data-i18n="sources.notes">Notes (original registry text)</dt><dd>NCAR Advanced Study Program summer colloquia, usually funded for early-career researchers.
+<dt data-i18n="sources.notes">Notes (original registry text)</dt><dd>Official colloquia schedule. A return announcement is not an open application.
 </dd>
 </dl></details></td>
 </tr>
@@ -4673,7 +4674,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 </dl></details></td>
 </tr>
 <tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
-<th class="source-name" scope="row" translate="no"><a href="https://ibro.org/" rel="noopener" target="_blank">IBRO</a></th>
+<th class="source-name" scope="row" translate="no"><a href="https://ibro.org/training/?tab=open-calls" rel="noopener" target="_blank">IBRO</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled">enabled
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span>Fetch succeeded
@@ -4693,11 +4694,11 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.layer">Layer</dt><dd>2</dd>
 <dt data-i18n="sources.region">Region</dt><dd>global
 </dd>
-<dt data-i18n="sources.type">Type</dt><dd>scientific_society
+<dt data-i18n="sources.type">Type</dt><dd>research_training_provider
 </dd>
 <dt data-i18n="sources.keywords">Keywords</dt><dd>neuroscience, computational neuroscience, brain, training
 </dd>
-<dt data-i18n="sources.notes">Notes (original registry text)</dt><dd>International Brain Research Organization; runs neuroscience schools worldwide, including computational neuroscience.
+<dt data-i18n="sources.notes">Notes (original registry text)</dt><dd>International Brain Research Organization training calls. Each school sets its own eligibility, dates and support.
 </dd>
 </dl></details></td>
 </tr>
@@ -5831,6 +5832,354 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.keywords">Keywords</dt><dd>physics, materials science, life sciences, engineering
 </dd>
 <dt data-i18n="sources.notes">Notes (original registry text)</dt><dd>Official eight-week seasonal research cohort. Join current application, dates and programme support evidence; never inherit historical daily allowances or infer travel reimbursement.
+</dd>
+</dl></details></td>
+</tr>
+<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<th class="source-name" scope="row" translate="no"><a href="https://lasp.colorado.edu/reu/" rel="noopener" target="_blank">Boulder Solar Alliance REU</a></th>
+<td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled">enabled
+</span></td>
+<td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span>Not scanned yet
+</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span>Never
+</td>
+<td class="source-extracted">
+<span class="mobile-label">Candidates</span>
+<span aria-hidden="true">—</span><span class="sr-only">Not measured</span>
+</td>
+<td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
+<dt data-i18n="sources.failures">Failures</dt><dd>—</dd>
+<dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Not measured in this snapshot
+</dd>
+<dt data-i18n="sources.candidates">Scanner records</dt><dd>—</dd>
+<dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>—</dd>
+<dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
+<dt data-i18n="sources.region">Region</dt><dd>North America
+</dd>
+<dt data-i18n="sources.type">Type</dt><dd>research_training_provider
+</dd>
+<dt data-i18n="sources.keywords">Keywords</dt><dd>solar physics, space physics, astronomy
+</dd>
+<dt data-i18n="sources.notes">Notes (original registry text)</dt><dd>Supervised research in Boulder. Verify US eligibility and enrolment requirements. Exact arrival dates are supplied to admitted students.
+</dd>
+</dl></details></td>
+</tr>
+<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<th class="source-name" scope="row" translate="no"><a href="https://easreu.eas.gatech.edu/" rel="noopener" target="_blank">Georgia Tech School of Earth and Atmospheric Sciences</a></th>
+<td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled">enabled
+</span></td>
+<td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span>Not scanned yet
+</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span>Never
+</td>
+<td class="source-extracted">
+<span class="mobile-label">Candidates</span>
+<span aria-hidden="true">—</span><span class="sr-only">Not measured</span>
+</td>
+<td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
+<dt data-i18n="sources.failures">Failures</dt><dd>—</dd>
+<dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Not measured in this snapshot
+</dd>
+<dt data-i18n="sources.candidates">Scanner records</dt><dd>—</dd>
+<dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>—</dd>
+<dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
+<dt data-i18n="sources.region">Region</dt><dd>North America
+</dd>
+<dt data-i18n="sources.type">Type</dt><dd>research_training_provider
+</dd>
+<dt data-i18n="sources.keywords">Keywords</dt><dd>atmospheric science, oceanography, geoscience
+</dd>
+<dt data-i18n="sources.notes">Notes (original registry text)</dt><dd>Summer research with faculty supervision. Check US citizenship or permanent residence and undergraduate enrolment before applying.
+</dd>
+</dl></details></td>
+</tr>
+<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<th class="source-name" scope="row" translate="no"><a href="https://undergradresearch.missouri.edu/nsf-reu-forecasting-for-resilience-and-strategic-action-in-weather/" rel="noopener" target="_blank">University of Missouri FORESAW REU</a></th>
+<td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled">enabled
+</span></td>
+<td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span>Not scanned yet
+</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span>Never
+</td>
+<td class="source-extracted">
+<span class="mobile-label">Candidates</span>
+<span aria-hidden="true">—</span><span class="sr-only">Not measured</span>
+</td>
+<td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
+<dt data-i18n="sources.failures">Failures</dt><dd>—</dd>
+<dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Not measured in this snapshot
+</dd>
+<dt data-i18n="sources.candidates">Scanner records</dt><dd>—</dd>
+<dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>—</dd>
+<dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
+<dt data-i18n="sources.region">Region</dt><dd>North America
+</dd>
+<dt data-i18n="sources.type">Type</dt><dd>research_training_provider
+</dd>
+<dt data-i18n="sources.keywords">Keywords</dt><dd>weather, hydrology, climate, natural resources
+</dd>
+<dt data-i18n="sources.notes">Notes (original registry text)</dt><dd>Weather and resilience research in Columbia. Check when the NSF application portal actually opens.
+</dd>
+</dl></details></td>
+</tr>
+<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<th class="source-name" scope="row" translate="no"><a href="https://math.indiana.edu/undergraduate/reu-summer-research-program/index.html" rel="noopener" target="_blank">Indiana University Bloomington Mathematics REU</a></th>
+<td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled">enabled
+</span></td>
+<td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span>Not scanned yet
+</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span>Never
+</td>
+<td class="source-extracted">
+<span class="mobile-label">Candidates</span>
+<span aria-hidden="true">—</span><span class="sr-only">Not measured</span>
+</td>
+<td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
+<dt data-i18n="sources.failures">Failures</dt><dd>—</dd>
+<dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Not measured in this snapshot
+</dd>
+<dt data-i18n="sources.candidates">Scanner records</dt><dd>—</dd>
+<dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>—</dd>
+<dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
+<dt data-i18n="sources.region">Region</dt><dd>North America
+</dd>
+<dt data-i18n="sources.type">Type</dt><dd>research_training_provider
+</dd>
+<dt data-i18n="sources.keywords">Keywords</dt><dd>mathematics, applied mathematics
+</dd>
+<dt data-i18n="sources.notes">Notes (original registry text)</dt><dd>Guided research in Bloomington. The date for full consideration is distinct from an offer acceptance deadline.
+</dd>
+</dl></details></td>
+</tr>
+<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<th class="source-name" scope="row" translate="no"><a href="https://dia.t.u-tokyo.ac.jp/esep-g/" rel="noopener" target="_blank">University of Tokyo School of Engineering</a></th>
+<td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled">enabled
+</span></td>
+<td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span>Not scanned yet
+</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span>Never
+</td>
+<td class="source-extracted">
+<span class="mobile-label">Candidates</span>
+<span aria-hidden="true">—</span><span class="sr-only">Not measured</span>
+</td>
+<td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
+<dt data-i18n="sources.failures">Failures</dt><dd>—</dd>
+<dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Not measured in this snapshot
+</dd>
+<dt data-i18n="sources.candidates">Scanner records</dt><dd>—</dd>
+<dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>—</dd>
+<dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
+<dt data-i18n="sources.region">Region</dt><dd>East Asia
+</dd>
+<dt data-i18n="sources.type">Type</dt><dd>research_training_provider
+</dd>
+<dt data-i18n="sources.keywords">Keywords</dt><dd>engineering, materials science
+</dd>
+<dt data-i18n="sources.notes">Notes (original registry text)</dt><dd>ESEP-G research placements for students at partner universities. Check enrolment, scholarship conditions, insurance and travel costs.
+</dd>
+</dl></details></td>
+</tr>
+<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<th class="source-name" scope="row" translate="no"><a href="https://www.comp.nus.edu.sg/programmes/pg/events/res-internship/" rel="noopener" target="_blank">NUS School of Computing Summer Research Internship</a></th>
+<td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled">enabled
+</span></td>
+<td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span>Not scanned yet
+</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span>Never
+</td>
+<td class="source-extracted">
+<span class="mobile-label">Candidates</span>
+<span aria-hidden="true">—</span><span class="sr-only">Not measured</span>
+</td>
+<td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
+<dt data-i18n="sources.failures">Failures</dt><dd>—</dd>
+<dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Not measured in this snapshot
+</dd>
+<dt data-i18n="sources.candidates">Scanner records</dt><dd>—</dd>
+<dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>—</dd>
+<dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
+<dt data-i18n="sources.region">Region</dt><dd>Southeast Asia
+</dd>
+<dt data-i18n="sources.type">Type</dt><dd>research_training_provider
+</dd>
+<dt data-i18n="sources.keywords">Keywords</dt><dd>computer science, artificial intelligence, data science
+</dd>
+<dt data-i18n="sources.notes">Notes (original registry text)</dt><dd>Ten weeks of research with faculty in Singapore. Scholarship payments require programme compliance. Students arrange housing.
+</dd>
+</dl></details></td>
+</tr>
+<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<th class="source-name" scope="row" translate="no"><a href="https://www.icisequynhon.com/conferences/2027/3S27/index.html" rel="noopener" target="_blank">ICISE SAGI Summer School</a></th>
+<td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled">enabled
+</span></td>
+<td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span>Not scanned yet
+</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span>Never
+</td>
+<td class="source-extracted">
+<span class="mobile-label">Candidates</span>
+<span aria-hidden="true">—</span><span class="sr-only">Not measured</span>
+</td>
+<td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
+<dt data-i18n="sources.failures">Failures</dt><dd>—</dd>
+<dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Not measured in this snapshot
+</dd>
+<dt data-i18n="sources.candidates">Scanner records</dt><dd>—</dd>
+<dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>—</dd>
+<dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
+<dt data-i18n="sources.region">Region</dt><dd>Southeast Asia
+</dd>
+<dt data-i18n="sources.type">Type</dt><dd>summer_school
+</dd>
+<dt data-i18n="sources.keywords">Keywords</dt><dd>astronomy, astrophysics, physics, instrumentation
+</dd>
+<dt data-i18n="sources.notes">Notes (original registry text)</dt><dd>Astronomy and instrumentation school in Quy Nhon. Requesting financial assistance does not guarantee an award. Check the edition URL annually.
+</dd>
+</dl></details></td>
+</tr>
+<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<th class="source-name" scope="row" translate="no"><a href="https://www.uib.no/en/research/research-schools/bergen-summer-research-school" rel="noopener" target="_blank">University of Bergen</a></th>
+<td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled">enabled
+</span></td>
+<td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span>Not scanned yet
+</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span>Never
+</td>
+<td class="source-extracted">
+<span class="mobile-label">Candidates</span>
+<span aria-hidden="true">—</span><span class="sr-only">Not measured</span>
+</td>
+<td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
+<dt data-i18n="sources.failures">Failures</dt><dd>—</dd>
+<dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Not measured in this snapshot
+</dd>
+<dt data-i18n="sources.candidates">Scanner records</dt><dd>—</dd>
+<dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>—</dd>
+<dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
+<dt data-i18n="sources.region">Region</dt><dd>continental Europe
+</dd>
+<dt data-i18n="sources.type">Type</dt><dd>research_training_provider
+</dd>
+<dt data-i18n="sources.keywords">Keywords</dt><dd>global health, inequality, governance, climate
+</dd>
+<dt data-i18n="sources.notes">Notes (original registry text)</dt><dd>Bergen Summer Research School. Check both parts of the application. Stipends are limited and eligibility differs from admission.
+</dd>
+</dl></details></td>
+</tr>
+<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<th class="source-name" scope="row" translate="no"><a href="https://www.lhlt.mpg.de/4831986/summer-academy-2027" rel="noopener" target="_blank">Max Planck Institute for Legal History and Legal Theory</a></th>
+<td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled">enabled
+</span></td>
+<td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span>Not scanned yet
+</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span>Never
+</td>
+<td class="source-extracted">
+<span class="mobile-label">Candidates</span>
+<span aria-hidden="true">—</span><span class="sr-only">Not measured</span>
+</td>
+<td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
+<dt data-i18n="sources.failures">Failures</dt><dd>—</dd>
+<dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Not measured in this snapshot
+</dd>
+<dt data-i18n="sources.candidates">Scanner records</dt><dd>—</dd>
+<dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>—</dd>
+<dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
+<dt data-i18n="sources.region">Region</dt><dd>continental Europe
+</dd>
+<dt data-i18n="sources.type">Type</dt><dd>research_training_provider
+</dd>
+<dt data-i18n="sources.keywords">Keywords</dt><dd>legal history, law, history
+</dd>
+<dt data-i18n="sources.notes">Notes (original registry text)</dt><dd>Doctoral research training in Frankfurt. Distinguish included accommodation from limited travel assistance. Check the call for each edition.
+</dd>
+</dl></details></td>
+</tr>
+<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<th class="source-name" scope="row" translate="no"><a href="https://www.nasp.eu/training/other-training-activities/spring-summer-schools/2027-ecsr-cca-nasp-spring-school-cfa.html" rel="noopener" target="_blank">ECSR, Collegio Carlo Alberto and NASP Spring School</a></th>
+<td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled">enabled
+</span></td>
+<td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span>Not scanned yet
+</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span>Never
+</td>
+<td class="source-extracted">
+<span class="mobile-label">Candidates</span>
+<span aria-hidden="true">—</span><span class="sr-only">Not measured</span>
+</td>
+<td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
+<dt data-i18n="sources.failures">Failures</dt><dd>—</dd>
+<dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Not measured in this snapshot
+</dd>
+<dt data-i18n="sources.candidates">Scanner records</dt><dd>—</dd>
+<dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>—</dd>
+<dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
+<dt data-i18n="sources.region">Region</dt><dd>continental Europe
+</dd>
+<dt data-i18n="sources.type">Type</dt><dd>research_training_provider
+</dd>
+<dt data-i18n="sources.keywords">Keywords</dt><dd>sociology, social inequality, employment
+</dd>
+<dt data-i18n="sources.notes">Notes (original registry text)</dt><dd>Recurring doctoral school. Check admission priorities and the limits on meals and travel in each annual call.
+</dd>
+</dl></details></td>
+</tr>
+<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<th class="source-name" scope="row" translate="no"><a href="https://eneoli.eu/event/3rd-eneoli-training-school-on-lexical-innovation/" rel="noopener" target="_blank">ENEOLI Training School</a></th>
+<td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled">enabled
+</span></td>
+<td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span>Not scanned yet
+</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span>Never
+</td>
+<td class="source-extracted">
+<span class="mobile-label">Candidates</span>
+<span aria-hidden="true">—</span><span class="sr-only">Not measured</span>
+</td>
+<td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
+<dt data-i18n="sources.failures">Failures</dt><dd>—</dd>
+<dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Not measured in this snapshot
+</dd>
+<dt data-i18n="sources.candidates">Scanner records</dt><dd>—</dd>
+<dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>—</dd>
+<dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
+<dt data-i18n="sources.region">Region</dt><dd>continental Europe
+</dd>
+<dt data-i18n="sources.type">Type</dt><dd>research_training_provider
+</dd>
+<dt data-i18n="sources.keywords">Keywords</dt><dd>linguistics, language sciences, lexicography
+</dd>
+<dt data-i18n="sources.notes">Notes (original registry text)</dt><dd>COST training on lexical innovation. Reimbursement is conditional and trainees may need to advance costs. Verify each edition.
+</dd>
+</dl></details></td>
+</tr>
+<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<th class="source-name" scope="row" translate="no"><a href="https://baltic.earth/events" rel="noopener" target="_blank">Baltic Earth</a></th>
+<td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled">enabled
+</span></td>
+<td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span>Not scanned yet
+</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span>Never
+</td>
+<td class="source-extracted">
+<span class="mobile-label">Candidates</span>
+<span aria-hidden="true">—</span><span class="sr-only">Not measured</span>
+</td>
+<td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
+<dt data-i18n="sources.failures">Failures</dt><dd>—</dd>
+<dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Not measured in this snapshot
+</dd>
+<dt data-i18n="sources.candidates">Scanner records</dt><dd>—</dd>
+<dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>—</dd>
+<dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
+<dt data-i18n="sources.region">Region</dt><dd>continental Europe
+</dd>
+<dt data-i18n="sources.type">Type</dt><dd>research_network
+</dd>
+<dt data-i18n="sources.keywords">Keywords</dt><dd>climate, hydrology, earth system science
+</dd>
+<dt data-i18n="sources.notes">Notes (original registry text)</dt><dd>Follow named schools in the official events calendar and verify regional eligibility on each call.
 </dd>
 </dl></details></td>
 </tr>

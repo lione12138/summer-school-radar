@@ -82,7 +82,7 @@
       </div>
       <div class="source-overview">
         <div class="source-totals">
-          <strong><span class="lang-en" lang="en">193 enabled</span><span class="lang-zh" lang="zh">193 个已启用</span>
+          <strong><span class="lang-en" lang="en">205 enabled</span><span class="lang-zh" lang="zh">205 个已启用</span>
 </strong>
           <span><span class="lang-en" lang="en">7 disabled</span><span class="lang-zh" lang="zh">7 个已停用</span>
 </span>
@@ -95,6 +95,8 @@
           <span class="coverage-empty" style="flex-grow: 65"></span>
           
           <span class="coverage-failed" style="flex-grow: 41"></span>
+          
+          <span class="coverage-unknown" style="flex-grow: 12"></span>
           
         </div>
         <dl class="source-key">
@@ -120,7 +122,7 @@
           <div>
             <dt><span class="coverage-unknown" aria-hidden="true"></span><span class="lang-en" lang="en">Not measured</span><span class="lang-zh" lang="zh">尚未测量</span>
 </dt>
-            <dd>0</dd>
+            <dd>12</dd>
           </div>
           
         </dl>
@@ -153,7 +155,7 @@
         <label for="source-state"><span class="lang-en" lang="en">Scan result</span><span class="lang-zh" lang="zh">扫描结果</span></label>
         <select id="source-state">
           
-          <option value="" data-label-en="All sources (200)" data-label-zh="全部来源（200）">All sources (200)</option>
+          <option value="" data-label-en="All sources (212)" data-label-zh="全部来源（212）">All sources (212)</option>
           
           <option value="healthy" data-label-en="Fetch succeeded (152)" data-label-zh="抓取成功（152）">Fetch succeeded (152)</option>
           
@@ -163,13 +165,13 @@
           
           <option value="failed" data-label-en="Fetch failed (41)" data-label-zh="抓取失败（41）">Fetch failed (41)</option>
           
-          <option value="unknown" data-label-en="Not measured (0)" data-label-zh="尚未测量（0）">Not measured (0)</option>
+          <option value="unknown" data-label-en="Not measured (12)" data-label-zh="尚未测量（12）">Not measured (12)</option>
           
           <option value="repeated-empty" data-label-en="No candidates for 3+ scans (61)" data-label-zh="连续至少 3 次无候选（61）">No candidates for 3+ scans (61)</option>
           
           <option value="persistent" data-label-en="Failed 5+ consecutive scans (16)" data-label-zh="连续至少 5 次抓取失败（16）">Failed 5+ consecutive scans (16)</option>
           
-          <option value="attention" data-label-en="Needs attention (41)" data-label-zh="异常或尚未确认（41）">Needs attention (41)</option>
+          <option value="attention" data-label-en="Needs attention (53)" data-label-zh="异常或尚未确认（53）">Needs attention (53)</option>
           
           <option value="disabled" data-label-en="Disabled (7)" data-label-zh="已停用（7）">Disabled (7)</option>
           
@@ -177,7 +179,7 @@
       </div>
       <button type="button" id="source-reset" data-i18n="filter.reset">Clear filters</button>
     </div>
-    <p id="source-count" role="status" aria-live="polite"><span class="lang-en" lang="en">200 sources</span><span class="lang-zh" lang="zh">共 200 个来源</span></p>
+    <p id="source-count" role="status" aria-live="polite"><span class="lang-en" lang="en">212 sources</span><span class="lang-zh" lang="zh">共 212 个来源</span></p>
     <p id="source-empty" hidden data-i18n="sources.empty">No sources match these filters.</p>
     <div class="registry-table">
       <table aria-labelledby="source-title" aria-describedby="extraction-guide">
@@ -1442,7 +1444,7 @@
   </dl></details></td>
 </tr>
 <tr class="source-row" data-source-state="healthy" data-outcome="empty" data-repeated-empty>
-  <th scope="row" class="source-name" translate="no"><a href="https://asp.ucar.edu/asp-colloquia" target="_blank" rel="noopener">NCAR ASP Colloquia</a></th>
+  <th scope="row" class="source-name" translate="no"><a href="https://edec.ucar.edu/advanced-study-program/asp-colloquia" target="_blank" rel="noopener">NCAR ASP Colloquia</a></th>
   <td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled"><span class="lang-en" lang="en">enabled</span><span class="lang-zh" lang="zh">已启用</span>
 </span></td>
   <td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span><span class="lang-en" lang="en">Fetch succeeded</span><span class="lang-zh" lang="zh">抓取成功</span>
@@ -1466,7 +1468,7 @@
 </dd>
     <dt data-i18n="sources.keywords">Keywords</dt><dd><span class="lang-en" lang="en">climate, atmospheric science, summer colloquium</span><span class="lang-zh" lang="zh">气候、大气科学、summer colloquium</span>
 </dd>
-    <dt data-i18n="sources.notes">Notes (original registry text)</dt><dd><span class="lang-en" lang="en">NCAR Advanced Study Program summer colloquia, usually funded for early-career researchers.</span><span class="lang-zh" lang="zh">NCAR 高级研究项目暑期学术研讨会，通常为早期职业研究人员提供资助。</span>
+    <dt data-i18n="sources.notes">Notes (original registry text)</dt><dd><span class="lang-en" lang="en">Official colloquia schedule. A return announcement is not an open application.</span><span class="lang-zh" lang="zh">以官方暑期研讨班日程为准。预告恢复举办的年份不等于已开放报名。</span>
 </dd>
   </dl></details></td>
 </tr>
@@ -4811,7 +4813,7 @@
   </dl></details></td>
 </tr>
 <tr class="source-row" data-source-state="healthy" data-outcome="empty" data-repeated-empty>
-  <th scope="row" class="source-name" translate="no"><a href="https://ibro.org/" target="_blank" rel="noopener">IBRO</a></th>
+  <th scope="row" class="source-name" translate="no"><a href="https://ibro.org/training/?tab=open-calls" target="_blank" rel="noopener">IBRO</a></th>
   <td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled"><span class="lang-en" lang="en">enabled</span><span class="lang-zh" lang="zh">已启用</span>
 </span></td>
   <td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span><span class="lang-en" lang="en">Fetch succeeded</span><span class="lang-zh" lang="zh">抓取成功</span>
@@ -4831,11 +4833,11 @@
     <dt data-i18n="sources.layer">Layer</dt><dd>2</dd>
     <dt data-i18n="sources.region">Region</dt><dd><span class="lang-en" lang="en">global</span><span class="lang-zh" lang="zh">全球</span>
 </dd>
-    <dt data-i18n="sources.type">Type</dt><dd><span class="lang-en" lang="en">scientific_society</span><span class="lang-zh" lang="zh">科学学会</span>
+    <dt data-i18n="sources.type">Type</dt><dd><span class="lang-en" lang="en">research_training_provider</span><span class="lang-zh" lang="zh">research training provider</span>
 </dd>
     <dt data-i18n="sources.keywords">Keywords</dt><dd><span class="lang-en" lang="en">neuroscience, computational neuroscience, brain, training</span><span class="lang-zh" lang="zh">神经科学、计算神经科学、brain、training</span>
 </dd>
-    <dt data-i18n="sources.notes">Notes (original registry text)</dt><dd><span class="lang-en" lang="en">International Brain Research Organization; runs neuroscience schools worldwide, including computational neuroscience.</span><span class="lang-zh" lang="zh">国际脑研究组织；在全球范围内举办神经科学学校，包括计算神经科学。</span>
+    <dt data-i18n="sources.notes">Notes (original registry text)</dt><dd><span class="lang-en" lang="en">International Brain Research Organization training calls. Each school sets its own eligibility, dates and support.</span><span class="lang-zh" lang="zh">国际脑研究组织的培训申请目录。逐校核实申请资格、日期与资助条件。</span>
 </dd>
   </dl></details></td>
 </tr>
@@ -5996,6 +5998,366 @@
     <dt data-i18n="sources.keywords">Keywords</dt><dd><span class="lang-en" lang="en">physics, materials science, life sciences, engineering</span><span class="lang-zh" lang="zh">物理学、materials science、生命科学、工程学</span>
 </dd>
     <dt data-i18n="sources.notes">Notes (original registry text)</dt><dd><span class="lang-en" lang="en">Official eight-week seasonal research cohort. Join current application, dates and programme support evidence; never inherit historical daily allowances or infer travel reimbursement.</span><span class="lang-zh" lang="zh">官方八周暑期科研批次。结合当届申请、日期和项目支持证据核实；不得沿用往年日津贴或推断报销差旅。</span>
+</dd>
+  </dl></details></td>
+</tr>
+<tr class="source-row" data-source-state="attention" data-outcome="unknown">
+  <th scope="row" class="source-name" translate="no"><a href="https://lasp.colorado.edu/reu/" target="_blank" rel="noopener">Boulder Solar Alliance REU</a></th>
+  <td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled"><span class="lang-en" lang="en">enabled</span><span class="lang-zh" lang="zh">已启用</span>
+</span></td>
+  <td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span><span class="lang-en" lang="en">Not scanned yet</span><span class="lang-zh" lang="zh">尚未扫描</span>
+</td>
+  <td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span><span class="lang-en" lang="en">Never</span><span class="lang-zh" lang="zh">从未</span>
+</td>
+  <td class="source-extracted">
+    <span class="mobile-label"><span class="lang-en" lang="en">Candidates</span><span class="lang-zh" lang="zh">候选数</span></span>
+    <span aria-hidden="true">—</span><span class="sr-only"><span class="lang-en" lang="en">Not measured</span><span class="lang-zh" lang="zh">尚未测量</span></span>
+  </td>
+  <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
+    <dt data-i18n="sources.failures">Failures</dt><dd>—</dd>
+    <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Not measured in this snapshot</span><span class="lang-zh" lang="zh">此快照未测量</span>
+</dd>
+    
+    <dt data-i18n="sources.candidates">Scanner records</dt><dd>—</dd>
+    <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>—</dd>
+    <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
+    <dt data-i18n="sources.region">Region</dt><dd><span class="lang-en" lang="en">North America</span><span class="lang-zh" lang="zh">北美</span>
+</dd>
+    <dt data-i18n="sources.type">Type</dt><dd><span class="lang-en" lang="en">research_training_provider</span><span class="lang-zh" lang="zh">research training provider</span>
+</dd>
+    <dt data-i18n="sources.keywords">Keywords</dt><dd><span class="lang-en" lang="en">solar physics, space physics, astronomy</span><span class="lang-zh" lang="zh">solar physics、space physics、astronomy</span>
+</dd>
+    <dt data-i18n="sources.notes">Notes (original registry text)</dt><dd><span class="lang-en" lang="en">Supervised research in Boulder. Verify US eligibility and enrolment requirements. Exact arrival dates are supplied to admitted students.</span><span class="lang-zh" lang="zh">美国博尔德的太阳物理研究项目。需核对身份与在读要求，具体到校日期由主办方通知。</span>
+</dd>
+  </dl></details></td>
+</tr>
+<tr class="source-row" data-source-state="attention" data-outcome="unknown">
+  <th scope="row" class="source-name" translate="no"><a href="https://easreu.eas.gatech.edu/" target="_blank" rel="noopener">Georgia Tech School of Earth and Atmospheric Sciences</a></th>
+  <td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled"><span class="lang-en" lang="en">enabled</span><span class="lang-zh" lang="zh">已启用</span>
+</span></td>
+  <td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span><span class="lang-en" lang="en">Not scanned yet</span><span class="lang-zh" lang="zh">尚未扫描</span>
+</td>
+  <td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span><span class="lang-en" lang="en">Never</span><span class="lang-zh" lang="zh">从未</span>
+</td>
+  <td class="source-extracted">
+    <span class="mobile-label"><span class="lang-en" lang="en">Candidates</span><span class="lang-zh" lang="zh">候选数</span></span>
+    <span aria-hidden="true">—</span><span class="sr-only"><span class="lang-en" lang="en">Not measured</span><span class="lang-zh" lang="zh">尚未测量</span></span>
+  </td>
+  <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
+    <dt data-i18n="sources.failures">Failures</dt><dd>—</dd>
+    <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Not measured in this snapshot</span><span class="lang-zh" lang="zh">此快照未测量</span>
+</dd>
+    
+    <dt data-i18n="sources.candidates">Scanner records</dt><dd>—</dd>
+    <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>—</dd>
+    <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
+    <dt data-i18n="sources.region">Region</dt><dd><span class="lang-en" lang="en">North America</span><span class="lang-zh" lang="zh">北美</span>
+</dd>
+    <dt data-i18n="sources.type">Type</dt><dd><span class="lang-en" lang="en">research_training_provider</span><span class="lang-zh" lang="zh">research training provider</span>
+</dd>
+    <dt data-i18n="sources.keywords">Keywords</dt><dd><span class="lang-en" lang="en">atmospheric science, oceanography, geoscience</span><span class="lang-zh" lang="zh">大气科学、海洋学、地球科学</span>
+</dd>
+    <dt data-i18n="sources.notes">Notes (original registry text)</dt><dd><span class="lang-en" lang="en">Summer research with faculty supervision. Check US citizenship or permanent residence and undergraduate enrolment before applying.</span><span class="lang-zh" lang="zh">地球与大气科学暑期科研项目。须满足美国公民或永久居民身份及本科在读要求。</span>
+</dd>
+  </dl></details></td>
+</tr>
+<tr class="source-row" data-source-state="attention" data-outcome="unknown">
+  <th scope="row" class="source-name" translate="no"><a href="https://undergradresearch.missouri.edu/nsf-reu-forecasting-for-resilience-and-strategic-action-in-weather/" target="_blank" rel="noopener">University of Missouri FORESAW REU</a></th>
+  <td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled"><span class="lang-en" lang="en">enabled</span><span class="lang-zh" lang="zh">已启用</span>
+</span></td>
+  <td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span><span class="lang-en" lang="en">Not scanned yet</span><span class="lang-zh" lang="zh">尚未扫描</span>
+</td>
+  <td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span><span class="lang-en" lang="en">Never</span><span class="lang-zh" lang="zh">从未</span>
+</td>
+  <td class="source-extracted">
+    <span class="mobile-label"><span class="lang-en" lang="en">Candidates</span><span class="lang-zh" lang="zh">候选数</span></span>
+    <span aria-hidden="true">—</span><span class="sr-only"><span class="lang-en" lang="en">Not measured</span><span class="lang-zh" lang="zh">尚未测量</span></span>
+  </td>
+  <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
+    <dt data-i18n="sources.failures">Failures</dt><dd>—</dd>
+    <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Not measured in this snapshot</span><span class="lang-zh" lang="zh">此快照未测量</span>
+</dd>
+    
+    <dt data-i18n="sources.candidates">Scanner records</dt><dd>—</dd>
+    <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>—</dd>
+    <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
+    <dt data-i18n="sources.region">Region</dt><dd><span class="lang-en" lang="en">North America</span><span class="lang-zh" lang="zh">北美</span>
+</dd>
+    <dt data-i18n="sources.type">Type</dt><dd><span class="lang-en" lang="en">research_training_provider</span><span class="lang-zh" lang="zh">research training provider</span>
+</dd>
+    <dt data-i18n="sources.keywords">Keywords</dt><dd><span class="lang-en" lang="en">weather, hydrology, climate, natural resources</span><span class="lang-zh" lang="zh">weather、水文学、气候、natural resources</span>
+</dd>
+    <dt data-i18n="sources.notes">Notes (original registry text)</dt><dd><span class="lang-en" lang="en">Weather and resilience research in Columbia. Check when the NSF application portal actually opens.</span><span class="lang-zh" lang="zh">密苏里大学的天气与韧性研究项目。申请开放时间以 NSF 申请系统为准。</span>
+</dd>
+  </dl></details></td>
+</tr>
+<tr class="source-row" data-source-state="attention" data-outcome="unknown">
+  <th scope="row" class="source-name" translate="no"><a href="https://math.indiana.edu/undergraduate/reu-summer-research-program/index.html" target="_blank" rel="noopener">Indiana University Bloomington Mathematics REU</a></th>
+  <td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled"><span class="lang-en" lang="en">enabled</span><span class="lang-zh" lang="zh">已启用</span>
+</span></td>
+  <td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span><span class="lang-en" lang="en">Not scanned yet</span><span class="lang-zh" lang="zh">尚未扫描</span>
+</td>
+  <td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span><span class="lang-en" lang="en">Never</span><span class="lang-zh" lang="zh">从未</span>
+</td>
+  <td class="source-extracted">
+    <span class="mobile-label"><span class="lang-en" lang="en">Candidates</span><span class="lang-zh" lang="zh">候选数</span></span>
+    <span aria-hidden="true">—</span><span class="sr-only"><span class="lang-en" lang="en">Not measured</span><span class="lang-zh" lang="zh">尚未测量</span></span>
+  </td>
+  <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
+    <dt data-i18n="sources.failures">Failures</dt><dd>—</dd>
+    <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Not measured in this snapshot</span><span class="lang-zh" lang="zh">此快照未测量</span>
+</dd>
+    
+    <dt data-i18n="sources.candidates">Scanner records</dt><dd>—</dd>
+    <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>—</dd>
+    <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
+    <dt data-i18n="sources.region">Region</dt><dd><span class="lang-en" lang="en">North America</span><span class="lang-zh" lang="zh">北美</span>
+</dd>
+    <dt data-i18n="sources.type">Type</dt><dd><span class="lang-en" lang="en">research_training_provider</span><span class="lang-zh" lang="zh">research training provider</span>
+</dd>
+    <dt data-i18n="sources.keywords">Keywords</dt><dd><span class="lang-en" lang="en">mathematics, applied mathematics</span><span class="lang-zh" lang="zh">数学、应用数学</span>
+</dd>
+    <dt data-i18n="sources.notes">Notes (original registry text)</dt><dd><span class="lang-en" lang="en">Guided research in Bloomington. The date for full consideration is distinct from an offer acceptance deadline.</span><span class="lang-zh" lang="zh">布卢明顿校区的导师指导型数学研究项目。优先审理截止日与接受录取的期限不同。</span>
+</dd>
+  </dl></details></td>
+</tr>
+<tr class="source-row" data-source-state="attention" data-outcome="unknown">
+  <th scope="row" class="source-name" translate="no"><a href="https://dia.t.u-tokyo.ac.jp/esep-g/" target="_blank" rel="noopener">University of Tokyo School of Engineering</a></th>
+  <td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled"><span class="lang-en" lang="en">enabled</span><span class="lang-zh" lang="zh">已启用</span>
+</span></td>
+  <td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span><span class="lang-en" lang="en">Not scanned yet</span><span class="lang-zh" lang="zh">尚未扫描</span>
+</td>
+  <td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span><span class="lang-en" lang="en">Never</span><span class="lang-zh" lang="zh">从未</span>
+</td>
+  <td class="source-extracted">
+    <span class="mobile-label"><span class="lang-en" lang="en">Candidates</span><span class="lang-zh" lang="zh">候选数</span></span>
+    <span aria-hidden="true">—</span><span class="sr-only"><span class="lang-en" lang="en">Not measured</span><span class="lang-zh" lang="zh">尚未测量</span></span>
+  </td>
+  <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
+    <dt data-i18n="sources.failures">Failures</dt><dd>—</dd>
+    <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Not measured in this snapshot</span><span class="lang-zh" lang="zh">此快照未测量</span>
+</dd>
+    
+    <dt data-i18n="sources.candidates">Scanner records</dt><dd>—</dd>
+    <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>—</dd>
+    <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
+    <dt data-i18n="sources.region">Region</dt><dd><span class="lang-en" lang="en">East Asia</span><span class="lang-zh" lang="zh">东亚</span>
+</dd>
+    <dt data-i18n="sources.type">Type</dt><dd><span class="lang-en" lang="en">research_training_provider</span><span class="lang-zh" lang="zh">research training provider</span>
+</dd>
+    <dt data-i18n="sources.keywords">Keywords</dt><dd><span class="lang-en" lang="en">engineering, materials science</span><span class="lang-zh" lang="zh">工程学、materials science</span>
+</dd>
+    <dt data-i18n="sources.notes">Notes (original registry text)</dt><dd><span class="lang-en" lang="en">ESEP-G research placements for students at partner universities. Check enrolment, scholarship conditions, insurance and travel costs.</span><span class="lang-zh" lang="zh">东京大学工学部合作院校暑研项目。核实在读要求、奖学金条件和须自付的保险与差旅。</span>
+</dd>
+  </dl></details></td>
+</tr>
+<tr class="source-row" data-source-state="attention" data-outcome="unknown">
+  <th scope="row" class="source-name" translate="no"><a href="https://www.comp.nus.edu.sg/programmes/pg/events/res-internship/" target="_blank" rel="noopener">NUS School of Computing Summer Research Internship</a></th>
+  <td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled"><span class="lang-en" lang="en">enabled</span><span class="lang-zh" lang="zh">已启用</span>
+</span></td>
+  <td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span><span class="lang-en" lang="en">Not scanned yet</span><span class="lang-zh" lang="zh">尚未扫描</span>
+</td>
+  <td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span><span class="lang-en" lang="en">Never</span><span class="lang-zh" lang="zh">从未</span>
+</td>
+  <td class="source-extracted">
+    <span class="mobile-label"><span class="lang-en" lang="en">Candidates</span><span class="lang-zh" lang="zh">候选数</span></span>
+    <span aria-hidden="true">—</span><span class="sr-only"><span class="lang-en" lang="en">Not measured</span><span class="lang-zh" lang="zh">尚未测量</span></span>
+  </td>
+  <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
+    <dt data-i18n="sources.failures">Failures</dt><dd>—</dd>
+    <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Not measured in this snapshot</span><span class="lang-zh" lang="zh">此快照未测量</span>
+</dd>
+    
+    <dt data-i18n="sources.candidates">Scanner records</dt><dd>—</dd>
+    <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>—</dd>
+    <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
+    <dt data-i18n="sources.region">Region</dt><dd><span class="lang-en" lang="en">Southeast Asia</span><span class="lang-zh" lang="zh">东南亚</span>
+</dd>
+    <dt data-i18n="sources.type">Type</dt><dd><span class="lang-en" lang="en">research_training_provider</span><span class="lang-zh" lang="zh">research training provider</span>
+</dd>
+    <dt data-i18n="sources.keywords">Keywords</dt><dd><span class="lang-en" lang="en">computer science, artificial intelligence, data science</span><span class="lang-zh" lang="zh">computer science、人工智能、数据科学</span>
+</dd>
+    <dt data-i18n="sources.notes">Notes (original registry text)</dt><dd><span class="lang-en" lang="en">Ten weeks of research with faculty in Singapore. Scholarship payments require programme compliance. Students arrange housing.</span><span class="lang-zh" lang="zh">新加坡国立大学计算机学院十周暑研。奖学金按项目条件发放，住宿自行安排。</span>
+</dd>
+  </dl></details></td>
+</tr>
+<tr class="source-row" data-source-state="attention" data-outcome="unknown">
+  <th scope="row" class="source-name" translate="no"><a href="https://www.icisequynhon.com/conferences/2027/3S27/index.html" target="_blank" rel="noopener">ICISE SAGI Summer School</a></th>
+  <td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled"><span class="lang-en" lang="en">enabled</span><span class="lang-zh" lang="zh">已启用</span>
+</span></td>
+  <td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span><span class="lang-en" lang="en">Not scanned yet</span><span class="lang-zh" lang="zh">尚未扫描</span>
+</td>
+  <td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span><span class="lang-en" lang="en">Never</span><span class="lang-zh" lang="zh">从未</span>
+</td>
+  <td class="source-extracted">
+    <span class="mobile-label"><span class="lang-en" lang="en">Candidates</span><span class="lang-zh" lang="zh">候选数</span></span>
+    <span aria-hidden="true">—</span><span class="sr-only"><span class="lang-en" lang="en">Not measured</span><span class="lang-zh" lang="zh">尚未测量</span></span>
+  </td>
+  <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
+    <dt data-i18n="sources.failures">Failures</dt><dd>—</dd>
+    <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Not measured in this snapshot</span><span class="lang-zh" lang="zh">此快照未测量</span>
+</dd>
+    
+    <dt data-i18n="sources.candidates">Scanner records</dt><dd>—</dd>
+    <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>—</dd>
+    <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
+    <dt data-i18n="sources.region">Region</dt><dd><span class="lang-en" lang="en">Southeast Asia</span><span class="lang-zh" lang="zh">东南亚</span>
+</dd>
+    <dt data-i18n="sources.type">Type</dt><dd><span class="lang-en" lang="en">summer_school</span><span class="lang-zh" lang="zh">暑期学校</span>
+</dd>
+    <dt data-i18n="sources.keywords">Keywords</dt><dd><span class="lang-en" lang="en">astronomy, astrophysics, physics, instrumentation</span><span class="lang-zh" lang="zh">astronomy、astrophysics、物理学、instrumentation</span>
+</dd>
+    <dt data-i18n="sources.notes">Notes (original registry text)</dt><dd><span class="lang-en" lang="en">Astronomy and instrumentation school in Quy Nhon. Requesting financial assistance does not guarantee an award. Check the edition URL annually.</span><span class="lang-zh" lang="zh">越南归仁天文仪器暑校。可申请资助，结果以主办方通知为准。每年核对当届网址。</span>
+</dd>
+  </dl></details></td>
+</tr>
+<tr class="source-row" data-source-state="attention" data-outcome="unknown">
+  <th scope="row" class="source-name" translate="no"><a href="https://www.uib.no/en/research/research-schools/bergen-summer-research-school" target="_blank" rel="noopener">University of Bergen</a></th>
+  <td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled"><span class="lang-en" lang="en">enabled</span><span class="lang-zh" lang="zh">已启用</span>
+</span></td>
+  <td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span><span class="lang-en" lang="en">Not scanned yet</span><span class="lang-zh" lang="zh">尚未扫描</span>
+</td>
+  <td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span><span class="lang-en" lang="en">Never</span><span class="lang-zh" lang="zh">从未</span>
+</td>
+  <td class="source-extracted">
+    <span class="mobile-label"><span class="lang-en" lang="en">Candidates</span><span class="lang-zh" lang="zh">候选数</span></span>
+    <span aria-hidden="true">—</span><span class="sr-only"><span class="lang-en" lang="en">Not measured</span><span class="lang-zh" lang="zh">尚未测量</span></span>
+  </td>
+  <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
+    <dt data-i18n="sources.failures">Failures</dt><dd>—</dd>
+    <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Not measured in this snapshot</span><span class="lang-zh" lang="zh">此快照未测量</span>
+</dd>
+    
+    <dt data-i18n="sources.candidates">Scanner records</dt><dd>—</dd>
+    <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>—</dd>
+    <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
+    <dt data-i18n="sources.region">Region</dt><dd><span class="lang-en" lang="en">continental Europe</span><span class="lang-zh" lang="zh">欧洲大陆</span>
+</dd>
+    <dt data-i18n="sources.type">Type</dt><dd><span class="lang-en" lang="en">research_training_provider</span><span class="lang-zh" lang="zh">research training provider</span>
+</dd>
+    <dt data-i18n="sources.keywords">Keywords</dt><dd><span class="lang-en" lang="en">global health, inequality, governance, climate</span><span class="lang-zh" lang="zh">global health、inequality、governance、气候</span>
+</dd>
+    <dt data-i18n="sources.notes">Notes (original registry text)</dt><dd><span class="lang-en" lang="en">Bergen Summer Research School. Check both parts of the application. Stipends are limited and eligibility differs from admission.</span><span class="lang-zh" lang="zh">卑尔根大学暑期研究学校。申请分为两步，补助名额有限，申请补助另有资格要求。</span>
+</dd>
+  </dl></details></td>
+</tr>
+<tr class="source-row" data-source-state="attention" data-outcome="unknown">
+  <th scope="row" class="source-name" translate="no"><a href="https://www.lhlt.mpg.de/4831986/summer-academy-2027" target="_blank" rel="noopener">Max Planck Institute for Legal History and Legal Theory</a></th>
+  <td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled"><span class="lang-en" lang="en">enabled</span><span class="lang-zh" lang="zh">已启用</span>
+</span></td>
+  <td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span><span class="lang-en" lang="en">Not scanned yet</span><span class="lang-zh" lang="zh">尚未扫描</span>
+</td>
+  <td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span><span class="lang-en" lang="en">Never</span><span class="lang-zh" lang="zh">从未</span>
+</td>
+  <td class="source-extracted">
+    <span class="mobile-label"><span class="lang-en" lang="en">Candidates</span><span class="lang-zh" lang="zh">候选数</span></span>
+    <span aria-hidden="true">—</span><span class="sr-only"><span class="lang-en" lang="en">Not measured</span><span class="lang-zh" lang="zh">尚未测量</span></span>
+  </td>
+  <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
+    <dt data-i18n="sources.failures">Failures</dt><dd>—</dd>
+    <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Not measured in this snapshot</span><span class="lang-zh" lang="zh">此快照未测量</span>
+</dd>
+    
+    <dt data-i18n="sources.candidates">Scanner records</dt><dd>—</dd>
+    <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>—</dd>
+    <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
+    <dt data-i18n="sources.region">Region</dt><dd><span class="lang-en" lang="en">continental Europe</span><span class="lang-zh" lang="zh">欧洲大陆</span>
+</dd>
+    <dt data-i18n="sources.type">Type</dt><dd><span class="lang-en" lang="en">research_training_provider</span><span class="lang-zh" lang="zh">research training provider</span>
+</dd>
+    <dt data-i18n="sources.keywords">Keywords</dt><dd><span class="lang-en" lang="en">legal history, law, history</span><span class="lang-zh" lang="zh">legal history、法学、历史学</span>
+</dd>
+    <dt data-i18n="sources.notes">Notes (original registry text)</dt><dd><span class="lang-en" lang="en">Doctoral research training in Frankfurt. Distinguish included accommodation from limited travel assistance. Check the call for each edition.</span><span class="lang-zh" lang="zh">法兰克福法律史研究训练。住宿与限额差旅补助分别核对，每年检查当届公告。</span>
+</dd>
+  </dl></details></td>
+</tr>
+<tr class="source-row" data-source-state="attention" data-outcome="unknown">
+  <th scope="row" class="source-name" translate="no"><a href="https://www.nasp.eu/training/other-training-activities/spring-summer-schools/2027-ecsr-cca-nasp-spring-school-cfa.html" target="_blank" rel="noopener">ECSR, Collegio Carlo Alberto and NASP Spring School</a></th>
+  <td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled"><span class="lang-en" lang="en">enabled</span><span class="lang-zh" lang="zh">已启用</span>
+</span></td>
+  <td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span><span class="lang-en" lang="en">Not scanned yet</span><span class="lang-zh" lang="zh">尚未扫描</span>
+</td>
+  <td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span><span class="lang-en" lang="en">Never</span><span class="lang-zh" lang="zh">从未</span>
+</td>
+  <td class="source-extracted">
+    <span class="mobile-label"><span class="lang-en" lang="en">Candidates</span><span class="lang-zh" lang="zh">候选数</span></span>
+    <span aria-hidden="true">—</span><span class="sr-only"><span class="lang-en" lang="en">Not measured</span><span class="lang-zh" lang="zh">尚未测量</span></span>
+  </td>
+  <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
+    <dt data-i18n="sources.failures">Failures</dt><dd>—</dd>
+    <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Not measured in this snapshot</span><span class="lang-zh" lang="zh">此快照未测量</span>
+</dd>
+    
+    <dt data-i18n="sources.candidates">Scanner records</dt><dd>—</dd>
+    <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>—</dd>
+    <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
+    <dt data-i18n="sources.region">Region</dt><dd><span class="lang-en" lang="en">continental Europe</span><span class="lang-zh" lang="zh">欧洲大陆</span>
+</dd>
+    <dt data-i18n="sources.type">Type</dt><dd><span class="lang-en" lang="en">research_training_provider</span><span class="lang-zh" lang="zh">research training provider</span>
+</dd>
+    <dt data-i18n="sources.keywords">Keywords</dt><dd><span class="lang-en" lang="en">sociology, social inequality, employment</span><span class="lang-zh" lang="zh">sociology、social inequality、employment</span>
+</dd>
+    <dt data-i18n="sources.notes">Notes (original registry text)</dt><dd><span class="lang-en" lang="en">Recurring doctoral school. Check admission priorities and the limits on meals and travel in each annual call.</span><span class="lang-zh" lang="zh">社会学博士生春校。每年核对当届申请优先条件及餐食和交通费用说明。</span>
+</dd>
+  </dl></details></td>
+</tr>
+<tr class="source-row" data-source-state="attention" data-outcome="unknown">
+  <th scope="row" class="source-name" translate="no"><a href="https://eneoli.eu/event/3rd-eneoli-training-school-on-lexical-innovation/" target="_blank" rel="noopener">ENEOLI Training School</a></th>
+  <td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled"><span class="lang-en" lang="en">enabled</span><span class="lang-zh" lang="zh">已启用</span>
+</span></td>
+  <td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span><span class="lang-en" lang="en">Not scanned yet</span><span class="lang-zh" lang="zh">尚未扫描</span>
+</td>
+  <td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span><span class="lang-en" lang="en">Never</span><span class="lang-zh" lang="zh">从未</span>
+</td>
+  <td class="source-extracted">
+    <span class="mobile-label"><span class="lang-en" lang="en">Candidates</span><span class="lang-zh" lang="zh">候选数</span></span>
+    <span aria-hidden="true">—</span><span class="sr-only"><span class="lang-en" lang="en">Not measured</span><span class="lang-zh" lang="zh">尚未测量</span></span>
+  </td>
+  <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
+    <dt data-i18n="sources.failures">Failures</dt><dd>—</dd>
+    <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Not measured in this snapshot</span><span class="lang-zh" lang="zh">此快照未测量</span>
+</dd>
+    
+    <dt data-i18n="sources.candidates">Scanner records</dt><dd>—</dd>
+    <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>—</dd>
+    <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
+    <dt data-i18n="sources.region">Region</dt><dd><span class="lang-en" lang="en">continental Europe</span><span class="lang-zh" lang="zh">欧洲大陆</span>
+</dd>
+    <dt data-i18n="sources.type">Type</dt><dd><span class="lang-en" lang="en">research_training_provider</span><span class="lang-zh" lang="zh">research training provider</span>
+</dd>
+    <dt data-i18n="sources.keywords">Keywords</dt><dd><span class="lang-en" lang="en">linguistics, language sciences, lexicography</span><span class="lang-zh" lang="zh">语言学、language sciences、lexicography</span>
+</dd>
+    <dt data-i18n="sources.notes">Notes (original registry text)</dt><dd><span class="lang-en" lang="en">COST training on lexical innovation. Reimbursement is conditional and trainees may need to advance costs. Verify each edition.</span><span class="lang-zh" lang="zh">词汇创新研究训练。报销有条件，参加者可能需要先垫付费用。按届核对公告。</span>
+</dd>
+  </dl></details></td>
+</tr>
+<tr class="source-row" data-source-state="attention" data-outcome="unknown">
+  <th scope="row" class="source-name" translate="no"><a href="https://baltic.earth/events" target="_blank" rel="noopener">Baltic Earth</a></th>
+  <td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled"><span class="lang-en" lang="en">enabled</span><span class="lang-zh" lang="zh">已启用</span>
+</span></td>
+  <td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span><span class="lang-en" lang="en">Not scanned yet</span><span class="lang-zh" lang="zh">尚未扫描</span>
+</td>
+  <td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span><span class="lang-en" lang="en">Never</span><span class="lang-zh" lang="zh">从未</span>
+</td>
+  <td class="source-extracted">
+    <span class="mobile-label"><span class="lang-en" lang="en">Candidates</span><span class="lang-zh" lang="zh">候选数</span></span>
+    <span aria-hidden="true">—</span><span class="sr-only"><span class="lang-en" lang="en">Not measured</span><span class="lang-zh" lang="zh">尚未测量</span></span>
+  </td>
+  <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
+    <dt data-i18n="sources.failures">Failures</dt><dd>—</dd>
+    <dt data-i18n="sources.extraction">Extraction coverage</dt><dd><span class="lang-en" lang="en">Not measured in this snapshot</span><span class="lang-zh" lang="zh">此快照未测量</span>
+</dd>
+    
+    <dt data-i18n="sources.candidates">Scanner records</dt><dd>—</dd>
+    <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>—</dd>
+    <dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
+    <dt data-i18n="sources.region">Region</dt><dd><span class="lang-en" lang="en">continental Europe</span><span class="lang-zh" lang="zh">欧洲大陆</span>
+</dd>
+    <dt data-i18n="sources.type">Type</dt><dd><span class="lang-en" lang="en">research_network</span><span class="lang-zh" lang="zh">研究网络</span>
+</dd>
+    <dt data-i18n="sources.keywords">Keywords</dt><dd><span class="lang-en" lang="en">climate, hydrology, earth system science</span><span class="lang-zh" lang="zh">气候、水文学、earth system science</span>
+</dd>
+    <dt data-i18n="sources.notes">Notes (original registry text)</dt><dd><span class="lang-en" lang="en">Follow named schools in the official events calendar and verify regional eligibility on each call.</span><span class="lang-zh" lang="zh">从官方活动日历追踪具名学校，按当届公告核对区域资格要求。</span>
 </dd>
   </dl></details></td>
 </tr>
