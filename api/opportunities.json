@@ -28,6 +28,17 @@
       "opening_evidence": "Applications open and are only accessible through the NSF ETAP Portal (see below) January 11, 2027"
     },
     {
+      "title": "Research Experience for Undergraduates",
+      "type": "summer_research_programme",
+      "application_status": "not_open",
+      "application_opens": "2027-01-01",
+      "application_deadline": "2027-03-08",
+      "duration_days": 68,
+      "flexible_research_dates": false,
+      "official_url": "https://www.uah.edu/cspar/reu",
+      "opening_evidence": "applications will open on January 1st, 2027"
+    },
+    {
       "title": "OIST Computational Neuroscience Course (OCNC 2027)",
       "type": "research training",
       "application_status": "not_open",
@@ -180,12 +191,7 @@
         "data analysis",
         "scientific computing"
       ],
-      "primary_topics": [
-        "physics",
-        "particle physics",
-        "data analysis",
-        "scientific computing"
-      ],
+      "primary_topics": [],
       "secondary_topics": [],
       "summary": "Join a research group in Hamburg or Zeuthen for hands-on work with detectors, data analysis, theory or scientific computing. The programme includes lectures and laboratory visits.",
       "summary_zh": "在汉堡或措伊滕加入 DESY 课题组，参与探测器实验、物理数据分析、理论研究或科学计算。项目涵盖光子科学、加速器、粒子与天体粒子物理，并安排讲座和实验设施参观。",
@@ -636,6 +642,281 @@
       "sessions": []
     },
     {
+      "id": "fields-fusrp:2027",
+      "edition_id": "fields-fusrp:2027",
+      "programme_id": "fields-fusrp",
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/fields-undergraduate-summer-research-program-1ca934de.html",
+      "programme_language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/fields-undergraduate-summer-research-program-1ca934de.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/fields-undergraduate-summer-research-program-1ca934de.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/fields-undergraduate-summer-research-program-1ca934de.html"
+      },
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/fields-fusrp-2027-0b8d3da8.html",
+      "language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/fields-fusrp-2027-0b8d3da8.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/fields-fusrp-2027-0b8d3da8.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/fields-fusrp-2027-0b8d3da8.html"
+      },
+      "official_url": "https://www.fields.utoronto.ca/activities/26-27/FUSRP",
+      "title": "2027 Fields Undergraduate Summer Research Program",
+      "title_zh": "2027 Fields Undergraduate Summer Research Program",
+      "type": "summer_research_programme",
+      "organizer": "Fields Institute for Research in Mathematical Sciences",
+      "organizer_zh": "Fields Institute for Research in Mathematical Sciences",
+      "location": "North America",
+      "location_zh": "北美",
+      "mode": "in-person",
+      "start_date": "2027-06-01",
+      "end_date": "2027-07-31",
+      "duration_days": 61,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-01-04",
+      "application_status": "open",
+      "directory_tier": "funded-or-low-fee",
+      "funding_tier": "funded",
+      "financial_summary": "travel grant · amount not stated",
+      "fee": "",
+      "fee_eur": null,
+      "funding_available": true,
+      "funding_type": [
+        "travel grant"
+      ],
+      "funding_scope": "",
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "offered",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "offered",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "topics": [
+        "climate",
+        "artificial intelligence",
+        "machine learning",
+        "deep learning",
+        "semantics",
+        "morphology",
+        "computer vision",
+        "data analysis",
+        "physics",
+        "mathematics",
+        "applied mathematics",
+        "statistics",
+        "probability",
+        "optimization",
+        "dynamical systems",
+        "engineering",
+        "fluid dynamics",
+        "epidemiology",
+        "public health",
+        "design",
+        "history",
+        "literature"
+      ],
+      "primary_topics": [
+        "climate",
+        "AI",
+        "artificial intelligence",
+        "machine learning",
+        "deep learning",
+        "semantics",
+        "morphology",
+        "computer vision",
+        "data analysis",
+        "physics",
+        "mathematics",
+        "applied mathematics",
+        "statistics",
+        "probability",
+        "optimization",
+        "dynamical systems",
+        "engineering",
+        "fluid dynamics",
+        "epidemiology",
+        "public health",
+        "design",
+        "history",
+        "literature"
+      ],
+      "secondary_topics": [],
+      "summary": "The Fields Undergraduate Summer Research Program (FUSRP) welcomes carefully selected undergraduate students from around the world for a rich mathematical research experience from June to July. This competitive initiative matches a group of up to four excellent students with faculty from Fields Principal Sponsoring or Affiliate Universities , visiting scientists, or researchers in industry.",
+      "summary_zh": "Fields Undergraduate Summer Research Program（FUSRP）欢迎来自世界各地经过严格选拔的本科生，在6月至7月期间参与内容丰富的数学研究体验。该竞争性项目将最多四名优秀学生组成一组，与Fields Principal Sponsoring or Affiliate Universities的教师、访问科学家或产业界研究人员进行匹配。",
+      "eligibility": "Research students should have Taken fundamental mathematics and statistics courses including calculus, linear algebra, probability and statistics (linear regression recommended).",
+      "eligibility_zh": "研究学生应已修读基础数学与统计学课程，包括微积分、线性代数、概率与统计（建议修读线性回归）。",
+      "sessions": []
+    },
+    {
+      "id": "maglab-undergraduate-reu:2027",
+      "edition_id": "maglab-undergraduate-reu:2027",
+      "programme_id": "maglab-undergraduate-reu",
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/research-experiences-for-undergraduates-reu-251e7e5b.html",
+      "programme_language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/research-experiences-for-undergraduates-reu-251e7e5b.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/research-experiences-for-undergraduates-reu-251e7e5b.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/research-experiences-for-undergraduates-reu-251e7e5b.html"
+      },
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/maglab-undergraduate-reu-2027-7fc76e03.html",
+      "language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/maglab-undergraduate-reu-2027-7fc76e03.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/maglab-undergraduate-reu-2027-7fc76e03.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/maglab-undergraduate-reu-2027-7fc76e03.html"
+      },
+      "official_url": "https://maglabweb.magnet.fsu.edu/education/college-students/reu/",
+      "title": "Research Experiences for Undergraduates (REU)",
+      "title_zh": "本科生科研体验项目（REU）",
+      "type": "summer_research_programme",
+      "organizer": "National High Magnetic Field Laboratory Undergraduate REU",
+      "organizer_zh": "National High Magnetic Field Laboratory Undergraduate REU",
+      "location": "North America",
+      "location_zh": "北美",
+      "mode": "hybrid",
+      "start_date": "2027-05-24",
+      "end_date": "2027-07-30",
+      "duration_days": 68,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-01-08",
+      "application_status": "open",
+      "directory_tier": "funded-or-low-fee",
+      "funding_tier": "funded",
+      "financial_summary": "travel grant, stipend · $800.",
+      "fee": "",
+      "fee_eur": null,
+      "funding_available": true,
+      "funding_type": [
+        "travel grant",
+        "stipend"
+      ],
+      "funding_scope": "",
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "offered",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "offered",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "topics": [
+        "machine learning",
+        "physics",
+        "astronomy",
+        "condensed matter",
+        "mathematics",
+        "optimization",
+        "chemistry",
+        "materials science",
+        "engineering"
+      ],
+      "primary_topics": [
+        "machine learning",
+        "physics",
+        "astronomy",
+        "condensed matter",
+        "mathematics",
+        "optimization",
+        "chemistry",
+        "materials science",
+        "engineering"
+      ],
+      "secondary_topics": [],
+      "summary": "The MagLab Research Experiences for Undergraduates (REU) program offers college students interested in science careers an immersive summer research experience working closely with MagLab scientists. This program is funded by the National Science Foundation. The MagLab REU program offers a wide range of research experiences in physics, chemistry, biological sciences, geochemistry, materials science and magnet science and engineering. Participants work closely with MagLab mentors on a research project. Students also participate in weekly seminars and colloquia that broaden their knowledge of MagLab research and future careers. Participants…",
+      "summary_zh": "MagLab本科生科研体验项目（REU）为有志于科学职业的大学生提供沉浸式暑期科研体验，与MagLab科学家密切合作。该项目由美国国家科学基金会资助。MagLab REU项目提供物理学、化学、生物科学、地球化学、材料科学以及磁体科学与工程等领域的广泛科研体验。参与者与MagLab导师密切合作开展研究项目，并参加每周研讨会和学术报告会，以拓宽对MagLab研究及未来职业的了解。参与者……",
+      "eligibility": "",
+      "eligibility_zh": "",
+      "sessions": []
+    },
+    {
+      "id": "cuahsi-water-prediction-institute:2027",
+      "edition_id": "cuahsi-water-prediction-institute:2027",
+      "programme_id": "cuahsi-water-prediction-institute",
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/water-prediction-innovators-summer-institute-19c643d4.html",
+      "programme_language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/water-prediction-innovators-summer-institute-19c643d4.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/water-prediction-innovators-summer-institute-19c643d4.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/water-prediction-innovators-summer-institute-19c643d4.html"
+      },
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/cuahsi-water-prediction-institute-2027-95c2ea93.html",
+      "language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/cuahsi-water-prediction-institute-2027-95c2ea93.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/cuahsi-water-prediction-institute-2027-95c2ea93.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/cuahsi-water-prediction-institute-2027-95c2ea93.html"
+      },
+      "official_url": "https://www.cuahsi.org/summer-institute/student-fellow-applications",
+      "title": "Water Prediction Innovators Summer Institute",
+      "title_zh": "Water Prediction Innovators Summer Institute",
+      "type": "summer institute",
+      "organizer": "CUAHSI and University of Alabama Water Prediction Innovators Summer Institute",
+      "organizer_zh": "CUAHSI and University of Alabama Water Prediction Innovators Summer Institute",
+      "location": "North America",
+      "location_zh": "北美",
+      "mode": "in-person",
+      "start_date": "2027-06-07",
+      "end_date": "2027-07-21",
+      "duration_days": 45,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-01-12",
+      "application_status": "open",
+      "directory_tier": "funded-or-low-fee",
+      "funding_tier": "funded",
+      "financial_summary": "travel grant · amount not stated",
+      "fee": "",
+      "fee_eur": null,
+      "funding_available": true,
+      "funding_type": [
+        "travel grant"
+      ],
+      "funding_scope": "",
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "offered",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "offered",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "topics": [
+        "hydrology",
+        "groundwater",
+        "flood",
+        "geospatial",
+        "GIS",
+        "artificial intelligence",
+        "machine learning",
+        "water resources",
+        "geoscience"
+      ],
+      "primary_topics": [
+        "hydrology",
+        "groundwater",
+        "flood",
+        "geospatial",
+        "GIS",
+        "AI",
+        "artificial intelligence",
+        "machine learning",
+        "water resources",
+        "geoscience"
+      ],
+      "secondary_topics": [],
+      "summary": "The Water Prediction Innovators Summer Institute (WPI-SI) is a partnership between CUAHSI and the University of Alabama that engages the academic community in research to advance water prediction and flood forecasting. This program supports workforce development in water prediction. Graduate student Fellows work in teams with peers from across the country on research projects that advance the field, and build skills and professional networks along the way.",
+      "summary_zh": "Water Prediction Innovators Summer Institute（WPI-SI）由 CUAHSI 与 University of Alabama 合作举办，旨在推动学术界参与研究，以推进水预测和洪水预报。该项目支持水预测领域的人才培养。研究生 Fellows 与来自全国各地的同行组成团队，开展推动该领域发展的研究项目，并在此过程中提升技能、拓展职业网络。",
+      "eligibility": "",
+      "eligibility_zh": "",
+      "sessions": []
+    },
+    {
       "id": "pitt-medicine-surp:2027",
       "edition_id": "pitt-medicine-surp:2027",
       "programme_id": "pitt-medicine-surp",
@@ -873,13 +1154,13 @@
         "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/gatech-eas-reu-2027-1f6f2e03.html"
       },
       "official_url": "https://easreu.eas.gatech.edu/",
-      "title": "Georgia Tech EAS REU Program",
-      "title_zh": "Georgia Tech EAS REU项目",
+      "title": "Georgia Tech EAS REU Program - Summer 2027",
+      "title_zh": "Georgia Tech EAS REU Program - 2027年夏季",
       "type": "summer_research_programme",
       "organizer": "Georgia Tech School of Earth and Atmospheric Sciences",
       "organizer_zh": "Georgia Tech School of Earth and Atmospheric Sciences",
       "location": "Georgia Tech campus",
-      "location_zh": "Georgia Tech校园",
+      "location_zh": "Georgia Tech campus",
       "mode": "in-person",
       "start_date": "2027-05-23",
       "end_date": "2027-07-30",
@@ -921,9 +1202,9 @@
       ],
       "secondary_topics": [],
       "summary": "Undergraduates are invited to apply for a ten-week research program hosted by the Georgia Tech School of Earth and Atmospheric Sciences (EAS) during Summer 2027. Working under the supervision of a faculty member or research scientist, participants will focus on a single research project but also gain a broad perspective on research in the earth and atmospheric sciences by participating in a dynamic research environment. This interdisciplinary REU program has projects spanning topics related to the geosciences, planetary science, atmospheric sciences, oceanography, and climate science. In addition to full time research, undergraduate…",
-      "summary_zh": "本科生可申请由Georgia Tech School of Earth and Atmospheric Sciences（EAS）于2027年夏季主办的为期十周的研究项目。参与者在一位教师或研究科学家的指导下，将专注于一个研究项目，同时通过参与充满活力的研究环境，获得对地球与大气科学研究的广泛认识。该跨学科REU项目涵盖与地球科学、行星科学、大气科学、海洋学和气候科学相关的主题。除全职研究外，本科生……",
+      "summary_zh": "本科生受邀申请由Georgia Tech School of Earth and Atmospheric Sciences（EAS）于2027年夏季主办的为期十周的研究项目。参与者在教职人员或研究科学家的指导下，专注于单一研究项目，同时通过参与充满活力的研究环境，获得对地球与大气科学研究的广泛认识。该跨学科REU项目涵盖与地球科学、行星科学、大气科学、海洋学和气候科学相关的主题。除全职研究外，本科生……",
       "eligibility": "Participants must be U.S. citizens or permanent residents of the U.S. and currently enrolled in an undergraduate degree program at a U.S. college or university (this includes remaining enrolled within an undergraduate degree program throughout the duration of the REU program). Note that students attending colleges of universities outside of the U.S. are eligible if they are U.S. citizens or permanent residents of the U.S.",
-      "eligibility_zh": "参与者必须是美国公民或美国永久居民，并且目前就读于美国学院或大学的本科项目（包括在整个REU项目期间仍保持本科项目在读）。请注意，就读于美国境外学院或大学的学生，如果是美国公民或美国永久居民，也符合资格。",
+      "eligibility_zh": "参与者必须是美国公民或美国永久居民，且目前就读于美国高校的本科项目（包括在REU项目整个期间仍保持本科项目在读状态）。注意，就读于美国境外高校的学生若为美国公民或美国永久居民，也符合资格。",
       "sessions": []
     },
     {
@@ -1216,6 +1497,97 @@
       "sessions": []
     },
     {
+      "id": "montana-state-ece-reu:2027",
+      "edition_id": "montana-state-ece-reu:2027",
+      "programme_id": "montana-state-ece-reu",
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/research-experiences-for-undergraduates-reu-130dd5c5.html",
+      "programme_language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/research-experiences-for-undergraduates-reu-130dd5c5.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/research-experiences-for-undergraduates-reu-130dd5c5.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/research-experiences-for-undergraduates-reu-130dd5c5.html"
+      },
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/montana-state-ece-reu-2027-d11b372d.html",
+      "language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/montana-state-ece-reu-2027-d11b372d.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/montana-state-ece-reu-2027-d11b372d.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/montana-state-ece-reu-2027-d11b372d.html"
+      },
+      "official_url": "https://ece.montana.edu/research/ece_reu/",
+      "title": "Research Experiences for Undergraduates (REU)",
+      "title_zh": "本科生研究体验（REU）",
+      "type": "summer_research_programme",
+      "organizer": "Montana State University Electrical and Computer Engineering REU",
+      "organizer_zh": "Montana State University Electrical and Computer Engineering REU",
+      "location": "Bozeman, Montana, USA",
+      "location_zh": "美国蒙大拿州博兹曼",
+      "mode": "in-person",
+      "start_date": "2027-05-31",
+      "end_date": "2027-08-06",
+      "duration_days": 68,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-02-16",
+      "application_status": "open",
+      "directory_tier": "funded-or-low-fee",
+      "funding_tier": "funded",
+      "financial_summary": "stipend · $7,000",
+      "fee": "",
+      "fee_eur": null,
+      "funding_available": true,
+      "funding_type": [
+        "stipend"
+      ],
+      "funding_scope": "",
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "offered",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "topics": [
+        "water quality",
+        "climate",
+        "environmental science",
+        "remote sensing",
+        "satellite",
+        "artificial intelligence",
+        "machine learning",
+        "data analysis",
+        "engineering",
+        "public health",
+        "design",
+        "agriculture",
+        "history"
+      ],
+      "primary_topics": [
+        "water quality",
+        "climate",
+        "environmental science",
+        "remote sensing",
+        "satellite",
+        "AI",
+        "artificial intelligence",
+        "machine learning",
+        "data analysis",
+        "engineering",
+        "public health",
+        "design",
+        "agriculture",
+        "history"
+      ],
+      "secondary_topics": [],
+      "summary": "The active research groups of the Montana State University Electrical and Computer Engineering Department will offer approximately 6–10 REU positions for Summer 2027. The REU program will run from May 31–August 6, 2027. Significance: Haptic feedback devices utilize the sensation of touch to convey information to the user. Haptic devices are often controlled by wearable sensing and typically use cutaneous cues by producing vibration on the skin. Haptic feedback can assist users across a broad range of tasks including navigation, human-robot collaboration, teleoperation, rehabilitation, and skill training. To perform this range of tasks,… Override note: The travel and lodging paragraph names Bozeman. The department directions in the footer are not a venue.",
+      "summary_zh": "Montana State University 电气与计算机工程系的活跃研究团队将在2027年夏季提供约6–10个REU名额。REU项目时间为2027年5月31日至8月6日。意义：触觉反馈设备利用触觉向用户传递信息。触觉设备通常由可穿戴传感控制，并通常通过使皮肤产生振动来提供皮肤触觉线索。触觉反馈可帮助用户完成多种任务，包括导航、人机协作、远程操作、康复和技能训练。为完成这一系列任务，…… 覆盖说明：关于差旅和住宿的段落提到了Bozeman。页脚中的系部路线说明并非活动地点。",
+      "eligibility": "Applicants must be U.S.",
+      "eligibility_zh": "申请人必须是美国",
+      "sessions": []
+    },
+    {
       "id": "northeastern-heart-reu:2027",
       "edition_id": "northeastern-heart-reu:2027",
       "programme_id": "northeastern-heart-reu",
@@ -1349,39 +1721,39 @@
       "sessions": []
     },
     {
-      "id": "ccas-surf:2027",
-      "edition_id": "ccas-surf:2027",
-      "programme_id": "ccas-surf",
-      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/surf-program-cfdae7e2.html",
+      "id": "stanford-cancer-careers:2027",
+      "edition_id": "stanford-cancer-careers:2027",
+      "programme_id": "stanford-cancer-careers",
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/stanford-cancer-research-and-careers-program-6255dcc3.html",
       "programme_language_urls": {
-        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/surf-program-cfdae7e2.html",
-        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/surf-program-cfdae7e2.html",
-        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/surf-program-cfdae7e2.html"
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/stanford-cancer-research-and-careers-program-6255dcc3.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/stanford-cancer-research-and-careers-program-6255dcc3.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/stanford-cancer-research-and-careers-program-6255dcc3.html"
       },
-      "url": "https://lione12138.github.io/summer-school-radar/opportunities/ccas-surf-2027-96032897.html",
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/stanford-cancer-careers-2027-340bdc58.html",
       "language_urls": {
-        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/ccas-surf-2027-96032897.html",
-        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/ccas-surf-2027-96032897.html",
-        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/ccas-surf-2027-96032897.html"
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/stanford-cancer-careers-2027-340bdc58.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/stanford-cancer-careers-2027-340bdc58.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/stanford-cancer-careers-2027-340bdc58.html"
       },
-      "official_url": "https://ccas.nd.edu/outreach/surf-program/",
-      "title": "SURF Program",
-      "title_zh": "SURF Program",
+      "official_url": "https://med.stanford.edu/cancer/education/high-school-undergrad/stanford-acs-scrc.html",
+      "title": "Stanford Cancer Research and Careers Program",
+      "title_zh": "Stanford Cancer Research and Careers Program",
       "type": "summer_research_programme",
-      "organizer": "NSF Center for Computer Assisted Synthesis",
-      "organizer_zh": "NSF Center for Computer Assisted Synthesis",
+      "organizer": "Stanford Cancer Institute",
+      "organizer_zh": "Stanford Cancer Institute",
       "location": "North America",
       "location_zh": "北美",
       "mode": "in-person",
-      "start_date": "2027-05-24",
-      "end_date": "2027-07-30",
+      "start_date": "2027-06-21",
+      "end_date": "2027-08-27",
       "duration_days": 68,
       "flexible_research_dates": false,
-      "application_deadline": "2027-01-29",
+      "application_deadline": "2027-01-24",
       "application_status": "open",
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "stipend · $7,000",
+      "financial_summary": "stipend · $5,000",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -1402,23 +1774,171 @@
         "fee_options": []
       },
       "topics": [
-        "artificial intelligence",
-        "machine learning",
-        "chemistry",
-        "computational chemistry"
+        "data analysis",
+        "biomedical research",
+        "mathematics",
+        "engineering"
       ],
       "primary_topics": [
-        "AI",
-        "artificial intelligence",
-        "machine learning",
-        "chemistry",
-        "computational chemistry"
+        "data analysis",
+        "biomedical research",
+        "mathematics",
+        "engineering"
       ],
       "secondary_topics": [],
-      "summary": "Each year, C-CAS awards a number undergraduate summer research fellowships. Students awarded a fellowship will conduct their cutting-edge research on topics of organic synthesis, computational chemistry, and artificial intelligence and machine learning (AI/ML). These students will be placed in the lab of a C-CAS faculty advisor at one of the thirteen partner universities listed below and work closely with a PhD student or postdoctoral researcher as their immediate mentor.",
-      "summary_zh": "C-CAS每年颁发若干本科生暑期研究奖学金。获得奖学金的学生将围绕有机合成、计算化学以及人工智能与机器学习（AI/ML）等前沿课题开展研究。这些学生将被安排到下列十三所合作大学之一的C-CAS教职顾问实验室，并由一名博士生或博士后研究员作为直接导师进行密切指导。",
-      "eligibility": "This research experience for undergraduates (REU) program is open to undergraduate students whose research interests are aligned with the topics covered by the C-CAS (organic mechanism and synthesis, computational chemistry, computer science, and artificial intelligence (AI) and machine learning).",
-      "eligibility_zh": "该本科生研究体验（REU）项目面向研究兴趣与C-CAS涵盖课题（有机机理与合成、计算化学、计算机科学以及人工智能（AI）与机器学习）相符的本科生开放。",
+      "summary": "The Stanford Cancer Research and Careers Program is a 10-week, in-person summer research experience for non-Stanford undergraduate students interested in exploring careers in cancer research. Participants gain hands-on experience in Stanford Cancer Institute labs, receive formal mentorship, and engage in scientific seminars, skills-building workshops, career development activities, and social events.",
+      "summary_zh": "Stanford Cancer Research and Careers Program 是为有意探索癌症研究职业方向的非 Stanford 本科生提供的为期 10 周的线下暑期科研体验。参与者将在 Stanford Cancer Institute 实验室获得实践机会，接受正式导师指导，并参加科学研讨会、技能提升工作坊、职业发展活动和社交活动。",
+      "eligibility": "",
+      "eligibility_zh": "",
+      "sessions": []
+    },
+    {
+      "id": "lanl-computational-materials-school:2027",
+      "edition_id": "lanl-computational-materials-school:2027",
+      "programme_id": "lanl-computational-materials-school",
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/los-alamos-computational-materials-science-summer-school-137605a6.html",
+      "programme_language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/los-alamos-computational-materials-science-summer-school-137605a6.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/los-alamos-computational-materials-science-summer-school-137605a6.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/los-alamos-computational-materials-science-summer-school-137605a6.html"
+      },
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/lanl-computational-materials-school-2027-223a7bf1.html",
+      "language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/lanl-computational-materials-school-2027-223a7bf1.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/lanl-computational-materials-school-2027-223a7bf1.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/lanl-computational-materials-school-2027-223a7bf1.html"
+      },
+      "official_url": "https://laccmss.github.io/2027/",
+      "title": "Los Alamos Computational Materials Science Summer School 2027",
+      "title_zh": "Los Alamos Computational Materials Science Summer School 2027",
+      "type": "summer school",
+      "organizer": "Los Alamos National Laboratory Computational Materials Science Summer School",
+      "organizer_zh": "Los Alamos National Laboratory Computational Materials Science Summer School",
+      "location": "North America",
+      "location_zh": "北美",
+      "mode": "in-person",
+      "start_date": "2027-06-07",
+      "end_date": "2027-08-13",
+      "duration_days": 68,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-01-11",
+      "application_status": "open",
+      "directory_tier": "funded-or-low-fee",
+      "funding_tier": "funded",
+      "financial_summary": "stipend · $15",
+      "fee": "",
+      "fee_eur": null,
+      "funding_available": true,
+      "funding_type": [
+        "stipend"
+      ],
+      "funding_scope": "",
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "offered",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "offered",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "topics": [
+        "materials science",
+        "artificial intelligence",
+        "high performance computing",
+        "physics",
+        "condensed matter",
+        "chemistry",
+        "engineering",
+        "mechanics",
+        "design"
+      ],
+      "primary_topics": [
+        "materials science"
+      ],
+      "secondary_topics": [
+        "AI",
+        "high performance computing",
+        "physics",
+        "condensed matter",
+        "chemistry",
+        "engineering",
+        "mechanics",
+        "design"
+      ],
+      "summary": "An increasing number of modern applications of physics, chemistry, materials science, and engineering rely on materials that exhibit manifestations of quantum physics. These quantum materials hold the key not only to new advanced technologies but also to raise fundamental questions about the microscopic physical world. To understand such systems, it has become increasingly necessary to employ a combination of high-resolution spectroscopies and microscopies in parallel with theoretical modeling of the interplay of spin, charge, orbital, and lattice degrees of freedom to disentangle the rich tapestry of complex properties across spatial and…",
+      "summary_zh": "物理学、化学、材料科学和工程领域越来越多的现代应用依赖于展现出量子物理现象的材料。这些量子材料不仅是实现新型先进技术的关键，也提出了关于微观物理世界的基本问题。要理解这类系统，越来越需要将高分辨率光谱学和显微技术与对自旋、电荷、轨道和晶格自由度相互作用的理论建模相结合，以厘清跨越空间和……的复杂性质。",
+      "eligibility": "",
+      "eligibility_zh": "",
+      "sessions": []
+    },
+    {
+      "id": "rockefeller-surf:2027",
+      "edition_id": "rockefeller-surf:2027",
+      "programme_id": "rockefeller-surf",
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/chemers-neustein-summer-undergraduate-research-fellowship--7d33fad6.html",
+      "programme_language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/chemers-neustein-summer-undergraduate-research-fellowship--7d33fad6.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/chemers-neustein-summer-undergraduate-research-fellowship--7d33fad6.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/chemers-neustein-summer-undergraduate-research-fellowship--7d33fad6.html"
+      },
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/rockefeller-surf-2027-bc4e39d0.html",
+      "language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/rockefeller-surf-2027-bc4e39d0.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/rockefeller-surf-2027-bc4e39d0.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/rockefeller-surf-2027-bc4e39d0.html"
+      },
+      "official_url": "https://www.rockefeller.edu/education-and-training/surf/application-information/",
+      "title": "Chemers Neustein Summer Undergraduate Research Fellowship (SURF)",
+      "title_zh": "Chemers Neustein 暑期本科生研究奖学金（SURF）",
+      "type": "summer_research_programme",
+      "organizer": "The Rockefeller University",
+      "organizer_zh": "洛克菲勒大学",
+      "location": "North America",
+      "location_zh": "北美",
+      "mode": "in-person",
+      "start_date": "2027-06-07",
+      "end_date": "2027-08-13",
+      "duration_days": 68,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-02-01",
+      "application_status": "open",
+      "directory_tier": "funded-or-low-fee",
+      "funding_tier": "funded",
+      "financial_summary": "stipend · $6,500.00",
+      "fee": "",
+      "fee_eur": null,
+      "funding_available": true,
+      "funding_type": [
+        "stipend"
+      ],
+      "funding_scope": "",
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "offered",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "topics": [
+        "design"
+      ],
+      "primary_topics": [
+        "design"
+      ],
+      "secondary_topics": [],
+      "summary": "The Chemers Neustein Summer Undergraduate Research Fellowship (SURF) program at The Rockefeller University is designed to provide qualified, highly motivated college students majoring in the life or physical sciences, an opportunity to experience laboratory research. Each year, outstanding college sophomores and juniors are chosen from a large pool of applicants. SURF students are matched according to their stated field of interest with faculty, postdoctoral researchers or graduate students. These mentors volunteer to help design and supervise individualized summer projects for their students. The 25 students accepted into the SURF program… Override note: The SURF application introduction names The Rockefeller University. Education and Training is the site's navigation section.",
+      "summary_zh": "The Rockefeller University 的 Chemers Neustein 暑期本科生研究奖学金（SURF）项目旨在为生命科学或物理科学专业、符合条件且积极性高的本科生提供实验室研究体验。每年从大量申请者中选拔优秀的大学二年级和三年级学生。SURF 学生根据其申报的研究兴趣领域，与教师、博士后研究人员或研究生进行匹配。这些导师自愿帮助设计和指导学生的个性化暑期项目。SURF 项目录取的 25 名学生……覆盖说明：SURF 申请介绍中提到了 The Rockefeller University。Education and Training 是该网站的导航栏目。",
+      "eligibility": "Qualified, highly motivated college students majoring in the life or physical sciences; outstanding college sophomores and juniors are chosen each year. International students are eligible to apply.",
+      "eligibility_zh": "生命科学或物理科学专业、符合条件且积极性高的本科生；每年选拔优秀的大学二年级和三年级学生。国际学生有资格申请。",
       "sessions": []
     },
     {
@@ -1781,6 +2301,75 @@
       "sessions": []
     },
     {
+      "id": "uppsala-glad-research-design:2027",
+      "edition_id": "uppsala-glad-research-design:2027",
+      "programme_id": "uppsala-glad-research-design",
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/glad-summer-school-interdisciplinary-research-design-f2e77257.html",
+      "programme_language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/glad-summer-school-interdisciplinary-research-design-f2e77257.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/glad-summer-school-interdisciplinary-research-design-f2e77257.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/glad-summer-school-interdisciplinary-research-design-f2e77257.html"
+      },
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/uppsala-glad-research-design-2027-fb88193d.html",
+      "language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/uppsala-glad-research-design-2027-fb88193d.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/uppsala-glad-research-design-2027-fb88193d.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/uppsala-glad-research-design-2027-fb88193d.html"
+      },
+      "official_url": "https://centerforthehumanpast.se/index.php/education/glad2026-27/glad-summer-school-2027/",
+      "title": "GLAD Summer School – Interdisciplinary Research Design",
+      "title_zh": "GLAD Summer School – 跨学科研究设计",
+      "type": "summer school",
+      "organizer": "Uppsala University Center for the Human Past GLAD Summer School",
+      "organizer_zh": "Uppsala University Center for the Human Past GLAD Summer School",
+      "location": "Uppsala University campus",
+      "location_zh": "Uppsala University 校园",
+      "mode": "in-person",
+      "start_date": "2027-08-16",
+      "end_date": "2027-08-20",
+      "duration_days": 5,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-03-01",
+      "application_status": "open",
+      "directory_tier": "funded-or-low-fee",
+      "funding_tier": "low-fee",
+      "financial_summary": "Fee EUR 0",
+      "fee": "free of charge",
+      "fee_eur": 0.0,
+      "funding_available": null,
+      "funding_type": [],
+      "funding_scope": "",
+      "financial_terms": {
+        "participation_fee": "free of charge",
+        "fee_eur": 0.0,
+        "fee_status": "stated",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "free",
+        "fee_options": []
+      },
+      "topics": [
+        "design",
+        "linguistics",
+        "archaeology"
+      ],
+      "primary_topics": [
+        "design"
+      ],
+      "secondary_topics": [
+        "linguistics",
+        "archaeology"
+      ],
+      "summary": "All Master’s and PhD students in archaeology, genetics, linguistics or related fields are eligible. The summer school is free of charge for all students. A limited number of students from Ghent and Tartu are eligible for travel and accommodation funding. Uppsala University students are particularly encouraged to apply. Complete the registration form, which includes a letter of motivation (max 500 words) explaining why you want to participate, how the summer school relates to your current studies, and how you would benefit from participating.",
+      "summary_zh": "考古学、遗传学、语言学或相关领域的硕士和博士研究生均可申请。暑期学校对所有学生免费。来自 Ghent 和 Tartu 的有限名额学生可获得差旅和住宿资助。特别鼓励 Uppsala University 学生申请。请填写注册表，其中包括一封动机信（最多500词），说明你为何想参加、暑期学校与你当前学习的关系，以及你将如何从中受益。",
+      "eligibility": "All Master’s and PhD students in archaeology, genetics, linguistics or related fields are eligible.",
+      "eligibility_zh": "考古学、遗传学、语言学或相关领域的硕士和博士研究生均可申请。",
+      "sessions": []
+    },
+    {
       "id": "berlin-critical-theory-summer-school:2027",
       "edition_id": "berlin-critical-theory-summer-school:2027",
       "programme_id": "berlin-critical-theory-summer-school",
@@ -1797,8 +2386,8 @@
         "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/berlin-critical-theory-summer-school-2027-effdcbce.html"
       },
       "official_url": "https://criticaltheoryinberlin.de/en/summer_school/international-summer-school-in-critical-theory-2027-expropriation-and-socialization/",
-      "title": "International Summer School in Critical Theory 2027. Expropriation and Socialization",
-      "title_zh": "2027年批判理论国际暑期学校：征收与社会化",
+      "title": "International Summer School in Critical Theory 2027. Expropriation and Socialization - KTB",
+      "title_zh": "2027年批判理论国际暑期学校：征收与社会化 - KTB",
       "type": "summer school",
       "organizer": "KTB",
       "organizer_zh": "KTB",
@@ -1841,9 +2430,9 @@
       ],
       "secondary_topics": [],
       "summary": "In the aftermath of the First World War, socialization was a widely debated topic on the political left. Land and key industries, especially mining and steel, were core concerns, but the cooperative organization of housing and the distribution of consumer goods also played an important role. Today, the debate is resurfacing in new fields: the democratic control of AI development, the reorganization of the electric grid for the post-fossil fuel era, and affordability and the provision of public goods. In Germany in particular, the debate has gained renewed momentum in recent years. The Summer School will explore the question of socialization…",
-      "summary_zh": "第一次世界大战后，社会化是政治左翼广泛讨论的话题。土地和关键产业，尤其是采矿和钢铁，是核心关切，但住房的合作组织以及消费品的分配也发挥了重要作用。如今，这场辩论正在新领域重新浮现：人工智能开发的民主控制、后化石燃料时代电网的重组，以及可负担性和公共产品的提供。尤其是在德国，这场辩论近年来重新获得动力。暑期学校将探讨社会化问题……",
+      "summary_zh": "第一次世界大战后，社会化成为政治左翼广泛讨论的话题。土地和关键产业，尤其是采矿和钢铁业，是核心关切，但住房的合作组织以及消费品的分配也发挥了重要作用。如今，这一讨论正在新领域重新浮现：人工智能开发的民主控制、后化石燃料时代电网的重组，以及可负担性和公共产品的提供。尤其在德国，近年来这一讨论重获动力。暑期学校将探讨社会化的问题……",
       "eligibility": "Applications are invited from M.A. and PhD students; PhD students in Berlin should use the general application form. Selection gives precedence to PhD students and early post-docs over more junior and senior applicants, and among equally ranked applications prefers scholars who did not attend the previous year's Summer School.",
-      "eligibility_zh": "面向硕士和博士研究生开放申请；柏林的博士生应使用通用申请表。遴选优先考虑博士生和早期博士后，而非更初级或更资深的申请人；在同等排名的申请中，优先考虑未参加上一年暑期学校的学者。",
+      "eligibility_zh": "面向硕士和博士研究生开放申请；柏林的博士研究生应使用通用申请表。遴选优先考虑博士研究生和早期博士后，而非更初级或更资深的申请者；在同等排名的申请中，优先考虑未参加上一年暑期学校的学者。",
       "sessions": []
     },
     {
@@ -1982,6 +2571,79 @@
       "summary_zh": "Interdisciplinary Summer School of the Leibniz Science Campus RECOMENT to be held at Trier University (Germany), June 15-18, 2027 The societal recognition of climate change reshapes how societies perceive and negotiate resiliencies and vulnerabilities, as well as the interplay between them. These perceptions and negotiations influence practices of ecological, economic, and social sustainability and, at least potentially, transform institutional, political, and material arrangements of contemporary and past societies. This summer school explores how sustainability transitions connected with recognized resiliencies and vulnerabilities are…",
       "eligibility": "The summer school addresses doctoral researchers and postdoctoral scholars. Parts will be opened for advanced master’s students in social sciences, humanities, and related fields with research projects and interests connected to the thematic focus.",
       "eligibility_zh": "暑期学校面向博士研究人员和博士后学者。部分内容将向社会科学、人文学科及相关领域的高级硕士生开放，要求其研究项目与兴趣同主题重点相关。",
+      "sessions": []
+    },
+    {
+      "id": "rutgers-philosophy-summer-institute:2027",
+      "edition_id": "rutgers-philosophy-summer-institute:2027",
+      "programme_id": "rutgers-philosophy-summer-institute",
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/rutgers-summer-doctoral-institute-in-philosophy-52fe323c.html",
+      "programme_language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/rutgers-summer-doctoral-institute-in-philosophy-52fe323c.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/rutgers-summer-doctoral-institute-in-philosophy-52fe323c.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/rutgers-summer-doctoral-institute-in-philosophy-52fe323c.html"
+      },
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/rutgers-philosophy-summer-institute-2027-33c53259.html",
+      "language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/rutgers-philosophy-summer-institute-2027-33c53259.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/rutgers-philosophy-summer-institute-2027-33c53259.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/rutgers-philosophy-summer-institute-2027-33c53259.html"
+      },
+      "official_url": "https://philosophy.sas.rutgers.edu/philosophyevents/summer-institute",
+      "title": "Rutgers Summer Doctoral Institute in Philosophy",
+      "title_zh": "Rutgers Summer Doctoral Institute in Philosophy",
+      "type": "summer institute",
+      "organizer": "Rutgers University :: Department of Philosophy",
+      "organizer_zh": "Rutgers University :: Department of Philosophy",
+      "location": "North America",
+      "location_zh": "北美",
+      "mode": "in-person",
+      "start_date": "2027-06-21",
+      "end_date": "2027-06-27",
+      "duration_days": 7,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-05-04",
+      "application_status": "open",
+      "directory_tier": "funded-or-low-fee",
+      "funding_tier": "funded",
+      "financial_summary": "stipend · $250",
+      "fee": "",
+      "fee_eur": null,
+      "funding_available": true,
+      "funding_type": [
+        "stipend"
+      ],
+      "funding_scope": "",
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "offered",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "offered",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "topics": [
+        "philosophy",
+        "statistics",
+        "probability",
+        "history"
+      ],
+      "primary_topics": [
+        "philosophy"
+      ],
+      "secondary_topics": [
+        "statistics",
+        "probability",
+        "history"
+      ],
+      "summary": "Rutgers University will sponsor the 2027 SUMMER DOCTORAL INSTITUTE IN PHILOSOPHY. Rutgers University will sponsor the 2027 SUMMER DOCTORAL INSTITUTE IN PHILOSOPHY. This seven day program is designed to serve undergraduate students from a variety of different backgrounds that should be better represented in philosophy than they have been. It will introduce them to numerous areas of specialization within the discipline of philosophy, giving students a better idea of what graduate studies in philosophy is about, and exploring various views about what it means to be a professional philosopher. Up to fifteen students will be given the opportunity…",
+      "summary_zh": "Rutgers University 将资助2027年 SUMMER DOCTORAL INSTITUTE IN PHILOSOPHY。Rutgers University 将资助2027年 SUMMER DOCTORAL INSTITUTE IN PHILOSOPHY。该项目为期七天，旨在服务来自不同背景、在哲学领域应有更好代表性的本科生。项目将向他们介绍哲学学科内的多个专业领域，让学生更好地了解哲学研究生学习的内容，并探讨关于成为职业哲学家的不同观点。最多十五名学生将获得机会……",
+      "eligibility": "",
+      "eligibility_zh": "",
       "sessions": []
     },
     {
@@ -2194,6 +2856,139 @@
       "summary_zh": "复杂系统物理学春季学院旨在通过为期4周的密集课程，让学生接触研究前沿的一系列专题。",
       "eligibility": "The Spring College is part of the PCS Master programme and it is open to qualified Master and PhD students, and to young researchers.",
       "eligibility_zh": "春季学院是PCS硕士项目的一部分，面向符合条件的硕士生、博士生和年轻研究人员开放。",
+      "sessions": []
+    },
+    {
+      "id": "stonybrook-cfns-eic:2027",
+      "edition_id": "stonybrook-cfns-eic:2027",
+      "programme_id": "stonybrook-cfns-eic",
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/the-cfns-summer-school-on-the-physics-of-the-electron-ion--eb7ee843.html",
+      "programme_language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/the-cfns-summer-school-on-the-physics-of-the-electron-ion--eb7ee843.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/the-cfns-summer-school-on-the-physics-of-the-electron-ion--eb7ee843.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/the-cfns-summer-school-on-the-physics-of-the-electron-ion--eb7ee843.html"
+      },
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/stonybrook-cfns-eic-2027-accbe0c6.html",
+      "language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/stonybrook-cfns-eic-2027-accbe0c6.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/stonybrook-cfns-eic-2027-accbe0c6.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/stonybrook-cfns-eic-2027-accbe0c6.html"
+      },
+      "official_url": "https://indico.cfnssbu.physics.sunysb.edu/event/736/",
+      "title": "The 2027 CFNS Summer School on the Physics of the Electron-Ion Collider",
+      "title_zh": "2027年CFNS电子-离子对撞机物理暑期学校",
+      "type": "summer school",
+      "organizer": "Indico",
+      "organizer_zh": "Indico",
+      "location": "Physics Building; CFNS, Peter Paul Seminar Room, C 120 Physics Building Center for Frontiers in Nuclear Science at Stony Brook University",
+      "location_zh": "Physics Building；CFNS, Peter Paul Seminar Room, C 120 Physics Building Center for Frontiers in Nuclear Science at Stony Brook University",
+      "mode": "in-person",
+      "start_date": "2027-06-07",
+      "end_date": "2027-06-18",
+      "duration_days": 12,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-01-20",
+      "application_status": "open",
+      "directory_tier": "funded-or-low-fee",
+      "funding_tier": "low-fee",
+      "financial_summary": "Fee EUR 0",
+      "fee": "no registration fee",
+      "fee_eur": 0.0,
+      "funding_available": null,
+      "funding_type": [],
+      "funding_scope": "",
+      "financial_terms": {
+        "participation_fee": "no registration fee",
+        "fee_eur": 0.0,
+        "fee_status": "stated",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "free",
+        "fee_options": []
+      },
+      "topics": [
+        "physics",
+        "neutron science",
+        "particle physics"
+      ],
+      "primary_topics": [
+        "physics"
+      ],
+      "secondary_topics": [
+        "neutron science",
+        "particle physics"
+      ],
+      "summary": "The 2027 CFNS Summer School on the Physics of the Electron-Ion Collider (7-June 18, 2027): Overview · Indico Go to the Indico Home Page Oldest event Older event Up to category Change theme Indico style Indico style - inline minutes Indico style - numbered Indico style - numbered",
+      "summary_zh": "2027年CFNS电子-离子对撞机物理暑期学校（2027年6月7日至18日）：概览 · Indico 前往Indico主页 最早活动 较早活动 至类别 更改主题 Indico样式 Indico样式 - 内联会议纪要 Indico样式 - 编号 Indico样式 - 编号",
+      "eligibility": "",
+      "eligibility_zh": "",
+      "sessions": []
+    },
+    {
+      "id": "crm-stochastic-finance:2027",
+      "edition_id": "crm-stochastic-finance:2027",
+      "programme_id": "crm-stochastic-finance",
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/6th-barcelona-summer-school-of-stochastic-analysis-and-qua-c20a1328.html",
+      "programme_language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/6th-barcelona-summer-school-of-stochastic-analysis-and-qua-c20a1328.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/6th-barcelona-summer-school-of-stochastic-analysis-and-qua-c20a1328.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/6th-barcelona-summer-school-of-stochastic-analysis-and-qua-c20a1328.html"
+      },
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/crm-stochastic-finance-2027-ee28c639.html",
+      "language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/crm-stochastic-finance-2027-ee28c639.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/crm-stochastic-finance-2027-ee28c639.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/crm-stochastic-finance-2027-ee28c639.html"
+      },
+      "official_url": "https://www.crm.cat/6th-barcelona-summer-school-of-stochastic-analysis-and-quantitative-finance/",
+      "title": "6th Barcelona Summer School of Stochastic Analysis and Quantitative Finance",
+      "title_zh": "第6届巴塞罗那随机分析与量化金融暑期学校",
+      "type": "summer school",
+      "organizer": "Centre de Recerca Matemàtica - Research in mathematics since 1984",
+      "organizer_zh": "Centre de Recerca Matemàtica - Research in mathematics since 1984",
+      "location": "Centre de Recerca Matemàtica",
+      "location_zh": "Centre de Recerca Matemàtica",
+      "mode": "in-person",
+      "start_date": "2027-06-28",
+      "end_date": "2027-07-02",
+      "duration_days": 5,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-06-06",
+      "application_status": "open",
+      "directory_tier": "funded-or-low-fee",
+      "funding_tier": "low-fee",
+      "financial_summary": "300€ (Includes morning coffee breaks, a social dinner and a guided tour) 6th Barcelona Summer School",
+      "fee": "300€ (Includes morning coffee breaks, a social dinner and a guided tour) 6th Barcelona Summer School",
+      "fee_eur": 300.0,
+      "funding_available": null,
+      "funding_type": [],
+      "funding_scope": "",
+      "financial_terms": {
+        "participation_fee": "300€ (Includes morning coffee breaks, a social dinner and a guided tour) 6th Barcelona Summer School",
+        "fee_eur": 300.0,
+        "fee_status": "stated",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "paid",
+        "fee_options": []
+      },
+      "topics": [
+        "artificial intelligence"
+      ],
+      "primary_topics": [
+        "AI"
+      ],
+      "secondary_topics": [],
+      "summary": "A maximum of 45 seats are available. Registration will close once all places have been filled. Effective June 15th, 2026 , bank transfer payments will no longer be accepted for any CRM activity. All registration fees must be paid by card to complete the registration process. If your institution requires an invoice for reimbursement or administrative purposes, you can request it during the registration process. Once your registration fee has been paid, please send the proof of payment to comptabilitat@crm.cat . The invoice will be issued after the payment has been received and verified.",
+      "summary_zh": "最多提供45个名额。名额满后报名即截止。自2026年6月15日起，任何CRM活动将不再接受银行转账付款。所有报名费均须通过银行卡支付，以完成报名流程。如您的机构需要发票用于报销或行政用途，可在报名过程中提出申请。报名费支付完成后，请将付款凭证发送至 comptabilitat@crm.cat。发票将在收到并核实付款后开具。",
+      "eligibility": "",
+      "eligibility_zh": "",
       "sessions": []
     },
     {
@@ -4093,6 +4888,77 @@
       "sessions": []
     },
     {
+      "id": "uga-wormsloe-archaeology:2027",
+      "edition_id": "uga-wormsloe-archaeology:2027",
+      "programme_id": "uga-wormsloe-archaeology",
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/archaeology-field-school-70f9f9a9.html",
+      "programme_language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/archaeology-field-school-70f9f9a9.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/archaeology-field-school-70f9f9a9.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/archaeology-field-school-70f9f9a9.html"
+      },
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/uga-wormsloe-archaeology-2027-90959324.html",
+      "language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/uga-wormsloe-archaeology-2027-90959324.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/uga-wormsloe-archaeology-2027-90959324.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/uga-wormsloe-archaeology-2027-90959324.html"
+      },
+      "official_url": "https://www.anthropology.uga.edu/archaeology-field-school",
+      "title": "Archaeology Field School",
+      "title_zh": "考古田野学校",
+      "type": "field school",
+      "organizer": "University of Georgia Enfulletv-Mocvse in Archaeology Field School",
+      "organizer_zh": "University of Georgia Enfulletv-Mocvse in Archaeology Field School",
+      "location": "North America",
+      "location_zh": "北美",
+      "mode": "in-person",
+      "start_date": "2027-05-17",
+      "end_date": "2027-06-28",
+      "duration_days": 43,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-02-01",
+      "application_status": "open",
+      "directory_tier": "official-listing",
+      "funding_tier": "unresolved",
+      "financial_summary": "Funding or fee not stated",
+      "fee": "",
+      "fee_eur": null,
+      "funding_available": false,
+      "funding_type": [],
+      "funding_scope": "",
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "not_offered",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "topics": [
+        "archaeology",
+        "remote sensing",
+        "anthropology",
+        "history"
+      ],
+      "primary_topics": [
+        "archaeology"
+      ],
+      "secondary_topics": [
+        "remote sensing",
+        "anthropology",
+        "history"
+      ],
+      "summary": "Come explore the history of the Georgia Coast at the Wormsloe Historic Site this summer. Located just south of Savannah, Georgia, Wormsloe has a rich history that extends from the Plantation and Colonial eras and back until Ancestral Muskogean groups first began to occupy the Georgia coast some 4500 years ago. The Enfulletv-Mocvse in Archaeology Field School (Muskogean for \"new ways of doing\" archaeology) is a collaborative field school between UGA's Department of Anthropology, the Muscogee (Creek) Nation, whose ancestral homelands cover most of Georgia, descendants of the enslaved families who lived at Wormsloe, the Department of Natural…",
+      "summary_zh": "今年夏天，来 Wormsloe Historic Site 探索 Georgia Coast 的历史。Wormsloe 位于 Georgia 州 Savannah 以南，历史底蕴丰富，可追溯至种植园时代和殖民时代，乃至约4500年前 Ancestral Muskogean 群体首次定居 Georgia coast 的时期。Enfulletv-Mocvse in Archaeology Field School（Muskogean 语意为“做考古的新方式”）是由 UGA's Department of Anthropology、Muscogee (Creek) Nation（其祖传故土覆盖 Georgia 大部分地区）、曾居住在 Wormsloe 的被奴役家庭后裔以及 Department of Natural… 合作举办的田野学校。",
+      "eligibility": "",
+      "eligibility_zh": "",
+      "sessions": []
+    },
+    {
       "id": "slmath:school:1175",
       "edition_id": "slmath:school:1175",
       "programme_id": "programme:126f9af843c7423a",
@@ -4750,6 +5616,75 @@
       "sessions": []
     },
     {
+      "id": "pisa-field-robotics:2027",
+      "edition_id": "pisa-field-robotics:2027",
+      "programme_id": "pisa-field-robotics",
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/field-robotics-f2eefd62.html",
+      "programme_language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/field-robotics-f2eefd62.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/field-robotics-f2eefd62.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/field-robotics-f2eefd62.html"
+      },
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/pisa-field-robotics-2027-cf928ecc.html",
+      "language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/pisa-field-robotics-2027-cf928ecc.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/pisa-field-robotics-2027-cf928ecc.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/pisa-field-robotics-2027-cf928ecc.html"
+      },
+      "official_url": "https://www.unipi.it/en/education/courses/summer-schools/field-robotics/",
+      "title": "Field Robotics",
+      "title_zh": "野外机器人学",
+      "type": "summer school",
+      "organizer": "UNIPI",
+      "organizer_zh": "UNIPI",
+      "location": "Pisa, Parco di San Rossore, Casale la Sterpaia",
+      "location_zh": "Pisa, Parco di San Rossore, Casale la Sterpaia",
+      "mode": "in-person",
+      "start_date": "2027-09-06",
+      "end_date": "2027-09-10",
+      "duration_days": 5,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-07-12",
+      "application_status": "open",
+      "directory_tier": "verified-self-funded",
+      "funding_tier": "self-funded",
+      "financial_summary": "Fee about EUR 750",
+      "fee": "Tuition f ees: 750€ Pay fees by Debit/Credit Card or PayPal online using the dedicated Payment Form",
+      "fee_eur": 750.0,
+      "funding_available": null,
+      "funding_type": [],
+      "funding_scope": "",
+      "financial_terms": {
+        "participation_fee": "Tuition f ees: 750€ Pay fees by Debit/Credit Card or PayPal online using the dedicated Payment Form",
+        "fee_eur": 750.0,
+        "fee_status": "stated",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "paid",
+        "fee_options": []
+      },
+      "topics": [
+        "robotics",
+        "engineering",
+        "design"
+      ],
+      "primary_topics": [
+        "robotics"
+      ],
+      "secondary_topics": [
+        "engineering",
+        "design"
+      ],
+      "summary": "This intensive Summer School offers participants a hands-on deep dive into the rapidly evolving world of robotics deployed in unstructured, real-world environments. Over the course of the program, students and early-career researchers will explore the fundamental challenges that distinguish field robotics from its laboratory counterpart — from robust perception and state estimation under adverse conditions, to autonomous navigation across rough terrain, to resilient decision-making in the absence of reliable infrastructure. Lectures from leading academic and industry experts are tightly integrated with practical sessions, giving participants…",
+      "summary_zh": "本期强化暑期学校将带领参与者深入实践，探索在非结构化真实环境中部署的机器人这一快速发展的领域。在项目期间，学生和早期职业研究人员将探讨野外机器人学区别于实验室机器人学的根本挑战——从恶劣条件下的稳健感知与状态估计，到崎岖地形上的自主导航，再到缺乏可靠基础设施时的韧性决策。来自顶尖学术和行业专家的讲座与实践环节紧密结合，使参与者……",
+      "eligibility": "Designed for graduate students, postdoctoral researchers, and professionals with a background in robotics, computer science, mechanical engineering, or related disciplines. Admission requirements: Master Degree in Engineering. Who can apply: Graduates in Engineering. The Summer School will be activated with at least 10 students; maximum 100 participants.",
+      "eligibility_zh": "面向具有机器人学、计算机科学、机械工程或相关学科背景的研究生、博士后研究人员和专业人士。录取要求：工程学硕士学位。可申请者：工程学毕业生。暑期学校至少10名学生即可开班；最多100名参与者。",
+      "sessions": []
+    },
+    {
       "id": "icise-sagi-summer:2027",
       "edition_id": "icise-sagi-summer:2027",
       "programme_id": "icise-sagi-summer",
@@ -4838,8 +5773,8 @@
         "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/viadrina-european-human-rights-2027-074c5fcc.html"
       },
       "official_url": "https://www.rewi.europa-uni.de/en/studium/summer-school/index.html",
-      "title": "Summer School 2027: The European System of Human Rights Protection",
-      "title_zh": "2027年暑期学校：欧洲人权保护体系",
+      "title": "Summer School 2027: The European System of Human Rights Protection - Council of Europe, EU, OSCE • European University Viadrina",
+      "title_zh": "2027年暑期学校：欧洲人权保护体系——Council of Europe、EU、OSCE • European University Viadrina",
       "type": "summer school",
       "organizer": "European University Viadrina",
       "organizer_zh": "European University Viadrina",
@@ -4882,7 +5817,7 @@
       ],
       "secondary_topics": [],
       "summary": "This Summer Course will deal in detail specifically and exclusively with the European system for the protection of human rights. Although there are numerous summer courses and other special study programmes within Europe on human rights protection, this course concentrates on an integrated treatment of the various European systems and of specifically European issues of human rights protection, that is, with important matters relevant to over forty European countries with diverse political, economic, and social systems. The subject matter, therefore, includes human rights protection under the regimes of the Council of Europe (the European…",
-      "summary_zh": "本暑期课程将专门且仅详细探讨欧洲人权保护体系。尽管欧洲有许多关于人权保护的暑期课程和其他专门学习项目，但本课程侧重于对欧洲各体系以及欧洲特有的人权保护问题进行综合处理，即涉及四十多个政治、经济和社会制度各异的欧洲国家的重要事项。因此，课程内容涵盖欧洲委员会（European…）机制下的人权保护。",
+      "summary_zh": "本期暑期课程将专门且仅详细探讨欧洲人权保护体系。尽管欧洲有许多关于人权保护的暑期课程和其他专门学习项目，但本课程侧重于综合处理各种欧洲体系以及欧洲特有的人权保护问题，即涉及四十多个政治、经济和社会制度各异的欧洲国家的重要事项。因此，课程内容涵盖Council of Europe（欧洲……）体制下的人权保护",
       "eligibility": "",
       "eligibility_zh": "",
       "sessions": []
@@ -4904,8 +5839,8 @@
         "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/ias-tnu-astronomy-school-2027-b9d1d3d2.html"
       },
       "official_url": "https://ias-quantum.com/itass-2027/",
-      "title": "IAS/TNU Astronomy Summer School 2027",
-      "title_zh": "IAS/TNU Astronomy Summer School 2027",
+      "title": "IAS/TNU Astronomy Summer School 2027 – IAS",
+      "title_zh": "IAS/TNU 2027年天文学暑期学校 – IAS",
       "type": "summer school",
       "organizer": "Institute for Astronomy and Space Quantum Communications and Tay Nguyen University Astronomy Summer School",
       "organizer_zh": "Institute for Astronomy and Space Quantum Communications and Tay Nguyen University Astronomy Summer School",
@@ -4946,7 +5881,7 @@
       ],
       "secondary_topics": [],
       "summary": "Explore observational astronomy with Tay Nguyen University Observatory and the network of observatories in central Vietnam. IAS/TNU Astronomy Summer School 2027 (TASS 2027) takes place at Tay Nguyen University in Buon Ma Thuot. Programme updates, registration information, and practical details will be published here.",
-      "summary_zh": "与 Tay Nguyen University Observatory 及越南中部天文台网络一起探索观测天文学。IAS/TNU Astronomy Summer School 2027（TASS 2027）将在 Buon Ma Thuot 的 Tay Nguyen University 举行。项目更新、注册信息和实用细节将在此发布。",
+      "summary_zh": "与 Tay Nguyen University Observatory 及越南中部天文台网络一起探索观测天文学。IAS/TNU Astronomy Summer School 2027（TASS 2027）将在 Buon Ma Thuot 的 Tay Nguyen University 举行。项目更新、报名信息和实用细节将在此发布。",
       "eligibility": "",
       "eligibility_zh": "",
       "sessions": []
@@ -4968,8 +5903,8 @@
         "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/ihes-algebraic-geometry-local-systems-2027-701803f3.html"
       },
       "official_url": "https://www.ihes.fr/indico_plugin_event/2027-ihes-summer-school-local-systems-in-algebraic-geometry/",
-      "title": "2027 IHES Summer School – Local Systems in Algebraic Geometry",
-      "title_zh": "2027 IHES暑期学校——代数几何中的局部系统",
+      "title": "2027 IHES Summer School - Local Systems in Algebraic Geometry - IHES",
+      "title_zh": "2027 IHES暑期学校——代数几何中的局部系统——IHES",
       "type": "summer school",
       "organizer": "IHES",
       "organizer_zh": "IHES",
@@ -5010,7 +5945,7 @@
       ],
       "secondary_topics": [],
       "summary": "Organizers: Gregorio Baldi (CNRS/IMJ-PRG), Anna Cadoret (IMJ-PRG), Joshua Lam (MPIM Bonn and University of Bonn), Daniel Litt (University of Toronto). Scientific Committee: Mark Kisin (Harvard University), Davesh Maulik (MIT), Carlos Simpson (Université Côte d’Azur). The Summer School will be held at the Institut des Hautes Études Scientifiques (IHES) from July 5 to 16, 2027. IHES is located in Bures-sur-Yvette, south of Paris (40 minutes by train from Paris) – Access map This school is open to everybody but intended primarily for young participants, including Ph.D. students and postdoctoral fellows. Deadline for applications: February 28,…",
-      "summary_zh": "组织者：Gregorio Baldi（CNRS/IMJ-PRG）、Anna Cadoret（IMJ-PRG）、Joshua Lam（MPIM Bonn和University of Bonn）、Daniel Litt（University of Toronto）。科学委员会：Mark Kisin（Harvard University）、Davesh Maulik（MIT）、Carlos Simpson（Université Côte d’Azur）。暑期学校将于2027年7月5日至16日在Institut des Hautes Études Scientifiques (IHES)举行。IHES位于巴黎以南的Bures-sur-Yvette（从巴黎乘火车40分钟）——交通地图。本暑期学校面向所有人开放，但主要面向年轻参与者，包括博士生和博士后。申请截止日期：2月28日，……",
+      "summary_zh": "组织者：Gregorio Baldi（CNRS/IMJ-PRG）、Anna Cadoret（IMJ-PRG）、Joshua Lam（MPIM Bonn和University of Bonn）、Daniel Litt（University of Toronto）。科学委员会：Mark Kisin（Harvard University）、Davesh Maulik（MIT）、Carlos Simpson（Université Côte d’Azur）。暑期学校将于2027年7月5日至16日在Institut des Hautes Études Scientifiques (IHES)举行。IHES位于巴黎以南的Bures-sur-Yvette（距巴黎乘火车40分钟）——交通地图。该校面向所有人开放，但主要面向年轻参与者，包括博士生和博士后研究员。申请截止日期：2月28日，……",
       "eligibility": "",
       "eligibility_zh": "",
       "sessions": []
@@ -5151,154 +6086,6 @@
       "summary_zh": "我们的使命是连接人工智能各领域的青年研究人员，并促进他们之间的合作。我们希望通过展示论文研究机会，激励硕士生，并鼓励他们考虑未来攻读博士。同时，我们努力在支持性和建设性的环境中帮助参与者提升演讲能力。最后，我们希望创造一个空间，以建立新关系并加强更广泛科学界内部的联系。",
       "eligibility": "",
       "eligibility_zh": "",
-      "sessions": []
-    },
-    {
-      "id": "ufscar-spsas-marine-genomics:2027",
-      "edition_id": "ufscar-spsas-marine-genomics:2027",
-      "programme_id": "ufscar-spsas-marine-genomics",
-      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/marine-genomics-advanced-school-7fe7b9ab.html",
-      "programme_language_urls": {
-        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/marine-genomics-advanced-school-7fe7b9ab.html",
-        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/marine-genomics-advanced-school-7fe7b9ab.html",
-        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/marine-genomics-advanced-school-7fe7b9ab.html"
-      },
-      "url": "https://lione12138.github.io/summer-school-radar/opportunities/ufscar-spsas-marine-genomics-2027-d8ab1d13.html",
-      "language_urls": {
-        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/ufscar-spsas-marine-genomics-2027-d8ab1d13.html",
-        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/ufscar-spsas-marine-genomics-2027-d8ab1d13.html",
-        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/ufscar-spsas-marine-genomics-2027-d8ab1d13.html"
-      },
-      "official_url": "https://www.lmpb.ufscar.br/ESCA/",
-      "title": "Marine Genomics Advanced School 2027",
-      "title_zh": "Marine Genomics Advanced School 2027",
-      "type": "research training",
-      "organizer": "Federal University of São Carlos Marine Genomics Advanced School",
-      "organizer_zh": "Federal University of São Carlos Marine Genomics Advanced School",
-      "location": "Ubatuba, North Coast of São Paulo, Brazil",
-      "location_zh": "巴西圣保罗州北海岸乌巴图巴",
-      "mode": "in-person",
-      "start_date": "2027-05-11",
-      "end_date": "2027-05-20",
-      "duration_days": 10,
-      "flexible_research_dates": false,
-      "application_deadline": "2027-01-10",
-      "application_status": "open",
-      "directory_tier": "competitive-funding",
-      "funding_tier": "competitive",
-      "financial_summary": "No costs for selected students: FAPESP covers travel, accommodation and meals for all selected participants. · travel grant, accommodation support, meal support (conditional; not guaranteed)",
-      "fee": "No costs for selected students: FAPESP covers travel, accommodation and meals for all selected participants.",
-      "fee_eur": null,
-      "funding_available": true,
-      "funding_type": [
-        "travel grant",
-        "accommodation support",
-        "meal support"
-      ],
-      "funding_scope": "",
-      "financial_terms": {
-        "participation_fee": "No costs for selected students: FAPESP covers travel, accommodation and meals for all selected participants.",
-        "fee_eur": null,
-        "fee_status": "stated",
-        "support_status": "conditional",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "conditional",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "topics": [
-        "oceanography",
-        "bioinformatics",
-        "dynamical systems"
-      ],
-      "primary_topics": [
-        "oceanography",
-        "bioinformatics",
-        "dynamical systems"
-      ],
-      "secondary_topics": [],
-      "summary": "Mathematician working on dynamical systems, ergodic theory, systems biology, bioinformatics and mathematical modelling applied to genomics, bringing quantitative approaches to complex systems and microbial biodiversity.",
-      "summary_zh": "一位从事动力系统、遍历理论、系统生物学、生物信息学及应用于基因组学的数学建模的数学家，为复杂系统和微生物生物多样性带来定量方法。",
-      "eligibility": "The School is for graduate students (master's and PhD), postdocs and early-career researchers working in marine genomics, microbial ecology, ocean biodiversity, bioinformatics or omics applied to the oceans.",
-      "eligibility_zh": "该学校面向从事海洋基因组学、微生物生态学、海洋生物多样性、生物信息学或应用于海洋的组学研究的硕士和博士研究生、博士后及早期职业研究人员。",
-      "sessions": []
-    },
-    {
-      "id": "ofi-good-oars:2027",
-      "edition_id": "ofi-good-oars:2027",
-      "programme_id": "ofi-good-oars",
-      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/good-oars-summer-school-e59905e2.html",
-      "programme_language_urls": {
-        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/good-oars-summer-school-e59905e2.html",
-        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/good-oars-summer-school-e59905e2.html",
-        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/good-oars-summer-school-e59905e2.html"
-      },
-      "url": "https://lione12138.github.io/summer-school-radar/opportunities/ofi-good-oars-2027-aad7926a.html",
-      "language_urls": {
-        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/ofi-good-oars-2027-aad7926a.html",
-        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/ofi-good-oars-2027-aad7926a.html",
-        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/ofi-good-oars-2027-aad7926a.html"
-      },
-      "official_url": "https://www.ofi.ca/training/good-oars-summer-school-2027",
-      "title": "GOOD-OARS Summer School 2027",
-      "title_zh": "GOOD-OARS Summer School 2027",
-      "type": "summer school",
-      "organizer": "Ocean Frontier Institute",
-      "organizer_zh": "Ocean Frontier Institute",
-      "location": "North America",
-      "location_zh": "北美",
-      "mode": "in-person",
-      "start_date": "2027-08-10",
-      "end_date": "2027-08-19",
-      "duration_days": 10,
-      "flexible_research_dates": false,
-      "application_deadline": "2027-01-15",
-      "application_status": "open",
-      "directory_tier": "competitive-funding",
-      "funding_tier": "competitive",
-      "financial_summary": "USD $800 · funding available (conditional; not guaranteed)",
-      "fee": "USD $800",
-      "fee_eur": 760.0,
-      "funding_available": true,
-      "funding_type": [
-        "funding available"
-      ],
-      "funding_scope": "",
-      "financial_terms": {
-        "participation_fee": "USD $800",
-        "fee_eur": 760.0,
-        "fee_status": "stated",
-        "support_status": "conditional",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "conditional",
-        "cost_status": "paid",
-        "fee_options": [
-          {
-            "amount": 800.0,
-            "currency": "USD",
-            "conditions": ""
-          }
-        ]
-      },
-      "topics": [
-        "climate",
-        "sustainability",
-        "action research"
-      ],
-      "primary_topics": [
-        "climate",
-        "sustainability",
-        "action research"
-      ],
-      "secondary_topics": [],
-      "summary": "The GOOD-OARS Summer School aims to teach the skills and knowledge of the many disciplines needed to understand the ocean and atmospheric processes involved in ocean deoxygenation and ocean acidification. It will engage graduate, doctoral students, and early-career scientists to recent developments and methodologies in the study of biogeochemical and physical feedbacks between the ocean and atmosphere and how these affect marine ecosystems.",
-      "summary_zh": "GOOD-OARS Summer School 旨在教授理解海洋脱氧和海洋酸化所涉及的海洋与大气过程所需的多个学科的技能和知识。该项目将面向研究生、博士生和早期职业科学家，介绍海洋与大气之间生物地球化学和物理反馈研究的最新进展与方法，以及这些反馈如何影响海洋生态系统。",
-      "eligibility": "The summer school is open to graduate, doctoral students, and early career scientists interested in interacting with world leading experts in the fields of ocean deoxygenation and ocean acidification to enhance their understanding of the processes constraining the future state of the oceans and environmental risks to marine habitats and ecosystems.",
-      "eligibility_zh": "该暑期学校面向研究生、博士生和早期职业科学家，他们有兴趣与海洋脱氧和海洋酸化领域的国际顶尖专家交流，以加深对制约海洋未来状态的过程以及海洋栖息地和生态系统所面临环境风险的理解。",
       "sessions": []
     },
     {
@@ -5750,6 +6537,132 @@
       "sessions": []
     },
     {
+      "id": "northwestern-hef-summer-institute:2027",
+      "edition_id": "northwestern-hef-summer-institute:2027",
+      "programme_id": "northwestern-hef-summer-institute",
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/holocaust-studies-institutes-4848c54e.html",
+      "programme_language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/holocaust-studies-institutes-4848c54e.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/holocaust-studies-institutes-4848c54e.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/holocaust-studies-institutes-4848c54e.html"
+      },
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/northwestern-hef-summer-institute-2027-00e92fd9.html",
+      "language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/northwestern-hef-summer-institute-2027-00e92fd9.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/northwestern-hef-summer-institute-2027-00e92fd9.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/northwestern-hef-summer-institute-2027-00e92fd9.html"
+      },
+      "official_url": "https://hef.northwestern.edu/institutes/northwestern/application-information.html",
+      "title": "Holocaust Studies Institutes",
+      "title_zh": "大屠杀研究学院",
+      "type": "summer institute",
+      "organizer": "Northwestern University Holocaust Educational Foundation Summer Institute",
+      "organizer_zh": "Northwestern University Holocaust Educational Foundation Summer Institute",
+      "location": "North America",
+      "location_zh": "北美",
+      "mode": "in-person",
+      "start_date": "2027-06-20",
+      "end_date": "2027-07-02",
+      "duration_days": 13,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-02-14",
+      "application_status": "open",
+      "directory_tier": "official-listing",
+      "funding_tier": "unresolved",
+      "financial_summary": "Funding or fee not stated",
+      "fee": "",
+      "fee_eur": null,
+      "funding_available": null,
+      "funding_type": [],
+      "funding_scope": "",
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "topics": [
+        "history"
+      ],
+      "primary_topics": [
+        "history"
+      ],
+      "secondary_topics": [],
+      "summary": "Taught by experts in the field, HEFNU’s renowned Summer Institute is an intensive two-week residential course designed to support participants to broaden their interdisciplinary perspective and develop and refine Holocaust courses at their home institutions. HEFNU welcomes fellowship applications from full- or part-time academic faculty and staff, full- or part-time Ph.D. students, independent scholars, and educators at recognized institutions such as museums and archives.",
+      "summary_zh": "HEFNU 著名的暑期学院由该领域专家授课，是一项为期两周的强化住宿课程，旨在帮助参与者拓宽跨学科视野，并在其所属机构开发和完善大屠杀相关课程。HEFNU 欢迎全职或兼职学术教师和职员、全职或兼职博士生、独立学者，以及博物馆和档案馆等获认可机构的教育工作者申请奖学金。",
+      "eligibility": "",
+      "eligibility_zh": "",
+      "sessions": []
+    },
+    {
+      "id": "lyon-muskle-summer-school:2027",
+      "edition_id": "lyon-muskle-summer-school:2027",
+      "programme_id": "lyon-muskle-summer-school",
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/participez-à-la-6ᵉ-édition-de-l-école-d-été-muskle-a393db5f.html",
+      "programme_language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/participez-à-la-6ᵉ-édition-de-l-école-d-été-muskle-a393db5f.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/participez-à-la-6ᵉ-édition-de-l-école-d-été-muskle-a393db5f.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/participez-à-la-6ᵉ-édition-de-l-école-d-été-muskle-a393db5f.html"
+      },
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/lyon-muskle-summer-school-2027-a8e77906.html",
+      "language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/lyon-muskle-summer-school-2027-a8e77906.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/lyon-muskle-summer-school-2027-a8e77906.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/lyon-muskle-summer-school-2027-a8e77906.html"
+      },
+      "official_url": "https://lyon-est.univ-lyon1.fr/participez-a-la-6%E1%B5%89-edition-de-lecole-dete-muskle-musculo-skeletal-system-locomotion-exercise?RF=LYONEST",
+      "title": "Participez à la 6ᵉ édition de l’École d’été MuSkLE",
+      "title_zh": "参加第6届MuSkLE暑期学校",
+      "type": "summer school",
+      "organizer": "Faculté de médecine Lyon Est",
+      "organizer_zh": "Faculté de médecine Lyon Est",
+      "location": "Lyon, France",
+      "location_zh": "法国里昂",
+      "mode": "in-person",
+      "start_date": "2027-05-30",
+      "end_date": "2027-06-04",
+      "duration_days": 6,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-01-11",
+      "application_status": "open",
+      "directory_tier": "competitive-funding",
+      "funding_tier": "competitive",
+      "financial_summary": "travel grant · amount not stated",
+      "fee": "",
+      "fee_eur": null,
+      "funding_available": true,
+      "funding_type": [
+        "travel grant"
+      ],
+      "funding_scope": "",
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "conditional",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "conditional",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "topics": [],
+      "primary_topics": [],
+      "secondary_topics": [],
+      "summary": "MuSkLE (Musculo-Skeletal system, Locomotion, Exercise) : à Lyon, du 30 mai au 4 juin 2027 We are pleased to announce the 6th MuSkLE (Musculo-Skeletal system, Locomotion, Exercise) Summer School, which will take place in Lyon, France, from May 30 to June 4, 2027. The MuSkLE Summer School aims to train students in the development, regulation, and function of the musculoskeletal system across various physiological and pathophysiological contexts. The program promotes truly interdisciplinary research, spanning molecular to integrative levels, and using diverse experimental models (cells, Drosophila, zebrafish, rodents, athletes, patients, etc.).…",
+      "summary_zh": "MuSkLE（肌肉骨骼系统、运动、锻炼）：2027年5月30日至6月4日在里昂举办。我们很高兴宣布第6届MuSkLE（肌肉骨骼系统、运动、锻炼）暑期学校将于2027年5月30日至6月4日在法国里昂举行。MuSkLE暑期学校旨在培养学生了解肌肉骨骼系统在各种生理和病理生理背景下的发育、调控与功能。该项目促进真正的跨学科研究，涵盖从分子到整体水平，并使用多种实验模型（细胞、果蝇、斑马鱼、啮齿动物、运动员、患者等）。…",
+      "eligibility": "",
+      "eligibility_zh": "",
+      "sessions": []
+    },
+    {
       "id": "opportunities/summer-school-ds-food-design-of-sustainable-food-systems-6th-edition-5273c373",
       "edition_id": "edition:736b6cbf96f90a6f",
       "programme_id": "programme:6d05e72313fdb49c",
@@ -5894,6 +6807,66 @@
       "secondary_topics": [],
       "summary": "The Summer School offers an overview of modern topics in applied mathematics, with a focus on the Calculus of Variations and PDEs, including the treatment of nonlocal interactions, pattern formation, and stochastic homogenization. It is intended for PhD students and early-career postdoctoral researchers. The school will consist of four courses of approximately six hours each, providing participants with a self-contained set of tools to strengthen their mathematical background. A poster session will conclude the program, giving early-career researchers the opportunity to present their work and to interact with each other and with the…",
       "summary_zh": "该暑期学校概述应用数学的现代课题，重点介绍变分法与偏微分方程，涵盖非局部相互作用、模式形成和随机均匀化等内容。面向博士生和早期职业博士后研究人员。学校将开设四门课程，每门约六小时，为参与者提供一套自成体系的工具，以夯实数学基础。项目最后将举行海报展示环节，为早期职业研究人员提供展示成果、彼此交流以及与……互动的机会。",
+      "eligibility": "",
+      "eligibility_zh": "",
+      "sessions": []
+    },
+    {
+      "id": "euniwell-eu-external-action:2027",
+      "edition_id": "euniwell-eu-external-action:2027",
+      "programme_id": "euniwell-eu-external-action",
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/eu-external-action-bip-b6d37fd7.html",
+      "programme_language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/eu-external-action-bip-b6d37fd7.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/eu-external-action-bip-b6d37fd7.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/eu-external-action-bip-b6d37fd7.html"
+      },
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/euniwell-eu-external-action-2027-8727959d.html",
+      "language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/euniwell-eu-external-action-2027-8727959d.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/euniwell-eu-external-action-2027-8727959d.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/euniwell-eu-external-action-2027-8727959d.html"
+      },
+      "official_url": "https://www.euniwell.eu/education/course-catalogue/eu-external-action-bip-2627",
+      "title": "EU External action [BIP]",
+      "title_zh": "欧盟对外行动 [BIP]",
+      "type": "summer school",
+      "organizer": "European University for Well-Being EU External Action Summer School",
+      "organizer_zh": "European University for Well-Being EU External Action Summer School",
+      "location": "Europe",
+      "location_zh": "欧洲",
+      "mode": "hybrid",
+      "start_date": "2027-06-07",
+      "end_date": "2027-06-11",
+      "duration_days": 5,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-01-17",
+      "application_status": "open",
+      "directory_tier": "official-listing",
+      "funding_tier": "unresolved",
+      "financial_summary": "Funding or fee not stated",
+      "fee": "",
+      "fee_eur": null,
+      "funding_available": null,
+      "funding_type": [],
+      "funding_scope": "",
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "topics": [],
+      "primary_topics": [],
+      "secondary_topics": [],
+      "summary": "Deepen your knowledge about EU external action and discover Paris in this unique Summer School. If your home institution is listed below, please check the funding requirements and selection criteria prior to applying: This Summer School aims to provide knowledge and analysis of the European Union's external action in the context of multiple geopolitical crises, marked by the war in Ukraine, the Israeli-Palestinian conflict, and information warfare. It will review the main features of the EU's external action, including its enlargement and neighbourhood policies, as well as initiatives implemented in various regions of the world. Override note: EUniWell lists two preparatory online sessions followed by five days on site.",
+      "summary_zh": "在这个独特的暑期学校中，加深你对欧盟对外行动的了解，并探索巴黎。如果你的所属机构列于下方，请在申请前查看资助要求和遴选标准：该暑期学校旨在提供对欧盟在多重地缘政治危机背景下的对外行动的知识与分析，这些危机以乌克兰战争、巴以冲突和信息战为标志。它将回顾欧盟对外行动的主要特征，包括其扩大政策和邻国政策，以及在世界各地区实施的举措。覆盖说明：EUniWell 列出两场预备线上课程，随后是五天的线下活动。",
       "eligibility": "",
       "eligibility_zh": "",
       "sessions": []
@@ -6242,6 +7215,72 @@
       "summary_zh": "2026年科学深度学习（DL4SCI）暑期学校由Berkeley Lab的计算科学部门主办，是一项为期五天的强化项目，汇聚研究人员和工程师，探讨深度学习和生成式人工智能（GenAI）的最新进展，今年特别侧重基础模型、推理以及面向科学发现的智能体AI。",
       "eligibility": "Designed for advanced graduate students, postdoctoral researchers, academics, domain scientists, and engineers. Ideal participants have a strong interest in applying deep learning to scientific problems on high-performance computing (HPC) systems. Applicants will be selected based on merit, with a goal of creating a cohort of future leaders in deep learning for science.",
       "eligibility_zh": "面向高年级研究生、博士后研究人员、学者、领域科学家和工程师。理想参与者应对在高性能计算（HPC）系统上应用深度学习解决科学问题有浓厚兴趣。申请者将择优录取，目标是打造一批未来在科学深度学习领域的领军人才。",
+      "sessions": []
+    },
+    {
+      "id": "opportunities/vienna-international-summer-school-on-transnational-crime-and-justice--954e08ec",
+      "edition_id": "edition:06e3fdb1828cc167",
+      "programme_id": "programme:31c5dfda75380b61",
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/vienna-international-summer-school-on-transnational-crime--d98e9607.html",
+      "programme_language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/vienna-international-summer-school-on-transnational-crime--d98e9607.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/vienna-international-summer-school-on-transnational-crime--d98e9607.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/vienna-international-summer-school-on-transnational-crime--d98e9607.html"
+      },
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/vienna-international-summer-school-on-transnational-crime-and-justice--954e08ec.html",
+      "language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/vienna-international-summer-school-on-transnational-crime-and-justice--954e08ec.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/vienna-international-summer-school-on-transnational-crime-and-justice--954e08ec.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/vienna-international-summer-school-on-transnational-crime-and-justice--954e08ec.html"
+      },
+      "official_url": "https://crimealliance.org/events/507",
+      "title": "Vienna International Summer School on Transnational Crime and Justice in partnership with the Alliance of NGOs on Crime Prevention and Criminal Justice and the UN Office on Drugs and Crime (UNODC)",
+      "title_zh": "Vienna International Summer School on Transnational Crime and Justice in partnership with the Alliance of NGOs on Crime Prevention and Criminal Justice and the UN Office on Drugs and Crime (UNODC)",
+      "type": "summer school",
+      "organizer": "Vienna International Summer School on Transnational Crime and Justice",
+      "organizer_zh": "Vienna International Summer School on Transnational Crime and Justice",
+      "location": "Vienna, Austria",
+      "location_zh": "奥地利维也纳",
+      "mode": "in-person",
+      "start_date": "2027-06-07",
+      "end_date": "2027-06-18",
+      "duration_days": 12,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-02-10",
+      "application_status": "open",
+      "directory_tier": "competitive-funding",
+      "funding_tier": "competitive",
+      "financial_summary": "tuition waiver · Check official coverage conditions",
+      "fee": "",
+      "fee_eur": null,
+      "funding_available": true,
+      "funding_type": [
+        "tuition waiver"
+      ],
+      "funding_scope": "",
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "conditional",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "topics": [
+        "artificial intelligence"
+      ],
+      "primary_topics": [
+        "artificial intelligence"
+      ],
+      "secondary_topics": [],
+      "summary": "维也纳跨国犯罪与司法国际暑期学校由犯罪预防与刑事司法非政府组织联盟与联合国毒品和犯罪问题办公室（UNODC）合作举办，2027年6月7日至18日在奥地利维也纳线下举行。项目面向相关领域硕士和博士生，优秀本科生可例外录取，也考虑早期职业专业人士；申请截止日期为2027年2月10日。注册费暂未确定，包含两周学术项目、讲座、课程材料、维也纳国际中心参访及一次告别晚宴，但不含差旅和住宿。项目提供两个全额学费减免名额，申请资助者须随申请提交180词动机与经济需求说明。",
+      "summary_zh": "维也纳跨国犯罪与司法国际暑期学校由犯罪预防与刑事司法非政府组织联盟与联合国毒品和犯罪问题办公室（UNODC）合作举办，2027年6月7日至18日在奥地利维也纳线下举行。项目面向相关领域硕士和博士生，优秀本科生可例外录取，也考虑早期职业专业人士；申请截止日期为2027年2月10日。注册费暂未确定，包含两周学术项目、讲座、课程材料、维也纳国际中心参访及一次告别晚宴，但不含差旅和住宿。项目提供两个全额学费减免名额，申请资助者须随申请提交180词动机与经济需求说明。",
+      "eligibility": "Open to master- and doctoral-level students working on relevant topics.; Outstanding undergraduate students may be admitted on an exceptional basis.; Applications from early-career professionals, including those who work for civil society organizations (CSOs), will also be considered.; Participants must demonstrate strong written and spoken English proficiency.",
+      "eligibility_zh": "面向从事相关课题的硕士和博士研究生开放；特别优秀的本科生可例外录取；也将考虑包括在民间社会组织（CSO）工作的早期职业专业人士的申请；参与者须具备较强的英语书面和口语能力。",
       "sessions": []
     },
     {
@@ -7169,15 +8208,13 @@
       },
       "topics": [
         "economics",
-        "sustainability",
-        "ecology"
+        "sustainability"
       ],
       "primary_topics": [
         "economics"
       ],
       "secondary_topics": [
-        "sustainability",
-        "ecology"
+        "sustainability"
       ],
       "summary": "Upon completion of the summer school, students will understand the founding epistemological and analytical tools of ecological economics, which will be used to explore current sustainability challenges and the recent concepts of post growth/degrowth. Students will be able to formulate their own informed perspective on sustainable development, and develop realistic policies/strategies for the transition towards sustainable development.",
       "summary_zh": "完成暑期学校后，学生将理解生态经济学的奠基性认识论与分析工具，并运用这些工具探讨当前的可持续性挑战以及近期的后增长/去增长概念。学生将能够就可持续发展形成自己的有据判断，并为向可持续发展转型制定切实可行的政策/策略。",
@@ -7427,89 +8464,6 @@
       "summary_zh": "生物物理学有望在未来几十年取得重大进展。随着对生命系统的实验日益定量化和可重复，建立模型和理论框架来解释海量数据变得至关重要。美国国家科学院开展的首次生物物理学十年调查总结道：“生物物理学，即生命系统的物理学，已完全成为物理学的一个领域，与天体物理学和宇宙学、原子、分子和光学物理学、凝聚态物理学、核物理学、粒子物理学和等离子体……等更传统的领域并列……",
       "eligibility": "This winter School invites PhD students and postdoctoral researchers. Applicants should have backgrounds in physics, mathematics, or engineering, and have a demonstrated interest in, but not necessarily any formal exposure to, biology.",
       "eligibility_zh": "本次冬季学校面向博士生和博士后研究人员。申请者应具有物理学、数学或工程学背景，并已表现出对生物学的兴趣，但不一定需要接受过生物学的正式训练。",
-      "sessions": []
-    },
-    {
-      "id": "opportunities/euroma-summer-school-2027-096f8f38",
-      "edition_id": "edition:e7c0d595a2d7632b",
-      "programme_id": "programme:587d942aa3680e3e",
-      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/euroma-summer-school-4f6406e6.html",
-      "programme_language_urls": {
-        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/euroma-summer-school-4f6406e6.html",
-        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/euroma-summer-school-4f6406e6.html",
-        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/euroma-summer-school-4f6406e6.html"
-      },
-      "url": "https://lione12138.github.io/summer-school-radar/opportunities/euroma-summer-school-2027-096f8f38.html",
-      "language_urls": {
-        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/euroma-summer-school-2027-096f8f38.html",
-        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/euroma-summer-school-2027-096f8f38.html",
-        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/euroma-summer-school-2027-096f8f38.html"
-      },
-      "official_url": "https://euromasummerschool27.uniud.it/page01-1",
-      "title": "EurOMA Summer School 2027",
-      "title_zh": "EurOMA Summer School 2027",
-      "type": "summer school",
-      "organizer": "EurOMA",
-      "organizer_zh": "EurOMA",
-      "location": "University of Udine, Italy",
-      "location_zh": "University of Udine, Italy",
-      "mode": "in-person",
-      "start_date": "2027-07-04",
-      "end_date": "2027-07-09",
-      "duration_days": 6,
-      "flexible_research_dates": false,
-      "application_deadline": "2027-02-15",
-      "application_status": "open",
-      "directory_tier": "verified-self-funded",
-      "funding_tier": "self-funded",
-      "financial_summary": "EUR 550 for EurOMA members / EUR 650 for non-members",
-      "fee": "EUR 550 for EurOMA members / EUR 650 for non-members",
-      "fee_eur": 650.0,
-      "funding_available": null,
-      "funding_type": [],
-      "funding_scope": "",
-      "financial_terms": {
-        "participation_fee": "EUR 550 for EurOMA members / EUR 650 for non-members",
-        "fee_eur": 650.0,
-        "fee_status": "stated",
-        "support_status": "unknown",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "paid",
-        "fee_options": [
-          {
-            "amount": 550.0,
-            "currency": "EUR",
-            "conditions": "for EurOMA members"
-          },
-          {
-            "amount": 650.0,
-            "currency": "EUR",
-            "conditions": "for non-members"
-          }
-        ]
-      },
-      "topics": [
-        "artificial intelligence",
-        "operations management",
-        "supply chain management",
-        "action research",
-        "circular economy"
-      ],
-      "primary_topics": [
-        "AI",
-        "operations management",
-        "supply chain management",
-        "action research",
-        "circular economy"
-      ],
-      "secondary_topics": [],
-      "summary": "This year’s theme is “The O-SCM Researcher’s Compass: Personal Purpose, Academic Demands, Disciplinary Conventions, and Societal Expectations” . The week helps doctoral students in operations and supply chain management reflect on their research and on the kind of researcher they want to become.",
-      "summary_zh": "今年的主题是“The O-SCM Researcher’s Compass: Personal Purpose, Academic Demands, Disciplinary Conventions, and Societal Expectations”。为期一周的活动帮助运营与供应链管理方向的博士生反思自己的研究，以及他们希望成为怎样的研究者。",
-      "eligibility": "",
-      "eligibility_zh": "",
       "sessions": []
     },
     {
