@@ -4620,18 +4620,24 @@
   },
   {
     "name": "CESM Tutorial",
-    "url": "https://www.cesm.ucar.edu/events/tutorials",
+    "url": "https://www.cesm.ucar.edu/events/tutorials/cesm",
     "layer": 1.5,
     "region": "North America",
-    "source_type": "research_institute",
+    "source_type": "research_training_provider",
+    "programme_key": "cesm-tutorial",
+    "follow_links": false,
+    "evidence_urls": {
+      "application": "https://www.cesm.ucar.edu/events/tutorials/cesm/apply",
+      "venue": "https://www.cesm.ucar.edu/events/497/logistics"
+    },
     "keywords": [
       "climate",
       "climate modelling",
       "earth system model",
       "training"
     ],
-    "notes": "NCAR Community Earth System Model (CESM) tutorial; hands-on climate-model training, usually funded for participants.",
-    "notes_zh": "NCAR Community Earth System Model (CESM) \u6559\u7a0b\uff1b\u6c14\u5019\u6a21\u578b\u5b9e\u64cd\u57f9\u8bad\uff0c\u901a\u5e38\u4e3a\u53c2\u4e0e\u8005\u63d0\u4f9b\u8d44\u52a9\u3002",
+    "notes": "NCAR climate modelling tutorial. Verify the logistics page for each edition. Travel funding has separate eligibility conditions.",
+    "notes_zh": "NCAR \u5730\u7403\u7cfb\u7edf\u6a21\u5f0f\u57f9\u8bad\u3002\u6bcf\u5c4a\u6838\u5bf9\u540e\u52e4\u9875\u4e0e\u6388\u8bfe\u5730\u70b9\uff0c\u5dee\u65c5\u8d44\u52a9\u53e6\u6709\u8d44\u683c\u8981\u6c42\u3002",
     "health": {
       "name": "CESM Tutorial",
       "status": "healthy",
@@ -6462,5 +6468,41 @@
     ],
     "notes": "Follow named schools in the official events calendar and verify regional eligibility on each call.",
     "notes_zh": "\u4ece\u5b98\u65b9\u6d3b\u52a8\u65e5\u5386\u8ffd\u8e2a\u5177\u540d\u5b66\u6821\uff0c\u6309\u5f53\u5c4a\u516c\u544a\u6838\u5bf9\u533a\u57df\u8d44\u683c\u8981\u6c42\u3002"
+  },
+  {
+    "name": "ASU FORCE Summer School",
+    "url": "https://force.asu.edu/high-pressure-summer-school/",
+    "layer": 1.5,
+    "region": "North America",
+    "source_type": "summer_school",
+    "programme_key": "asu-force-summer-school",
+    "follow_links": false,
+    "keywords": [
+      "high pressure research",
+      "physics",
+      "geoscience",
+      "materials science"
+    ],
+    "notes": "Arizona State University research school. Check citizenship, residency and graduation restrictions in each call.",
+    "notes_zh": "\u4e9a\u5229\u6851\u90a3\u5dde\u7acb\u5927\u5b66\u9ad8\u538b\u7814\u7a76\u6691\u6821\u3002\u6309\u5f53\u5c4a\u516c\u544a\u6838\u5bf9\u56fd\u7c4d\u3001\u5c45\u7559\u8eab\u4efd\u548c\u6bd5\u4e1a\u65f6\u95f4\u9650\u5236\u3002"
+  },
+  {
+    "name": "University of Hildesheim Hi-Intelligent Minds",
+    "url": "https://hi-cs.eu/summer/",
+    "layer": 1,
+    "region": "continental Europe",
+    "source_type": "research_training_provider",
+    "programme_key": "hi-intelligent-minds",
+    "follow_links": false,
+    "evidence_urls": {
+      "application": "https://hi-cs.eu/summer/apply/"
+    },
+    "keywords": [
+      "machine learning",
+      "artificial intelligence",
+      "computer science"
+    ],
+    "notes": "Annual research school. Tuition support and competitive travel and accommodation grants have different eligibility rules.",
+    "notes_zh": "\u673a\u5668\u5b66\u4e60\u4e0e\u4eba\u5de5\u667a\u80fd\u5de5\u7a0b\u6691\u6821\u3002\u5b66\u8d39\u51cf\u514d\u548c\u7ade\u4e89\u6027\u5dee\u65c5\u3001\u4f4f\u5bbf\u8865\u52a9\u7684\u8d44\u683c\u6761\u4ef6\u4e0d\u540c\u3002"
   }
 ]

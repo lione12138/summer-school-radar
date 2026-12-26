@@ -75,7 +75,7 @@
 </div>
 <div class="source-overview">
 <div class="source-totals">
-<strong>205 enabled
+<strong>207 enabled
 </strong>
 <span>7 disabled
 </span>
@@ -84,7 +84,7 @@
 <span class="coverage-records" style="flex-grow: 87"></span>
 <span class="coverage-empty" style="flex-grow: 65"></span>
 <span class="coverage-failed" style="flex-grow: 41"></span>
-<span class="coverage-unknown" style="flex-grow: 12"></span>
+<span class="coverage-unknown" style="flex-grow: 14"></span>
 </div>
 <dl class="source-key">
 <div>
@@ -105,7 +105,7 @@
 <div>
 <dt><span aria-hidden="true" class="coverage-unknown"></span>Not measured
 </dt>
-<dd>12</dd>
+<dd>14</dd>
 </div>
 </dl>
 </div>
@@ -134,21 +134,21 @@ Candidate counts show what the last scan extracted. A source with no results may
 <div>
 <label for="source-state">Scan result</label>
 <select id="source-state">
-<option value="">All sources (212)</option>
+<option value="">All sources (214)</option>
 <option value="healthy">Fetch succeeded (152)</option>
 <option value="records">With candidates (87)</option>
 <option value="empty">No candidates (65)</option>
 <option value="failed">Fetch failed (41)</option>
-<option value="unknown">Not measured (12)</option>
+<option value="unknown">Not measured (14)</option>
 <option value="repeated-empty">No candidates for 3+ scans (61)</option>
 <option value="persistent">Failed 5+ consecutive scans (16)</option>
-<option value="attention">Needs attention (53)</option>
+<option value="attention">Needs attention (55)</option>
 <option value="disabled">Disabled (7)</option>
 </select>
 </div>
 <button data-i18n="filter.reset" id="source-reset" type="button">Clear filters</button>
 </div>
-<p aria-live="polite" id="source-count" role="status">212 sources</p>
+<p aria-live="polite" id="source-count" role="status">214 sources</p>
 <p data-i18n="sources.empty" hidden="" id="source-empty">No sources match these filters.</p>
 <div class="registry-table">
 <table aria-describedby="extraction-guide" aria-labelledby="source-title">
@@ -4362,7 +4362,7 @@ Candidate counts show what the last scan extracted. A source with no results may
 </dl></details></td>
 </tr>
 <tr class="source-row" data-outcome="empty" data-repeated-empty="" data-source-state="healthy">
-<th class="source-name" scope="row" translate="no"><a href="https://www.cesm.ucar.edu/events/tutorials" rel="noopener" target="_blank">CESM Tutorial</a></th>
+<th class="source-name" scope="row" translate="no"><a href="https://www.cesm.ucar.edu/events/tutorials/cesm" rel="noopener" target="_blank">CESM Tutorial</a></th>
 <td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled">enabled
 </span></td>
 <td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span>Fetch succeeded
@@ -4382,11 +4382,11 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.layer">Layer</dt><dd>1.5</dd>
 <dt data-i18n="sources.region">Region</dt><dd>North America
 </dd>
-<dt data-i18n="sources.type">Type</dt><dd>research_institute
+<dt data-i18n="sources.type">Type</dt><dd>research_training_provider
 </dd>
 <dt data-i18n="sources.keywords">Keywords</dt><dd>climate, climate modelling, earth system model, training
 </dd>
-<dt data-i18n="sources.notes">Notes (original registry text)</dt><dd>NCAR Community Earth System Model (CESM) tutorial; hands-on climate-model training, usually funded for participants.
+<dt data-i18n="sources.notes">Notes (original registry text)</dt><dd>NCAR climate modelling tutorial. Verify the logistics page for each edition. Travel funding has separate eligibility conditions.
 </dd>
 </dl></details></td>
 </tr>
@@ -6180,6 +6180,64 @@ Candidate counts show what the last scan extracted. A source with no results may
 <dt data-i18n="sources.keywords">Keywords</dt><dd>climate, hydrology, earth system science
 </dd>
 <dt data-i18n="sources.notes">Notes (original registry text)</dt><dd>Follow named schools in the official events calendar and verify regional eligibility on each call.
+</dd>
+</dl></details></td>
+</tr>
+<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<th class="source-name" scope="row" translate="no"><a href="https://force.asu.edu/high-pressure-summer-school/" rel="noopener" target="_blank">ASU FORCE Summer School</a></th>
+<td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled">enabled
+</span></td>
+<td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span>Not scanned yet
+</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span>Never
+</td>
+<td class="source-extracted">
+<span class="mobile-label">Candidates</span>
+<span aria-hidden="true">—</span><span class="sr-only">Not measured</span>
+</td>
+<td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
+<dt data-i18n="sources.failures">Failures</dt><dd>—</dd>
+<dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Not measured in this snapshot
+</dd>
+<dt data-i18n="sources.candidates">Scanner records</dt><dd>—</dd>
+<dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>—</dd>
+<dt data-i18n="sources.layer">Layer</dt><dd>1.5</dd>
+<dt data-i18n="sources.region">Region</dt><dd>North America
+</dd>
+<dt data-i18n="sources.type">Type</dt><dd>summer_school
+</dd>
+<dt data-i18n="sources.keywords">Keywords</dt><dd>high pressure research, physics, geoscience, materials science
+</dd>
+<dt data-i18n="sources.notes">Notes (original registry text)</dt><dd>Arizona State University research school. Check citizenship, residency and graduation restrictions in each call.
+</dd>
+</dl></details></td>
+</tr>
+<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<th class="source-name" scope="row" translate="no"><a href="https://hi-cs.eu/summer/" rel="noopener" target="_blank">University of Hildesheim Hi-Intelligent Minds</a></th>
+<td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="status-enabled">enabled
+</span></td>
+<td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span>Not scanned yet
+</td>
+<td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span>Never
+</td>
+<td class="source-extracted">
+<span class="mobile-label">Candidates</span>
+<span aria-hidden="true">—</span><span class="sr-only">Not measured</span>
+</td>
+<td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
+<dt data-i18n="sources.failures">Failures</dt><dd>—</dd>
+<dt data-i18n="sources.extraction">Extraction coverage</dt><dd>Not measured in this snapshot
+</dd>
+<dt data-i18n="sources.candidates">Scanner records</dt><dd>—</dd>
+<dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>—</dd>
+<dt data-i18n="sources.layer">Layer</dt><dd>1</dd>
+<dt data-i18n="sources.region">Region</dt><dd>continental Europe
+</dd>
+<dt data-i18n="sources.type">Type</dt><dd>research_training_provider
+</dd>
+<dt data-i18n="sources.keywords">Keywords</dt><dd>machine learning, artificial intelligence, computer science
+</dd>
+<dt data-i18n="sources.notes">Notes (original registry text)</dt><dd>Annual research school. Tuition support and competitive travel and accommodation grants have different eligibility rules.
 </dd>
 </dl></details></td>
 </tr>
