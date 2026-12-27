@@ -75,6 +75,8 @@ def build_audit_report(site_dir: Path, *, previous_json: Path | None = None) -> 
     source_scan = _latest_full_scan(manifest) or manifest
     health = _as_list(source_scan.get("source_health"))
     follow_up = _nested_mapping(extractions, "metadata", "follow_up")
+    usage = _mapping(manifest_ai.get("search_usage"))
+    refinement_requests = _nested_mapping(usage, "refinement", "brave")
     page_prefilter = _nested_mapping(extractions, "metadata", "page_prefilter")
     retrieval = _mapping(semantic.get("metadata"))
     field_gains = _follow_up_field_gains(ai_items)
@@ -100,6 +102,7 @@ def build_audit_report(site_dir: Path, *, previous_json: Path | None = None) -> 
                 if isinstance(item, dict) and item.get("status") == "failed" and not item.get("deferred_until")
             ),
         },
+        "search_usage": usage,
         "discovery": {
             "enabled": bool(manifest_ai.get("broad_discovery_enabled")),
             "provider": manifest_ai.get("broad_discovery_provider", "serper"),
@@ -141,9 +144,14 @@ def build_audit_report(site_dir: Path, *, previous_json: Path | None = None) -> 
             "page_prefilter": page_prefilter,
         },
         "refinement": {
-            "provider": follow_up.get("search_provider", "brave"),
+            "provider": follow_up.get("search_provider", "brave") if follow_up.get("external_search_enabled", True) else "disabled",
             "enabled": bool(follow_up.get("enabled")),
-            "queries": int(follow_up.get("search_queries") or 0),
+            "queries": int(refinement_requests.get("attempted", follow_up.get("search_queries")) or 0),
+            "planned_queries": int(follow_up.get("search_queries") or 0),
+            **{key: follow_up[key] for key in (
+                "search_queries_considered", "search_skipped_capacity", "search_skipped_budget",
+                "search_skipped_ambiguous", "max_total_search_queries", "page_attempts", "missing_parent_pages",
+            ) if key in follow_up},
             "pages_fetched": int(follow_up.get("pages_fetched") or 0),
             "opportunities_considered": int(follow_up.get("opportunities_considered") or 0),
             "opportunities_reprocessed": int(follow_up.get("opportunities_reprocessed") or 0),
@@ -292,9 +300,9 @@ def render_markdown(report: Mapping[str, Any]) -> str:
         f"| Semantic | Pages / chunks | {semantic.get('pages', 0)} / {semantic.get('chunks', 0)} |",
         f"| DeepSeek | Items | {deepseek.get('items', 0)} |",
         f"| DeepSeek | Pages before / after prefilter | {_mapping(deepseek.get('page_prefilter')).get('pages_before', 0)} / {_mapping(deepseek.get('page_prefilter')).get('pages_after', 0)} |",
-        f"| Brave | Queries / pages | {refinement.get('queries', 0)} / {refinement.get('pages_fetched', 0)} |",
-        f"| Brave | Reprocessed opportunities | {refinement.get('opportunities_reprocessed', 0)} |",
-        f"| Brave | Previously missing fields resolved | {refinement.get('fields_gained', 0)} |",
+        f"| Follow-up | Planned searches / pages fetched from all routes | {refinement.get('planned_queries', 0)} / {refinement.get('pages_fetched', 0)} |",
+        f"| Follow-up | Reprocessed opportunities | {refinement.get('opportunities_reprocessed', 0)} |",
+        f"| Follow-up | Previously missing fields resolved | {refinement.get('fields_gained', 0)} |",
         f"| Record audit | Audited / requested | {record_audit.get('audited', 0)} / {record_audit.get('requested', 0)} |",
         f"| Record audit | Issues / publication gates | {record_audit.get('issues', 0)} / {record_audit.get('rejected', 0)} |",
         f"| Translation | New / cache hits / warnings | {translation.get('translated', 0)} / {translation.get('cache_hits', 0)} / {translation.get('warnings', 0)} |",
@@ -303,6 +311,23 @@ def render_markdown(report: Mapping[str, Any]) -> str:
         "",
     ]
     lines.extend(f"- {key}: {'PASS' if value else 'FAIL'}" for key, value in signals.items())
+    if usage := _mapping(report.get("search_usage")):
+        lines.extend([
+            "", "## Search requests", "",
+            "Attempts include failed requests. Skipped queries used no request. Preflight checks are separate.",
+            "", "| Stage | Provider | Attempted | Failed | Skipped |",
+            "|---|---|---:|---:|---:|",
+        ])
+        for stage in ("discovery", "refinement"):
+            for engine, stats in _mapping(usage.get(stage)).items():
+                lines.append(f"| {stage} | {engine} | {stats['attempted']} | {stats['failed']} | {stats['skipped']} |")
+        for engine, status in _mapping(usage.get("stopped_http_status")).items():
+            lines.append(f"\n{engine} stopped for this run after HTTP {status}.")
+        if "search_skipped_budget" in refinement:
+            lines.extend(["", f"Follow-up searches dropped before dispatch because of page limits "
+                          f"({refinement.get('search_skipped_capacity', 0)}), ambiguous ownership "
+                          f"({refinement.get('search_skipped_ambiguous', 0)}) or query limits "
+                          f"({refinement['search_skipped_budget']})."])
     if source.get("stages"):
         lines.extend(["", "## Source outcomes", ""])
         lines.extend(f"- {stage} · {count}" for stage, count in source["stages"].items())
@@ -338,15 +363,20 @@ def render_markdown(report: Mapping[str, Any]) -> str:
     for key, dimension in (("family_metrics", "query family"), ("provider_metrics", "provider")):
         if not report.get(key):
             continue
+        tracked = any(isinstance(row, dict) and "failed_queries" in row for row in report[key].values())
         lines.extend([
             "", f"## Search by {dimension}", "",
             "Each URL is credited once. Followed links count under the originating query. "
-            "Rechecks are separate. An empty query has no recorded results and may have failed.",
-            "", f"| {dimension.split()[-1].title()} | Queries | Empty | URLs | Accepted | Selected | Fetched | Extracted | Audited | Publishable |",
-            "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
+            "Rechecks are separate. " + ("Only successful queries can be empty." if tracked else
+                                        "An empty query has no recorded results and may have failed."),
+            "", f"| {dimension.split()[-1].title()} | Planned | Empty | URLs | Accepted | Selected | Fetched | Extracted | Audited | Publishable |"
+            + (" Failed | Skipped |" if tracked else ""),
+            "|---|" + "---:|" * (11 if tracked else 9),
         ])
         columns = ("queries", "empty_queries", "results", "accepted", "selected", "fetched",
                    "extracted", "audited", "published")
+        if tracked:
+            columns += ("failed_queries", "skipped_queries")
         for family, metrics in report[key].items():
             if isinstance(metrics, dict):
                 cells = [str(metrics[k]) if metrics.get(k) is not None else "—" for k in columns]
@@ -407,7 +437,7 @@ def render_markdown(report: Mapping[str, Any]) -> str:
     lines.extend(["", "## DeepSeek Critical Field Completion", "", "| Field | Resolved |", "|---|---:|"])
     for field, count in _mapping(deepseek.get("critical_field_completion")).items():
         lines.append(f"| {field} | {count} |")
-    lines.extend(["", "## Brave Field Gains", "", "| Field | Newly resolved |", "|---|---:|"])
+    lines.extend(["", "## Follow-up field gains", "", "| Field | Newly resolved |", "|---|---:|"])
     for field, count in _mapping(refinement.get("field_gains")).items():
         lines.append(f"| {field} | {count} |")
     lines.extend(["", "## Validation Warnings", ""])

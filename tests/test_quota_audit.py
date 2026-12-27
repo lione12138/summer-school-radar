@@ -2,6 +2,7 @@ from datetime import date, timedelta
 import json
 import os
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -35,7 +36,7 @@ def _production_files(root):
 
 
 @pytest.mark.parametrize("has_serper", [True, False])
-def test_no_publication_no_brave_and_no_duplicate_catch_up(monkeypatch, previous, has_serper):
+def test_no_publication_no_brave_and_no_duplicate_catch_up(monkeypatch, previous, has_serper, capsys):
     work = previous / "logs/quota-audit"
     original = _production_files(previous)
     monkeypatch.setenv("BRAVE_SEARCH_API_KEY", "private")
@@ -66,6 +67,7 @@ def test_no_publication_no_brave_and_no_duplicate_catch_up(monkeypatch, previous
         for path in ["latest_scan_manifest.json", "review_queue.json", "seen.json"]:
             (args["data_dir"] / path).write_text("private")
 
+    monkeypatch.setattr(audit, "_preflight", lambda root: steps.append("preflight"))
     monkeypatch.setattr(audit, "run_scan", scan)
     monkeypatch.setattr(audit, "validate_ai_outputs", lambda *a, **kw: steps.append("ai"))
     monkeypatch.setattr(audit, "validate_candidate_snapshot", lambda *a, **kw: steps.append("snapshot"))
@@ -73,9 +75,11 @@ def test_no_publication_no_brave_and_no_duplicate_catch_up(monkeypatch, previous
     monkeypatch.setattr(audit, "build_audit_report", lambda *a, **kw: {})
     monkeypatch.setattr(audit, "write_audit_report", lambda *a: steps.append("report"))
     audit.run_audit(previous, DAY, DAY)
+    assert "Validated private audit" in capsys.readouterr().out
     audit.run_audit(previous, DAY, DAY)
     audit.run_audit(previous, DAY + timedelta(days=1), DAY)
-    assert steps == ["collect", "ai", "snapshot", "integrity", "report"]
+    assert capsys.readouterr().out.count("Skipping private audit") == 2
+    assert steps == ["preflight", "collect", "ai", "snapshot", "integrity", "report"]
     assert _production_files(previous) == original
     assert os.environ["BRAVE_SEARCH_API_KEY"] == "private"
     assert not any(work.glob("run-*"))
@@ -101,6 +105,8 @@ def test_failed_run_never_advances_completion_or_repeats_requests_on_retry(monke
         site.mkdir()
         (site / "scan-manifest.json").write_text(old)
 
+    checks = []
+    monkeypatch.setattr(audit, "_preflight", lambda root: checks.append(root))
     monkeypatch.setattr(audit, "run_scan", incomplete)
     with pytest.raises(ValueError, match="healthy audit"):
         audit.run_audit(previous, DAY, DAY)
@@ -109,5 +115,26 @@ def test_failed_run_never_advances_completion_or_repeats_requests_on_retry(monke
     with pytest.raises(ValueError, match="healthy audit"):
         audit.run_audit(previous, DAY + timedelta(days=1), DAY)
     assert calls == [DAY, DAY + timedelta(days=1)]
+    assert checks == [previous, previous]
     assert (work / "latest.json").read_text() == old
     assert _production_files(previous) == original
+
+
+@pytest.mark.parametrize("result", [
+    {"reachable": False, "tiny_json_ok": True},
+    {"reachable": True, "tiny_json_ok": False},
+])
+def test_private_batch_requires_strict_deepseek_check_before_reserving_day(monkeypatch, previous, result):
+    work = previous / "logs/quota-audit"
+    checks = []
+    monkeypatch.setattr(audit, "import_module", checks.append)
+    monkeypatch.setattr(audit, "_load_llm_config", lambda path: checks.append(path))
+    monkeypatch.setattr(audit, "_client_config", lambda config: SimpleNamespace(provider="deepseek"))
+    monkeypatch.setattr(audit, "run_healthcheck", lambda config: result)
+    monkeypatch.setattr(audit, "run_scan", lambda **kw: pytest.fail("no collection before strict preflight"))
+    with pytest.raises(RuntimeError, match="DeepSeek health check failed"):
+        audit.run_audit(previous, DAY, DAY)
+    assert checks == ["sentence_transformers", "dotenv", previous / "config/ai.yaml"]
+    assert not (work / "reports" / f"{DAY}.started").exists()
+    assert not (work / "latest.json").exists()
+    assert not (work / "data").exists()

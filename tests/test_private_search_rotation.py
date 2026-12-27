@@ -102,6 +102,7 @@ def test_quota_collection_advances_both_search_families_and_empty_sources(files,
     production_hosts = [s.name for s, _ in recovery_queries(sources, json.loads(original), today=DAY)]
     assert production_hosts == ["0", "1", "2", "3"]
     pages = [Page(s.url, "", "", "", s, DAY) for s in sources]
+    monkeypatch.setattr(quota_audit, "_preflight", lambda root: None)
     monkeypatch.setattr(quota_audit, "_api_key", lambda _: "stub")
     monkeypatch.setattr(cli, "_load_sources", lambda _: sources)
     monkeypatch.setattr(cli, "collect_sources", lambda *a, **k: (pages, []))

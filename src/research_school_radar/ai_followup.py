@@ -5,7 +5,8 @@ from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from contextvars import copy_context
 from dataclasses import dataclass, field
-from typing import Callable, Sequence
+from itertools import zip_longest
+from typing import Callable, Iterator, Sequence
 from urllib.parse import urljoin, urlsplit, urlunsplit
 
 from bs4 import BeautifulSoup
@@ -97,6 +98,7 @@ class FollowUpConfig:
     max_total_chars_per_followup_request: int = 12000
     official_domains_only: bool = True
     external_search_enabled: bool = True
+    max_total_search_queries: int = 8
 
 
 @dataclass(slots=True)
@@ -106,6 +108,12 @@ class FollowUpCollection:
     search_queries: list[str] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
     fetched_page_count: int = 0
+    page_attempts: int = 0
+    missing_parent_pages: int = 0
+    search_queries_considered: int = 0
+    search_skipped_capacity: int = 0
+    search_skipped_budget: int = 0
+    search_skipped_ambiguous: int = 0
 
     @property
     def pages(self) -> list[Page]:
@@ -176,6 +184,69 @@ def follow_up_links(
     return [url for url, _score in sorted(scored.items(), key=lambda item: (-item[1], item[0]))[:limit]]
 
 
+def _search_plan(
+    selected: Sequence[dict], result: FollowUpCollection, config: FollowUpConfig,
+) -> dict[str, str]:
+    """Allocate one query per parent before spending any second slots."""
+    owners: dict[str, set[str]] = defaultdict(set)
+    for item in selected:
+        parent = item["page_url"]
+        fields = _fields_not_covered(result.missing_fields_by_parent[parent], result.pages_by_parent[parent])
+        for query in _search_queries(item, fields, config.max_queries_per_opportunity):
+            owners[query].add(parent)
+    result.search_queries_considered = len(owners)
+    per_parent: dict[str, list[str]] = defaultdict(list)
+    for query, parents in owners.items():
+        # The same title and host can refer to different editions. Search
+        # returns only the query, so no record can safely claim that result.
+        if len(parents) != 1:
+            result.search_skipped_ambiguous += 1
+            continue
+        parent = next(iter(parents))
+        free = config.max_pages_per_opportunity - len(result.pages_by_parent[parent])
+        if len(per_parent[parent]) >= free or config.max_results_per_query <= 0:
+            result.search_skipped_capacity += 1
+            continue
+        per_parent[parent].append(query)
+    remaining = config.max_total_followup_pages - result.page_attempts
+    plan = {}
+    for group in zip_longest(*per_parent.values()):
+        for parent, query in zip(per_parent, group):
+            if not query:
+                continue
+            if len(plan) >= remaining:
+                result.search_skipped_capacity += 1
+            elif len(plan) >= config.max_total_search_queries:
+                result.search_skipped_budget += 1
+            else:
+                plan[query] = parent
+    return plan
+
+
+def _search_targets(
+    hits: Sequence[SearchResult], plan: dict[str, str], config: FollowUpConfig, blocked: set[str],
+) -> Iterator[tuple[str, str]]:
+    """Keep a result only when it has one parent. Interleave by query, then rank."""
+    by_query: dict[str, list[str]] = {query: [] for query in plan}
+    owners: dict[str, set[str]] = defaultdict(set)
+    for hit in hits:
+        parent = plan.get(hit.query)
+        url = _normalize_url(hit.url)
+        if (not parent or not url or not _fetchable_url(url) or discovery_url_key(url) in blocked
+                or config.official_domains_only and not _same_official_domain(parent, url)):
+            continue
+        owners[discovery_url_key(url)].add(parent)
+        by_query[hit.query].append(url)
+    for group in zip_longest(*by_query.values()):
+        for query, url in zip(plan, group):
+            if not url:
+                continue
+            key = discovery_url_key(url)
+            if key not in blocked and len(owners[key]) == 1:
+                blocked.add(key)
+                yield plan[query], url
+
+
 def collect_follow_up_pages(
     items: Sequence[dict],
     pages: Sequence[Page],
@@ -190,8 +261,20 @@ def collect_follow_up_pages(
         return FollowUpCollection()
 
     page_by_url = {_normalize_url(page.url): page for page in pages}
-    selected = [item for item in items if needs_follow_up(item)][: max(0, config.max_opportunities)]
+    selected = []
+    missing_parents = 0
+    for item in items:
+        if len(selected) >= config.max_opportunities:
+            break
+        if not needs_follow_up(item):
+            continue
+        parent = _normalize_url(str(item.get("page_url", "")))
+        if not parent or parent not in page_by_url or page_by_url[parent].stale_if_error:
+            missing_parents += 1
+            continue
+        selected.append(item)
     result = FollowUpCollection(
+        missing_parent_pages=missing_parents,
         pages_by_parent={str(item.get("page_url", "")): [] for item in selected},
         missing_fields_by_parent={
             str(item.get("page_url", "")): missing_critical_fields(item) for item in selected
@@ -200,18 +283,49 @@ def collect_follow_up_pages(
     if not selected:
         return result
 
-    frontier: dict[str, list[Page]] = {}
-    for item in selected:
-        parent = str(item.get("page_url", ""))
-        base_page = page_by_url.get(_normalize_url(parent))
-        if base_page is not None:
-            frontier[parent] = [base_page]
+    parents = {url: page_by_url[_normalize_url(url)] for url in result.pages_by_parent}
+    frontier = {url: [page] for url, page in parents.items()}
 
     fetched_by_url: dict[str, Page] = {}
-    seen_by_parent = {parent: {_normalize_url(parent)} for parent in result.pages_by_parent}
+    seen_by_parent = {parent: {_normalize_url(parent)} for parent in parents}
+    tasks: dict[str, set[str]] = defaultdict(set)
+    sources: dict[str, Source] = {}
+    capacity = dict.fromkeys(parents, config.max_pages_per_opportunity)
+
+    def reserve(parent: str, page: Page, url: str, *, note: str = "AI follow-up link") -> None:
+        # Reserve before fetching. A concurrent batch cannot exceed either cap.
+        if url in seen_by_parent[parent] or capacity[parent] <= 0:
+            return
+        if url not in tasks and result.page_attempts + len(tasks) >= config.max_total_followup_pages:
+            return
+        seen_by_parent[parent].add(url)
+        tasks[url].add(parent)
+        sources.setdefault(url, _linked_source(page, url, note=note))
+        capacity[parent] -= 1
+
+    def fetch_pending(*, search: bool = False) -> dict[str, list[Page]]:
+        # Failed requests consume the global request budget but leave room
+        # for another page on the same record.
+        result.page_attempts += len(tasks)
+        fetched, warnings = _fetch_tasks(tasks, sources, fetcher=fetcher, max_workers=max_workers)
+        result.warnings.extend(warnings)
+        fetched_by_url.update(fetched)
+        next_frontier: dict[str, list[Page]] = defaultdict(list)
+        for url in tasks:
+            page = fetched.get(url)
+            # A search engine redirect to another call cannot establish ownership.
+            if not page or search and discovery_url_key(page.url) != discovery_url_key(url):
+                continue
+            for parent in sorted(tasks[url]):
+                result.pages_by_parent[parent].append(page)
+                next_frontier[parent].append(page)
+        tasks.clear()
+        sources.clear()
+        for parent, pages in result.pages_by_parent.items():
+            capacity[parent] = config.max_pages_per_opportunity - len(pages)
+        return dict(next_frontier)
+
     for _round in range(max(0, config.max_rounds)):
-        tasks: dict[str, set[str]] = defaultdict(set)
-        sources: dict[str, Source] = {}
         # A model may already have identified the official application portal
         # while deadline/fee/status remain missing. Fetch that exact URL even
         # when its anchor label is the unhelpful "Find out more".
@@ -224,10 +338,8 @@ def collect_follow_up_pages(
                     if isinstance(extraction, dict)
                     else ""
                 )
-                base_page = page_by_url.get(_normalize_url(parent))
                 if (
-                    base_page is not None
-                    and application_url
+                    application_url
                     and application_url != _normalize_url(parent)
                     and _fetchable_url(application_url)
                     and discovery_url_key(application_url) not in unavailable
@@ -236,56 +348,30 @@ def collect_follow_up_pages(
                         or _same_official_domain(parent, application_url)
                     )
                 ):
-                    seen_by_parent[parent].add(application_url)
-                    tasks[application_url].add(parent)
-                    sources.setdefault(application_url, _linked_source(base_page, application_url))
+                    reserve(parent, parents[parent], application_url)
         for parent, frontier_pages in frontier.items():
-            capacity = config.max_pages_per_opportunity - len(result.pages_by_parent[parent])
-            if capacity <= 0:
+            if capacity[parent] <= 0:
                 continue
             for source_page in frontier_pages:
                 links = follow_up_links(
                     source_page,
                     result.missing_fields_by_parent[parent],
-                    limit=capacity,
+                    limit=config.max_pages_per_opportunity,
                     official_domains_only=config.official_domains_only,
                     unavailable=unavailable,
                 )
                 for url in links:
-                    normalized = _normalize_url(url)
-                    if normalized in seen_by_parent[parent]:
-                        continue
-                    seen_by_parent[parent].add(normalized)
-                    tasks[normalized].add(parent)
-                    sources.setdefault(normalized, _linked_source(source_page, normalized))
-                    if len(tasks) >= config.max_total_followup_pages - len(fetched_by_url):
+                    reserve(parent, source_page, url)
+                    if capacity[parent] <= 0:
                         break
         if not tasks:
             break
-        fetched, warnings = _fetch_tasks(tasks, sources, fetcher=fetcher, max_workers=max_workers)
-        result.warnings.extend(warnings)
-        next_frontier: dict[str, list[Page]] = defaultdict(list)
-        for url, page in fetched.items():
-            fetched_by_url[url] = page
-            for parent in tasks[url]:
-                if len(result.pages_by_parent[parent]) >= config.max_pages_per_opportunity:
-                    continue
-                result.pages_by_parent[parent].append(page)
-                next_frontier[parent].append(page)
-        frontier = dict(next_frontier)
-        if len(fetched_by_url) >= config.max_total_followup_pages:
+        frontier = fetch_pending()
+        if result.page_attempts >= config.max_total_followup_pages:
             break
 
-    remaining_budget = config.max_total_followup_pages - len(fetched_by_url)
-    if config.external_search_enabled and remaining_budget > 0:
-        query_to_parent: dict[str, str] = {}
-        for item in selected:
-            parent = str(item.get("page_url", ""))
-            remaining_fields = _fields_not_covered(
-                result.missing_fields_by_parent[parent], result.pages_by_parent[parent]
-            )
-            for query in _search_queries(item, remaining_fields, config.max_queries_per_opportunity):
-                query_to_parent[query] = parent
+    if config.external_search_enabled:
+        query_to_parent = _search_plan(selected, result, config)
         if query_to_parent:
             queries = list(query_to_parent)
             result.search_queries.extend(queries)
@@ -295,35 +381,14 @@ def collect_follow_up_pages(
                 search_results = []
                 search_warnings = [f"follow_up_search_failed:{exc}"]
             result.warnings.extend(search_warnings)
-            search_tasks: dict[str, set[str]] = defaultdict(set)
-            search_sources: dict[str, Source] = {}
-            for search_result in search_results:
-                parent = query_to_parent.get(search_result.query)
-                if not parent or len(result.pages_by_parent[parent]) >= config.max_pages_per_opportunity:
-                    continue
-                url = _normalize_url(search_result.url)
-                if (not url or not _fetchable_url(url) or url in seen_by_parent[parent]
-                        or discovery_url_key(url) in unavailable):
-                    continue
-                if config.official_domains_only and not _same_official_domain(parent, url):
-                    continue
-                seen_by_parent[parent].add(url)
-                search_tasks[url].add(parent)
-                base_page = page_by_url.get(_normalize_url(parent))
-                if base_page is not None:
-                    search_sources.setdefault(url, _linked_source(base_page, url, note="Controlled search result"))
-                if len(search_tasks) >= remaining_budget:
-                    break
-            if search_tasks:
-                fetched, warnings = _fetch_tasks(
-                    search_tasks, search_sources, fetcher=fetcher, max_workers=max_workers
-                )
-                result.warnings.extend(warnings)
-                for url, page in fetched.items():
-                    fetched_by_url[url] = page
-                    for parent in search_tasks[url]:
-                        if len(result.pages_by_parent[parent]) < config.max_pages_per_opportunity:
-                            result.pages_by_parent[parent].append(page)
+            blocked = {discovery_url_key(url) for seen in seen_by_parent.values() for url in seen}
+            blocked.update(discovery_url_key(_normalize_url(str(item.get("page_url", "")))) for item in items)
+            blocked.update(unavailable)
+            blocked.update(discovery_url_key(page.url) for page in fetched_by_url.values())
+            for parent, url in _search_targets(search_results, query_to_parent, config, blocked):
+                reserve(parent, parents[parent], url, note="Controlled search result")
+            if tasks:
+                fetch_pending(search=True)
 
     result.pages_by_parent = {
         parent: _unique_pages(parent_pages) for parent, parent_pages in result.pages_by_parent.items() if parent_pages

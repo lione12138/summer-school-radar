@@ -69,6 +69,8 @@ follow_up:
   max_rounds: 2
   max_opportunities: 20
   max_queries_per_opportunity: 2
+  # Across all opportunities after direct same-domain links. Zero disables paid refinement.
+  max_total_search_queries: 8
   max_results_per_query: 3
   max_pages_per_opportunity: 4
   max_total_followup_pages: 60

@@ -9,6 +9,8 @@ from urllib.parse import urlsplit
 
 import requests
 
+from .search_usage import search_session, search_usage
+
 
 BRAVE_ENDPOINT = "https://api.search.brave.com/res/v1/web/search"
 SERPER_ENDPOINT = "https://google.serper.dev/search"
@@ -46,6 +48,7 @@ def primary_routes(plan: dict[str, str], regions: list[str], round_number: int) 
     return routes
 
 
+@search_session()
 def run_primary_queries(routes: dict[str, str]) -> tuple[list[SearchResult], list[str]]:
     """A query has one owner. A request failure cannot trigger billable fan-out."""
     if not routes:
@@ -85,38 +88,14 @@ def run_discovery_queries(queries: list[str], max_results_per_query: int = 5) ->
         if _api_key("BRAVE_SEARCH_API_KEY"):
             results, errors = run_refinement_queries(queries, max_results_per_query)
             return results, ["Discovery used Brave fallback: SERPER_API_KEY is not set.", *errors]
+        usage = search_usage()
+        for query in queries:
+            usage.record("unavailable", query, "skipped")
         return [], [
             "Broad discovery skipped: SERPER_API_KEY is not set."
         ]
 
-    results: list[SearchResult] = []
-    errors: list[str] = []
-    headers = {"X-API-KEY": api_key, "Content-Type": "application/json"}
-    for query in queries:
-        try:
-            response = requests.post(
-                SERPER_ENDPOINT,
-                headers=headers,
-                json={"q": query, "num": max_results_per_query},
-                timeout=20,
-            )
-            response.raise_for_status()
-            payload = response.json()
-        except requests.RequestException as exc:
-            errors.append(f"Broad discovery query failed for {query!r}: {exc}")
-            continue
-        for position, item in enumerate(payload.get("organic", [])[:max_results_per_query], 1):
-            results.append(
-                SearchResult(
-                    title=item.get("title", ""),
-                    url=item.get("link", ""),
-                    snippet=item.get("snippet", ""),
-                    query=query,
-                    provider="serper",
-                    position=position,
-                )
-            )
-    return results, errors
+    return _run_batch("serper", api_key, queries, max_results_per_query)
 
 
 def run_refinement_queries(
@@ -125,44 +104,73 @@ def run_refinement_queries(
     """Run precise same-domain follow-up searches through Brave Search."""
     api_key = _api_key("BRAVE_SEARCH_API_KEY")
     if not api_key:
-        return [], [
-            "Controlled refinement skipped: BRAVE_SEARCH_API_KEY is not set."
-        ]
+        usage = search_usage()
+        for query in queries:
+            usage.record("brave", query, "skipped")
+        return [], ["Controlled refinement skipped: BRAVE_SEARCH_API_KEY is not set."]
+    return _run_batch("brave", api_key, queries, max_results_per_query)
 
+
+def _search_page(provider: str, key: str, query: str, depth: int) -> list[SearchResult]:
+    if provider == "brave":
+        response = requests.get(
+            BRAVE_ENDPOINT, headers={"X-Subscription-Token": key, "Accept": "application/json"},
+            params={"q": query, "count": depth, "extra_snippets": "true", "safesearch": "strict"},
+            timeout=20, allow_redirects=False,
+        )
+        url_key, snippet_key = "url", "description"
+    else:
+        response = requests.post(
+            SERPER_ENDPOINT, headers={"X-API-KEY": key, "Content-Type": "application/json"},
+            json={"q": query, "num": depth}, timeout=20, allow_redirects=False,
+        )
+        url_key, snippet_key = "link", "snippet"
+    response.raise_for_status()
+    payload = response.json()
+    if not isinstance(payload, dict) or "error" in payload or response.is_redirect:
+        raise ValueError("Invalid search response")
+    if provider == "brave":
+        web = payload.get("web", {})
+        rows = web.get("results", []) if isinstance(web, dict) else None
+    else:
+        rows = payload.get("organic")
+    if not isinstance(rows, list):
+        raise ValueError("Invalid search results")
+    hits = []
+    for position, row in enumerate(rows[:depth], 1):
+        if not isinstance(row, dict) or not all(
+            isinstance(row.get(field, ""), str) for field in ("title", url_key, snippet_key)
+        ):
+            raise ValueError("Malformed search result")
+        hits.append(SearchResult(row.get("title", ""), row.get(url_key, ""), row.get(snippet_key, ""),
+                                 query, provider, position))
+    return hits
+
+
+def _run_batch(provider: str, key: str, queries: list[str], depth: int) -> tuple[list[SearchResult], list[str]]:
+    usage = search_usage()
     results: list[SearchResult] = []
     errors: list[str] = []
-    headers = {"X-Subscription-Token": api_key, "Accept": "application/json"}
+    label = "Refinement" if provider == "brave" else "Broad discovery"
     for index, query in enumerate(queries):
-        if index:
+        if provider in usage.stopped:
+            for skipped in queries[index:]:
+                usage.record(provider, skipped, "skipped")
+            errors.append(f"{provider} suspended for this scan after HTTP {usage.stopped[provider]}. "
+                          f"Skipped {len(queries) - index} queries.")
+            break
+        if index and provider == "brave":
             time.sleep(BRAVE_REQUEST_INTERVAL_SECONDS)
         try:
-            response = requests.get(
-                BRAVE_ENDPOINT,
-                headers=headers,
-                params={
-                    "q": query,
-                    "count": max_results_per_query,
-                    "extra_snippets": "true",
-                    "safesearch": "strict",
-                },
-                timeout=20,
-            )
-            response.raise_for_status()
-            payload = response.json()
-        except requests.RequestException as exc:
-            errors.append(f"Refinement query failed for {query!r}: {exc}")
-            continue
-        for position, item in enumerate(payload.get("web", {}).get("results", [])[:max_results_per_query], 1):
-            results.append(
-                SearchResult(
-                    title=item.get("title", ""),
-                    url=item.get("url", ""),
-                    snippet=item.get("description", ""),
-                    query=query,
-                    provider="brave",
-                    position=position,
-                )
-            )
+            results.extend(_search_page(provider, key, query, depth))
+        except (requests.RequestException, ValueError) as exc:
+            status = getattr(getattr(exc, "response", None), "status_code", None)
+            usage.record(provider, query, "failed", status)
+            # Provider messages and exception strings may include account data.
+            reason = f"HTTP {status}" if status else type(exc).__name__
+            errors.append(f"{label} query failed for {query!r}: {reason}")
+        else:
+            usage.record(provider, query, "ok")
     return results, errors
 
 

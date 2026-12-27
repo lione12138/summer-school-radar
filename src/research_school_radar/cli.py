@@ -53,6 +53,7 @@ from .rank import rank_candidates
 from .report import update_readme, write_report
 from .review import apply_overrides, load_overrides, write_review_queue, with_current_normalization_review
 from .search import primary_routes, run_discovery_queries, run_primary_queries
+from .search_usage import search_session, search_usage
 from .scan_health import (
     SourceCoverage,
     build_source_health,
@@ -137,6 +138,7 @@ def main() -> None:
 
 
 @evaluation_date()
+@search_session()
 def run_scan(
     config_dir: Path,
     data_dir: Path,
@@ -336,7 +338,8 @@ def run_scan(
                 "query_round": discovery_stats["query_round"],
                 "query_families": query_families,
                 "resolution_queries": resolution_queries, "search_errors": search_errors,
-                **capture_results(search_results, filtered_discovery.accepted, query_providers,
+                "query_execution": search_usage().execution.copy(),
+                **capture_results(search_results, filtered_discovery.accepted, {**query_providers, **search_usage().providers},
                                   query_families, search_date.year),
                 "accepted_urls": [r.url for r in filtered_discovery.accepted],
                 "rejected_counts": filtered_discovery.rejected,
@@ -352,7 +355,9 @@ def run_scan(
             known_urls = {discovery_url_key(url) for page in semantic_pages for url in (page.url, page.source.url)}
             attempted = known_urls | unavailable
             unseen = [r for r in filtered_discovery.accepted if discovery_url_key(r.url) not in attempted]
-            discovery_provider = "+".join(sorted({r.provider for r in search_results if r.provider})) or "none"
+            engines = {r.provider for r in search_results if r.provider}
+            engines.update(owner for owner in search_usage().providers.values() if owner != "unavailable")
+            discovery_provider = "+".join(sorted(engines)) or "none"
             backfill = backfill_urls(unseen, history)
             matched_rechecks: set[str] = set()
             search_results, rechecks = discovery_queue(
@@ -471,6 +476,7 @@ def run_scan(
             ai_config_path, extraction_pages, ranked, site_dir, reports_dir, cache=cache
         )
     if enable_llm_extraction:
+        search_usage().phase = "refinement"
         if not semantic_ok:
             print("Warning: LLM extraction skipped because semantic ranking did not run successfully.")
             _write_empty_llm_outputs(
@@ -590,6 +596,8 @@ def run_scan(
         discovery_stats=discovery_stats if include_discovery else None,
         source_health=source_health,
     )
+    if usage := search_usage().summary():
+        manifest["ai"]["search_usage"] = usage
     quality = build_scan_quality(
         ranked, approved_display,
         sources, semantic_pages, extracted=before_overrides, retained=candidates,

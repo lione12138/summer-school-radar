@@ -390,6 +390,7 @@ follow_up:
   max_rounds: 2
   max_opportunities: 20
   max_queries_per_opportunity: 2
+  max_total_search_queries: 8
   max_results_per_query: 3
   max_pages_per_opportunity: 4
   max_total_followup_pages: 60
@@ -405,6 +406,21 @@ only selected evidence snippets to the model. Search failure, missing Brave
 credentials, semantic failure, or follow-up extraction failure cannot abort the
 rule-based scan or remove the initial AI extraction. Broad discovery is enabled
 separately and can split regional searches between Serper and Brave.
+
+Follow official links first. A failed page request consumes one of the 60
+attempts. Before searching, remove parents with no fresh source page and
+respect the remaining page capacity of each project and the entire run.
+Assign one search per eligible project before assigning second searches.
+The default limit of eight applies only to same-domain follow-up. A query
+or a search destination shared by multiple records cannot establish ownership.
+
+During collection, HTTP 401, 402, 403 or 429 stops further requests to the
+affected engine for the current scan, including later resolution and
+follow-up batches. Preserve successful responses and the other engine's own
+assignments. Transient errors count as failed requests. The next scan starts
+with fresh state. The manifest records aggregate attempts, failures and
+skips in `ai.search_usage`. Private captures separate failed and unsent
+queries from successful empty results. Health checks are counted separately.
 
 The extraction prompt now labels page type and registration status, separates
 the primary application/registration deadline from other deadlines, rejects
@@ -1780,6 +1796,14 @@ covers that scheduled day and its catch-up runs. An interrupted attempt cannot
 start another paid batch that day. The next preflight still checks Brave.
 Manual Full mode and all other preflight failures remain strict. GitHub's
 daily deadline refresh continues from the last approved production snapshots.
+
+Auto checks the synchronized production manifest, including any recovered
+pending push. When a healthy full run already covers the latest scheduled
+day, a repeat invocation only refreshes status. Explicit Full still forces
+both preflights. Check Brave first. On a confirmed billing limit, consult
+the private completion and attempt markers before starting semantic models
+or contacting DeepSeek. A new private batch still requires its own strict
+DeepSeek preflight. It cannot satisfy a production catch-up.
 
 Discovery reports record an `extraction_skip` category on unextracted pages,
 keyed by final URL across redirects. Paired event timestamps must share their

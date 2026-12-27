@@ -1680,3 +1680,21 @@ ordinary publication checks. Pisa qualified for competitive support, EERA
 for provided accommodation and meals. These targeted checks do not measure
 organic search recall. Give the earlier closing call first place among
 temporary rechecks, keeping the same page limit and full scan requirements.
+
+### 2026-12-28 · Bound paid follow-up and isolate provider failures
+
+The last retained 27 December report listed eleven same-domain searches
+and six HTTP 402 warnings. Stopping at the first denial would have avoided
+five more attempts in that sequence. Across twelve dated December reports
+there were 173 planned searches. An eight-query limit would bound the
+same plans at 96 before page capacity and ambiguous ownership checks.
+Daily files can be overwritten by reruns. These figures describe saved
+plans, not invoices or measured changes in recall.
+
+Keep the two-engine discovery rotation. An engine outage should never
+assign its unused work to a second paid API. The same run remembers the
+failure across primary search, resolution and refinement. A fresh run has
+no inherited suspension. Record actual attempts separately from the
+planned searches and direct page fetches. The scheduler tests include
+duplicate Auto triggers, private-only runs, delayed pushes, and restored
+health checks. Private results cannot advance the production scan date.

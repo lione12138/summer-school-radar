@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from datetime import date
+from pathlib import Path
 
 from research_school_radar.ai_followup import (
     FollowUpCollection,
@@ -11,6 +12,7 @@ from research_school_radar.ai_followup import (
     merge_follow_up_items,
     needs_follow_up,
 )
+from research_school_radar.ai_pipeline import _load_follow_up_config
 from research_school_radar.models import Page, Source
 from research_school_radar.search import SearchResult
 from research_school_radar.semantic import SemanticChunk
@@ -223,3 +225,155 @@ def test_failed_initial_llm_item_does_not_trigger_more_requests() -> None:
     failed["validation_warnings"] = ["llm_unavailable:timeout"]
 
     assert needs_follow_up(failed) is False
+
+
+def _school(number: int) -> dict:
+    item = _item(f"https://school.example.org/school-{number}/")
+    item["llm_extraction"]["title"]["value"] = f"Summer School {number}"
+    return item
+
+
+def test_global_search_budget_gives_each_parent_one_turn_before_second_queries():
+    items = [_school(n) for n in range(6)]
+    sent = []
+
+    def search(queries, depth):
+        sent.extend(queries)
+        return [], []
+
+    result = collect_follow_up_pages(
+        items, [_page(i["page_url"], "") for i in items], FollowUpConfig(max_rounds=0), searcher=search,
+    )
+    assert result.search_queries == sent
+    assert [query.split('"')[1] for query in sent] == [f"Summer School {n}" for n in (0, 1, 2, 3, 4, 5, 0, 1)]
+    assert result.search_queries_considered == 12
+    assert result.search_skipped_budget == 4 and not result.search_skipped_capacity
+
+
+def test_missing_parent_and_full_direct_links_do_not_consume_search():
+    missing, full, free = [_school(n) for n in range(3)]
+    full["llm_extraction"]["application_url"]["value"] = full["page_url"] + "portal"
+    pages = [_page(full["page_url"], '<a href="fees">Fees</a>'), _page(free["page_url"], "")]
+    fetched, sent = [], []
+
+    def search(queries, depth):
+        sent.extend(queries)
+        return [SearchResult("", free["page_url"] + str(i), "", queries[0]) for i in range(depth)], []
+
+    def fetch(source):
+        fetched.append(source.url)
+        return _page(source.url, "", "Extra information")
+
+    result = collect_follow_up_pages(
+        [missing, full, free], pages, FollowUpConfig(max_pages_per_opportunity=1, max_opportunities=2),
+        max_workers=1, fetcher=fetch, searcher=search,
+    )
+    assert result.missing_parent_pages == 1
+    assert fetched == [full["page_url"] + "portal", free["page_url"] + "0"]
+    assert len(sent) == 1 and '"Summer School 2"' in sent[0]
+    assert result.search_queries_considered == 4 and result.search_skipped_capacity == 3
+    assert result.page_attempts == result.fetched_page_count == 2
+
+
+def test_failed_direct_requests_count_toward_shared_budget_across_parents():
+    items = [_school(n) for n in range(4)]
+    pages = [_page(i["page_url"], '<a href="fees">Fees</a>') for i in items]
+    for item in items:
+        item["llm_extraction"]["application_url"]["value"] = item["page_url"] + "apply"
+    attempts, searches = [], []
+
+    def fetch(source):
+        attempts.append(source.url)
+        raise TimeoutError
+
+    def search(queries, depth):
+        searches.extend(queries)
+        return [], []
+
+    result = collect_follow_up_pages(
+        items, pages, FollowUpConfig(max_total_followup_pages=2),
+        max_workers=1, fetcher=fetch, searcher=search,
+    )
+    assert len(attempts) == result.page_attempts == 2 and not result.fetched_page_count
+    assert not searches and result.search_queries_considered == result.search_skipped_capacity == 8
+
+
+def test_shared_page_budget_limits_queries_and_interleaves_search_results():
+    items = [_school(n) for n in range(3)]
+    pages = [_page(i["page_url"], "") for i in items]
+    sent = []
+
+    def search(queries, depth):
+        sent.extend(queries)
+        return [SearchResult("", items[i]["page_url"] + str(rank), "", query)
+                for i, query in enumerate(queries) for rank in range(depth)], []
+
+    result = collect_follow_up_pages(
+        items, pages, FollowUpConfig(max_total_followup_pages=2), searcher=search,
+        fetcher=lambda source: _page(source.url, ""),
+    )
+    assert len(sent) == result.page_attempts == 2
+    assert result.search_skipped_capacity == 4
+    assert [page.url for page in result.pages] == [i["page_url"] + "0" for i in items[:2]]
+
+
+def test_same_query_for_different_editions_has_no_single_parent():
+    items = [_item("https://school.example.org/2026/"), _item()]
+    result = collect_follow_up_pages(
+        items, [_page(i["page_url"], "") for i in items], FollowUpConfig(), searcher=lambda *_: ([], []),
+    )
+    assert not result.search_queries and result.search_queries_considered == result.search_skipped_ambiguous == 2
+
+
+def test_shared_search_results_and_redirects_do_not_cross_records():
+    first, second = [_school(n) for n in range(2)]
+    shared = "https://school.example.org/apply"
+    attempts = []
+
+    def search(queries, depth):
+        return [
+            SearchResult("", shared, "", queries[0]),
+            SearchResult("", shared + "/?utm_source=board", "", queries[1]),
+            SearchResult("", second["page_url"], "", queries[0]),
+            SearchResult("", first["page_url"] + "redirect", "", queries[0]),
+            SearchResult("", second["page_url"] + "fees", "", queries[1]),
+        ], []
+
+    def fetch(source):
+        attempts.append(source.url)
+        return _page(second["page_url"] if source.url.endswith("redirect") else source.url, "")
+
+    result = collect_follow_up_pages(
+        [first, second], [_page(i["page_url"], "") for i in (first, second)],
+        FollowUpConfig(max_queries_per_opportunity=1), searcher=search, fetcher=fetch, max_workers=1,
+    )
+    assert len(attempts) == 2
+    assert first["page_url"] not in result.pages_by_parent
+    assert [p.url for p in result.pages] == [second["page_url"] + "fees"]
+
+
+def test_zero_search_budget_keeps_direct_follow_up(tmp_path: Path):
+    config_file = tmp_path / "ai.yaml"
+    assert _load_follow_up_config(config_file).max_total_search_queries == 8
+    config_file.write_text("follow_up:\n  max_total_search_queries: 0\n", encoding="utf-8")
+    item = _school(1)
+    result = collect_follow_up_pages(
+        [item], [_page(item["page_url"], '<a href="fees">Fees</a>')], _load_follow_up_config(config_file),
+        fetcher=lambda source: _page(source.url, "", "More details"), searcher=lambda *_: ([], []),
+    )
+    assert result.fetched_page_count == 1 and not result.search_queries
+    assert result.search_skipped_budget == result.search_queries_considered == 2
+
+
+def test_an_unavailable_parent_cannot_receive_search_evidence():
+    first, other = [_school(n) for n in range(2)]
+    stale = _page(first["page_url"], "")
+    stale.stale_if_error = True
+    result = collect_follow_up_pages(
+        [first, other], [stale, _page(other["page_url"], "")], FollowUpConfig(max_opportunities=1),
+        fetcher=lambda source: _page(source.url, "", "Unrelated school"),
+        searcher=lambda queries, _: ([SearchResult("", first["page_url"], "", queries[0])], []),
+    )
+    assert result.missing_parent_pages == 1
+    assert result.search_queries and all('"Summer School 1"' in q for q in result.search_queries)
+    assert not result.page_attempts and not result.pages_by_parent

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import os
 from pathlib import Path
 import shutil
@@ -24,6 +25,11 @@ def test_scheduled_scan_retries_git_and_recovers_pending_publish() -> None:
     assert "Test-AutomationGeneratedPath" in source
     assert "BRAVE_SEARCH_API_KEY" in source
     assert "search_healthcheck --provider brave --strict" in source
+    assert (source.index("search_healthcheck --provider brave --strict")
+            < source.index("research_school_radar.quota_audit --scan-date")
+            < source.index("import sentence_transformers")
+            < source.index("ai_healthcheck --provider deepseek --strict")
+            < source.index("research_school_radar.cli scan"))
     assert "function Test-MissedScheduledFullScan" in source
     assert "A scheduled source scan was missed" in source
 
@@ -43,6 +49,33 @@ def test_scheduled_task_is_allowed_to_run_on_battery() -> None:
     assert "-RestartCount 3" in source
     assert "-RestartInterval (New-TimeSpan -Minutes 15)" in source
     assert "-WindowStyle Hidden" in source
+
+
+@pytest.mark.skipif(os.name != "nt", reason="The production automation is a Windows PowerShell script")
+def test_only_healthy_production_manifests_cover_the_scheduled_date(tmp_path):
+    # Isolate the date predicate from the script's Git and network commands.
+    source = SCRIPT.read_text(encoding="utf-8")
+    function = source[source.index("function Test-MissedScheduledFullScan"):source.index("# Native tools")]
+    script = tmp_path / "check.ps1"
+    script.write_text(function + """
+$days = @([DayOfWeek]::Monday, [DayOfWeek]::Wednesday, [DayOfWeek]::Friday)
+foreach ($now in @("2026-12-28", "2026-12-29", "2026-12-30")) {
+    foreach ($name in 0..9) {
+        Test-MissedScheduledFullScan -ManifestPath "$name.json" -ScheduledDays $days -Now ([datetime]$now)
+    }
+}
+""", encoding="utf-8-sig")
+    monday = {"mode": "full", "healthy": True, "generated": "2026-12-28"}
+    for index, change in enumerate((
+        {}, {"generated": "2026-12-27"}, {"generated": "2027-01-01"}, {"mode": "quota_audit"},
+        {"mode": "status-refresh"}, {"healthy": False}, {"healthy": "true"}, {"published": False},
+    )):
+        (tmp_path / f"{index}.json").write_text(json.dumps({**monday, **change}))
+    (tmp_path / "8.json").write_text("{")
+    # File 9 is missing. Monday's healthy scan also covers Tuesday, then
+    # Wednesday must collect again regardless of Monday's success.
+    result = _run(["powershell.exe", "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(script)], cwd=tmp_path)
+    assert result.stdout.splitlines() == (["False"] + ["True"] * 9) * 2 + ["True"] * 10
 
 
 @pytest.mark.skipif(os.name != "nt", reason="The production automation is a Windows PowerShell script")
@@ -194,14 +227,18 @@ def test_auto_only_uses_isolated_audit_for_confirmed_quota_then_recovers(tmp_pat
     remote = tmp_path / "origin.git"
     for part in ["scripts", "bin", "data"]:
         (repo / part).mkdir(parents=True)
-    shutil.copy2(SCRIPT, repo / "scripts" / SCRIPT.name)
-    (repo / ".gitignore").write_text("logs/\n")
+    script = SCRIPT.read_text(encoding="utf-8").replace(
+        "$scanStarted = Get-Date", '$scanStarted = [datetime]"2026-12-28T10:00:00"',
+    )
+    (repo / "scripts" / SCRIPT.name).write_text(script, encoding="utf-8-sig")
+    (repo / ".gitignore").write_text("logs/\nsite/\n")
     for name in ["latest_candidates", "latest_scan_manifest", "latest_sources"]:
         (repo / f"data/{name}.json").write_text('{"generated":"2020-01-01"}')
     (repo / "bin/python.cmd").write_text(
         "@echo off\r\necho %* >> logs\\calls.txt\r\n"
         'if "%1"=="-c" exit /b 0\r\n'
         'if "%2"=="research_school_radar.search_healthcheck" exit /b %BRAVE_EXIT%\r\n'
+        'if "%2"=="research_school_radar.ai_healthcheck" exit /b %AI_EXIT%\r\n'
         'if "%2"=="research_school_radar.cli" exit /b 7\r\n'
         'if "%2"=="research_school_radar.quota_audit" exit /b %AUDIT_EXIT%\r\n'
         "exit /b 0\r\n", encoding="ascii")
@@ -214,8 +251,8 @@ def test_auto_only_uses_isolated_audit_for_confirmed_quota_then_recovers(tmp_pat
     first = _run(["git", "rev-parse", "HEAD"], cwd=repo).stdout
     calls = repo / "logs/calls.txt"
 
-    def simulate(brave, mode="Auto", audit=0):
-        env = dict(os.environ, BRAVE_EXIT=str(brave), AUDIT_EXIT=str(audit))
+    def simulate(brave, mode="Auto", audit=0, ai=0):
+        env = dict(os.environ, BRAVE_EXIT=str(brave), AUDIT_EXIT=str(audit), AI_EXIT=str(ai))
         env["PATH"] = str(repo / "bin") + os.pathsep + env["PATH"]
         if calls.exists():
             calls.write_text("")
@@ -227,13 +264,32 @@ def test_auto_only_uses_isolated_audit_for_confirmed_quota_then_recovers(tmp_pat
     code, args = simulate(42)
     assert code == 0 and "quota_audit --scan-date" in args and "--due-date" in args
     assert "research_school_radar.cli" not in args
+    assert "ai_healthcheck" not in args and "sentence_transformers" not in args
     for brave, mode in [(1, "Auto"), (42, "Full")]:
         code, args = simulate(brave, mode)
         assert code != 0 and "quota_audit" not in args and "research_school_radar.cli" not in args
+        assert "ai_healthcheck" not in args and "sentence_transformers" not in args
     code, args = simulate(42, audit=1)
     assert code != 0 and "quota_audit" in args and "research_school_radar.cli" not in args
+    code, args = simulate(0, ai=1)
+    assert code != 0 and "cli scan" not in args and "quota_audit" not in args
+    assert args.index("search_healthcheck") < args.index("ai_healthcheck --provider deepseek --strict")
     code, args = simulate(0)
     assert code != 0 and "cli scan" in args and "quota_audit" not in args  # fake scan stops before writes
+    assert args.index("search_healthcheck") < args.index("ai_healthcheck") < args.index("cli scan")
     assert _run(["git", "status", "--porcelain"], cwd=repo).stdout == ""
     assert _run(["git", "rev-parse", "HEAD"], cwd=repo).stdout == first
     assert _run(["git", f"--git-dir={remote}", "rev-parse", "main"], cwd=tmp_path).stdout == first
+
+    # A same-day Monday snapshot on synced main covers Auto but cannot
+    # suppress a manually requested Full scan.
+    (repo / "data/latest_scan_manifest.json").write_text(
+        '{"generated":"2026-12-28","mode":"full","healthy":true}', encoding="utf-8",
+    )
+    _run(["git", "commit", "-am", "Recovered full scan"], cwd=repo)
+    _run(["git", "push"], cwd=repo)
+    code, args = simulate(42)
+    assert code != 0 and "cli refresh-status" in args  # fake CLI stops before writes
+    assert "healthcheck" not in args and "quota_audit" not in args and "cli scan" not in args
+    code, args = simulate(0, mode="Full")
+    assert code != 0 and "cli scan" in args and "cli refresh-status" not in args

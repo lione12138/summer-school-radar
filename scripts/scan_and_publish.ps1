@@ -25,12 +25,22 @@ function Test-MissedScheduledFullScan {
         return $true
     }
     try {
-        $manifest = Get-Content -LiteralPath $ManifestPath -Raw | ConvertFrom-Json
-        $generated = [DateTimeOffset]::Parse([string]$manifest.generated).LocalDateTime.Date
+        $manifest = Get-Content -LiteralPath $ManifestPath -Raw -Encoding UTF8 -ErrorAction Stop |
+            ConvertFrom-Json -ErrorAction Stop
+        if ($manifest.mode -cne "full" -or $manifest.healthy -isnot [bool] -or
+                -not $manifest.healthy -or $manifest.published -eq $false) {
+            return $true
+        }
+        $generated = [datetime]::ParseExact(
+            [string]$manifest.generated, "yyyy-MM-dd", [Globalization.CultureInfo]::InvariantCulture
+        )
     } catch {
         return $true
     }
-    for ($day = $generated.AddDays(1); $day -lt $Now.Date; $day = $day.AddDays(1)) {
+    if ($generated -gt $Now.Date) { return $true }
+    # Include today's scheduled run, but only after the last healthy full
+    # manifest. A queued push recovered on this invocation can already cover it.
+    for ($day = $Now.Date; $day -gt $generated; $day = $day.AddDays(-1)) {
         if ($ScheduledDays -contains $day.DayOfWeek) {
             return $true
         }
@@ -461,13 +471,11 @@ try {
         $runFullScan = $true
     } elseif ($Mode -eq "Status") {
         $runFullScan = $false
-    } elseif ($fullScanDays -contains $scanStarted.DayOfWeek) {
-        $runFullScan = $true
-    } elseif (Test-MissedScheduledFullScan -ManifestPath $manifestSnapshot -ScheduledDays $fullScanDays -Now $scanStarted) {
-        Log "A scheduled source scan was missed; running the full scan now instead of a status-only refresh."
-        $runFullScan = $true
     } elseif (-not $hasCompleteSnapshot) {
         Log "The candidate/source/manifest snapshot is incomplete; falling back to a full scan."
+        $runFullScan = $true
+    } elseif (Test-MissedScheduledFullScan -ManifestPath $manifestSnapshot -ScheduledDays $fullScanDays -Now $scanStarted) {
+        Log "A scheduled source scan was missed or is due today; running the full scan."
         $runFullScan = $true
     }
 
@@ -476,10 +484,8 @@ try {
     }
 
     if ($runFullScan) {
-        Log 'Checking semantic/LLM dependencies (install with: pip install -e ".[semantic,llm]")'
-        Run { python -c "import sentence_transformers, dotenv; print('semantic/LLM dependencies OK')" }
-        Log "Checking DeepSeek before the AI-assisted residential source scan"
-        Run { python -m research_school_radar.ai_healthcheck --provider deepseek --strict }
+        # Recheck Brave on every catch-up so a restored quota can resume production.
+        # The private path checks whether work is due before loading models or testing DeepSeek.
         Log "Checking Brave Search (BRAVE_SEARCH_API_KEY) before refinement"
         $preflight = & python -m research_school_radar.search_healthcheck --provider brave --strict 2>&1
         $braveExit = $LASTEXITCODE
@@ -497,6 +503,10 @@ try {
         if ($braveExit -ne 0) {
             throw "Brave Search preflight failed (exit $braveExit). Keeping the last successful snapshot."
         }
+        Log 'Checking semantic/LLM dependencies (install with: pip install -e ".[semantic,llm]")'
+        Run { python -c "import sentence_transformers, dotenv; print('semantic/LLM dependencies OK')" }
+        Log "Checking DeepSeek before the AI-assisted residential source scan"
+        Run { python -m research_school_radar.ai_healthcheck --provider deepseek --strict }
         Log "Running AI-assisted full source scan from the local residential connection"
         $generatedRunStarted = $true
         Run { python -m research_school_radar.cli scan --include-discovery --enable-semantic --enable-llm-extraction --no-readme-update --scan-date $scanDate }

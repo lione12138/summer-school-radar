@@ -265,6 +265,7 @@ _FOLLOW_UP_DEFAULTS = {
     "max_rounds": 2,
     "max_opportunities": 20,
     "max_queries_per_opportunity": 2,
+    "max_total_search_queries": 8,
     "max_results_per_query": 3,
     "max_pages_per_opportunity": 4,
     "max_total_followup_pages": 60,
@@ -319,6 +320,7 @@ def _write_llm_outputs(
         "max_rounds": follow_up_config.max_rounds,
         "max_opportunities": follow_up_config.max_opportunities,
         "max_queries_per_opportunity": follow_up_config.max_queries_per_opportunity,
+        "max_total_search_queries": follow_up_config.max_total_search_queries,
         "max_results_per_query": follow_up_config.max_results_per_query,
         "max_pages_per_opportunity": follow_up_config.max_pages_per_opportunity,
         "max_total_followup_pages": follow_up_config.max_total_followup_pages,
@@ -326,10 +328,9 @@ def _write_llm_outputs(
         "official_domains_only": follow_up_config.official_domains_only,
         "external_search_enabled": follow_up_config.external_search_enabled,
         "search_provider": "brave",
-        "pages_fetched": 0,
         "opportunities_reprocessed": 0,
-        "search_queries": 0,
     }
+    collection = FollowUpCollection()
     follow_up_warnings: list[str] = []
     if items and pages and follow_up_config.enabled:
         collection, collection_warning = _collect_follow_up_safely(
@@ -345,13 +346,6 @@ def _write_llm_outputs(
         if collection is None:
             collection = FollowUpCollection()
         follow_up_warnings.extend(collection.warnings)
-        follow_up_metadata.update(
-            {
-                "pages_fetched": collection.fetched_page_count,
-                "opportunities_considered": len(collection.missing_fields_by_parent),
-                "search_queries": len(collection.search_queries),
-            }
-        )
         if collection.pages:
             semantic_config = _load_semantic_config(ai_config)
             semantic_config["max_pages_for_ai"] = max(len(collection.pages), 1)
@@ -385,6 +379,17 @@ def _write_llm_outputs(
             except Exception as exc:  # noqa: BLE001 - optional follow-up must never discard the first extraction.
                 follow_up_warnings.append(f"follow_up_ranking_or_extraction_failed:{exc}")
                 print(f"Warning: AI follow-up skipped after initial extraction: {exc}")
+    follow_up_metadata.update(
+        pages_fetched=collection.fetched_page_count,
+        page_attempts=collection.page_attempts,
+        missing_parent_pages=collection.missing_parent_pages,
+        opportunities_considered=len(collection.missing_fields_by_parent),
+        search_queries=len(collection.search_queries),
+        search_queries_considered=collection.search_queries_considered,
+        search_skipped_capacity=collection.search_skipped_capacity,
+        search_skipped_budget=collection.search_skipped_budget,
+        search_skipped_ambiguous=collection.search_skipped_ambiguous,
+    )
     warnings: list[str] = list(cache.warnings if cache is not None else [])
     warnings.extend(follow_up_warnings)
     reported_warnings: set[str] = set()
@@ -523,6 +528,7 @@ def _load_follow_up_config(path: Path) -> FollowUpConfig:
         max_rounds=max(0, int(config["max_rounds"])),
         max_opportunities=max(0, int(config["max_opportunities"])),
         max_queries_per_opportunity=max(0, int(config["max_queries_per_opportunity"])),
+        max_total_search_queries=max(0, int(config["max_total_search_queries"])),
         max_results_per_query=max(0, int(config["max_results_per_query"])),
         max_pages_per_opportunity=max(0, int(config["max_pages_per_opportunity"])),
         max_total_followup_pages=max(0, int(config["max_total_followup_pages"])),

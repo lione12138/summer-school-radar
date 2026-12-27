@@ -12,6 +12,7 @@ from .discovery_benchmark import REFERENCE_SETS, _document, _measure, active_ref
 from .discovery_filter import discovery_url_key, filter_discovery_results
 from .empty_source_recovery import DISCOVERY_BUDGET, RECOVERY_BUDGET, discovery_round, grouped_query_plan
 from .search import BRAVE_REQUEST_INTERVAL_SECONDS, SearchResult, _api_key, run_discovery_queries, run_refinement_queries
+from .search_usage import search_session, search_usage
 from .utils import ROOT, load_yaml
 
 
@@ -138,6 +139,7 @@ def compare(serper: list, brave: list, *, day: date, depth: int, references=REFE
     }
 
 
+@search_session()
 def collect_pair(root: Path, day: date, depth: int) -> tuple[list, list]:
     """Manual experiment only. Use the next production round, never the benchmark as a query source."""
     if not 1 <= depth <= 5:
@@ -161,7 +163,7 @@ def collect_pair(root: Path, day: date, depth: int) -> tuple[list, list]:
     for provider, request in (("brave", run_refinement_queries), ("serper", run_discovery_queries)):
         runs[provider] = rows = []
         for index, query in enumerate(queries):
-            if index and provider == "brave":
+            if index and provider == "brave" and provider not in search_usage().stopped:
                 sleep(BRAVE_REQUEST_INTERVAL_SECONDS)
             results, errors = request([query], max_results_per_query=depth)
             if any(hit.provider != provider for hit in results):

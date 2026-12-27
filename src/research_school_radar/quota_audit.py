@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 from datetime import date
+from importlib import import_module
 import json
 import os
 from pathlib import Path
@@ -11,7 +12,9 @@ from tempfile import TemporaryDirectory
 
 import yaml
 
+from .ai_healthcheck import healthcheck_succeeded, run_healthcheck
 from .ai_output_validation import validate_ai_outputs
+from .ai_pipeline import _client_config, _load_llm_config
 from .atomic_io import write_text_atomic
 from .audit_report import build_audit_report, write_audit_report
 from .cli import run_scan
@@ -25,6 +28,16 @@ from .utils import ROOT, load_yaml
 
 def _read(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8-sig"))
+
+
+def _preflight(root: Path) -> None:
+    """Check the actual audit configuration only when a new batch is due."""
+    print("Checking semantic dependencies and DeepSeek for a new private audit.")
+    import_module("sentence_transformers")
+    import_module("dotenv")
+    config = _client_config(_load_llm_config(root / "config/ai.yaml"))
+    if config.provider.lower() != "deepseek" or not healthcheck_succeeded(run_healthcheck(config)):
+        raise RuntimeError("DeepSeek health check failed before private audit collection.")
 
 
 def _seed(root: Path, work: Path) -> None:
@@ -108,13 +121,16 @@ def run_audit(root: Path, day: date, due: date) -> None:
     if completed.is_file():
         previous = _read(completed)
         if previous.get("mode") == "quota_audit" and due <= date.fromisoformat(previous["generated"]) <= day:
-            print(f"Private audit already completed for {due}. No new requests.")
+            print(f"Skipping private audit for {due}. Already completed on {previous['generated']}. No new audit requests.")
             return
     # Task Scheduler retries a failed command. Never repeat a paid batch
     # on that same day, even when the first process crashed mid-request.
     attempt = work / "reports" / f"{day}.started"
     if attempt.exists():
         raise RuntimeError(f"Private audit already attempted on {day}. Check its log before retrying.")
+    # Dependency and provider outages are retryable. Reserve the day's paid
+    # collection only once the strict preflight has passed.
+    _preflight(root)
     _seed(root, work)
     attempt.touch(exist_ok=False)
     with TemporaryDirectory(dir=work, prefix="run-") as tmp:

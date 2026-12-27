@@ -58,6 +58,9 @@ def query_metrics(capture: dict, families: dict[str, str]) -> dict:
         labels = dict(families)
     counts = defaultdict(lambda: defaultdict(set))
     observed = {"queries"}
+    execution = capture.get("query_execution") or {}
+    if execution:
+        observed.update(("failed_queries", "skipped_queries"))
     returned = set()
     owners = {}
     passing = {}
@@ -76,7 +79,9 @@ def query_metrics(capture: dict, families: dict[str, str]) -> dict:
         owners.update(passing)
     for query, label in labels.items():
         counts[label]["queries"].add(query)
-        if query not in returned:
+        if execution.get(query) in {"failed", "skipped"}:
+            counts[label][execution[query] + "_queries"].add(query)
+        elif query not in returned:
             counts[label]["empty_queries"].add(query)
     for key, label in owners.items():
         counts[label]["results"].add(key)
@@ -114,6 +119,8 @@ def query_metrics(capture: dict, families: dict[str, str]) -> dict:
                 counts[label]["published"].add(final)
 
     columns = ("queries", "empty_queries", "results", "accepted", "selected", *fields, "published")
+    if execution:
+        columns += ("failed_queries", "skipped_queries")
     return {label: {k: len(row[k]) if k in observed else None for k in columns}
             for label, row in counts.items()}
 
