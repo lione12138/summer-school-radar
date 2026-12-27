@@ -49,10 +49,25 @@ _CONTINUATION = re.compile(
 )
 
 
+def _membership_quota(text: str) -> str:
+    # Partner announcements may reserve places without specifying a degree level.
+    quotas = list(re.finditer(
+        r"\b[1-9]\d{0,2} (?:places|seats) are available (?:only )?for "
+        r"[A-Z][\w-]*(?: [A-Z][\w-]*){0,4} members at the 20\d{2} "
+        r"(?:Summer|Winter|Autumn|Spring) School\b[^.?!]{0,180}[.!?]", text,
+    ))
+    if len(quotas) == 1 and not re.search(
+        r"\b(?:no|not|formerly|previously|whether|if)\b",
+        text[max(0, quotas[0].start()-40):quotas[0].start()], re.I,
+    ):
+        return quotas[0][0]
+    return ""
+
+
 def programme_audience(text: str) -> str:
     """Keep attached restrictions, including semicolon lists. Never clip at a word budget."""
     if not _LEVEL.search(text):
-        return ""
+        return _membership_quota(text)
     # Eligibility may span several paragraphs, including a separate condition
     # for international applicants. Do not stop at the first GPA requirement.
     sections = re.findall(
@@ -100,7 +115,7 @@ def programme_audience(text: str) -> str:
                 answer = answer.removesuffix(".")
             matches.append((2 if label else 1, answer))
     if not matches:
-        return ""
+        return _membership_quota(text)
     best = max(score for score, _ in matches)
     answers = {v for score, v in matches if score == best}
     # An unresolved pair of separate calls must not be joined.

@@ -138,20 +138,48 @@ _PROJECT = re.compile(
     re.I,
 )
 
+_REU_ASSIGNMENT = re.compile(
+    r"\b(?:accepted (?:students|participants) will work (?:closely )?with (?:[A-Z]{2,10} )?faculty "
+    r"(?:and researchers )?on research (?:problems|projects)|"
+    r"you will begin work in your mentor['’]s lab(?:oratory)? on (?:[a-z]+day,\s*)?\d{1,2}\s+[a-z]+|"
+    r"will provide undergraduate students with an? (?:engaging )?collaborative research experience)\b", re.I,
+)
+
+
+def _reu_assignment(text: str) -> bool:
+    """An explicit instruction for a current REU, never a list of past mentors."""
+    if (not re.search(r"\b(?:REU|research experiences? for undergraduates?)\b", text, re.I)
+            or not (task := _REU_ASSIGNMENT.search(text))):
+        return False
+    if re.search(r"\b(?:past|previous|last (?:year|summer)|prior|alumni|archived?|"
+                 r"company|corporate|employment|job openings?)\b", text[max(0, task.start() - 120):task.start()], re.I):
+        return False
+    if "collaborative research experience" in task[0].lower():
+        return bool(re.search(r"\blisting at least (?:two|three|\d+) projects of interest\b", text, re.I))
+    return True
+
+
+_INELIGIBLE_SCHOOL = re.compile(
+    r"\bhigh school students(?: and foreign nationals studying at non-U\.S\. institutions"
+    r"(?: \(except [A-Z]+ candidates\))?)? are not eligible\b", re.I,
+)
+
 
 def research_cohort_evidence(text: str, *, registered_title: str = "") -> bool:
     named_cohort = bool(registered_title and re.search(
         r"\bsummer (?:enrichment research experience|undergraduate research institute|"
         r"undergrad research fellows|scholars program(?:me)?|program(?:me)?)\b", registered_title, re.I,
     ))
+    assignment = _reu_assignment(text)
     return ((named_cohort if registered_title else is_summer_research(text))
             and not excluded_semester(text)
             and not re.search(
                 r"\b(?:(?:high|secondary)[- ]school (?:students?|pupils?|summer|research|REU)|"
                 r"(?:company|corporate|industry) (?:summer )?(?:jobs?|internships?|positions?)|"
-                r"(?:phd|doctoral) (?:positions?|studentships?))\b", text, re.I,
+                r"(?:phd|doctoral) (?:positions?|studentships?))\b",
+                _INELIGIBLE_SCHOOL.sub("", text) if assignment else text, re.I,
             )
-            and bool(_PROJECT.search(text) or assigned_lab_project(text))
+            and bool(_PROJECT.search(text) or assigned_lab_project(text) or assignment)
             and bool(re.search(r"application|apply|deadline", text, re.I))
             and bool(re.search(r"university|institute|research cent(?:er|re)|HZDR", text, re.I))
             and bool(re.search(r"\b20\d{2}\b", text))

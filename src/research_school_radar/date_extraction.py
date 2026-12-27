@@ -32,6 +32,7 @@ def _safe_parse_date(value: str) -> date | None:
 _SEP = r"(?:to|-|–|—|until|through)"
 _RANGE_DAY = r"\d{1,2}(?:\s?(?:st|nd|rd|th)\b)?"
 _WEEKDAY = r"(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)"
+_WEEKDAYS = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
 _OPTIONAL_WEEKDAY = rf"(?:{_WEEKDAY}\s*,?\s*)?"
 _MONTH_NAME = r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?"
 
@@ -54,7 +55,7 @@ _EXPLICIT_RANGE_PATTERNS = [
     rf"(20\d{{2}}-\d{{2}}-\d{{2}})\s*{_SEP}\s*(20\d{{2}}-\d{{2}}-\d{{2}})",
 ]
 _NUMERIC_SPAN = re.compile(
-    rf"\b(\d{{1,2}})/(\d{{1,2}})/(20\d{{2}})\s*{_SEP}\s*(\d{{1,2}})/(\d{{1,2}})/(20\d{{2}})\b"
+    rf"\b(\d{{1,2}})([./])(\d{{1,2}})\2(20\d{{2}})\s*{_SEP}\s*(\d{{1,2}})\2(\d{{1,2}})\2(20\d{{2}})\b"
 )
 
 # Compact ranges that share a month and/or year, e.g. "June 9-14, 2025",
@@ -98,6 +99,16 @@ _APPLICATION_RANGE_CONTEXT = re.compile(
     r"(?:\s+(?:period|window|dates?|(?:(?:are|is) )?open|(?:are|will be) accepted|from|runs?)){0,3}\s*:?\s*$", re.IGNORECASE
 )
 _NAMED_DATE = rf"(?:{_RANGE_DAY}\s+{_MONTH_NAME}\s+20\d{{2}}|{_MONTH_NAME}\s+{_RANGE_DAY},?\s+20\d{{2}})"
+_SEASON = r"(?:summer|winter|spring|autumn|fall)"
+_SCHOOL_WINDOW = re.compile(
+    rf"\bapplications for (?:the )?(?:(20\d{{2}}) )?{_SEASON} school (?:are|will be) accepted "
+    rf"(?:from )?{_OPTIONAL_WEEKDAY}({_MONTH_NAME}\s+{_RANGE_DAY}(?:,?\s+20\d{{2}})?),?\s*{_SEP}\s*"
+    rf"{_OPTIONAL_WEEKDAY}({_MONTH_NAME}\s+{_RANGE_DAY},?\s+20\d{{2}})\b", re.I,
+)
+_ACCEPTED_REGISTRATION = re.compile(
+    rf"\bregistration for accepted (?:applicants|students|participants) (?:will be|is) open from "
+    rf"{_OPTIONAL_WEEKDAY}{_NAMED_DATE},?\s*{_SEP}\s*{_OPTIONAL_WEEKDAY}{_NAMED_DATE}\b", re.I,
+)
 _TIMED_DATE = rf"({_NAMED_DATE}),?\s+(?:[01]?\d|2[0-3]):[0-5]\d\b"
 _LABELLED_TIMES = re.compile(
     rf"\bstart date and time\s*:\s*{_TIMED_DATE}\s+end(?: date and time)?\s*:\s*{_TIMED_DATE}", re.I,
@@ -124,6 +135,33 @@ _COHORT_NARRATIVE = re.compile(
     rf"\bprogram(?:me)? (?:starting|begins? on) ({_MONTH_NAME}\s+{_RANGE_DAY}) "
     rf"and (?:ending|ends? on) ({_MONTH_NAME}\s+{_RANGE_DAY}),?\s+(20\d{{2}})\b", re.I,
 )
+_FIXED_PROGRAM = re.compile(
+    rf"\bprogram(?:me)? (?:begins?|starts?) (?:on )?({_NAMED_DATE}) and ends? (?:on )?({_NAMED_DATE})\b", re.I,
+)
+_SEASON_PROGRAM = re.compile(
+    rf"\b(?:for {_SEASON} (?P<year>20\d{{2}}), the program(?:me)? will begin on |"
+    r"program(?:me)? in (?P<edition>20\d{2}), from )"
+    rf"(?:(?P<dow1>{_WEEKDAY}),? )?(?P<first>{_MONTH_NAME} {_RANGE_DAY}) "
+    rf"(?:and run through|through|to) (?:(?P<dow2>{_WEEKDAY}),? )?(?P<last>{_MONTH_NAME} {_RANGE_DAY})"
+    r"(?=[.!?](?:\s|$)|$)", re.I,
+)
+_SCHOOL_NARRATIVE = re.compile(
+    rf"\b(?P<year>20\d{{2}}) (?P<school>{_SEASON} school) on [^.!?;\d]{{3,120}}\. The (?P=school) "
+    rf"(?:is to|will) take place from the (?P<first>{_RANGE_DAY} of {_MONTH_NAME}) to the "
+    rf"(?P<last>{_RANGE_DAY} of {_MONTH_NAME})(?=[.!?](?:\s|$)|$)", re.I,
+)
+_TIMED_SPAN = re.compile(rf"\b{_TIMED_DATE}\s*{_SEP}\s*{_TIMED_DATE}", re.I)
+
+
+def _season_endpoints(match: re.Match) -> tuple[date | None, date | None]:
+    """Keep the year within the same programme statement and verify any weekdays."""
+    fields = match.groupdict()
+    year = fields["year"] or fields["edition"]
+    first, last = (_safe_parse_date(f"{match[key].replace(' of ', ' ')} {year}") for key in ("first", "last"))
+    for day, key in ((first, "dow1"), (last, "dow2")):
+        if day and fields.get(key) and fields[key].casefold() != _WEEKDAYS[day.weekday()]:
+            return None, None
+    return first, last
 
 
 def _date_ranges(text: str, *, application_window: bool = False) -> list[tuple[date, date, str]]:
@@ -133,6 +171,7 @@ def _date_ranges(text: str, *, application_window: bool = False) -> list[tuple[d
     should include accommodation, payment or reservation dates."""
     ranges: list[tuple[date, date, str]] = []
     seen: set[tuple[date, date]] = set()
+    admissions = [*_SCHOOL_WINDOW.finditer(text), *_ACCEPTED_REGISTRATION.finditer(text)]
 
     def add(match: re.Match, start: date | None, end: date | None) -> None:
         if not (start and end) or not (0 <= (end - start).days <= 120):
@@ -143,9 +182,13 @@ def _date_ranges(text: str, *, application_window: bool = False) -> list[tuple[d
         # A flattened next heading can look like a trailing year, including
         # after an abbreviated month. Never resolve a conflicting edition.
         heading = re.search(rf"\b{_PROGRAMME_LABEL}\s*:\s*$", context, re.I)
+        if not heading:
+            heading = re.search(r"\bprogram(?:me)? in (20\d{2}), from\s*$", context, re.I)
         if heading and (start.year != int(heading[1]) or end.year != start.year):
             return
-        if _NON_EVENT_RANGE_CONTEXT.search(context) or bool(_APPLICATION_RANGE_CONTEXT.search(context)) != application_window:
+        window = any(m.start() < match.start() and match.end() <= m.end() for m in admissions)
+        if (_NON_EVENT_RANGE_CONTEXT.search(context)
+                or (window or bool(_APPLICATION_RANGE_CONTEXT.search(context))) != application_window):
             return
         seen.add((start, end))
         ranges.append((start, end, clean_space(match.group(0))))
@@ -167,7 +210,7 @@ def _date_ranges(text: str, *, application_window: bool = False) -> list[tuple[d
             _safe_parse_date(f"{last} {end_month or month} {year}"))
     for match in _NUMERIC_SPAN.finditer(text):
         # Only a day above 12 disambiguates the order for the whole pair.
-        d1, m1, y1, d2, m2, y2 = map(int, match.groups())
+        d1, m1, y1, d2, m2, y2 = map(int, match.group(1, 3, 4, 5, 6, 7))
         if max(d1, d2) > 12:
             try:
                 add(match, date(y1, m1, d1), date(y2, m2, d2))
@@ -176,13 +219,28 @@ def _date_ranges(text: str, *, application_window: bool = False) -> list[tuple[d
     if not ranges and not application_window and PROGRAMME_RE.search(text):
         # Only adjacent labelled endpoints. A payroll date, residency window
         # or reference deadline elsewhere on the page cannot supply the year.
-        labelled = [*_PAIRED_DATES.finditer(text), *_COHORT_DATES.finditer(text), *_COHORT_NARRATIVE.finditer(text)]
+        labelled = [match for pattern in (_PAIRED_DATES, _COHORT_DATES, _COHORT_NARRATIVE, _FIXED_PROGRAM,
+                                          _SEASON_PROGRAM, _SCHOOL_NARRATIVE, _TIMED_SPAN)
+                    for match in pattern.finditer(text)]
         if len(labelled) == 1:
             match = labelled[0]
             context = text[max(0, match.start() - 42):match.start()].rstrip()
             if match.re is _COHORT_DATES:
                 context = re.sub(r"\bDates and Deadlines$", "", context, flags=re.I)
+            if match.re is _PAIRED_DATES and re.match(r"\s+course period:", text[match.end():], re.I):
+                # A course factsheet can place its complete cutoff immediately
+                # before both teaching labels. A bare application label still blocks.
+                context = re.sub(rf"\bapplication deadline:\s*{_NAMED_DATE}$", "", context, flags=re.I)
+            if match.re is _TIMED_SPAN:
+                heading = text[max(0, match.start() - 280):match.start()]
+                if (not PROGRAMME_RE.search(heading)
+                        or not re.search(r"\blocation:\s*[^.:;!?]{2,70}$", heading, re.I)
+                        or _OTHER_WINDOW.search(heading)):
+                    return ranges
             if not (_OTHER_WINDOW.search(context) or _APPLICATION_RANGE_CONTEXT.search(context)):
+                if match.re in (_SEASON_PROGRAM, _SCHOOL_NARRATIVE):
+                    add(match, *_season_endpoints(match))
+                    return ranges
                 first, last = match.groups()[-2:]
                 if match.re is _COHORT_DATES:
                     first, last = f"{first} {match[1]}", f"{last} {match[1]}"
@@ -347,7 +405,7 @@ def _jsonld_sessions(node: dict) -> list[ProgrammeSession]:
 # "March 8, 2026", "15 Jan 2026", "2026-03-08", "8/3/2026", "08.03.2026", "11-05-2026".
 _DAY_NUM = r"\d{1,2}(?:\s?(?:st|nd|rd|th)\b)?"
 _SINGLE_DATE = (
-    rf"(?:{_DAY_NUM}\s+{_MONTH_NAME}\s+20\d{{2}}"
+    rf"(?:{_DAY_NUM}\s+{_MONTH_NAME},?\s+20\d{{2}}"
     rf"|{_MONTH_NAME}\s+{_DAY_NUM},?\s+20\d{{2}}"
     rf"|20\d{{2}}-\d{{2}}-\d{{2}}"
     rf"|\d{{1,2}}[./-]\d{{1,2}}[./-]20\d{{2}})"
@@ -355,10 +413,46 @@ _SINGLE_DATE = (
 _NO_YEAR_DATE = rf"\b(?:{_MONTH_NAME}\s+{_DAY_NUM}|{_DAY_NUM}\s+{_MONTH_NAME})\b"
 
 _DATED_OPENING = re.compile(
-    rf"\b(?:applications?|registration)\s+(?:will open|open(?:s)?|can be made beginning):?\s+(?:on\s+)?{_OPTIONAL_WEEKDAY}"
+    rf"\b(?:applications?|registration)\s+(?:will open|open(?:s)?|can be made beginning)(?:\s*:)?\s+(?:on\s+)?{_OPTIONAL_WEEKDAY}"
     rf"({_MONTH_NAME}\s+{_DAY_NUM},?\s+20\d{{2}}|{_DAY_NUM}\s+{_MONTH_NAME}\s+20\d{{2}}|20\d{{2}}-\d{{2}}-\d{{2}})\b",
     re.I,
 )
+
+
+def school_application_period(text: str, event_start: date | None = None) -> tuple[date, date, str] | None:
+    """Only a single named school application window can supply both endpoints."""
+    periods = list(_SCHOOL_WINDOW.finditer(text))
+    if len(periods) != 1:
+        return None
+    match = periods[0]
+    if re.search(r"\b(?:grants?|financial aid|fee waivers?|scholarships?|visas?|housing|early[- ]bird|"
+                 r"travel|funding|abstract|proposal|poster|faculty|teaching|late)\s+$",
+                 text[max(0, match.start() - 40):match.start()], re.I):
+        return None
+    edition, first, last = match.groups()
+    closes = _safe_parse_date(last)
+    if not closes or (event_start and closes > event_start):
+        return None
+    if edition and event_start and int(edition) != event_start.year:
+        return None
+    if not re.search(r"20\d{2}$", first):
+        first += f" {closes.year}"
+    opens = _safe_parse_date(first)
+    if opens and 0 < (closes - opens).days <= 365:
+        return opens, closes, match[0]
+    return None
+
+
+def labelled_application_opening(text: str) -> bool:
+    """A full, labelled application date. Exclude other award and registration rounds."""
+    for match in _DATED_OPENING.finditer(text):
+        if not re.match(r"applications? opens?\s*:", match[0], re.I):
+            continue
+        if not re.search(r"\b(?:grant|scholarship|bursary|award|waiver|aid|visa|housing|funding|"
+                         r"support|travel|poster|abstract|early[- ]bird|late|priority|staff|faculty)s?\s+$",
+                         text[max(0, match.start()-48):match.start()], re.I):
+            return True
+    return False
 
 
 def application_opening(text: str, deadline: date | None) -> tuple[date, str] | None:
@@ -366,6 +460,18 @@ def application_opening(text: str, deadline: date | None) -> tuple[date, str] | 
     if not deadline:
         return None
     matches = list(_DATED_OPENING.finditer(text))
+    if (period := school_application_period(text)) and deadline == period[1]:
+        # Registration is a separate step for students who have been accepted.
+        for m in matches:
+            if m[0].lower().startswith("registration") or _safe_parse_date(m[1]) == period[0]:
+                continue
+            # In date-first timelines both labels follow their own dates.
+            preceding = re.search(rf"({_NAMED_DATE})\s*$", text[max(0, m.start() - 32):m.start()], re.I)
+            if not (preceding and _safe_parse_date(preceding[1]) == period[0]
+                    and _safe_parse_date(m[1]) == period[1]
+                    and re.match(r"\s+applications? closes?\b", text[m.end():], re.I)):
+                return None
+        return period[0], period[2]
     if not matches:
         return None
     # A headline and a timeline can repeat the same opening. They must
@@ -477,6 +583,11 @@ def _all_deadlines(text: str, event_start: date | None = None) -> list[tuple[dat
         if opens and closes and opens < closes and closes not in seen:
             seen.add(closes)
             found.append((closes, clean_space(window[0])))
+    windows.extend(_SCHOOL_WINDOW.finditer(text))
+    period = school_application_period(text, event_start)
+    if period and period[1] not in seen:
+        seen.add(period[1])
+        found.append((period[1], period[2]))
     for match in re.finditer(
         rf"\b(?:applications for summer (20\d{{2}}) are due|application materials due:|"
         rf"applications must be submitted (?:before|no later than))\s+{_OPTIONAL_WEEKDAY}({_NAMED_DATE})\b",
@@ -502,6 +613,12 @@ def _all_deadlines(text: str, event_start: date | None = None) -> list[tuple[dat
             seen.add(parsed)
             found.append((parsed, clean_space(match[0])))
     for match in re.finditer(_DEADLINE_PATTERN, text, flags=re.IGNORECASE):
+        if (period and re.match(r"applications?\s+closes?\b", match[0], re.I)
+                and re.search(rf"\b{_NAMED_DATE}\s*$", text[max(0, match.start()-32):match.start()], re.I)
+                and re.match(r"\s+applicants are notified\b", text[match.end():], re.I)):
+            # A flattened date-first timeline puts the decision date after
+            # "application closes". The explicit window already supplies it.
+            continue
         if any(item.start() <= match.start(1) < item.end() for item in windows):
             continue
         if _TEACHING_PROPOSAL.search(match[0]):

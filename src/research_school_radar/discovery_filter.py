@@ -160,6 +160,29 @@ def _named_title(title: str) -> bool:
     return bool(re.search(r"[^\W\d_]{3,}", name))
 
 
+_ADMISSIONS_TITLE = re.compile(
+    r"\b(?:admissions?|recruitment (?:schedule|fee)|doctoral program(?:me)?|ph\.?d\.? program(?:me)?|"
+    r"rector['’]s ordinance)\b", re.I,
+)
+_NEWS_TITLE = re.compile(
+    r"\b(?:students?(?: and faculty)? (?:attend(?:ed)?|join(?:ed)?|presented|represent(?:ed)?)|"
+    r"graduates? (?:attend(?:ed)?|join(?:ed)?))\b", re.I,
+)
+_SECONDARY_AGE = re.compile(r"\bages? (?:1[0-6])\s*[-–—]\s*1[678]\b", re.I)
+
+
+def _low_priority_title(title: str, path: str) -> bool:
+    """Defer unrelated announcements without discarding possible application leads."""
+    if _SECONDARY_AGE.search(title) or (_NEWS_TITLE.search(title) and "/news" in path and not _CALL_TITLE.search(title)):
+        return True
+    if re.search(r"\b(?:symposium short courses|short courses\s*[|–—-].*symposium)\b", title, re.I):
+        return True
+    # A generic doctoral school may be a permanent degree-granting unit.
+    # Preserve admissions instructions explicitly naming a short programme.
+    short = _PROGRAMME_RE.search(re.sub(r"\bdoctoral school\b", "", title, flags=re.I))
+    return not short and bool(_ADMISSIONS_TITLE.search(title))
+
+
 def page_priority(hit: SearchResult, today: date) -> tuple[bool, bool, bool, bool]:
     """Prioritize named current calls using only replayable titles and URL paths."""
     title = unescape(re.sub(r"<[^>]+>", "", hit.title)).strip()
@@ -178,7 +201,7 @@ def page_priority(hit: SearchResult, today: date) -> tuple[bool, bool, bool, boo
     programme = (_PROGRAMME_RE.search(title) or academic_call(title, hit.url)
                  or re.search(r"\b(?:short courses|(?:winter|summer) schools)\b", title, re.I))
     if (re.search(r"\b(?:now hiring|application reviewers?|call for proposals|info(?:rmation)? session)\b", title, re.I)
-            or (not programme and re.search(r"\bph\.?d\.? program(?:me)?\b", title, re.I))):
+            or _low_priority_title(title, path)):
         deferred = True
     call = bool(_CALL_TITLE.search(title))
     host = parts.hostname or ""
@@ -196,22 +219,52 @@ def page_priority(hit: SearchResult, today: date) -> tuple[bool, bool, bool, boo
     return deferred, bool(indirect) or not strong, not current, not (academic or dedicated or call)
 
 
+def _subject_slug(title: str, path: str, cohort: str) -> set[str]:
+    """Corroborate a dated programme name against its own descriptive URL."""
+    if cohort not in _YEAR_RE.findall(title) or not _PROGRAMME_RE.search(title):
+        return set()
+    subject = _GENERIC_NAME.sub(" ", _PROGRAMME_RE.sub(" ", title))
+    words = set(re.findall(r"[^\W\d_]{4,}", subject.casefold()))
+    slug = set(re.findall(r"[^\W\d_]{4,}", path.rstrip("/").rsplit("/", 1)[-1]))
+    return words & slug
+
+
 def priority_sibling(first: SearchResult, hit: SearchResult, today: date) -> bool:
     """Allow a second named call or its application page before snippet-only hits."""
     title = unescape(re.sub(r"<[^>]+>", "", hit.title)).strip()
     parts = urlsplit(hit.url)
     path = unquote(parts.path).casefold()
-    if path.rstrip("/") == unquote(urlsplit(first.url).path).casefold().rstrip("/"):
+    first_path = unquote(urlsplit(first.url).path).casefold().rstrip("/")
+    if path.rstrip("/") == first_path:
         return False
-    if not _PROGRAMME_RE.search(title) or not _named_title(title):
+    programme = _PROGRAMME_RE.search(title)
+    if not programme:
+        return False
+    academic = bool(_ACADEMIC_HOST_RE.search(parts.hostname or ""))
+    # The institution may run a dedicated programme site whose only name
+    # is the full research format, e.g. "Summer Student Research Program".
+    if (academic and "research" in programme[0].casefold() and programme[0].casefold() in first.title.casefold()
+            and _CALL_TITLE.search(title)
+            and path.rstrip("/") in {first_path + "/apply", first_path + "/how-to-apply"}):
+        return True
+    if not _named_title(title):
         return False
     if (_CALL_TITLE.search(title)
             or re.search(r"/(?:how-to-apply|apply|applications?|registration|register)/?$", path)):
         return True
     cohort = str(today.year + (today.month >= 10))
-    return (bool(_ACADEMIC_HOST_RE.search(parts.hostname or ""))
-            and cohort in _YEAR_RE.findall(title) and title.casefold() != first.title.strip().casefold()
-            and not re.search(r"\b(?:partners?|sponsors?|venue|speakers?|committee|contact|faqs?)\b", path))
+    if (cohort not in _YEAR_RE.findall(title) or title.casefold() == first.title.strip().casefold()
+            or re.search(r"\b(?:partners?|sponsors?|venue|speakers?|committee|contact|faqs?)\b", path)):
+        return False
+    if academic:
+        return True
+    # Independent institutes often use country domains. Each distinct call
+    # must name its own subject in both the title and the URL.
+    if re.search(r"/(?:news|articles?|announcements?|events?|press|blogs?)/", first_path + " " + path):
+        return False
+    a = _subject_slug(first.title, first_path, cohort)
+    b = _subject_slug(title, path, cohort)
+    return len(a) >= 2 and len(b) >= 2 and bool(a - b) and bool(b - a)
 
 
 @dataclass(frozen=True, slots=True)

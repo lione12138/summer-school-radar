@@ -112,7 +112,13 @@ def course_body(page: Page) -> Page:
     if not menus or len(roots) != 1 or len(roots[0].select("h1")) != 1:
         return page
     body = clean_space(roots[0].get_text(" "))
-    if not (re.search(r"\bcourse (?:introduction|overview)\b", body, re.I)
+    # A facility's menu can mention hybrid technology and remote users
+    # while the single training call has a specific physical teaching venue.
+    venue = page.source.programme_key and re.search(
+        r"\b(?:school|course) will be held at (?:the )?[^.!?]{2,90}\b(?:university|campus|laboratory|institute)\b",
+        body, re.I,
+    )
+    if not ((venue or re.search(r"\bcourse (?:introduction|overview)\b", body, re.I))
             and re.search(r"\b(?:apply|registration|applications?)\b", body, re.I)
             and len(_date_ranges(body)) == 1):
         return page
@@ -120,6 +126,8 @@ def course_body(page: Page) -> Page:
     # Retain sidebars, JSON-LD and notices outside main. A provider can put
     # prices and delivery conditions there. Only drop external header menus.
     for menu in reversed(menus):
+        if venue and re.search(r"\b(?:closed|cancelled|postponed|online[- ]only|fully online)\b", menu.get_text(" "), re.I):
+            continue
         if roots[0] not in menu.parents and menu not in roots[0].parents:
             menu.decompose()
     return replace(page, html=str(soup), text=clean_space(soup.get_text(" ")))

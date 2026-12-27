@@ -5,6 +5,7 @@ from urllib.parse import urldefrag, urljoin, urlparse
 
 from bs4 import BeautifulSoup
 
+from .listing_signals import contextual_link, dated_fellowship, unrelated_navigation
 from .models import Page
 from .evidence import document_key
 from .run_date import current_date
@@ -154,6 +155,8 @@ def looks_like_opportunity_page(page: Page) -> bool:
         return False
     if looks_like_opportunity(page.text) or has_provider_course_signal(page) or doctoral_training_title(page):
         return True
+    if dated_fellowship(page) and not is_excluded_programme(page.text):
+        return True
     from .adapters import adapter_for
     adapter = adapter_for(page.url)
     return bool(adapter and not is_excluded_programme(page.text) and adapter(page).get("programme_confirmed"))
@@ -234,6 +237,8 @@ def candidate_links(page: Page, limit: int = 25, blocked_domains: list[str] | No
             score = 2
         score += sum(1 for term in APPLICATION_TERMS if term in lowered)
         score += school_link_score(page, anchor, href)
+        if not score and contextual_link(page, anchor, label, href):
+            score = 5
         if (page.source.source_type in {"summer_school", "research_training_provider"}
                 and urlparse(href).netloc == urlparse(page.url).netloc):
             if _DOCTORAL_HEADING.match(label) and not is_excluded_programme(label):
@@ -289,7 +294,7 @@ def candidate_links(page: Page, limit: int = 25, blocked_domains: list[str] | No
             else:
                 score += _training_provider_link_score(page, anchor, label, href)
                 score += sum(3 for term in DATA_TRAINING_TERMS if term in lowered)
-        if score > 0:
+        if score > 0 and not unrelated_navigation(label, href):
             seen.add(href)
             scored.append((score, href))
     scored.sort(key=lambda item: item[0], reverse=True)

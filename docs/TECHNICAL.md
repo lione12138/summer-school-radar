@@ -1223,6 +1223,31 @@ page failures, extraction without candidates, empty collectors and actual output
 `?health=repeated-empty` for three or more consecutive successful scans without
 candidates. These counts do not estimate the number of programmes on the web.
 
+Each full scan also records one `yield_signal` per attempted source and totals
+them under `quality.source_yield`. Deferred sources stay out of the denominator.
+An active public record takes priority over a scanner candidate. Unpublished
+scanner records can pinpoint a missing attendance or duration check, closed
+editions and unconfirmed deadlines. For healthy inputs without candidates,
+`future_dates_and_call` means one training page contains both a future period
+and a future application deadline. They can still refer to different editions.
+`future_dates`, `application_signal`, `past_dates_only` and `no_dated_signal`
+record weaker observations. No signal grants publication or supplies a field.
+
+The four source-recovery queries still share the 24-query discovery budget.
+They use same-host results, rotate eligible sources and distinguish research
+cohorts, field schools and other named formats. Dated or application-bearing
+pages prompt a search for application instructions. Explicit empty listings,
+empty direct collectors, failures and stale sources are skipped. A website link
+in a dated listing or a fellowship link within one school can reach extraction
+under the existing link cap. A link caption alone cannot validate the edition.
+
+A missing mode can be resolved from an event room and address with matching
+start and end dates, a dated teaching location, or explicit cohort attendance
+evidence. The original quote travels with the record. A venue in a navigation
+menu, an applicant's housing allowance, or an organizer's address alone is
+insufficient. Explicit application dates and school periods are handled
+separately. Conflicting opening dates are held back.
+
 A fresh source response or a revalidated 304 counts toward the 70% coverage
 gate. A source page or direct collector relying on `stale_if_error` can still
 supply cached content. It counts as a failed attempt, preserves `last_success`

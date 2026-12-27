@@ -180,10 +180,12 @@ def _html_label_value(html: str, labels: list[str]) -> str:
 
 
 def _clean_label_value(value: str) -> str:
-    value = clean_space(value)
-    if not value:
+    value = clean_space(value).lstrip(": ")
+    if not value or re.match(r"^(?:situated|located)\s+(?:between|near|within)\b", value, re.I):
         return ""
     stop_patterns = [
+        r"\b(?:duration|organi[sz]ed by|organi[sz]ers?|credits|course period)\s*:",
+        rf"\s+{_NAMED_DATE},?\s+\d{{1,2}}:\d{{2}}\b",
         r"\bTime\s*:",
         r"\bDate\s*&\s*Time\b",
         r"\bDate\s+and\s+Time\b",

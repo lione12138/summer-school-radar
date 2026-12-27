@@ -1433,3 +1433,26 @@ study-stage filters covered 63, up from 23 each. Missing evidence is kept
 separate. We tracked source health with stable registry IDs while retaining
 existing scanner and programme identities. All 600 active sources could be
 linked to the previous observations and the 13 deferred retries stayed intact.
+
+## 2026-12-27 — Recover missed calls under the existing request budget
+
+At 58799fa6 the snapshot had 574 healthy sources. Of these, 218 had an input
+to extraction but no record, and 46 had no eligible page. We replayed the
+registered homepages separately from linked pages. On those 218 inputs the
+old extractor returned two candidates and the revised extractor returned
+13. This isolated comparison does not count a fetched link as a publication.
+
+For 163 replayable listings, the same per-source cap selected 381 links
+instead of 393. Four new targets replaced 16 menu and non-application links
+that had produced no records in the capture. Search reordering on the three
+December 25–27 captures retained all 13 previously audited and three
+previously published direct hits. The new queries must be evaluated on
+future live results. The reference samples are excluded from the query plan.
+
+Review of attendance evidence found an information-session date, a virtual
+first week and site navigation about hybrid equipment. These require distinct
+treatment. Date-bound physical evidence now keeps its quote. We also check
+dated application openings, including whitespace before a colon. One initial
+test caught an adjacent year being borrowed across conflicting editions. The
+parser now rejects that range. Added negative tests cover competing dates,
+unrelated addresses, stale pages, remote participation and ambiguous rooms.

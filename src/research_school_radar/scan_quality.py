@@ -15,6 +15,7 @@ from .publication import is_archive_candidate, is_display_candidate
 from .review import build_review_queue
 from .source_day_streaks import observe_scan_day
 from .source_history import source_history
+from .source_yield import record_signal
 
 
 PERSISTENT_FAILURE_THRESHOLD = 5
@@ -126,11 +127,15 @@ def build_scan_quality(
         names = by_host.get(urlsplit(candidate.source_url).hostname or "", set())
         return next(iter(names)) if len(names) == 1 else "unattributed"
 
-    scanner_counts = Counter(source_name(candidate) for candidate in scanner)
+    records = defaultdict(list)
+    for candidate in scanner:
+        records[source_name(candidate)].append(candidate)
+    scanner_counts = Counter({name: len(items) for name, items in records.items()})
     extracted_counts = Counter(source_name(candidate) for candidate in (extracted if extracted is not None else scanner))
     public_counts = Counter(source_name(candidate) for candidate in display if is_display_candidate(candidate))
     return {
         "scanner_records": len(scanner),
+        "scanner_signals": {name: record_signal(items) for name, items in records.items()},
         "public_open_records": sum(is_display_candidate(candidate) for candidate in display),
         "archive_records": sum(is_archive_candidate(candidate) for candidate in display),
         "review_records": len(build_review_queue(scanner)),

@@ -5,6 +5,7 @@ from datetime import date, timedelta
 
 from .run_date import current_date
 from .adapters import resolve_overrides
+from .attendance import onsite_evidence
 from .date_extraction import (
     _all_deadlines as _all_deadlines,
     _date_ranges as _date_ranges,
@@ -13,6 +14,8 @@ from .date_extraction import (
     _jsonld_events,
     _select_deadline as _select_deadline,
     application_opening,
+    labelled_application_opening,
+    school_application_period,
     strip_edition_dates,
 )
 from .fee_extraction import _extract_fee, _fee_to_eur, required_participant_fee
@@ -187,7 +190,7 @@ _NOT_OPEN_PATTERNS = [
     r"registration[^.\n]{0,40}(?:not yet|not currently)\s+open",
     r"applications?[^.\n]{0,40}(?:are|is)\s+not\s+open(?:ed)?(?:\s+yet)?",
     r"registration[^.\n]{0,40}(?:are|is)\s+not\s+open(?:ed)?(?:\s+yet)?",
-    r"(?:applications?|registration)[^.\n]{0,40}(?:will|is expected to)\s+(?:open|start|begin)",
+    r"(?:applications?|registration)(?!\s+review\b)[^.\n]{0,40}(?:will|is expected to)\s+(?:open|start|begin)",
 ]
 _APPLICATIONS_OPEN_PATTERNS = [
     r"applications?[^.]{0,15}(?:are|is)[^.]{0,10}open",
@@ -418,6 +421,14 @@ def extract_candidate(page: Page, profile: dict, *, as_of: date | None = None,
         location = _extract_location(page.html, text, page.source.region)
     if mode == "uncertain" and _is_specific_physical_location(location, page.source.region):
         mode = "in-person"
+    if (mode == "uncertain" and start and end and deadline and deadline <= start <= end
+            and not (sessions or onsite_closed or page.stale_if_error or overrides.get("source_conflicts"))
+            and {(s, e) for s, e, _ in ranges if e >= start} == {(start, end)}):
+        period = next(quote for s, e, quote in ranges if (s, e) == (start, end))
+        attendance = onsite_evidence(page, start, end, period, cohort=programme_type == "summer_research_programme")
+        if attendance:
+            place, overrides["mode_evidence"] = attendance
+            location, mode = place or location, "in-person"
     duration_days = (
         max((session.duration_days for session in sessions), default=None)
         if sessions
@@ -452,12 +463,16 @@ def extract_candidate(page: Page, profile: dict, *, as_of: date | None = None,
     opening = overrides.get("application_opens")
     opening_evidence = str(overrides.get("opening_evidence", ""))
     status = overrides.get("deadline_status") or _deadline_status_from_text(text, deadline, as_of=as_of)
-    dated_call = page.source.layer == "discovery" and status == "open"
+    has_application_dates = labelled_application_opening(text) or school_application_period(text, start) is not None
+    dated_call = status == "open" and (page.source.layer == "discovery" or has_application_dates)
     if not opening and (status == "not_open" or dated_call) and "deadline_status" not in overrides:
         notice = application_opening(text, deadline)
         if notice and not _applications_not_open(text.replace(notice[1], "")):
             opening, opening_evidence = notice
             status = _deadline_status(deadline, as_of=as_of)
+        elif not notice and has_application_dates:
+            # Explicitly conflicting opening notices cannot establish an open call.
+            status = "uncertain"
     if onsite_closed:
         status = "closed"
     elif opening and opening > (as_of or current_date(date.today)) and status != "closed":
@@ -666,6 +681,35 @@ def _programme_type(text: str) -> str:
     return "research training"
 
 
+def _registered_reu_heading(page: Page, soup) -> str:
+    """A department can pair its summer call with an academic-year placement."""
+    if (not page.source.programme_key or page.stale_if_error or not page.html
+            or not re.match(r"^undergraduate opportunities\b", page.title, re.I)):
+        return ""
+    main = soup.select("main")
+    if len(main) != 1:
+        return ""
+    headers = main[0].find_all("h3", recursive=False)
+    named = [h for h in headers if is_summer_research(_heading_title(h))]
+    if (len(named) != 1 or named[0].find("a") or named[0].find_parent(["a", "aside", "nav"])
+            or named[0].has_attr("hidden") or named[0].get("aria-hidden") == "true"):
+        return ""
+    title = _heading_title(named[0])
+    if not re.fullmatch(r"Summer Research Experiences? for Undergraduates? \(REU\)", title, re.I):
+        return ""
+    paragraph = named[0].find_next_sibling()
+    if not paragraph or paragraph.name != "p":
+        return ""
+    schedule = clean_space(paragraph.get_text(" "))
+    periods = _date_ranges(schedule)
+    deadlines = _all_deadlines(schedule)
+    if (len(periods) != 1 or len(deadlines) != 1 or deadlines[0][0] > periods[0][0]
+            or f"{title} {schedule}" not in page.text or periods != _date_ranges(page.text)
+            or _select_deadline(_all_deadlines(page.text)) != deadlines[0]):
+        return ""
+    return title
+
+
 def _title_candidates(page: Page):
     raw_candidates: list[str] = []
     # Discovery titles come from the fetched main content. Global navigation
@@ -676,6 +720,8 @@ def _title_candidates(page: Page):
         from bs4 import BeautifulSoup
 
         soup = BeautifulSoup(page.html, "html.parser")
+        if reu := _registered_reu_heading(page, soup):
+            raw_candidates.append(reu)
         if page.source.programme_key:
             # A menu, search dialog or alumni sidebar can have its own H1.
             # Use only a unique programme heading in the article's main region.
@@ -747,6 +793,8 @@ def _extract_title(page: Page) -> str:
         title = _clean_title(raw)
         lowered = title.lower()
         is_section = any(word in lowered for word in _SECTION_TITLE_WORDS)
+        if re.match(r"^(?:co[ -]?)?directors? of\b", lowered):
+            continue
         # A "label: org" title (e.g. "Events: GFZ") is a page heading, not an
         # opportunity name.
         is_label_prefix = lowered.split(":", 1)[0].strip() in {"events", "event", "news"}
@@ -848,6 +896,15 @@ def _clean_title(value: str) -> str:
 
 
 def _mode_evidence(text: str) -> str:
+    # Prefer a labelled venue and address over an incidental "venue" in a
+    # meal or transport clause. Do not change the attendance classification.
+    venue = re.search(
+        r"\b(?:event )?venue:? the (?:summer |winter |training )?(?:school|course) will be held at "
+        r"[^.;]{3,90}, \d{1,6} [\w. ’'-]{2,65}, [\w .'-]{2,45}, [A-Z]{2} \d{5}, (?:USA|United States)\b",
+        text, re.I,
+    )
+    if venue and not re.search(r"\b(?:online|virtual|remote|hybrid)\b", text, re.I):
+        return venue[0]
     for pattern in IN_PERSON_PATTERNS + ONLINE_ONLY_PATTERNS + [r"hybrid"]:
         window = evidence_window(text, pattern, radius=50)
         if window:

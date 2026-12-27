@@ -65,6 +65,7 @@ from .site import write_site
 from .site_withdrawal import reconcile_withdrawals
 from .site_freshness import latest_full_scan
 from .source_day_streaks import day_streak_totals
+from .source_yield import summarize_yield
 from .source_history import match_sources, read_source_snapshot, source_history, validate_health_ids, with_snapshot_urls
 from .source_schedule import deferred_sources
 from .storage import prepare_seen, write_seen
@@ -571,6 +572,9 @@ def run_scan(
         quality["coverage_stages"] = explain_coverage(
             source_health, sources, [*candidate_pages, *collector_pages], collection_errors, _linked_errors, collector_outcomes,
             listings=pages,
+        )
+        quality["source_yield"] = summarize_yield(
+            source_health, [*candidate_pages, *collector_pages], quality.pop("scanner_signals", {}),
         )
         # Carry the last failure for the source directory only after measuring
         # this scan. Deferred entries have no new fetch or extraction outcome.

@@ -2,6 +2,7 @@
 from collections import Counter
 from datetime import date
 from itertools import islice, zip_longest
+import re
 from urllib.parse import urlsplit
 
 from .discovery_filter import discovery_url_key, page_priority, priority_sibling
@@ -85,9 +86,10 @@ def budgeted_pages(unseen: list[SearchResult], *, today: date | None = None, lim
     def ranked():
         first_by_host = {}
         served = Counter()
-        siblings = {}
+        sibling_hosts = set()
         repeats = []
         for level in range(5):
+            siblings = []
             if level == 4:
                 yield from repeats
                 repeats.clear()
@@ -104,15 +106,16 @@ def budgeted_pages(unseen: list[SearchResult], *, today: date | None = None, lim
                         first_by_host[host] = hit
                         served[hit.query] += 1
                         yield hit
-                    elif (level <= 2 and len(siblings) < PRIORITY_SIBLINGS and host not in siblings
+                    elif (level <= 2 and len(sibling_hosts) < PRIORITY_SIBLINGS and host not in sibling_hosts
                           and priority_sibling(first_by_host[host], hit, today)):
-                        siblings[host] = hit
+                        sibling_hosts.add(host)
+                        siblings.append(hit)
                         served[hit.query] += 1
                     else:
                         repeats.append(hit)
-            if level == 2:
-                # All distinct hosts with named calls still take precedence.
-                yield from siblings.values()
+            # A distinct named call from the same cohort can outrank an
+            # undated result. New hosts within its tier still come first.
+            yield from siblings
         yield from repeats
 
     return list(islice(ranked(), max(0, limit)))
@@ -180,6 +183,24 @@ def discovery_queue(unseen, known_urls, snapshot, *, today: date, windows=()):
     return selected, [hit for key, hit in reserved.items() if key not in by_url]
 
 
+def _recovery_query(source, year: str, signal: str) -> str:
+    # Use only registered text. Keep same-host validation on the results.
+    host = (urlsplit(source.url).hostname or "").removeprefix("www.")
+    label = f"{source.name} {source.source_type.replace('_', ' ')}"
+    if re.search(r"\b(?:REU|research experiences? for undergraduates?)\b", label, re.I):
+        focus = '("REU" OR "research experiences for undergraduates")'
+    elif re.search(r"\b(?:summer (?:undergraduate )?research|summer student|SURF|summer fellows?)\b", label, re.I):
+        focus = '("summer research" OR "summer undergraduate" OR "summer student")'
+    elif term := re.search(r"\b(?:field|winter|summer|spring|autumn|doctoral|training) (?:school|institute)\b", label, re.I):
+        focus = f'"{term[0].lower()}"'
+    else:
+        focus = '("summer school" OR "training school" OR "summer research" OR "winter school")'
+    action = ' ("apply" OR "application" OR "deadline")' if signal in {
+        "future_dates", "future_dates_and_call", "application_signal",
+    } else ""
+    return f"site:{host} {year} {focus}{action}"
+
+
 def recovery_queries(sources, manifest, *, today=None, limit=RECOVERY_BUDGET):
     today = today or current_date()
     # Northern summer calls span New Year. Keep the current cohort through
@@ -191,7 +212,9 @@ def recovery_queries(sources, manifest, *, today=None, limit=RECOVERY_BUDGET):
         year = f"({today.year} OR {today.year + 1})"
     health = source_history(sources, latest_full_scan(manifest))
     eligible = [s for s in sources if s.enabled and str(s.layer) in {"1", "1.5", "2"}
-                and int(health.get(s.name, {}).get("consecutive_empty_scans", 0)) >= 3]
+                and int(health.get(s.name, {}).get("consecutive_empty_scans", 0)) >= 3
+                and health[s.name].get("coverage_stage") not in {"listing_empty", "collector_empty"}
+                and not health[s.name].get("stale_if_error") and health[s.name].get("status") != "failed"]
     eligible.sort(key=lambda s: (-int(health[s.name].get("consecutive_empty_scans", 0)), s.name))
     # Multiple registries on the same host would issue identical searches.
     hosts = {}
@@ -204,8 +227,7 @@ def recovery_queries(sources, manifest, *, today=None, limit=RECOVERY_BUDGET):
     offset = (discovery_round(manifest) - 1) * limit % len(hosts)
     batch = list(hosts.values())
     batch = (batch[offset:] + batch[:offset])[:limit]
-    return [(s, f'site:{urlsplit(s.url).hostname} {year} ("summer school" OR "summer training" OR "summer research programme")')
-            for s in batch]
+    return [(s, _recovery_query(s, year, health[s.name].get("yield_signal", ""))) for s in batch]
 
 
 def same_host_results(source, results):
