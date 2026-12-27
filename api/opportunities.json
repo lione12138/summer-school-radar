@@ -321,10 +321,17 @@
       "programme_id": "programme:a9319e675af3dddc",
       "source_url": "https://summerstudents.desy.de/",
       "application_url": "https://summerstudents.desy.de/application/",
-      "countries": [],
-      "cities": [],
-      "venues": [],
-      "location_basis": "unknown",
+      "countries": [
+        "Germany"
+      ],
+      "cities": [
+        "Hamburg",
+        "Zeuthen"
+      ],
+      "venues": [
+        "DESY sites in Hamburg and Zeuthen"
+      ],
+      "location_basis": "named_location",
       "levels": [
         "undergraduate",
         "master"
@@ -358,7 +365,7 @@
       "type": "summer_research_programme",
       "organizer": "DESY Summer Student",
       "organizer_zh": "DESY Summer Student",
-      "location": "Europe",
+      "location": "DESY sites in Hamburg and Zeuthen",
       "location_zh": "德国汉堡或措伊滕（Zeuthen）",
       "mode": "in-person",
       "start_date": "2027-07-20",
@@ -1093,6 +1100,199 @@
       "sessions": []
     },
     {
+      "id": "ohio-heritage-surf:2027",
+      "edition_id": "ohio-heritage-surf:2027",
+      "programme_id": "ohio-heritage-surf",
+      "source_url": "https://www.ohio.edu/medicine/med-education/pre-med-education/summer-programs/surf",
+      "application_url": "https://www.ohio.edu/medicine/med-education/pre-med-education/summer-programs/surf",
+      "countries": [],
+      "cities": [],
+      "venues": [],
+      "location_basis": "unknown",
+      "levels": [
+        "undergraduate"
+      ],
+      "benefits": [
+        "salary",
+        "lodging",
+        "travel"
+      ],
+      "filter_topics": [
+        "data analysis",
+        "physics",
+        "chemistry",
+        "engineering",
+        "public health"
+      ],
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/summer-undergraduate-research-fellowship-3c012c8d.html",
+      "programme_language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/summer-undergraduate-research-fellowship-3c012c8d.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/summer-undergraduate-research-fellowship-3c012c8d.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/summer-undergraduate-research-fellowship-3c012c8d.html"
+      },
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/ohio-heritage-surf-2027-c5d28f18.html",
+      "language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/ohio-heritage-surf-2027-c5d28f18.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/ohio-heritage-surf-2027-c5d28f18.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/ohio-heritage-surf-2027-c5d28f18.html"
+      },
+      "official_url": "https://www.ohio.edu/medicine/med-education/pre-med-education/summer-programs/surf",
+      "title": "Summer Undergraduate Research Fellowship",
+      "title_zh": "暑期本科生研究奖学金（SURF）",
+      "type": "summer_research_programme",
+      "organizer": "Ohio University Heritage College",
+      "organizer_zh": "Ohio University Heritage College",
+      "location": "Athens, OH",
+      "location_zh": "俄亥俄州雅典市",
+      "mode": "in-person",
+      "start_date": "2027-06-01",
+      "end_date": "2027-07-23",
+      "duration_days": 53,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-01-10",
+      "application_status": "open",
+      "directory_tier": "funded-or-low-fee",
+      "funding_tier": "funded",
+      "financial_summary": "Fee not stated · Participants are given a university residence hall room (single occupancy) and a modest living allowance of $2,240 for the eight-week program (paid in two disbursements). Travel reimbursements up to $350 for flights and $250 for those driving personal vehicles to Athens are provided.",
+      "financial_summary_zh": "津贴、住宿资助、差旅资助 · 金额未说明",
+      "fee": "",
+      "fee_eur": null,
+      "funding_available": true,
+      "funding_type": [
+        "stipend",
+        "accommodation support",
+        "travel grant"
+      ],
+      "funding_scope": "Participants are given a university residence hall room (single occupancy) and a modest living allowance of $2,240 for the eight-week program (paid in two disbursements). Travel reimbursements up to $350 for flights and $250 for those driving personal vehicles to Athens are provided.",
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "offered",
+        "support_scope": "Participants are given a university residence hall room (single occupancy) and a modest living allowance of $2,240 for the eight-week program (paid in two disbursements). Travel reimbursements up to $350 for flights and $250 for those driving personal vehicles to Athens are provided.",
+        "accommodation": "covered",
+        "meals": "unknown",
+        "travel_support": "offered",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "topics": [
+        "data analysis",
+        "physics",
+        "chemistry",
+        "engineering",
+        "public health"
+      ],
+      "primary_topics": [
+        "data analysis",
+        "physics",
+        "chemistry",
+        "engineering",
+        "public health"
+      ],
+      "secondary_topics": [],
+      "summary": "Participants in the SURF program work under faculty guidance to experience the challenges, excitement, and satisfaction of research. Selection is based on academic records and the appropriateness of the applicant’s scientific interests. We prefer students about to begin their senior year of college or recent graduates, but promising juniors may also apply.",
+      "summary_zh": "SURF项目参与者在教师指导下开展研究，体验研究工作的挑战、兴奋与成就感。遴选依据为学业成绩以及申请人科学兴趣的契合度。我们更倾向于即将升入大四的学生或应届毕业生，但有潜力的三年级学生也可申请。",
+      "eligibility": "Rising college seniors, recent college graduates, and non-traditional premedical students with at least one semester of research experience are encouraged to apply. U.S. citizenship or permanent resident status Application Requirements A science GPA of 3.0 and above.",
+      "eligibility_zh": "鼓励即将升入大四的本科生、应届大学毕业生以及非传统医学预科学生申请，需至少有一个学期的研究经历。须为美国公民或永久居民。申请要求：科学类GPA达到3.0及以上。",
+      "sessions": []
+    },
+    {
+      "id": "nyu-langone-surp:2027",
+      "edition_id": "nyu-langone-surp:2027",
+      "programme_id": "nyu-langone-surp",
+      "source_url": "https://med.nyu.edu/research/vilcek-institute-graduate-biomedical-sciences/summer-undergraduate-research-program",
+      "application_url": "https://med.nyu.edu/research/vilcek-institute-graduate-biomedical-sciences/summer-undergraduate-research-program",
+      "countries": [],
+      "cities": [],
+      "venues": [],
+      "location_basis": "unknown",
+      "levels": [
+        "undergraduate"
+      ],
+      "benefits": [
+        "salary",
+        "lodging",
+        "travel"
+      ],
+      "filter_topics": [
+        "biomedical research",
+        "epidemiology",
+        "biostatistics",
+        "neuroscience"
+      ],
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/summer-undergraduate-research-program-58ba7483.html",
+      "programme_language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/summer-undergraduate-research-program-58ba7483.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/summer-undergraduate-research-program-58ba7483.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/summer-undergraduate-research-program-58ba7483.html"
+      },
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/nyu-langone-surp-2027-76a89a6f.html",
+      "language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/nyu-langone-surp-2027-76a89a6f.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/nyu-langone-surp-2027-76a89a6f.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/nyu-langone-surp-2027-76a89a6f.html"
+      },
+      "official_url": "https://med.nyu.edu/research/vilcek-institute-graduate-biomedical-sciences/summer-undergraduate-research-program",
+      "title": "Summer Undergraduate Research Program",
+      "title_zh": "暑期本科生研究项目",
+      "type": "summer_research_programme",
+      "organizer": "NYU Langone Health",
+      "organizer_zh": "NYU Langone Health",
+      "location": "North America",
+      "location_zh": "北美",
+      "mode": "in-person",
+      "start_date": "2027-06-01",
+      "end_date": "2027-07-30",
+      "duration_days": 60,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-02-02",
+      "application_status": "open",
+      "directory_tier": "funded-or-low-fee",
+      "funding_tier": "funded",
+      "financial_summary": "Fee not stated · Accepted students receive a $5,000 payment, free housing, and reimbursement for round-trip travel expenses. You arrange for your own food and other living expenses.",
+      "financial_summary_zh": "津贴、住宿资助、差旅资助 · 金额未说明",
+      "fee": "",
+      "fee_eur": null,
+      "funding_available": true,
+      "funding_type": [
+        "stipend",
+        "accommodation support",
+        "travel grant"
+      ],
+      "funding_scope": "Accepted students receive a $5,000 payment, free housing, and reimbursement for round-trip travel expenses. You arrange for your own food and other living expenses.",
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "offered",
+        "support_scope": "Accepted students receive a $5,000 payment, free housing, and reimbursement for round-trip travel expenses. You arrange for your own food and other living expenses.",
+        "accommodation": "covered",
+        "meals": "unknown",
+        "travel_support": "offered",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "topics": [
+        "biomedical research",
+        "epidemiology",
+        "biostatistics",
+        "neuroscience"
+      ],
+      "primary_topics": [
+        "biomedical research",
+        "epidemiology",
+        "biostatistics",
+        "neuroscience"
+      ],
+      "secondary_topics": [],
+      "summary": "At NYU Grossman School of Medicine, our Vilcek Institute of Graduate Biomedical Sciences offers qualified college students who have completed their sophomore or junior year the opportunity to participate in our Summer Undergraduate Research Program, also known as SURP. If you are interested in pursuing research in the biomedical sciences, our internship program can provide you with an inside glimpse into life beyond your undergraduate studies.",
+      "summary_zh": "在 NYU Grossman School of Medicine，我们的 Vilcek Institute of Graduate Biomedical Sciences 为已完成大二或大三学业的合格大学生提供参加暑期本科生研究项目（SURP）的机会。如果你有兴趣从事生物医学科学研究，我们的实习项目可以让你提前了解本科阶段之后的生活。",
+      "eligibility": "The Summer Undergraduate Research Program application is open to U.S. citizens and permanent residents. We welcome applications from mature, well-qualified undergraduates who have completed their sophomore or junior year of college. To qualify, you should have completed at least one full semester of bench laboratory research.",
+      "eligibility_zh": "暑期本科生研究项目申请面向美国公民和永久居民开放。我们欢迎已完成大二或大三学业的成熟、资质优秀的本科生申请。申请者需至少完成一个完整学期的实验室台面研究。",
+      "sessions": []
+    },
+    {
       "id": "fields-fusrp:2027",
       "edition_id": "fields-fusrp:2027",
       "programme_id": "fields-fusrp",
@@ -1537,118 +1737,93 @@
       "sessions": []
     },
     {
-      "id": "usc-ict-reu:2027",
-      "edition_id": "usc-ict-reu:2027",
-      "programme_id": "usc-ict-reu",
-      "source_url": "https://ict.usc.edu/reu/",
-      "application_url": "https://etap.nsf.gov/award/7696/opportunity/12262",
-      "countries": [
-        "United States"
+      "id": "northwestern-stepp-crt:2027",
+      "edition_id": "northwestern-stepp-crt:2027",
+      "programme_id": "northwestern-stepp-crt",
+      "source_url": "https://steppcenter.northwestern.edu/education-training/research-training-institute-on-cluster-randomized-trials.html",
+      "application_url": "https://steppcenter.northwestern.edu/education-training/research-training-institute-on-cluster-randomized-trials.html",
+      "countries": [],
+      "cities": [],
+      "venues": [
+        "Northwestern University in Evanston"
       ],
-      "cities": [
-        "Los Angeles"
-      ],
-      "venues": [],
-      "location_basis": "attendance_text",
-      "levels": [
-        "undergraduate"
-      ],
+      "location_basis": "unknown",
+      "levels": [],
       "benefits": [
-        "salary",
+        "lodging",
         "travel"
       ],
       "filter_topics": [
-        "artificial intelligence",
-        "machine learning",
-        "linguistics",
-        "language technology",
         "data analysis",
-        "human-computer interaction",
-        "computer graphics",
-        "robotics",
-        "design",
-        "psychology"
+        "education research",
+        "design"
       ],
-      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/research-experience-for-undergraduates-reu-d3cdfafc.html",
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/research-training-institute-on-cluster-randomized-trials-35a0c1bb.html",
       "programme_language_urls": {
-        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/research-experience-for-undergraduates-reu-d3cdfafc.html",
-        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/research-experience-for-undergraduates-reu-d3cdfafc.html",
-        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/research-experience-for-undergraduates-reu-d3cdfafc.html"
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/research-training-institute-on-cluster-randomized-trials-35a0c1bb.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/research-training-institute-on-cluster-randomized-trials-35a0c1bb.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/research-training-institute-on-cluster-randomized-trials-35a0c1bb.html"
       },
-      "url": "https://lione12138.github.io/summer-school-radar/opportunities/usc-ict-reu-2027-2c8d68bf.html",
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/northwestern-stepp-crt-2027-b8171a9e.html",
       "language_urls": {
-        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/usc-ict-reu-2027-2c8d68bf.html",
-        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/usc-ict-reu-2027-2c8d68bf.html",
-        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/usc-ict-reu-2027-2c8d68bf.html"
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/northwestern-stepp-crt-2027-b8171a9e.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/northwestern-stepp-crt-2027-b8171a9e.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/northwestern-stepp-crt-2027-b8171a9e.html"
       },
-      "official_url": "https://etap.nsf.gov/award/7696/opportunity/12262",
-      "title": "Research Experience for Undergraduates (REU)",
-      "title_zh": "本科生研究体验项目（REU）",
-      "type": "summer_research_programme",
-      "organizer": "University of Southern California",
-      "organizer_zh": "University of Southern California",
-      "location": "North America",
-      "location_zh": "北美",
+      "official_url": "https://steppcenter.northwestern.edu/education-training/research-training-institute-on-cluster-randomized-trials.html",
+      "title": "Research Training Institute on Cluster-Randomized Trials",
+      "title_zh": "整群随机试验研究培训学院",
+      "type": "summer institute",
+      "organizer": "Northwestern",
+      "organizer_zh": "Northwestern",
+      "location": "Northwestern University in Evanston",
+      "location_zh": "Northwestern University in Evanston",
       "mode": "in-person",
-      "start_date": "2027-06-01",
+      "start_date": "2027-07-26",
       "end_date": "2027-08-05",
-      "duration_days": 66,
+      "duration_days": 11,
       "flexible_research_dates": false,
-      "application_deadline": "2027-01-27",
+      "application_deadline": "2027-04-23",
       "application_status": "open",
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "travel grant, stipend · $600",
-      "financial_summary_zh": "差旅资助、津贴 · 金额未说明",
+      "financial_summary": "Fee not stated · Northwestern University will pay for lodging, instruction, and course materials. A limited amount of travel support is available for special situations where a participant is accepted but lacks funding or for participants from school districts and state government.",
+      "financial_summary_zh": "住宿资助、差旅资助 · 金额未说明",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
       "funding_type": [
-        "travel grant",
-        "stipend"
+        "accommodation support",
+        "travel grant"
       ],
-      "funding_scope": "",
+      "funding_scope": "Northwestern University will pay for lodging, instruction, and course materials. A limited amount of travel support is available for special situations where a participant is accepted but lacks funding or for participants from school districts and state government.",
       "financial_terms": {
         "participation_fee": "",
         "fee_eur": null,
         "fee_status": "unknown",
         "support_status": "offered",
-        "support_scope": "",
-        "accommodation": "unknown",
+        "support_scope": "Northwestern University will pay for lodging, instruction, and course materials. A limited amount of travel support is available for special situations where a participant is accepted but lacks funding or for participants from school districts and state government.",
+        "accommodation": "covered",
         "meals": "unknown",
-        "travel_support": "offered",
+        "travel_support": "conditional",
         "cost_status": "unknown",
         "fee_options": []
       },
       "topics": [
-        "artificial intelligence",
-        "machine learning",
-        "linguistics",
-        "language technology",
         "data analysis",
-        "human-computer interaction",
-        "computer graphics",
-        "robotics",
-        "design",
-        "psychology"
+        "education research",
+        "design"
       ],
       "primary_topics": [
-        "artificial intelligence",
-        "machine learning",
-        "linguistics",
-        "language technology",
         "data analysis",
-        "human-computer interaction",
-        "computer graphics",
-        "robotics",
-        "design",
-        "psychology"
+        "education research",
+        "design"
       ],
       "secondary_topics": [],
-      "summary": "The Institute for Creative Technologies (ICT) offers a 10-week summer research program for undergraduates in intelligent interactive experiences. A multidisciplinary research institute affiliated with the University of Southern California, the ICT was established in 1999 to combine leading academic researchers in computing with the creative talents of Hollywood and the video game industry. Having grown to encompass over 130 faculty, staff, and students in a diverse array of fields, the ICT represents a unique interdisciplinary community brought together with a core unifying mission: advancing the state-of-the-art for creating virtual…",
-      "summary_zh": "Institute for Creative Technologies（ICT）为本科生提供为期10周的暑期研究项目，聚焦智能交互体验。ICT是隶属于University of Southern California的多学科研究机构，成立于1999年，旨在将计算领域的顶尖学术研究人员与好莱坞及电子游戏行业的创意人才相结合。目前，ICT已发展至涵盖130多名来自不同领域的教职员工和学生，形成了一个独特的跨学科社群，其核心共同使命是推动虚拟……创建技术的前沿发展。",
-      "eligibility": "Applicants must be currently enrolled in an undergraduate programme and must not have completed an undergraduate degree prior to the summer programme. Applications are welcomed from students in computer science and other fields, including psychology, art/animation, interactive media, linguistics, and communications.",
-      "eligibility_zh": "申请人须目前就读于本科项目，且在暑期项目开始前尚未完成本科学位。欢迎计算机科学及其他领域的学生申请，包括心理学、艺术/动画、交互媒体、语言学和传播学。",
+      "summary": "The National Center for Education Research (NCER) in the Institute of Education Sciences (IES) of the U.S. Department of Education announces its fourteenth Summer Research Training Institute on cluster-randomized trials (CRTs) in education sciences. The purpose of this training is to prepare current education researchers to plan, design, conduct, and interpret cluster-randomized trials.",
+      "summary_zh": "美国教育部教育科学研究所（IES）下属的国家教育研究中心（NCER）宣布举办第十四届教育科学整群随机试验（CRT）暑期研究培训学院。该培训旨在帮助在职教育研究人员规划、设计、实施和解读整群随机试验。",
+      "eligibility": "We are only considering applicants who already have a PhD or EdD degree, experience conducting research relevant to education, and who are U.S. citizens or non-citizens with permanent residence status.",
+      "eligibility_zh": "我们仅考虑已获得PhD或EdD学位、具有教育相关研究经验，并且是美国公民或拥有永久居留身份的非公民的申请人。",
       "sessions": []
     },
     {
@@ -1927,6 +2102,88 @@
       "sessions": []
     },
     {
+      "id": "pitt-cnup-summer:2027",
+      "edition_id": "pitt-cnup-summer:2027",
+      "programme_id": "pitt-cnup-summer",
+      "source_url": "https://www.cnup.pitt.edu/training-programs/summer-undergraduate-research-program",
+      "application_url": "https://www.cnup.pitt.edu/training-programs/summer-undergraduate-research-program",
+      "countries": [],
+      "cities": [],
+      "venues": [],
+      "location_basis": "unknown",
+      "levels": [
+        "undergraduate"
+      ],
+      "benefits": [
+        "salary"
+      ],
+      "filter_topics": [
+        "neuroscience"
+      ],
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/summer-undergraduate-research-program-c355333f.html",
+      "programme_language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/summer-undergraduate-research-program-c355333f.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/summer-undergraduate-research-program-c355333f.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/summer-undergraduate-research-program-c355333f.html"
+      },
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/pitt-cnup-summer-2027-ae0cc514.html",
+      "language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/pitt-cnup-summer-2027-ae0cc514.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/pitt-cnup-summer-2027-ae0cc514.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/pitt-cnup-summer-2027-ae0cc514.html"
+      },
+      "official_url": "https://www.cnup.pitt.edu/training-programs/summer-undergraduate-research-program",
+      "title": "Summer Undergraduate Research Program",
+      "title_zh": "暑期本科生研究项目",
+      "type": "summer_research_programme",
+      "organizer": "University of Pittsburgh",
+      "organizer_zh": "University of Pittsburgh",
+      "location": "North America",
+      "location_zh": "北美",
+      "mode": "in-person",
+      "start_date": "2027-06-01",
+      "end_date": "2027-08-06",
+      "duration_days": 67,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-01-29",
+      "application_status": "open",
+      "directory_tier": "funded-or-low-fee",
+      "funding_tier": "funded",
+      "financial_summary": "stipend · $4,000",
+      "financial_summary_zh": "津贴 · 金额未说明",
+      "fee": "",
+      "fee_eur": null,
+      "funding_available": true,
+      "funding_type": [
+        "stipend"
+      ],
+      "funding_scope": "",
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "offered",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "topics": [
+        "neuroscience"
+      ],
+      "primary_topics": [
+        "neuroscience"
+      ],
+      "secondary_topics": [],
+      "summary": "Each summer the Center for Neuroscience at the University of Pittsburgh (CNUP) sponsors a vibrant and diverse 10-week summer program in which selected undergraduate students from throughout the U.S. conduct neuroscience research under the guidance of individual CNUP training faculty. The 2027 CNUP Summer Undergraduate Research Program is scheduled from Tuesday, June 1 to Friday, August 6.",
+      "summary_zh": "每年夏季，University of Pittsburgh 的 Center for Neuroscience（CNUP）都会资助一个充满活力且多元化的为期10周的暑期项目，入选的来自全美各地的本科生将在CNUP各培训教师的指导下开展神经科学研究。2027年CNUP暑期本科生研究项目定于6月1日（星期二）至8月6日（星期五）举行。",
+      "eligibility": "Applicants must have completed their sophomore or junior year of undergraduate training before the start of the program. Applicants must have a GPA of 3.0 (\"B\") or higher; strong performance in science, math, and related coursework is especially important. Applicants must be undergraduate students currently enrolled full-time at a U.S.",
+      "eligibility_zh": "申请者必须在项目开始前已完成本科二年级或三年级的学习。申请者GPA须达到3.0（“B”）或以上；在科学、数学及相关课程中的优异表现尤为重要。申请者必须是目前在美国全日制就读的本科生。",
+      "sessions": []
+    },
+    {
       "id": "stanford-ssrp-amgen:2027",
       "edition_id": "stanford-ssrp-amgen:2027",
       "programme_id": "stanford-ssrp-amgen",
@@ -2129,8 +2386,8 @@
       "type": "summer_research_programme",
       "organizer": "MaineHealth",
       "organizer_zh": "MaineHealth",
-      "location": "North America",
-      "location_zh": "北美",
+      "location": "Portland, ME",
+      "location_zh": "Portland, ME",
       "mode": "in-person",
       "start_date": "2027-06-01",
       "end_date": "2027-08-06",
@@ -2171,7 +2428,7 @@
       ],
       "secondary_topics": [],
       "summary": "During the summer months MaineHealth Institute for Research (MHIR) provides undergraduates with an opportunity to engage in full-time, biomedical research projects through the MHIR Summer Undergraduate Research Program. Research at MHIR covers the spectrum of biomedical science in our various Research Centers: Center for Molecular Medicine , Center for Clinical and Translational Science , Center for Interdisciplinary Population & Heath Research , and the Center for Applied Science & Technology , as well as research in various clinical departments.",
-      "summary_zh": "在夏季，MaineHealth Institute for Research (MHIR) 通过 MHIR 暑期本科生研究项目为本科生提供参与全职生物医学研究项目的机会。MHIR 的研究涵盖其各研究中心（Center for Molecular Medicine、Center for Clinical and Translational Science、Center for Interdisciplinary Population & Heath Research 和 Center for Applied Science & Technology）以及各临床科室的生物医学科学各领域。",
+      "summary_zh": "在夏季，MaineHealth Institute for Research (MHIR) 通过 MHIR 暑期本科生研究项目为本科生提供参与全职生物医学研究项目的机会。MHIR 的研究涵盖其多个研究中心范围内的生物医学科学：Center for Molecular Medicine、Center for Clinical and Translational Science、Center for Interdisciplinary Population & Heath Research 和 Center for Applied Science & Technology，以及各临床科室的研究。",
       "eligibility": "",
       "eligibility_zh": "",
       "sessions": []
@@ -3053,6 +3310,170 @@
       "sessions": []
     },
     {
+      "id": "montana-state-chemistry-reu:2027",
+      "edition_id": "montana-state-chemistry-reu:2027",
+      "programme_id": "montana-state-chemistry-reu",
+      "source_url": "https://chemistry.montana.edu/reu/index.html",
+      "application_url": "https://etap.nsf.gov/award/7506/opportunity/12337",
+      "countries": [],
+      "cities": [],
+      "venues": [],
+      "location_basis": "unknown",
+      "levels": [
+        "undergraduate"
+      ],
+      "benefits": [
+        "salary"
+      ],
+      "filter_topics": [
+        "chemistry"
+      ],
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/research-experiences-for-undergraduates-reu-program-bfe2ae0a.html",
+      "programme_language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/research-experiences-for-undergraduates-reu-program-bfe2ae0a.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/research-experiences-for-undergraduates-reu-program-bfe2ae0a.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/research-experiences-for-undergraduates-reu-program-bfe2ae0a.html"
+      },
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/montana-state-chemistry-reu-2027-e1339fde.html",
+      "language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/montana-state-chemistry-reu-2027-e1339fde.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/montana-state-chemistry-reu-2027-e1339fde.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/montana-state-chemistry-reu-2027-e1339fde.html"
+      },
+      "official_url": "https://etap.nsf.gov/award/7506/opportunity/12337",
+      "title": "Research Experiences for Undergraduates (REU) Program",
+      "title_zh": "本科生研究体验（REU）项目",
+      "type": "summer_research_programme",
+      "organizer": "Montana State University Chemistry REU",
+      "organizer_zh": "Montana State University Chemistry REU",
+      "location": "North America",
+      "location_zh": "北美",
+      "mode": "in-person",
+      "start_date": "2027-05-31",
+      "end_date": "2027-08-07",
+      "duration_days": 69,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-02-01",
+      "application_status": "open",
+      "directory_tier": "funded-or-low-fee",
+      "funding_tier": "funded",
+      "financial_summary": "stipend · $7000",
+      "financial_summary_zh": "津贴 · 金额未说明",
+      "fee": "",
+      "fee_eur": null,
+      "funding_available": true,
+      "funding_type": [
+        "stipend"
+      ],
+      "funding_scope": "",
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "offered",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "topics": [
+        "chemistry"
+      ],
+      "primary_topics": [
+        "chemistry"
+      ],
+      "secondary_topics": [],
+      "summary": "The NSF REU (Research Experience for Undergraduates) program in the Department of Chemistry and Biochemistry recruits ten students each year for 10 weeks of summer research. The theme of the research in this program is Elevating Culturally Relevant Chemistry . Possible research topics within this theme are diverse and include biocatalysis (enzymes), catalysis for small molecule activation, switchable catalysts, bio- and bio-inspired materials, energy storage and conversion materials, and functional materials that operate under extreme conditions. All interested students are welcome to apply, and we especially encourage applicants from small…",
+      "summary_zh": "NSF REU（本科生研究体验）项目由化学与生物化学系每年招募十名学生，进行为期10周的暑期研究。本项目的研究主题是“提升文化相关性的化学”。该主题下的可能研究课题多样，包括生物催化（酶）、小分子活化催化、可切换催化剂、生物及仿生材料、储能与转换材料，以及在极端条件下运行的功能材料。欢迎所有感兴趣的学生申请，我们尤其鼓励来自小型……的申请者。",
+      "eligibility": "",
+      "eligibility_zh": "",
+      "sessions": []
+    },
+    {
+      "id": "wvu-cancer-surp:2027",
+      "edition_id": "wvu-cancer-surp:2027",
+      "programme_id": "wvu-cancer-surp",
+      "source_url": "https://hsc.wvu.edu/research-and-graduate-education/research/health-sciences-undergraduate-research/undergraduate-research-opportunities/wvu-cancer-institute-summer-undergraduate-research-program/",
+      "application_url": "https://hsc.wvu.edu/research-and-graduate-education/research/health-sciences-undergraduate-research/undergraduate-research-opportunities/wvu-cancer-institute-summer-undergraduate-research-program/",
+      "countries": [],
+      "cities": [],
+      "venues": [],
+      "location_basis": "unknown",
+      "levels": [
+        "undergraduate"
+      ],
+      "benefits": [
+        "salary"
+      ],
+      "filter_topics": [
+        "biomedical research"
+      ],
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/wvu-cancer-institute-summer-undergraduate-research-program-a6f9ef17.html",
+      "programme_language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/wvu-cancer-institute-summer-undergraduate-research-program-a6f9ef17.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/wvu-cancer-institute-summer-undergraduate-research-program-a6f9ef17.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/wvu-cancer-institute-summer-undergraduate-research-program-a6f9ef17.html"
+      },
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/wvu-cancer-surp-2027-e593d1e3.html",
+      "language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/wvu-cancer-surp-2027-e593d1e3.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/wvu-cancer-surp-2027-e593d1e3.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/wvu-cancer-surp-2027-e593d1e3.html"
+      },
+      "official_url": "https://hsc.wvu.edu/research-and-graduate-education/research/health-sciences-undergraduate-research/undergraduate-research-opportunities/wvu-cancer-institute-summer-undergraduate-research-program/",
+      "title": "WVU Cancer Institute Summer Undergraduate Research Program",
+      "title_zh": "WVU Cancer Institute 暑期本科生研究项目",
+      "type": "summer_research_programme",
+      "organizer": "West Virginia University Cancer Institute",
+      "organizer_zh": "West Virginia University Cancer Institute",
+      "location": "North America",
+      "location_zh": "北美",
+      "mode": "in-person",
+      "start_date": "2027-05-17",
+      "end_date": "2027-07-29",
+      "duration_days": 74,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-03-01",
+      "application_status": "open",
+      "directory_tier": "funded-or-low-fee",
+      "funding_tier": "funded",
+      "financial_summary": "stipend · $5,200",
+      "financial_summary_zh": "津贴 · 金额未说明",
+      "fee": "",
+      "fee_eur": null,
+      "funding_available": true,
+      "funding_type": [
+        "stipend"
+      ],
+      "funding_scope": "",
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "offered",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "topics": [
+        "biomedical research"
+      ],
+      "primary_topics": [
+        "biomedical research"
+      ],
+      "secondary_topics": [],
+      "summary": "The WVU Cancer Institute invites ambitious undergraduates to immerse themselves in full-time hands-on biomedical research this summer. Work side-by-side with leading oncology scientists on real-world projects at an R1 research university. You won't just observe science; you will contribute to ongoing oncology projects. Join one of our research teams focusing on breast, lung, pancreatic, brain, and head & neck cancers. Gain mastery in advanced cellular, molecular, and biochemical techniques, and have the opportunity to work with state-of-the-art, multi-million-dollar scientific instrumentation used in modern biomedical research. Expand your…",
+      "summary_zh": "WVU Cancer Institute 诚邀有抱负的本科生在今年夏天沉浸于全职、动手实践的生物医学研究。你将在一所 R1 研究型大学与顶尖肿瘤学科学家并肩开展真实项目。你不仅是观察科学，还将为正在进行的肿瘤学项目作出贡献。加入我们聚焦乳腺癌、肺癌、胰腺癌、脑癌及头颈癌的研究团队之一。掌握先进的细胞、分子和生化技术，并有机会使用现代生物医学研究中价值数百万美元的最先进科学仪器。拓展你的……",
+      "eligibility": "Full-time sophomore and junior undergraduate students enrolled in a US university or college at the dates of the program.",
+      "eligibility_zh": "在项目日期期间就读于美国大学或学院的本科生，且为全日制大二或大三学生。",
+      "sessions": []
+    },
+    {
       "id": "lurie-cancer-summer-research:2027",
       "edition_id": "lurie-cancer-summer-research:2027",
       "programme_id": "lurie-cancer-summer-research",
@@ -3132,6 +3553,164 @@
       "summary_zh": "我们诚邀对生物医学和健康科学感兴趣的本科生，在Northwestern University的Robert H. Lurie Comprehensive Cancer Center参与前沿癌症研究与职业探索。参与者将在顶尖癌症研究人员的指导下，于先进实验室全职工作8周（每周35-40小时），协助推进细胞与分子生物学、癌症免疫学、代谢、临床研究、发育治疗学、基因组学、人群科学、健康差异、生物信息学及其他重点领域的新型研究项目。学生将学习关键……",
       "eligibility": "",
       "eligibility_zh": "",
+      "sessions": []
+    },
+    {
+      "id": "tulane-tnbrc-summer:2027",
+      "edition_id": "tulane-tnbrc-summer:2027",
+      "programme_id": "tulane-tnbrc-summer",
+      "source_url": "https://tnbrc.tulane.edu/summer-research-program",
+      "application_url": "https://tnbrc.tulane.edu/summer-research-program",
+      "countries": [],
+      "cities": [],
+      "venues": [],
+      "location_basis": "unknown",
+      "levels": [],
+      "benefits": [
+        "salary"
+      ],
+      "filter_topics": [
+        "biomedical research"
+      ],
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/summer-research-program-dd2e420e.html",
+      "programme_language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/summer-research-program-dd2e420e.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/summer-research-program-dd2e420e.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/summer-research-program-dd2e420e.html"
+      },
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/tulane-tnbrc-summer-2027-b372db23.html",
+      "language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/tulane-tnbrc-summer-2027-b372db23.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/tulane-tnbrc-summer-2027-b372db23.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/tulane-tnbrc-summer-2027-b372db23.html"
+      },
+      "official_url": "https://tnbrc.tulane.edu/summer-research-program",
+      "title": "Summer Research Program",
+      "title_zh": "暑期研究项目",
+      "type": "summer_research_programme",
+      "organizer": "Tulane National Biomedical Research Center",
+      "organizer_zh": "Tulane National Biomedical Research Center",
+      "location": "Covington",
+      "location_zh": "Covington",
+      "mode": "in-person",
+      "start_date": "2027-05-28",
+      "end_date": "2027-07-30",
+      "duration_days": 64,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-01-28",
+      "application_status": "open",
+      "directory_tier": "funded-or-low-fee",
+      "funding_tier": "funded",
+      "financial_summary": "Fee not stated · Compensation Successful candidates will receive $12.50 per hour (based on 37.5 hour work week) for the duration of the program",
+      "financial_summary_zh": "薪资 · 金额未说明",
+      "fee": "",
+      "fee_eur": null,
+      "funding_available": true,
+      "funding_type": [
+        "salary"
+      ],
+      "funding_scope": "Compensation Successful candidates will receive $12.50 per hour (based on 37.5 hour work week) for the duration of the program",
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "offered",
+        "support_scope": "Compensation Successful candidates will receive $12.50 per hour (based on 37.5 hour work week) for the duration of the program",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "topics": [
+        "biomedical research"
+      ],
+      "primary_topics": [
+        "biomedical research"
+      ],
+      "secondary_topics": [],
+      "summary": "The Tulane National Biomedical Research Center offers a nine-week Summer Research Program to a limited number of undergraduate students interested in biomedical research. The program introduces students to the principles and practice of scientific research with the goal of stimulating students to pursue careers in research.",
+      "summary_zh": "Tulane National Biomedical Research Center 为少数对生物医学研究感兴趣的本科生提供为期九周的暑期研究项目。该项目向学生介绍科学研究的原理与实践，旨在激励学生投身研究事业。",
+      "eligibility": "Current student in good academic standing that has completed one year of undergraduate coursework in biology or biomedical related fields Interested in considering a career in research Motivated to participate in ongoing research projects at the TNBRC Own transportation and housing arrangements.",
+      "eligibility_zh": "在读学生，学业成绩良好，已完成一年生物学或生物医学相关领域的本科课程；有兴趣考虑从事研究工作；有动力参与 TNBRC 正在开展的研究项目；需自行安排交通和住宿。",
+      "sessions": []
+    },
+    {
+      "id": "mcw-sure:2027",
+      "edition_id": "mcw-sure:2027",
+      "programme_id": "mcw-sure",
+      "source_url": "https://www.mcw.edu/departments/cardiovascular-research-center/education/supporting-undergraduate-research-experiences-sure-program",
+      "application_url": "https://www.mcw.edu/departments/cardiovascular-research-center/education/supporting-undergraduate-research-experiences-sure-program",
+      "countries": [],
+      "cities": [],
+      "venues": [
+        "Medical College of Wisconsin Milwaukee Campus"
+      ],
+      "location_basis": "unknown",
+      "levels": [
+        "undergraduate"
+      ],
+      "benefits": [
+        "salary"
+      ],
+      "filter_topics": [],
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/mcw-supporting-undergraduate-research-experiences-sure-pro-31a70c02.html",
+      "programme_language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/mcw-supporting-undergraduate-research-experiences-sure-pro-31a70c02.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/mcw-supporting-undergraduate-research-experiences-sure-pro-31a70c02.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/mcw-supporting-undergraduate-research-experiences-sure-pro-31a70c02.html"
+      },
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/mcw-sure-2027-945ad389.html",
+      "language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/mcw-sure-2027-945ad389.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/mcw-sure-2027-945ad389.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/mcw-sure-2027-945ad389.html"
+      },
+      "official_url": "https://www.mcw.edu/departments/cardiovascular-research-center/education/supporting-undergraduate-research-experiences-sure-program",
+      "title": "MCW Supporting Undergraduate Research Experiences (SURE) Program",
+      "title_zh": "MCW Supporting Undergraduate Research Experiences (SURE) Program",
+      "type": "summer_research_programme",
+      "organizer": "Medical College of Wisconsin SURE",
+      "organizer_zh": "Medical College of Wisconsin SURE",
+      "location": "Medical College of Wisconsin Milwaukee Campus",
+      "location_zh": "Medical College of Wisconsin Milwaukee Campus",
+      "mode": "in-person",
+      "start_date": "2027-06-02",
+      "end_date": "2027-08-06",
+      "duration_days": 66,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-02-01",
+      "application_status": "open",
+      "directory_tier": "funded-or-low-fee",
+      "funding_tier": "funded",
+      "financial_summary": "Fee not stated · Compensation of $6,000 Free housing provided for those outside of the metro Milwaukee area Free one-time roundtrip airfare to/from Milwaukee airport to allow students who are located more than four hours from Milwaukee (and coming from a location in the United States or its territories) to relocate for the summer to attend the program",
+      "financial_summary_zh": "津贴 · 金额未说明",
+      "fee": "",
+      "fee_eur": null,
+      "funding_available": true,
+      "funding_type": [
+        "stipend"
+      ],
+      "funding_scope": "Compensation of $6,000 Free housing provided for those outside of the metro Milwaukee area Free one-time roundtrip airfare to/from Milwaukee airport to allow students who are located more than four hours from Milwaukee (and coming from a location in the United States or its territories) to relocate for the summer to attend the program",
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "offered",
+        "support_scope": "Compensation of $6,000 Free housing provided for those outside of the metro Milwaukee area Free one-time roundtrip airfare to/from Milwaukee airport to allow students who are located more than four hours from Milwaukee (and coming from a location in the United States or its territories) to relocate for the summer to attend the program",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "topics": [],
+      "primary_topics": [],
+      "secondary_topics": [],
+      "summary": "The MCW Cardiovascular Research Center has paid mentored 10-week full-time summer experiences in cardiovascular research in our research laboratories. The Supporting Undergraduate Research Experiences (AHA SURE) is supported by the American Heart Association (AHA). MCW was one of only six institutions selected to pilot the program that has now expanded to more than 18 institutions across the United States.",
+      "summary_zh": "MCW心血管研究中心提供带薪、有导师指导的10周全日制暑期心血管研究实验室经历。Supporting Undergraduate Research Experiences (AHA SURE)由American Heart Association (AHA)支持。MCW是仅有的六所入选试点该项目的机构之一，该项目现已扩展至美国18所以上机构。",
+      "eligibility": "At least 18 years old by time of program Full-time rising sophomore, junior, or senior at any U.S. (or U.S. territories) college or university (must not have already graduated) United States citizen, permanent resident, or a foreign national holding a valid student, exchange or permanent resident visa, including an F-1, H1, H1B, J1, PR, TC or TN visa, with approved OPT or CPT before appointment GPA is considered as a part of a holistic review of each application Strong interest in cardiovascular science and medicine",
+      "eligibility_zh": "项目开始时至少18岁；任何美国（或美国领地）学院或大学的全日制在读大二、大三或大四学生（尚未毕业）；美国公民、永久居民，或持有有效学生、交流或永久居民签证的外国公民，包括F-1、H1、H1B、J1、PR、TC或TN签证，并在任命前已获批准OPT或CPT；GPA作为每份申请整体评估的一部分予以考虑；对心血管科学和医学有浓厚兴趣",
       "sessions": []
     },
     {
@@ -3223,6 +3802,88 @@
       "summary_zh": "Stanford Cancer Research and Careers Program 是为有意探索癌症研究职业方向的非 Stanford 本科生提供的为期 10 周的线下暑期科研体验。参与者将在 Stanford Cancer Institute 实验室获得实践机会，接受正式导师指导，并参加科学研讨会、技能提升工作坊、职业发展活动和社交活动。",
       "eligibility": "",
       "eligibility_zh": "",
+      "sessions": []
+    },
+    {
+      "id": "seattle-childrens-sparq:2027",
+      "edition_id": "seattle-childrens-sparq:2027",
+      "programme_id": "seattle-childrens-sparq",
+      "source_url": "https://www.seattlechildrens.org/research/centers-programs/child-health-behavior-and-development/sparq/",
+      "application_url": "https://www.seattlechildrens.org/research/centers-programs/child-health-behavior-and-development/sparq/application-guidelines/",
+      "countries": [],
+      "cities": [],
+      "venues": [],
+      "location_basis": "unknown",
+      "levels": [
+        "undergraduate"
+      ],
+      "benefits": [
+        "salary"
+      ],
+      "filter_topics": [
+        "epidemiology"
+      ],
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/sparq-program-b1f65250.html",
+      "programme_language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/sparq-program-b1f65250.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/sparq-program-b1f65250.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/sparq-program-b1f65250.html"
+      },
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/seattle-childrens-sparq-2027-e1be9c3f.html",
+      "language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/seattle-childrens-sparq-2027-e1be9c3f.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/seattle-childrens-sparq-2027-e1be9c3f.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/seattle-childrens-sparq-2027-e1be9c3f.html"
+      },
+      "official_url": "https://www.seattlechildrens.org/research/centers-programs/child-health-behavior-and-development/sparq/application-guidelines/",
+      "title": "SPARQ Program",
+      "title_zh": "SPARQ Program",
+      "type": "summer_research_programme",
+      "organizer": "Seattle Children's Research Institute",
+      "organizer_zh": "Seattle Children's Research Institute",
+      "location": "North America",
+      "location_zh": "北美",
+      "mode": "in-person",
+      "start_date": "2027-06-14",
+      "end_date": "2027-08-13",
+      "duration_days": 61,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-01-08",
+      "application_status": "open",
+      "directory_tier": "funded-or-low-fee",
+      "funding_tier": "funded",
+      "financial_summary": "stipend · $7,500",
+      "financial_summary_zh": "津贴 · 金额未说明",
+      "fee": "",
+      "fee_eur": null,
+      "funding_available": true,
+      "funding_type": [
+        "stipend"
+      ],
+      "funding_scope": "",
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "offered",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "topics": [
+        "epidemiology"
+      ],
+      "primary_topics": [
+        "epidemiology"
+      ],
+      "secondary_topics": [],
+      "summary": "SPARQ provides undergraduate students with a paid summer research opportunity to engage in pain and neurologic health research under the mentorship of experienced researchers and principal investigators at Seattle Children’s Research Institute and the University of Washington .",
+      "summary_zh": "SPARQ为本科生提供带薪暑期研究机会，在Seattle Children’s Research Institute和University of Washington经验丰富的研究人员及首席研究员的指导下，参与疼痛与神经健康研究。",
+      "eligibility": "SPARQ provides undergraduate students with a paid summer research opportunity to engage in pain and neurologic health research under the mentorship of experienced researchers and principal investigators at Seattle Children’s Research Institute and the University of Washington .",
+      "eligibility_zh": "SPARQ为本科生提供带薪暑期研究机会，在Seattle Children’s Research Institute和University of Washington经验丰富的研究人员及首席研究员的指导下，参与疼痛与神经健康研究。",
       "sessions": []
     },
     {
@@ -3423,6 +4084,94 @@
       "summary_zh": "物理学、化学、材料科学和工程领域越来越多的现代应用依赖于展现出量子物理现象的材料。这些量子材料不仅是实现新型先进技术的关键，也提出了关于微观物理世界的基本问题。要理解这类系统，越来越需要将高分辨率光谱学和显微技术与对自旋、电荷、轨道和晶格自由度相互作用的理论建模相结合，以厘清跨越空间和……的复杂性质。",
       "eligibility": "",
       "eligibility_zh": "",
+      "sessions": []
+    },
+    {
+      "id": "utexas-pge-suri:2027",
+      "edition_id": "utexas-pge-suri:2027",
+      "programme_id": "utexas-pge-suri",
+      "source_url": "https://pge.utexas.edu/research/internship/",
+      "application_url": "https://pge.utexas.edu/research/internship/",
+      "countries": [],
+      "cities": [],
+      "venues": [],
+      "location_basis": "unknown",
+      "levels": [
+        "undergraduate"
+      ],
+      "benefits": [
+        "salary"
+      ],
+      "filter_topics": [
+        "data analytics",
+        "databases",
+        "engineering"
+      ],
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/summer-undergraduate-research-internships-26a83715.html",
+      "programme_language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/summer-undergraduate-research-internships-26a83715.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/summer-undergraduate-research-internships-26a83715.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/summer-undergraduate-research-internships-26a83715.html"
+      },
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/utexas-pge-suri-2027-5fc9a9f8.html",
+      "language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/utexas-pge-suri-2027-5fc9a9f8.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/utexas-pge-suri-2027-5fc9a9f8.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/utexas-pge-suri-2027-5fc9a9f8.html"
+      },
+      "official_url": "https://pge.utexas.edu/research/internship/",
+      "title": "Summer Undergraduate Research Internships",
+      "title_zh": "暑期本科生研究实习",
+      "type": "summer_research_programme",
+      "organizer": "Hildebrand Department of Petroleum and Geosystems Engineering",
+      "organizer_zh": "Hildebrand Department of Petroleum and Geosystems Engineering",
+      "location": "North America",
+      "location_zh": "北美",
+      "mode": "in-person",
+      "start_date": "2027-06-02",
+      "end_date": "2027-08-06",
+      "duration_days": 66,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-02-22",
+      "application_status": "open",
+      "directory_tier": "funded-or-low-fee",
+      "funding_tier": "funded",
+      "financial_summary": "Fee not stated · SURI is a rewarding 10-week in-person program, offering a $6,500 stipend for visiting students as well a travel, on-campus housing and meal card. For UT Austin students, the program offers an additional $7,500 stipend that does not include housing and meals.",
+      "financial_summary_zh": "津贴 · 金额未说明",
+      "fee": "",
+      "fee_eur": null,
+      "funding_available": true,
+      "funding_type": [
+        "stipend"
+      ],
+      "funding_scope": "SURI is a rewarding 10-week in-person program, offering a $6,500 stipend for visiting students as well a travel, on-campus housing and meal card. For UT Austin students, the program offers an additional $7,500 stipend that does not include housing and meals.",
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "offered",
+        "support_scope": "SURI is a rewarding 10-week in-person program, offering a $6,500 stipend for visiting students as well a travel, on-campus housing and meal card. For UT Austin students, the program offers an additional $7,500 stipend that does not include housing and meals.",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "topics": [
+        "data analytics",
+        "databases",
+        "engineering"
+      ],
+      "primary_topics": [
+        "data analytics",
+        "databases",
+        "engineering"
+      ],
+      "secondary_topics": [],
+      "summary": "The University of Texas at Austin Hildebrand Department of Petroleum and Geosystems Engineering (UT PGE) 2027 Summer Undergraduate Research Internship (SURI) program runs from June 2 – August 6, 2027. SURI brings together 10 innovative undergraduate minds from prestigious universities across the country to UT PGE to research hot energy topics with world-class faculty members. Interns receive an insider look at graduate level work conducted at UT PGE, home to one of the top petroleum engineering graduate and undergraduate programs in the country according to the 2027 U.S. News & World Report rankings. In addition to participating in the…",
+      "summary_zh": "The University of Texas at Austin Hildebrand Department of Petroleum and Geosystems Engineering（UT PGE）2027年暑期本科生研究实习（SURI）项目于2027年6月2日至8月6日举行。SURI汇聚来自全国知名高校的10名富有创新精神的本科生，前往UT PGE与世界级教师共同研究热门能源课题。实习生将深入了解UT PGE开展的研究生水平工作；根据2027年U.S. News & World Report排名，UT PGE拥有全美顶尖的石油工程研究生和本科生项目之一。除参与……",
+      "eligibility": "Have a 3.25+ GPA Have taken at least 45 hours of credit at your current institution (AP credit does not count) Not be a current freshman or graduating spring or summer 2027 senior Be a U.S. citizen or permanent resident Fully commit to the 10-week program Be majoring in engineering, geosciences, math, or natural sciences Be enrolled in a four-year institution",
+      "eligibility_zh": "GPA达到3.25及以上；在当前院校已修至少45个学分（AP学分不计入）；不是当前大一学生，也不是2027年春季或夏季毕业的大四学生；为美国公民或永久居民；全程投入为期10周的项目；主修工程、地球科学、数学或自然科学；就读于四年制院校",
       "sessions": []
     },
     {
@@ -3784,6 +4533,83 @@
       "sessions": []
     },
     {
+      "id": "crm-hypatia:2027",
+      "edition_id": "crm-hypatia:2027",
+      "programme_id": "crm-hypatia",
+      "source_url": "https://www.crm.cat/hypatia-2027/",
+      "application_url": "https://form.jotform.com/262571893263364",
+      "countries": [],
+      "cities": [],
+      "venues": [
+        "Centre de Recerca Matemàtica (CRM), Bellaterra (Barcelona)"
+      ],
+      "location_basis": "unknown",
+      "levels": [
+        "phd",
+        "early-career"
+      ],
+      "benefits": [],
+      "filter_topics": [],
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/hypatia-graduate-summer-school-ae612153.html",
+      "programme_language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/hypatia-graduate-summer-school-ae612153.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/hypatia-graduate-summer-school-ae612153.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/hypatia-graduate-summer-school-ae612153.html"
+      },
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/crm-hypatia-2027-57002e6b.html",
+      "language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/crm-hypatia-2027-57002e6b.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/crm-hypatia-2027-57002e6b.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/crm-hypatia-2027-57002e6b.html"
+      },
+      "official_url": "https://form.jotform.com/262571893263364",
+      "title": "Hypatia Graduate Summer School 2027",
+      "title_zh": "Hypatia Graduate Summer School 2027",
+      "type": "summer school",
+      "organizer": "Centre de Recerca Matemàtica",
+      "organizer_zh": "Centre de Recerca Matemàtica",
+      "location": "Centre de Recerca Matemàtica (CRM), Bellaterra (Barcelona)",
+      "location_zh": "Centre de Recerca Matemàtica (CRM)，Bellaterra（巴塞罗那）",
+      "mode": "in-person",
+      "start_date": "2027-06-21",
+      "end_date": "2027-07-02",
+      "duration_days": 12,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-04-30",
+      "application_status": "open",
+      "directory_tier": "competitive-funding",
+      "funding_tier": "competitive",
+      "financial_summary": "Registration fee €160. Registration covers participation in all school activities, as well as coffee breaks, lunches, event dinner and other social activities. · Conditional accommodation grant on request with the application.",
+      "financial_summary_zh": "费用：Registration fee €160. Registration covers participation in all school activities, as well as coffee breaks, lunches, event dinner and other social activities. · accommodation grant（有条件申请，不保证获得）",
+      "fee": "Registration fee €160. Registration covers participation in all school activities, as well as coffee breaks, lunches, event dinner and other social activities.",
+      "fee_eur": 160.0,
+      "funding_available": true,
+      "funding_type": [
+        "accommodation grant"
+      ],
+      "funding_scope": "Conditional accommodation grant on request with the application.",
+      "financial_terms": {
+        "participation_fee": "Registration fee €160. Registration covers participation in all school activities, as well as coffee breaks, lunches, event dinner and other social activities.",
+        "fee_eur": 160.0,
+        "fee_status": "stated",
+        "support_status": "conditional",
+        "support_scope": "Conditional accommodation grant on request with the application.",
+        "accommodation": "conditional",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "paid",
+        "fee_options": []
+      },
+      "topics": [],
+      "primary_topics": [],
+      "secondary_topics": [],
+      "summary": "This summer school will provide an introduction to several central themes in extremal and probabilistic combinatorics through courses delivered by leading researchers in the field. The programme is aimed primarily at PhD students and early-career researchers, and will combine lectures with exercise sessions, student talks, and opportunities for informal discussion and collaboration. The free public colloquium has a separate registration form. School participants are automatically included.",
+      "summary_zh": "本期暑期学校将通过该领域顶尖研究人员的课程，介绍极值组合学与概率组合学的若干核心主题。项目主要面向博士生和早期职业研究人员，将结合讲座、习题课、学生报告以及非正式讨论与合作机会。免费公开学术报告需单独报名，暑期学校参与者自动包含在内。",
+      "eligibility": "The programme is aimed primarily at PhD students and early-career researchers, and will combine lectures with exercise sessions, student talks, and opportunities for informal discussion and collaboration.",
+      "eligibility_zh": "项目主要面向博士生和早期职业研究人员，将结合讲座、习题课、学生报告以及非正式讨论与合作机会。",
+      "sessions": []
+    },
+    {
       "id": "bergen-summer-research-school:2027",
       "edition_id": "bergen-summer-research-school:2027",
       "programme_id": "bergen-summer-research-school",
@@ -3878,6 +4704,190 @@
       "summary_zh": "每年夏季，我们汇聚来自世界各地的100名博士生和研究人员，共同协作应对气候变化、不平等、健康与治理等重大全球挑战。2027年我们的主题是“道德经济”。今年，我们开设七门平行课程，面向所有学科的博士生开放。作为参与者，你将获得：",
       "eligibility": "To qualify, applicants must be registered PhD candidates at an accredited academic institution. BSRS courses are open to current PhD students; junior researchers, including those nearing completion of a master's degree with substantial work experience; and recent PhD graduates and postdoctoral researchers. Participants must have a strong command of English. Only eligible applicants will be considered.",
       "eligibility_zh": "申请者须为经认证学术机构注册的博士候选人。BSRS课程面向在读博士生；初级研究人员，包括即将完成硕士学位且具有丰富工作经验者；以及近期博士毕业生和博士后研究人员。参与者须具备较强的英语能力。仅符合条件的申请者会被考虑。",
+      "sessions": []
+    },
+    {
+      "id": "discovery-track:c1f0c180f5182702dc0a2288d97d41af01392dcb6f3131eb44f078a5d8989f71:2027",
+      "edition_id": "discovery-track:c1f0c180f5182702dc0a2288d97d41af01392dcb6f3131eb44f078a5d8989f71:2027",
+      "programme_id": "track:c1f0c180f5182702dc0a2288d97d41af01392dcb6f3131eb44f078a5d8989f71",
+      "source_url": "https://training.vbc.ac.at/summer-school/",
+      "application_url": "https://training.vbc.ac.at/how-to-apply/",
+      "countries": [],
+      "cities": [],
+      "venues": [],
+      "location_basis": "unknown",
+      "levels": [
+        "undergraduate",
+        "master"
+      ],
+      "benefits": [
+        "salary",
+        "travel"
+      ],
+      "filter_topics": [
+        "artificial intelligence",
+        "bioinformatics",
+        "neuroscience"
+      ],
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/vienna-biocenter-summer-school-open-program-e4f0f96a.html",
+      "programme_language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/vienna-biocenter-summer-school-open-program-e4f0f96a.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/vienna-biocenter-summer-school-open-program-e4f0f96a.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/vienna-biocenter-summer-school-open-program-e4f0f96a.html"
+      },
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/discovery-track-c1f0c180f5182702dc0a2288d97d41af01392dcb6f3131eb44f078-43339e4d.html",
+      "language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/discovery-track-c1f0c180f5182702dc0a2288d97d41af01392dcb6f3131eb44f078-43339e4d.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/discovery-track-c1f0c180f5182702dc0a2288d97d41af01392dcb6f3131eb44f078-43339e4d.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/discovery-track-c1f0c180f5182702dc0a2288d97d41af01392dcb6f3131eb44f078-43339e4d.html"
+      },
+      "official_url": "https://training.vbc.ac.at/how-to-apply/",
+      "title": "Vienna BioCenter Summer School 2027 – Open Program",
+      "title_zh": "Vienna BioCenter Summer School 2027 – 开放项目",
+      "type": "summer school",
+      "organizer": "Vienna BioCenter",
+      "organizer_zh": "Vienna BioCenter",
+      "location": "Vienna",
+      "location_zh": "维也纳",
+      "mode": "in-person",
+      "start_date": "2027-07-01",
+      "end_date": "2027-08-31",
+      "duration_days": 62,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-01-11",
+      "application_status": "open",
+      "directory_tier": "funded-or-low-fee",
+      "funding_tier": "funded",
+      "financial_summary": "travel grant, stipend, financial support · €820",
+      "financial_summary_zh": "差旅资助、津贴、经济资助 · 金额未说明",
+      "fee": "",
+      "fee_eur": null,
+      "funding_available": true,
+      "funding_type": [
+        "travel grant",
+        "stipend",
+        "financial support"
+      ],
+      "funding_scope": "",
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "offered",
+        "support_scope": "",
+        "accommodation": "covered",
+        "meals": "unknown",
+        "travel_support": "offered",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "topics": [
+        "artificial intelligence",
+        "bioinformatics",
+        "neuroscience"
+      ],
+      "primary_topics": [
+        "artificial intelligence",
+        "bioinformatics",
+        "neuroscience"
+      ],
+      "secondary_topics": [],
+      "summary": "Each fellow will be allocated a faculty member, with whom they will work closely. The research project will focus on a current topic in the allocated lab. Supported by a member of the laboratory the scholar will be expected to perform experiments, analyse data, generate ideas, and discuss their results.",
+      "summary_zh": "每位学员将分配一名教职人员，并与其密切合作。研究项目将聚焦于所分配实验室当前的一个课题。在实验室成员的支持下，学员需开展实验、分析数据、提出想法并讨论结果。",
+      "eligibility": "The key rule: at least 2 full years of university study completed before 30 June 2027, and still enrolled when the program starts. Your degree must be in a Life Science or directly related field. The Open Program requires at least 3 months of laboratory or research project experience before you apply.",
+      "eligibility_zh": "关键规则：须在2027年6月30日前完成至少2个完整学年的大学学习，且项目开始时仍在读。学位须为生命科学或直接相关领域。开放项目要求申请前具备至少3个月的实验室或研究项目经历。",
+      "sessions": []
+    },
+    {
+      "id": "discovery-track:026b304e438f16ba3cf5d1d4e3bd8cb3341950609b8ed3634e0ee1928f387de3:2027",
+      "edition_id": "discovery-track:026b304e438f16ba3cf5d1d4e3bd8cb3341950609b8ed3634e0ee1928f387de3:2027",
+      "programme_id": "track:026b304e438f16ba3cf5d1d4e3bd8cb3341950609b8ed3634e0ee1928f387de3",
+      "source_url": "https://training.vbc.ac.at/summer-school/",
+      "application_url": "https://training.vbc.ac.at/how-to-apply/",
+      "countries": [],
+      "cities": [],
+      "venues": [],
+      "location_basis": "unknown",
+      "levels": [
+        "undergraduate",
+        "master"
+      ],
+      "benefits": [
+        "salary",
+        "travel"
+      ],
+      "filter_topics": [
+        "artificial intelligence",
+        "bioinformatics",
+        "neuroscience"
+      ],
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/vienna-biocenter-summer-school-talents-for-future-cae90375.html",
+      "programme_language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/vienna-biocenter-summer-school-talents-for-future-cae90375.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/vienna-biocenter-summer-school-talents-for-future-cae90375.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/vienna-biocenter-summer-school-talents-for-future-cae90375.html"
+      },
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/discovery-track-026b304e438f16ba3cf5d1d4e3bd8cb3341950609b8ed3634e0ee1-520f4746.html",
+      "language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/discovery-track-026b304e438f16ba3cf5d1d4e3bd8cb3341950609b8ed3634e0ee1-520f4746.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/discovery-track-026b304e438f16ba3cf5d1d4e3bd8cb3341950609b8ed3634e0ee1-520f4746.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/discovery-track-026b304e438f16ba3cf5d1d4e3bd8cb3341950609b8ed3634e0ee1-520f4746.html"
+      },
+      "official_url": "https://training.vbc.ac.at/how-to-apply/",
+      "title": "Vienna BioCenter Summer School 2027 – Talents for Future",
+      "title_zh": "Vienna BioCenter Summer School 2027 – Talents for Future",
+      "type": "summer school",
+      "organizer": "Vienna BioCenter",
+      "organizer_zh": "Vienna BioCenter",
+      "location": "Vienna",
+      "location_zh": "维也纳",
+      "mode": "in-person",
+      "start_date": "2027-06-01",
+      "end_date": "2027-08-31",
+      "duration_days": 92,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-01-11",
+      "application_status": "open",
+      "directory_tier": "funded-or-low-fee",
+      "funding_tier": "funded",
+      "financial_summary": "travel grant, stipend, financial support · €820",
+      "financial_summary_zh": "差旅资助、津贴、经济资助 · 金额未说明",
+      "fee": "",
+      "fee_eur": null,
+      "funding_available": true,
+      "funding_type": [
+        "travel grant",
+        "stipend",
+        "financial support"
+      ],
+      "funding_scope": "",
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "offered",
+        "support_scope": "",
+        "accommodation": "covered",
+        "meals": "unknown",
+        "travel_support": "offered",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "topics": [
+        "artificial intelligence",
+        "bioinformatics",
+        "neuroscience"
+      ],
+      "primary_topics": [
+        "artificial intelligence",
+        "bioinformatics",
+        "neuroscience"
+      ],
+      "secondary_topics": [],
+      "summary": "Each fellow will be allocated a faculty member, with whom they will work closely. The research project will focus on a current topic in the allocated lab. Supported by a member of the laboratory the scholar will be expected to perform experiments, analyse data, generate ideas, and discuss their results.",
+      "summary_zh": "每位学员将配备一名教职人员，并与其密切合作。研究项目将围绕所分配实验室当前的一个课题展开。在实验室成员的支持下，学员需开展实验、分析数据、提出想法并讨论结果。",
+      "eligibility": "The Talents for Future Program is open only to students who are currently enrolled at a university in one of the countries listed on the application page. You must have completed at least 2 full years of university study by 31 May 2027 and still be enrolled when the program begins. Your degree must be in a Life Science or allied field. Prior laboratory experience is not required. In addition to the country requirement, Talents for Future applicants must meet both of the following criteria: You study at a university with limited research infrastructure and/or no access to international research networks or exchange programs. You have had little or no prior research internships, summer schools, or laboratory placements, and have very limited professional networks in science.",
+      "eligibility_zh": "Talents for Future 项目仅面向目前就读于申请页面所列国家之一的高校学生。截至 2027 年 5 月 31 日，你必须已完成至少 2 个完整学年的大学学习，并且在项目开始时仍处于在读状态。你的学位须属于生命科学或相关领域。不要求有实验室经历。除国家要求外，Talents for Future 申请者还须同时满足以下两项条件：你就读于研究基础设施有限和/或无法接触国际研究网络或交流项目的高校；你此前几乎没有或完全没有研究实习、暑期学校或实验室实习经历，且在科学领域的职业人脉非常有限。",
       "sessions": []
     },
     {
@@ -4536,98 +5546,6 @@
       "sessions": []
     },
     {
-      "id": "rutgers-philosophy-summer-institute:2027",
-      "edition_id": "rutgers-philosophy-summer-institute:2027",
-      "programme_id": "rutgers-philosophy-summer-institute",
-      "source_url": "https://philosophy.sas.rutgers.edu/philosophyevents/summer-institute",
-      "application_url": "https://philosophy.sas.rutgers.edu/philosophyevents/summer-institute",
-      "countries": [],
-      "cities": [],
-      "venues": [],
-      "location_basis": "unknown",
-      "levels": [
-        "undergraduate"
-      ],
-      "benefits": [
-        "salary"
-      ],
-      "filter_topics": [
-        "philosophy",
-        "statistics",
-        "probability",
-        "history"
-      ],
-      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/rutgers-summer-doctoral-institute-in-philosophy-52fe323c.html",
-      "programme_language_urls": {
-        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/rutgers-summer-doctoral-institute-in-philosophy-52fe323c.html",
-        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/rutgers-summer-doctoral-institute-in-philosophy-52fe323c.html",
-        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/rutgers-summer-doctoral-institute-in-philosophy-52fe323c.html"
-      },
-      "url": "https://lione12138.github.io/summer-school-radar/opportunities/rutgers-philosophy-summer-institute-2027-33c53259.html",
-      "language_urls": {
-        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/rutgers-philosophy-summer-institute-2027-33c53259.html",
-        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/rutgers-philosophy-summer-institute-2027-33c53259.html",
-        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/rutgers-philosophy-summer-institute-2027-33c53259.html"
-      },
-      "official_url": "https://philosophy.sas.rutgers.edu/philosophyevents/summer-institute",
-      "title": "Rutgers Summer Doctoral Institute in Philosophy",
-      "title_zh": "Rutgers Summer Doctoral Institute in Philosophy",
-      "type": "summer institute",
-      "organizer": "Rutgers University :: Department of Philosophy",
-      "organizer_zh": "Rutgers University :: Department of Philosophy",
-      "location": "North America",
-      "location_zh": "北美",
-      "mode": "in-person",
-      "start_date": "2027-06-21",
-      "end_date": "2027-06-27",
-      "duration_days": 7,
-      "flexible_research_dates": false,
-      "application_deadline": "2027-05-04",
-      "application_status": "open",
-      "directory_tier": "funded-or-low-fee",
-      "funding_tier": "funded",
-      "financial_summary": "stipend · $250",
-      "financial_summary_zh": "津贴 · 金额未说明",
-      "fee": "",
-      "fee_eur": null,
-      "funding_available": true,
-      "funding_type": [
-        "stipend"
-      ],
-      "funding_scope": "",
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "offered",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "offered",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "topics": [
-        "philosophy",
-        "statistics",
-        "probability",
-        "history"
-      ],
-      "primary_topics": [
-        "philosophy"
-      ],
-      "secondary_topics": [
-        "statistics",
-        "probability",
-        "history"
-      ],
-      "summary": "Rutgers University will sponsor the 2027 SUMMER DOCTORAL INSTITUTE IN PHILOSOPHY. Rutgers University will sponsor the 2027 SUMMER DOCTORAL INSTITUTE IN PHILOSOPHY. This seven day program is designed to serve undergraduate students from a variety of different backgrounds that should be better represented in philosophy than they have been. It will introduce them to numerous areas of specialization within the discipline of philosophy, giving students a better idea of what graduate studies in philosophy is about, and exploring various views about what it means to be a professional philosopher. Up to fifteen students will be given the opportunity…",
-      "summary_zh": "Rutgers University 将资助2027年 SUMMER DOCTORAL INSTITUTE IN PHILOSOPHY。Rutgers University 将资助2027年 SUMMER DOCTORAL INSTITUTE IN PHILOSOPHY。该项目为期七天，旨在服务来自不同背景、在哲学领域应有更好代表性的本科生。项目将向他们介绍哲学学科内的多个专业领域，让学生更好地了解哲学研究生学习的内容，并探讨关于成为职业哲学家的不同观点。最多十五名学生将获得机会……",
-      "eligibility": "",
-      "eligibility_zh": "",
-      "sessions": []
-    },
-    {
       "id": "viasm-iamp-probability-mathematical-physics:2027",
       "edition_id": "viasm-iamp-probability-mathematical-physics:2027",
       "programme_id": "viasm-iamp-probability-mathematical-physics",
@@ -4803,6 +5721,102 @@
       "summary_zh": "CESM Tutorial 包括气候系统模拟讲座、运行 CESM、修改组件和分析数据的实践环节、与 CESM 科学家的小组讨论，以及学员交流活动。",
       "eligibility": "The CESM tutorial is targeted to individuals with no or little experience with CESM. It provides attendees with a solid scientific understanding of the CESM components and the basic building blocks to start running the model. We welcome applications from students, postdocs, research scientists, and faculty members, especially from individuals whose research / career would benefit from using CESM.",
       "eligibility_zh": "CESM Tutorial 面向没有或仅有少量 CESM 使用经验的人士。培训将使学员对 CESM 各组件形成扎实的科学理解，并掌握开始运行该模型的基本要素。欢迎学生、博士后、研究科学家和教职人员申请，尤其是其研究或职业发展将受益于使用 CESM 的人士。",
+      "sessions": []
+    },
+    {
+      "id": "uc-astrotech-school:2027",
+      "edition_id": "uc-astrotech-school:2027",
+      "programme_id": "uc-astrotech-school",
+      "source_url": "https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/announcing-2027-astrotech-summer-school/",
+      "application_url": "https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/announcing-2027-astrotech-summer-school/",
+      "countries": [],
+      "cities": [],
+      "venues": [
+        "UC Berkeley campus"
+      ],
+      "location_basis": "unknown",
+      "levels": [
+        "undergraduate"
+      ],
+      "benefits": [
+        "waiver"
+      ],
+      "filter_topics": [
+        "physics",
+        "astrophysics",
+        "astronomy",
+        "engineering",
+        "design"
+      ],
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/announcing-astrotech-summer-school-nasa-science-b746de99.html",
+      "programme_language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/announcing-astrotech-summer-school-nasa-science-b746de99.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/announcing-astrotech-summer-school-nasa-science-b746de99.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/announcing-astrotech-summer-school-nasa-science-b746de99.html"
+      },
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/uc-astrotech-school-2027-1c4a5603.html",
+      "language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/uc-astrotech-school-2027-1c4a5603.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/uc-astrotech-school-2027-1c4a5603.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/uc-astrotech-school-2027-1c4a5603.html"
+      },
+      "official_url": "https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/announcing-2027-astrotech-summer-school/",
+      "title": "Announcing 2027 AstroTech Summer School - NASA Science",
+      "title_zh": "宣布2027年AstroTech暑期学校 - NASA Science",
+      "type": "summer school",
+      "organizer": "NASA Science",
+      "organizer_zh": "NASA Science",
+      "location": "UC Berkeley campus",
+      "location_zh": "UC Berkeley campus",
+      "mode": "in-person",
+      "start_date": "2027-06-21",
+      "end_date": "2027-06-25",
+      "duration_days": 5,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-02-05",
+      "application_status": "open",
+      "directory_tier": "funded-or-low-fee",
+      "funding_tier": "funded",
+      "financial_summary": "fee waiver · Check official coverage conditions",
+      "financial_summary_zh": "费用减免 · 覆盖条件以官网为准",
+      "fee": "",
+      "fee_eur": null,
+      "funding_available": true,
+      "funding_type": [
+        "fee waiver"
+      ],
+      "funding_scope": "",
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "offered",
+        "support_scope": "",
+        "accommodation": "conditional",
+        "meals": "unknown",
+        "travel_support": "conditional",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "topics": [
+        "physics",
+        "astrophysics",
+        "astronomy",
+        "engineering",
+        "design"
+      ],
+      "primary_topics": [
+        "physics",
+        "astrophysics",
+        "astronomy",
+        "engineering",
+        "design"
+      ],
+      "secondary_topics": [],
+      "summary": "The Institute for Scientist & Engineer Educators (ISEE) at University of California Observatories and the University of California, Berkeley is pleased to announce the 2027 AstroTech Summer School to be held on the UC Berkeley campus June 21-25, 2027 . The AstroTech Summer School is designed for upper-level undergraduate students and early graduate students interested in pursuing a career in astronomical instrumentation and with a demonstrated interest in creating communities of practice where all students are welcome.",
+      "summary_zh": "University of California Observatories与University of California, Berkeley的Institute for Scientist & Engineer Educators（ISEE）欣然宣布，2027年AstroTech暑期学校将于2027年6月21日至25日在UC Berkeley campus举办。AstroTech暑期学校面向有意从事天文仪器职业的高年级本科生和早期研究生，并要求申请者展现出致力于创建欢迎所有学生的实践社群的兴趣。",
+      "eligibility": "",
+      "eligibility_zh": "",
       "sessions": []
     },
     {
@@ -7061,6 +8075,100 @@
       "sessions": []
     },
     {
+      "id": "pretoria-makerere-business-rights:2027",
+      "edition_id": "pretoria-makerere-business-rights:2027",
+      "programme_id": "pretoria-makerere-business-rights",
+      "source_url": "https://www.chr.up.ac.za/courses-presented/business-and-human-rights",
+      "application_url": "https://www.chr.up.ac.za/courses-presented/business-and-human-rights",
+      "countries": [
+        "Uganda"
+      ],
+      "cities": [
+        "Kampala"
+      ],
+      "venues": [],
+      "location_basis": "country_label",
+      "levels": [],
+      "benefits": [],
+      "filter_topics": [
+        "artificial intelligence",
+        "law",
+        "international law",
+        "political science",
+        "sociology"
+      ],
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/advanced-human-rights-course-business-and-human-rights-in--c60a54f4.html",
+      "programme_language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/advanced-human-rights-course-business-and-human-rights-in--c60a54f4.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/advanced-human-rights-course-business-and-human-rights-in--c60a54f4.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/advanced-human-rights-course-business-and-human-rights-in--c60a54f4.html"
+      },
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/pretoria-makerere-business-rights-2027-fc0ac27e.html",
+      "language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/pretoria-makerere-business-rights-2027-fc0ac27e.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/pretoria-makerere-business-rights-2027-fc0ac27e.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/pretoria-makerere-business-rights-2027-fc0ac27e.html"
+      },
+      "official_url": "https://www.chr.up.ac.za/courses-presented/business-and-human-rights",
+      "title": "Advanced Human Rights Course: Business and Human Rights in Africa",
+      "title_zh": "高级人权课程：非洲商业与人权",
+      "type": "short course",
+      "organizer": "University of Pretoria and Makerere University Business and Human Rights in Africa Short Course",
+      "organizer_zh": "University of Pretoria and Makerere University Business and Human Rights in Africa Short Course",
+      "location": "Kampala, Uganda",
+      "location_zh": "乌干达坎帕拉",
+      "mode": "hybrid",
+      "start_date": "2027-05-03",
+      "end_date": "2027-05-07",
+      "duration_days": 5,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-04-09",
+      "application_status": "open",
+      "directory_tier": "competitive-funding",
+      "funding_tier": "competitive",
+      "financial_summary": "$250 (USD) · Participants wishing to attend physically are required to write a short motivation for attending the course in person. A limited number of scholarships are available. These scholarships are awarded on a very competitive basis.",
+      "financial_summary_zh": "费用：$250 (USD) · 奖学金（有条件申请，不保证获得）",
+      "fee": "$250 (USD)",
+      "fee_eur": 237.5,
+      "funding_available": true,
+      "funding_type": [
+        "scholarship"
+      ],
+      "funding_scope": "Participants wishing to attend physically are required to write a short motivation for attending the course in person. A limited number of scholarships are available. These scholarships are awarded on a very competitive basis.",
+      "financial_terms": {
+        "participation_fee": "$250 (USD)",
+        "fee_eur": 237.5,
+        "fee_status": "stated",
+        "support_status": "conditional",
+        "support_scope": "Participants wishing to attend physically are required to write a short motivation for attending the course in person. A limited number of scholarships are available. These scholarships are awarded on a very competitive basis.",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "paid",
+        "fee_options": []
+      },
+      "topics": [
+        "artificial intelligence",
+        "law",
+        "international law",
+        "political science",
+        "sociology"
+      ],
+      "primary_topics": [
+        "artificial intelligence",
+        "law",
+        "international law",
+        "political science",
+        "sociology"
+      ],
+      "secondary_topics": [],
+      "summary": "The Centre for Human Rights, University of Pretoria, in collaboration with the Norwegian Centre for Human Rights and the faculty of Law, Makerere University, will host a 6-day intensive short course on Business and Human Rights from 3 to 7 May 2027 at the Makerere University, Kampala, Uganda. Course date: 3 - 7 May 2027 Venue: Hybrid Online (Zoom) In-person (kampala, Uganda)",
+      "summary_zh": "比勒陀利亚大学人权中心将与挪威人权中心及Makerere University法学院合作，于2027年5月3日至7日在乌干达坎帕拉的Makerere University举办为期6天的商业与人权强化短期课程。课程日期：2027年5月3日至7日；地点：混合形式，线上（Zoom）及线下（乌干达坎帕拉）。",
+      "eligibility": "A high proficiency in English is required to attend this course. All lectures and materials are in English. Prior to applying for this course, please read through the information on the practical Information and the payment details pages. * Please note that in order to apply for any of the Advanced Human Rights Courses, you are required to use a Google Gmail account.",
+      "eligibility_zh": "参加本课程需具备较高的英语水平。所有讲座和材料均为英文。申请本课程前，请阅读实用信息页面和付款详情页面上的信息。* 请注意，申请任何高级人权课程均须使用Google Gmail账户。",
+      "sessions": []
+    },
+    {
       "id": "https://cimpa.info/index.php/en/ecoles/mathematical-modeling-and-machine-learning-biomedicine-and-public-health#2027-05-31",
       "edition_id": "https://cimpa.info/index.php/en/ecoles/mathematical-modeling-and-machine-learning-biomedicine-and-public-health#2027-05-31",
       "programme_id": "programme:7e6177a5104459ba",
@@ -7794,104 +8902,73 @@
       "sessions": []
     },
     {
-      "id": "utah-intelligent-systems-reu:2027",
-      "edition_id": "utah-intelligent-systems-reu:2027",
-      "programme_id": "utah-intelligent-systems-reu",
-      "source_url": "https://www.ece.utah.edu/reu-site-program/",
-      "application_url": "https://etap.nsf.gov/award/7581/opportunity/12287",
+      "id": "msk-medical-student-summer:2027",
+      "edition_id": "msk-medical-student-summer:2027",
+      "programme_id": "msk-medical-student-summer",
+      "source_url": "https://www.mskcc.org/hcp-education-training/medical-student-opportunities/summer-fellowship/medical-students-faqs",
+      "application_url": "https://www.mskcc.org/hcp-education-training/medical-student-opportunities/summer-fellowship/medical-students-faqs",
       "countries": [],
       "cities": [],
       "venues": [],
       "location_basis": "unknown",
-      "levels": [
-        "undergraduate"
-      ],
-      "benefits": [
-        "salary"
-      ],
-      "filter_topics": [
-        "engineering",
-        "remote sensing",
-        "artificial intelligence",
-        "machine learning",
-        "optimization",
-        "design",
-        "neuroscience"
-      ],
-      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/an-nsf-research-experience-for-undergraduates-reu-program-daf2bd2a.html",
+      "levels": [],
+      "benefits": [],
+      "filter_topics": [],
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/msk-medical-student-summer-research-fellowship-2131007e.html",
       "programme_language_urls": {
-        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/an-nsf-research-experience-for-undergraduates-reu-program-daf2bd2a.html",
-        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/an-nsf-research-experience-for-undergraduates-reu-program-daf2bd2a.html",
-        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/an-nsf-research-experience-for-undergraduates-reu-program-daf2bd2a.html"
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/msk-medical-student-summer-research-fellowship-2131007e.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/msk-medical-student-summer-research-fellowship-2131007e.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/msk-medical-student-summer-research-fellowship-2131007e.html"
       },
-      "url": "https://lione12138.github.io/summer-school-radar/opportunities/utah-intelligent-systems-reu-2027-9276f88e.html",
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/msk-medical-student-summer-2027-833fcbd4.html",
       "language_urls": {
-        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/utah-intelligent-systems-reu-2027-9276f88e.html",
-        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/utah-intelligent-systems-reu-2027-9276f88e.html",
-        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/utah-intelligent-systems-reu-2027-9276f88e.html"
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/msk-medical-student-summer-2027-833fcbd4.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/msk-medical-student-summer-2027-833fcbd4.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/msk-medical-student-summer-2027-833fcbd4.html"
       },
-      "official_url": "https://etap.nsf.gov/award/7581/opportunity/12287",
-      "title": "An NSF Research Experience for Undergraduates (REU) Program",
-      "title_zh": "NSF本科生研究体验（REU）项目",
+      "official_url": "https://www.mskcc.org/hcp-education-training/medical-student-opportunities/summer-fellowship/medical-students-faqs",
+      "title": "MSK 2027 Medical Student Summer Research Fellowship",
+      "title_zh": "MSK 2027 医学生暑期研究奖学金",
       "type": "summer_research_programme",
-      "organizer": "Electrical & Computer Engineering | University of Utah",
-      "organizer_zh": "Electrical & Computer Engineering | University of Utah",
-      "location": "North America",
-      "location_zh": "北美",
+      "organizer": "Memorial Sloan Kettering Medical Student Fellowship",
+      "organizer_zh": "Memorial Sloan Kettering Medical Student Fellowship",
+      "location": "New York, NY",
+      "location_zh": "纽约州纽约市",
       "mode": "in-person",
-      "start_date": "2027-05-24",
-      "end_date": "2027-07-30",
-      "duration_days": 68,
+      "start_date": "2027-06-14",
+      "end_date": "2027-08-06",
+      "duration_days": 54,
       "flexible_research_dates": false,
-      "application_deadline": "2027-02-03",
+      "application_deadline": "2027-01-29",
       "application_status": "open",
-      "directory_tier": "competitive-funding",
-      "funding_tier": "competitive",
-      "financial_summary": "stipend · $7,000",
-      "financial_summary_zh": "津贴 · 金额未说明",
+      "directory_tier": "official-listing",
+      "funding_tier": "unresolved",
+      "financial_summary": "Funding or fee not stated",
+      "financial_summary_zh": "资助或费用未说明",
       "fee": "",
       "fee_eur": null,
-      "funding_available": true,
-      "funding_type": [
-        "stipend"
-      ],
+      "funding_available": null,
+      "funding_type": [],
       "funding_scope": "",
       "financial_terms": {
         "participation_fee": "",
         "fee_eur": null,
         "fee_status": "unknown",
-        "support_status": "conditional",
+        "support_status": "unknown",
         "support_scope": "",
         "accommodation": "unknown",
         "meals": "unknown",
-        "travel_support": "conditional",
+        "travel_support": "unknown",
         "cost_status": "unknown",
         "fee_options": []
       },
-      "topics": [
-        "engineering",
-        "remote sensing",
-        "artificial intelligence",
-        "machine learning",
-        "optimization",
-        "design",
-        "neuroscience"
-      ],
-      "primary_topics": [
-        "engineering"
-      ],
-      "secondary_topics": [
-        "remote sensing",
-        "artificial intelligence",
-        "machine learning",
-        "optimization",
-        "design",
-        "neuroscience"
-      ],
-      "summary": "Join undergraduate students from colleges and universities from across the United States in the Electrical and Computer Engineering Department at the University of Utah for a 10-week Research Experience for Undergraduates (REU) summer program. The theme of this program is intelligent systems that perceive and respond to the world around them, better utilize scarce resources, and provide increased reliability, comfort, and convenience. This REU Site will connect students with mentors and research projects relating to wearable and implantable healthcare, communications and infrastructure, and vision and imaging. Aside from working on their…",
-      "summary_zh": "加入来自美国各地高校的本科生，在University of Utah电气与计算机工程系参加为期10周的本科生研究体验（REU）暑期项目。本项目主题为智能系统，使其能够感知并响应周围世界、更好地利用稀缺资源，并提高可靠性、舒适度和便利性。该REU站点将为学生联系导师及与可穿戴和植入式医疗、通信与基础设施、视觉与成像相关的研究项目。除开展……",
-      "eligibility": "Important Dates and Details Program Dates: May 24 – July 30, 2027 Move-In Day: May 24, 2027 Move-Out Day: July 31, 2027 Application deadline: Feb. 3, 2027 Time Commitment: 40 hours per week Applicants must be: U.S.",
-      "eligibility_zh": "重要日期与详情 项目日期：2027年5月24日–7月30日 入住日：2027年5月24日 退房日：2027年7月31日 申请截止日期：2027年2月3日 时间投入：每周40小时 申请人必须为：美国",
+      "topics": [],
+      "primary_topics": [],
+      "secondary_topics": [],
+      "summary": "The summer program includes mandatory lectures, events, and team-building activities at our main campus in NYC (1275 York Avenue, New York, NY 10065). A calendar of events will be distributed prior to the start of the program. Because hands-on research experience is a core requirement, students will have an assigned desk onsite for the duration of the summer. Daily schedules will be determined by the research department in which each student is placed. Students typically follow the schedule of their faculty sponsor or the schedule that best meets the needs of the lab.",
+      "summary_zh": "暑期项目包括在纽约市主校区（1275 York Avenue, New York, NY 10065）必须参加的讲座、活动和团队建设活动。活动日程表将在项目开始前分发。由于实践研究经验是核心要求，学生将在整个暑期期间获得校内指定工位。每日日程将由学生所在的研究部门确定。学生通常遵循其导师的日程安排，或最符合实验室需求的日程安排。",
+      "eligibility": "",
+      "eligibility_zh": "",
       "sessions": []
     },
     {
@@ -7978,6 +9055,218 @@
       "summary_zh": "今年夏天，来 Wormsloe Historic Site 探索 Georgia Coast 的历史。Wormsloe 位于 Georgia 州 Savannah 以南，历史底蕴丰富，可追溯至种植园时代和殖民时代，乃至约4500年前 Ancestral Muskogean 群体首次定居 Georgia coast 的时期。Enfulletv-Mocvse in Archaeology Field School（Muskogean 语意为“做考古的新方式”）是由 UGA's Department of Anthropology、Muscogee (Creek) Nation（其祖传故土覆盖 Georgia 大部分地区）、曾居住在 Wormsloe 的被奴役家庭后裔以及 Department of Natural… 合作举办的田野学校。",
       "eligibility": "",
       "eligibility_zh": "",
+      "sessions": []
+    },
+    {
+      "id": "ktu-doctoral-summer-school:2027",
+      "edition_id": "ktu-doctoral-summer-school:2027",
+      "programme_id": "ktu-doctoral-summer-school",
+      "source_url": "https://summerschool.ktu.edu/",
+      "application_url": "https://summerschool.ktu.edu/",
+      "countries": [
+        "Lithuania"
+      ],
+      "cities": [
+        "Palanga"
+      ],
+      "venues": [],
+      "location_basis": "country_label",
+      "levels": [
+        "phd"
+      ],
+      "benefits": [],
+      "filter_topics": [
+        "artificial intelligence",
+        "statistics",
+        "chemistry",
+        "architecture",
+        "agriculture",
+        "economics",
+        "history"
+      ],
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/11th-international-phd-summer-school-3ac56642.html",
+      "programme_language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/11th-international-phd-summer-school-3ac56642.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/11th-international-phd-summer-school-3ac56642.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/11th-international-phd-summer-school-3ac56642.html"
+      },
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/ktu-doctoral-summer-school-2027-7b7b0240.html",
+      "language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/ktu-doctoral-summer-school-2027-7b7b0240.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/ktu-doctoral-summer-school-2027-7b7b0240.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/ktu-doctoral-summer-school-2027-7b7b0240.html"
+      },
+      "official_url": "https://summerschool.ktu.edu/",
+      "title": "11th International PhD Summer School",
+      "title_zh": "11th International PhD Summer School",
+      "type": "summer school",
+      "organizer": "PhD Summer School",
+      "organizer_zh": "PhD Summer School",
+      "location": "Palanga, Lithuania",
+      "location_zh": "立陶宛帕兰加",
+      "mode": "in-person",
+      "start_date": "2027-05-31",
+      "end_date": "2027-06-04",
+      "duration_days": 5,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-05-21",
+      "application_status": "open",
+      "directory_tier": "verified-self-funded",
+      "funding_tier": "self-funded",
+      "financial_summary": "Fee about EUR 450",
+      "financial_summary_zh": "费用约 EUR 450",
+      "fee": "Early bird until 15 March – 400 Eur Standard fee from 16 March – 450 Eur Tuition fee for KTU, ECIU , Nordtek or SGroup doctoral students: Early bird until 15 March – 400 Eur Standard fee from 16 March – 420 Eur",
+      "fee_eur": 450.0,
+      "funding_available": false,
+      "funding_type": [],
+      "funding_scope": "",
+      "financial_terms": {
+        "participation_fee": "Early bird until 15 March – 400 Eur Standard fee from 16 March – 450 Eur Tuition fee for KTU, ECIU , Nordtek or SGroup doctoral students: Early bird until 15 March – 400 Eur Standard fee from 16 March – 420 Eur",
+        "fee_eur": 450.0,
+        "fee_status": "stated",
+        "support_status": "not_offered",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "paid",
+        "fee_options": [
+          {
+            "amount": 400.0,
+            "currency": "EUR",
+            "conditions": "Early bird until 15 March"
+          },
+          {
+            "amount": 450.0,
+            "currency": "EUR",
+            "conditions": "Standard fee from 16 March"
+          },
+          {
+            "amount": 400.0,
+            "currency": "EUR",
+            "conditions": "KTU, ECIU , Nordtek or SGroup doctoral students Early bird until 15 March"
+          },
+          {
+            "amount": 420.0,
+            "currency": "EUR",
+            "conditions": "KTU, ECIU , Nordtek or SGroup doctoral students Standard fee from 16 March"
+          }
+        ]
+      },
+      "topics": [
+        "artificial intelligence",
+        "statistics",
+        "chemistry",
+        "architecture",
+        "agriculture",
+        "economics",
+        "history"
+      ],
+      "primary_topics": [
+        "artificial intelligence",
+        "statistics",
+        "chemistry",
+        "architecture",
+        "agriculture",
+        "economics",
+        "history"
+      ],
+      "secondary_topics": [],
+      "summary": "PhD Summer School provides the opportunity for intellectually curious doctoral students to explore new knowledge, to expand cultural awareness and to exchange experience. We invite you to be part of this transformative experience! KTU PhD Summer School focuses on development of key competences required for achieving best results in successful defence of the doctoral dissertation and identifying further research directions.",
+      "summary_zh": "PhD Summer School provides the opportunity for intellectually curious doctoral students to explore new knowledge, to expand cultural awareness and to exchange experience. We invite you to be part of this transformative experience! KTU PhD Summer School focuses on development of key competences required for achieving best results in successful defence of the doctoral dissertation and identifying further research directions.",
+      "eligibility": "To participate, doctoral students should have sufficient language skills.",
+      "eligibility_zh": "参与者的博士生应具备足够的语言能力。",
+      "sessions": []
+    },
+    {
+      "id": "lucerne-law-and-the-popular:2027",
+      "edition_id": "lucerne-law-and-the-popular:2027",
+      "programme_id": "lucerne-law-and-the-popular",
+      "source_url": "https://www.unilu.ch/en/faculties/faculty-of-law/institutes-academies-research-centres/institute-for-interdisciplinary-legal-studies-lucernaiuris/critical-times/2027-law-and-the-popular/",
+      "application_url": "https://www.unilu.ch/en/faculties/faculty-of-law/institutes-academies-research-centres/institute-for-interdisciplinary-legal-studies-lucernaiuris/critical-times/2027-law-and-the-popular/",
+      "countries": [],
+      "cities": [],
+      "venues": [
+        "University of Lucerne"
+      ],
+      "location_basis": "unknown",
+      "levels": [
+        "graduate",
+        "postdoc"
+      ],
+      "benefits": [],
+      "filter_topics": [
+        "law",
+        "ai governance"
+      ],
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/law-and-the-popular-9f50e3cb.html",
+      "programme_language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/law-and-the-popular-9f50e3cb.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/law-and-the-popular-9f50e3cb.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/law-and-the-popular-9f50e3cb.html"
+      },
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/lucerne-law-and-the-popular-2027-1be485cb.html",
+      "language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/lucerne-law-and-the-popular-2027-1be485cb.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/lucerne-law-and-the-popular-2027-1be485cb.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/lucerne-law-and-the-popular-2027-1be485cb.html"
+      },
+      "official_url": "https://www.unilu.ch/en/faculties/faculty-of-law/institutes-academies-research-centres/institute-for-interdisciplinary-legal-studies-lucernaiuris/critical-times/2027-law-and-the-popular/",
+      "title": "2027: Law and the Popular",
+      "title_zh": "2027：法律与大众",
+      "type": "summer school",
+      "organizer": "University of Lucerne",
+      "organizer_zh": "University of Lucerne",
+      "location": "University of Lucerne",
+      "location_zh": "University of Lucerne",
+      "mode": "in-person",
+      "start_date": "2027-07-05",
+      "end_date": "2027-07-09",
+      "duration_days": 5,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-03-19",
+      "application_status": "open",
+      "directory_tier": "verified-self-funded",
+      "funding_tier": "self-funded",
+      "financial_summary": "Fee about EUR 495",
+      "financial_summary_zh": "费用约 EUR 495",
+      "fee": "CHF 450",
+      "fee_eur": 495.0,
+      "funding_available": null,
+      "funding_type": [],
+      "funding_scope": "",
+      "financial_terms": {
+        "participation_fee": "CHF 450",
+        "fee_eur": 495.0,
+        "fee_status": "stated",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "paid",
+        "fee_options": [
+          {
+            "amount": 450.0,
+            "currency": "CHF",
+            "conditions": ""
+          }
+        ]
+      },
+      "topics": [
+        "law",
+        "AI governance"
+      ],
+      "primary_topics": [
+        "law"
+      ],
+      "secondary_topics": [
+        "AI governance"
+      ],
+      "summary": "The popular is a site of the political – a space of struggle over meaning, power and identity. As a cultural field, it organizes the “lived-ness of life” (Grossberg 2010), articulating the material, representational and relational practices through which subjectivities are formed and social worlds made meaningful. What characterizes the popular is, in Stuart Hall’s phrase, the “state of play” (1998) of cultural relations at any given moment. The popular is never settled but continually shaped and reshaped through the shifting interplay of politics, media, cultures and publics. It has no essential content nor any “fixed subject” (Hall 1981) –…",
+      "summary_zh": "大众是政治的场域——一个围绕意义、权力与身份展开争夺的空间。作为一个文化领域，它组织起“生活的被体验性”（Grossberg 2010），将主体性得以形成、社会世界得以获得意义的物质性、表征性与关系性实践联结起来。用 Stuart Hall 的话说，大众的特征在于任一时刻文化关系的“博弈状态”（1998）。大众从未定型，而是在政治、媒体、文化与公众之间不断变化的相互作用中被持续塑造与重塑。它没有本质内容，也没有任何“固定主体”（Hall 1981）——…",
+      "eligibility": "Applications are invited from postdocs, PhDs, and advanced graduate students – of all disciplinary backgrounds – with research interests across law, critical theory and the humanities.",
+      "eligibility_zh": "面向博士后、博士生及高年级研究生开放申请，不限学科背景，研究兴趣涵盖法律、批判理论与人文领域。",
       "sessions": []
     },
     {
@@ -12595,96 +13884,6 @@
       "sessions": []
     },
     {
-      "id": "opportunities/biennial-summer-school-in-ecological-economics-2027-e6dfbd91",
-      "edition_id": "edition:74f25e2bbd24ecc7",
-      "programme_id": "programme:27ea202387100782",
-      "source_url": "https://ecologicaleconomicstuscany.ec.unipi.it/summer-schools/summer-school-2027-ecological-economics/",
-      "application_url": "https://ecologicaleconomicstuscany.ec.unipi.it/summer-schools/summer-school-2027-ecological-economics/",
-      "countries": [
-        "Italy"
-      ],
-      "cities": [
-        "Pisa"
-      ],
-      "venues": [
-        "Centro Congressi Le Benedettine (next to the Le Benedettine Residence)"
-      ],
-      "location_basis": "named_location",
-      "levels": [
-        "phd"
-      ],
-      "benefits": [],
-      "filter_topics": [
-        "economics",
-        "sustainability"
-      ],
-      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/biennial-summer-school-in-ecological-economics-7cc4a8f3.html",
-      "programme_language_urls": {
-        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/biennial-summer-school-in-ecological-economics-7cc4a8f3.html",
-        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/biennial-summer-school-in-ecological-economics-7cc4a8f3.html",
-        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/biennial-summer-school-in-ecological-economics-7cc4a8f3.html"
-      },
-      "url": "https://lione12138.github.io/summer-school-radar/opportunities/biennial-summer-school-in-ecological-economics-2027-e6dfbd91.html",
-      "language_urls": {
-        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/biennial-summer-school-in-ecological-economics-2027-e6dfbd91.html",
-        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/biennial-summer-school-in-ecological-economics-2027-e6dfbd91.html",
-        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/biennial-summer-school-in-ecological-economics-2027-e6dfbd91.html"
-      },
-      "official_url": "https://ecologicaleconomicstuscany.ec.unipi.it/summer-schools/summer-school-2027-ecological-economics/",
-      "title": "Biennial Summer School in Ecological Economics: 2027",
-      "title_zh": "生态经济学双年度暑期学校：2027",
-      "type": "summer school",
-      "organizer": "",
-      "organizer_zh": "",
-      "location": "Centro Congressi Le Benedettine (next to the Le Benedettine Residence)",
-      "location_zh": "Centro Congressi Le Benedettine（紧邻 Le Benedettine Residence）",
-      "mode": "in-person",
-      "start_date": "2027-07-09",
-      "end_date": "2027-07-17",
-      "duration_days": 9,
-      "flexible_research_dates": false,
-      "application_deadline": "2027-03-31",
-      "application_status": "open",
-      "directory_tier": "competitive-funding",
-      "funding_tier": "competitive",
-      "financial_summary": "€500 · scholarship (conditional; not guaranteed)",
-      "financial_summary_zh": "费用：€500 · 奖学金（有条件申请，不保证获得）",
-      "fee": "€500",
-      "fee_eur": 500.0,
-      "funding_available": true,
-      "funding_type": [
-        "scholarship"
-      ],
-      "funding_scope": "",
-      "financial_terms": {
-        "participation_fee": "€500",
-        "fee_eur": 500.0,
-        "fee_status": "stated",
-        "support_status": "conditional",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "paid",
-        "fee_options": []
-      },
-      "topics": [
-        "economics",
-        "sustainability"
-      ],
-      "primary_topics": [
-        "economics"
-      ],
-      "secondary_topics": [
-        "sustainability"
-      ],
-      "summary": "Upon completion of the summer school, students will understand the founding epistemological and analytical tools of ecological economics, which will be used to explore current sustainability challenges and the recent concepts of post growth/degrowth. Students will be able to formulate their own informed perspective on sustainable development, and develop realistic policies/strategies for the transition towards sustainable development.",
-      "summary_zh": "完成暑期学校后，学生将理解生态经济学的奠基性认识论与分析工具，并运用这些工具探讨当前的可持续性挑战以及近期的后增长/去增长概念。学生将能够就可持续发展形成自己的有据判断，并为向可持续发展转型制定切实可行的政策/策略。",
-      "eligibility": "The program targets PhD students wishing to deepen their knowledge about Ecological Economics.",
-      "eligibility_zh": "该项目面向希望深化生态经济学知识的博士生。",
-      "sessions": []
-    },
-    {
       "id": "csha-advanced-neuroimaging:2026",
       "edition_id": "csha-advanced-neuroimaging:2026",
       "programme_id": "csha-advanced-neuroimaging",
@@ -12776,6 +13975,105 @@
       "summary_zh": "WELCOME-Courses-Cold Spring Harbor Asia REGISTRATION TRANSPORTATION PAST EVENTS LEADING STRAND stipends POLICIES ABOUT US Cold Spring Harbor Asia A Meeting of Minds Cold Spring Harbor Asia A Meeting of Minds Cold Spring Harbor Asia A Meeting of Minds Cold Spring Harbor Asia A Mee",
       "eligibility": "",
       "eligibility_zh": "",
+      "sessions": []
+    },
+    {
+      "id": "opportunities/paris-saclay-summer-school-in-economics-23b6e9f7",
+      "edition_id": "edition:67c64edf30073526",
+      "programme_id": "programme:35a8d91713704c12",
+      "source_url": "https://ps-econ-summerschool.fr/",
+      "application_url": "https://ps-econ-summerschool.fr/applications/",
+      "countries": [],
+      "cities": [],
+      "venues": [],
+      "location_basis": "unknown",
+      "levels": [
+        "master",
+        "phd"
+      ],
+      "benefits": [],
+      "filter_topics": [
+        "economics",
+        "sustainability"
+      ],
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/paris-saclay-summer-school-in-economics-c07e47c0.html",
+      "programme_language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/paris-saclay-summer-school-in-economics-c07e47c0.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/paris-saclay-summer-school-in-economics-c07e47c0.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/paris-saclay-summer-school-in-economics-c07e47c0.html"
+      },
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/paris-saclay-summer-school-in-economics-23b6e9f7.html",
+      "language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/paris-saclay-summer-school-in-economics-23b6e9f7.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/paris-saclay-summer-school-in-economics-23b6e9f7.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/paris-saclay-summer-school-in-economics-23b6e9f7.html"
+      },
+      "official_url": "https://ps-econ-summerschool.fr/applications/",
+      "title": "Paris-Saclay Summer School in Economics",
+      "title_zh": "Paris-Saclay 经济学暑期学校",
+      "type": "summer school",
+      "organizer": "Centre for Economics at Paris-Saclay",
+      "organizer_zh": "Centre for Economics at Paris-Saclay",
+      "location": "ENS Paris-Saclay 4 avenue des Sciences 91190 Gif-sur-Yvette France",
+      "location_zh": "ENS Paris-Saclay 4 avenue des Sciences 91190 Gif-sur-Yvette France",
+      "mode": "in-person",
+      "start_date": "2027-07-05",
+      "end_date": "2027-07-10",
+      "duration_days": 6,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-01-15",
+      "application_status": "open",
+      "directory_tier": "verified-self-funded",
+      "funding_tier": "self-funded",
+      "financial_summary": "External participants — without accommodation €900 / External participants — with accommodation €2,000 / Students of the Université Paris-Saclay Free",
+      "financial_summary_zh": "费用：External participants — without accommodation €900 / External participants — with accommodation €2,000 / 学生 of the Université Paris-Saclay Free",
+      "fee": "External participants — without accommodation €900 / External participants — with accommodation €2,000 / Students of the Université Paris-Saclay Free",
+      "fee_eur": 900.0,
+      "funding_available": null,
+      "funding_type": [],
+      "funding_scope": "",
+      "financial_terms": {
+        "participation_fee": "External participants — without accommodation €900 / External participants — with accommodation €2,000 / Students of the Université Paris-Saclay Free",
+        "fee_eur": 900.0,
+        "fee_status": "stated",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "paid",
+        "fee_options": [
+          {
+            "amount": 900.0,
+            "currency": "EUR",
+            "conditions": "external participants — without accommodation"
+          },
+          {
+            "amount": 2000.0,
+            "currency": "EUR",
+            "conditions": "external participants — with accommodation"
+          },
+          {
+            "amount": 0.0,
+            "currency": "EUR",
+            "conditions": "students of the université paris-saclay"
+          }
+        ]
+      },
+      "topics": [
+        "economics",
+        "sustainability"
+      ],
+      "primary_topics": [
+        "economics"
+      ],
+      "secondary_topics": [
+        "sustainability"
+      ],
+      "summary": "The Paris-Saclay Summer School in Economics is an annual initiative of the Centre for Economics at Paris-Saclay (CEPS) , designed to bring together students and researchers around areas of economic research. The 2027 edition focuses on Sustainable Development & Inequalities , bringing together frontier research on their economic, social, and environmental dimensions. Over six days, participants will explore recent research and methodological advances through six advanced courses taught by leading scholars, complemented by two keynote lectures .",
+      "summary_zh": "The Paris-Saclay Summer School in Economics is an annual initiative of the Centre for Economics at Paris-Saclay (CEPS) , designed to bring together students and researchers around areas of economic research. The 2027 edition focuses on Sustainable Development & Inequalities , bringing together frontier research on their economic, social, and environmental dimensions. Over six days, participants will explore recent research and methodological advances through six advanced courses taught by leading scholars, complemented by two keynote lectures .",
+      "eligibility": "The Summer School welcomes PhD students and advanced Master's students in economics and related disciplines, from Paris-Saclay, other French universities, and institutions abroad.",
+      "eligibility_zh": "暑期学校欢迎来自 Paris-Saclay、其他法国大学及海外机构的经济学及相关学科博士生和高年级硕士生。",
       "sessions": []
     },
     {
