@@ -1566,3 +1566,19 @@ missing coverage. Treat changed edition IDs and ambiguous matches separately.
 Concordia was the single missing call among these five hits. A later
 isolated check timed out. The original capture recorded only fetch failure,
 so retain a bounded reason code for future runs without adding retries.
+
+### 2026-12-28 · Protect existing calls when reallocating search slots
+
+In a replay of rounds 9–12, giving all academic summer research pages
+priority over undated calls displaced a published Paris-Saclay school.
+Changing query allocation also exposed weak brochure results. Keep the
+original queue and reallocate only identified secondary or recent miss
+slots to strong alternatives. The revised replay retained all five
+published URL hits and all 24 reserved slots across 160 fetch slots,
+including three search matches on reservations. Four previously skipped
+university pages entered the queue. Their publication yield is unknown.
+
+Keep the history in the private discovery report, with an expiry independent
+of skips. Report newly eligible search editions separately from URL counts.
+The previous same-day comparison lacked ordering evidence. Require an adjacent
+healthy full scan and an audited display pool before publishing that delta.

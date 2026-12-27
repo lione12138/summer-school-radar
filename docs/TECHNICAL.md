@@ -1711,3 +1711,29 @@ queue even when the programme is already public via another route.
 The comparison measures inventory changes, without attributing them to
 search. The private discovery report records a bounded failure category
 for unsuccessful requests when available. No additional fetches are made.
+
+### Search budget and new editions
+
+The discovery queue reserves up to six of 40 pages for verified or time-limited
+rechecks. A search match on a reserved document uses one slot. It retains the
+same priority for linked evidence. The scan manifest separates
+`search_recheck_overlap` from `search_outside_reserve`.
+
+After allocating across queries and hosts, keep the unaffected selections.
+Give a new named call priority over a known third-party announcement or a
+recently fetched, unchanged document that failed extraction, hard conditions
+or an evidence-backed audit. Prefer academic research programmes among
+otherwise comparable replacements. Keep the original page ahead of weak
+snippets and auxiliary pages when there is no suitable alternative.
+
+The private report carries document and title hashes for up to four rounds
+and seven days. A skipped page does not renew this window. An approaching
+deadline within seven days cancels the delay. Failed requests never create
+a delay. Missing or mismatched reports disable history for this run.
+
+`search_eligible_editions` counts distinct approved editions reached by search.
+`search_new_editions` and `search_known_editions` compare them to the previous
+approved display pool. Missing counts mean unknown. Same-day comparison needs
+an audited snapshot and a healthy immediately preceding full scan. These
+figures measure overlap and additions relative to one scan. They do not
+establish lifetime novelty or the causal impact of a ranking change.

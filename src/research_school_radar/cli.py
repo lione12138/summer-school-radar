@@ -31,6 +31,7 @@ from .discovery_filter import (
     aggregator_discovery_leads, discovery_url_key, filter_discovery_results,
     resolution_plan,
 )
+from .discovery_history import backfill_urls, load_misses
 from .discovery_input import discovery_inputs, fetch_discovery_page
 from .linked_programme import Completion, complete_editions
 from .empty_source_recovery import (
@@ -46,7 +47,7 @@ from .perimeter_recovery import recover_perimeter
 from .programme_evidence import extract_with_programme_evidence
 from .publication import approved_scanner_records, is_display_candidate
 from .publication_batch import finalize_publication, needs_audit, refresh_scope
-from .query_metrics import capture_results, provider_contribution, query_metrics
+from .query_metrics import capture_results, provider_contribution, query_metrics, search_edition_metrics
 from .rank import rank_candidates
 from .report import update_readme, write_report
 from .review import apply_overrides, load_overrides, write_review_queue, with_current_normalization_review
@@ -337,15 +338,31 @@ def run_scan(
             }
             # Preserve the provider capture even when later fetch or AI stages fail.
             discovery_path = reports_dir / f"{search_date.isoformat()}.discovery.json"
+            # Read the previous capture before replacing a same-day report.
+            history = load_misses(reports_dir, previous_manifest, today=search_date,
+                                  round_number=discovery_stats["query_round"])
+            discovery_report["recent_misses"] = history
             write_text_atomic(discovery_path, json.dumps(discovery_report, ensure_ascii=False, indent=2))
             known_urls = {discovery_url_key(url) for page in semantic_pages for url in (page.url, page.source.url)}
             attempted = known_urls | unavailable
             unseen = [r for r in filtered_discovery.accepted if discovery_url_key(r.url) not in attempted]
             discovery_provider = "+".join(sorted({r.provider for r in search_results if r.provider})) or "none"
+            backfill = backfill_urls(unseen, history)
+            matched_rechecks: set[str] = set()
             search_results, rechecks = discovery_queue(
                 unseen, attempted, previous_snapshot, today=search_date, windows=query_config.get("recheck_windows"),
+                backfill=backfill, matched_rechecks=matched_rechecks,
             )
             discovery_report["selected_urls"] = [hit.url for hit in search_results]
+            discovery_report["matched_rechecks"] = sorted(matched_rechecks)
+            backfill -= matched_rechecks
+            selected_urls = set(discovery_report["selected_urls"])
+            discovery_stats.update(
+                search_recheck_overlap=len(matched_rechecks),
+                search_outside_reserve=len(selected_urls - matched_rechecks),
+                recent_misses_selected=len(backfill & selected_urls),
+                recent_misses_deferred=len(backfill - selected_urls),
+            )
             discovery_stats["prefilter_passed"] = len(filtered_discovery.accepted)
             accepted_keys = {discovery_url_key(r.url) for r in filtered_discovery.accepted}
             discovery_stats["already_known"] = len(accepted_keys & known_urls)
@@ -392,7 +409,8 @@ def run_scan(
             linked = complete_editions(
                 semantic_pages, discovery_candidates, profile,
                 unavailable=unavailable,
-                recheck_urls={p.url for p in discovery_pages if p.source.url in recheck_urls},
+                recheck_urls={p.url for p in discovery_pages
+                              if p.source.url in recheck_urls or p.source.url in matched_rechecks},
             )
             discovery_candidates = linked.candidates
             discovery_report["edition_links"] = linked.outcomes
@@ -536,8 +554,9 @@ def run_scan(
             )
             discovery_stats["rechecks_published"] = search_metrics(discovery_report["rechecks"])["search_published"]
             discovery_report["provider_contribution"] = provider_contribution(
-                discovery_report, approved_display, previous_snapshot,
+                discovery_report, approved_display, previous_snapshot, previous_manifest=previous_manifest,
             )
+            discovery_stats.update(search_edition_metrics(discovery_report))
             for key, (_, reference) in REFERENCE_SETS.items():
                 discovery_report[key] = score_capture(
                     discovery_report, scan_date=search_date.isoformat(), discovery=discovery_stats, reference=reference,

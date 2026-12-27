@@ -183,11 +183,40 @@ def _low_priority_title(title: str, path: str) -> bool:
     return not short and bool(_ADMISSIONS_TITLE.search(title))
 
 
+# Only these listing routes were observed relaying third-party programmes.
+# They stay eligible for backfill and never change official-resolution queries.
+_SECONDARY_SECTIONS = {
+    "inomics.com": (r"/course/[^/]+-\d+", r"inomics"),
+    "world-wide.org": (r"/workshops/[^/]+", r"world[ -]?wide"),
+    "networks.h-net.org": (r"/group/announcements/\d+/[^/]+", r"h[ -]?net"),
+    "www2.fundsforngos.org": (r"/individuals/open-call-[^/]+", r"funds[ -]?for[ -]?ngos"),
+    "morrowguide.com": (r"/opportunities/[^/]+", r"morrow[ -]?guide"),
+    "opportunitiesforeveryone.net": (r"/applications-are-now-open-for-[^/]+", r"opportunities[ -]?for[ -]?everyone"),
+}
+
+
+def secondary_listing(hit: SearchResult) -> bool:
+    parts = urlsplit(hit.url)
+    section = _SECONDARY_SECTIONS.get((parts.hostname or "").removeprefix("www."))
+    path = unquote(parts.path).casefold()
+    title = unescape(re.sub(r"<[^>]+>", "", hit.title)).strip()
+    if not section or not re.fullmatch(section[0], path.rstrip("/")):
+        return False
+    if not _PROGRAMME_RE.search(title) or not _PROGRAMME_RE.search(path.replace("-", " ")):
+        return False
+    # A publisher credit at the end is common. A publisher named in the
+    # programme itself could be hosting the course, so keep its priority.
+    brand = section[1]
+    headline = re.sub(rf"\s+[|–—-]\s+{brand}(?:\.(?:org|net|com))?$", "", title, flags=re.I)
+    return not re.search(rf"\b{brand}\b", f"{headline} {path}", re.I)
+
+
 def page_priority(hit: SearchResult, today: date) -> tuple[bool, bool, bool, bool]:
     """Prioritize named current calls using only replayable titles and URL paths."""
     title = unescape(re.sub(r"<[^>]+>", "", hit.title)).strip()
     parts = urlsplit(hit.url)
     path = unquote(parts.path).casefold()
+    host = parts.hostname or ""
     # An explicit title supersedes a stale slug. A posting date, tracking
     # parameter or search query alone cannot establish the edition.
     years = _YEAR_RE.findall(title) or _EDITION_PATH.findall(path)
@@ -204,7 +233,6 @@ def page_priority(hit: SearchResult, today: date) -> tuple[bool, bool, bool, boo
             or _low_priority_title(title, path)):
         deferred = True
     call = bool(_CALL_TITLE.search(title))
-    host = parts.hostname or ""
     academic = bool(_ACADEMIC_HOST_RE.search(host))
     dedicated = re.search(r"(?:summer|winter|spring|autumn|field)-?(?:school|students?)", host)
     # A year in a jobs board, blog or scholarship portal headline alone

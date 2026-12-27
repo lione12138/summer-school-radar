@@ -125,19 +125,38 @@ def _edition(row) -> str:
     return content_hash(row.identity_key.strip() or f"{programme}|{row.start_date}|{row.end_date}")[:24]
 
 
-def _prior_eligible(snapshot: dict, day: date) -> list[str] | None:
+def _adjacent_full_scan(manifest: dict | None, day: date, query_round: int | None) -> bool:
+    """A same-day timestamp alone cannot order a retry and a completed scan."""
+    if (not isinstance(manifest, dict) or manifest.get("mode") != "full" or manifest.get("healthy") is not True
+            or manifest.get("generated") != day.isoformat() or type(query_round) is not int):
+        return False
+    ai = manifest.get("ai")
+    if (not isinstance(ai, dict) or ai.get("broad_discovery_enabled", True) is not True
+            or ai.get("llm_extraction_enabled", True) is not True):
+        return False
+    discovery = ai.get("broad_discovery")
+    previous = discovery.get("query_round") if isinstance(discovery, dict) else None
+    return type(previous) is int and previous > 0 and previous + 1 == query_round
+
+
+def _prior_eligible(snapshot: dict, day: date, *, previous_manifest=None, query_round=None) -> list[str] | None:
     """Compare against the prior eligible display pool, never the scanner pool."""
     from .record_audit import reviewed_facts
     from .snapshot_validation import SnapshotValidationError, validate_audit_scope
 
     try:
         previous = date.fromisoformat(snapshot["generated"])
-        if previous >= day or not isinstance(snapshot["opportunities"], list):
+        if previous > day or not isinstance(snapshot["opportunities"], list):
             return None
         proof = snapshot.get("publication_audit")
         if "publication_audit" in snapshot:
             validate_audit_scope(proof)
             approved = set(proof.get("approved", [])) | set(proof.get("legacy_public", []))
+        if previous == day and (
+            not snapshot["opportunities"] or not proof or "approved" not in proof
+            or not _adjacent_full_scan(previous_manifest, day, query_round)
+        ):
+            return None
         with evaluation_date(previous):
             rows = (candidate_from_mapping(r) for r in snapshot["opportunities"])
             return sorted({_edition(r) for r in rows if is_display_candidate(r)
@@ -146,7 +165,7 @@ def _prior_eligible(snapshot: dict, day: date) -> list[str] | None:
         return None
 
 
-def provider_contribution(capture: dict, eligible: list, previous: dict) -> dict | None:
+def provider_contribution(capture: dict, eligible: list, previous: dict, *, previous_manifest=None) -> dict | None:
     """Record a private, replayable set of reached editions after publication gates.
 
     Query metrics assign one URL owner. For marginal coverage, keep *every*
@@ -186,7 +205,7 @@ def provider_contribution(capture: dict, eligible: list, previous: dict) -> dict
                 editions[_edition(record)].update(reached[url])
     if published != matched or not all(editions.values()):
         return None
-    prior = _prior_eligible(previous, day)
+    prior = _prior_eligible(previous, day, previous_manifest=previous_manifest, query_round=capture.get("query_round"))
     return {"observed": sorted(observed), "prior": prior,
             "prior_date": previous["generated"] if prior is not None else None,
             "editions": {key: sorted(owners) for key, owners in editions.items()}}
@@ -227,3 +246,12 @@ def contribution_summary(captures: list[dict]) -> dict | None:
         totals[name] = {"eligible": len(keys), "new": count(keys & new), "exclusive_new": count(keys & new & sole)}
     return {"eligible": len(reached), "known": count(reached.keys() - new), "new": count(new),
             "shared_new": count(new - sole), "providers": totals}
+
+
+def search_edition_metrics(capture: dict) -> dict[str, int]:
+    """Expose edition totals only. The manifest cannot distinguish an unknown count from zero."""
+    summary = contribution_summary([capture])
+    if not summary:
+        return {}
+    return {f"search_{key}_editions": summary[key] for key in ("eligible", "new", "known")
+            if summary[key] is not None}

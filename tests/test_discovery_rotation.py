@@ -162,7 +162,10 @@ def test_rechecks_reuse_only_open_verified_urls_and_share_the_search_budget():
         snapshot = {"opportunities": rows, "withdrawn_editions": [{"id": edition_identity(item)}]}
         results = [SearchResult("Summer School", f"https://example.edu/{i}", "", "test") for i in range(42)]
         results.append(SearchResult("Summer School", "https://uni.edu/5", "", "test", "brave"))
-        selected, rechecks = discovery_queue(results, {"https://uni.edu/4"}, snapshot, today=today)
+        matched = set()
+        selected, rechecks = discovery_queue(results, {"https://uni.edu/4"}, snapshot, today=today,
+                                             matched_rechecks=matched, backfill={results[-1].url})
+        assert matched == {"https://uni.edu/5"}
         assert len(selected) + len(rechecks) == 40
         assert selected[0] == results[-1]
         assert [r.url for r in rechecks] == [f"https://uni.edu/{i}" for i in (10, 11, 6, 7, 8)]

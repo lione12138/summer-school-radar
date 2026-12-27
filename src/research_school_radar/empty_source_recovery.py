@@ -1,11 +1,12 @@
 """Share the discovery budget across search families and empty official sources."""
 from collections import Counter
 from datetime import date
-from itertools import islice, zip_longest
+from itertools import islice, takewhile, zip_longest
 import re
 from urllib.parse import urlsplit
 
-from .discovery_filter import discovery_url_key, page_priority, priority_sibling
+from .discovery_filter import discovery_url_key, page_priority, priority_sibling, secondary_listing
+from .programme_scope import ACADEMIC_HOST_RE, is_summer_research
 from .run_date import current_date
 from .search import SearchResult
 from .site_freshness import latest_full_scan
@@ -69,7 +70,8 @@ def grouped_query_plan(groups: dict, *, today: date, round_number: int, limit: i
     return plan
 
 
-def budgeted_pages(unseen: list[SearchResult], *, today: date | None = None, limit: int = PAGE_BUDGET) -> list[SearchResult]:
+def budgeted_pages(unseen: list[SearchResult], *, today: date | None = None, limit: int = PAGE_BUDGET,
+                   backfill=()) -> list[SearchResult]:
     """Share each quality tier across queries, then backfill repeated hosts."""
     today = today or current_date()
     # The input is already deduplicated. Preserve provider order for ties.
@@ -125,7 +127,27 @@ def budgeted_pages(unseen: list[SearchResult], *, today: date | None = None, lim
             yield from siblings
         yield from repeats
 
-    return list(islice(ranked(), max(0, limit)))
+    # Shift only the affected slots. Changing tiers before the query/host
+    # allocation would also move unrelated calls across the budget cutoff.
+    def replacement_priority(hit):
+        research = ACADEMIC_HOST_RE.search(urlsplit(hit.url).hostname or "") and is_summer_research(hit.title)
+        return tier(hit), not research, priority[hit.url][-1]
+
+    def hold(hit):
+        return hit.url in backfill or secondary_listing(hit)
+
+    queue = ranked()
+    selected = list(islice(queue, max(0, limit)))
+    strong = list(takewhile(lambda hit: tier(hit) <= 2, selected))
+    held = [hit for hit in strong if hold(hit)]
+    if not held:
+        return selected
+    # Never substitute a weak snippet or auxiliary page for a named call.
+    fresh = [hit for hit in strong if not hold(hit)]
+    if len(strong) == len(selected):
+        remaining = takewhile(lambda hit: tier(hit) <= 2, queue)
+        fresh.extend(sorted((hit for hit in remaining if not hold(hit)), key=replacement_priority)[:len(held)])
+    return (fresh + held + selected[len(strong):])[:limit]
 
 
 def _temporary_urls(windows, today):
@@ -147,7 +169,7 @@ def _temporary_urls(windows, today):
                 yield url
 
 
-def discovery_queue(unseen, known_urls, snapshot, *, today: date, windows=()):
+def discovery_queue(unseen, known_urls, snapshot, *, today: date, windows=(), backfill=(), matched_rechecks=None):
     """Revisit verified and time-limited official pages within the same 40-page budget.
 
     Only the URL crosses the scan boundary. A missed search result must be
@@ -186,7 +208,11 @@ def discovery_queue(unseen, known_urls, snapshot, *, today: date, windows=()):
             reserved[key] = SearchResult("", url, "", "", "recheck")
     rest = [hit for hit in unseen if discovery_url_key(hit.url) not in reserved]
     selected = [hit for key, hit in reserved.items() if key in by_url]
-    selected.extend(budgeted_pages(rest, today=today, limit=PAGE_BUDGET - len(reserved)))
+    # A search hit on a verified page uses one reserved slot and still needs
+    # the same linked-evidence priority as a recheck absent from search.
+    if matched_rechecks is not None:
+        matched_rechecks.update(hit.url for hit in selected)
+    selected.extend(budgeted_pages(rest, today=today, limit=PAGE_BUDGET - len(reserved), backfill=backfill))
     return selected, [hit for key, hit in reserved.items() if key not in by_url]
 
 
