@@ -971,5 +971,7 @@ AI 给出的外部资助线索不能覆盖明确的自付条款。付费课程�
 也算已有记录。歧义项和无法匹配的结果单列。仅由复查触达的页面不算搜索贡献。
 能引向后续文档的入口页，即使自身未提取出记录，也不因这次历史结果降序。
 
-Brave 预检返回 HTTP 402 时，正式扫描在采集前停止。重试前请检查 API 订阅和可用额度。
+Brave 预检返回 HTTP 402 时，正式扫描在采集前停止。日志仅列出[官方文档](https://api-dashboard.search.brave.com/documentation/guides/rate-limiting)
+中列明的两种错误码，分别为月度用量达到上限（`USAGE_LIMIT_EXCEEDED`）和预付余额不足
+（`CREDIT_EXHAUSTED`）。未知情况保留通用提示。
 隔离环境中的搜索验证结果不能替换上次成功扫描的快照。

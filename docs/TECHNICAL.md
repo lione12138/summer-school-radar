@@ -1748,5 +1748,8 @@ separate. Rechecks alone earn no search credit. Pages that lead to another
 document are exempt from the recent-miss rule even if the parent had no record.
 
 HTTP 402 during the Brave preflight stops a production scan before collection.
-Check subscription access and credit before retrying. An isolated search
+Brave distinguishes a monthly usage limit (`USAGE_LIMIT_EXCEEDED`) from
+insufficient prepaid credit (`CREDIT_EXHAUSTED`). The log only retains these
+[documented codes](https://api-dashboard.search.brave.com/documentation/guides/rate-limiting).
+An isolated search
 audit cannot replace the last successful source snapshots.

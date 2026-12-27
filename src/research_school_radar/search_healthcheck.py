@@ -7,6 +7,12 @@ import requests
 from .search import BRAVE_ENDPOINT, _api_key
 
 
+_BILLING_HINTS = {
+    "USAGE_LIMIT_EXCEEDED": "The monthly usage limit has been reached. Check the limit or wait for its reset.",
+    "CREDIT_EXHAUSTED": "The prepaid credit balance is too low. Check available credit before retrying.",
+}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Check a configured search provider.")
     parser.add_argument("--provider", choices=["brave"], required=True)
@@ -74,8 +80,16 @@ def run_healthcheck(provider: str) -> dict:
         status = getattr(getattr(exc, "response", None), "status_code", None)
         if status == 402:
             result["http_status"] = status
-            warning = ("Brave Search returned HTTP 402 (Payment Required). "
-                       "Check the API subscription and available credit before retrying the full scan.")
+            # Only expose documented codes. Never log a provider's account metadata.
+            try:
+                code = exc.response.json()["error"]["code"]
+            except (KeyError, TypeError, ValueError):
+                code = None
+            if isinstance(code, str) and code in _BILLING_HINTS:
+                result["error_code"] = code
+                warning = f"Brave Search returned HTTP 402 ({code}). {_BILLING_HINTS[code]}"
+            else:
+                warning = "Brave Search returned HTTP 402. Check the API subscription, usage limit and credit."
         else:
             warning = f"Brave Search request failed: {exc}"
         print(f"Warning: {warning}")
