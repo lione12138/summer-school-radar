@@ -3,7 +3,7 @@ from datetime import date
 
 import pytest
 
-from research_school_radar.extract import sample_candidate
+from research_school_radar.extract import _clean_title, sample_candidate
 from research_school_radar.models import ProgrammeSession
 from research_school_radar.programme_catalog import (
     build_programme_catalog, edition_identity, programme_identity, programme_lookup,
@@ -25,6 +25,43 @@ def alps(*, year=2027, explicit=False, url="https://old.example.org/alps"):
         candidate.programme_key = "alps-language-processing"
         candidate.identity_key = f"alps-language-processing:{year}"
     return candidate
+
+
+def _long_title_migration():
+    old, new = alps(), alps(explicit=True)
+    old.title += (" in partnership with the Association of Research Institutes in Applied Linguistics "
+                  "and the International Network for Language Processing")
+    new.title = _clean_title(old.title)
+    new.location = old.location.replace(", ", "/")
+    assert new.title.endswith("...")
+    return old, new
+
+
+def test_clipped_official_title_keeps_the_old_alias_even_after_a_duplicate_was_retained():
+    old, new = _long_title_migration()
+    previous = build_programme_catalog([old])
+    retained = deepcopy(previous)
+    retained["programmes"].extend(build_programme_catalog([new])["programmes"])
+    for candidates, history in (([new], previous), ([], retained), ([new], retained)):
+        result = build_programme_catalog(candidates, history)
+        record, = result["programmes"]
+        edition, = record["editions"]
+        assert record["id"] == new.programme_key and edition["id"] == new.identity_key
+        assert edition["identity_aliases"] == [edition_identity(old)]
+        assert programme_lookup(result)[edition_identity(old)] is record
+
+
+@pytest.mark.parametrize("field,value", [
+    ("location", "Lyon, France"), ("location", ""), ("source_url", "https://example.org/other"),
+    ("deadline", date(2026, 10, 12)), ("organizer", "New host"), ("end_date", date(2027, 4, 1)),
+    ("title", "ALPS 2027 — Advanced Language Processing..."),
+    ("sessions", [ProgrammeSession("Track A", date(2027, 3, 28), date(2027, 3, 29))]),
+])
+def test_shared_registration_page_and_partial_title_cannot_merge_different_calls(field, value):
+    old, new = _long_title_migration()
+    setattr(new, field, value)
+    result = build_programme_catalog([new], build_programme_catalog([old]))
+    assert len(result["programmes"]) == 2
 
 
 def test_url_and_identity_migration_retains_history_and_lookup_aliases():

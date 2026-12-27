@@ -128,7 +128,8 @@ schema v2 快照的 `opportunities` 保存展示副本，`scanner_opportunities`
 - `src/research_school_radar/rank.py`：解释性打分和去重；优先使用采集器提供的稳定身份，在事实合并后重新硬筛和评分
 - `src/research_school_radar/report.py`：生成 Markdown 报告
 - `src/research_school_radar/site.py`：协调静态网站生成
-- `src/research_school_radar/programme_catalog.py`：维护真正的 programme → edition 关系，并跨部署合并公开的 `api/programmes.json` 历史；`site_programme.py` 渲染周期项目历届页，机会详情页仍对应某一届 edition
+- `src/research_school_radar/programme_catalog.py` 维护项目和各届的关系，跨部署合并公开的 `api/programmes.json` 历史。`site_programme.py` 渲染历届页，机会详情页仍对应单届。
+- 自动编号与固定编号发生迁移时，只有来源页、主办方、起止日期、申请截止日、地点和场次均一致，才允许将按原规则截至 140 字符的标题与完整标题匹配。合并后保留旧届次编号作为别名。共用申请表单不足以确认身份。
 - `src/research_school_radar/site_localization.py`：把兼容版 HTML 生成为可抓取的 `/en/`、`/zh/` 单语言目录，并重写静态资源、结构化数据 URL、canonical、互相对应的 `hreflang` 和显式语言链接
 - `src/research_school_radar/site_localized_build.py`：准备各页面的语言专属 metadata 与 JSON-LD 翻译，写出完整语言目录并汇总 sitemap URL，避免把渲染职责重新堆回 `site.py`
 - `src/research_school_radar/site_topics.py`：按维护的主题分类聚合 programme，只有至少两个不同 programme 命中时才生成主题落地页，避免薄内容页面

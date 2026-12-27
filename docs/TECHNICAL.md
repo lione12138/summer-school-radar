@@ -560,6 +560,7 @@ maintainer review against official pages is still required for curation.
 - `src/research_school_radar/rank.py` scores and deduplicates candidates. Stable collector identities take precedence; URL/title/date similarity is used only when no structured identity is available. Facts are merged before hard filters and scores are recomputed.
 - `Candidate.identity_key` carries that structured identity through JSON, seen-state, RSS GUIDs, and stable detail-page names.
 - `Candidate.programme_key` optionally names the recurring programme that owns an edition. When a collector has no explicit key, `programme_catalog.py` derives a conservative organizer + year/edition-neutral title identity. The durable public programme catalogue merges previously published editions instead of inferring history from only the latest scan.
+- When moving between fallback and explicit identities, a historical title can match the scanner's exact 140-character truncation only with the same source page, host, dates, deadline, venue and sessions. The old edition ID remains a lookup alias. A shared registration form alone is insufficient.
 - `src/research_school_radar/report.py` writes Markdown reports.
 - `src/research_school_radar/site.py` coordinates static website generation.
 - `src/research_school_radar/programme_catalog.py` maintains programme-to-edition relationships and the durable `api/programmes.json` catalogue. `site_programme.py` renders programme history pages; opportunity detail pages remain edition pages.

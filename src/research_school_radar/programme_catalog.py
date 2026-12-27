@@ -135,6 +135,23 @@ def _same_edition(programme: dict, edition: dict, candidate: Candidate) -> bool:
                                  _edition_record(candidate))
 
 
+def _same_clipped_title(old: dict, new: dict) -> bool:
+    """Recognize the scanner's exact 140-character cut during ID migration.
+
+    The application URL can serve several schools. Require the original
+    source page, deadline and venue, in addition to the outer identity checks.
+    """
+    source = old.get("source_url")
+    if (not source or source != new.get("source_url") or not old.get("deadline")
+            or old["deadline"] != new.get("deadline")):
+        return False
+    short, full = sorted((str(e.get("title") or "") for e in (old, new)), key=len)
+    if len(full) <= 140 or short != full[:137].rstrip() + "...":
+        return False
+    places = [re.split(r"\s*[,/]\s*", str(e.get("location") or "").strip().casefold()) for e in (old, new)]
+    return bool(all(places[0])) and places[0] == places[1]
+
+
 def _same_edition_records(programme: dict, edition: dict, current: dict, new_edition: dict) -> bool:
     organizer = " ".join(str(current.get("organizer", "")).casefold().split())
     if not organizer or organizer in {"unknown", "uncertain"}:
@@ -156,14 +173,14 @@ def _same_edition_records(programme: dict, edition: dict, current: dict, new_edi
     location_matches = prior_location == current_location or (
         explicit_migration and (prior_location in regions or current_location in regions)
     )
+    if (edition.get("start_date") != new_edition["start_date"]
+            or edition.get("end_date") != new_edition["end_date"]
+            or edition.get("sessions", []) != new_edition.get("sessions", [])):
+        return False
     title = _identity_title(str(new_edition.get("title", ""))).casefold()
-    return (
-        title == _identity_title(str(edition.get("title", ""))).casefold()
-        and edition.get("start_date") == new_edition["start_date"]
-        and edition.get("end_date") == new_edition["end_date"]
-        and location_matches
-        and edition.get("sessions", []) == new_edition.get("sessions", [])
-    )
+    if title == _identity_title(str(edition.get("title", ""))).casefold():
+        return location_matches
+    return explicit_migration and _same_clipped_title(edition, new_edition)
 
 
 def _repair_previous_programmes(programmes: dict[str, dict]) -> None:

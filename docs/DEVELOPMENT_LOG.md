@@ -1471,3 +1471,10 @@ a multi-page application. The FAQ answer now retains the subject requirement
 and the exception for graduates. The EERA example belongs to the initial
 reference sample, so report this as a known regression case and keep the
 untouched holdouts separate. No reference URL was added to the query plan.
+
+The December 27 live release contained 115 open calls, up from 96. Comparing
+raw IDs suggested 20 additions and one loss. A manual check showed that the
+Vienna school had moved to its registered identity. The scanner shortened
+the long heading and used a slash between city and country. Replaying the
+published catalogue with the exact truncation and source checks merged only
+that pair, reducing 179 history entries to 178 without removing an open call.
