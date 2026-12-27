@@ -93,7 +93,6 @@
       "summary": "The theme of the 2027 Summer School is “Rethinking Vocational Pathways, Transitions and Mobility: Critical Perspectives on Policy and Practice”. The Summer School will explore vocational pathways, educational and career transitions, and youth mobility, with particular attention to how social inequalities, institutional structures, and labour market policies shape career opportunities and choices.",
       "summary_zh": "2027年暑期学校的主题为“重新思考职业路径、过渡与流动性：政策与实践的批判性视角”。暑期学校将探讨职业路径、教育与职业过渡以及青年流动性，特别关注社会不平等、制度结构和劳动力市场政策如何塑造职业机会与选择。",
       "topics": [],
-      "primary_topics": [],
       "editions": [
         {
           "id": "ecadoc-career-guidance:2027",
@@ -150,7 +149,8 @@
         "summary": "The theme of the 2027 Summer School is “Rethinking Vocational Pathways, Transitions and Mobility: Critical Perspectives on Policy and Practice”. The Summer School will explore vocational pathways, educational and career transitions, and youth mobility, with particular attention to how social inequalities, institutional structures, and labour market policies shape career opportunities and choices.",
         "summary_zh": "2027年暑期学校的主题为“重新思考职业路径、过渡与流动性：政策与实践的批判性视角”。暑期学校将探讨职业路径、教育与职业过渡以及青年流动性，特别关注社会不平等、制度结构和劳动力市场政策如何塑造职业机会与选择。",
         "sessions": []
-      }
+      },
+      "primary_topics": []
     },
     {
       "id": "tours-iehca-food-studies",
@@ -5968,7 +5968,7 @@
           "duration_days": 10,
           "mode": "in-person",
           "financial_summary": "travel grant, accommodation support, meal support · amount not stated",
-          "financial_summary_zh": "差旅资助、住宿资助、meal support · 金额未说明",
+          "financial_summary_zh": "差旅资助、住宿资助、餐食支持 · 金额未说明",
           "funding_available": true,
           "fee_eur": null,
           "topics": [
@@ -6003,7 +6003,7 @@
         "duration_days": 10,
         "mode": "in-person",
         "financial_summary": "travel grant, accommodation support, meal support · amount not stated",
-        "financial_summary_zh": "差旅资助、住宿资助、meal support · 金额未说明",
+        "financial_summary_zh": "差旅资助、住宿资助、餐食支持 · 金额未说明",
         "funding_available": true,
         "fee_eur": null,
         "topics": [
@@ -8389,8 +8389,8 @@
           "deadline_status": "open",
           "duration_days": 68,
           "mode": "in-person",
-          "financial_summary": "stipend, travel grant, accommodation support · $6000",
-          "financial_summary_zh": "津贴、差旅资助、住宿资助 · 金额未说明",
+          "financial_summary": "$6000 stipend · Travel up to $1000 · Campus housing provided",
+          "financial_summary_zh": "津贴 $6000 · 差旅报销上限 $1000 · 提供校内住宿",
           "funding_available": true,
           "fee_eur": null,
           "topics": [],
@@ -8418,8 +8418,8 @@
         "deadline_status": "open",
         "duration_days": 68,
         "mode": "in-person",
-        "financial_summary": "stipend, travel grant, accommodation support · $6000",
-        "financial_summary_zh": "津贴、差旅资助、住宿资助 · 金额未说明",
+        "financial_summary": "$6000 stipend · Travel up to $1000 · Campus housing provided",
+        "financial_summary_zh": "津贴 $6000 · 差旅报销上限 $1000 · 提供校内住宿",
         "funding_available": true,
         "fee_eur": null,
         "topics": [],
@@ -8907,8 +8907,8 @@
           "deadline_status": "open",
           "duration_days": 68,
           "mode": "in-person",
-          "financial_summary": "Fee not stated · The program covers the cost of the housing; however, participants whose home permanent address are within a 30-mile radius of the Corvallis campus may not qualify for on-campus housing.",
-          "financial_summary_zh": "津贴 · 金额未说明",
+          "financial_summary": "$7,000 stipend plus travel, housing and meal allowances · The program covers the cost of the housing; however, participants whose home permanent address are within a 30-mile radius of the Corvallis campus may not qualify for on-campus housing.",
+          "financial_summary_zh": "津贴 $7,000，另有差旅及食宿补助 · 住址在校区 30 英里内者可能不符合校内住宿条件",
           "funding_available": true,
           "fee_eur": null,
           "topics": [
@@ -8950,8 +8950,8 @@
         "deadline_status": "open",
         "duration_days": 68,
         "mode": "in-person",
-        "financial_summary": "Fee not stated · The program covers the cost of the housing; however, participants whose home permanent address are within a 30-mile radius of the Corvallis campus may not qualify for on-campus housing.",
-        "financial_summary_zh": "津贴 · 金额未说明",
+        "financial_summary": "$7,000 stipend plus travel, housing and meal allowances · The program covers the cost of the housing; however, participants whose home permanent address are within a 30-mile radius of the Corvallis campus may not qualify for on-campus housing.",
+        "financial_summary_zh": "津贴 $7,000，另有差旅及食宿补助 · 住址在校区 30 英里内者可能不符合校内住宿条件",
         "funding_available": true,
         "fee_eur": null,
         "topics": [
