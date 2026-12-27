@@ -1788,9 +1788,6 @@
         "archaeology",
         "history"
       ],
-      "primary_topics": [
-        "archaeology"
-      ],
       "editions": [
         {
           "id": "bgu-summer-archaeology:2027",
@@ -1808,8 +1805,8 @@
           "deadline_status": "open",
           "duration_days": 13,
           "mode": "in-person",
-          "financial_summary": "$950 per participant for one session $1,830 per participant for both sessions",
-          "financial_summary_zh": "费用：$950 per participant for one session $1,830 per participant for both sessions",
+          "financial_summary": "$950 for one session, $1,830 for both sessions per person · Accommodation and meals included except on weekends",
+          "financial_summary_zh": "每人单期 $950，两期合计 $1,830 · 含食宿，周末除外",
           "funding_available": null,
           "fee_eur": 902.5,
           "topics": [
@@ -1857,8 +1854,8 @@
         "deadline_status": "open",
         "duration_days": 13,
         "mode": "in-person",
-        "financial_summary": "$950 per participant for one session $1,830 per participant for both sessions",
-        "financial_summary_zh": "费用：$950 per participant for one session $1,830 per participant for both sessions",
+        "financial_summary": "$950 for one session, $1,830 for both sessions per person · Accommodation and meals included except on weekends",
+        "financial_summary_zh": "每人单期 $950，两期合计 $1,830 · 含食宿，周末除外",
         "funding_available": null,
         "fee_eur": 902.5,
         "topics": [
@@ -1887,7 +1884,10 @@
             "application_deadline": null
           }
         ]
-      }
+      },
+      "primary_topics": [
+        "archaeology"
+      ]
     },
     {
       "id": "programme:473b22138a07c007",
@@ -3553,14 +3553,6 @@
         "supply chain management",
         "circular economy"
       ],
-      "primary_topics": [
-        "sustainability",
-        "engineering",
-        "education research",
-        "design",
-        "supply chain management",
-        "circular economy"
-      ],
       "editions": [
         {
           "id": "ntua-euro-sustainable-supply-chains:2027",
@@ -3578,8 +3570,8 @@
           "deadline_status": "open",
           "duration_days": 4,
           "mode": "in-person",
-          "financial_summary": "Fee about EUR 75",
-          "financial_summary_zh": "费用约 EUR 75",
+          "financial_summary": "€75 per participant · Accommodation and meals included · Travel to the school at your expense",
+          "financial_summary_zh": "每人 €75 · 含食宿，往返差旅自理",
           "funding_available": null,
           "fee_eur": 75.0,
           "topics": [
@@ -3621,8 +3613,8 @@
         "deadline_status": "open",
         "duration_days": 4,
         "mode": "in-person",
-        "financial_summary": "Fee about EUR 75",
-        "financial_summary_zh": "费用约 EUR 75",
+        "financial_summary": "€75 per participant · Accommodation and meals included · Travel to the school at your expense",
+        "financial_summary_zh": "每人 €75 · 含食宿，往返差旅自理",
         "funding_available": null,
         "fee_eur": 75.0,
         "topics": [
@@ -3645,7 +3637,15 @@
         "summary": "In-class lectures by internationally renowned academics, tutorials, and supervised training on selected topics at the interface of Operational Research and Sustainable Supply Chains; opportunity to discuss own PhD research with peers and expert lecturers from the field; supervised work on case studies. Dates: 14–17 June 2027 (lectures & tutorials), 18–19 June 2027 (optional participation in the 6th Conference on Sustainable Supply Chains).",
         "summary_zh": "由国际知名学者进行课堂授课、辅导，并围绕运筹学与可持续供应链交叉领域的选定主题开展有指导的培训；有机会与同行及该领域专家讲师讨论自己的博士研究；在指导下开展案例研究。日期：2027年6月14–17日（讲座与辅导），2027年6月18–19日（可选参加第6届可持续供应链会议）。",
         "sessions": []
-      }
+      },
+      "primary_topics": [
+        "sustainability",
+        "engineering",
+        "education research",
+        "design",
+        "supply chain management",
+        "circular economy"
+      ]
     },
     {
       "id": "pisa-field-robotics",
@@ -8315,7 +8315,6 @@
       "summary": "One of the main purposes of participating in an REU is to experience what a career in research is like. It is essentially a full-time job and is mentally demanding. You will be learning new research skills and gaining substantial knowledge about your specific research topic.",
       "summary_zh": "参加REU的主要目的之一是体验科研职业是什么样的。这基本上是一份全职工作，对脑力要求很高。你将学习新的科研技能，并深入了解你所研究的具体课题。",
       "topics": [],
-      "primary_topics": [],
       "editions": [
         {
           "id": "utah-realm-reu:2027",
@@ -8372,7 +8371,8 @@
         "summary": "One of the main purposes of participating in an REU is to experience what a career in research is like. It is essentially a full-time job and is mentally demanding. You will be learning new research skills and gaining substantial knowledge about your specific research topic.",
         "summary_zh": "参加REU的主要目的之一是体验科研职业是什么样的。这基本上是一份全职工作，对脑力要求很高。你将学习新的科研技能，并深入了解你所研究的具体课题。",
         "sessions": []
-      }
+      },
+      "primary_topics": []
     },
     {
       "id": "northwestern-stepp-crt",
@@ -8833,14 +8833,6 @@
         "social science",
         "psychology"
       ],
-      "primary_topics": [
-        "robotics",
-        "physics",
-        "mathematics",
-        "engineering",
-        "social science",
-        "psychology"
-      ],
       "editions": [
         {
           "id": "oregon-state-robotics-reu:2027",
@@ -8925,7 +8917,15 @@
         "summary": "Thank you for your interest in our 10-week \"Robots in the Real World\" summer Research Experiences for Undergraduates Site, which has been running for thirteen years, most recently supported by the National Science Foundation under award CNS 2349747. This year's program will run from June 21 to August 27, 2027 on the main OSU campus in Corvallis, OR. We offer research experiences in all areas of robotics, for students with backgrounds in computer science, mechanical engineering, electrical engineering, mathematics, physics, social science, or any closely related fields. The specific projects for 2027 are listed on the project page.",
         "summary_zh": "感谢您对我们为期10周的“现实世界中的机器人”暑期本科生研究体验项目的关注。该项目已运行十三年，最近由美国国家科学基金会通过奖项CNS 2349747资助。今年的项目将于2027年6月21日至8月27日在俄勒冈州科瓦利斯的OSU主校区举行。我们为具有计算机科学、机械工程、电气工程、数学、物理、社会科学或任何密切相关领域背景的学生提供机器人学各领域的研究体验。2027年的具体项目列在项目页面上。",
         "sessions": []
-      }
+      },
+      "primary_topics": [
+        "robotics",
+        "physics",
+        "mathematics",
+        "engineering",
+        "social science",
+        "psychology"
+      ]
     },
     {
       "id": "programme:126f9af843c7423a",
