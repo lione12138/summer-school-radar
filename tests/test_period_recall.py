@@ -6,6 +6,8 @@ import pytest
 
 from research_school_radar.extract import extract_candidate
 from research_school_radar.filter import apply_hard_filters
+from research_school_radar.financial_normalization import financial_terms
+from research_school_radar.localization import financial_summary_zh
 from research_school_radar.models import Page, Source
 from research_school_radar.publication import public_tier
 from research_school_radar.registered_schedule import resolved_schedule
@@ -70,6 +72,36 @@ def test_teaching_block_excludes_optional_conference_even_if_included_in_price()
         assert quote and quote in p.text
     with evaluation_date(date(2027, 2, 23)):
         assert not public_tier(apply_hard_filters(extract_candidate(p, PROFILE), PROFILE))
+
+
+def test_school_fee_covers_room_and_board_but_not_travel():
+    with evaluation_date(DAY):
+        row = extract_candidate(page(SCHOOL), PROFILE)
+        terms = financial_terms(row)
+        assert terms.meals == terms.accommodation == "included"
+        assert terms.travel_support == "not_covered" and terms.support_status == "unknown"
+        assert "€75" in row.financial_summary and "at your expense" in row.financial_summary
+        assert "含食宿，往返差旅自理" in financial_summary_zh(row)
+        for text in ("Accommodation, meals excluded", "Accommodation only", "Accommodation, meals at extra cost"):
+            other = replace(row, fee_evidence=row.fee_evidence.replace("Accommodation, meals", text))
+            assert financial_terms(other).meals == "unknown"
+
+
+@pytest.mark.parametrize(("overview", "expected"), [
+    ("", "applied mathematics"),
+    ("The PhD School offers advanced training in circular economy and life cycles. ", "circular economy"),
+])
+def test_conference_school_topics_exclude_menu_and_host_department(overview, expected):
+    html = SCHOOL.replace("The PhD School is organised", overview + "The PhD School is organised")
+    html = html.replace("Planning Research Group", "Department of Mechanical Engineering")
+    p = page("<div>Home Education Research Events</div>" + html)
+    profile = {**PROFILE, "preferred_topics": [
+        "education research", "engineering", "applied mathematics", "circular economy",
+    ]}
+    school = extract_candidate(p, profile, as_of=DAY)
+    assert school.organizer == "Department of Mechanical Engineering"
+    assert school.topic_keywords == [expected]
+    assert school.topic_evidence[expected] in p.text
 
 
 @pytest.mark.parametrize("before,after", [

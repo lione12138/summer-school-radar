@@ -60,7 +60,10 @@ def mark_empty_listings(health: list[dict], listings: Iterable[Page]) -> dict[st
 def explain_coverage(health, sources, candidate_pages, collection_errors, linked_errors, collector_outcomes, *, listings=()):
     """Locate the last observed stage, without guessing whether a school exists."""
     inputs = Counter(page.source.name for page in candidate_pages)
-    failures = Counter(error.partition(" linked page ")[0] for error in linked_errors)
+    failures = defaultdict(Counter)
+    for error in linked_errors:
+        owner, _, detail = error.partition(" linked page ")
+        failures[owner][_failure_stage(detail)] += 1
     collectors = {item.name: item for item in collector_outcomes}
     by_name = {source.name: source for source in sources}
     for item in health:
@@ -86,7 +89,14 @@ def explain_coverage(health, sources, candidate_pages, collection_errors, linked
             stage = "no_eligible_page"
         if source.monthly_on_403 and stage == "http_403":
             item["retry_url"] = source.url
-        item.update(coverage_stage=stage, extraction_pages=inputs[name], linked_fetch_failures=failures[name])
+        # A successful listing can still lose a subset of its detail pages.
+        # Keep only reason counts, never the URL or the exception text.
+        reasons = failures[name]
+        item.update(coverage_stage=stage, extraction_pages=inputs[name], linked_fetch_failures=sum(reasons.values()))
+        if reasons:
+            item["linked_failure_reasons"] = dict(sorted(reasons.items()))
+        else:
+            item.pop("linked_failure_reasons", None)
     return mark_empty_listings(health, listings)
 
 

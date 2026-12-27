@@ -4,14 +4,17 @@ from datetime import date
 from bs4 import BeautifulSoup
 import pytest
 
+from research_school_radar.ai_home import merge_ai_for_homepage
 from research_school_radar.extract import extract_candidate, sample_candidate
 from research_school_radar.fee_extraction import required_participant_fee
 from research_school_radar.filter import apply_hard_filters
 from research_school_radar.financial_normalization import financial_terms
+from research_school_radar.localization import financial_summary_zh
 from research_school_radar.models import Page, Source
 from research_school_radar.programme_scope import research_cohort_evidence
 from research_school_radar.provider_content import course_body
 from research_school_radar.publication import public_tier
+from research_school_radar.record_audit import deterministic_record_issues
 from research_school_radar.run_date import evaluation_date
 from research_school_radar.utils import clean_space
 
@@ -43,9 +46,25 @@ def test_joint_deadline_preserves_student_form_and_does_not_promise_external_aid
         assert item.organizer == "Historical Institute"
         assert item.application_link == "https://example.edu/students-2027.pdf"
         assert item.deadline == date(2027, 1, 29)
-        assert item.fee_eur == 0 and item.funding_available is False
+        assert item.fee_eur == 0 and item.funding_available is None
         assert "their own accommodation" in item.fee_evidence
+        assert not item.funding_scope and not deterministic_record_issues(item)
+        assert financial_terms(item).accommodation == financial_terms(item).travel_support == "not_covered"
+        assert "at your expense" in item.financial_summary
+        assert "差旅及住宿自理" in financial_summary_zh(item)
         assert public_tier(item) == "low-fee"
+
+
+def test_external_funding_referral_cannot_replace_explicit_participant_costs():
+    referral = "Accepted applicants may explore funding options at their own institution."
+    with evaluation_date(DAY):
+        original = extract_candidate(page(CALL.replace("travel.", "travel, but " + referral)), {})
+        advisory = {"page_url": original.source_url, "validated_confidence": "high",
+                    "llm_extraction": {"funding": {"value": referral, "evidence_ids": ["E1"],
+                                                   "resolved_evidence_texts": [referral]}}}
+        [display] = merge_ai_for_homepage([original], [advisory], {"preferred_topics": []})
+        assert display.funding_available is None and display.funding_evidence == original.funding_evidence
+        assert public_tier(display) == "low-fee" and not deterministic_record_issues(display)
 
 
 @pytest.mark.parametrize("html", [

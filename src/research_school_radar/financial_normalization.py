@@ -10,7 +10,7 @@ import re
 from typing import TYPE_CHECKING
 
 from .fee_extraction import _fee_currency, _labelled_prices, _parse_amount
-from .financial_evidence import AWARD_RESTRICTION, SELF_PAID_TRAVEL, benefit_facts, benefit_status
+from .financial_evidence import AWARD_RESTRICTION, FREE_WITH_OWN_COSTS, SELF_PAID_TRAVEL, benefit_facts, benefit_status
 
 if TYPE_CHECKING:
     from .models import Candidate
@@ -30,8 +30,8 @@ class FinancialTerms:
     fee_status: str  # stated / provisional / unknown
     support_status: str  # offered / conditional / not_offered / conflicting / unknown
     support_scope: str
-    accommodation: str  # included / covered / conditional / not_covered / conflicting / unknown
-    meals: str  # lunch_included is narrower than full board or unspecified meals
+    accommodation: str  # included / included_except_weekends / covered / conditional / not_covered / conflicting / unknown
+    meals: str  # same as accommodation, plus lunch_included
     travel_support: str  # conditional / offered / not_covered / conflicting / unknown
     cost_status: str  # free / paid / unknown; low-fee depends on the profile
     fee_options: tuple[FeeOption, ...]
@@ -58,6 +58,9 @@ _SUPPORT_REFERRAL = re.compile(
 )
 
 _CURRENCY = r'EUR|USD|GBP|CHF|CNY|RMB|JPY|INR|KRW|SGD|AUD|CAD'
+_PACKAGE_LIMIT = re.compile(
+    r"\b(?:not|except|excluding|excluded|optional|extra|additional|only|without|unavailable|limited)\b", re.I,
+)
 _MONEY = re.compile(
     rf'(?:(?P<prefix>{_CURRENCY})\s*(?P<after>\d[\d,.]*)|'
     rf'(?P<before>\d[\d,.]*)\s*(?P<suffix>{_CURRENCY}))\b', re.I,
@@ -107,6 +110,28 @@ def _broad_restriction(support: str) -> bool:
         ):
             return True
     return False
+
+
+def paid_room_and_board(candidate: Candidate) -> str:
+    """Read only a fee's own coverage clause. Keep paid services separate from grants."""
+    if (not candidate.fee or not candidate.fee_eur or candidate.funding_available is True
+            or candidate.funding_evidence or candidate.funding_scope or candidate.funding_type):
+        return ""
+    prefix, separator, details = candidate.fee_evidence.partition(candidate.fee)
+    if not separator:
+        return ""
+    coverage, excluded, remainder = details.lower().partition("weekend accommodation and meals are not included")
+    if (not prefix and excluded and remainder.strip() == "."
+            and coverage.startswith(" this all-inclusive price covers: accommodation, meals,")
+            and not _PACKAGE_LIMIT.search(coverage)):
+        return "included_except_weekends"
+    # Check-out dates can depend on participation in an optional conference.
+    coverage = re.sub(r" \(check-in [^()]{1,200}\)\.", ",", details.lower(), count=1)
+    if (prefix.endswith(" is ") and not _PACKAGE_LIMIT.search(coverage)
+            and coverage.lstrip().startswith(". what the registration fee covers: accommodation, meals")
+            and re.search(r"\btravel costs(?:, including [^.]{1,140},)? must be covered by the participants\b", coverage)):
+        return "included"
+    return ""
 
 
 def financial_terms(candidate: Candidate) -> FinancialTerms:
@@ -183,6 +208,11 @@ def financial_terms(candidate: Candidate) -> FinancialTerms:
         accommodation = travel = 'not_covered'
         if includes_lunch_and_excursions(candidate):
             meals = 'lunch_included'
+    package = paid_room_and_board(candidate)
+    if package:
+        accommodation = meals = package
+        if package == "included":
+            travel = "not_covered"
     if travel == 'covered':
         travel = 'conditional' if status == 'conditional' else 'offered'
     return FinancialTerms(
@@ -202,7 +232,11 @@ def recommendation_funding(candidate: Candidate) -> bool:
 
 def participant_travel_costs(candidate: Candidate) -> bool:
     """Show explicit out-of-pocket costs even for fee-free programmes."""
-    return (candidate.fee_eur == 0 and candidate.funding_available is False and bool(re.search(
+    if candidate.fee_eur != 0 or candidate.funding_available is True:
+        return False
+    if FREE_WITH_OWN_COSTS.fullmatch(candidate.funding_evidence):
+        return True
+    return (candidate.funding_available is False and bool(re.search(
         r"\b(?:participants|students|applicants) are responsible for (?:covering )?their own "
         r"(?:travel and accommodation|accommodation and travel) costs\b", candidate.funding_evidence, re.I,
     )))

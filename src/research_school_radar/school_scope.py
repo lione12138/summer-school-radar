@@ -7,6 +7,7 @@ from urllib.parse import urljoin, urlsplit
 from bs4 import BeautifulSoup
 
 from .date_extraction import _all_deadlines, _date_ranges, _safe_parse_date, _WEEKDAYS
+from .financial_evidence import FREE_WITH_OWN_COSTS
 from .models import Page
 from .urls import safe_external_url
 from .utils import clean_space
@@ -72,9 +73,8 @@ def degree_context(page: Page) -> tuple[str, dict]:
         facts.update(summary=summary[0], topic_text=summary[0])
     # An expectation of future support and external funding suggestions are
     # not participant grants. Keep explicit self-paid expenses together.
-    costs = re.search(r"\bThere is no participation fee for the [\w ]{2,14}school; "
-                      r"applicants cover their own accommodation and travel\b", text, re.I)
+    costs = FREE_WITH_OWN_COSTS.search(text)
     if costs:
         facts.update(fee="no participation fee", fee_evidence=costs[0],
-                     funding_available=False, funding_type=[], funding_evidence=costs[0], funding_scope=costs[0])
+                     funding_available=None, funding_type=[], funding_evidence=costs[0], funding_scope="")
     return text[:host.end()].replace(name, acronym) + text[host.end():], facts

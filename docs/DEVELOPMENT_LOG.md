@@ -1540,3 +1540,11 @@ IEEE audits both lost their TLS connections. The audit loop previously used
 its second attempt for malformed output but stopped immediately on every
 transport error. Reuse the existing interruption classifier and attempt
 limit. Only a completed, validated audit may enter the audit cache.
+
+Replaying the actual audit surfaced a second problem. The joint student and
+workshop call stored self-paid expenses in the award scope and triggered
+the contradiction gate. Preserve that gate and move the payer statement to
+evidence only. Validate normalized costs after advisory merging and after
+the deterministic audit, including the weekend exclusion in paid field
+sessions. Restrict teaching topics to the course overview so navigation
+and the sponsoring department do not create extra subjects.

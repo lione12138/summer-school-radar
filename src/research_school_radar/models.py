@@ -191,12 +191,22 @@ class Candidate:
 
     @property
     def financial_summary(self) -> str:
-        from .financial_normalization import includes_lunch_and_excursions, participant_travel_costs, registration_only_free
+        from .financial_normalization import (
+            includes_lunch_and_excursions, paid_room_and_board, participant_travel_costs, registration_only_free,
+        )
         if participant_travel_costs(self):
             included = " · Lunch and excursions included" if includes_lunch_and_excursions(self) else ""
             return f"No participation fee{included} · Travel and accommodation at your expense"
         if registration_only_free(self):
             return 'Registration: free · Accommodation, meals and travel support: not stated'
+        package = paid_room_and_board(self)
+        if package == "included_except_weekends":
+            rates = self.fee.replace("per participant for one session ", "for one session, ").replace(
+                "per participant for both sessions", "for both sessions per person",
+            )
+            return f"{rates} · Accommodation and meals included except on weekends"
+        if package == "included":
+            return f"{self.fee} · Accommodation and meals included · Travel to the school at your expense"
         # Preserve the official currency, tiers and conditions even when an
         # award is advertised. Never substitute an award amount for the fee.
         if (self.fee and self.funding_available is True and self.fee_eur != 0

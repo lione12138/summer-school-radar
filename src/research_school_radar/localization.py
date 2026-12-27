@@ -267,12 +267,19 @@ def duration_zh(candidate: Candidate) -> str:
 def financial_summary_zh(candidate: Candidate) -> str:
     if candidate.financial_note_zh:
         return candidate.financial_note_zh
-    from .financial_normalization import includes_lunch_and_excursions, participant_travel_costs, registration_only_free
+    from .financial_normalization import (
+        includes_lunch_and_excursions, paid_room_and_board, participant_travel_costs, registration_only_free,
+    )
     if participant_travel_costs(candidate):
         included = " · 含午餐和参访" if includes_lunch_and_excursions(candidate) else ""
         return f"免参加费{included} · 差旅及住宿自理"
     if registration_only_free(candidate):
         return '注册费：免费 · 住宿、餐饮和差旅支持：官网未说明'
+    package = paid_room_and_board(candidate)
+    if package == "included_except_weekends":
+        return f"{_tiered_fee_zh(candidate.fee)} · 含食宿，周末除外"
+    if package == "included":
+        return f"{_tiered_fee_zh(candidate.fee)} · 含食宿，往返差旅自理"
     if (candidate.fee and candidate.funding_available is True and candidate.fee_eur != 0
             and candidate.funding_scope != "registration fee covered"
             and not candidate.funding_scope.startswith("Fee GBP 0 for STFC")):
@@ -382,6 +389,13 @@ def _score_reason_zh(reason: str) -> str:
 
 def _tiered_fee_zh(value: str) -> str:
     currency = r"(?:EUR|USD|GBP|CHF|CNY|RMB|JPY|INR|KRW|SGD|AUD|CAD|[€$£])\s?\d[\d,.]*"
+    sessions = re.fullmatch(
+        rf"({currency}) per participant for one session ({currency}) per participant for both sessions", value, re.I,
+    )
+    if sessions:
+        return f"每人单期 {sessions[1]}，两期合计 {sessions[2]}"
+    if price := re.fullmatch(rf"({currency}) per participant", value, re.I):
+        return f"每人 {price[1]}"
     if re.match(r"^(?:participation|registration|course|tuition) fee\b", value, re.I):
         from .financial_normalization import fee_options
         groups = {"high gdp": "高 GDP ", "low gdp": "低 GDP ",

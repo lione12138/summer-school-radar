@@ -12,6 +12,19 @@ def test_failure_stage_uses_the_error_instead_of_url_or_port_numbers():
     assert _failure_stage("SSL certificate verify failed on port 443") == "tls_error"
 
 
+def test_partial_listing_reports_only_current_bounded_failure_counts():
+    source = Source("TLS University", "https://example.edu", "1", "", "")
+    health = [{"name": source.name, "status": "healthy", "extracted_records": 2}]
+    errors = [f"{source.name} linked page https://example.edu/ssl?private=123: {reason}"
+              for reason in ("timeout", "timeout", "403 Client Error: Forbidden", "Cloudflare challenge")]
+    assert explain_coverage(health, [source], [], [], errors, []) == {"records_found": 1}
+    assert health[0]["linked_fetch_failures"] == 4
+    assert health[0]["linked_failure_reasons"] == {"timeout": 2, "http_403": 1, "access_challenge": 1}
+    assert "private" not in str(health) and "Forbidden" not in str(health)
+    explain_coverage(health, [source], [], [], [], [])
+    assert not health[0]["linked_fetch_failures"] and "linked_failure_reasons" not in health[0]
+
+
 def test_empty_notice_cannot_hide_a_detail_failure_or_a_nonempty_course():
     sources = [Source(str(n), "https://example.edu", "1", "", "") for n in range(5)]
     health = [{"name": s.name, "status": "healthy", "extracted_records": int(s.name == "4")} for s in sources]

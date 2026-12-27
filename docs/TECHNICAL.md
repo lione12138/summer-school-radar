@@ -1677,3 +1677,15 @@ Missing documents, a conflicting charge or exhausted budget block publication.
 For residential schools, keep attendance requirements with the reimbursement
 quote. Participant-paid travel in the original scope can limit coverage even
 when an older record kept only the accommodation offer in the evidence field.
+
+Store explicit self-paid costs in evidence. Leave the award scope empty
+when a free course suggests outside funding without promising an award.
+An AI referral cannot override an explicit payer. For paid courses the
+financial projection can mark room and board as `included` or
+`included_except_weekends` only from the matching price clause. Neither
+counts as aid. For schools followed by an optional conference, classify
+topics from the teaching overview or programme description.
+
+Source health retains `linked_failure_reasons` when a listing loses any
+linked requests, even if other editions were extracted. Only counts by
+reason are stored. A clean scan clears the previous counts.

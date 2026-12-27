@@ -12,6 +12,7 @@ from .evidence import (
 from .extract import onsite_registration_closed
 from .fee_extraction import _fee_to_eur, fee_conflicts_with_evidence
 from .filter import apply_hard_filters
+from .financial_normalization import participant_travel_costs
 from .models import Candidate
 from .topic_taxonomy import classify_topics
 from .rank import rank_candidates
@@ -181,6 +182,7 @@ def _enrich_candidate(candidate: Candidate, item: dict[str, Any], profile: dict[
         funding
         and "funding" not in protected
         and candidate.funding_available is None
+        and not participant_travel_costs(candidate)
         and _FUNDING_RE.search(funding)
         and not _VAGUE_FUNDING_RE.search(funding)
     ):

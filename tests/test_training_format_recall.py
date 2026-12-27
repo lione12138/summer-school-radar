@@ -6,6 +6,7 @@ import pytest
 from research_school_radar.extract import extract_candidate
 from research_school_radar.filter import apply_hard_filters
 from research_school_radar.financial_normalization import financial_terms
+from research_school_radar.localization import financial_summary_zh
 from research_school_radar.models import Page, Source
 from research_school_radar.publication import public_tier
 from research_school_radar.run_date import evaluation_date
@@ -63,6 +64,21 @@ def test_field_blocks_and_bundle_prices_remain_separate():
         assert row.application_link == "https://forms.example.edu/field"
         assert "on-site work" in row.mode_evidence
         assert not public_tier(extract(FIELD.replace("$950", "$1,700")))
+
+
+def test_paid_session_costs_include_weekdays_only_without_promising_a_grant():
+    package = FIELD.replace("Included meals are limited.", "This all-inclusive price covers: accommodation, meals, insurance.")
+    with evaluation_date(DAY):
+        record = extract(package)
+        terms = financial_terms(record)
+        assert terms.meals == terms.accommodation == "included_except_weekends"
+        assert terms.support_status == terms.travel_support == "unknown"
+        assert public_tier(record) == "self-funded"
+        assert "except on weekends" in record.financial_summary
+        zh = financial_summary_zh(record)
+        assert "$950" in zh and "$1,830" in zh and "周末除外" in zh and "per participant" not in zh
+        assert financial_terms(extract(FIELD)).meals == "unknown"
+        assert financial_terms(extract(package.replace("insurance.", "insurance only."))).meals == "unknown"
 
 
 @pytest.mark.parametrize("original,altered", [

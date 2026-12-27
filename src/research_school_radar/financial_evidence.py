@@ -26,6 +26,10 @@ _PAYMENT = (
 )
 _TRAVEL = r'(?:travel(?: costs?| expenses?)?|airfare|flights?)\b'
 SELF_PAID_TRAVEL = re.compile(_PAYMENT + _TRAVEL, re.I)
+FREE_WITH_OWN_COSTS = re.compile(
+    r"\bThere is no participation fee for the [\w ]{2,14}school; "
+    r"applicants cover their own accommodation and travel\b\.?", re.I,
+)
 # A price can cover a service without the host paying for it. Match the
 # payer and predicate only, so an independent grant remains eligible.
 FEE_INCLUSION = re.compile(

@@ -129,12 +129,17 @@ def _school_with_conference(text: str, visible: str, headings: list[str]) -> dic
     costs = re.search(r"What the registration fee covers: .{20,850}?must be covered by the participants[^.]*\.", visible)
     if not costs or f"{price[0]} {costs[0]}" not in text:
         return {}
+    # Use one verbatim teaching passage. The organizer's department, site
+    # navigation and optional conference can name unrelated disciplines.
+    overview = re.search(r"\bThe PhD School (?:offers|covers|focuses on) [^.!?]{20,500}\.$",
+                         visible[:organizer.start()].rstrip())
+    topic_text = overview[0] if overview and overview[0] in text else description[1]
     # Included accommodation and free conference admission are purchased
     # benefits. Neither is a grant to attend the school.
     return dict(title=price[1], organizer=organizer[1], eligibility=audience[1],
                 start_date=start, end_date=end, labelled_period=True, duration_evidence=schedule[0],
                 location=venue[1], mode="in-person", mode_evidence=venue[0],
-                summary=f"{description[1]} {schedule[0]}", fee=price[2],
+                summary=f"{description[1]} {schedule[0]}", topic_text=topic_text, fee=price[2],
                 fee_evidence=f"{price[0]} {costs[0]}", funding_available=None, funding_type=[],
                 funding_scope="", funding_evidence="")
 
