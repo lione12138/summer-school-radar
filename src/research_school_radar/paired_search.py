@@ -76,6 +76,62 @@ def _counts(keys: set, hits: dict, status: str) -> dict:
     return result
 
 
+def _score_hits(raw, day, active, aliases):
+    accepted = filter_discovery_results(raw, today=day).accepted
+    hits = {}
+    # Re-match retained titles. A rejected current-year result must not lend
+    # its date to a different hit on the same reused URL.
+    for stage, results in (("search", raw), ("accepted", accepted)):
+        hits[stage] = set()
+        if results and active:
+            capture = {"results": [{"title": h.title, "url": h.url} for h in results]}
+            score = _measure(active, aliases, capture, as_of=day.isoformat(), live=True)
+            hits[stage].update(score["matches"]["search"])
+    return accepted, hits
+
+
+def compare_wordings(pairs: list, *, day: date, depth: int, references=REFERENCE_SETS) -> dict:
+    """Compare two phrasings per slot on one engine. Never combine unrelated scan rounds."""
+    if type(depth) is not int or depth < 1 or not isinstance(pairs, list) or not pairs:
+        raise ValueError("Expected paired captures and a positive depth")
+    _, active, aliases = _references(references, day)
+    seen = set()
+    usable = []
+    for pair in pairs:
+        provider = pair["provider"]
+        if provider not in {"brave", "serper"} or pair["old"] == pair["new"]:
+            raise ValueError("Expected distinct queries on the same provider")
+        arms = {}
+        for arm in ("old", "new"):
+            query, results = pair[arm], pair[arm + "_hits"]
+            if (provider, query) in seen:
+                raise ValueError("Repeated capture")
+            seen.add((provider, query))
+            capture = dict(query=query, provider=provider, failed=pair[arm + "_failed"],
+                           count=len(results), results=results)
+            arms[arm] = _queries([capture], provider)[query]
+        if all(rows is not None for rows in arms.values()):
+            usable.append((provider, arms))
+
+    def summary(entries):
+        result = {"pairs": len(entries)}
+        for arm in ("old", "new"):
+            raw = [h for _, pair in entries for h in pair[arm][:depth]]
+            accepted, hits = _score_hits(raw, day, active, aliases)
+            result[arm] = {
+                "results": len(raw), "accepted": len(accepted),
+                "search_hits": len(hits["search"]) if active and entries else None,
+                "accepted_hits": len(hits["accepted"]) if active and entries else None,
+            }
+        return result
+
+    return {
+        "day": day.isoformat(), "depth": depth, "sample_size": len(active),
+        "excluded_pairs": len(pairs) - len(usable), "total": summary(usable),
+        "providers": {name: summary([row for row in usable if row[0] == name]) for name in ("brave", "serper")},
+    }
+
+
 def compare(serper: list, brave: list, *, day: date, depth: int, references=REFERENCE_SETS) -> dict:
     """Count active editions across successful query pairs, including zero-result responses."""
     if type(depth) is not int or depth < 1:
@@ -88,19 +144,9 @@ def compare(serper: list, brave: list, *, day: date, depth: int, references=REFE
     if paired:
         for provider, rows in sources.items():
             raw = [hit for q in paired for hit in rows[q][:depth]]
-            accepted = filter_discovery_results(raw, today=day).accepted
+            accepted, hits[provider] = _score_hits(raw, day, active, aliases)
             urls[provider] = {discovery_url_key(hit.url) for hit in accepted}
             result_counts[provider] = {"search": len(raw), "accepted": len(accepted)}
-            hits[provider] = {}
-            # Match the retained titles again. A rejected current-year result must
-            # not lend its date to a different hit on the same reused URL.
-            for stage, results in (("search", raw), ("accepted", accepted)):
-                matched = set()
-                if results and active:
-                    capture = {"results": [{"title": h.title, "url": h.url} for h in results]}
-                    score = _measure(active, aliases, capture, as_of=day.isoformat(), live=True)
-                    matched.update(score["matches"]["search"])
-                hits[provider][stage] = matched
     return {
         "day": day.isoformat(), "depth": depth, "paired_queries": len(paired),
         "excluded_queries": len(queries) - len(paired), "result_counts": result_counts or None,
@@ -148,11 +194,18 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--serper", type=Path)
     parser.add_argument("--brave", type=Path)
+    parser.add_argument("--wordings", type=Path, help="Offline comparison of same-provider query pairs")
     parser.add_argument("--day")
     parser.add_argument("--collect", action="store_true", help="Use both APIs for at most 12 paired queries today")
     parser.add_argument("--depth", required=True)
     args = parser.parse_args()
     try:
+        if args.wordings:
+            if not args.day or args.serper or args.brave or args.collect:
+                parser.error("--wordings requires --day, --depth and no provider or collection flags")
+            pairs = json.loads(args.wordings.read_text(encoding="utf-8-sig"))
+            print(json.dumps(compare_wordings(pairs, day=date.fromisoformat(args.day), depth=int(args.depth)), indent=2))
+            return
         if args.collect:
             if args.day or args.serper or args.brave:
                 parser.error("--collect cannot be combined with replay files or a historical date")

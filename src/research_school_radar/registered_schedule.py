@@ -1,4 +1,4 @@
-"""Recognize a single school with two teaching weeks and two admission rounds."""
+"""Separate teaching periods, optional events and admission rounds on registered calls."""
 from __future__ import annotations
 
 from datetime import date, timedelta
@@ -7,9 +7,9 @@ from urllib.parse import urljoin, urlsplit
 
 from bs4 import BeautifulSoup
 
-from .date_extraction import _all_deadlines, _date_ranges, _NAMED_DATE, _safe_parse_date, _WEEKDAY
+from .date_extraction import _all_deadlines, _date_ranges, _NAMED_DATE, _safe_parse_date, _WEEKDAY, _WEEKDAYS
 from .edition_links import _usable
-from .models import Page
+from .models import Page, ProgrammeSession
 from .utils import clean_space
 
 
@@ -89,16 +89,112 @@ def _registration(text: str, start: date) -> dict:
                 funding_scope="Conditional accommodation grant on request with the application.")
 
 
+def _school_with_conference(text: str, visible: str, headings: list[str]) -> dict:
+    """A conference may extend a headline range without extending the course."""
+    ranges = sorted(_date_ranges(text))
+    if len(ranges) != 3:
+        return {}
+    (start, end, taught), (first, last, combined), (extra, finish, optional) = ranges
+    if not (first == start and end + timedelta(days=1) == extra and last == finish
+            and start.year == finish.year and any(combined in h for h in headings)):
+        return {}
+    schedule = re.search(
+        rf"Dates: {re.escape(taught)} \(lectures (?:&|and) tutorials\), {re.escape(optional)} "
+        r"\(optional participation in (?:the )?[^.()]{0,20}Conference [^.()]{2,95}\)\.", visible,
+    )
+    if (not schedule or text.count("Dates:") != 1 or schedule[0] not in text
+            or not re.search(rf"{re.escape(taught)} [–—-] (?:PhD |Summer )?School:", visible)
+            or not re.search(rf"{re.escape(optional)} [–—-] [^:]{{0,20}}Conference [^:]{{2,95}}:", visible)
+            or re.search(r"\b(?:mandatory|compulsory|required) (?:conference|attendance|participation)|"
+                         r"\b(?:must|have to|required to) attend\b|"
+                         r"\b(?:conference|participation|attendance) is (?:mandatory|compulsory|required)\b", text, re.I)):
+        return {}
+    deadlines = _all_deadlines(text, start)
+    if (len(deadlines) != 1 or deadlines[0][0] > start or deadlines[0][1] not in headings
+            or not deadlines[0][1].startswith("Application deadline:")):
+        return {}
+    venue = re.search(r"\bVenue: (.{5,115}? Campus)\.", visible)
+    description = re.search(r"\bProgramme Contents: (In-class lectures [^.]{30,450}\.)", visible)
+    audience = re.search(r"\bEligibility (Candidates should: .{40,1000}?\.) Application process\b", visible)
+    organizer = re.search(r"\bThe PhD School is organi[sz]ed by (?:the )?(.{10,325}?), and is .{0,30}sponsored by ", visible)
+    price = re.search(r"\bThe registration fee for the ([^.!?]{2,95}PhD School [^.!?]{3,120}) is "
+                      r"(€[1-9]\d{0,4} per participant) ?\.", visible)
+    if not (venue and description and audience and organizer and price and price[1].endswith(str(start.year))
+            and all(m[0] in text for m in (venue, description, audience, organizer, price))
+            and any(h.endswith(price[1].partition("PhD School ")[2]) for h in headings)
+            and len(re.findall(r"€|£|\$|\b(?:EUR|CHF|USD|GBP)\b", text)) == 1
+            and "What the registration fee covers: Accommodation" in visible
+            and "must be covered by the participants" in visible):
+        return {}
+    costs = re.search(r"What the registration fee covers: .{20,850}?must be covered by the participants[^.]*\.", visible)
+    if not costs or f"{price[0]} {costs[0]}" not in text:
+        return {}
+    # Included accommodation and free conference admission are purchased
+    # benefits. Neither is a grant to attend the school.
+    return dict(title=price[1], organizer=organizer[1], eligibility=audience[1],
+                start_date=start, end_date=end, labelled_period=True, duration_evidence=schedule[0],
+                location=venue[1], mode="in-person", mode_evidence=venue[0],
+                summary=f"{description[1]} {schedule[0]}", fee=price[2],
+                fee_evidence=f"{price[0]} {costs[0]}", funding_available=None, funding_type=[],
+                funding_scope="", funding_evidence="")
+
+
+def _field_sessions(text: str, visible: str, headings: list[str]) -> dict:
+    """Capture consecutive, explicitly selectable weeks without borrowing an award deadline."""
+    titles = [h for h in headings if re.fullmatch(r".{2,85}Summer 20\d\d [\w -]{0,40}Field School", h)]
+    windows = list(re.finditer(r"\b(20\d\d) Field Season Dates: (.+?) Enrollment for the \1 field season\b", visible))
+    if len(titles) != 1 or len(windows) != 1 or windows[0][0] not in text:
+        return {}
+    year, periods = windows[0].groups()
+    ranges = sorted(_date_ranges(text))
+    if (year not in titles[0] or len(ranges) < 3
+            or not re.search(r"\btwo-week [\w -]{0,40}field school sessions\b", text, re.I)):
+        return {}
+    sessions = []
+    for i, (start, end, span) in enumerate(ranges, 1):
+        label = f"Session {i}: {_WEEKDAYS[start.weekday()].title()}, {span}"
+        if (not periods.startswith(label) or f" to {_WEEKDAYS[end.weekday()].title()}, " not in span
+                or start.year != end.year or str(start.year) != year
+                or (end - start).days != 13 or (sessions and (start - sessions[-1].end_date).days != 1)):
+            return {}
+        periods = periods.removeprefix(label).strip()
+        sessions.append(ProgrammeSession(f"Session {i}", start, end))
+    if periods:
+        return {}
+    deadlines = _all_deadlines(text, ranges[0][0])
+    if len(deadlines) != 1 or not re.match(r"deadline for scholarship applications\b", deadlines[0][1], re.I):
+        return {}
+    # The advertised per-session deposit is not the participation fee.
+    prices = re.search(r"\bA special first-session rate of \$\d+ .{20,265}?The donation for a single "
+                       r"two-week session for non-students is \$\d+ USD\.", visible)
+    evidence = re.search(r"\bParticipants receive hands-on training in [^.]{10,260}\.", visible)
+    if not prices or prices[0] not in text or not evidence or evidence[0] not in text:
+        return {}
+    return dict(title=titles[0], sessions=sessions, deadline=None, deadline_status="uncertain",
+                fee=prices[0], fee_evidence=prices[0], mode_evidence=evidence[0],
+                source_conflicts=["The scholarship deadline does not establish a general enrollment deadline."])
+
+
 def resolved_schedule(page: Page) -> dict:
     """A registered school must prove its whole period independently of the weekly headings."""
     text = page.text
     if (not page.source.programme_key or page.source.layer == "discovery" or page.stale_if_error
-            or page.source.url != page.url or not page.html or "Week 1" not in text or _AMBIGUOUS.search(text)):
+            or page.source.url != page.url or not page.html
+            or not any(key in text for key in ("Week 1", "optional participation in", "Field Season Dates:"))):
         return {}
     doc = BeautifulSoup(page.html, "html.parser")
     for node in doc.select("nav, aside, footer, script, style, [hidden], [aria-hidden=true]"):
         node.decompose()
     headings = [clean_space(node.get_text(" ")) for node in doc.select("h1,h2,h3,h4")]
+    visible = clean_space(doc.get_text(" "))
+    if "optional participation in" in text or "Field Season Dates:" in text:
+        if re.search(r"\b(?:online|hybrid|virtual|closed|cancelled|canceled|postponed|sold out|tentative)\b", text, re.I):
+            return {}
+        if "Field Season Dates:" in text:
+            return _field_sessions(text, visible, headings)
+        return _school_with_conference(text, visible, headings)
+    if "Week 1" not in text or _AMBIGUOUS.search(text):
+        return {}
     titles = [h for h in headings if re.fullmatch(r".{2,90}\bSummer School 20\d\d", h)]
     if len(titles) != 1 or headings.count("Schedule") != 1 or headings.count("Registration") != 1:
         return {}
@@ -117,7 +213,6 @@ def resolved_schedule(page: Page) -> dict:
     if (not site or text.count("The school takes place") != 1 or not registration
             or not page.source.name.startswith(main[3] + " ")):
         return {}
-    visible = clean_space(doc.get_text(" "))
     if (main[0] not in visible or site[0] not in visible
             or any(v not in visible for k, v in registration.items() if k.endswith("_evidence"))):
         return {}

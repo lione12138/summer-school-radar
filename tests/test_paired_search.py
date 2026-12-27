@@ -53,6 +53,30 @@ def row(owner, *pages, query=QUERY, failed=False):
     return dict(provider=owner, query=query, count=len(hits), failed=failed, results=hits)
 
 
+def test_compare_wordings_uses_matched_engines_and_counts_editions_once(refs):
+    def pair(provider, old, new, failed=False):
+        return dict(provider=provider, old="old", new="new", old_failed=failed, new_failed=False,
+                    old_hits=row(provider, *old, query="old")["results"],
+                    new_hits=row(provider, *new, query="new")["results"])
+
+    p = pair("serper", [], ["a", "b"])
+    q = pair("brave", ["c"], ["apply/a"])
+    report = paired_search.compare_wordings([p, q], day=DAY, depth=1, references=refs)
+    assert report["sample_size"] == 3
+    assert report["total"]["pairs"] == 2
+    assert report["total"]["new"] == dict(results=2, accepted=2, search_hits=1, accepted_hits=1)
+    assert report["providers"]["serper"]["old"]["search_hits"] == 0
+    assert not any(secret in json.dumps(report) for secret in (TITLE, BASE, "unpublished"))
+    failed = pair("serper", [], ["c"], failed=True)
+    report = paired_search.compare_wordings([failed], day=DAY, depth=1, references=refs)
+    assert report["excluded_pairs"] == 1 and report["total"]["new"]["search_hits"] is None
+    with pytest.raises(ValueError):
+        paired_search.compare_wordings([p, p], day=DAY, depth=1, references=refs)
+    p["new_hits"][0]["provider"] = "brave"
+    with pytest.raises(ValueError):
+        paired_search.compare_wordings([p], day=DAY, depth=1, references=refs)
+
+
 @pytest.fixture
 def refs(tmp_path):
     def sample(name, items, as_of="2026-12-20"):

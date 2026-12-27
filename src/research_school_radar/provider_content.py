@@ -143,7 +143,7 @@ def _exclude_old_event_news(page: Page, soup: BeautifulSoup) -> Page:
 
 
 _UNRELATED_MENU_LABEL = re.compile(
-    r"(?:(?:dual[- ]|double |undergraduate |graduate )?degree program(?:me)?s?|"
+    r"(?:(?:dual[- ]|double |full |undergraduate |graduate )?degree program(?:me)?s?|"
     r"doctoral program(?:me)?s?|language courses?)", re.I,
 )
 
@@ -158,8 +158,10 @@ def _remove_menu_labels(page: Page, soup: BeautifulSoup) -> Page:
         return page
     # Preserve everything else, including visible warnings, sidebars and
     # any occurrences of the same label in recruitment text in the article.
-    for node in soup.select('nav li, header li, [role="navigation"] li'):
-        if not node.parent or node.find_parent("article"):
+    for node in soup.select('nav li, header li, [role="navigation"] li, .nav-menu .nav-menu__list-item, '
+                            'ul.menu > li.main-menu li'):
+        if (not node.parent or node.find_parent(["main", "article"])
+                or node.find_parent(attrs={"role": "main"})):
             continue
         for label in node.select(":scope > a, :scope > button, :scope > span, :scope > .link-wrapper > span"):
             phrase = clean_space(label.get_text(" "))

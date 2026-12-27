@@ -19,6 +19,8 @@ recheck_windows:
     end: "2027-01-15"
     urls:
       - https://euroma.org/euroma-summer-school-2027-applications-are-now-open/
+# Each nested pair occupies one slot. Use one wording for both engines
+# over eight completed scans, then rotate to the other wording.
 queries:
   east_asia:
     - 'site:ac.kr "summer research program" {cohort} international students stipend'
@@ -43,8 +45,10 @@ queries:
     - 'site:ac.uk "summer research studentship" {cohort} stipend projects application'
     - 'site:it "spring school" {cohort} PhD registration grants'
     - 'site:nl "summer school" {cohort} doctoral students tuition scholarship'
-    - 'site:es "summer school" {cohort} research travel grants application'
-    - 'site:pl "summer school {cohort}" doctoral school registration fee'
+    - - 'site:es "summer school" {cohort} research travel grants application'
+      - 'site:es "summer school {cohort}" PhD application'
+    - - 'site:pl "summer school {cohort}" doctoral school registration fee'
+      - 'site:pl "summer school {cohort}" PhD deadline'
     - 'site:de "summer school" {cohort} PhD "application deadline" travel'
     - 'site:ch "summer research program" {cohort} undergraduate laboratory stipend'
   americas:
@@ -70,8 +74,10 @@ queries:
     - '"winter school" {cohort} machine learning "applications" travel'
     - '"spring college" {cohort} physics "deadline"'
     - '"advanced course" {cohort} engineering materials science "application"'
-    - '"training school" {cohort} photonics "call for applications"'
-    - '"summer school" {cohort} scientific computing "registration deadline"'
+    - - '"training school" {cohort} photonics "call for applications"'
+      - '"summer school {cohort}" photonics registration'
+    - - '"summer school" {cohort} scientific computing "registration deadline"'
+      - '"summer school {cohort}" scientific computing applications'
     - '"summer school" {cohort} quantum physics "travel grants"'
     - '"summer school" {cohort} statistics "applications open"'
   earth_environment_life:
@@ -79,8 +85,10 @@ queries:
     - '"summer school" {cohort} epidemiology "applications" research'
     - '"short course" {cohort} hydrology "registration"'
     - '"summer school" {cohort} geoscience "application deadline"'
-    - '"summer school" {cohort} marine science "call for applications"'
-    - '"practical course" {cohort} microscopy "application deadline"'
+    - - '"summer school" {cohort} marine science "call for applications"'
+      - '"summer school {cohort}" marine science application'
+    - - '"practical course" {cohort} microscopy "application deadline"'
+      - '"practical course" "{cohort}" microscopy registration'
     - '"summer school" {cohort} climate "application deadline"'
     - '"advanced course" {cohort} neuroscience "applications"'
   social_sciences_humanities:
@@ -88,8 +96,10 @@ queries:
     - '"field school" {cohort} archaeology "application deadline" university'
     - '"summer school {cohort}" economics "application deadline" PhD'
     - '"winter school" {cohort} linguistics "application deadline"'
-    - '"summer school {cohort}" doctoral education "research methods" applications'
-    - '"summer school" {cohort} law governance "applications"'
+    - - '"summer school {cohort}" doctoral education "research methods" applications'
+      - '"summer school {cohort}" research methods deadline'
+    - - '"summer school" {cohort} law governance "applications"'
+      - '"summer school {cohort}" law applications deadline'
     - '"summer school" {cohort} digital humanities "call for applications"'
     - '"summer institute" {cohort} political science "application deadline"'
   research_cohorts:
@@ -97,8 +107,10 @@ queries:
     - '"summer research fellowship" {cohort} "application deadline" projects'
     - '"summer research programme" {cohort} "how to apply" laboratory'
     - '"summer undergraduate research program" {cohort} projects stipend'
-    - '"summer research internship program" {cohort} institute "application deadline"'
-    - '"summer student research program" {cohort} mentoring applications'
+    - - '"summer research internship program" {cohort} institute "application deadline"'
+      - '"summer research program {cohort}" stipend deadline'
+    - - '"summer student research program" {cohort} mentoring applications'
+      - '"summer student programme {cohort}" stipend application'
     - '"undergraduate summer research" {cohort} projects "applications open"'
     - '"summer research opportunities program" {cohort} deadline university'
   open_calls:
@@ -107,7 +119,9 @@ queries:
     - '"winter school {cohort}" "registration fee" "deadline" researchers'
     - '"summer school {cohort}" "call for applications" doctoral'
     - '"spring school {cohort}" "application deadline" research'
-    - '"summer school {cohort}" "no registration fee" applications'
-    - '"training school {cohort}" "travel grants" application'
+    - - '"summer school {cohort}" "no registration fee" applications'
+      - '"summer school {cohort}" "no participation fee" application'
+    - - '"training school {cohort}" "travel grants" application'
+      - '"summer school {cohort}" "travel grants" deadline'
     - '"summer school {cohort}" "deadline for applications" PhD'
     - '"autumn school {cohort}" "applications" researchers'

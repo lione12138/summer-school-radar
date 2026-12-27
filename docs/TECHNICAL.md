@@ -1240,6 +1240,18 @@ counts once per source in `quality.extraction_blockers`. Several pages can
 fail for different reasons, so totals overlap. `unattributed` means no
 instrumented extraction gate reported a reason.
 
+Extraction counts are taken before editorial exclusions. A source whose
+records are all removed by an explicit override has the yield signal
+`excluded_by_override`. These records do not enter the scanner snapshot
+or the public site. Deduplication alone never sets this signal.
+
+For explicitly scheduled training, the scanner separates student applications
+from recommendations, offer acceptance and workshop proposals. A full
+academic network name or a statement about credit recognition can be
+isolated for the degree check, while other recruitment text stays in scope.
+An optional conference does not extend the course. A scholarship cutoff
+cannot stand in for a missing enrolment date.
+
 For a registered call the scanner keeps teaching dates separate from
 application windows and payment deadlines. It can check a dated timetable
 against two rounds for the same class, or corroborate a cutoff across
@@ -1545,6 +1557,17 @@ The manual `paired_search` experiment uses the same configured query round
 for both engines. A full pair uses at most 24 search requests. The normal
 scan does not invoke this experiment. [Offline replay](../benchmarks/README.md#paired-search-comparison)
 emits aggregate counts. Search matches cannot establish publication eligibility.
+
+An entry in a query family can contain a pair of alternative wordings.
+Each occupies the same slot for eight successful rounds, so both engines
+cover the same rotation before the wording changes. The request budget
+does not change. For a separate offline comparison, run
+`python -m research_school_radar.paired_search --wordings logs/recall-phase/wordings.json --day 2026-12-27 --depth 5`.
+Each private JSON row has a `provider`, `old` and `new` query strings,
+`old_hits` and `new_hits` arrays of ranked search results, and boolean
+`old_failed` and `new_failed` flags. A failed arm excludes its pair.
+An observed empty response counts. The output deduplicates reference
+editions across providers and contains only aggregate counts.
 
 An expiring `recheck_windows` entry in `config/queries.yaml` can supply a
 URL from a separate audit. Previously verified calls have priority. A URL

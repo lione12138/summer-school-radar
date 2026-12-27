@@ -54,7 +54,14 @@ def grouped_query_plan(groups: dict, *, today: date, round_number: int, limit: i
     cohort = str(today.year + (today.month >= 10))
     plan = {}
     for pos, i in slots:
-        template = str(families[i][pos % len(families[i])]).strip()
+        entry = families[i][pos % len(families[i])]
+        if isinstance(entry, list):
+            # A pair is one slot. Each wording sees both four-scan provider
+            # rotations before advancing, never an additional request.
+            if len(entry) != 2 or not all(isinstance(s, str) and s.strip() for s in entry):
+                raise ValueError("Expected two nonempty discovery query variants")
+            entry = entry[((round_number - 1) // 8) % 2]
+        template = str(entry).strip()
         query = (template.replace("{year}", str(today.year)).replace("{next_year}", str(today.year + 1))
                  .replace("{cohort}", cohort))
         if query:

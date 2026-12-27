@@ -97,7 +97,7 @@ def persistent_source_failures(health: list[dict[str, Any]]) -> list[str]:
 
 def build_scan_quality(
     scanner: list[Candidate], display: list[Candidate], sources: list[Source], pages: list[Page],
-    *, extracted: list[Candidate] | None = None,
+    *, extracted: list[Candidate] | None = None, retained: list[Candidate] | None = None,
 ) -> dict[str, Any]:
     by_url = {source.url.rstrip("/"): source.name for source in sources}
     by_id = {source.source_id: source.name for source in sources}
@@ -132,10 +132,17 @@ def build_scan_quality(
         records[source_name(candidate)].append(candidate)
     scanner_counts = Counter({name: len(items) for name, items in records.items()})
     extracted_counts = Counter(source_name(candidate) for candidate in (extracted if extracted is not None else scanner))
+    signals = {name: record_signal(items) for name, items in records.items()}
+    if retained is not None:
+        # An explicit exclusion acts after extraction. Deduplication and
+        # ranking can also drop records, so compare at the override boundary.
+        kept = {source_name(candidate) for candidate in retained}
+        for name in extracted_counts.keys() - kept:
+            signals.setdefault(name, "excluded_by_override")
     public_counts = Counter(source_name(candidate) for candidate in display if is_display_candidate(candidate))
     return {
         "scanner_records": len(scanner),
-        "scanner_signals": {name: record_signal(items) for name, items in records.items()},
+        "scanner_signals": signals,
         "public_open_records": sum(is_display_candidate(candidate) for candidate in display),
         "archive_records": sum(is_archive_candidate(candidate) for candidate in display),
         "review_records": len(build_review_queue(scanner)),

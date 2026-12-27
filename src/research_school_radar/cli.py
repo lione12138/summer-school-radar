@@ -561,7 +561,7 @@ def run_scan(
     )
     quality = build_scan_quality(
         ranked, approved_display,
-        sources, semantic_pages, extracted=candidates,
+        sources, semantic_pages, extracted=before_overrides, retained=candidates,
     )
     if include_discovery and not offline_sample:
         for key in REFERENCE_SETS:

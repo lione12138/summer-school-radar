@@ -170,6 +170,16 @@ def country_tier_fee(text: str) -> dict[str, str]:
 
 def _labelled_prices(text: str) -> tuple[str, list[tuple[str, str]]] | None:
     """Preserve adjacent ticket prices and their audiences in the same record."""
+    # The programme duration is one selectable session. Keep the optional
+    # bundle in the public price breakdown without pricing it as one session.
+    pair = re.fullmatch(
+        rf"({_PRICE}) (per participant for one session) ({_PRICE}) (per participant for both sessions)",
+        text, re.I,
+    )
+    if pair and _fee_currency(pair[1]) == _fee_currency(pair[3]):
+        single, bundle = (_parse_amount(re.sub(r"^[^\d]+", "", pair[i])) for i in (1, 3))
+        if single and bundle and 0 < single <= bundle:
+            return text, [(pair[2], pair[1]), (pair[4], pair[3])]
     # Canonical table output. Keep the ordinary external price first even
     # when the optional package costs more and a named group is exempt.
     if match := _EXTERNAL_OPTIONS.fullmatch(text):
@@ -216,6 +226,11 @@ def fee_conflicts_with_evidence(fee: str, evidence: str) -> bool:
 
 def required_participant_fee(text: str) -> dict:
     """Use a complete payment instruction before loose fee headings or table cells."""
+    deposit = re.search(r"\b(?:non-refundable )?application fee of (?:[$€£]|USD |EUR |GBP )[\d,]+"
+                        r"\. For tuition and housing information, see [^.]{2,110}\.", text, re.I)
+    if deposit:
+        return {"fee": "", "fee_evidence": deposit[0],
+                "source_conflicts": ["Only the application fee is quoted. Confirm tuition separately."]}
     rates = list(_REQUIRED_FEE.finditer(text))
     if not rates:
         return {}

@@ -15,6 +15,34 @@ from research_school_radar.utils import load_yaml
 DAY = date(2026, 12, 25)
 
 
+def test_wording_pairs_share_a_slot_and_keep_country_and_engine_balance(monkeypatch):
+    config = load_yaml(Path("config/queries.yaml"))
+    monkeypatch.setattr(search, "_api_key", lambda _: "test")
+    groups = config["queries"]
+    plans = []
+    for n in range(1, 18):
+        plan = grouped_query_plan(groups, today=DAY, round_number=n, limit=20)
+        routes = search.primary_routes(plan, config["regional_families"], n)
+        assert len(plan) == 20 and list(routes.values()).count("brave") == 10
+        assert all("2027" in query and "{" not in query for query in plan)
+        plans.append(routes)
+    assert plans[0] == plans[16]
+    for start in (0, 8):
+        first = {q: owner for p in plans[start:start+4] for q, owner in p.items()}
+        second = {q: owner for p in plans[start+4:start+8] for q, owner in p.items()}
+        assert len(first) == 80 and first.keys() == second.keys()
+        assert all(first[q] != second[q] for q in first)
+        assert len({q.split()[0] for q in first if q.startswith("site:")}) == 40
+    changed = [(a, b) for a, b in zip(plans[2], plans[10]) if a != b]
+    assert len(changed) == 12
+    for a, b in changed:
+        assert plans[2][a] == plans[10][b]
+        if a.startswith("site:"):
+            assert b.split()[0] == a.split()[0]
+    with pytest.raises(ValueError):
+        grouped_query_plan({"bad": [["only one"]]}, today=DAY, round_number=1, limit=1)
+
+
 def test_every_family_alternates_between_engines_without_duplicate_requests(monkeypatch):
     config = load_yaml(Path("config/queries.yaml"))
     monkeypatch.setattr(search, "_api_key", lambda _: "test")

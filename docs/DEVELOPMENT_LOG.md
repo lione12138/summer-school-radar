@@ -1511,3 +1511,26 @@ editions are poor evidence about the current curriculum. Require a passage
 linking AI to policy or regulation before assigning AI governance. A scoped
 overview with line breaks can also supply complete sentences when there are
 no paragraph elements. These changes do not lower the evidence audit gate.
+
+## 2026-12-27 · Check dated calls and compare query wording
+
+The twenty still-empty sources with both dates and an application signal
+were joined by two others. The previous manifest classified the NTU
+interest form as a missed extraction because an explicit exclusion ran
+before the metrics. Counting before the override makes that distinction
+without allowing the listing through. In the cached replay, five of the
+22 source pages now produced an initially eligible record. Other cases
+included a scholarship date without a general deadline, a registration
+weekday that contradicted the date, an application charge without tuition,
+and an archival course date in a current calendar.
+
+In a private wording test we held provider and top-five depth fixed for
+twelve pairs, six per engine. Both arms returned 55 hits. Normal URL
+filtering retained 27 with the original wording and 31 with the alternative.
+The original set matched zero of 84 active reference editions, the other
+matched two. Incomplete requests were retried, then only complete pairs
+were scored. This measures search and prefilter coverage only. The two
+reference hits and repeated descriptions of the same course are not
+evidence of a corresponding increase in publication. Preserve both
+wordings, rotate them independently of the engine swap and leave the
+production request and fetch caps intact.

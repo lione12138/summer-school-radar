@@ -270,8 +270,18 @@ def extract_candidate(page: Page, profile: dict, *, as_of: date | None = None,
         and not overrides.get("programme_confirmed")
     ):
         return skip("programme_type_unconfirmed")
-    if is_excluded_programme(page.text) or is_virtual_provider_course(page):
+    if is_virtual_provider_course(page):
         return skip("excluded_programme_or_mode")
+    if is_excluded_programme(page.text):
+        from .school_scope import degree_context
+        scope, facts = degree_context(page)
+        if scope == page.text or is_excluded_programme(scope):
+            return skip("excluded_programme_or_mode")
+        for key, value in facts.items():
+            if key == "source_conflicts":
+                overrides.setdefault(key, []).extend(value)
+            else:
+                overrides.setdefault(key, value)
 
     text = page.text
     # schema.org JSON-LD is authoritative when the page describes exactly one
@@ -291,11 +301,21 @@ def extract_candidate(page: Page, profile: dict, *, as_of: date | None = None,
 
     ranges = _date_ranges(text)
     sessions = list(overrides.get("sessions", [])) or extract_programme_sessions(text, page.html)
+    title_hint = page.title + " " + text
+    cohort_signals = title_hint + (" Application" if page.source.evidence_urls.get("application") else "")
+    needs_cohort = not academic and is_summer_research(title_hint) and not research_cohort_evidence(cohort_signals)
+    if needs_cohort and len(ranges) == 1 and not (overrides or sessions or jsonld):
+        # Resolve the student cutoff before the generic selector sees later
+        # deadlines for accepting an offer or submitting a recommendation.
+        from .cohort_recall import confirmed_cohort
+        overrides.update(confirmed_cohort(page, ranges[0]))
+        needs_cohort = not overrides
     if (page.source.programme_key and not page.stale_if_error and not sessions and not jsonld
             and not overrides.get("start_date") and not overrides.get("source_conflicts")):
         if len(ranges) >= 3:
             from .registered_schedule import resolved_schedule
             overrides.update(resolved_schedule(page))
+            sessions = list(overrides.get("sessions", []))
         if len(ranges) == 1:
             from .participant_terms import participant_terms
             terms = participant_terms(page, ranges[0])
@@ -365,9 +385,7 @@ def extract_candidate(page: Page, profile: dict, *, as_of: date | None = None,
     preferred_topics = profile.get("preferred_topics", [])
     topic_text = overrides.get("topic_text") or _topic_source_text(page, title_hint=str(overrides.get("jsonld_name", "")))
     topics = [topic for topic in preferred_topics if _topic_in_text(topic, topic_text)]
-    title_hint = page.title + " " + text
-    cohort_signals = title_hint + (" Application" if page.source.evidence_urls.get("application") else "")
-    if not academic and is_summer_research(title_hint) and not research_cohort_evidence(cohort_signals):
+    if needs_cohort:
         return skip("research_cohort_unconfirmed")
     cohort = academic or is_summer_research(title_hint) or overrides.get("registered_cohort")
     programme_type = "summer_research_programme" if cohort else _programme_type(text)

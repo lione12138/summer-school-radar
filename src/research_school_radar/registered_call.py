@@ -348,6 +348,10 @@ def labelled_call(page: Page) -> dict:
         return local
     soup = visible_programme_html(page)
     text = _text(soup)
+    if re.search(r"\b(?:excavation program(?:me)?|summer undergraduate [\w -]{2,40} research at)\b", text, re.I):
+        from .training_formats import training_format
+        if call := training_format(page, soup):
+            return call
     if "Program Dates:" in text or "Summer Research Course:" in text:
         from .residential_call import residential_call
         if residential := residential_call(page, soup, text):

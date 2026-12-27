@@ -143,6 +143,14 @@ def financial_terms(candidate: Candidate) -> FinancialTerms:
     accommodation = benefit_status(facts, 'accommodation')
     meals = benefit_status(facts, 'meals')
     travel = benefit_status(facts, 'travel')
+    # Scope can restrict one benefit without making every award competitive.
+    if (status == "conditional" and re.fullmatch(
+            r"All participants will receive a \$[1-9][\d,]* stipend for the summer, plus a "
+            r"stipend for travel, housing, and food allowance\.", candidate.funding_evidence)
+            and re.fullmatch(r"The program covers the cost of the housing; however, participants whose "
+                             r"home permanent address (?:is|are) within a \d+-mile radius of the "
+                             r"[\w -]+ campus may not qualify for on-campus housing\.", candidate.funding_scope)):
+        status, accommodation = "offered", "conditional"
     if re.search(r"\bTravel costs are the participants['’] responsibility\.", candidate.fee, re.I) and travel == "unknown":
         travel = "not_covered"
     # A separately guaranteed housing benefit can coexist with competitive

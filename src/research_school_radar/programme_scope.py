@@ -219,13 +219,17 @@ def research_cohort_evidence(text: str, *, registered_title: str = "") -> bool:
         r"undergrad research fellows|scholars program(?:me)?|program(?:me)?)\b", registered_title, re.I,
     ))
     assignment = _reu_assignment(text)
+    # An explicit negative FAQ is not an invitation to school pupils.
+    # Remove only that question, leaving any contradictory invitation visible.
+    audience = re.sub(r"\bCan high school students apply for the (?:summer )?research program(?:me)?\? "
+                      r"No\. (?=The program(?:me)? is intended for university students\b)", "", text, flags=re.I)
     return ((named_cohort if registered_title else is_summer_research(text))
             and not excluded_semester(text)
             and not re.search(
                 r"\b(?:(?:high|secondary)[- ]school (?:students?|pupils?|summer|research|REU)|"
                 r"(?:company|corporate|industry) (?:summer )?(?:jobs?|internships?|positions?)|"
                 r"(?:phd|doctoral) (?:positions?|studentships?))\b",
-                _INELIGIBLE_SCHOOL.sub("", text) if assignment else text, re.I,
+                _INELIGIBLE_SCHOOL.sub("", audience) if assignment else audience, re.I,
             )
             and bool(_PROJECT.search(text) or assigned_lab_project(text) or assignment)
             and bool(re.search(r"application|apply|deadline", text, re.I))
