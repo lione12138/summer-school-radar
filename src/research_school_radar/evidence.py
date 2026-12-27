@@ -2,11 +2,15 @@
 
 from __future__ import annotations
 
+import re
 from typing import Any, Iterable
 from urllib.parse import urlsplit, urlunsplit
 
 from .models import Candidate
 from .urls import safe_external_url
+
+
+APPLICATION_ACTION = re.compile(r"\b(?:(?:log|sign) in to apply|apply now|start your application)\b", re.I)
 
 
 def document_key(url: str) -> str:

@@ -423,12 +423,15 @@ def run_scan(
         # Recovered targets remain untrusted discovery inputs and undergo the
         # same evidence audit and deterministic gates as search results.
         from .lead_recovery import recover_lead_pages
+        from .recovered_calls import connect_recovered_calls
         recovered_pages, recovery_errors = recover_lead_pages(
             semantic_pages, attempted_urls=linked.attempt_log, unavailable=unavailable,
         )
         semantic_pages = unique_pages([*semantic_pages, *recovered_pages])
         recovered_candidates = _extract_discovery_pages(recovered_pages, profile, discovery_skips)
-        candidates.extend(recovered_candidates)
+        combined = connect_recovered_calls(candidates, recovered_candidates, semantic_pages)
+        discovery_stats["recovered_applications_linked"] = len(candidates) + len(recovered_candidates) - len(combined)
+        candidates = combined
         errors.extend(recovery_errors)
         discovery_stats["recovered_pages"] = len(recovered_pages)
 

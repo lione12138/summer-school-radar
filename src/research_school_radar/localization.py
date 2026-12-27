@@ -398,6 +398,14 @@ def _score_reason_zh(reason: str) -> str:
 
 def _tiered_fee_zh(value: str) -> str:
     currency = r"(?:EUR|USD|GBP|CHF|CNY|RMB|JPY|INR|KRW|SGD|AUD|CAD|[€$£])\s?\d[\d,.]*"
+    reduced = re.fullmatch(
+        rf"({currency}) for (?:(master['’]?s|doctoral|undergraduate|phd) )?students / "
+        rf"({currency}) for all other participants", value, re.I,
+    )
+    if reduced:
+        group = re.sub(r"['’]", "", (reduced[2] or "").casefold())
+        label = {"masters": "硕士生", "doctoral": "博士生", "phd": "博士生", "undergraduate": "本科生"}.get(group, "学生")
+        return f"{label} {reduced[1]}，其他参与者 {reduced[3]}"
     sessions = re.fullmatch(
         rf"({currency}) per participant for one session ({currency}) per participant for both sessions", value, re.I,
     )

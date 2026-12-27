@@ -66,6 +66,14 @@ _PARTICIPATION_CHARGE = re.compile(
     rf"(?:\b(?:course|registration|participation|tuition|programme) |^|[.;!]\s*)"
     rf"fees?\s*(?:is|of|:|-)?\s*(?P<price>{_COUNTRY_PRICE})", re.I,
 )
+_STUDENT_LABEL = (
+    r"\b(?:registration|participation) fees?\b\s*[:–—-]?\s*"
+    r"(?P<group>(?:(?:master['’]?s|doctoral|undergraduate|phd) )?students)\b\s*[:–—-]?\s*"
+)
+_STUDENT_TIERS = re.compile(
+    _STUDENT_LABEL + rf"(?P<student>{_COUNTRY_PRICE})\s*[,;/]?\s+all other participants\b\s*[:–—-]?\s*"
+    rf"(?P<ordinary>{_COUNTRY_PRICE})", re.I,
+)
 
 _REGISTRATION_ROW = re.compile(
     r"\b(early(?:[- ]bird)?|late|regular) registration:\s*([^()]{1,65}?)\s*"
@@ -231,6 +239,32 @@ def required_participant_fee(text: str) -> dict:
     if deposit:
         return {"fee": "", "fee_evidence": deposit[0],
                 "source_conflicts": ["Only the application fee is quoted. Confirm tuition separately."]}
+    # A concession must not become the general fee. Preserve its audience
+    # and use the regular rate for the financial access check.
+    if ((label := re.search(_STUDENT_LABEL, text, re.I))
+            and re.search(r"\ball other participants\b", text[label.end():], re.I)):
+        match = _STUDENT_TIERS.match(text, label.start())
+        conflict = {"fee": "", "fee_eur": None, "fee_evidence": (match or label)[0],
+                    "source_conflicts": ["Cannot verify a single pair of student and ordinary fees."]}
+        if not match:
+            return conflict
+        rates = [match["student"], match["ordinary"]]
+        currency = _fee_currency(rates[0])
+        amounts = [re.search(r"\d+(?:[.,]\d+)*", token)[0] for token in rates]
+        reduced, regular = map(_parse_amount, amounts)
+        boundary = re.match(r"$|\.(?:\s|$)|\s+(?:the (?:registration|participation) fee includes|application deadline)\b",
+                            text[match.end():], re.I)
+        if (not boundary or not currency or currency != _fee_currency(rates[1])
+                or any(t.startswith("$") or t.endswith("$") for t in rates)
+                or not reduced or not regular or reduced > regular or len(re.findall(_COUNTRY_PRICE, text, re.I)) != 2
+                or len(re.findall(r"\ball other participants\b", text, re.I)) != 1
+                or _free_participation_fee(text)
+                or re.search(r"\b(?:(?:registration|participation)(?: fees?)? (?:is |are )?free"
+                             r"|(?:additional|separate|extra) tuition|tuition[^.;]{0,48}"
+                             r"(?:separately|extra|not included|additional|excluded))\b", text, re.I)):
+            return conflict
+        fee = f"{currency} {amounts[0]} for {match['group']} / {currency} {amounts[1]} for all other participants"
+        return {"fee": fee, "fee_evidence": match[0]}
     rates = list(_REQUIRED_FEE.finditer(text))
     if not rates:
         return {}

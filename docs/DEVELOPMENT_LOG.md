@@ -1623,3 +1623,17 @@ five days without relaxing evidence review. The Curaçao field school gave
 preparation requirements as publication blockers. Keep per-page extraction
 reasons in private discovery reports to distinguish these cases from a
 failed HTTP request.
+
+### 2026-12-28 · Verify an announcement and its application portal together
+
+Replaying the winter school exposed two independent problems. The first
+amount was a concession for master's students. The application page pointed
+to its host university, while the announcement credited the organizing
+network and its collaborators. Neither page alone supported every claim.
+
+Preserve both rates, apply the ordinary rate to the fee limit and pair only
+fresh, unambiguous referrals already fetched by recovery. The real pair passed
+an isolated evidence audit with one low-fee edition. The replay did not change
+the earlier private scan, the live directory, the registry or the snapshot.
+An incomplete rate table, a hidden referral, a conflicting cutoff and a
+missing application citation are covered by offline regression tests.

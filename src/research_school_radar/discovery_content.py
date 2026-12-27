@@ -49,6 +49,16 @@ _VENUE_BEFORE_LINK = re.compile(
 
 def _organizer(text: str, title: str) -> str:
     """A publisher, venue, or search headline is not an organizer claim."""
+    # The headline and the explicit school organizer must identify the same
+    # network. Keep collaborators in their stated role, separate from the venue.
+    named = re.match(r"^([A-Z]{2,12}) ((?:Summer|Winter|Spring|Autumn|Training) School)\b", title)
+    if named and len(re.findall(r"\borgani[sz]ed by\b", text, re.I)) == 1:
+        credit = re.search(
+            rf"\b{re.escape(named[2])} organi[sz]ed by ({named[1]} in collaboration with (?:the )?"
+            r"[A-ZÀ-Þ][\wÀ-Þ'’&()-]*(?: (?:[A-ZÀ-Þ][\w'’&()-]*|\([A-Z]{2,12}\)|and|of|for)){1,14})\.", text,
+        )
+        if credit:
+            return credit[1]
     for match in _ORGANIZER.finditer(text):
         name = match.group("name").rstrip(".")
         if re.match(r"(?:venue|location|financial support|registration fees?)\b", name, re.I):

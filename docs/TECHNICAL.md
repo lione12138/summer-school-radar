@@ -1777,3 +1777,21 @@ keyed by final URL across redirects. Paired event timestamps must share their
 time zone and match the named school year. A field period with separate campus
 preparation retains the full schedule evidence. Unresolved total fees or
 overall duration keep the split programme out of public listings.
+
+### Application pages found during link recovery
+
+When a discovery announcement names the organizer and refers applicants to
+another site, `recovered_calls` can associate that page within the existing
+fetch budget. Both fresh documents must identify one edition by heading and
+URL, share a contact on the publisher's domain and agree on teaching dates,
+deadline, eligibility and charges. The notice must link directly to a page
+with one explicit application action. Only the application URL changes.
+The existing audit requires literal evidence from both documents. A matched
+pair counts as one edition and increments `recovered_applications_linked`.
+It confers no trust on the external domain.
+
+An explicit student concession paired with an all-other-participants rate
+keeps both prices and audiences. The regular rate determines fee thresholds.
+Incomplete or inconsistent pairs require review. A named school network
+can supply the organizer only from an explicit matching credit. The venue
+and the application platform are not organizer evidence.
