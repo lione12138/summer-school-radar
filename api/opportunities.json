@@ -321,17 +321,10 @@
       "programme_id": "programme:a9319e675af3dddc",
       "source_url": "https://summerstudents.desy.de/",
       "application_url": "https://summerstudents.desy.de/application/",
-      "countries": [
-        "Germany"
-      ],
-      "cities": [
-        "Hamburg",
-        "Zeuthen"
-      ],
-      "venues": [
-        "DESY sites in Hamburg and Zeuthen"
-      ],
-      "location_basis": "named_location",
+      "countries": [],
+      "cities": [],
+      "venues": [],
+      "location_basis": "unknown",
       "levels": [
         "undergraduate",
         "master"
@@ -365,7 +358,7 @@
       "type": "summer_research_programme",
       "organizer": "DESY Summer Student",
       "organizer_zh": "DESY Summer Student",
-      "location": "DESY sites in Hamburg and Zeuthen",
+      "location": "Europe",
       "location_zh": "德国汉堡或措伊滕（Zeuthen）",
       "mode": "in-person",
       "start_date": "2027-07-20",
@@ -1737,6 +1730,121 @@
       "sessions": []
     },
     {
+      "id": "usc-ict-reu:2027",
+      "edition_id": "usc-ict-reu:2027",
+      "programme_id": "usc-ict-reu",
+      "source_url": "https://ict.usc.edu/reu/",
+      "application_url": "https://etap.nsf.gov/award/7696/opportunity/12262",
+      "countries": [
+        "United States"
+      ],
+      "cities": [
+        "Los Angeles"
+      ],
+      "venues": [],
+      "location_basis": "attendance_text",
+      "levels": [
+        "undergraduate"
+      ],
+      "benefits": [
+        "salary",
+        "travel"
+      ],
+      "filter_topics": [
+        "artificial intelligence",
+        "machine learning",
+        "linguistics",
+        "language technology",
+        "data analysis",
+        "human-computer interaction",
+        "computer graphics",
+        "robotics",
+        "design",
+        "psychology"
+      ],
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/research-experience-for-undergraduates-reu-d3cdfafc.html",
+      "programme_language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/research-experience-for-undergraduates-reu-d3cdfafc.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/research-experience-for-undergraduates-reu-d3cdfafc.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/research-experience-for-undergraduates-reu-d3cdfafc.html"
+      },
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/usc-ict-reu-2027-2c8d68bf.html",
+      "language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/usc-ict-reu-2027-2c8d68bf.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/usc-ict-reu-2027-2c8d68bf.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/usc-ict-reu-2027-2c8d68bf.html"
+      },
+      "official_url": "https://etap.nsf.gov/award/7696/opportunity/12262",
+      "title": "Research Experience for Undergraduates (REU)",
+      "title_zh": "本科生研究体验项目（REU）",
+      "type": "summer_research_programme",
+      "organizer": "University of Southern California",
+      "organizer_zh": "University of Southern California",
+      "location": "North America",
+      "location_zh": "北美",
+      "mode": "in-person",
+      "start_date": "2027-06-01",
+      "end_date": "2027-08-05",
+      "duration_days": 66,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-01-27",
+      "application_status": "open",
+      "directory_tier": "funded-or-low-fee",
+      "funding_tier": "funded",
+      "financial_summary": "travel grant, stipend · $600",
+      "financial_summary_zh": "差旅资助、津贴 · 金额未说明",
+      "fee": "",
+      "fee_eur": null,
+      "funding_available": true,
+      "funding_type": [
+        "travel grant",
+        "stipend"
+      ],
+      "funding_scope": "",
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "offered",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "offered",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "topics": [
+        "artificial intelligence",
+        "machine learning",
+        "linguistics",
+        "language technology",
+        "data analysis",
+        "human-computer interaction",
+        "computer graphics",
+        "robotics",
+        "design",
+        "psychology"
+      ],
+      "primary_topics": [
+        "artificial intelligence",
+        "machine learning",
+        "linguistics",
+        "language technology",
+        "data analysis",
+        "human-computer interaction",
+        "computer graphics",
+        "robotics",
+        "design",
+        "psychology"
+      ],
+      "secondary_topics": [],
+      "summary": "The Institute for Creative Technologies (ICT) offers a 10-week summer research program for undergraduates in intelligent interactive experiences. A multidisciplinary research institute affiliated with the University of Southern California, the ICT was established in 1999 to combine leading academic researchers in computing with the creative talents of Hollywood and the video game industry. Having grown to encompass over 130 faculty, staff, and students in a diverse array of fields, the ICT represents a unique interdisciplinary community brought together with a core unifying mission: advancing the state-of-the-art for creating virtual…",
+      "summary_zh": "Institute for Creative Technologies（ICT）为本科生提供为期10周的暑期研究项目，聚焦智能交互体验。ICT是隶属于University of Southern California的多学科研究机构，成立于1999年，旨在将计算领域的顶尖学术研究人员与好莱坞及电子游戏行业的创意人才相结合。如今，ICT已发展为由130多名教师、员工和学生组成的多元化跨学科群体，其核心使命是推动虚拟……创建技术的前沿发展。",
+      "eligibility": "U.S. citizenship or permanent residency is required. Students must be currently enrolled in an undergraduate program. Students must not have completed an undergraduate degree prior to the summer program.",
+      "eligibility_zh": "要求具有美国公民身份或永久居留权。学生必须目前正在攻读本科项目。学生在暑期项目开始前不得已完成本科学位。",
+      "sessions": []
+    },
+    {
       "id": "northwestern-stepp-crt:2027",
       "edition_id": "northwestern-stepp-crt:2027",
       "programme_id": "northwestern-stepp-crt",
@@ -2179,8 +2287,8 @@
       "secondary_topics": [],
       "summary": "Each summer the Center for Neuroscience at the University of Pittsburgh (CNUP) sponsors a vibrant and diverse 10-week summer program in which selected undergraduate students from throughout the U.S. conduct neuroscience research under the guidance of individual CNUP training faculty. The 2027 CNUP Summer Undergraduate Research Program is scheduled from Tuesday, June 1 to Friday, August 6.",
       "summary_zh": "每年夏季，University of Pittsburgh 的 Center for Neuroscience（CNUP）都会资助一个充满活力且多元化的为期10周的暑期项目，入选的来自全美各地的本科生将在CNUP各培训教师的指导下开展神经科学研究。2027年CNUP暑期本科生研究项目定于6月1日（星期二）至8月6日（星期五）举行。",
-      "eligibility": "Applicants must have completed their sophomore or junior year of undergraduate training before the start of the program. Applicants must have a GPA of 3.0 (\"B\") or higher; strong performance in science, math, and related coursework is especially important. Applicants must be undergraduate students currently enrolled full-time at a U.S.",
-      "eligibility_zh": "申请者必须在项目开始前已完成本科二年级或三年级的学习。申请者GPA须达到3.0（“B”）或以上；在科学、数学及相关课程中的优异表现尤为重要。申请者必须是目前在美国全日制就读的本科生。",
+      "eligibility": "Applicants must have completed their sophomore or junior year of undergraduate training before the start of the program. Applicants must have a GPA of 3.0 (\"B\") or higher; strong performance in science, math, and related coursework is especially important. Applicants must be undergraduate students currently enrolled full-time at a U.S. college or university. International applicants will be required to provide official authorization for Optional Practical Training (OPT) or Curricular Practical Training (CPT) from their home institution, before they arrive in Pittsburgh.",
+      "eligibility_zh": "申请人须在项目开始前已完成本科二年级或三年级的学习。申请人GPA须达到3.0（“B”）或以上；在科学、数学及相关课程中的优异表现尤为重要。申请人须为目前在美国高校全日制就读的本科生。国际申请人须在抵达Pittsburgh之前，提供其所在院校出具的Optional Practical Training（OPT）或Curricular Practical Training（CPT）正式授权。",
       "sessions": []
     },
     {
@@ -2580,7 +2688,7 @@
       "organizer": "University of Oklahoma Earth and Sky REU",
       "organizer_zh": "University of Oklahoma Earth and Sky REU",
       "location": "Norman, Oklahoma",
-      "location_zh": "俄克拉何马州诺曼",
+      "location_zh": "Norman, Oklahoma",
       "mode": "in-person",
       "start_date": "2027-05-24",
       "end_date": "2027-07-30",
@@ -2624,9 +2732,9 @@
       ],
       "secondary_topics": [],
       "summary": "This National Science Foundation (NSF) Research Experiences for Undergraduates (REU) is aimed at students who are interested in meteorology, geography, environmental sustainability, aviation, and interdisciplinary topics being researched at the University of Oklahoma’s College of Atmospheric & Geographic Sciences. Our goal is to expand access to undergraduate research opportunities; you do not have to have formal experience in research to apply.",
-      "summary_zh": "这项美国国家科学基金会（NSF）本科生研究体验（REU）项目面向对气象学、地理学、环境可持续性、航空以及University of Oklahoma大气与地理科学学院正在研究的跨学科课题感兴趣的学生。我们的目标是扩大本科生研究机会的可及性；申请者无需具备正式的研究经验。",
-      "eligibility": "Housing: furnished campus apartments Applicants must be: Pursuing an undergraduate degree Graduating no sooner than December after the summer they participate* A U.S.",
-      "eligibility_zh": "住宿：配备家具的校园公寓。申请者必须：正在攻读本科学位；毕业时间不早于参与该项目暑期之后的12月*；美国。",
+      "summary_zh": "这项 National Science Foundation (NSF) 本科生研究体验 (REU) 面向对气象学、地理学、环境可持续性、航空以及 University of Oklahoma’s College of Atmospheric & Geographic Sciences 正在研究的跨学科课题感兴趣的学生。我们的目标是扩大本科生研究机会的可及性；申请者无需具备正式研究经验。",
+      "eligibility": "Applicants must be: Pursuing an undergraduate degree Graduating no sooner than December after the summer they participate* A U.S. Citizen or Permanent Resident of the U.S. *Students who are graduating from a 2-year degree program are eligible to participate so long as they are enrolled and will start the remaining portion of a full bachelor's degree in the fall after their summer participation.",
+      "eligibility_zh": "申请者必须：正在攻读本科学位；毕业时间不早于参加该项目后的当年12月*；为美国公民或美国永久居民。*从两年制学位项目毕业的学生只要已注册并将在参加项目后的秋季开始攻读完整学士学位的剩余部分，也符合参加资格。",
       "sessions": []
     },
     {
@@ -3071,7 +3179,7 @@
       },
       "official_url": "https://ece.montana.edu/research/ece_reu/",
       "title": "Research Experiences for Undergraduates (REU)",
-      "title_zh": "本科生研究体验（REU）",
+      "title_zh": "本科生研究体验项目（REU）",
       "type": "summer_research_programme",
       "organizer": "Montana State University Electrical and Computer Engineering REU",
       "organizer_zh": "Montana State University Electrical and Computer Engineering REU",
@@ -3140,9 +3248,9 @@
         "history"
       ],
       "summary": "The active research groups of the Montana State University Electrical and Computer Engineering Department will offer approximately 6–10 REU positions for Summer 2027. The REU program will run from May 31–August 6, 2027. Significance: Haptic feedback devices utilize the sensation of touch to convey information to the user. Haptic devices are often controlled by wearable sensing and typically use cutaneous cues by producing vibration on the skin. Haptic feedback can assist users across a broad range of tasks including navigation, human-robot collaboration, teleoperation, rehabilitation, and skill training. To perform this range of tasks,… Override note: The travel and lodging paragraph names Bozeman. The department directions in the footer are not a venue.",
-      "summary_zh": "Montana State University 电气与计算机工程系的活跃研究团队将在2027年夏季提供约6–10个REU名额。REU项目时间为2027年5月31日至8月6日。意义：触觉反馈设备利用触觉向用户传递信息。触觉设备通常由可穿戴传感控制，并通常通过使皮肤产生振动来提供皮肤触觉线索。触觉反馈可帮助用户完成多种任务，包括导航、人机协作、远程操作、康复和技能训练。为完成这一系列任务，…… 覆盖说明：关于差旅和住宿的段落提到了Bozeman。页脚中的系部路线说明并非活动地点。",
-      "eligibility": "Applicants must be U.S.",
-      "eligibility_zh": "申请人必须是美国",
+      "summary_zh": "Montana State University 电气与计算机工程系的活跃研究团队将在2027年夏季提供约6–10个REU名额。REU项目时间为2027年5月31日至8月6日。意义：触觉反馈设备利用触觉向用户传递信息。触觉设备通常由可穿戴传感控制，并通常通过使皮肤产生振动来提供皮肤触觉线索。触觉反馈可帮助用户完成多种任务，包括导航、人机协作、远程操作、康复和技能训练。为完成这一系列任务，……覆盖说明：旅行和住宿段落提到Bozeman。页脚中的院系路线指引并非活动地点。",
+      "eligibility": "Participants must be full-time undergraduates, and have at least one academic term remaining after the program. Applicants from underrepresented groups are particularly welcome and encouraged to apply. Applicants must be U.S. Citizens or permanent residents.",
+      "eligibility_zh": "参与者必须为全日制本科生，并在项目结束后至少还剩一个学期。特别欢迎并鼓励来自代表性不足群体的申请者申请。申请者必须为美国公民或永久居民。",
       "sessions": []
     },
     {
@@ -5728,7 +5836,7 @@
       "edition_id": "uc-astrotech-school:2027",
       "programme_id": "uc-astrotech-school",
       "source_url": "https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/announcing-2027-astrotech-summer-school/",
-      "application_url": "https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/announcing-2027-astrotech-summer-school/",
+      "application_url": "https://uc-isee.org/astrotech/",
       "countries": [],
       "cities": [],
       "venues": [
@@ -5736,7 +5844,8 @@
       ],
       "location_basis": "unknown",
       "levels": [
-        "undergraduate"
+        "undergraduate",
+        "graduate"
       ],
       "benefits": [
         "waiver"
@@ -5760,14 +5869,14 @@
         "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/uc-astrotech-school-2027-1c4a5603.html",
         "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/uc-astrotech-school-2027-1c4a5603.html"
       },
-      "official_url": "https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/announcing-2027-astrotech-summer-school/",
+      "official_url": "https://uc-isee.org/astrotech/",
       "title": "Announcing 2027 AstroTech Summer School - NASA Science",
       "title_zh": "宣布2027年AstroTech暑期学校 - NASA Science",
       "type": "summer school",
-      "organizer": "NASA Science",
-      "organizer_zh": "NASA Science",
+      "organizer": "Institute for Scientist & Engineer Educators (ISEE) at University of California Observatories and the University of California, Berkeley",
+      "organizer_zh": "Institute for Scientist & Engineer Educators (ISEE) at University of California Observatories and the University of California, Berkeley",
       "location": "UC Berkeley campus",
-      "location_zh": "UC Berkeley campus",
+      "location_zh": "UC Berkeley校园",
       "mode": "in-person",
       "start_date": "2027-06-21",
       "end_date": "2027-06-25",
@@ -5814,9 +5923,9 @@
       ],
       "secondary_topics": [],
       "summary": "The Institute for Scientist & Engineer Educators (ISEE) at University of California Observatories and the University of California, Berkeley is pleased to announce the 2027 AstroTech Summer School to be held on the UC Berkeley campus June 21-25, 2027 . The AstroTech Summer School is designed for upper-level undergraduate students and early graduate students interested in pursuing a career in astronomical instrumentation and with a demonstrated interest in creating communities of practice where all students are welcome.",
-      "summary_zh": "University of California Observatories与University of California, Berkeley的Institute for Scientist & Engineer Educators（ISEE）欣然宣布，2027年AstroTech暑期学校将于2027年6月21日至25日在UC Berkeley campus举办。AstroTech暑期学校面向有意从事天文仪器职业的高年级本科生和早期研究生，并要求申请者展现出致力于创建欢迎所有学生的实践社群的兴趣。",
-      "eligibility": "",
-      "eligibility_zh": "",
+      "summary_zh": "The Institute for Scientist & Engineer Educators (ISEE) at University of California Observatories and the University of California, Berkeley is pleased to announce the 2027 AstroTech Summer School to be held on the UC Berkeley campus June 21-25, 2027 . The AstroTech Summer School is designed for upper-level undergraduate students and early graduate students interested in pursuing a career in astronomical instrumentation and with a demonstrated interest in creating communities of practice where all students are welcome.",
+      "eligibility": "The AstroTech Summer School is designed for upper-level undergraduate students and early graduate students interested in pursuing a career in astronomical instrumentation and with a demonstrated interest in creating communities of practice where all students are welcome. Individuals studying astronomy, engineering, physics, or computer science are invited to apply. Applicants should have some knowledge of astronomy/astrophysics.",
+      "eligibility_zh": "AstroTech暑期学校面向有意从事天文仪器职业、并明确有兴趣创建欢迎所有学生的实践社群的高年级本科生和早期研究生。学习天文学、工程学、物理学或计算机科学的个人均可申请。申请者应具备一定的天文学/天体物理学知识。",
       "sessions": []
     },
     {
@@ -8526,6 +8635,101 @@
       "sessions": []
     },
     {
+      "id": "tours-iehca-food-studies:2027",
+      "edition_id": "tours-iehca-food-studies:2027",
+      "programme_id": "tours-iehca-food-studies",
+      "source_url": "https://summerschool.iehca.univ-tours.fr/english/2027-edition",
+      "application_url": "https://summerschool.iehca.univ-tours.fr/english/2027-edition",
+      "countries": [],
+      "cities": [],
+      "venues": [],
+      "location_basis": "unknown",
+      "levels": [
+        "master",
+        "phd"
+      ],
+      "benefits": [
+        "waiver"
+      ],
+      "filter_topics": [
+        "geography",
+        "food science",
+        "political science",
+        "anthropology",
+        "history"
+      ],
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/22st-summer-school-dedicated-to-food-drink-studies-6d4c914f.html",
+      "programme_language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/22st-summer-school-dedicated-to-food-drink-studies-6d4c914f.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/22st-summer-school-dedicated-to-food-drink-studies-6d4c914f.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/22st-summer-school-dedicated-to-food-drink-studies-6d4c914f.html"
+      },
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/tours-iehca-food-studies-2027-abae4b48.html",
+      "language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/tours-iehca-food-studies-2027-abae4b48.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/tours-iehca-food-studies-2027-abae4b48.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/tours-iehca-food-studies-2027-abae4b48.html"
+      },
+      "official_url": "https://summerschool.iehca.univ-tours.fr/english/2027-edition",
+      "title": "22st Summer school dedicated to Food & Drink Studies",
+      "title_zh": "第22届饮食研究暑期学校",
+      "type": "summer school",
+      "organizer": "Universite d ete",
+      "organizer_zh": "Universite d ete",
+      "location": "Tours",
+      "location_zh": "Tours",
+      "mode": "in-person",
+      "start_date": "2027-06-28",
+      "end_date": "2027-07-03",
+      "duration_days": 6,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-03-12",
+      "application_status": "open",
+      "directory_tier": "competitive-funding",
+      "funding_tier": "competitive",
+      "financial_summary": "Registration fee : 550 € The fee covers accommodation and meals during the week, the lectures, the seminars and the cultural activities. Travel costs are the participants' responsibility. · This year again, IEHCA will offer several grants covering all or part of the registration fee. They will be awarded on the basis of scientific quality and the potential of the applications.",
+      "financial_summary_zh": "费用：Registration fee : 550 € The fee covers accommodation and meals during the week, the lectures, the seminars and the cultural activities. Travel costs are the participants' responsibility. · 注册费补助（有条件申请，不保证获得）",
+      "fee": "Registration fee : 550 € The fee covers accommodation and meals during the week, the lectures, the seminars and the cultural activities. Travel costs are the participants' responsibility.",
+      "fee_eur": 550.0,
+      "funding_available": true,
+      "funding_type": [
+        "registration grant"
+      ],
+      "funding_scope": "This year again, IEHCA will offer several grants covering all or part of the registration fee. They will be awarded on the basis of scientific quality and the potential of the applications.",
+      "financial_terms": {
+        "participation_fee": "Registration fee : 550 € The fee covers accommodation and meals during the week, the lectures, the seminars and the cultural activities. Travel costs are the participants' responsibility.",
+        "fee_eur": 550.0,
+        "fee_status": "stated",
+        "support_status": "conditional",
+        "support_scope": "This year again, IEHCA will offer several grants covering all or part of the registration fee. They will be awarded on the basis of scientific quality and the potential of the applications.",
+        "accommodation": "included",
+        "meals": "included",
+        "travel_support": "not_covered",
+        "cost_status": "paid",
+        "fee_options": []
+      },
+      "topics": [
+        "geography",
+        "food science",
+        "political science",
+        "anthropology",
+        "history"
+      ],
+      "primary_topics": [
+        "geography",
+        "food science",
+        "political science",
+        "anthropology",
+        "history"
+      ],
+      "secondary_topics": [],
+      "summary": "True to its tradition, this 22nd edition will take a deliberately broad view of Food & Drink Studies from a multidisciplinary perspective. New themes are emerging and renewing Food Studies. How do they connect across the humanities and social sciences, from anthropology and history to geography and literary studies? How can early-career researchers find their place in a field with such wide-ranging possibilities? Leading specialists from various disciplines will address these questions in light of their own work.",
+      "summary_zh": "秉承传统，本届（第22届）暑期学校将从多学科视角对饮食研究采取刻意宽泛的视野。新主题不断涌现，推动饮食研究更新。这些主题如何在人文与社会科学之间相互关联，从人类学、历史学到地理学和文学研究？早期职业研究者如何在这样一个可能性广泛的领域中找到自己的位置？来自不同学科的顶尖专家将结合自身工作探讨这些问题。",
+      "eligibility": "The summer university is aimed at doctoral students whose thesis touches on Food Studies. Second-year Master's students may also apply if they plan to continue to a doctorate. All discussions are held in English.",
+      "eligibility_zh": "该暑期大学面向论文涉及饮食研究的博士生。计划继续攻读博士学位的硕士二年级学生也可申请。所有讨论均以英语进行。",
+      "sessions": []
+    },
+    {
       "id": "opportunities/boulder-solar-alliance-reu-program-8166e72b",
       "edition_id": "edition:b6820cd6d4e86245",
       "programme_id": "programme:473b22138a07c007",
@@ -9076,13 +9280,7 @@
       ],
       "benefits": [],
       "filter_topics": [
-        "artificial intelligence",
-        "statistics",
-        "chemistry",
-        "architecture",
-        "agriculture",
-        "economics",
-        "history"
+        "artificial intelligence"
       ],
       "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/11th-international-phd-summer-school-3ac56642.html",
       "programme_language_urls": {
@@ -9154,22 +9352,10 @@
         ]
       },
       "topics": [
-        "artificial intelligence",
-        "statistics",
-        "chemistry",
-        "architecture",
-        "agriculture",
-        "economics",
-        "history"
+        "artificial intelligence"
       ],
       "primary_topics": [
-        "artificial intelligence",
-        "statistics",
-        "chemistry",
-        "architecture",
-        "agriculture",
-        "economics",
-        "history"
+        "artificial intelligence"
       ],
       "secondary_topics": [],
       "summary": "PhD Summer School provides the opportunity for intellectually curious doctoral students to explore new knowledge, to expand cultural awareness and to exchange experience. We invite you to be part of this transformative experience! KTU PhD Summer School focuses on development of key competences required for achieving best results in successful defence of the doctoral dissertation and identifying further research directions.",
@@ -9196,8 +9382,7 @@
       ],
       "benefits": [],
       "filter_topics": [
-        "law",
-        "ai governance"
+        "law"
       ],
       "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/law-and-the-popular-9f50e3cb.html",
       "programme_language_urls": {
@@ -9254,15 +9439,12 @@
         ]
       },
       "topics": [
-        "law",
-        "AI governance"
+        "law"
       ],
       "primary_topics": [
         "law"
       ],
-      "secondary_topics": [
-        "AI governance"
-      ],
+      "secondary_topics": [],
       "summary": "The popular is a site of the political – a space of struggle over meaning, power and identity. As a cultural field, it organizes the “lived-ness of life” (Grossberg 2010), articulating the material, representational and relational practices through which subjectivities are formed and social worlds made meaningful. What characterizes the popular is, in Stuart Hall’s phrase, the “state of play” (1998) of cultural relations at any given moment. The popular is never settled but continually shaped and reshaped through the shifting interplay of politics, media, cultures and publics. It has no essential content nor any “fixed subject” (Hall 1981) –…",
       "summary_zh": "大众是政治的场域——一个围绕意义、权力与身份展开争夺的空间。作为一个文化领域，它组织起“生活的被体验性”（Grossberg 2010），将主体性得以形成、社会世界得以获得意义的物质性、表征性与关系性实践联结起来。用 Stuart Hall 的话说，大众的特征在于任一时刻文化关系的“博弈状态”（1998）。大众从未定型，而是在政治、媒体、文化与公众之间不断变化的相互作用中被持续塑造与重塑。它没有本质内容，也没有任何“固定主体”（Hall 1981）——…",
       "eligibility": "Applications are invited from postdocs, PhDs, and advanced graduate students – of all disciplinary backgrounds – with research interests across law, critical theory and the humanities.",
