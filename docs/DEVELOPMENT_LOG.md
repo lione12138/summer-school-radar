@@ -1582,3 +1582,12 @@ Keep the history in the private discovery report, with an expiry independent
 of skips. Report newly eligible search editions separately from URL counts.
 The previous same-day comparison lacked ordering evidence. Require an adjacent
 healthy full scan and an audited display pool before publishing that delta.
+
+The December 27 display snapshot held 135 eligible editions. The public
+directory held 138, including three curated entries outside that snapshot.
+Compare approved search outcomes with both complete API exports to measure
+actual directory additions. Round 12 reached two previously listed editions.
+Preserve discovery paths where an empty parent points to an application.
+The next production preflight returned HTTP 402 from Brave. Keep the strict
+gate, explain the failure in the log and separate exploratory results from
+production releases.

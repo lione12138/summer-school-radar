@@ -39,3 +39,15 @@ def test_brave_healthcheck_fails_without_key(monkeypatch) -> None:
 
     assert healthcheck_succeeded(result) is False
     assert result["configured"] is False
+
+
+@responses.activate
+def test_payment_required_preserves_strict_gate_and_avoids_leaking_response(monkeypatch, capsys):
+    monkeypatch.setattr("research_school_radar.search_healthcheck._api_key", lambda name: "test-key")
+    responses.add(responses.GET, BRAVE_ENDPOINT, json={"message": "account detail"}, status=402)
+    result = run_healthcheck("brave")
+    assert not healthcheck_succeeded(result)
+    assert result["http_status"] == 402 and len(responses.calls) == 1
+    text = capsys.readouterr().out
+    assert "HTTP 402" in text and "subscription" in text
+    assert "account detail" not in text and "test-key" not in text

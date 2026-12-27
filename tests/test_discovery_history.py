@@ -57,6 +57,13 @@ def test_do_not_delay_unconfirmed_or_urgent_misses(changes):
     assert not recent_misses(capture(**changes), today=DAY, round_number=13)
 
 
+def test_an_empty_redirected_parent_is_still_a_route_to_a_published_application():
+    saved = capture(outcome="no_extraction", resolved_url=URL + "/calls/")
+    saved["outcomes"].append({"url": URL + "/apply", "fetched": True, "outcome": "published",
+                               "linked_from": URL + "/calls", "deadline": "2026-12-31"})
+    assert recent_misses(saved, today=DAY, round_number=13) == {}
+
+
 def test_skips_never_extend_deadline_or_age_windows_and_a_new_attempt_supersedes_a_miss():
     history = recent_misses(capture(outcome="audit_rejected", audit_fields=["dates"], deadline="2027-01-05"),
                             today=DAY, round_number=13)

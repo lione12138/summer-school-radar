@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 
 from .discovery_benchmark import REFERENCE_SETS, _document, _lookup, _measure, active_references
+from .discovery_filter import discovery_url_key
 
 
 def _directory(payload, active, aliases):
@@ -29,6 +30,62 @@ def _directory(payload, active, aliases):
                 ref["start"], ref["end"], ref["deadline"]):
             matches[key].add(row["edition_id"])
     return {k for k, v in matches.items() if len(v) == 1}, {k for k, v in matches.items() if len(v) > 1}
+
+
+def _open_index(directory):
+    """Use the actual directory, including independently reviewed curated entries."""
+    by_id, by_call = {}, defaultdict(set)
+    for row in directory["opportunities"]:
+        if row["application_status"] != "open":
+            continue
+        uid = row["edition_id"]
+        if not uid or uid in by_id:
+            raise ValueError("Open editions need unique IDs")
+        by_id[uid] = row
+        dates = row["start_date"], row["end_date"]
+        if all(dates):
+            if row.get("programme_id"):
+                by_call["programme", row["programme_id"], dates].add(uid)
+            if row.get("source_url"):
+                by_call["url", discovery_url_key(row["source_url"]), dates].add(uid)
+    return by_id, by_call
+
+
+def _search_inventory(capture, directory, previous):
+    """Count approved search paths separately from matches in the reference sample."""
+    current, calls = _open_index(directory)
+    reached, unresolved = set(), 0
+    for page in capture["outcomes"]:
+        for outcome in page.get("tracks") or [page]:
+            if outcome.get("outcome") != "published":
+                continue
+            uid = outcome.get("edition_id") or outcome.get("identity_key")
+            if not uid:  # Legacy captures predate explicit edition IDs.
+                url = discovery_url_key(page.get("resolved_url") or page["url"])
+                dates = outcome.get("start_date"), outcome.get("end_date")
+                matches = calls["url", url, dates]
+                if len(matches) == 1:
+                    uid = next(iter(matches))
+            if uid in current:
+                reached.add(uid)
+            else:
+                unresolved += 1
+    result = {"reached": sorted(reached), "unmatched_outcomes": unresolved,
+              "known": None, "added": None, "ambiguous": None}
+    if previous is None:
+        return result
+    prior, earlier_calls = _open_index(previous)
+    known = reached.intersection(prior)
+    uncertain = set()
+    for call, ids in calls.items():
+        if not earlier_calls.get(call):
+            continue
+        if len(ids) == len(earlier_calls[call]) == 1:
+            known.update(ids & reached)
+        else:
+            uncertain.update(ids & reached)
+    return dict(result, known=sorted(known), ambiguous=sorted(uncertain - known),
+                added=sorted(reached - known - uncertain))
 
 
 def compare(capture, manifest, directory, *, previous=None, references=REFERENCE_SETS):
@@ -60,6 +117,7 @@ def compare(capture, manifest, directory, *, previous=None, references=REFERENCE
                 outcome += "/" + row["failure_reason"]
             details[key].add(outcome)
     return {
+        "search_inventory": _search_inventory(capture, directory, previous),
         "scan_date": day.isoformat(), "query_round": capture["query_round"], "sample_size": len(active),
         "directory_matches": sorted(current), "ambiguous": sorted(ambiguous),
         "directory_recall": round(len(current) / len(active), 4),

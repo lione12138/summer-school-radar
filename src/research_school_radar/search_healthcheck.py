@@ -71,7 +71,13 @@ def run_healthcheck(provider: str) -> dict:
         if not isinstance(payload, dict):
             raise ValueError("Brave Search returned a non-object JSON response")
     except (requests.RequestException, ValueError) as exc:
-        warning = f"Brave Search request failed: {exc}"
+        status = getattr(getattr(exc, "response", None), "status_code", None)
+        if status == 402:
+            result["http_status"] = status
+            warning = ("Brave Search returned HTTP 402 (Payment Required). "
+                       "Check the API subscription and available credit before retrying the full scan.")
+        else:
+            warning = f"Brave Search request failed: {exc}"
         print(f"Warning: {warning}")
         result["warnings"].append(warning)
         return result

@@ -55,6 +55,42 @@ def test_conflicting_track_or_date_cannot_count_as_a_new_edition(batch):
     assert not compare(**batch)["directory_matches"]
 
 
+def test_directory_counts_curated_entries_and_new_tracks_once_even_outside_the_sample(batch):
+    current = batch["directory"]
+    existing, other = current["opportunities"]
+    existing["programme_id"] = "curated-call"
+    existing["source_url"] = "https://university.edu/current"
+    previous = dict(current, opportunities=[dict(existing, edition_id="curated",
+                    source_url="https://university.edu/previous", application_deadline="2027-01-09")])
+    batch["capture"]["outcomes"].extend([
+        {"url": existing["source_url"], "outcome": "published", "edition_id": "open"},
+        {"url": other["source_url"], "outcome": "published", "tracks": [
+            {"outcome": "published", "identity_key": "other"},
+            {"outcome": "audit_rejected", "identity_key": "unverified"},
+        ]},
+        {"url": other["source_url"], "outcome": "published", "start_date": other["start_date"],
+         "end_date": other["end_date"]},
+    ])
+    batch["capture"]["rechecks"] = [{"url": "https://uni.edu", "outcome": "published", "edition_id": "else"}]
+    assert compare(**batch)["search_inventory"]["added"] is None
+    result = compare(previous=previous, **batch)["search_inventory"]
+    assert result == {"reached": ["open", "other"], "known": ["open"], "added": ["other"],
+                      "ambiguous": [], "unmatched_outcomes": 0}
+
+
+def test_shared_date_and_document_does_not_establish_a_new_track_or_a_legacy_match(batch):
+    current = batch["directory"]
+    row = current["opportunities"][0]
+    previous = dict(current, opportunities=[dict(row, source_url=row["source_url"] + "?utm_source=mail")])
+    current["opportunities"].append(dict(row, edition_id="parallel"))
+    hit = dict(url=row["source_url"], outcome="published", start_date=row["start_date"], end_date=row["end_date"])
+    batch["capture"]["outcomes"].extend([hit, dict(hit, edition_id="parallel"), dict(hit, edition_id="gone")])
+    result = compare(previous=previous, **batch)["search_inventory"]
+    assert result["reached"] == result["ambiguous"] == ["parallel"]
+    assert result["unmatched_outcomes"] == 2
+    assert result["known"] == result["added"] == []
+
+
 @pytest.mark.parametrize("field,value", [("generated", "2026-12-26"), ("query_round", 2), ("results", [])])
 def test_cannot_mix_runs_or_treat_missing_search_as_zero(batch, field, value):
     batch["capture"][field] = value

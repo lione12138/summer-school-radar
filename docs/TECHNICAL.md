@@ -1737,3 +1737,16 @@ approved display pool. Missing counts mean unknown. Same-day comparison needs
 an audited snapshot and a healthy immediately preceding full scan. These
 figures measure overlap and additions relative to one scan. They do not
 establish lifetime novelty or the causal impact of a ranking change.
+
+To include curated records, pair the two public exports with the offline
+`discovery_coverage` command above. Its `search_inventory` section uses all
+open entries, beyond the reference sample. It matches published search
+outcomes by edition ID, with a unique document and date match for older
+reports. A unique programme or official document with unchanged dates can
+match across an ID change. Ambiguous matches and unmatched outcomes stay
+separate. Rechecks alone earn no search credit. Pages that lead to another
+document are exempt from the recent-miss rule even if the parent had no record.
+
+HTTP 402 during the Brave preflight stops a production scan before collection.
+Check subscription access and credit before retrying. An isolated search
+audit cannot replace the last successful source snapshots.

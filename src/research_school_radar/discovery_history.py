@@ -28,13 +28,19 @@ def recent_misses(capture: dict, *, today: date, round_number: int) -> dict:
         return {}
     results = {row["url"]: row["title"] for row in capture["results"] if row.get("retained")}
     history = dict(capture.get("recent_misses", {}))
-    for row in [*capture["outcomes"], *capture.get("rechecks", [])]:
+    outcomes = [*capture["outcomes"], *capture.get("rechecks", [])]
+    # A listing can have no extractable record of its own and still lead
+    # to a verified call. The child refers to the parent's final URL.
+    linked = {_document(row["linked_from"]) for row in outcomes if row.get("linked_from")}
+    for row in outcomes:
         if row["outcome"] == "page_budget":
             continue
         url = row["url"]
         key = _document(url)
         history.pop(key, None)
         if not row.get("fetched") or not results.get(url) or row.get("tracks") or row.get("linked_from"):
+            continue
+        if _document(row.get("resolved_url") or url) in linked:
             continue
         if row["outcome"] not in {"hard_conditions", "no_extraction", "audit_rejected"}:
             continue

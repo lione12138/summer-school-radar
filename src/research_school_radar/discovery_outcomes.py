@@ -2,6 +2,7 @@
 from .publication import is_display_candidate
 from .discovery_filter import discovery_url_key
 from .evidence import document_key
+from .programme_catalog import edition_identity
 from .record_audit import audit_key
 
 
@@ -86,6 +87,8 @@ def _decision(extracted, retained, merged, verified, by_key, original=None):
             row[key] = value.isoformat() if value else None
     if verified:
         row["outcome"] = "published" if is_display_candidate(verified) else "publication_blocked"
+        if row["outcome"] == "published":
+            row["edition_id"] = edition_identity(verified)
     elif audit:
         if audit.get("gate_publication"):
             row["outcome"] = "audit_rejected"
