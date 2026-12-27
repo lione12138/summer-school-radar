@@ -1,0 +1,9 @@
+<nav class="source-pagination" aria-labelledby="source-title">
+  <a rel="prev"{% if previous %} href="{{ previous }}#source-title"{% else %} aria-disabled="true"{% endif %}>
+    <span class="lang-en" lang="en">Previous</span><span class="lang-zh" lang="zh">上一页</span>
+  </a>
+  <span class="source-position" aria-current="page">{{ page }} / {{ pages }}</span>
+  <a rel="next"{% if following %} href="{{ following }}#source-title"{% else %} aria-disabled="true"{% endif %}>
+    <span class="lang-en" lang="en">Next</span><span class="lang-zh" lang="zh">下一页</span>
+  </a>
+</nav>

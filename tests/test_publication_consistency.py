@@ -52,8 +52,9 @@ def test_reviewed_records_use_common_status_api_and_feed(tmp_path):
     cards = home.select("tr[data-edition]")
     assert len(cards) == 1 and cards[0]["data-level"] == "phd"
     assert cards[0]["data-country"] == "United States" and cards[0]["data-benefit"] == "salary"
-    assert len(home.select('#filter-topic option[value="artificial intelligence"]')) == 1
-    assert len(home.select("#filter-topic option")) == 2
+    explore = BeautifulSoup((tmp_path / "zh/explore.html").read_text(encoding="utf-8"), "html.parser")
+    assert len(explore.select('#filter-topic option[value="artificial intelligence"]')) == 1
+    assert len(explore.select("#filter-topic option")) == 2
     for name in ("feed.xml", "feed-funded.xml"):
         items = ElementTree.parse(tmp_path / name).findall("channel/item")
         assert len(items) == 1 and row["title"] in items[0].findtext("title")

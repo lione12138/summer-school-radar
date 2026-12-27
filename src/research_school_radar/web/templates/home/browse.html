@@ -1,0 +1,72 @@
+{% from "components/icons.html" import icon %}
+{% macro quick(items,key,label,target) %}
+<section class="quick-list">
+  <h2><a href="{{ target }}"><span data-i18n="{{ key }}">{{ label }}</span> {{ icon("arrow") }}</a></h2>
+  {% for item in items %}
+  <a href="{{ item.href }}"><time datetime="{{ item.c.deadline }}">{{ item.c.deadline.strftime('%m-%d') }}</time>
+    <span><span class="lang-en">{{ item.c.title }}</span><span class="lang-zh">{{ item.c.title_zh or item.c.title }}</span>
+    <small data-i18n="dir.{{ item.tier }}">{{ item.tier }}</small></span></a>
+  {% endfor %}
+</section>
+{% endmacro %}
+<div class="directory-bar">
+<nav class="browse-switch" data-i18n-aria-label="browse.label" aria-label="Browse opportunities">
+  {% if view != "home" %}<a href="index.html" data-i18n="dir.home">Highlights</a>{% endif %}
+  <a href="explore.html" data-view="open"{% if view == "explore" %} aria-current="page"{% endif %}><span data-i18n="dir.all">All opportunities</span> <span class="view-count">{{ open_count }}</span></a>
+  {% if upcoming_count %}<a href="index.html#upcoming-calls" data-view="upcoming"><span data-i18n="browse.short.upcoming">Soon</span> <span class="view-count">{{ upcoming_count }}</span></a>{% endif %}
+  <a href="library.html" data-view="library"{% if view == "library" %} aria-current="page"{% endif %}><span data-i18n="browse.short.library">Past</span> <span class="view-count">{{ archive_count }}</span></a>
+  {% if topic_links %}<a href="index.html#topics" data-view="topics" data-i18n="browse.short.topics">Subjects</a>{% endif %}
+</nav>
+<span class="refreshed"><span data-i18n="browse.refreshed">Deadlines updated</span> <time>{{ updated }}</time></span>
+</div>
+{% if view != "library" %}
+<section id="opportunities" class="anchor">
+{% if view == "home" %}
+  <form class="entry-search" action="explore.html" role="search">
+    <input type="search" name="q" required data-i18n-placeholder="dir.search" placeholder="Search all opportunities" aria-label="Search all opportunities" data-i18n-aria-label="dir.search">
+    <button type="submit" class="button primary">{{ icon("search") }} <span data-i18n="dir.find">Search</span></button>
+    <a href="explore.html?sort=deadline"><span data-i18n="dir.urgent">Closing first</span> {{ icon("arrow") }}</a>
+  </form>
+{% endif %}
+<nav class="fund-strip" data-i18n-aria-label="dir.by" aria-label="Browse by funding">
+{% for key, n in tier_counts.items() %}
+  <a href="explore.html?funding={{ key }}" data-tier="{{ key }}"><span data-i18n="dir.{{ key }}">{{ key }}</span> <strong>{{ n }}</strong></a>
+{% endfor %}
+</nav>
+{% if view == "home" %}
+  <div class="feature-layout">
+    <div class="featured-results">
+      {% if opportunity_sections %}{{ opportunity_sections|safe }}
+      {% elif open_count %}<p data-i18n="dir.none">No funded calls are featured today. Browse all open opportunities.</p>
+      {% else %}{{ empty_html|safe }}{% endif %}
+      <a class="all-link" href="explore.html"><span data-i18n="dir.allopen">Browse all open calls</span> ({{ open_count }}) {{ icon("arrow") }}</a>
+    </div>
+    {% if urgent or latest %}<aside class="quick">
+      {% if urgent %}{{ quick(urgent,"dir.urgent","Closing first","explore.html?sort=deadline") }}{% endif %}
+      {% if latest %}{{ quick(latest,"dir.recent","Newly listed","explore.html?fresh=true") }}{% endif %}
+    </aside>{% endif %}
+  </div>
+{% else %}
+  <div class="opportunity-browser">
+    {{ filters|safe }}
+    <div class="opportunity-results">
+      <div class="sort-bar">
+        <span class="result-count" role="status" id="result-count"><span class="lang-en">{{ first }}–{{ last }} of {{ open_count }}</span><span class="lang-zh">第 {{ first }}–{{ last }} 项，共 {{ open_count }} 项</span></span>
+        <label for="sort" data-i18n="dir.sort">Sort by</label>
+        <select id="sort"><option value="" data-i18n="dir.priority">Funding first</option><option value="deadline" data-i18n="dir.due">Earliest deadline</option></select>
+      </div>
+      {% include "home/index_notice.html" %}
+      <div id="active-filters"></div>
+      <button id="uncertain" class="filter-reset" type="button" hidden></button>
+      <p id="filter-empty" class="filter-empty" data-i18n="filter.empty" hidden>No opportunities match these filters.</p>
+      <div id="result-rows">{{ opportunity_sections|safe }}</div>
+      {% include "home/pager.html" %}
+    </div>
+  </div>
+{% endif %}
+</section>
+{% if view == "home" %}{{ upcoming_section|safe }}{{ topic_links|safe }}{% endif %}
+{% else %}
+{{ archive_section|safe }}
+{% include "home/pager.html" %}
+{% endif %}

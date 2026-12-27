@@ -8,6 +8,7 @@ from .localization import date_zh, financial_summary_zh, mode_zh, status_zh, top
 from .models import Candidate
 from .detail_content import normalize_detail_sections
 from .publication import is_archive_candidate
+from .programme_catalog import edition_identity
 from .run_date import current_date
 from .site_assets import render_template
 from .site_components import (
@@ -117,6 +118,7 @@ def render_opportunity_detail(
         jsonld=event_jsonld_block(candidate, public_location=public_location),
         nav=site_nav(home="../index.html", root="../"),
         programme_href=programme_href,
+        edition_id=edition_identity(candidate),
         archived=archived,
         unconfirmed=unconfirmed,
         status_class=status_class,

@@ -10,12 +10,16 @@
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/home.css">
   <link rel="stylesheet" href="assets/css/opportunities.css">
+  <link rel="stylesheet" href="assets/css/directory.css">
+  <link rel="stylesheet" href="assets/css/bookmarks.css">
 {{ jsonld|safe }}
 </head>
-<body class="home-page" data-page-title-en="{{ page_title }}" data-page-title-zh="Summa · 有资助暑校、冬校与科研训练">
+<body class="home-page" data-directory="{{ view }}" data-page="{{ page or 1 }}"
+  {% if assets %}data-index="{{ assets.index }}" data-text="{{ assets.search }}"
+  data-chunks="{{ assets.chunks|tojson|forceescape }}"{% endif %} data-page-title-en="{{ page_title }}" data-page-title-zh="Summa · 有资助暑校、冬校与科研训练">
   {{ nav|safe }}
   {% from "components/icons.html" import icon %}
-  <header class="hero" id="top">
+  {% if view in ("home","full") %}<header class="hero" id="top">
     <div class="wrap">
       <div class="hero-copy">
         <h1 data-i18n="hero.title">Find your next research school</h1>
@@ -23,14 +27,19 @@
         <div class="scan-summary">
           <a href="sources.html">{{ icon("globe") }} <strong>{{ tracked_sources }}</strong> <span data-i18n="stat.sources">Trusted sources</span></a>
           <span><span data-i18n="stat.scanned">Sources last scanned</span> <time>{{ source_scanned }}</time></span>
-          {% if failure_count %}<a class="coverage-link" href="#coverage-note">{{ icon("alert") }} {{ failure_count }} <span data-i18n="browse.failures">sources unavailable</span></a>{% endif %}
+          {% if failure_count %}<a class="coverage-link" href="sources.html?health=persistent">{{ icon("alert") }} {{ failure_count }} <span data-i18n="browse.failures">sources unavailable</span></a>{% endif %}
         </div>
       </div>
     </div>
+  </header>{% else %}
+  <header class="directory-heading wrap" id="top">
+    {% if view == "explore" %}<h1 data-i18n="dir.all">All opportunities</h1>
+    {% else %}<h1 data-i18n="browse.library">Past editions</h1>{% endif %}
   </header>
+  {% endif %}
   <main id="main-content" tabindex="-1" class="wrap">
     {{ freshness_warning|safe }}
-    <div class="directory-bar">
+    {% if view == "full" %}<div class="directory-bar">
       <nav class="browse-switch" data-i18n-aria-label="browse.label" aria-label="Browse opportunities">
         <a href="#opportunities" data-view="open" aria-current="true"><span class="short-label" aria-hidden="true" data-i18n="browse.short.open">Open</span><span class="full-label" data-i18n="browse.open">Open applications</span> <span class="view-count">{{ open_count }}</span></a>
         {% if upcoming_count %}<a href="#upcoming-calls" data-view="upcoming"><span class="short-label" aria-hidden="true" data-i18n="browse.short.upcoming">Soon</span><span class="full-label" data-i18n="browse.upcoming">Opening soon</span> <span class="view-count">{{ upcoming_count }}</span></a>{% endif %}
@@ -52,6 +61,10 @@
     {{ upcoming_section|safe }}
     {{ archive_section|safe }}
     {{ topic_links|safe }}
+    {% else %}
+      {% include "home/browse.html" %}
+    {% endif %}
+    {% if view in ("full","home") %}
     {% if coverage_warning %}<aside id="coverage-note"><a href="sources.html?health=persistent">{{ coverage_warning|safe }}</a></aside>{% endif %}
     <details class="home-information">
       <summary data-i18n="home.information">Sources, methodology & frequently asked questions</summary>
@@ -71,8 +84,10 @@
     {{ about_section|safe }}
     {{ faq_section|safe }}
     </details>
+  {% endif %}
   </main>
   {{ footer|safe }}
+  <script src="assets/js/bookmarks.js"></script>
   <script src="assets/js/filters.js"></script>
   <script src="assets/js/i18n.js"></script>
   {{ analytics|safe }}

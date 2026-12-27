@@ -380,23 +380,21 @@ secret 不会写入生成文件或提交。
 - `site/robots.txt`
 - `site/.nojekyll`
 
-周期性项目库中的已关闭 edition 会生成带状态的永久详情页并进入 sitemap，同时关联到可跨年份保留历史的 programme 页面。根首页 `x-default` 直接静态渲染完整英文目录，链接指向英文子页。右上角的中文和 EN 链接可直接切换当前页面的语言。`/en/` 与 `/zh/` 保留各自语言的完整目录，并为首页、来源、机会、programme 和主题页输出语言专属 canonical 与互相对应的 `hreflang`。首页 JSON-LD 只使用 `WebSite` 与指向 Summa 详情页的 `ItemList`；每个具备可靠日期和地点的详情页单独输出 `EducationEvent`，其 `name` 只保存活动名，SEO 后缀只进入 `<title>`。sitemap 暂不写 `lastmod`，避免每日构建伪造全部页面的实质更新时间。`robots.txt` 允许用于 ChatGPT Search 的 `OAI-SearchBot`，同时继续禁止用于模型训练的 `GPTBot`。
+周期性项目库中的已关闭 edition 会生成带状态的永久详情页并进入 sitemap，同时关联到可跨年份保留历史的 programme 页面。根首页 `x-default` 直接静态渲染英文精选页，链接指向英文子页。右上角的中文和 EN 链接可直接切换当前页面的语言。`/en/` 与 `/zh/` 保留各自语言的完整目录，并为首页、来源、机会、programme 和主题页输出语言专属 canonical 与互相对应的 `hreflang`。首页 JSON-LD 只使用 `WebSite` 与指向 Summa 详情页的 `ItemList`；每个具备可靠日期和地点的详情页单独输出 `EducationEvent`，其 `name` 只保存活动名，SEO 后缀只进入 `<title>`。sitemap 暂不写 `lastmod`，避免每日构建伪造全部页面的实质更新时间。`robots.txt` 允许用于 ChatGPT Search 的 `OAI-SearchBot`，同时继续禁止用于模型训练的 `GPTBot`。
 
-首页分别公开“来源最近扫描日期”和“截止状态刷新日期”。最近一次成功 full scan 超过 4 天时会显示延迟警告，避免把每日日期重算误解成每日重新抓取。来源页会把 manifest 中的健康状态按来源名合并回来，并独立展示最近成功日期和连续失败次数。
+首页分别公开“来源最近扫描日期”和“截止状态刷新日期”。最近一次成功 full scan 超过 4 天时会显示延迟警告，避免把每日日期重算误解成每日重新抓取。来源页通过固定的 `health_id` 关联历史，来源更名或更换网址时应保留此标识。旧快照可用唯一名称或完全一致的网址关联，无法区分时重新累计。更换网址后重新尝试抓取。采集器标识、项目主键及审核缓存键保持独立。来源页展示最近成功日期和连续失败次数。
 
 CI 在 Python 3.10、3.12、3.13 上运行测试，同时执行 Ruff。发布前还会校验 sitemap URL、canonical、三方 reciprocal hreflang、站内链接、公开 API schema、programme 引用，以及内部审计文件没有进入 Pages。
 
-内部 scanner 记录、失败条件与 review queue 会在发布前从 `site/` 删除；Pages 只公开字段干净的 `site/api/opportunities.json`。
+### 浏览与发布校验
 
-网页支持浏览器端筛选：
+首页精选最多六个有资助项目、四个竞争性资助项目，每一档同一主办方最多两项。数量和搜索覆盖全部合格的开放项目。`explore.html` 展示全部项目，`library.html` 展示历届项目，每页静态输出 15 项。来源目录每页 50 项。关闭 JavaScript 后仍可通过链接逐页浏览。公开审核与 RSS 的准入规则保持不变，内部扫描记录与审核队列在发布前移除。
 
-- 关键词搜索
-- status
-- topic
-- financial access
-- deadline status
+静态项目行、轻量索引 `api/directory.json` 和双语搜索文本 `api/search.json` 由同一批公开记录生成。用户操作时，浏览器按需读取带内容指纹的索引与当前页所需的单语言项目片段，仅在输入关键词时请求搜索文本。加载失败时保留原有静态列表和分页链接。展示层根据公开证据整理国家、城市、场地、申请阶段、主题与报名链接。国家、阶段或主题信息不足的项目可单独查看。筛选条件和页码保存在网址中，从详情页返回时使用本标签页的阅读位置与焦点记录。
 
-首页对当前开放的“资助优选”“官网核实自费”和“更多官网项目”按每页 15 条分页。桌面端将搜索与筛选固定在左侧栏；手机端始终显示搜索，其他筛选通过按钮展开。截止日期、形式、时长、标题或链接不明确的记录仍只保留在 scanner JSON 和审核队列中；只有费用/资助未说明但其他硬条件全部通过的项目可以进入“更多官网项目”。往届周期项目使用独立、限量且按主办方均衡的项目库展示。
+`saved.html` 在浏览器本地保存届次标识和筛选条件，支持对比两到四个项目、导出带可选提醒的日历。保存的搜索在下次访问时检查新增匹配。用户可主动通过 JSON 备份或私密链接片段转移所选项目和查询条件，预览确认后合并。网站没有账号和后台推送服务。
+
+Pages 发布按上海时间计算日期，构建前恢复上一版的详情、项目、学科网址及历史目录。`site_release` 给 CSS 与 JavaScript 添加内容指纹，仅保留一代旧版通用资源。`api/programme-index.json` 用 `latest_edition_id` 引用最近一届，原有 `api/programmes.json` 保留内嵌对象。`api/release.json` 记录上次 Pages 提交、目录摘要、扫描和生成日期、资源与索引摘要，可按提交重放历史输入。`site_integrity` 对照公开 API 校验项目标识、资助类别、搜索键、索引摘要、双语片段、分页顺序和前后页链接。各语言首页 HTML 压缩后上限为 75,000 字节，元素上限为 2,000。已安装 Playwright Chromium 时可用 `python scripts/check_site_ui.py --site-dir site` 检查桌面、手机和离线交互。
 
 已知 deadline 的行会生成 `Add to calendar` `.ics` 下载链接，方便导入 Apple Calendar、Google Calendar、Outlook 等日历。
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sources &amp; Coverage · Summa</title>
+  <title>Sources &amp; Coverage{% if page > 1 %} · Page {{ page }}{% endif %} · Summa</title>
 {{ seo_head|safe }}
   <script src="assets/js/i18n-boot.js"></script>
   <link rel="stylesheet" href="assets/css/base.css">
@@ -54,7 +54,8 @@
       <span class="lang-en" lang="en">Candidate counts show what the last scan extracted. A source with no results may still list opportunities.</span>
       <span class="lang-zh" lang="zh">候选数是上次扫描从页面提取的项目数量。即使没有提取到候选，官网仍可能有可申请项目。</span>
     </p>
-    <div class="source-filters" role="search" aria-labelledby="source-title" hidden>
+    <div class="source-filters" role="search" aria-labelledby="source-title" hidden
+         data-size="{{ page_size }}" data-total="{{ total }}" data-page="{{ page }}"{% if index_name %} data-index="{{ index_name }}"{% endif %}>
       <div class="source-search-field">
         <label for="source-search" data-i18n="sources.search">Search sources</label>
         {{ icon("search") }}
@@ -70,7 +71,17 @@
       </div>
       <button type="button" id="source-reset" data-i18n="filter.reset">Clear filters</button>
     </div>
-    <p id="source-count" role="status" aria-live="polite"><span class="lang-en" lang="en">{{ total }} sources</span><span class="lang-zh" lang="zh">共 {{ total }} 个来源</span></p>
+    <div class="source-results">
+      <p id="source-count" role="status" aria-live="polite" tabindex="-1">
+        <span class="lang-en" lang="en">Showing {{ first }}–{{ last }} of {{ total }} sources</span>
+        <span class="lang-zh" lang="zh">显示 {{ first }}–{{ last }} / {{ total }} 个来源</span>
+      </p>
+      {% if pages > 1 %}{% include "sources/pagination.html" %}{% endif %}
+    </div>
+    <div id="source-offline" role="alert" hidden>
+      <p><span class="lang-en" lang="en">Search is unavailable. Browse the unfiltered pages or try again.</span><span class="lang-zh" lang="zh">暂时无法搜索。可以继续浏览未筛选的各页，或点击重试。</span></p>
+      <button id="source-retry" type="button"><span class="lang-en" lang="en">Retry</span><span class="lang-zh" lang="zh">重试</span></button>
+    </div>
     <p id="source-empty"{% if total %} hidden{% endif %} data-i18n="sources.empty">No sources match these filters.</p>
     <div class="registry-table">
       <table aria-labelledby="source-title" aria-describedby="extraction-guide">
@@ -87,6 +98,10 @@
         <tbody>{{ rows|safe }}</tbody>
       </table>
     </div>
+    {% if pages > 1 %}
+    <div class="source-bottom">{% include "sources/pagination.html" %}</div>
+    <template id="source-row-template">{% with dynamic=true, item={} %}{% include "sources/source_row.html" %}{% endwith %}</template>
+    {% endif %}
     {{ manual_section|safe }}
     <a class="source-return" href="#source-title">{{ icon("arrow") }}<span class="lang-en" lang="en">Back to sources</span><span class="lang-zh" lang="zh">返回来源列表</span></a>
   </main>

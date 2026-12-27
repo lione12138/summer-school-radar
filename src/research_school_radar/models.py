@@ -26,6 +26,8 @@ class Source:
     registry_id: str = ""
     follow_links: bool = True
     monthly_on_403: bool = False
+    # Operational history only. Keep source_id stable for collectors and audits.
+    health_id: str = ""
 
     @property
     def source_id(self) -> str:

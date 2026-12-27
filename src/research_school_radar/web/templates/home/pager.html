@@ -1,0 +1,7 @@
+<nav class="pagination" id="opportunity-pagination" data-i18n-aria-label="browse.label" aria-label="Browse opportunities"{% if paths|length < 2 %} hidden{% endif %}>
+{% if page>1 %}<a class="pagination-step" rel="prev" id="pagination-previous" data-i18n="pagination.previous" href="{{ paths[page-2] }}">Previous</a>{% endif %}
+{% for href in paths %}{% if loop.first or loop.last or (loop.index-page)|abs <= 2 %}
+<a href="{{ href }}"{% if loop.index == page %} aria-current="page" class="is-current"{% endif %}>{{ loop.index }}</a>
+{% endif %}{% endfor %}
+{% if page < paths|length %}<a class="pagination-step" rel="next" id="pagination-next" data-i18n="pagination.next" href="{{ paths[page] }}">Next</a>{% endif %}
+</nav>

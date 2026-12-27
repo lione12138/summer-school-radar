@@ -31,7 +31,7 @@ from .site_components import (
 )
 from .site_detail import render_opportunity_detail
 from .site_feed import render_feed
-from .site_filters import canonical_topics
+from .browse_topics import browse_candidate
 from .topic_taxonomy import overview_browse_topics
 from .site_history import archive_display_copy, refresh_retained_editions
 from .site_home_page import render_site
@@ -39,7 +39,8 @@ from .site_localized_build import sitemap_pages, write_localized_site
 from .site_paths import candidate_detail_filename
 from .site_programme import render_programme_page
 from .site_public_api import public_api_payload
-from .site_sources_page import render_sources_page
+from .site_sources_page import write_source_directory
+from .site_saved import write_saved_pages
 from .site_seo import (
     CANARY as _CANARY,
     DATA_LICENSE as _DATA_LICENSE,
@@ -100,7 +101,7 @@ def write_site(
         json.dumps(review_queue_payload, indent=2, ensure_ascii=False, default=str),
     )
     write_text_atomic(output_dir / "sources.json", json.dumps(sources, indent=2, default=str))
-    sources_html = render_sources_page(sources, scan_manifest=scan_manifest)
+    sources_html = write_source_directory(output_dir, sources, scan_manifest=scan_manifest, i18n_source=i18n_source)
     warn_localization_issues(sources_html, "sources.html", i18n_source)
     write_text_atomic(output_dir / "sources.html", sources_html)
     # AI output now enriches the existing homepage tables instead of creating a
@@ -192,12 +193,13 @@ def write_site(
         if is_display_candidate(reviewed):
             feed_records.append(reviewed)
     homepage_candidates = [
-        archive_display_copy(item) if is_archive_candidate(item) else
-        overview_browse_topics(item, (profile or {}).get("preferred_topics", []))
+        browse_candidate(
+            archive_display_copy(item) if is_archive_candidate(item) else
+            overview_browse_topics(item, (profile or {}).get("preferred_topics", []))
+        )
         for item in homepage_candidates
     ]
     for item in homepage_candidates:
-        item.topic_keywords = canonical_topics(item.topic_keywords)
         if has_navigation(item.summary) or has_navigation(item.summary_zh):
             item.summary = item.title
             item.summary_zh = item.title_zh
@@ -288,6 +290,7 @@ def write_site(
         errors + _manual_source_notes(sources),
         site_config or {},
         tracked_sources=tracked_sources,
+        output_dir=output_dir,
         programme_hrefs=programme_hrefs,
         retained_archive_rows=retained_archive_rows,
         topic_links_html=render_topic_links(topic_pages),
@@ -303,6 +306,7 @@ def write_site(
         topic_pages=topic_pages,
         i18n_source=i18n_source,
     )
+    write_saved_pages(output_dir, i18n_source=i18n_source)
     write_text_atomic(output_dir / "404.html", render_template("not_found.html", root=_SITE_URL))
     write_text_atomic(output_dir / "sitemap.xml", sitemap_xml(sitemap_pages(output_dir)))
     # Preserve the path returned to existing Python callers.

@@ -1408,3 +1408,28 @@ its year from the next programme heading. A conflicting edition label now
 blocks that reading. Student awards and weekly stipends are checked separately
 from participation charges. The deployment retains the audit and snapshot
 validation requirements.
+
+## 2026-12-27 — Separate the shortlist, full directory, archive and personal tools
+
+The old homepage embedded every open and archived listing together with a
+bilingual search string. Filtering hid most of these rows after the browser
+had already parsed them. The new homepage selects a small organizer-balanced
+sample of funded and competitive calls. Search, tier counts and explicit
+deadline sorting operate on all approved open editions. The directory,
+archive and source registry each have static next/previous links. A separate
+keyword map keeps translated text out of initial HTML and excludes ranking
+rationale. Local saved searches and calendar exports work without user accounts.
+
+A deployment rehearsal combined the last-known-good scan with history from
+Pages commit `3536f809`. It retained 159 programme records, with 96 open,
+four announced and 59 archived listings. In the same local measurement,
+Chinese homepage HTML fell from 860,105 to 92,225 bytes and the English
+registry from 1,037,645 to 87,797 bytes. These are document sizes before
+compression. The browser tests also exercise the static fallback, blocked
+index requests, deep links, return focus and user-controlled backup import.
+
+With the same 96 open records, structured country filters covered 78 and
+study-stage filters covered 63, up from 23 each. Missing evidence is kept
+separate. We tracked source health with stable registry IDs while retaining
+existing scanner and programme identities. All 600 active sources could be
+linked to the previous observations and the 13 deferred retries stayed intact.

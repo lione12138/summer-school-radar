@@ -63,8 +63,9 @@ from .semantic import unique_pages
 from .scan_quality import build_scan_quality, persistent_source_failures, attach_extraction_health, explain_coverage
 from .site import write_site
 from .site_withdrawal import reconcile_withdrawals
-from .site_freshness import source_health_by_name
+from .site_freshness import latest_full_scan
 from .source_day_streaks import day_streak_totals
+from .source_history import match_sources, read_source_snapshot, source_history, validate_health_ids, with_snapshot_urls
 from .source_schedule import deferred_sources
 from .storage import prepare_seen, write_seen
 from .translation import TranslationConfig, load_translation_config
@@ -185,6 +186,9 @@ def run_scan(
         candidates = [sample_candidate(profile)]
     else:
         registered = _load_sources(config_dir / "sources.yaml")
+        previous_manifest = with_snapshot_urls(
+            latest_full_scan(previous_manifest), read_source_snapshot(data_dir / "latest_sources.json")
+        )
         deferred = deferred_sources(registered, previous_manifest, today=current_date(date.today))
         sources = [s for s in registered if s.name not in deferred]
         page_sources = [source for source in sources if not source.collector]
@@ -265,6 +269,7 @@ def run_scan(
             succeeded_names=succeeded_names,
             stale_names=stale_names,
             previous=previous_manifest,
+            sources=sources,
         )
         for row in source_health:
             if any(p.source.name == row["name"] for p in corroborated):
@@ -639,8 +644,9 @@ def run_status_refresh(
     site_config = _load_optional_yaml(config_dir / "site.yaml")
     curated = _refresh_curated_deadline_statuses(_load_curated_opportunities(data_dir / "opportunities.yml"))
     previous_manifest = load_scan_manifest(data_dir / "latest_scan_manifest.json")
+    prior_sources = site_dir / "sources.json"
     sources = _load_existing_site_sources(
-        site_dir / "sources.json",
+        prior_sources if prior_sources.is_file() else data_dir / "latest_sources.json",
         config_dir / "sources.yaml",
         previous_manifest,
     )
@@ -699,7 +705,6 @@ def _is_transient_error(error: str) -> bool:
 
 
 def _load_sources(path: Path) -> list[Source]:
-    config = load_yaml(path)
     return [
         Source(
             name=str(item["name"]),
@@ -719,8 +724,9 @@ def _load_sources(path: Path) -> list[Source]:
             tls_trust=str(item.get("tls_trust", "default")),
             follow_links=item.get("follow_links", True) is not False,
             monthly_on_403=item.get("monthly_on_403") is True,
+            health_id=item.get("health_id", ""),
         )
-        for item in config.get("sources", [])
+        for item in _load_all_sources(path)
         if bool(item.get("enabled", True))
     ]
 
@@ -730,7 +736,9 @@ def _load_all_sources(path: Path) -> list[dict]:
     sources = config.get("sources", [])
     if not isinstance(sources, list):
         return []
-    return [source for source in sources if isinstance(source, dict)]
+    rows = [source for source in sources if isinstance(source, dict)]
+    validate_health_ids(rows)
+    return rows
 
 
 def _load_optional_yaml(path: Path) -> dict:
@@ -815,27 +823,18 @@ def _load_existing_site_sources(
     scan_manifest: object = None,
 ) -> list[dict]:
     configured = _load_all_sources(config_sources_path)
-    existing: list[dict] = []
-    if site_sources_path.exists():
-        try:
-            data = json.loads(site_sources_path.read_text(encoding="utf-8"))
-        except (OSError, ValueError):
-            data = None
-        if isinstance(data, list):
-            existing = [item for item in data if isinstance(item, dict)]
+    existing = read_source_snapshot(site_sources_path)
 
     # Current configuration is authoritative for enabled state, collectors,
     # and field removal. Reuse a translated note only while its exact English
     # source text is unchanged; otherwise the translation must be regenerated.
-    existing_by_key = {
-        (str(item.get("name", "")), str(item.get("url", ""))): item
-        for item in existing
-    }
-    manifest_health = source_health_by_name(scan_manifest)
+    existing_by_name = match_sources(configured, existing)
+    full = with_snapshot_urls(latest_full_scan(scan_manifest), existing)
+    manifest_health = source_history(configured, full)
     merged: list[dict] = []
     for source in configured:
         current = dict(source)
-        previous = existing_by_key.get((str(current.get("name", "")), str(current.get("url", ""))))
+        previous = existing_by_name.get(current["name"])
         if (
             "notes_zh" not in current
             and previous is not None

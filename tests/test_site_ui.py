@@ -42,11 +42,12 @@ def test_localized_cards_keep_readable_status_and_separate_library(ui_site):
     for lang, expected in (("en", "Funding offered"), ("zh", "提供资助")):
         soup = BeautifulSoup((output / lang / "index.html").read_text(encoding="utf-8"), "html.parser")
         assert soup.select_one(".card-status").get_text(strip=True) == expected
-        library = soup.select_one("#programme-library")
+        assert soup.select_one("#programme-library") is None
+        library = BeautifulSoup((output / lang / "library.html").read_text(encoding="utf-8"), "html.parser")
         assert library.find_parent(id="opportunities") is None
         card = library.select_one(".library-card")
         assert card.select_one("h3 a")["href"] == card.select_one(".card-actions a")["href"]
-        assert soup.select_one("#library-search") is not None
+        assert library.select_one("#library-search") is not None
         assert soup.select_one(".nav-menu .menu-links a") is not None
         assert soup.select_one(".links > a.toggle") is not None
         assert soup.select_one("#how").find_parent("details", class_="home-information") is not None
@@ -57,8 +58,14 @@ def test_directory_switches_only_reference_available_sections(ui_site):
     for lang, deadline in (("en", "Deadline"), ("zh", "截止日期")):
         soup = BeautifulSoup((output / lang / "index.html").read_text(encoding="utf-8"), "html.parser")
         tabs = soup.select(".browse-switch a[data-view]")
-        assert tabs[0]["data-view"] == "open" and tabs[0]["aria-current"] == "true"
-        assert all(soup.select_one(tab["href"]) for tab in tabs)
+        assert tabs[0]["data-view"] == "open" and tabs[0]["href"] == "explore.html"
+        for tab in tabs:
+            path, _, anchor = tab["href"].partition("#")
+            target = BeautifulSoup((output / lang / path).read_text(encoding="utf-8"), "html.parser")
+            if anchor:
+                assert target.find(id=anchor)
+            else:
+                assert target.select_one(f'.browse-switch a[href="{path}"][aria-current="page"]')
         assert not soup.select_one('[data-view="upcoming"]')
         assert int(tabs[0].select_one(".view-count").get_text()) == len(soup.select("tr[data-edition]"))
         assert soup.select_one(".call-deadline .deadline-label").get_text(strip=True) == deadline

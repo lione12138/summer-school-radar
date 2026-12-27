@@ -7,7 +7,8 @@ from urllib.parse import urlsplit
 from .discovery_filter import discovery_url_key, page_priority, priority_sibling
 from .run_date import current_date
 from .search import SearchResult
-from .site_freshness import latest_full_scan, source_health_by_name
+from .site_freshness import latest_full_scan
+from .source_history import source_history
 
 
 DISCOVERY_BUDGET = 24
@@ -188,7 +189,7 @@ def recovery_queries(sources, manifest, *, today=None, limit=RECOVERY_BUDGET):
         year = str(today.year + 1)
     elif today.month >= 7:
         year = f"({today.year} OR {today.year + 1})"
-    health = source_health_by_name(manifest)
+    health = source_history(sources, latest_full_scan(manifest))
     eligible = [s for s in sources if s.enabled and str(s.layer) in {"1", "1.5", "2"}
                 and int(health.get(s.name, {}).get("consecutive_empty_scans", 0)) >= 3]
     eligible.sort(key=lambda s: (-int(health[s.name].get("consecutive_empty_scans", 0)), s.name))

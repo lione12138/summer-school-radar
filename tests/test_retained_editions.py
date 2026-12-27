@@ -58,7 +58,8 @@ def test_previous_open_calls_expire_or_require_rechecking_on_every_public_surfac
     ]:
         root = tmp_path / language
         home = BeautifulSoup((root / "index.html").read_text(encoding="utf-8"), "html.parser")
-        assert [a["href"] for a in home.select(".library-card h3 a")] == [expired_path]
+        library = BeautifulSoup((root / "library.html").read_text(encoding="utf-8"), "html.parser")
+        assert [a["href"] for a in library.select(".library-card h3 a")] == [expired_path]
         assert counts in home.select_one(".topic-link-card").get_text()
         topic = (root / "topics/environment-earth.html").read_text(encoding="utf-8")
         assert counts in topic and pending in topic

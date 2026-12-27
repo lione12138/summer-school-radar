@@ -56,7 +56,7 @@ def test_inactive_edition_keeps_evidence_and_history_without_application_control
     assert page.select_one('.detail-links a[href="../programmes/school.html"]')
     assert page.select_one("#snapshot-title").get_text(strip=True) == "本届信息"
     if state == "closed":
-        assert page.select_one('.detail-links a[href="../index.html#programme-library"]')
+        assert page.select_one('.detail-links a[href="../library.html"]')
         assert "已结束" in page.select_one(".decision-card .note").get_text()
     else:
         assert "尚未核实" in page.select_one(".decision-card .note").get_text()

@@ -3,20 +3,25 @@ from __future__ import annotations
 from datetime import date
 from typing import Any
 
+from .audience_facets import audience_levels
+from .browse_topics import browse_candidate, candidate_topics
 from .run_date import current_date
 from .models import Candidate
 from .financial_normalization import financial_terms
-from .programme_catalog import edition_identity, programme_path
+from .localization import financial_summary_zh
+from .programme_catalog import edition_identity, programme_identity, programme_path
 from .publication import (
     is_archive_candidate,
     public_tier,
     is_upcoming_candidate,
 )
 from .site_components import financial_summary_short, public_location
+from .site_filters import support_types
 from .site_paths import candidate_detail_href
 from .site_localization import language_urls
 from .site_seo import DATA_LICENSE, DATA_LICENSE_URL, SITE_URL
 from .urls import safe_external_url
+from .venue_facets import venue_facets
 
 
 def public_api_payload(
@@ -36,7 +41,8 @@ def public_api_payload(
         "_canonical": SITE_URL,
         "generated": current_date(date.today).isoformat(),
         "upcoming_calls": [
-            {"title": c.title, "type": c.type, "application_status": "not_open",
+            {**_browse_fields(c, (programme_by_edition or {}).get(edition_identity(c))),
+             "title": c.title, "title_zh": c.title_zh, "type": c.type, "application_status": "not_open",
              "application_opens": _iso(c.application_opens),
              "application_deadline": _iso(c.deadline), "duration_days": c.duration_days,
              "flexible_research_dates": c.flexible_research_dates,
@@ -53,7 +59,27 @@ def public_api_payload(
     }
 
 
+def _browse_fields(candidate: Candidate, programme: dict[str, Any] | None) -> dict[str, Any]:
+    """Shared discovery fields for both sides of the application opening date."""
+    place = venue_facets(candidate)
+    return {
+        "id": candidate.identity_key or candidate_detail_href(candidate).removesuffix(".html"),
+        "edition_id": edition_identity(candidate),
+        "programme_id": programme["id"] if programme else programme_identity(candidate),
+        "source_url": safe_external_url(candidate.source_url),
+        "application_url": safe_external_url(candidate.application_link),
+        "countries": list(place.countries),
+        "cities": list(place.cities),
+        "venues": list(place.venues),
+        "location_basis": place.basis,
+        "levels": audience_levels(candidate),
+        "benefits": support_types(candidate),
+        "filter_topics": [t.lower() for t in candidate_topics(candidate)],
+    }
+
+
 def _public_record(candidate: Candidate, programme: dict[str, Any] | None) -> dict[str, Any]:
+    candidate = browse_candidate(candidate)
     archived = is_archive_candidate(candidate)
     current = public_tier(candidate)
     # Keep the original broad API category for consumers of schema v1.
@@ -63,12 +89,9 @@ def _public_record(candidate: Candidate, programme: dict[str, Any] | None) -> di
         "unresolved": "official-listing",
     }.get(current, "unclassified")
     detail_path = candidate_detail_href(candidate)
-    public_id = candidate.identity_key or detail_path.removesuffix(".html")
     programme_url = SITE_URL + programme_path(programme) if programme else None
     return {
-        "id": public_id,
-        "edition_id": edition_identity(candidate),
-        "programme_id": programme.get("id") if programme else None,
+        **_browse_fields(candidate, programme),
         "programme_url": programme_url,
         "programme_language_urls": language_urls(programme_path(programme)) if programme else None,
         "url": SITE_URL + detail_path,
@@ -91,6 +114,7 @@ def _public_record(candidate: Candidate, programme: dict[str, Any] | None) -> di
         "directory_tier": tier,
         "funding_tier": current or None,
         "financial_summary": financial_summary_short(candidate),
+        "financial_summary_zh": financial_summary_zh(candidate),
         "fee": candidate.fee,
         "fee_eur": candidate.fee_eur,
         "funding_available": candidate.funding_available,

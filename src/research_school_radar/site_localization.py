@@ -66,8 +66,8 @@ def localize_html(
     _translate_ui(soup, language, i18n)
     _select_bilingual_content(soup, language)
     _remove_bilingual_runtime_attributes(soup)
-    at_root = not root_prefix and not page_path
-    _rewrite_local_paths(soup, root_prefix, directory=f"{language}/" if at_root else "")
+    at_root = not root_prefix
+    _rewrite_local_paths(soup, root_prefix, directory=f"{language}/" if at_root and not page_path else "")
     _replace_language_toggle(soup, language, page_path, root_prefix)
     _replace_language_scripts(soup, root_prefix)
     home_url = SITE_URL if at_root else SITE_URL + language + "/"
@@ -126,14 +126,15 @@ def _remove_bilingual_runtime_attributes(soup: BeautifulSoup) -> None:
 
 def _rewrite_local_paths(soup: BeautifulSoup, root_prefix: str, *, directory: str) -> None:
     for element in soup.find_all(True):
-        for attr in ("href", "src"):
+        for attr in ("href", "src", "action"):
             value = element.get(attr)
             if not isinstance(value, str) or not value or _is_absolute_or_fragment(value):
                 continue
             normalized = value
             while normalized.startswith("../"):
                 normalized = normalized[3:]
-            if directory and normalized.startswith(("sources.html", "opportunities/", "programmes/", "topics/")):
+            if directory and normalized.startswith(("sources.html", "opportunities/", "programmes/", "topics/",
+                                                      "explore", "library", "saved.html")):
                 element[attr] = directory + normalized
                 continue
             if (

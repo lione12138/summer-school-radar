@@ -1,38 +1,14 @@
 from __future__ import annotations
 
-import re
-
+from .audience_facets import LEVELS, audience_levels
+from .browse_topics import candidate_topics, canonical_topics
 from .localization import topic_zh
 from .models import Candidate
 from .site_assets import render_template
+from .venue_facets import COUNTRIES, venue_facets
 
 
-def canonical_topics(values: list[str]) -> list[str]:
-    names = {}
-    for raw in values:
-        name = raw.strip()
-        if name.casefold() in {"ai", "artificial intelligence"}:
-            name = "artificial intelligence"
-        if name:
-            names.setdefault(name.casefold(), name)
-    return list(names.values())
-
-
-_COUNTRIES = {
-    "Australia": "澳大利亚", "Austria": "奥地利", "Belgium": "比利时", "Canada": "加拿大",
-    "China": "中国", "Denmark": "丹麦", "Finland": "芬兰", "France": "法国", "Germany": "德国",
-    "Greece": "希腊", "India": "印度", "Italy": "意大利", "Japan": "日本", "Netherlands": "荷兰",
-    "Norway": "挪威", "Portugal": "葡萄牙", "Singapore": "新加坡", "Spain": "西班牙",
-    "Sweden": "瑞典", "Switzerland": "瑞士", "Thailand": "泰国", "Vietnam": "越南",
-    "United Kingdom": "英国", "United States": "美国",
-}
-_LEVELS = {
-    "undergraduate": ("Undergraduate", "本科生"),
-    "master": ("Master’s", "硕士生"),
-    "phd": ("Doctoral", "博士生"),
-    "postdoc": ("Postdoctoral", "博士后"),
-}
-_SUPPORT = {
+SUPPORT_LABELS = {
     "salary": ("Salary or stipend", "薪资或津贴"),
     "lodging": ("Accommodation", "住宿支持"),
     "meals": ("Meals", "餐食支持"),
@@ -41,42 +17,46 @@ _SUPPORT = {
 }
 
 
-def filter_values(candidate: Candidate) -> dict[str, str]:
+def support_types(candidate: Candidate) -> list[str]:
     # Only classify explicit participant labels and benefits. An included
     # hotel at the full self-funded price is not accommodation support.
-    place = candidate.location.rsplit(",", 1)[-1].strip()
-    place = {"USA": "United States", "US": "United States", "UK": "United Kingdom"}.get(place, place)
-    country = place if place in _COUNTRIES else ""
-    levels = re.split(r"[,;/]", candidate.target_level.casefold())
-    audience = [key for key in _LEVELS if any(key in label.strip().split() for label in levels)]
     kinds = {name.casefold() for name in candidate.funding_type} if candidate.funding_available else set()
     benefits = {
         "salary": {"salary", "stipend", "fellowship"},
-        "lodging": {"accommodation", "accommodation support"},
+        "lodging": {"accommodation", "accommodation support", "housing", "housing support", "lodging"},
         "travel": {"travel grant", "travel support"},
-        "meals": {"meals"},
-        "waiver": {"registration grant", "registration fee waiver", "fee waiver", "tuition waiver"},
+        "meals": {"meals", "meal support"},
+        "waiver": {"registration grant", "registration fee waiver", "fee waiver", "tuition waiver", "tuition fee waiver"},
     }
+    return [key for key, labels in benefits.items() if kinds & labels]
+
+
+def filter_values(candidate: Candidate) -> dict[str, str]:
     return {
-        "country": country, "level": "|".join(audience),
+        "country": "|".join(venue_facets(candidate).countries), "level": "|".join(audience_levels(candidate)),
         "month": candidate.deadline.strftime("%Y-%m") if candidate.deadline else "",
-        "benefit": "|".join(key for key, labels in benefits.items() if kinds & labels),
+        "benefit": "|".join(support_types(candidate)),
     }
 
 
 def render_filters(candidates: list[Candidate]) -> str:
-    topics = sorted(canonical_topics([t for c in candidates for t in c.topic_keywords]), key=str.casefold)
+    by_candidate = [candidate_topics(c) for c in candidates]
+    topics = sorted(canonical_topics([t for tags in by_candidate for t in tags]), key=str.casefold)
     topic_options = [{"value": topic.lower(), "en": topic, "zh": topic_zh(topic)} for topic in topics]
+    if any(not tags for tags in by_candidate):
+        topic_options.append({"value": "unknown", "en": "Not confirmed", "zh": "暂未核实"})
     values = [filter_values(c) for c in candidates]
     options = []
     for name, en, zh, labels in [
-        ("country", "Country or region", "国家或地区", {key: (key, zh) for key, zh in _COUNTRIES.items()}),
-        ("level", "Study or career stage", "申请阶段", _LEVELS),
+        ("country", "Country or region", "国家或地区", {key: (key, zh) for key, zh in COUNTRIES.items()}),
+        ("level", "Study or career stage", "适用学段或职业阶段", LEVELS),
         ("month", "Deadline month", "截止月份", {}),
-        ("benefit", "Support type", "资助范围", _SUPPORT),
+        ("benefit", "Support type", "资助范围", SUPPORT_LABELS),
     ]:
         present = {v for row in values for v in row[name].split("|") if v}
         choices = [(v, *labels.get(v, (v, v))) for v in sorted(present)]
+        if name in {"country", "level"} and any(not row[name] for row in values):
+            choices.append(("unknown", "Not confirmed", "暂未核实"))
         options.append((name, en, zh, choices))
     return render_template("components/filters.html", topics=topic_options, options=options)
 

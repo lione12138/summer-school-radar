@@ -89,7 +89,7 @@ def test_recurring_programme_library_is_separate_and_searches_all_organizers(tmp
         candidate.end_date = date.today() + timedelta(days=5)
         candidates.append(apply_hard_filters(candidate, PROFILE))
 
-    html = write_site(rank_candidates(candidates), [], tmp_path).read_text(encoding="utf-8")
+    html = write_site(rank_candidates(candidates), [], tmp_path).with_name("library.html").read_text(encoding="utf-8")
 
     assert "Past editions &amp; recurring programmes" in html
     assert "Ongoing · applications closed" in html
@@ -126,7 +126,7 @@ def test_recurring_programme_library_distinguishes_event_timing(tmp_path) -> Non
         candidate.duration_days = 5
         candidates.append(apply_hard_filters(candidate, PROFILE))
 
-    html = write_site(rank_candidates(candidates), [], tmp_path).read_text(encoding="utf-8")
+    html = write_site(rank_candidates(candidates), [], tmp_path).with_name("library.html").read_text(encoding="utf-8")
 
     assert "Upcoming · applications closed" in html
     assert "Ongoing · applications closed" in html
@@ -261,8 +261,9 @@ def test_rss_feed_includes_curated_records(tmp_path) -> None:
     assert len(items) == 1
     assert "Maintainer Reviewed School" in items[0].findtext("title")
     assert items[0].findtext("category") == "Funding offered"
-    index = (tmp_path / "en" / "index.html").read_text(encoding="utf-8")
-    assert "1 total · 15 per page" in index
+    index = (tmp_path / "en" / "explore.html").read_text(encoding="utf-8")
+    assert BeautifulSoup(index, "html.parser").select_one("#result-count").get_text(strip=True) == "1–1 of 1"
+    assert json.loads((tmp_path / "api/directory.json").read_text(encoding="utf-8"))["page_size"] == 15
     assert '<h3 data-i18n="empty.title">' not in index
 
 
@@ -297,7 +298,7 @@ def test_site_generation_writes_html_and_json(tmp_path) -> None:
     assert "<style>" not in html
     assert 'aria-label="切换到中文"' in html and 'id="theme-toggle"' in html
     assert "Example Hydrology Winter School" in html
-    assert "filter-topic" in html
+    assert "filter-topic" in (tmp_path / "en" / "explore.html").read_text(encoding="utf-8")
     assert 'data-status="funded"' in html
     # The curated section was removed; the page no longer mentions it.
     assert 'class="opportunity-table curated-table"' not in html
@@ -413,7 +414,7 @@ def test_site_hero_disclaimer_is_rendered(tmp_path) -> None:
 def test_filter_defaults_describe_each_dimension(tmp_path) -> None:
     candidate = apply_hard_filters(sample_candidate(PROFILE), PROFILE)
     write_site(rank_candidates([candidate]), [], tmp_path)
-    html = (tmp_path / "en" / "index.html").read_text(encoding="utf-8")
+    html = (tmp_path / "en" / "explore.html").read_text(encoding="utf-8")
 
     soup = BeautifulSoup(html, "html.parser")
     assert soup.select_one("#filter-status") is None
@@ -438,11 +439,11 @@ def test_more_official_programmes_are_separate_and_do_not_enter_rss(tmp_path) ->
 
     write_site([candidate], [], tmp_path)
 
-    html = (tmp_path / "en" / "index.html").read_text(encoding="utf-8")
+    html = (tmp_path / "en" / "explore.html").read_text(encoding="utf-8")
     feed = (tmp_path / "feed.xml").read_text(encoding="utf-8")
     details = list((tmp_path / "opportunities").glob("*.html"))
     assert "More Official Programmes" in html
-    assert "更多官网项目" in (tmp_path / "zh" / "index.html").read_text(encoding="utf-8")
+    assert "更多官网项目" in (tmp_path / "zh" / "explore.html").read_text(encoding="utf-8")
     assert 'data-status="found"' in html
     assert candidate.title in html
     assert candidate.title not in feed
@@ -452,7 +453,7 @@ def test_more_official_programmes_are_separate_and_do_not_enter_rss(tmp_path) ->
 def test_opportunity_browser_uses_sidebar_and_fifteen_item_pages(tmp_path) -> None:
     candidate = apply_hard_filters(sample_candidate(PROFILE), PROFILE)
     write_site(rank_candidates([candidate]), [], tmp_path)
-    html = (tmp_path / "en" / "index.html").read_text(encoding="utf-8")
+    html = (tmp_path / "en" / "explore.html").read_text(encoding="utf-8")
 
     assert 'class="opportunity-browser"' in html
     assert 'class="filter-sidebar"' in html
@@ -493,7 +494,7 @@ def test_site_renders_curated_opportunities_and_keeps_unresolved_items_internal(
     ranked = rank_candidates([candidate])
 
     write_site(ranked, [], tmp_path, curated=[reviewed])
-    html = (tmp_path / "en" / "index.html").read_text(encoding="utf-8")
+    html = (tmp_path / "en" / "explore.html").read_text(encoding="utf-8")
     review_json = (tmp_path / "review_queue.json").read_text(encoding="utf-8")
 
     assert "Low-Fee and Free Programmes" in html
@@ -707,7 +708,7 @@ def test_public_site_separates_verified_self_funded_courses(tmp_path) -> None:
         apply_hard_filters(affordable, PROFILE),
         apply_hard_filters(expensive, PROFILE),
     ])
-    html = write_site(ranked, [], tmp_path).read_text(encoding="utf-8")
+    html = write_site(ranked, [], tmp_path).with_name("explore.html").read_text(encoding="utf-8")
     assert "Affordable Eight Day School" in html
     assert 'data-status="qualified"' in html
     assert "Expensive Eight Day School" in html
@@ -809,8 +810,9 @@ def test_chinese_title_is_in_search_index(tmp_path) -> None:
 
     html = write_site([candidate], [], tmp_path).read_text(encoding="utf-8")
 
-    assert "示例水文学冬季学校" in html
-    assert "示例水文学冬季学校" in html.split('data-search="', 1)[1].split('"', 1)[0]
+    assert 'data-search="' not in html
+    texts = json.loads((tmp_path / "api" / "search.json").read_text(encoding="utf-8"))
+    assert any("示例水文学冬季学校" in text for text in texts.values())
 
 
 def test_untrusted_external_urls_are_not_rendered(tmp_path) -> None:
@@ -869,7 +871,7 @@ def test_new_badge_and_freshness_filter(tmp_path) -> None:
     old.source_url = "https://example.org/old-school"
     old.title = "Old Hydrology School"
     ranked = rank_candidates([fresh, old])
-    html = write_site(ranked, [], tmp_path).read_text(encoding="utf-8")
+    html = write_site(ranked, [], tmp_path).with_name("explore.html").read_text(encoding="utf-8")
     assert fresh.is_new and not old.is_new
     assert '<span class="badge-new" data-i18n="badge.new">NEW</span>' in html
     assert 'id="filter-new"' in html

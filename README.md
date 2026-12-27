@@ -52,7 +52,7 @@ Date-sensitive results belong on the [live Summa site](https://lione12138.github
 
 ## Upcoming Research Training Opportunities
 
-The website combines scanner results with records verified by maintainers. The homepage orders current calls by financial access. Check the conditions on each official page before applying.
+The website combines scanner results with records verified by maintainers. The homepage highlights funded calls first, followed by opportunities with competitive awards. [Explore all opportunities](https://lione12138.github.io/summer-school-radar/en/explore.html) to compare all five categories or sort by deadline. Check the conditions on each official page before applying.
 
 - **[Funded recommendations](https://lione12138.github.io/summer-school-radar/feed-funded.xml)** cover programmes with specific support for admitted participants. A salary or accommodation benefit may leave other costs to the applicant.
 - **[Competitive funding](https://lione12138.github.io/summer-school-radar/feed-competitive.xml)** covers support subject to selection or further eligibility. The published price is the cost before the award.
@@ -65,12 +65,21 @@ The website combines scanner results with records verified by maintainers. The h
 
 Use the filters to narrow results by country, study stage, deadline month, support type and subject. Only explicitly tagged options are matched. Bookmark the filtered URL or subscribe to the [main RSS channel](https://lione12138.github.io/summer-school-radar/feed.xml) or one of the two funding channels above. Known deadlines include Google Calendar, Outlook and downloadable calendar links. History search covers retained closed editions and displays 15 results at a time.
 
-English and Simplified Chinese have crawlable, single-language URL trees under `/en/` and `/zh/`, with reciprocal `hreflang` links. The root `/` opens the full English directory. Use the upper-right 中文 or EN link to switch languages on the current page. Topic landing pages are generated only when at least two distinct programmes match a maintained theme, avoiding empty or one-record SEO pages.
+[Saved](https://lione12138.github.io/summer-school-radar/en/saved.html) keeps your shortlist and searches in this browser. Compare two to four programmes, check new matches on your next visit, or export application dates and optional alarms to your calendar. To move your list, export a backup or create a transfer link. Keep it private because it includes your selected items and searches. No account or email is needed.
+
+Browse [past editions](https://lione12138.github.io/summer-school-radar/en/library.html) separately. Directory, archive and source pages support normal page links without JavaScript. Interactive search and saving require JavaScript.
+
+English and Simplified Chinese have crawlable, single-language URL trees under `/en/` and `/zh/`, with reciprocal `hreflang` links. The root `/` opens the English highlights page. Use the upper-right 中文 or EN link to switch languages on the current page. Topic landing pages are generated only when at least two distinct programmes match a maintained theme, avoiding empty or one-record SEO pages.
 
 ```text
 site/index.html
 site/en/index.html
 site/zh/index.html
+site/en/explore.html
+site/en/library.html
+site/en/saved.html
+site/api/directory.json
+site/api/search.json
 site/api/opportunities.json
 site/api/programmes.json
 site/programmes/*.html

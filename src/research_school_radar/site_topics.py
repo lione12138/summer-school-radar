@@ -43,6 +43,11 @@ TOPIC_FACETS = (
                 "deep learning",
                 "robotics",
                 "computing",
+                "computer science",
+                "computer vision",
+                "human-computer interaction",
+                "computer graphics",
+                "cybersecurity",
                 "software engineering",
                 "technology strategy",
                 "natural language processing",
@@ -81,6 +86,11 @@ TOPIC_FACETS = (
                 "policy",
                 "sociology",
                 "political science",
+                "international relations",
+                "international law",
+                "criminal justice",
+                "education research",
+                "social science methods",
                 "social research",
             }
         ),
@@ -110,12 +120,20 @@ TOPIC_FACETS = (
         frozenset(
             {
                 "hydrology",
+                "flood",
+                "groundwater",
                 "water resources",
                 "climate",
                 "climate change",
                 "environmental science",
                 "environmental engineering",
                 "geoscience",
+                "geology",
+                "geography",
+                "oceanography",
+                "atmospheric science",
+                "agriculture",
+                "digital agriculture",
                 "sustainability",
                 "ecology",
             }
@@ -128,8 +146,46 @@ TOPIC_FACETS = (
         "Verified short research training in biology, bioinformatics, food systems, health and related life sciences.",
         "汇总生物学、生物信息学、食品系统、健康及相关生命科学方向的短期科研训练项目。",
         frozenset(
-            {"biology", "bioinformatics", "biomedicine", "health", "food systems", "life science", "neuroscience"}
+            {"biology", "bioinformatics", "biomedicine", "health", "food systems", "life science", "neuroscience",
+             "life sciences", "public health", "epidemiology", "medicine", "biomedical research", "virology",
+             "structural biology", "biophysics", "computational neuroscience", "musculoskeletal science"}
         ),
+    ),
+    TopicFacet(
+        "mathematics", "Mathematics Research Schools", "数学研究暑校",
+        "Training in mathematics, geometry, probability, dynamical systems and mathematical physics.",
+        "涵盖数学、几何、概率论、动力系统和数学物理的科研训练项目。",
+        frozenset({"mathematics", "applied mathematics", "probability", "mathematical physics",
+                   "dynamical systems", "optimization", "geometry", "algebra", "number theory"}),
+    ),
+    TopicFacet(
+        "physics", "Physics & Astronomy Schools", "物理与天文学暑校",
+        "Research training in physics, astronomy, space science and astrophysics.",
+        "涵盖物理学、天文学、空间科学和天体物理学的研究学校和短期培训。",
+        frozenset({"physics", "mathematical physics", "quantum information", "astrophysics", "astronomy",
+                   "cosmology", "condensed matter", "neutron science", "muon science", "statistical physics",
+                   "space science", "geophysical fluid dynamics", "fluid dynamics", "biophysics",
+                   "high pressure research"}),
+    ),
+    TopicFacet(
+        "engineering", "Engineering Research Schools", "工程研究暑校",
+        "Training in engineering, robotics, manufacturing and materials science.",
+        "涵盖工程学、机器人、制造与材料科学的科研训练项目。",
+        frozenset({"engineering", "chemical engineering", "environmental engineering", "electrical engineering",
+                   "mechanical engineering", "materials science", "software engineering", "robotics",
+                   "manufacturing", "additive manufacturing", "battery research"}),
+    ),
+    TopicFacet(
+        "chemistry", "Chemistry Research Schools", "化学研究暑校",
+        "Research training in chemistry, chemical engineering and green chemistry.",
+        "涵盖化学、化学工程及绿色化学的科研训练项目。",
+        frozenset({"chemistry", "chemical engineering", "green chemistry"}),
+    ),
+    TopicFacet(
+        "humanities", "Humanities Research Schools", "人文学科研究暑校",
+        "Study history, philosophy, archaeology, literature and digital humanities through research training.",
+        "涵盖历史学、哲学、考古学、文学与数字人文的短期科研训练项目。",
+        frozenset({"history", "philosophy", "archaeology", "literature", "digital humanities", "critical theory"}),
     ),
 )
 

@@ -712,23 +712,17 @@ The scanner generates:
 - `site/curated.json`
 - `site/.nojekyll`
 
-The website is static and can be served by GitHub Pages. It includes browser-side filters for:
+### Browsing and release checks
 
-- keyword search
-- status
-- topic
-- financial access: explicit funding, low/no fee, verified self-funded, or unresolved
-- deadline status
+The English homepage highlights up to six funded and four competitive calls, with at most two per organizer in each section. The counts and search span the entire approved directory. The exploratory and archive lists live at `explore.html` and `library.html`. Static pages hold 15 rows each, with 50 rows per source page. A reader can follow ordinary links through all pages without JavaScript. Every edition has its own detail link and a durable programme history. Publication and RSS eligibility are unchanged.
 
-The homepage paginates current funded/low-fee recommendations, verified self-funded records, and more official programmes at 15 records per page.
-Desktop layouts keep search and filters in a sticky left sidebar. On mobile,
-search remains visible while the other controls collapse behind a button. The
-records with unresolved deadlines, mode, duration, title, or link remain fail-closed in scanner JSON and review artifacts. Self-funded directory records have a known official fee and pass every public-safety condition; ordinary directory records also pass every public-safety condition but make no funding or affordability claim because the official fee/funding is unstated.
+The directory uses the same approved rows for HTML, the lightweight `api/directory.json` index and the separate bilingual `api/search.json` keyword map. On interaction the browser requests hashed indexes and the localized row files needed for the current page. Keyword text is requested only for a keyword search. Failed requests leave static results and page links visible. Country, city, venue, study stage, topic and application links are derived in display copies from public evidence. A missing country, stage or topic can be reviewed separately. Free text and individual criteria are encoded in the page URL. Returning from details uses tab-local scroll and focus state.
 
-Curated opportunities from `data/opportunities.yml` are rendered first. Automatic results are split into funded/accessible recommendations, plainly labelled verified self-funded schools, and capped organizer-balanced ordinary official listings. A separate library shows verified closed editions for discovery. Every edition keeps a permanent detail page and points to a durable programme history page. The programme catalogue is carried across deployments, so a later edition joins the existing programme instead of replacing its history. Unsafe or deadline-uncertain near-matches stay internal.
+`saved.html` stores edition IDs and search criteria in local storage, supports comparison of two to four calls and exports calendar events with optional alarms. Search subscriptions compare published matches on a later visit. The user can explicitly transfer a JSON backup or a private fragment link and preview a merge. A transfer contains the selected IDs and queries. There is no background delivery or account.
 
-The `x-default` homepage renders the English directory directly, links to English
-subpages and shares the upper-right language switch with the localized pages.
+The Pages build seeds old detail, programme and subject paths and the previous catalogue. `site_release` versions CSS and JavaScript by content and retains one previous generation of those assets only. The deployment writes `api/programme-index.json` using `latest_edition_id`, while `api/programmes.json` keeps its embedded object. `api/release.json` records the previous Pages commit, the catalogue hashes, scan and build dates, assets and index digests. The previous commit identifies the exact history input for replay. The workflow uses Asia/Shanghai for the daily boundary. `site_integrity` checks IDs and funding tiers against the public API, search keys, file digests, language fragments, page order and next/previous links. The home budget is 75,000 compressed HTML bytes and 2,000 elements per language. Run `python scripts/check_site_ui.py --site-dir site` with a locally installed Playwright Chromium browser for the optional desktop, mobile and offline interaction checks.
+
+The `x-default` homepage renders English highlights directly. The upper-right language link is available throughout the site.
 The switch is a normal link and preserves queries and fragments when JavaScript
 is available. Both `/en/` and
 `/zh/` contain the complete single-language directory, have language-specific
@@ -749,7 +743,10 @@ Rows with a known application deadline include an `Add to calendar` link in the 
 
 The generator also writes `site/sources.html` and `site/sources.json` from
 `config/sources.yaml`. Full-scan health from `latest_scan_manifest.json` is
-merged by source name, so the page exposes health, last successful scan and
+joined by the immutable registry `health_id`. Keep this ID on renames and URL
+changes. Old snapshots can use an unambiguous name or exact source URL.
+Ambiguous history starts fresh and a URL change prompts a retry. The scanner
+identity, programme keys and audit cache keys are independent. The page shows health, last successful scan and
 consecutive failures alongside source metadata. The homepage separately shows
 the last full source-scan date and the daily deadline-status refresh date; a
 source scan older than four days produces a warning instead of an implied daily

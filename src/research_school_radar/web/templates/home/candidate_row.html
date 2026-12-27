@@ -17,6 +17,7 @@
   </td>
   <td class="call-topics">{{ topics|safe }}</td>
   <td class="card-actions">
+    <button type="button" data-save-edition="{{ attrs['data-edition'] }}" hidden data-i18n="save.action">Save</button>
     <a class="button primary" href="{{ detail_href }}"><span data-i18n="action.details">View details</span>{{ icon("arrow") }}</a>
     {% if official_url %}<a class="button tonal" href="{{ official_url }}" target="_blank" rel="noopener"><span data-i18n="action.official">Official page</span>{{ icon("external") }}</a>{% endif %}
   </td>

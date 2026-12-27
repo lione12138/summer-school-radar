@@ -44,6 +44,9 @@ concurrency:
   group: summa-site-publisher
   cancel-in-progress: false
 
+env:
+  TZ: Asia/Shanghai
+
 jobs:
   validate:
     uses: ./.github/workflows/tests.yml
@@ -125,6 +128,9 @@ jobs:
           fi
           if compgen -G "_pages/programmes/*.html" > /dev/null; then
             cp -n _pages/programmes/*.html site/programmes/
+          fi
+          if compgen -G "_pages/topics/*.html" > /dev/null; then
+            cp -n _pages/topics/*.html site/topics/
           fi
           if [[ -f _pages/api/programmes.json ]]; then
             cp _pages/api/programmes.json site/api/programmes.json
@@ -287,6 +293,9 @@ jobs:
             site/semantic_chunks.json \
             site/ai_extractions.json \
             site/scan-manifest.json
+          python -m research_school_radar.site_release --site-dir site \
+            --previous _pages --previous-commit "$(git -C _pages rev-parse HEAD)" \
+            --source-manifest data/latest_scan_manifest.json
           python -m research_school_radar.site_integrity --site-dir site
           find _pages -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
           cp -a site/. _pages/

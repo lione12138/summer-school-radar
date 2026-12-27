@@ -8,6 +8,8 @@ from typing import Any, Mapping
 
 from .run_date import current_date
 from .atomic_io import write_text_atomic
+from .models import Source
+from .source_history import source_history
 
 
 DEFAULT_MIN_SOURCE_SUCCESS_RATIO = 0.70
@@ -131,23 +133,28 @@ def build_source_health(
     stale_names: set[str] | None = None,
     previous: object,
     generated: str | None = None,
+    sources: list[Source] | None = None,
 ) -> list[dict[str, Any]]:
     generated = generated or current_date(date.today).isoformat()
-    previous_full = _latest_full_scan(previous)
-    previous_items = previous_full.get("source_health", []) if previous_full else []
-    previous_by_name = {
-        str(item.get("name", "")): item
-        for item in previous_items
-        if isinstance(item, dict) and item.get("name")
-    }
+    registered = {s.name: s for s in sources or []}
+    previous_by_name = source_history(
+        sources if sources is not None else ({"name": n} for n in attempted_names), _latest_full_scan(previous)
+    )
     records: list[dict[str, Any]] = []
     for name in dict.fromkeys(str(value) for value in attempted_names if str(value).strip()):
         stale = stale_names is not None and name in stale_names
         succeeded = name in succeeded_names and not stale
         prior = previous_by_name.get(name, {})
+        source = registered.get(name)
+        identity = {}
+        if source and source.health_id:
+            identity = {"health_id": source.health_id, "source_url": source.url}
+            if prior.get("previous_names"):
+                identity["previous_names"] = prior["previous_names"]
         records.append(
             {
                 "name": name,
+                **identity,
                 **({"stale_if_error": True} if stale else {}),
                 "status": "healthy" if succeeded else "failed",
                 "last_attempt": generated,

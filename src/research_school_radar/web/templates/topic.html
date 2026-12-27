@@ -31,7 +31,7 @@
         {% for group in groups %}
         <a href="#calls-{{ group.key }}"><span>{{ group.label|safe }}</span><span>{{ group.cards|length }}</span></a>
         {% endfor %}
-        <a class="return-link" href="../index.html#opportunities"><span class="lang-en" lang="en">All open calls</span><span class="lang-zh" lang="zh">全部开放项目</span>{{ icon("arrow") }}</a>
+        <a class="return-link" href="../explore.html"><span class="lang-en" lang="en">All open calls</span><span class="lang-zh" lang="zh">全部开放项目</span>{{ icon("arrow") }}</a>
       </nav>
       <div>
         {% for group in groups %}

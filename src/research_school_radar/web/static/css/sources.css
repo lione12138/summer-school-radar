@@ -86,6 +86,49 @@ html[lang|="zh"] .source-intro h1 { letter-spacing: .03em; }
   margin: 0;
 }
 #source-count { margin: 12px 0; font-size: .875rem; color: var(--muted); }
+#source-title,.source-filters { scroll-margin-top: calc(var(--bar-height) + 12px); }
+.source-filters[aria-busy="true"] { cursor: progress; }
+.source-filters[aria-busy="true"] ~ .registry-table { opacity: .55; }
+@media (scripting: enabled) {
+  /* Reserve space while the small script loads. No blank form without JS. */
+  .source-filters[hidden] { display: grid !important; visibility: hidden; }
+}
+.source-results,.source-pagination,.source-bottom,#source-offline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+.source-results,#source-offline { margin-block: 12px; justify-content: space-between; }
+.source-bottom { margin-top: 16px; justify-content: end; }
+.source-pagination {
+  gap: 8px;
+  font-size: .9375rem;
+  font-variant-numeric: tabular-nums;
+}
+.source-pagination a,#source-retry {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding-inline: 14px;
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  font: inherit;
+  font-weight: 600;
+  color: var(--accent-ink);
+  text-decoration: none;
+}
+.source-pagination a[aria-disabled] { color: var(--muted); border-color: var(--line); }
+.source-pagination a[href]:is(:hover, :focus-visible),#source-retry:is(:hover, :focus-visible) {
+  background: var(--accent-soft);
+  border-color: var(--accent-ink);
+  cursor: pointer;
+}
+.source-position { min-width: 7ch; text-align: center; }
+#source-offline { color: var(--warn); }
+#source-offline p { margin: 0; }
 .source-search-field { position: relative; }
 .source-search-field .icon {
   position: absolute;
@@ -271,6 +314,8 @@ html[lang|="zh"] .source-intro h1 { letter-spacing: .03em; }
   .sources-page .source-name a,.source-details summary { scroll-margin-top: 8px; }
 }
 @media (max-width: 30rem) {
+  .source-pagination { width: 100%; justify-content: space-between; }
+  .source-pagination a { padding-inline: 10px; }
   .registry-table tr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .source-key { column-gap: 16px; font-size: .8125rem; }
   .source-key > div { gap: 4px; }

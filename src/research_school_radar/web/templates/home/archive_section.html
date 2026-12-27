@@ -6,18 +6,20 @@
   <div class="library-search">
     <label for="library-search" data-i18n="library.search">Search past editions</label>
     <input type="search" id="library-search" data-i18n-placeholder="filter.search.placeholder" placeholder="Title, organizer, location">
-    <label class="year-label" for="library-year" data-i18n="library.year" hidden>Edition year</label>
-    <select id="library-year" hidden>
+    <label class="year-label" for="library-year" data-i18n="library.year"{% if not years %} hidden{% endif %}>Edition year</label>
+    <select id="library-year"{% if not years %} hidden{% endif %}>
       <option value="" data-i18n="library.allYears">All years</option>
+      {% for year in years %}<option value="{{ year }}">{{ year }}</option>{% endfor %}
     </select>
     <button type="button" id="library-reset" class="filter-reset" data-i18n="filter.reset">Clear filters</button>
   </div>
+  {% if paged %}{% include "home/index_notice.html" %}{% endif %}
   <p class="library-count" id="library-count" aria-live="polite"><span data-i18n="library.count">Showing verified recurring programmes</span> · {{ count }}</p>
   <p class="filter-empty" id="library-empty" hidden data-i18n="library.empty">No editions match. Try a different year or clear the search.</p>
   <div class="library-grid">{{ rows|safe }}</div>
-  <nav class="pagination" id="library-pagination" aria-labelledby="library-count" hidden>
+  {% if not paged %}<nav class="pagination" id="library-pagination" aria-labelledby="library-count" hidden>
     <button class="pagination-step" type="button" id="library-previous" data-i18n="pagination.previous">Previous</button>
     <span id="library-page"></span>
     <button class="pagination-step" type="button" id="library-next" data-i18n="pagination.next">Next</button>
-  </nav>
+  </nav>{% endif %}
 </section>

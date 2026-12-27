@@ -1,22 +1,36 @@
-<tr class="source-row" data-source-state="{{ source_state }}" data-outcome="{{ outcome }}"{% if persistent %} data-persistent{% endif %}{% if repeated_empty %} data-repeated-empty{% endif %}>
-  <th scope="row" class="source-name" translate="no">{% if url %}<a href="{{ url }}" target="_blank" rel="noopener">{{ name }}</a>{% else %}{{ name }}{% endif %}</th>
-  <td><span class="mobile-label" data-i18n="sources.status">Status</span><span class="{{ status_class }}">{{ status|safe }}</span></td>
-  <td class="source-health"><span class="mobile-label" data-i18n="sources.health">Fetch health</span>{{ health|safe }}</td>
-  <td class="source-success"><span class="mobile-label" data-i18n="sources.last_success">Last success</span>{% if last_success %}{{ last_success }}{% else %}{% with en="Never", zh="从未" %}{% include "components/bilingual.html" %}{% endwith %}{% endif %}</td>
+{% macro pair(values) -%}
+  {% with en=values[0], zh=values[1] %}{% include "components/bilingual.html" %}{% endwith %}
+{%- endmacro %}
+{% macro label(key) -%}
+  {%- set ui = i18n["sources." ~ key] -%}
+  {{ pair((ui.en, ui.zh)) }}
+{%- endmacro %}
+{% macro field(key, localized=false) -%}
+  {%- if dynamic -%}<span data-source-field="{{ key }}"></span>
+  {%- elif localized -%}{{ pair(item[key]) }}
+  {%- else -%}{{ item[key] }}
+  {%- endif -%}
+{%- endmacro %}
+<tr{% if not dynamic %} class="source-row" data-source-state="{{ item.source_state }}" data-outcome="{{ item.outcome }}"{% if item.persistent %} data-persistent{% endif %}{% if item.repeated_empty %} data-repeated-empty{% endif %}{% endif %}>
+  <th scope="row" class="source-name" translate="no">{% if item.url %}<a href="{{ item.url }}" target="_blank" rel="noopener">{{ item.name }}</a>{% else %}{{ item.name }}{% endif %}</th>
+  <td><span class="mobile-label">{{ label("status") }}</span><span class="source-status{% if not dynamic %} status-{{ item.status[0] }}{% endif %}">{{ field("status", true) }}</span></td>
+  <td class="source-health"><span class="mobile-label">{{ label("health") }}</span>{{ field("health", true) }}</td>
+  <td class="source-success"><span class="mobile-label">{{ label("last_success") }}</span>{% if item.last_success or dynamic %}{{ field("last_success") }}{% else %}{{ pair(("Never", "从未")) }}{% endif %}</td>
   <td class="source-extracted">
-    <span class="mobile-label"><span class="lang-en" lang="en">Candidates</span><span class="lang-zh" lang="zh">候选数</span></span>
-    {% if extracted is not none %}{{ extracted }}{% else %}<span aria-hidden="true">—</span><span class="sr-only"><span class="lang-en" lang="en">Not measured</span><span class="lang-zh" lang="zh">尚未测量</span></span>{% endif %}
+    <span class="mobile-label">{{ pair(("Candidates", "候选数")) }}</span>
+    {% if item.extracted is not none or dynamic %}{{ field("extracted") }}{% endif %}
+    {% if item.extracted is none or dynamic %}<span class="source-unknown"><span aria-hidden="true">—</span><span class="sr-only">{{ pair(("Not measured", "尚未测量")) }}</span></span>{% endif %}
   </td>
-  <td><details class="source-details"><summary data-i18n="sources.details">Coverage details</summary><dl>
-    <dt data-i18n="sources.failures">Failures</dt><dd>{{ failures }}</dd>
-    <dt data-i18n="sources.extraction">Extraction coverage</dt><dd>{{ extraction_health|safe }}</dd>
-    {% if empty_streak %}<dt><span class="lang-en" lang="en">Consecutive scans without candidates</span><span class="lang-zh" lang="zh">连续未提取到候选的次数</span></dt><dd>{{ empty_streak }}</dd>{% endif %}
-    <dt data-i18n="sources.candidates">Scanner records</dt><dd>{{ scanner_records }}</dd>
-    <dt data-i18n="sources.public_open">Open listings (last scan)</dt><dd>{{ public_records }}</dd>
-    <dt data-i18n="sources.layer">Layer</dt><dd>{{ layer }}</dd>
-    <dt data-i18n="sources.region">Region</dt><dd>{{ region|safe }}</dd>
-    <dt data-i18n="sources.type">Type</dt><dd>{{ source_type|safe }}</dd>
-    <dt data-i18n="sources.keywords">Keywords</dt><dd>{{ keywords|safe }}</dd>
-    <dt data-i18n="sources.notes">Notes (original registry text)</dt><dd>{{ notes|safe }}</dd>
+  <td><details class="source-details"><summary>{{ label("details") }}</summary><dl>
+    <dt>{{ label("failures") }}</dt><dd>{{ field("failures") }}</dd>
+    <dt>{{ label("extraction") }}</dt><dd>{{ field("extraction_health", true) }}</dd>
+    {% if item.empty_streak or dynamic %}<dt>{{ pair(("Consecutive scans without candidates", "连续未提取到候选的次数")) }}</dt><dd>{{ field("empty_streak") }}</dd>{% endif %}
+    <dt>{{ label("candidates") }}</dt><dd>{{ field("scanner_records") }}</dd>
+    <dt>{{ label("public_open") }}</dt><dd>{{ field("public_records") }}</dd>
+    <dt>{{ label("layer") }}</dt><dd>{{ field("layer") }}</dd>
+    <dt>{{ label("region") }}</dt><dd>{{ field("region", true) }}</dd>
+    <dt>{{ label("type") }}</dt><dd>{{ field("source_type", true) }}</dd>
+    <dt>{{ label("keywords") }}</dt><dd>{{ field("keywords", true) }}</dd>
+    <dt>{{ label("notes") }}</dt><dd>{{ field("notes", true) }}</dd>
   </dl></details></td>
 </tr>

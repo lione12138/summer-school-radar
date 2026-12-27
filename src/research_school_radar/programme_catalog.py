@@ -329,6 +329,8 @@ def _edition_record(candidate: Candidate) -> dict[str, Any]:
         "title_zh": candidate.title_zh,
         "detail_path": candidate_detail_href(candidate),
         "official_url": safe_external_url(candidate.application_link) or safe_external_url(candidate.source_url),
+        "source_url": safe_external_url(candidate.source_url),
+        "application_url": safe_external_url(candidate.application_link),
         "location": public_location(candidate.location),
         "location_zh": candidate.location_zh,
         "start_date": _iso(candidate.start_date),

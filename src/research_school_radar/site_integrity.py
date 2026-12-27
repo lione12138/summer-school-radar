@@ -9,6 +9,7 @@ from xml.etree import ElementTree
 
 from bs4 import BeautifulSoup
 
+from .site_directory_checks import DirectoryChecks
 from .site_seo import SITE_URL
 
 
@@ -38,11 +39,13 @@ def validate_site(site_dir: Path, *, require_publish_clean: bool = True) -> list
 
     html_paths = [relative for relative in sitemap_paths if _target(site_dir, relative).suffix == ".html"]
     alternates_by_path: dict[str, dict[str, str]] = {}
+    directories = DirectoryChecks(site_dir)
     for relative in html_paths:
         target = _target(site_dir, relative)
         if not target.is_file():
             continue
         soup = BeautifulSoup(target.read_text(encoding="utf-8"), "html.parser")
+        directories.observe(relative, soup)
         expected = SITE_URL + _public_path(relative)
         canonical = soup.select_one('link[rel="canonical"]')
         if canonical is None or unquote(str(canonical.get("href", ""))) != unquote(expected):
@@ -66,7 +69,7 @@ def validate_site(site_dir: Path, *, require_publish_clean: bool = True) -> list
             if reciprocal is not None and _normalized_urls(reciprocal) != _normalized_urls(alternates):
                 errors.append(f"hreflang is not reciprocal: {relative or '/'} -> {target_relative or '/'}")
 
-    errors.extend(_validate_public_api(site_dir))
+    errors.extend(_validate_public_api(site_dir, directories))
     if require_publish_clean:
         for name in sorted(INTERNAL_ARTIFACTS):
             if (site_dir / name).exists():
@@ -119,7 +122,7 @@ def _broken_internal_references(site_dir: Path, page: str, soup: BeautifulSoup) 
     return errors
 
 
-def _validate_public_api(site_dir: Path) -> list[str]:
+def _validate_public_api(site_dir: Path, directories: DirectoryChecks) -> list[str]:
     errors: list[str] = []
     opportunities = _read_json(site_dir / "api" / "opportunities.json", errors)
     programmes = _read_json(site_dir / "api" / "programmes.json", errors)
@@ -139,11 +142,11 @@ def _validate_public_api(site_dir: Path) -> list[str]:
         if isinstance(item, dict) and item.get("programme_id") not in known_programmes:
             errors.append(f"opportunity references unknown programme: {item.get('programme_id')}")
     if opportunities and programmes:
-        errors.extend(_validate_open_calls(site_dir, opportunities, programmes))
+        errors.extend(_validate_open_calls(site_dir, opportunities, programmes, directories))
     return errors
 
 
-def _validate_open_calls(site_dir: Path, api: dict, catalogue: dict) -> list[str]:
+def _validate_open_calls(site_dir: Path, api: dict, catalogue: dict, directories: DirectoryChecks) -> list[str]:
     """Validate static release artifacts using their build date, even on a later CI run."""
     errors = []
     as_of = api.get("generated") or ""
@@ -164,6 +167,7 @@ def _validate_open_calls(site_dir: Path, api: dict, catalogue: dict) -> list[str
                 continue
             if edition.get("id") not in current or (edition.get("deadline") or as_of) < as_of:
                 errors.append(f"stale programme status: {edition.get('id')}")
+    errors.extend(directories.validate(current))
     homepage_ids = {}
     for lang in ("", "en", "zh"):
         path = site_dir / lang / "index.html"
@@ -178,6 +182,8 @@ def _validate_open_calls(site_dir: Path, api: dict, catalogue: dict) -> list[str
                 errors.append(f"duplicate, stale or mismatched {lang or 'root'} card: {identity}")
             seen.add(identity)
         homepage_ids[lang] = seen
+    if homepage_ids.get("zh") != homepage_ids.get("en"):
+        errors.append("Chinese and English homepage editions differ")
     if homepage_ids.get("") != homepage_ids.get("en"):
         errors.append("root and English homepage editions differ")
     for filename, tier in (("feed.xml", None), ("feed-funded.xml", "funded"), ("feed-competitive.xml", "competitive")):

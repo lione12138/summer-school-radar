@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from datetime import date
+from pathlib import Path
 from typing import Any
 from urllib.parse import quote
 
@@ -24,7 +25,7 @@ from .site_components import (
     public_location as _public_location,
     public_location_zh as _public_location_zh,
 )
-from .site_filters import canonical_topics, filter_values, render_filters, render_pagination
+from .site_filters import candidate_topics, filter_values, render_filters, render_pagination
 from .site_freshness import site_freshness
 from .site_home import (
     about_section as _about_section,
@@ -43,6 +44,7 @@ from .site_seo import (
 )
 from .urls import safe_external_url
 from .utils import topics_label
+from .venue_facets import COUNTRIES
 
 
 def _collection_note_zh(note: str) -> str:
@@ -155,6 +157,7 @@ def render_site(
     topic_links_html: str = "",
     scan_manifest: dict[str, Any] | None = None,
     retained_archive_rows: list[str] | None = None,
+    output_dir: Path | None = None,
 ) -> str:
     if curated:
         candidates = [*candidates, *reviewed_candidates(curated)]
@@ -168,8 +171,8 @@ def render_site(
     competitive = groups.get("competitive", [])
     low_fee = groups.get("low-fee", [])
     full = funded + low_fee
-    near = _limit_by_organizer(_interleave_by_organizer(groups.get("self-funded", [])), per_organizer=2)
-    regular = _limit_by_organizer(_interleave_by_organizer(groups.get("unresolved", [])), per_organizer=2, total=12)
+    near = _interleave_by_organizer(groups.get("self-funded", []))
+    regular = _interleave_by_organizer(groups.get("unresolved", []))
     archive = _interleave_by_organizer([item for item in candidates if is_archive_candidate(item)])
     # Count only opportunities that could actually be surfaced, so the
     # "tracking N" figure matches the page.
@@ -179,11 +182,16 @@ def render_site(
     source_scanned = (
         freshness.source_scan_date.isoformat() if freshness.source_scan_date else "Not available"
     )
-    funded_rows = "".join(_candidate_row(c, "funded", index=i) for i, c in enumerate(funded, 1))
-    competitive_rows = "".join(_candidate_row(c, "competitive") for c in competitive)
-    low_fee_rows = "".join(_qualified_row(i, c) for i, c in enumerate(low_fee, 1))
-    near_rows = "".join(_near_row(candidate) for candidate in near)
-    regular_rows = "".join(_found_row(candidate) for candidate in regular)
+    ordered = [*funded, *competitive, *low_fee, *near, *regular]
+    tier_names = ("funded", "competitive", "low-fee", "self-funded", "unresolved")
+    tier_counts = {name: len(groups.get(name, [])) for name in tier_names}
+    rendered = [
+        *(_candidate_row(c, "funded", index=i) for i, c in enumerate(funded, 1)),
+        *(_candidate_row(c, "competitive") for c in competitive),
+        *(_qualified_row(i, c) for i, c in enumerate(low_fee, 1)),
+        *(_near_row(c) for c in near),
+        *(_found_row(c) for c in regular),
+    ]
     programme_hrefs = programme_hrefs or {}
     archive_rows = [
         _archive_row(candidate, programme_hrefs.get(edition_identity(candidate), "")) for candidate in archive
@@ -200,19 +208,24 @@ def render_site(
             message_en=f"Coverage is incomplete: {count} sources have failed at least 5 consecutive scans. See Sources & Coverage for details.",
             message_zh=f"来源覆盖不完整：{count} 个来源已连续至少 5 次扫描失败。详情见“来源与覆盖”。",
         )
-    tiers = (
-        ("funded", funded_rows), ("competitive", competitive_rows), ("qualified", low_fee_rows),
-        ("high", near_rows), ("found", regular_rows),
-    )
-    sections = "".join(_opportunity_section(rows, tier) for tier, rows in tiers if rows)
+    # Standalone callers still receive the complete document. The deployed
+    # pages use this same ordered set for selections, indexes and all slices.
+    def section_html(cards):
+        parts = []
+        for category, source in zip(("funded", "competitive", "qualified", "high", "found"), tier_names, strict=True):
+            rows = "".join(html for tier, html in cards if tier == source)
+            if rows:
+                parts.append(_opportunity_section(rows, category))
+        return "".join(parts)
+
+    cards = [(tier, html) for tier, html in zip(
+        [name for name, size in tier_counts.items() for _ in range(size)], rendered, strict=True
+    )]
     upcoming = sorted(
         (c for c in candidates if is_upcoming_candidate(c)), key=lambda c: c.application_opens or date.max
     )
     opportunity_count = tracked_total
-    if not sections:
-        sections = _empty_opportunities_block(tracked_total, tracked_sources)
-    return render_template(
-        "home.html",
+    context = dict(
         page_title=_SITE_TITLE,
         seo_head=seo_head(
             _SITE_URL,
@@ -222,7 +235,7 @@ def render_site(
             image_alt="Summa funded summer schools, winter schools, and research training",
             alternates=language_urls(""),
         ),
-        jsonld=jsonld_block((funded + competitive + low_fee + near + regular)[:36], public_location=_public_location),
+        tier_counts=tier_counts,
         nav=_site_nav(),
         open_count=tracked_total,
         archive_count=len(archive_rows),
@@ -244,8 +257,7 @@ def render_site(
             f"共 {opportunity_count} 条 · 每页 15 条 · 截止状态刷新于 {updated}",
         ),
         filters=filters,
-        opportunity_sections=sections,
-        archive_section=_archive_section("".join(archive_rows), len(archive_rows)) if archive_rows else "",
+        empty_html=_empty_opportunities_block(tracked_total, tracked_sources),
         topic_links=topic_links_html,
         upcoming_section=render_template("home/upcoming.html", candidates=upcoming),
         pagination=render_pagination(),
@@ -256,6 +268,15 @@ def render_site(
         faq_section=_faq_section(),
         footer=_footer_section(updated),
         analytics=analytics,
+    )
+    if output_dir is not None:
+        from .site_directory import write_directory
+        return write_directory(output_dir, context, ordered, cards, archive_rows, section_html)
+    return render_template(
+        "home.html", **context, view="full",
+        jsonld=jsonld_block(ordered[:36], public_location=_public_location),
+        opportunity_sections=section_html(cards) or context["empty_html"],
+        archive_section=_archive_section("".join(archive_rows), len(archive_rows)) if archive_rows else "",
     )
 
 
@@ -291,22 +312,6 @@ def _interleave_by_organizer(candidates: list[Candidate]) -> list[Candidate]:
         for organizer in exhausted:
             del buckets[organizer]
     return interleaved
-
-
-def _limit_by_organizer(
-    candidates: list[Candidate], *, per_organizer: int, total: int | None = None
-) -> list[Candidate]:
-    counts: dict[str, int] = {}
-    selected: list[Candidate] = []
-    for candidate in candidates:
-        organizer = candidate.organizer.casefold()
-        if counts.get(organizer, 0) >= per_organizer:
-            continue
-        counts[organizer] = counts.get(organizer, 0) + 1
-        selected.append(candidate)
-        if total is not None and len(selected) >= total:
-            break
-    return selected
 
 
 def _opportunity_section(rows: str, tier: str) -> str:
@@ -424,8 +429,8 @@ def _candidate_row(candidate: Candidate, status: str, *, index: int | None = Non
         deadline=_candidate_deadline_cell(candidate),
         funding=_bilingual(_financial_summary_short(candidate), financial_summary_zh(candidate)),
         topics=_bilingual(
-            topics_label(candidate.topic_keywords) or "Research training",
-            topics_label_zh(candidate.topic_keywords) or "科研训练",
+            topics_label(candidate_topics(candidate)) or "Research training",
+            topics_label_zh(candidate_topics(candidate)) or "科研训练",
         ),
         official_url=official,
     )
@@ -452,7 +457,9 @@ def _row_attrs(candidate: Candidate, status: str | None = None) -> dict[str, str
     if status == "high-quality" and financial_terms(candidate).fee_status == "provisional":
         status_en, status_cn = "Self-funded · fee provisional", "自费 · 价格待确认"
     funding = public_tier(candidate) or candidate.financial_access_status
-    topics = "|".join(topic.lower() for topic in canonical_topics(candidate.topic_keywords))
+    topics = "|".join(topic.lower() for topic in candidate_topics(candidate))
+    facets = filter_values(candidate)
+    countries = facets["country"].split("|")
     searchable = " ".join(
         [
             candidate.title,
@@ -468,19 +475,20 @@ def _row_attrs(candidate: Candidate, status: str | None = None) -> dict[str, str
             candidate.summary,
             candidate.summary_zh,
             candidate.eligibility_zh,
-            candidate.recommendation_reason_zh,
+            *countries,
+            *(COUNTRIES.get(country, "") for country in countries),
         ]
     ).lower()
     attrs = {
         "data-programme-kind": "summer-research" if candidate.type == "summer_research_programme" else "research-school",
         "data-status": status,
         "data-edition": edition_identity(candidate),
-        **{f"data-{key}": value for key, value in filter_values(candidate).items()},
+        **{f"data-{key}": value for key, value in facets.items()},
         "data-status-label-en": status_en,
         "data-status-label-zh": status_cn,
-        "data-region": candidate.region_priority,
         "data-funding": funding,
         "data-deadline": candidate.deadline_status,
+        "data-date": candidate.deadline.isoformat() if candidate.deadline else "",
         "data-topics": topics,
         "data-new": "true" if candidate.is_new else "false",
         "data-confidence": str(candidate.extraction_confidence),

@@ -1,0 +1,173 @@
+"""Offline checks for the public shell and the browser-only planner data contract."""
+from __future__ import annotations
+
+from dataclasses import replace
+from datetime import date
+import json
+from pathlib import Path
+import shutil
+import subprocess
+
+from bs4 import BeautifulSoup
+import pytest
+
+from research_school_radar.extract import sample_candidate
+from research_school_radar.site_assets import STATIC_ROOT, read_static_asset
+from research_school_radar.site_detail import render_opportunity_detail
+from research_school_radar.site_saved import write_saved_pages
+from research_school_radar.site_seo import SITE_URL
+
+
+@pytest.fixture(scope="module")
+def planner(tmp_path_factory):
+    root = tmp_path_factory.mktemp("planner")
+    write_saved_pages(root, i18n_source=read_static_asset("js/i18n.js"))
+    return root
+
+
+@pytest.mark.parametrize(("lang", "label", "prefix"), [
+    ("en/", "Application planner", "../"), ("zh/", "申请计划", "../"), ("", "Application planner", ""),
+])
+def test_shell_keeps_static_language_links_without_private_data(planner, lang, label, prefix):
+    page = BeautifulSoup((planner / lang / "saved.html").read_text(encoding="utf-8"), "html.parser")
+    assert label in page.h1.get_text()
+    assert page.select_one("link[rel=canonical]")["href"] == SITE_URL + lang + "saved.html"
+    assert {link["hreflang"] for link in page.select("link[hreflang]")} == {"x-default", "en", "zh-Hans"}
+    assert page.select_one("#planner-data")["href"] == prefix + "api/opportunities.json"
+    assert page.select_one("meta[name=robots]")["content"].startswith("noindex")
+    assert page.select_one("meta[name=referrer]")["content"] == "no-referrer"
+    for script in page.select("script"):
+        assert script["src"].startswith(prefix + "assets/js/")
+        assert (STATIC_ROOT / "js" / Path(script["src"]).name).exists()
+    assert not page.select_one("form, [data-save-edition]")
+    labels = json.loads(page.select_one("#subscription-list")["data-filter-labels"])
+    assert labels["country"]["Italy"] == ["Italy", "意大利"]
+    assert labels["level"]["phd"] == ["Doctoral", "博士生"]
+    assert labels["funding"]["competitive"][1] == "竞争性资助"
+    assert {tab["href"] for tab in page.select(".planner nav a")} == {
+        "#saved", "#calendar", "#subscriptions", "#compare", "#transfer"
+    }
+    assert all(page.select_one(a["href"]) is not None for a in page.select(".planner nav a"))
+    if lang:
+        assert not page.select(".lang-en, .lang-zh")
+        assert not page.select("[data-label-en], [data-label-zh]")
+        assert ("提前 7 天" if lang == "zh/" else "7 days before") in page.select_one("#calendar-alarm").get_text()
+
+
+def test_saving_an_edition_preserves_existing_calendar_links():
+    sample = sample_candidate({})
+    candidate = replace(sample, identity_key='num:"4"', start_date=date(2099, 5, 22),
+                        end_date=date(2099, 5, 26), deadline=date(2099, 2, 20), deadline_status="open")
+    page = BeautifulSoup(render_opportunity_detail(candidate), "html.parser")
+    assert page.select_one("[data-save-edition]")["data-save-edition"] == candidate.identity_key
+    assert page.select_one(".cal-menu a[download]")
+    assert page.select_one(".edition-tools a")["href"] == "../saved.html"
+    closed = replace(candidate, deadline_status="closed", deadline=date(2000, 1, 1))
+    assert "data-save-edition" not in render_opportunity_detail(closed)
+
+
+def _run_script(source: str):
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("Optional JavaScript checks require Node.js")
+    setup = """
+      global.window = {addEventListener() {}};
+      global.document = {
+        documentElement: {lang: 'en'}, getElementById() {}, addEventListener() {}, querySelectorAll() { return []; }
+      };
+      global.location = {search: ''};
+      const assert = require('node:assert/strict');
+      for (const name of ['bookmarks', 'planner-searches', 'planner-calendar', 'planner-transfer'])
+        require('./' + name + '.js');
+      const {SummaSaved: saved, SummaSearches: filters, SummaCalendar: cal, SummaTransfer: backup} = window;
+    """
+    run = subprocess.run(
+        [node, "-"], input=setup + source, encoding="utf8", capture_output=True,
+        cwd=STATIC_ROOT / "js", timeout=10, check=True,
+    )
+    return run.stdout
+
+
+def test_subscription_query_is_scoped_and_matches_filtered_ids():
+    _run_script("""
+      const query = saved.criteria('?token=secret&q=物理&page=4&topic=ai&country=Italy&level=phd&sort=deadline');
+      assert.equal(query, 'q=%E7%89%A9%E7%90%86&topic=artificial+intelligence&country=Italy&level=phd');
+      const record = {id:'a', country:'Italy|France', topics:'statistics|artificial intelligence', level:'master|phd'};
+      assert.ok(filters.matches(record,query,{a:'物理学'}));
+      assert.ok(!filters.matches(record,query,{}));
+      assert.ok(!filters.matches(record,'country=unknown',{}));
+      assert.ok(filters.matches({id:'x',topics:'',level:'', country:''},'country=unknown&level=unknown&topic=unknown',{}));
+      assert.ok(!filters.matches(record,'country=Ita',{}));
+      const results = filters.follow([query], [record], {a:'物理学'}, [{edition_id:'a'},{edition_id:'b'}]);
+      assert.deepEqual(results[0][1], [{edition_id:'a'}]);
+    """)
+
+
+def test_local_transfer_merges_without_duplicates_or_untrusted_fields():
+    _run_script("""
+      const first = {version:1, editions:['a'], searches:['level=phd']};
+      const second = {version:1, editions:['b','a'], searches:[saved.criteria('q=地理'),'level=phd']};
+      const data = backup.decode(backup.encode({...second, track:'ignored'}));
+      assert.deepEqual(data,second);
+      assert.deepEqual(saved.merge(first, data), {version:1, editions:['a','b'], searches:['level=phd','q=%E5%9C%B0%E7%90%86']});
+      assert.equal(first.editions.length, 1);
+      for (const patch of [{version:7}, {searches:['redirect=evil']}, {editions:[1]}, {searches:['q=%00']},
+          {editions:Array(1001).fill('b')}, {searches:['']}, {searches:[{}]}])
+        assert.throws(() => saved.validate({...first,...patch}));
+      assert.throws(() => backup.decode('bad data!'));
+      assert.throws(() => backup.encode({text:'x'.repeat(8000)}));
+    """)
+
+
+def test_cancelled_subscription_removes_its_local_read_history():
+    _run_script("""
+      const storage = new Map();
+      global.localStorage = {
+        getItem: key => storage.get(key) ?? null,
+        setItem: (key, value) => storage.set(key, value),
+        removeItem: key => storage.delete(key)
+      };
+      global.CustomEvent = class {};
+      document.dispatchEvent = () => {};
+      const query = 'q=summer';
+      assert.ok(saved.toggle('searches',query));
+      localStorage.setItem(saved.seenKey(query), '["first"]');
+      assert.ok(saved.toggle('searches',query));
+      assert.equal(localStorage.getItem(saved.seenKey(query)), null);
+      assert.deepEqual(saved.state().searches, []);
+      assert.ok(!JSON.stringify([...storage]).includes("summer"));
+    """)
+
+
+def test_calendar_excludes_closed_and_stale_windows_and_keeps_sessions_separate():
+    _run_script("""
+      const open = {application_status:'open',application_deadline:'2029-08-31'};
+      const events = cal.deadlines([
+        {...open,application_status:'closed'}, {...open,application_deadline:'2029-02-29'},
+        {...open,application_deadline:'2029-01-01'}, {...open,sessions:[
+          {name:'C',application_deadline:'2029-04-05'}, {name:'A',application_deadline:'2029-01-20'},
+          {name:'B',application_deadline:'2029-03-02'}, {name:'D'}]}
+      ], '2029-02-01');
+      assert.deepEqual(events.map(e => [e.session,e.date]), [['B','2029-03-02'],['C','2029-04-05']]);
+      assert.equal(cal.deadlines([open], '2029-08-31').length, 1);
+    """)
+
+
+def test_calendar_export_escapes_folds_and_obeys_reminder_setting():
+    text = _run_script(r"""
+      const event = {date:'2028-02-29',id:'一\r\nBAD:input',index:0,
+        title:'Young scholars, science; research\r\nBEGIN:VEVENT' + '汉字'.repeat(42),url:'https://example.edu'};
+      assert.ok(!cal.calendarFile([event],0).includes('VALARM'));
+      assert.throws(() => cal.calendarFile([event],-5));
+      console.log(JSON.stringify(cal.calendarFile([event],3)));
+    """)
+    raw = json.loads(text)
+    assert all(len(line.encode("utf8")) <= 75 for line in raw.split("\r\n"))
+    unfolded = raw.replace("\r\n ", "")
+    assert unfolded.count("\r\nBEGIN:VEVENT\r\n") == 1
+    assert "TRIGGER:-P3D\r\n" in unfolded
+    assert "DTEND;VALUE=DATE:20280301\r\n" in unfolded
+    assert r"scholars\, science\; research\nBEGIN:VEVENT" in unfolded
+    assert "汉字" * 42 in unfolded
+    assert "\r\nBAD:" not in unfolded
+    assert raw.endswith("\r\nEND:VCALENDAR\r\n")

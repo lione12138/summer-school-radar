@@ -14,6 +14,7 @@ from .models import Candidate, Page, Source
 from .publication import is_archive_candidate, is_display_candidate
 from .review import build_review_queue
 from .source_day_streaks import observe_scan_day
+from .source_history import source_history
 
 
 PERSISTENT_FAILURE_THRESHOLD = 5
@@ -152,7 +153,7 @@ def attach_extraction_health(health: list[dict], quality: dict, previous: object
     """Zero output is an observation, not proof that the source has no events."""
     from .scan_health import _latest_full_scan
     prior = _latest_full_scan(previous) or {}
-    by_name = {item['name']: item for item in prior.get('source_health', []) if isinstance(item, dict) and 'name' in item}
+    by_name = source_history(health, prior)
     for item in health:
         item['fetch_health'] = item['status']
         item.update(quality['per_source'].get(item['name'], {}))

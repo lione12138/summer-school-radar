@@ -9,6 +9,7 @@
   <script src="../assets/js/i18n-boot.js"></script>
   <link rel="stylesheet" href="../assets/css/base.css">
   <link rel="stylesheet" href="../assets/css/detail.css">
+  <link rel="stylesheet" href="../assets/css/bookmarks.css">
 </head>
 <body class="detail-page" data-page-title-en="{{ title }} · Summa" data-page-title-zh="{{ title_zh }} · Summa">
   {% from "components/icons.html" import icon %}
@@ -22,9 +23,9 @@
     <div class="wrap">
       <div class="detail-links">
         {% if archived and not unconfirmed %}
-        <a class="detail-back" href="../index.html#programme-library" data-i18n="programme.back">&larr; Back to programme library</a>
+        <a class="detail-back" href="../library.html" data-i18n="programme.back">&larr; Back to programme library</a>
         {% else %}
-        <a class="detail-back" href="../index.html#opportunities" data-i18n="detail.back">&larr; Back to opportunities</a>
+        <a class="detail-back" href="../explore.html" data-i18n="detail.back">&larr; Back to opportunities</a>
         {% endif %}
         {% if programme_href %}<a class="detail-back" href="{{ programme_href }}" data-i18n="programme.view">View programme</a>{% endif %}
       </div>
@@ -71,6 +72,10 @@
         <span class="note">{{ text("Applications have closed. Dates and costs may change for future editions.", "本届申请已结束，下一届的日期和费用可能调整。") }}</span>
         {% else %}
         <div class="detail-actions">{{ action_links() }}</div>
+        <div class="edition-tools">
+          <button type="button" data-save-edition="{{ edition_id }}" hidden>{{ text("Save", "收藏") }}</button>
+          <a href="../saved.html">{{ text("Saved opportunities", "我的收藏") }}</a>
+        </div>
         <span class="note" data-i18n="detail.verify">Always verify eligibility, fees, funding, and dates on the official page.</span>
         {% endif %}
       </aside>
@@ -111,5 +116,6 @@
   {% if not archived and not unconfirmed and (official_url or calendar) %}<div class="mobile-actions">{{ action_links() }}</div>{% endif %}
   {{ footer|safe }}
   <script src="../assets/js/i18n.js"></script>
+  <script src="../assets/js/bookmarks.js"></script>
 </body>
 </html>
