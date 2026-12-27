@@ -888,6 +888,29 @@ def _topic_source_text(page: Page, *, title_hint: str = "") -> str:
         element.decompose()
     for element in root.select('.related-events, .related-posts, .sidebar, [role="navigation"], [role="complementary"]'):
         element.decompose()
+    if page.source.programme_key:
+        for element in root.select(
+            '.cookie-banner, .cookie-consent, #cookie-banner, #cookie-consent, '
+            '[id*="cookiebanner" i], [role="dialog"][aria-label*="cookie" i]'
+        ):
+            element.decompose()
+        # Only a confirmed archive may suppress a History heading. Stop at
+        # the next peer heading even when a page builder wraps each block.
+        for heading in root.select("h2, h3"):
+            if not heading.parent or clean_space(heading.get_text(" ")).casefold() != "history":
+                continue
+            boundary = heading.find_next(["h1", "h2", "h3"] if heading.name == "h3" else ["h1", "h2"])
+            nodes = []
+            for node in heading.next_elements:
+                if node is boundary or not any(parent is root for parent in node.parents):
+                    break
+                if node.name is None:
+                    nodes.append(node)
+            prefix = clean_space(" ".join(nodes))[:300]
+            if re.search(r"\b(?:lecturers|speakers|programmes?|participants) of previous "
+                         r"[^.?!]{0,70}\beditions\b", prefix, re.I):
+                for node in nodes:
+                    node.extract()
     content = clean_space(root.get_text(" "))
     return clean_space(f"{title_hint} {page.title} {content}")
 
@@ -1036,4 +1059,18 @@ def _summary(text: str, html: str = "") -> str:
         if paragraphs:
             summary = " ".join(paragraphs)
             return summary[:650].rsplit(" ", 1)[0] + "…" if len(summary) > 650 else summary
+        # Some course pages separate prose by line breaks, with no <p>.
+        # Require one labelled block and retain only complete source sentences.
+        headings = [node for node in main.select("h2, h3")
+                    if clean_space(node.get_text(" ")).casefold() in {"presentation", "overview", "course overview"}]
+        if len(headings) == 1 and main is not soup:
+            block = headings[0].find_next_sibling()
+            if (block and block.name == "div" and not block.has_attr("hidden") and block.get("aria-hidden") != "true"
+                    and not block.find_parent(["nav", "aside", "footer", "form"])
+                    and not block.select_one("nav, aside, form, h1, h2, h3, [hidden], [aria-hidden=true]")):
+                from .evidence_snippets import sentence_ends
+                prose = clean_space(block.get_text(" "))
+                ends = [end for end in sentence_ends(prose + " ") if 70 <= end <= 650]
+                if ends and prose in body and not has_navigation(prose):
+                    return prose[:ends[-1]]
     return "" if has_navigation(text[:280]) else clean_space(text[:280])

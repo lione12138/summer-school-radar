@@ -7,7 +7,7 @@ from urllib.parse import urljoin, urlsplit
 from bs4 import BeautifulSoup
 
 from .date_extraction import _NAMED_DATE, _all_deadlines, _date_ranges, _jsonld_events, _safe_parse_date
-from .edition_links import visible_programme_html
+from .edition_links import _usable, visible_programme_html
 from .financial_evidence import CAMPUS_AWARD
 from .localized_school import localized_school
 from .models import Page
@@ -300,6 +300,46 @@ def _fellowship_faq(page: Page, soup: BeautifulSoup, text: str, year: int) -> di
     return result
 
 
+def _announced_school(page: Page, soup: BeautifulSoup, period: tuple) -> dict:
+    """Use an announced school's own site when both the name and application instructions link there."""
+    articles = soup.select("article")
+    if len(articles) != 1 or page.url != page.source.url:
+        return {}
+    body = _text(articles[0])
+    start, _, span = period
+    deadlines = _all_deadlines(body, start)
+    if (len(deadlines) != 1 or deadlines[0][0] > start or _date_ranges(page.text) != [period]
+            or re.search(r"\b(?:closed|postponed|cancelled|withdrawn)\b", body, re.I)):
+        return {}
+    calls = re.findall(
+        rf"\bThe ((?:Institute|Center|Centre|Department|School) [^.!?;]{{3,150}}?\bat [^.!?;]{{3,135}}) "
+        rf"is pleased to announce the {start.year} (([A-Z][a-zA-Z0-9]{{2,28}}) "
+        rf"(?:Summer|Winter|Spring|Autumn) School) to be held [^.?!]{{2,100}}{re.escape(span)}", body,
+    )
+    if len(calls) != 1:
+        return {}
+    organizer, name, short = calls[0]
+    label = f"{short} website"
+    instruction = f"The application is open and can be found on the {label}"
+    anchors = [a for a in articles[0].select("a[href]") if _text(a) in {name, label}]
+    if ([_text(a) for a in anchors] != [name, label] or instruction not in _text(anchors[1].parent)
+            or f"{organizer} is pleased to announce the {start.year} {name}" not in _text(anchors[0].parent)
+            or any(value not in page.text for value in (instruction, organizer, name, deadlines[0][1]))):
+        return {}
+    url = anchors[0]["href"]
+    if (url != anchors[1]["href"] or not _usable(url)
+            or not re.fullmatch(r"https://[a-z0-9.-]+\.(?:org|edu|ac\.[a-z]{2})/" + re.escape(short) + "/?", url, re.I)):
+        return {}
+    result = dict(organizer=organizer, application_link=url)
+    audience = re.findall(
+        rf"\bThe {re.escape(name)} is designed for [^.?!]{{5,350}}\."
+        r" Individuals studying [^.?!]{5,180} are invited to apply\. Applicants should have [^.?!]{5,130}\.", body,
+    )
+    if len(audience) == 1 and audience[0] in page.text:
+        result["eligibility"] = audience[0]
+    return result
+
+
 def labelled_call(page: Page) -> dict:
     """Read only literal, visible claims. Never derive a year or location from a registry label."""
     if not page.html or page.stale_if_error or not page.source.programme_key or page.source.layer not in {"1", "1.5"}:
@@ -324,6 +364,8 @@ def labelled_call(page: Page) -> dict:
     if len(periods) > 1:
         return {}
     result = _attendance(text, soup, periods[0][2]) if periods else {}
+    if periods and "is pleased to announce" in text and "The application is open and can be found" in text:
+        result.update(_announced_school(page, soup, periods[0]))
     if periods and not is_summer_research(page.title):
         result.update(_summer_placement(page, soup, text, periods[0]))
     if periods and "FAQs" in page.title:

@@ -1496,3 +1496,18 @@ Require complete words and preserve conflicts about teaching mode. Evidence
 for a venue, a stipend or a travel subsidy has a separate scope in each case.
 The timing tests distinguish applying, paying and attending, including two
 calls for one teaching period and an application spanning New Year.
+
+The first pass moved 16 of those 184 sources into the open directory.
+Reviewing its published records uncovered incomplete sentences at the end
+of “U.S.” before college names and capitalized citizenship requirements.
+Check the next word before splitting, retain international authorization
+requirements and linked footnotes, and allow “U.S.” to end a real sentence.
+Keep a school website as the application route only when the announcement
+and its application instructions link to that same address. A FAQ with no
+such link remains a source of instructions.
+
+In the topic projection, cookie notices and clearly labelled historical
+editions are poor evidence about the current curriculum. Require a passage
+linking AI to policy or regulation before assigning AI governance. A scoped
+overview with line breaks can also supply complete sentences when there are
+no paragraph elements. These changes do not lower the evidence audit gate.

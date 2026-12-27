@@ -29,7 +29,8 @@ _AUDIENCE = re.compile(
     r"(?:open (?:only )?to|intended for|designed (?:primarily )?for|(?:primarily )?addressed to|aimed at|meant for|for)|"
     r"(?:^|(?<=school )|(?<=course )|(?<=program )|(?<=programme ))open (?:only )?to|"
     r"(?:school|program(?:me)?|course) for (?=(?:ph\.?d|doctoral|(?:post)?graduate|undergraduate)\b)|"
-    r"(?:applicants?|candidates?) must (?:be|have|hold|meet)|(?:are )?eligible to apply|"
+    r"(?:applicants?|candidates?) must (?:be|have|hold|meet)|participants must be (?=full[- ]time undergraduates)|"
+    r"(?:are )?eligible to apply|"
     r"(?:may|can) apply|(?:participants|students) should have)\b", re.I,
 )
 _UNRELATED = re.compile(
@@ -41,6 +42,9 @@ _UNRELATED = re.compile(
 _CONTINUATION = re.compile(
     r"^(?:only|except|however|priority|preference|(?:admission requirements:? )?applicants? "
     r"(?:must|should|need|are required)|professionals with equivalent qualifications\b|"
+    r"international (?:applicants|students) (?:must|need to|(?:are|will be) required to)|"
+    r"applicants from underrepresented groups are (?:particularly )?(?:welcome|encouraged)|"
+    r"\*students who .{1,100}?\bare eligible (?:to|if)|"
     r"the call is open for (?:all )?applications from\b|"
     r"they (?:are expected to|must|should)|(?:students|participants|candidates) (?:must|should)|"
     r"(?:possess|demonstrate) (?:a |an )?(?:strong|good|working|excellent|advanced)|"
@@ -65,10 +69,12 @@ def _membership_quota(text: str) -> str:
 
 
 _ADMISSION_BLOCKS = (
+    r"\bEligibility:? (U\.S\. citizenship or permanent residency is required\. "
+    r"(?:Students must [^.!?]{8,145}\. ){1,4})(?=Important Dates\b|How to Apply\b)",
     r"\bImportant Notice: (A high proficiency in English is required to attend this course\. "
     r".{10,340}?you are required to use a Google Gmail account\.) (?=Application deadline)",
-    r"\b(The summer university is aimed at doctoral students [^.]{10,95}\. Second-year Master's students "
-    r"may also apply if [^.]{5,95}\. All discussions are held in [^.]+\.)",
+    r"\b(The (?:summer|winter) (?:school|university) is aimed at doctoral students [^.]{10,95}\. "
+    r"Second-year Master['’]s students may also apply if [^.]{5,95}\.(?: All discussions are held in [^.]+\.)?)",
     r"\bWho can apply\? (The [\w-]+ program(?:me)? is open to undergraduate students who: "
     r".{50,700}? International students: .{30,340}?\.) (?=Key Dates\b)",
     r"\bCriteria for Admission (The [^.!?]{2,110} application is open to U\.S\. citizens and permanent "
@@ -85,7 +91,7 @@ _ADMISSION_BLOCKS = (
 
 def admission_section(text: str) -> str:
     """A complete labelled answer outranks a partial match to its opening sentence."""
-    answers = [m[1] for pattern in _ADMISSION_BLOCKS for m in re.finditer(pattern, text, re.I)]
+    answers = [m[1].strip() for pattern in _ADMISSION_BLOCKS for m in re.finditer(pattern, text, re.I)]
     if len(answers) == 1 and not _UNRELATED.search(answers[0]):
         return answers[0]
     return ""
@@ -118,7 +124,7 @@ def programme_audience(text: str) -> str:
     # for international applicants. Do not stop at the first GPA requirement.
     sections = re.findall(
         r"\b(?:Confirm )?Eligibility:? (Applicants must .{50,1100}?[.!?]) "
-        r"(?=Participation Policy|Application Procedure|How to Apply\b)", text,
+        r"(?=Participation Policy|Application Procedure|How to Apply\b|Funding\b)", text,
     )
     if len(sections) == 1 and _LEVEL.search(sections[0]) and not _UNRELATED.search(sections[0]):
         return sections[0]
@@ -144,6 +150,8 @@ def programme_audience(text: str) -> str:
         first = label or invite
         answer = sentence[first.end():].strip() if first else sentence
         if not first and cue and cue[0].lower().startswith(("applications ", "the ", "open ")):
+            answer = sentence[cue.start():]
+        if not first and cue and cue[0].lower() == "applicants must be" and sentence[cue.end():].startswith(": "):
             answer = sentence[cue.start():]
         if not first and cue and cue[0].lower().endswith(" for "):
             answer = sentence[cue.end():]

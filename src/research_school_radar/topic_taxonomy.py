@@ -78,13 +78,21 @@ def classify_topics(title: str, content: str, vocabulary: list[str]) -> TopicCla
             if related in vocabulary:
                 evidence.setdefault(related, excerpt)
     secondary = []
-    governance = bool(re.search(r'federalism|governance|law|political science', title, re.I))
+    governance = bool(re.search(r'\b(?:federalism|governance|law|political science)\b', title, re.I))
     if governance:
         ai_topics = [topic for topic in evidence if topic.casefold() in {'ai', 'artificial intelligence'}]
-        for topic in ai_topics:
-            evidence.setdefault('AI governance', evidence.pop(topic))
         if ai_topics:
-            secondary.append('AI governance')
+            # A law school may mention AI in passing. Require a joint
+            # teaching signal and cite that passage, even if it occurs later.
+            ai = r'\b(?:AI|artificial intelligence)\b'
+            policy = r'\b(?:governance|regulat(?:ion|ing)|legislation|policy|regulatory frameworks?)\b'
+            joint = re.search(rf'{ai}[^.!?;]{{0,84}}?{policy}|{policy}[^.!?;]{{0,84}}?{ai}', content, re.I)
+            for topic in ai_topics:
+                if joint or not topic_match(topic, title):
+                    evidence.pop(topic)
+            if joint:
+                evidence['AI governance'] = content[max(0, joint.start()-35):joint.end()+35].strip()
+                secondary.append('AI governance')
     title_topics = [topic for topic in evidence if topic_match(topic, title) and topic not in secondary]
     # A title is the strongest primary-topic signal. If it names no vocabulary
     # topic, the scoped programme description remains the primary evidence.

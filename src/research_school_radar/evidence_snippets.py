@@ -15,7 +15,8 @@ _BOILERPLATE_RE = re.compile(
 )
 _SENTENCE_END = re.compile(r"[.!?](?=\s)|[。！？]")
 _ABBREVIATION = re.compile(
-    r"\bU\.S\.(?=\s+(?:citizens?|nationals?|passport|permanent|resident|universit\w+)\b)|"
+    r"\bU\.S\.(?=\s+(?i:citizens?|citizenship|nationals?|passport|permanent|residents?|"
+    r"colleges?|universit(?:y|ies)|institutions?)\b)|"
     r"(?i:\b(?:ph\.d|[mb]\.\s?sc|[mb](?=\.\s+Sc)|i\.?e|e\.g|dr|prof))\.(?=\s+\w)|"
     r"(?:^|[;:]\s+)(?:I{1,3}|IV|VI{0,3}|IX|X)\.(?=\s+\w)"
 )
