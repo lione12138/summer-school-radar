@@ -52,6 +52,33 @@ def test_discovery_does_not_promote_a_publisher_to_organizer_or_use_search_snipp
     assert not result.source.name and not result.source.region
 
 
+def test_dense_side_navigation_does_not_turn_an_archaeology_school_into_degree_recruitment():
+    from research_school_radar.extract import extract_candidate
+    from research_school_radar.filter import apply_hard_filters
+    from research_school_radar.publication import is_display_candidate
+    from research_school_radar.run_date import evaluation_date
+
+    items = "".join(f'<li><a href="/department/{i}">Department {i}</a></li>' for i in range(8))
+    links = f'<ul><li><a href="/degree">Doctoral Program</a><ul>{items}</ul></li></ul>'
+    body = """<h1>Coastal Archaeology Field School 2027</h1>
+        <p>Students practice excavation and surveying in person. Applications due: January 25, 2027.</p>
+        <p>Standard tuition is required in addition to field school fees.</p>"""
+
+    def prepare(menu, content=body):
+        return prepare_discovery_page(_page(
+            f'<main><div class="page-content__side-nav--container">{menu}</div>{content}</main>'))
+
+    cleaned = prepare(links)
+    assert "Doctoral Program" not in cleaned.text and "Standard tuition" in cleaned.text
+    with evaluation_date(date(2026, 12, 23)):
+        row = extract_candidate(cleaned, {})
+        assert row and row.deadline == date(2027, 1, 25)
+        assert not is_display_candidate(apply_hard_filters(row, {}))
+    assert "Doctoral Program" in prepare(links, body + "<p>Doctoral Program admissions</p>").text
+    assert "Doctoral Program" in prepare(links.replace("Department 1</a>", "Department 1</a> required")).text
+    assert "Doctoral Program" in prepare_discovery_page(_page(f"<main>{links}{body}</main>")).text
+
+
 def test_venue_ends_before_the_next_link_and_application_audience_beats_generic_heading():
     page = prepare_discovery_page(_page("""
         <h1>History of Education Doctoral Summer School</h1>

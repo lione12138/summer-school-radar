@@ -138,6 +138,14 @@ def prepare_discovery_page(page: Page) -> Page:
         links = menu.select("li[class*=menu] a[href]")
         if len(links) >= 8 and sum(len(a.get_text(strip=True)) for a in links) >= .75 * len(menu.get_text(strip=True)):
             menu.decompose()
+            continue
+        # Some departments label the side navigation on the wrapper only.
+        # Do not discard a single word of adjacent tuition or admissions prose.
+        if any(re.search(r"(?:^|[-_])(?:side|sub)[-_]?nav(?:igation)?(?:[-_]|$)", name, re.I)
+               for name in menu.parent.get("class", [])):
+            links = menu.select("li > a[href]")
+            if len(links) >= 8 and "".join(a.get_text(strip=True) for a in links) == menu.get_text(strip=True):
+                menu.decompose()
     links = catalogue_links(page, root, heading_text or title)
     if links is not None:
         # Mixed cards cannot provide facts to extraction, audit or translation.

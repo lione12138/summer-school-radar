@@ -1591,3 +1591,17 @@ Preserve discovery paths where an empty parent points to an application.
 The next production preflight returned HTTP 402 from Brave. Keep the strict
 gate, explain the failure in the log and separate exploratory results from
 production releases.
+
+### 2026-12-28 · Inspect the missed field school
+
+The separate Serper audit selected two replacement pages. One yielded
+no extracted record and the other returned HTTP 406. The two reached
+programme pages represented three existing editions. None were new.
+
+The Curaçao field school at Simon Fraser University was fetched but
+excluded because the department's nested side navigation included a
+doctoral admissions link. Restrict cleanup to marked side navigation
+where every word belongs to a link. Keep the tuition paragraph and any
+recruitment language in the body. In an isolated replay the application
+deadline was extracted, but the field component and preparatory classes
+still lack a verified duration as a single programme. Keep it unpublished.
