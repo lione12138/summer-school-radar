@@ -15,6 +15,7 @@ from .ai_output_validation import validate_ai_outputs
 from .atomic_io import write_text_atomic
 from .audit_report import build_audit_report, write_audit_report
 from .cli import run_scan
+from .discovery_history import private_rotation
 from .run_date import evaluation_date
 from .search import _api_key
 from .site_integrity import require_valid_site
@@ -63,9 +64,11 @@ def _collect(root: Path, work: Path, site: Path, day: date) -> dict:
     try:
         os.environ["BRAVE_SEARCH_API_KEY"] = ""
         discovery = bool(_api_key("SERPER_API_KEY") or _api_key("SERPER_SEARCH_API_KEY"))
+        rotation = private_rotation(work, root / "data/latest_scan_manifest.json", today=day) if discovery else None
         with evaluation_date(day):
             run_scan(config_dir=root / "config", data_dir=work / "data", reports_dir=work / "reports",
                      site_dir=site, ai_config=ai_path, update_readme_latest=False,
+                     private_search=rotation,
                      include_discovery=discovery, enable_semantic=True, enable_llm_extraction=True)
     finally:
         if prior is None:

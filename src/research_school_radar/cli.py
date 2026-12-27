@@ -31,11 +31,12 @@ from .discovery_filter import (
     aggregator_discovery_leads, discovery_url_key, filter_discovery_results,
     resolution_plan,
 )
-from .discovery_history import backfill_urls, load_misses
+from .discovery_history import SearchRotation, backfill_urls, load_misses
 from .discovery_input import discovery_inputs, fetch_discovery_page
 from .linked_programme import Completion, complete_editions
 from .empty_source_recovery import (
-    DISCOVERY_BUDGET, discovery_queue, discovery_round, grouped_query_plan, recovery_queries, same_host_results,
+    DISCOVERY_BUDGET, RECHECK_LIMIT, discovery_queue, discovery_round, grouped_query_plan, recovery_queries,
+    same_host_results,
 )
 from .discovery_outcomes import discovery_outcomes, search_metrics
 from .extract import extract_candidate, sample_candidate
@@ -152,6 +153,7 @@ def run_scan(
     ai_config: Path | None = None,
     refresh_ai_cache: bool = False,
     refresh_http_cache: bool = False,
+    private_search: SearchRotation | None = None,
 ) -> Path:
     if enable_llm_extraction and not enable_semantic:
         print("LLM extraction requires semantic chunks; enabling semantic ranking.")
@@ -283,9 +285,11 @@ def run_scan(
         if include_discovery:
             query_config = load_yaml(config_dir / "queries.yaml")
             search_date = current_date(date.today)
-            discovery_stats["query_round"] = discovery_round(previous_manifest)
+            discovery_stats["query_round"] = (private_search.round_number if private_search
+                                              else discovery_round(previous_manifest))
             live = [s for s in sources if s.name in succeeded_names and s.name not in stale_names]
-            recovery_plan = recovery_queries(live, previous_manifest, today=search_date)
+            recovery_plan = recovery_queries(live, previous_manifest, today=search_date,
+                                             round_number=discovery_stats["query_round"])
             query_families = grouped_query_plan(
                 query_config.get("queries", {}), today=search_date,
                 round_number=discovery_stats["query_round"], limit=DISCOVERY_BUDGET - len(recovery_plan),
@@ -340,8 +344,9 @@ def run_scan(
             # Preserve the provider capture even when later fetch or AI stages fail.
             discovery_path = reports_dir / f"{search_date.isoformat()}.discovery.json"
             # Read the previous capture before replacing a same-day report.
-            history = load_misses(reports_dir, previous_manifest, today=search_date,
-                                  round_number=discovery_stats["query_round"])
+            history = private_search.misses if private_search else load_misses(
+                reports_dir, previous_manifest, today=search_date, round_number=discovery_stats["query_round"],
+            )
             discovery_report["recent_misses"] = history
             write_text_atomic(discovery_path, json.dumps(discovery_report, ensure_ascii=False, indent=2))
             known_urls = {discovery_url_key(url) for page in semantic_pages for url in (page.url, page.source.url)}
@@ -361,6 +366,7 @@ def run_scan(
             discovery_stats.update(
                 search_recheck_overlap=len(matched_rechecks),
                 search_outside_reserve=len(selected_urls - matched_rechecks),
+                flex_rechecks=max(0, len(matched_rechecks) + len(rechecks) - RECHECK_LIMIT),
                 recent_misses_selected=len(backfill & selected_urls),
                 recent_misses_deferred=len(backfill - selected_urls),
             )

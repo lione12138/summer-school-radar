@@ -294,6 +294,12 @@ def _call_benefits(text: str) -> dict:
 
 def _teaching_section(text: str, title: str) -> str:
     """Use the teaching overview before menus, faculty biographies and eligibility lists."""
+    aims = re.findall(
+        r"\bAim (By the end of the ((?:summer|winter|spring|autumn|training) school), "
+        r"(?:participants|students) will [^.!?]{50,500}\.) Workload\b", text, re.I,
+    )
+    if len(aims) == 1 and aims[0][1].casefold() in title.casefold() and len(re.findall(r"\bAim\b", text)) == 1:
+        return aims[0][0]
     sections = re.findall(
         r"\b(?:Course|About the (?:Summer|Winter|Spring) School|Our aims|What awaits you) "
         r"(.{90,1800}?) (?=Learning Objectives|What to Expect|Program\b|Who we are looking for\b)", text,
@@ -323,6 +329,44 @@ def _teaching_section(text: str, title: str) -> str:
     return sections[0] if len(sections) == 1 else ""
 
 
+def _opening_stream(text: str, title: str) -> str:
+    """A streamed opening talk alone does not offer remote course attendance."""
+    day = r"(?:[a-z]+, )?[a-z]+ \d{1,2}(?:, 20\d\d)?"
+    statements = list(re.finditer(
+        rf"\bThe ((?:summer|winter|spring|autumn|training) school) will open (?:on {day},? )?"
+        r"with a keynote (?:lecture|talk) \(also streamed online\)\. "
+        rf"(?:From {day}, )?all classes will take place in person\.", text, re.I,
+    ))
+    if len(statements) != 1 or statements[0][1].casefold() not in title.casefold():
+        return ""
+    # The timetable may list the same stream again. Ignore only an opening
+    # label or an explicitly timed keynote, never another class or session.
+    quote = statements[0][0]
+    other = text.replace(quote, "")
+    other = re.sub(r"\bOpening \(can be attended online\)", "", other, flags=re.I)
+    other = re.sub(
+        r"\bKeynote (?:lecture|talk): (?:(?!\b(?:online|virtual|hybrid|remote|classes?|school|course|sessions?)\b)"
+        r"[^;]){1,180}\d{1,2}:\d{2} [A-Z]{2,5}, hybrid mode\b", "", other, flags=re.I,
+    )
+    return "" if re.search(r"\b(?:online|virtual|remote|hybrid|zoom)\b", other, re.I) else quote
+
+
+def _extended_audience(text: str, audience: str) -> str:
+    """Keep consecutive qualifications up to an explicit section boundary."""
+    if len(re.findall(r"\bWho can apply\b", text, re.I)) != 1:
+        return audience
+    answer = re.search(
+        r"\bWho can apply\?? (The program(?:me)? targets [^.!?]{10,160}\."
+        r"(?: [^.!?]{1,165}\b(?:welcome|eligible)\b[^.!?]{0,80}\.){1,3})"
+        r" (?=The (?:Summer|Winter|Spring|Autumn|Training) School will be activated|Admission Requirements)",
+        text, re.I,
+    )
+    if (answer and answer[1].startswith(audience)
+            and not re.search(r"\b(?:scholarships?|funding|grants?|waivers?|bursar\w*)\b", answer[1], re.I)):
+        return answer[1]
+    return audience
+
+
 def discovery_overrides(page: Page) -> dict[str, object]:
     """Derive structured fields separately so evidence remains verbatim."""
     if page.source.layer != "discovery":
@@ -335,7 +379,7 @@ def discovery_overrides(page: Page) -> dict[str, object]:
         result["location"] = venue.group(1)
     audience = programme_audience(page.text)
     if audience:
-        result["eligibility"] = audience
+        result["eligibility"] = _extended_audience(page.text, audience)
     result.update(_dated_announcement(page))
     if "funding_evidence" not in result and (
             result.get("mode") == "in-person" or re.search(r"\bdoctoral summer school\b", page.title, re.I)):
@@ -357,6 +401,8 @@ def discovery_overrides(page: Page) -> dict[str, object]:
     onsite = re.search(r"\b(?:All )?classes will be exclusively in person\.", page.text, re.I)
     if onsite and not re.search(r"\b(?:online (?:attendance|participation)|attend online|fully online)\b", page.text, re.I):
         result.update(mode="in-person", mode_evidence=onsite[0])
+    elif "mode" not in result and (opening := _opening_stream(page.text, page.title)):
+        result.update(mode="in-person", mode_evidence=opening)
     venue_label = re.search(r"\bVenue ([A-ZÀ-Þ][^.;]{5,140}?) Capacity \d+ participants\b", page.text)
     if venue_label and re.search(r"\b(?:campus|building|street)\b", venue_label[1], re.I):
         result["location"] = venue_label[1]

@@ -239,6 +239,20 @@ def required_participant_fee(text: str) -> dict:
     if deposit:
         return {"fee": "", "fee_evidence": deposit[0],
                 "source_conflicts": ["Only the application fee is quoted. Confirm tuition separately."]}
+    # A short fee heading can run straight into the academic credit count.
+    # Prefer the complete registration statement when both amounts agree.
+    headline = re.search(rf"\bFee:\s*({_PRICE}), including tuition[^.;]{{0,120}}\bCredits?:", text, re.I)
+    if headline:
+        terms = list(re.finditer(
+            rf"\b(?:The )?registration fees? (?:are|is) ({_PRICE}), covering tuition\b[^.;]{{0,180}}\.", text, re.I,
+        ))
+        if terms:
+            prices = re.findall(_COUNTRY_PRICE, _without_other_payments(text), re.I)
+            if (len(terms) != 1 or prices != [headline[1], headline[1]] or terms[0][1] != headline[1]
+                    or _free_participation_fee(text)):
+                return {"fee": "", "fee_evidence": terms[0][0],
+                        "source_conflicts": ["Inconsistent registration charges in the programme description."]}
+            return {"fee": headline[1], "fee_evidence": terms[0][0]}
     # A concession must not become the general fee. Preserve its audience
     # and use the regular rate for the financial access check.
     if ((label := re.search(_STUDENT_LABEL, text, re.I))

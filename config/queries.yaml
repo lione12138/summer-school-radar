@@ -5,6 +5,13 @@ regional_families: [east_asia, south_asia_pacific, europe, americas, africa_midd
 # Temporary links from the Dec 26 paired audit. These are retrieval dates,
 # never application deadlines. All facts must be collected again.
 recheck_windows:
+  # Temporary follow-up on the two evidence fixes. Re-fetch the announcements
+  # from scratch and keep these out of organic search counts.
+  - start: "2026-12-28"
+    end: "2027-01-08"
+    urls:
+      - https://theneurotech.eu/tnu-winter-school-2027-exploring-behavioural-neuroscience
+      - https://ecologicaleconomicstuscany.ec.unipi.it/summer-schools/summer-school-2027-ecological-economics/
   - start: "2026-12-26"
     end: "2026-12-30"
     urls:
@@ -32,7 +39,8 @@ queries:
     - 'site:ac.jp "summer research program" {cohort} laboratory application'
     - 'site:edu.sg "summer school" {cohort} PhD research application deadline'
   south_asia_pacific:
-    - 'site:ac.in "summer research fellowship" {cohort} stipend application'
+    - - 'site:ac.in "summer research fellowship" {cohort} stipend application'
+      - 'site:ac.in "summer school {cohort}" students "application"'
     - 'site:ac.nz "summer school" {cohort} researchers registration fees'
     - 'site:ac.id "summer school" {cohort} field research scholarship'
     - 'site:edu.my "training course" {cohort} researchers application fee'
@@ -103,7 +111,8 @@ queries:
     - '"summer school" {cohort} digital humanities "call for applications"'
     - '"summer institute" {cohort} political science "application deadline"'
   research_cohorts:
-    - '"summer student programme" {cohort} "application deadline" research'
+    - - '"summer student programme" {cohort} "application deadline" research'
+      - '"summer undergraduate research fellowship" {cohort} "stipend" "weeks" "deadline" projects -jobs'
     - '"summer research fellowship" {cohort} "application deadline" projects'
     - '"summer research programme" {cohort} "how to apply" laboratory'
     - '"summer undergraduate research program" {cohort} projects stipend'

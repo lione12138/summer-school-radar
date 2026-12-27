@@ -200,6 +200,15 @@ def secondary_listing(hit: SearchResult) -> bool:
     section = _SECONDARY_SECTIONS.get((parts.hostname or "").removeprefix("www."))
     path = unquote(parts.path).casefold()
     title = unescape(re.sub(r"<[^>]+>", "", hit.title)).strip()
+    # A newsletter issue and a jobs-board opportunity view can lead to
+    # a real call. Leave them in backfill, unlike a dedicated application.
+    if re.search(r"/newsletters?/\d+/[^/]+\.html?$", path):
+        return True
+    if (path.rstrip("/") == "/jobs" and "view=opportunities" in parts.query.split("&")
+            and re.search(r"\bjobs\s*$", title, re.I)):
+        return True
+    if re.search(r"\b(?:field school opportunities list|other field school opportunities)\b", title, re.I):
+        return True
     if not section or not re.fullmatch(section[0], path.rstrip("/")):
         return False
     if not _PROGRAMME_RE.search(title) or not _PROGRAMME_RE.search(path.replace("-", " ")):
@@ -209,6 +218,29 @@ def secondary_listing(hit: SearchResult) -> bool:
     brand = section[1]
     headline = re.sub(rf"\s+[|–—-]\s+{brand}(?:\.(?:org|net|com))?$", "", title, flags=re.I)
     return not re.search(rf"\b{brand}\b", f"{headline} {path}", re.I)
+
+
+def alternate_reports(hits: list[SearchResult], today: date) -> set[str]:
+    """Prefer a matching institutional call over a second report of the same named edition."""
+    cohort = today.year + (today.month >= 10)
+    pattern = re.compile(rf"^([A-Z]{{3,10}}) ((?:Summer|Winter|Spring|Autumn|Training) School) {cohort}\b")
+    groups: dict[str, list[SearchResult]] = {}
+    for hit in hits:
+        if match := pattern.match(hit.title.strip()):
+            groups.setdefault(match[0], []).append(hit)
+    secondary = set()
+    for name, group in groups.items():
+        if len(group) < 2:
+            continue
+        acronym = name.split()[0].lower()
+        hosts = {h.url: (urlsplit(h.url).hostname or "").split(".") for h in group}
+        direct = [h for h in group if acronym in hosts[h.url] and _CALL_TITLE.search(h.title)
+                  and not page_priority(h, today)[0]]
+        if len(direct) == 1:
+            secondary.update(h.url for h in group if acronym not in hosts[h.url]
+                             and not _ACADEMIC_HOST_RE.search(urlsplit(h.url).hostname or "")
+                             and urlsplit(h.url).path.strip("/") == name.lower().replace(" ", "-"))
+    return secondary
 
 
 def page_priority(hit: SearchResult, today: date) -> tuple[bool, bool, bool, bool]:

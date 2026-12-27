@@ -1637,3 +1637,25 @@ an isolated evidence audit with one low-fee edition. The replay did not change
 the earlier private scan, the live directory, the registry or the snapshot.
 An incomplete rate table, a hidden referral, a conflicting cutoff and a
 missing application citation are covered by offline regression tests.
+
+### 2026-12-28 · Rotate private searches and reuse weak fetch slots
+
+Two private runs of round 13 repeated 23 of 24 queries and 27 of 34
+nonreserved URLs. None of those repeated URLs passed publication in either
+run. Reseeding the private workspace from the published data also reset
+search rotation. Advance the search plan alone from a matched, healthy
+private audit. Keep the production scan baseline for every other decision.
+
+The six active verified URLs filled the normal reserve. Allow up to two
+further revisits from spare or weak slots without expanding the 40-page
+budget. Alternate the India fellowship and summer student queries with a
+dated school query and an undergraduate research fellowship query. Defer
+likely relays only when a replacement is available.
+
+Offline replay of seven captures from rounds 8–13 (including two private
+runs) retained all 41 previously successful page occurrences. These are
+repeated observations, not 41 distinct programme editions. Four
+unsuccessful slots changed in the latest queue. Replacements need fresh
+evidence and audit. In the Pisa replay, the updated learning objective,
+audience, on-site classes and registration charge were supported, but
+organizer and location remained unresolved in the record audit.

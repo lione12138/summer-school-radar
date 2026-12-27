@@ -1353,7 +1353,7 @@ the uniquely identified structured event agree. It retains the early price
 as evidence. Ambiguous tickets block publication. A later virtual deadline
 or a cheaper online ticket cannot replace the in-person terms.
 
-Up to six of the 40 slots can revisit the nearest deadlines from verified,
+Six of the 40 slots give priority to the nearest deadlines from verified,
 still-public discovery records in the previous snapshot. Fixed pages already
 fetched are skipped. Only a URL is reused. Each page needs fresh extraction,
 evidence and publication approval. If the provider also returns the URL,
@@ -1580,7 +1580,7 @@ editions across providers and contains only aggregate counts.
 An expiring `recheck_windows` entry in `config/queries.yaml` can supply a
 URL from a separate audit. Previously verified calls have priority. A URL
 found by search keeps its normal ranking. The remaining links share the
-six reserved places within the 40-page limit, undergo normal discovery
+standard reserve and any available flexible places within the 40-page limit, undergo normal discovery
 fetch validation and need a new evidence audit. The window controls only
 retrieval. Unconfirmed links disappear after the window closes.
 
@@ -1715,9 +1715,13 @@ for unsuccessful requests when available. No additional fetches are made.
 ### Search budget and new editions
 
 The discovery queue reserves up to six of 40 pages for verified or time-limited
-rechecks. A search match on a reserved document uses one slot. It retains the
-same priority for linked evidence. The scan manifest separates
-`search_recheck_overlap` from `search_outside_reserve`.
+rechecks. When six distinct verified URLs occupy the reserve, up to two
+additional URLs can use vacant places or replace weak or deferred results.
+Previously verified calls take priority over trials. The manifest records
+the actual number in `flex_rechecks`. An organic match on a reserved document
+uses one slot and retains priority for linked evidence. Active trial URLs and
+verified calls are protected from demotion by recent misses. The scan manifest
+separates `search_recheck_overlap` from `search_outside_reserve`.
 
 After allocating across queries and hosts, keep the unaffected selections.
 Give a new named call priority over a known third-party announcement or a
@@ -1759,7 +1763,12 @@ snapshots, `quota_audit` runs the normal fixed-source and evidence pipeline in
 `logs/quota-audit/`. Serper discovery uses the usual query and page limits when
 configured. Without Serper the audit runs fixed sources only. Brave refinement
 stays disabled. A first copy of the private caches preserves validation times.
-The production baseline determines query rotation until a successful full scan.
+The first private search continues the production rotation. Subsequent
+private searches advance both the core queries and empty-source recovery
+from the last completed private search. The marker, healthy manifest and
+capture must agree, contain no search errors and be newer than production.
+Otherwise planning resumes from production. Misses still expire independently.
+Production ignores all private rounds, candidates and source health.
 
 The audit checks fresh output dates, source health, AI output, snapshot
 retention and site integrity. The temporary site is discarded. Inspect
@@ -1795,3 +1804,11 @@ keeps both prices and audiences. The regular rate determines fee thresholds.
 Incomplete or inconsistent pairs require review. A named school network
 can supply the organizer only from an explicit matching credit. The venue
 and the application platform are not organizer evidence.
+
+Search can defer numbered newsletters, opportunity-board reposts and
+field-school directories. For a short acronym and matching school season
+and year, a single active call on a matching institutional host can take
+precedence over an identically named report. These comparisons affect
+fetch order only. A streamed opening talk does not establish remote class
+attendance. Require an explicit in-person teaching statement and no competing
+remote option. Keep a complete registration quote apart from academic credits.

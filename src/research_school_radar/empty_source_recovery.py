@@ -5,7 +5,7 @@ from itertools import islice, takewhile, zip_longest
 import re
 from urllib.parse import urlsplit
 
-from .discovery_filter import discovery_url_key, page_priority, priority_sibling, secondary_listing
+from .discovery_filter import alternate_reports, discovery_url_key, page_priority, priority_sibling, secondary_listing
 from .programme_scope import ACADEMIC_HOST_RE, is_summer_research
 from .run_date import current_date
 from .search import SearchResult
@@ -17,6 +17,7 @@ DISCOVERY_BUDGET = 24
 RECOVERY_BUDGET = 4
 PAGE_BUDGET = 40
 RECHECK_LIMIT = 6
+FLEX_RECHECK_LIMIT = 2
 PRIORITY_SIBLINGS = 2
 
 
@@ -71,7 +72,7 @@ def grouped_query_plan(groups: dict, *, today: date, round_number: int, limit: i
 
 
 def budgeted_pages(unseen: list[SearchResult], *, today: date | None = None, limit: int = PAGE_BUDGET,
-                   backfill=()) -> list[SearchResult]:
+                   backfill=(), protected=(), flex_slots=0) -> list[SearchResult]:
     """Share each quality tier across queries, then backfill repeated hosts."""
     today = today or current_date()
     # The input is already deduplicated. Preserve provider order for ties.
@@ -133,11 +134,24 @@ def budgeted_pages(unseen: list[SearchResult], *, today: date | None = None, lim
         research = ACADEMIC_HOST_RE.search(urlsplit(hit.url).hostname or "") and is_summer_research(hit.title)
         return tier(hit), not research, priority[hit.url][-1]
 
+    reports = alternate_reports(unseen, today)
+
     def hold(hit):
-        return hit.url in backfill or secondary_listing(hit)
+        return hit.url not in protected and (hit.url in backfill or hit.url in reports or secondary_listing(hit))
 
     queue = ranked()
     selected = list(islice(queue, max(0, limit)))
+    if flex_slots:
+        # Fill any unused places first. Only an unprotected weak result or
+        # a held page can yield an occupied place to an additional recheck.
+        needed = max(0, flex_slots - (limit - len(selected)))
+        for hit in reversed(selected.copy()):
+            if not needed:
+                break
+            if hit.url not in protected and (tier(hit) > 2 or hold(hit)):
+                selected.remove(hit)
+                limit -= 1
+                needed -= 1
     strong = list(takewhile(lambda hit: tier(hit) <= 2, selected))
     held = [hit for hit in strong if hold(hit)]
     if not held:
@@ -191,19 +205,20 @@ def discovery_queue(unseen, known_urls, snapshot, *, today: date, windows=(), ba
             eligible.append((item.deadline, item.source_url))
 
     by_url = {discovery_url_key(hit.url): hit for hit in unseen}
-    reserved = {}
+    verified = {}
     for _, url in sorted(eligible):
         key = discovery_url_key(url)
-        if key not in known_urls and key not in reserved:
-            reserved[key] = by_url.get(key) or SearchResult("", url, "", "", "recheck")
-        if len(reserved) == RECHECK_LIMIT:
-            break
+        if key not in known_urls and key not in verified:
+            verified[key] = by_url.get(key) or SearchResult("", url, "", "", "recheck")
+    reserved = dict(islice(verified.items(), RECHECK_LIMIT))
     # Previously verified calls have first claim on the reserved slots. If the
     # same URL was found organically, leave it in normal search order.
+    trial = {}
     for url in _temporary_urls(windows, today):
+        trial.setdefault(discovery_url_key(url), url)
+    for key, url in trial.items():
         if len(reserved) == RECHECK_LIMIT:
             break
-        key = discovery_url_key(url)
         if key not in known_urls and key not in reserved and key not in by_url:
             reserved[key] = SearchResult("", url, "", "", "recheck")
     rest = [hit for hit in unseen if discovery_url_key(hit.url) not in reserved]
@@ -212,8 +227,23 @@ def discovery_queue(unseen, known_urls, snapshot, *, today: date, windows=(), ba
     # the same linked-evidence priority as a recheck absent from search.
     if matched_rechecks is not None:
         matched_rechecks.update(hit.url for hit in selected)
-    selected.extend(budgeted_pages(rest, today=today, limit=PAGE_BUDGET - len(reserved), backfill=backfill))
-    return selected, [hit for key, hit in reserved.items() if key not in by_url]
+    protected = {by_url[key].url for key in by_url if key in trial or key in verified}
+    limit = PAGE_BUDGET - len(reserved)
+    rechecks = [hit for key, hit in reserved.items() if key not in by_url]
+    # All six slots may already be occupied by live listings. In that case
+    # use empty or genuinely weak slots for at most two additional revisits.
+    # Never turn an organic match into a manual recheck, or expand the cap.
+    extra = {}
+    if len(verified) >= RECHECK_LIMIT:
+        extra = {key: hit.url for key, hit in verified.items() if key not in reserved and key not in by_url}
+        for key, url in trial.items():
+            if key not in known_urls and key not in by_url and key not in reserved:
+                extra.setdefault(key, url)
+    flex = min(FLEX_RECHECK_LIMIT, len(extra))
+    ranked = budgeted_pages(rest, today=today, limit=limit, backfill=backfill, protected=protected, flex_slots=flex)
+    for url in islice(extra.values(), min(flex, limit - len(ranked))):
+        rechecks.append(SearchResult("", url, "", "", "recheck"))
+    return selected + ranked, rechecks
 
 
 def _recovery_query(source, year: str, signal: str) -> str:
@@ -234,7 +264,7 @@ def _recovery_query(source, year: str, signal: str) -> str:
     return f"site:{host} {year} {focus}{action}"
 
 
-def recovery_queries(sources, manifest, *, today=None, limit=RECOVERY_BUDGET):
+def recovery_queries(sources, manifest, *, today=None, limit=RECOVERY_BUDGET, round_number=None):
     today = today or current_date()
     # Northern summer calls span New Year. Keep the current cohort through
     # spring, overlap during summer and target the following summer in autumn.
@@ -257,7 +287,7 @@ def recovery_queries(sources, manifest, *, today=None, limit=RECOVERY_BUDGET):
             hosts.setdefault(host, source)
     if not hosts or limit <= 0:
         return []
-    offset = (discovery_round(manifest) - 1) * limit % len(hosts)
+    offset = ((round_number or discovery_round(manifest)) - 1) * limit % len(hosts)
     batch = list(hosts.values())
     batch = (batch[offset:] + batch[:offset])[:limit]
     return [(s, _recovery_query(s, year, health[s.name].get("yield_signal", ""))) for s in batch]
