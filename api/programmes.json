@@ -1776,6 +1776,120 @@
       ]
     },
     {
+      "id": "bgu-summer-archaeology",
+      "slug": "bgu-summer-archaeology-excavation-program-14c37e33",
+      "title": "BGU Summer Archaeology Excavation Program",
+      "title_zh": "BGU夏季考古发掘项目",
+      "organizer": "Ben-Gurion University of the Negev",
+      "organizer_zh": "Ben-Gurion University of the Negev",
+      "summary": "The Field Techniques in Archaeology course offers hands-on training in the methods and practices of modern field archaeology, with a focus on prehistoric, Near Eastern, and classical archaeology. Utilizing real-world case studies from excavation sites managed by the Department of Archaeology at Ben-Gurion University of the Negev, students gain invaluable, practical experience in archaeological fieldwork.",
+      "summary_zh": "考古实地技术课程提供现代田野考古方法与实践的动手培训，重点涵盖史前考古、近东考古和古典考古。课程利用Ben-Gurion University of the Negev考古系管理的发掘遗址中的真实案例，使学生获得宝贵的考古田野工作实践经验。",
+      "topics": [
+        "archaeology",
+        "history"
+      ],
+      "primary_topics": [
+        "archaeology"
+      ],
+      "editions": [
+        {
+          "id": "bgu-summer-archaeology:2027",
+          "title": "BGU Summer Archaeology Excavation Program",
+          "title_zh": "BGU夏季考古发掘项目",
+          "detail_path": "opportunities/bgu-summer-archaeology-2027-e140c44e.html",
+          "official_url": "https://www.tfaforms.com/5204695",
+          "source_url": "https://www.bgu.ac.il/en/study/short-term-programs/summer-programs/dig",
+          "application_url": "https://www.tfaforms.com/5204695",
+          "location": "Hannathon, northern Israel",
+          "location_zh": "以色列北部Hannathon",
+          "start_date": "2027-07-17",
+          "end_date": "2027-08-12",
+          "deadline": "2027-05-15",
+          "deadline_status": "open",
+          "duration_days": 13,
+          "mode": "in-person",
+          "financial_summary": "$950 per participant for one session $1,830 per participant for both sessions",
+          "financial_summary_zh": "费用：$950 per participant for one session $1,830 per participant for both sessions",
+          "funding_available": null,
+          "fee_eur": 902.5,
+          "topics": [
+            "archaeology",
+            "history"
+          ],
+          "primary_topics": [
+            "archaeology"
+          ],
+          "secondary_topics": [
+            "history"
+          ],
+          "summary": "The Field Techniques in Archaeology course offers hands-on training in the methods and practices of modern field archaeology, with a focus on prehistoric, Near Eastern, and classical archaeology. Utilizing real-world case studies from excavation sites managed by the Department of Archaeology at Ben-Gurion University of the Negev, students gain invaluable, practical experience in archaeological fieldwork.",
+          "summary_zh": "考古实地技术课程提供现代田野考古方法与实践的动手培训，重点涵盖史前考古、近东考古和古典考古。课程利用Ben-Gurion University of the Negev考古系管理的发掘遗址中的真实案例，使学生获得宝贵的考古田野工作实践经验。",
+          "sessions": [
+            {
+              "name": "First session",
+              "start_date": "2027-07-17",
+              "end_date": "2027-07-29",
+              "application_deadline": null
+            },
+            {
+              "name": "Second session",
+              "start_date": "2027-07-31",
+              "end_date": "2027-08-12",
+              "application_deadline": null
+            }
+          ]
+        }
+      ],
+      "edition_count": 1,
+      "latest_edition": {
+        "id": "bgu-summer-archaeology:2027",
+        "title": "BGU Summer Archaeology Excavation Program",
+        "title_zh": "BGU夏季考古发掘项目",
+        "detail_path": "opportunities/bgu-summer-archaeology-2027-e140c44e.html",
+        "official_url": "https://www.tfaforms.com/5204695",
+        "source_url": "https://www.bgu.ac.il/en/study/short-term-programs/summer-programs/dig",
+        "application_url": "https://www.tfaforms.com/5204695",
+        "location": "Hannathon, northern Israel",
+        "location_zh": "以色列北部Hannathon",
+        "start_date": "2027-07-17",
+        "end_date": "2027-08-12",
+        "deadline": "2027-05-15",
+        "deadline_status": "open",
+        "duration_days": 13,
+        "mode": "in-person",
+        "financial_summary": "$950 per participant for one session $1,830 per participant for both sessions",
+        "financial_summary_zh": "费用：$950 per participant for one session $1,830 per participant for both sessions",
+        "funding_available": null,
+        "fee_eur": 902.5,
+        "topics": [
+          "archaeology",
+          "history"
+        ],
+        "primary_topics": [
+          "archaeology"
+        ],
+        "secondary_topics": [
+          "history"
+        ],
+        "summary": "The Field Techniques in Archaeology course offers hands-on training in the methods and practices of modern field archaeology, with a focus on prehistoric, Near Eastern, and classical archaeology. Utilizing real-world case studies from excavation sites managed by the Department of Archaeology at Ben-Gurion University of the Negev, students gain invaluable, practical experience in archaeological fieldwork.",
+        "summary_zh": "考古实地技术课程提供现代田野考古方法与实践的动手培训，重点涵盖史前考古、近东考古和古典考古。课程利用Ben-Gurion University of the Negev考古系管理的发掘遗址中的真实案例，使学生获得宝贵的考古田野工作实践经验。",
+        "sessions": [
+          {
+            "name": "First session",
+            "start_date": "2027-07-17",
+            "end_date": "2027-07-29",
+            "application_deadline": null
+          },
+          {
+            "name": "Second session",
+            "start_date": "2027-07-31",
+            "end_date": "2027-08-12",
+            "application_deadline": null
+          }
+        ]
+      }
+    },
+    {
       "id": "programme:473b22138a07c007",
       "slug": "boulder-solar-alliance-reu-program-0c0bae9b",
       "title": "Boulder Solar Alliance REU Program",
@@ -3421,6 +3535,117 @@
       "primary_topics": [
         "international relations"
       ]
+    },
+    {
+      "id": "ntua-euro-sustainable-supply-chains",
+      "slug": "euro-phd-school-on-sustainable-supply-chains-575634ac",
+      "title": "EURO PhD School on Sustainable Supply Chains",
+      "title_zh": "EURO 可持续供应链博士学校",
+      "organizer": "EURO Working Group on Sustainable Supply Chains (EWG-SSC) in cooperation with the Laboratory of Operational Research and Logistics (ORLOG) of the School of Mechanical Engineering, National Technical University of Athens",
+      "organizer_zh": "EURO Working Group on Sustainable Supply Chains (EWG-SSC) in cooperation with the Laboratory of Operational Research and Logistics (ORLOG) of the School of Mechanical Engineering, National Technical University of Athens",
+      "summary": "In-class lectures by internationally renowned academics, tutorials, and supervised training on selected topics at the interface of Operational Research and Sustainable Supply Chains; opportunity to discuss own PhD research with peers and expert lecturers from the field; supervised work on case studies. Dates: 14–17 June 2027 (lectures & tutorials), 18–19 June 2027 (optional participation in the 6th Conference on Sustainable Supply Chains).",
+      "summary_zh": "由国际知名学者进行课堂授课、辅导，并围绕运筹学与可持续供应链交叉领域的选定主题开展有指导的培训；有机会与同行及该领域专家讲师讨论自己的博士研究；在指导下开展案例研究。日期：2027年6月14–17日（讲座与辅导），2027年6月18–19日（可选参加第6届可持续供应链会议）。",
+      "topics": [
+        "sustainability",
+        "engineering",
+        "education research",
+        "design",
+        "supply chain management",
+        "circular economy"
+      ],
+      "primary_topics": [
+        "sustainability",
+        "engineering",
+        "education research",
+        "design",
+        "supply chain management",
+        "circular economy"
+      ],
+      "editions": [
+        {
+          "id": "ntua-euro-sustainable-supply-chains:2027",
+          "title": "EURO PhD School on Sustainable Supply Chains 2027",
+          "title_zh": "EURO 可持续供应链博士学校 2027",
+          "detail_path": "opportunities/ntua-euro-sustainable-supply-chains-2027-beceb691.html",
+          "official_url": "https://orlog.simor.ntua.gr/index.php/phd-school-2027",
+          "source_url": "https://orlog.simor.ntua.gr/index.php/phd-school-2027",
+          "application_url": "https://orlog.simor.ntua.gr/index.php/phd-school-2027",
+          "location": "National Technical University of Athens, Greece – Zografou Campus",
+          "location_zh": "National Technical University of Athens, Greece – Zografou Campus",
+          "start_date": "2027-06-14",
+          "end_date": "2027-06-17",
+          "deadline": "2027-02-22",
+          "deadline_status": "open",
+          "duration_days": 4,
+          "mode": "in-person",
+          "financial_summary": "Fee about EUR 75",
+          "financial_summary_zh": "费用约 EUR 75",
+          "funding_available": null,
+          "fee_eur": 75.0,
+          "topics": [
+            "sustainability",
+            "engineering",
+            "education research",
+            "design",
+            "supply chain management",
+            "circular economy"
+          ],
+          "primary_topics": [
+            "sustainability",
+            "engineering",
+            "education research",
+            "design",
+            "supply chain management",
+            "circular economy"
+          ],
+          "secondary_topics": [],
+          "summary": "In-class lectures by internationally renowned academics, tutorials, and supervised training on selected topics at the interface of Operational Research and Sustainable Supply Chains; opportunity to discuss own PhD research with peers and expert lecturers from the field; supervised work on case studies. Dates: 14–17 June 2027 (lectures & tutorials), 18–19 June 2027 (optional participation in the 6th Conference on Sustainable Supply Chains).",
+          "summary_zh": "由国际知名学者进行课堂授课、辅导，并围绕运筹学与可持续供应链交叉领域的选定主题开展有指导的培训；有机会与同行及该领域专家讲师讨论自己的博士研究；在指导下开展案例研究。日期：2027年6月14–17日（讲座与辅导），2027年6月18–19日（可选参加第6届可持续供应链会议）。",
+          "sessions": []
+        }
+      ],
+      "edition_count": 1,
+      "latest_edition": {
+        "id": "ntua-euro-sustainable-supply-chains:2027",
+        "title": "EURO PhD School on Sustainable Supply Chains 2027",
+        "title_zh": "EURO 可持续供应链博士学校 2027",
+        "detail_path": "opportunities/ntua-euro-sustainable-supply-chains-2027-beceb691.html",
+        "official_url": "https://orlog.simor.ntua.gr/index.php/phd-school-2027",
+        "source_url": "https://orlog.simor.ntua.gr/index.php/phd-school-2027",
+        "application_url": "https://orlog.simor.ntua.gr/index.php/phd-school-2027",
+        "location": "National Technical University of Athens, Greece – Zografou Campus",
+        "location_zh": "National Technical University of Athens, Greece – Zografou Campus",
+        "start_date": "2027-06-14",
+        "end_date": "2027-06-17",
+        "deadline": "2027-02-22",
+        "deadline_status": "open",
+        "duration_days": 4,
+        "mode": "in-person",
+        "financial_summary": "Fee about EUR 75",
+        "financial_summary_zh": "费用约 EUR 75",
+        "funding_available": null,
+        "fee_eur": 75.0,
+        "topics": [
+          "sustainability",
+          "engineering",
+          "education research",
+          "design",
+          "supply chain management",
+          "circular economy"
+        ],
+        "primary_topics": [
+          "sustainability",
+          "engineering",
+          "education research",
+          "design",
+          "supply chain management",
+          "circular economy"
+        ],
+        "secondary_topics": [],
+        "summary": "In-class lectures by internationally renowned academics, tutorials, and supervised training on selected topics at the interface of Operational Research and Sustainable Supply Chains; opportunity to discuss own PhD research with peers and expert lecturers from the field; supervised work on case studies. Dates: 14–17 June 2027 (lectures & tutorials), 18–19 June 2027 (optional participation in the 6th Conference on Sustainable Supply Chains).",
+        "summary_zh": "由国际知名学者进行课堂授课、辅导，并围绕运筹学与可持续供应链交叉领域的选定主题开展有指导的培训；有机会与同行及该领域专家讲师讨论自己的博士研究；在指导下开展案例研究。日期：2027年6月14–17日（讲座与辅导），2027年6月18–19日（可选参加第6届可持续供应链会议）。",
+        "sessions": []
+      }
     },
     {
       "id": "pisa-field-robotics",
@@ -5653,6 +5878,93 @@
       },
       "primary_topics": [
         "bioinformatics"
+      ]
+    },
+    {
+      "id": "ufscar-spsas-marine-genomics",
+      "slug": "marine-genomics-advanced-school-7fe7b9ab",
+      "title": "Marine Genomics Advanced School",
+      "title_zh": "Marine Genomics Advanced School",
+      "organizer": "Federal University of São Carlos Marine Genomics Advanced School",
+      "organizer_zh": "Federal University of São Carlos Marine Genomics Advanced School",
+      "summary": "Mathematician working on dynamical systems, ergodic theory, systems biology, bioinformatics and mathematical modelling applied to genomics, bringing quantitative approaches to complex systems and microbial biodiversity.",
+      "summary_zh": "从事动力系统、遍历理论、系统生物学、生物信息学及应用于基因组学的数学建模的数学家，将定量方法引入复杂系统和微生物生物多样性研究。",
+      "topics": [
+        "bioinformatics",
+        "dynamical systems"
+      ],
+      "editions": [
+        {
+          "id": "ufscar-spsas-marine-genomics:2027",
+          "title": "Marine Genomics Advanced School 2027",
+          "title_zh": "Marine Genomics Advanced School 2027",
+          "detail_path": "opportunities/ufscar-spsas-marine-genomics-2027-d8ab1d13.html",
+          "official_url": "https://www.lmpb.ufscar.br/ESCA/",
+          "source_url": "https://www.lmpb.ufscar.br/ESCA/",
+          "application_url": "https://www.lmpb.ufscar.br/ESCA/",
+          "location": "Ubatuba, North Coast of São Paulo, Brazil",
+          "location_zh": "巴西圣保罗州北海岸乌巴图巴",
+          "start_date": "2027-05-11",
+          "end_date": "2027-05-20",
+          "deadline": "2027-01-10",
+          "deadline_status": "open",
+          "duration_days": 10,
+          "mode": "in-person",
+          "financial_summary": "travel grant, accommodation support, meal support · amount not stated",
+          "financial_summary_zh": "差旅资助、住宿资助、meal support · 金额未说明",
+          "funding_available": true,
+          "fee_eur": null,
+          "topics": [
+            "bioinformatics",
+            "dynamical systems"
+          ],
+          "primary_topics": [
+            "bioinformatics",
+            "dynamical systems"
+          ],
+          "secondary_topics": [],
+          "summary": "Mathematician working on dynamical systems, ergodic theory, systems biology, bioinformatics and mathematical modelling applied to genomics, bringing quantitative approaches to complex systems and microbial biodiversity.",
+          "summary_zh": "从事动力系统、遍历理论、系统生物学、生物信息学及应用于基因组学的数学建模的数学家，将定量方法引入复杂系统和微生物生物多样性研究。",
+          "sessions": []
+        }
+      ],
+      "edition_count": 1,
+      "latest_edition": {
+        "id": "ufscar-spsas-marine-genomics:2027",
+        "title": "Marine Genomics Advanced School 2027",
+        "title_zh": "Marine Genomics Advanced School 2027",
+        "detail_path": "opportunities/ufscar-spsas-marine-genomics-2027-d8ab1d13.html",
+        "official_url": "https://www.lmpb.ufscar.br/ESCA/",
+        "source_url": "https://www.lmpb.ufscar.br/ESCA/",
+        "application_url": "https://www.lmpb.ufscar.br/ESCA/",
+        "location": "Ubatuba, North Coast of São Paulo, Brazil",
+        "location_zh": "巴西圣保罗州北海岸乌巴图巴",
+        "start_date": "2027-05-11",
+        "end_date": "2027-05-20",
+        "deadline": "2027-01-10",
+        "deadline_status": "open",
+        "duration_days": 10,
+        "mode": "in-person",
+        "financial_summary": "travel grant, accommodation support, meal support · amount not stated",
+        "financial_summary_zh": "差旅资助、住宿资助、meal support · 金额未说明",
+        "funding_available": true,
+        "fee_eur": null,
+        "topics": [
+          "bioinformatics",
+          "dynamical systems"
+        ],
+        "primary_topics": [
+          "bioinformatics",
+          "dynamical systems"
+        ],
+        "secondary_topics": [],
+        "summary": "Mathematician working on dynamical systems, ergodic theory, systems biology, bioinformatics and mathematical modelling applied to genomics, bringing quantitative approaches to complex systems and microbial biodiversity.",
+        "summary_zh": "从事动力系统、遍历理论、系统生物学、生物信息学及应用于基因组学的数学建模的数学家，将定量方法引入复杂系统和微生物生物多样性研究。",
+        "sessions": []
+      },
+      "primary_topics": [
+        "bioinformatics",
+        "dynamical systems"
       ]
     },
     {
@@ -7994,6 +8306,75 @@
       ]
     },
     {
+      "id": "utah-realm-reu",
+      "slug": "research-experiences-for-undergraduates-reu-department-of--66e371af",
+      "title": "Research Experiences for Undergraduates (REU) – Department of Atmospheric Sciences",
+      "title_zh": "本科生科研体验（REU）——大气科学系",
+      "organizer": "The University of Utah",
+      "organizer_zh": "The University of Utah",
+      "summary": "One of the main purposes of participating in an REU is to experience what a career in research is like. It is essentially a full-time job and is mentally demanding. You will be learning new research skills and gaining substantial knowledge about your specific research topic.",
+      "summary_zh": "参加REU的主要目的之一是体验科研职业是什么样的。这基本上是一份全职工作，对脑力要求很高。你将学习新的科研技能，并深入了解你所研究的具体课题。",
+      "topics": [],
+      "primary_topics": [],
+      "editions": [
+        {
+          "id": "utah-realm-reu:2027",
+          "title": "Research Experiences for Undergraduates (REU) – Department of Atmospheric Sciences",
+          "title_zh": "本科生科研体验（REU）——大气科学系",
+          "detail_path": "opportunities/utah-realm-reu-2027-4e8d2bb0.html",
+          "official_url": "https://atmos.utah.edu/get_involved/reu/how-to-apply.php",
+          "source_url": "https://atmos.utah.edu/get_involved/reu/how-to-apply.php",
+          "application_url": "https://atmos.utah.edu/get_involved/reu/how-to-apply.php",
+          "location": "Salt Lake City",
+          "location_zh": "盐湖城",
+          "start_date": "2027-05-24",
+          "end_date": "2027-07-30",
+          "deadline": "2027-02-13",
+          "deadline_status": "open",
+          "duration_days": 68,
+          "mode": "in-person",
+          "financial_summary": "stipend, travel grant, accommodation support · $6000",
+          "financial_summary_zh": "津贴、差旅资助、住宿资助 · 金额未说明",
+          "funding_available": true,
+          "fee_eur": null,
+          "topics": [],
+          "primary_topics": [],
+          "secondary_topics": [],
+          "summary": "One of the main purposes of participating in an REU is to experience what a career in research is like. It is essentially a full-time job and is mentally demanding. You will be learning new research skills and gaining substantial knowledge about your specific research topic.",
+          "summary_zh": "参加REU的主要目的之一是体验科研职业是什么样的。这基本上是一份全职工作，对脑力要求很高。你将学习新的科研技能，并深入了解你所研究的具体课题。",
+          "sessions": []
+        }
+      ],
+      "edition_count": 1,
+      "latest_edition": {
+        "id": "utah-realm-reu:2027",
+        "title": "Research Experiences for Undergraduates (REU) – Department of Atmospheric Sciences",
+        "title_zh": "本科生科研体验（REU）——大气科学系",
+        "detail_path": "opportunities/utah-realm-reu-2027-4e8d2bb0.html",
+        "official_url": "https://atmos.utah.edu/get_involved/reu/how-to-apply.php",
+        "source_url": "https://atmos.utah.edu/get_involved/reu/how-to-apply.php",
+        "application_url": "https://atmos.utah.edu/get_involved/reu/how-to-apply.php",
+        "location": "Salt Lake City",
+        "location_zh": "盐湖城",
+        "start_date": "2027-05-24",
+        "end_date": "2027-07-30",
+        "deadline": "2027-02-13",
+        "deadline_status": "open",
+        "duration_days": 68,
+        "mode": "in-person",
+        "financial_summary": "stipend, travel grant, accommodation support · $6000",
+        "financial_summary_zh": "津贴、差旅资助、住宿资助 · 金额未说明",
+        "funding_available": true,
+        "fee_eur": null,
+        "topics": [],
+        "primary_topics": [],
+        "secondary_topics": [],
+        "summary": "One of the main purposes of participating in an REU is to experience what a career in research is like. It is essentially a full-time job and is mentally demanding. You will be learning new research skills and gaining substantial knowledge about your specific research topic.",
+        "summary_zh": "参加REU的主要目的之一是体验科研职业是什么样的。这基本上是一份全职工作，对脑力要求很高。你将学习新的科研技能，并深入了解你所研究的具体课题。",
+        "sessions": []
+      }
+    },
+    {
       "id": "northwestern-stepp-crt",
       "slug": "research-training-institute-on-cluster-randomized-trials-35a0c1bb",
       "title": "Research Training Institute on Cluster-Randomized Trials",
@@ -8434,6 +8815,117 @@
         "mathematics",
         "applied mathematics"
       ]
+    },
+    {
+      "id": "oregon-state-robotics-reu",
+      "slug": "reu-robots-in-the-real-world-5bcdcdd7",
+      "title": "REU: Robots in the Real World",
+      "title_zh": "REU：现实世界中的机器人",
+      "organizer": "Oregon State University College of Engineering",
+      "organizer_zh": "Oregon State University College of Engineering",
+      "summary": "Thank you for your interest in our 10-week \"Robots in the Real World\" summer Research Experiences for Undergraduates Site, which has been running for thirteen years, most recently supported by the National Science Foundation under award CNS 2349747. This year's program will run from June 21 to August 27, 2027 on the main OSU campus in Corvallis, OR. We offer research experiences in all areas of robotics, for students with backgrounds in computer science, mechanical engineering, electrical engineering, mathematics, physics, social science, or any closely related fields. The specific projects for 2027 are listed on the project page.",
+      "summary_zh": "感谢您对我们为期10周的“现实世界中的机器人”暑期本科生研究体验项目的关注。该项目已运行十三年，最近由美国国家科学基金会通过奖项CNS 2349747资助。今年的项目将于2027年6月21日至8月27日在俄勒冈州科瓦利斯的OSU主校区举行。我们为具有计算机科学、机械工程、电气工程、数学、物理、社会科学或任何密切相关领域背景的学生提供机器人学各领域的研究体验。2027年的具体项目列在项目页面上。",
+      "topics": [
+        "robotics",
+        "physics",
+        "mathematics",
+        "engineering",
+        "social science",
+        "psychology"
+      ],
+      "primary_topics": [
+        "robotics",
+        "physics",
+        "mathematics",
+        "engineering",
+        "social science",
+        "psychology"
+      ],
+      "editions": [
+        {
+          "id": "oregon-state-robotics-reu:2027",
+          "title": "REU: Robots in the Real World",
+          "title_zh": "REU：现实世界中的机器人",
+          "detail_path": "opportunities/oregon-state-robotics-reu-2027-701087c1.html",
+          "official_url": "https://etap.nsf.gov/award/7375/opportunity/12362",
+          "source_url": "https://engineering.oregonstate.edu/research/CoRIS/reu-robots-real-world",
+          "application_url": "https://etap.nsf.gov/award/7375/opportunity/12362",
+          "location": "Corvallis, OR",
+          "location_zh": "俄勒冈州科瓦利斯",
+          "start_date": "2027-06-21",
+          "end_date": "2027-08-27",
+          "deadline": "2027-02-10",
+          "deadline_status": "open",
+          "duration_days": 68,
+          "mode": "in-person",
+          "financial_summary": "Fee not stated · The program covers the cost of the housing; however, participants whose home permanent address are within a 30-mile radius of the Corvallis campus may not qualify for on-campus housing.",
+          "financial_summary_zh": "津贴 · 金额未说明",
+          "funding_available": true,
+          "fee_eur": null,
+          "topics": [
+            "robotics",
+            "physics",
+            "mathematics",
+            "engineering",
+            "social science",
+            "psychology"
+          ],
+          "primary_topics": [
+            "robotics",
+            "physics",
+            "mathematics",
+            "engineering",
+            "social science",
+            "psychology"
+          ],
+          "secondary_topics": [],
+          "summary": "Thank you for your interest in our 10-week \"Robots in the Real World\" summer Research Experiences for Undergraduates Site, which has been running for thirteen years, most recently supported by the National Science Foundation under award CNS 2349747. This year's program will run from June 21 to August 27, 2027 on the main OSU campus in Corvallis, OR. We offer research experiences in all areas of robotics, for students with backgrounds in computer science, mechanical engineering, electrical engineering, mathematics, physics, social science, or any closely related fields. The specific projects for 2027 are listed on the project page.",
+          "summary_zh": "感谢您对我们为期10周的“现实世界中的机器人”暑期本科生研究体验项目的关注。该项目已运行十三年，最近由美国国家科学基金会通过奖项CNS 2349747资助。今年的项目将于2027年6月21日至8月27日在俄勒冈州科瓦利斯的OSU主校区举行。我们为具有计算机科学、机械工程、电气工程、数学、物理、社会科学或任何密切相关领域背景的学生提供机器人学各领域的研究体验。2027年的具体项目列在项目页面上。",
+          "sessions": []
+        }
+      ],
+      "edition_count": 1,
+      "latest_edition": {
+        "id": "oregon-state-robotics-reu:2027",
+        "title": "REU: Robots in the Real World",
+        "title_zh": "REU：现实世界中的机器人",
+        "detail_path": "opportunities/oregon-state-robotics-reu-2027-701087c1.html",
+        "official_url": "https://etap.nsf.gov/award/7375/opportunity/12362",
+        "source_url": "https://engineering.oregonstate.edu/research/CoRIS/reu-robots-real-world",
+        "application_url": "https://etap.nsf.gov/award/7375/opportunity/12362",
+        "location": "Corvallis, OR",
+        "location_zh": "俄勒冈州科瓦利斯",
+        "start_date": "2027-06-21",
+        "end_date": "2027-08-27",
+        "deadline": "2027-02-10",
+        "deadline_status": "open",
+        "duration_days": 68,
+        "mode": "in-person",
+        "financial_summary": "Fee not stated · The program covers the cost of the housing; however, participants whose home permanent address are within a 30-mile radius of the Corvallis campus may not qualify for on-campus housing.",
+        "financial_summary_zh": "津贴 · 金额未说明",
+        "funding_available": true,
+        "fee_eur": null,
+        "topics": [
+          "robotics",
+          "physics",
+          "mathematics",
+          "engineering",
+          "social science",
+          "psychology"
+        ],
+        "primary_topics": [
+          "robotics",
+          "physics",
+          "mathematics",
+          "engineering",
+          "social science",
+          "psychology"
+        ],
+        "secondary_topics": [],
+        "summary": "Thank you for your interest in our 10-week \"Robots in the Real World\" summer Research Experiences for Undergraduates Site, which has been running for thirteen years, most recently supported by the National Science Foundation under award CNS 2349747. This year's program will run from June 21 to August 27, 2027 on the main OSU campus in Corvallis, OR. We offer research experiences in all areas of robotics, for students with backgrounds in computer science, mechanical engineering, electrical engineering, mathematics, physics, social science, or any closely related fields. The specific projects for 2027 are listed on the project page.",
+        "summary_zh": "感谢您对我们为期10周的“现实世界中的机器人”暑期本科生研究体验项目的关注。该项目已运行十三年，最近由美国国家科学基金会通过奖项CNS 2349747资助。今年的项目将于2027年6月21日至8月27日在俄勒冈州科瓦利斯的OSU主校区举行。我们为具有计算机科学、机械工程、电气工程、数学、物理、社会科学或任何密切相关领域背景的学生提供机器人学各领域的研究体验。2027年的具体项目列在项目页面上。",
+        "sessions": []
+      }
     },
     {
       "id": "programme:126f9af843c7423a",
@@ -8955,87 +9447,6 @@
       },
       "primary_topics": [
         "artificial intelligence"
-      ]
-    },
-    {
-      "id": "programme:559461c698b17b1b",
-      "slug": "spring-school-on-superstring-theory-and-related-topics-a4fd3507",
-      "title": "Spring School on Superstring Theory and Related Topics",
-      "title_zh": "超弦理论及相关专题春季学校",
-      "organizer": "ICTP in collaboration with INFN",
-      "organizer_zh": "国际理论物理中心（ICTP）与意大利国家核物理研究所（INFN）",
-      "summary": "The five-day school covers superstring theory and related topics through lectures by specialists in string theory and quantum field theory. Registration is free. The deadline for financial or visa support was 15 December 2026. Only applications without either type of support are due on 15 February 2027.",
-      "summary_zh": "课程为期五天，由弦论与量子场论学者讲授超弦理论及相关专题。免注册费。资助或签证支持申请已于 2026 年 12 月 15 日截止。2027 年 2 月 15 日的截止日期仅适用于无需这两类支持的申请人。",
-      "topics": [
-        "physics"
-      ],
-      "editions": [
-        {
-          "id": "edition:7b9e693dd982aa85",
-          "title": "Spring School on Superstring Theory and Related Topics",
-          "title_zh": "超弦理论及相关专题春季学校",
-          "detail_path": "opportunities/spring-school-on-superstring-theory-and-related-topics-c4b17e46.html",
-          "official_url": "https://indico.ictp.it/event/11419",
-          "source_url": "https://indico.ictp.it/event/11419",
-          "application_url": "https://indico.ictp.it/event/11419",
-          "location": "Budinich Lecture Hall, ICTP, Trieste, Italy",
-          "location_zh": "意大利的里雅斯特，ICTP 布迪尼奇报告厅",
-          "start_date": "2027-04-05",
-          "end_date": "2027-04-09",
-          "deadline": "2027-02-15",
-          "deadline_status": "open",
-          "duration_days": 5,
-          "mode": "in-person",
-          "financial_summary": "Fee EUR 0",
-          "financial_summary_zh": "免注册费。资助或签证支持申请已于 2026 年 12 月 15 日截止。",
-          "funding_available": null,
-          "fee_eur": 0.0,
-          "topics": [
-            "physics"
-          ],
-          "primary_topics": [
-            "physics"
-          ],
-          "secondary_topics": [],
-          "summary": "The five-day school covers superstring theory and related topics through lectures by specialists in string theory and quantum field theory. Registration is free. The deadline for financial or visa support was 15 December 2026. Only applications without either type of support are due on 15 February 2027.",
-          "summary_zh": "课程为期五天，由弦论与量子场论学者讲授超弦理论及相关专题。免注册费。资助或签证支持申请已于 2026 年 12 月 15 日截止。2027 年 2 月 15 日的截止日期仅适用于无需这两类支持的申请人。",
-          "sessions": []
-        }
-      ],
-      "edition_count": 1,
-      "latest_edition": {
-        "id": "edition:7b9e693dd982aa85",
-        "title": "Spring School on Superstring Theory and Related Topics",
-        "title_zh": "超弦理论及相关专题春季学校",
-        "detail_path": "opportunities/spring-school-on-superstring-theory-and-related-topics-c4b17e46.html",
-        "official_url": "https://indico.ictp.it/event/11419",
-        "source_url": "https://indico.ictp.it/event/11419",
-        "application_url": "https://indico.ictp.it/event/11419",
-        "location": "Budinich Lecture Hall, ICTP, Trieste, Italy",
-        "location_zh": "意大利的里雅斯特，ICTP 布迪尼奇报告厅",
-        "start_date": "2027-04-05",
-        "end_date": "2027-04-09",
-        "deadline": "2027-02-15",
-        "deadline_status": "open",
-        "duration_days": 5,
-        "mode": "in-person",
-        "financial_summary": "Fee EUR 0",
-        "financial_summary_zh": "免注册费。资助或签证支持申请已于 2026 年 12 月 15 日截止。",
-        "funding_available": null,
-        "fee_eur": 0.0,
-        "topics": [
-          "physics"
-        ],
-        "primary_topics": [
-          "physics"
-        ],
-        "secondary_topics": [],
-        "summary": "The five-day school covers superstring theory and related topics through lectures by specialists in string theory and quantum field theory. Registration is free. The deadline for financial or visa support was 15 December 2026. Only applications without either type of support are due on 15 February 2027.",
-        "summary_zh": "课程为期五天，由弦论与量子场论学者讲授超弦理论及相关专题。免注册费。资助或签证支持申请已于 2026 年 12 月 15 日截止。2027 年 2 月 15 日的截止日期仅适用于无需这两类支持的申请人。",
-        "sessions": []
-      },
-      "primary_topics": [
-        "physics"
       ]
     },
     {
@@ -10129,7 +10540,7 @@
           "official_url": "https://summerstudents.desy.de/application/",
           "source_url": "https://summerstudents.desy.de/",
           "application_url": "https://summerstudents.desy.de/application/",
-          "location": "Europe",
+          "location": "DESY sites in Hamburg and Zeuthen",
           "location_zh": "德国汉堡或措伊滕（Zeuthen）",
           "start_date": "2027-07-20",
           "end_date": "2027-09-09",
@@ -10168,7 +10579,7 @@
         "official_url": "https://summerstudents.desy.de/application/",
         "source_url": "https://summerstudents.desy.de/",
         "application_url": "https://summerstudents.desy.de/application/",
-        "location": "Europe",
+        "location": "DESY sites in Hamburg and Zeuthen",
         "location_zh": "德国汉堡或措伊滕（Zeuthen）",
         "start_date": "2027-07-20",
         "end_date": "2027-09-09",
@@ -15296,95 +15707,6 @@
       ]
     },
     {
-      "id": "ufscar-spsas-marine-genomics",
-      "slug": "marine-genomics-advanced-school-7fe7b9ab",
-      "title": "Marine Genomics Advanced School",
-      "title_zh": "Marine Genomics Advanced School",
-      "organizer": "Federal University of São Carlos Marine Genomics Advanced School",
-      "organizer_zh": "Federal University of São Carlos Marine Genomics Advanced School",
-      "summary": "Mathematician working on dynamical systems, ergodic theory, systems biology, bioinformatics and mathematical modelling applied to genomics, bringing quantitative approaches to complex systems and microbial biodiversity.",
-      "summary_zh": "一位从事动力系统、遍历理论、系统生物学、生物信息学及应用于基因组学的数学建模的数学家，为复杂系统和微生物生物多样性带来定量方法。",
-      "topics": [
-        "oceanography",
-        "bioinformatics",
-        "dynamical systems"
-      ],
-      "editions": [
-        {
-          "id": "ufscar-spsas-marine-genomics:2027",
-          "title": "Marine Genomics Advanced School 2027",
-          "title_zh": "Marine Genomics Advanced School 2027",
-          "detail_path": "opportunities/ufscar-spsas-marine-genomics-2027-d8ab1d13.html",
-          "official_url": "https://www.lmpb.ufscar.br/ESCA/",
-          "location": "Ubatuba, North Coast of São Paulo, Brazil",
-          "location_zh": "巴西圣保罗州北海岸乌巴图巴",
-          "start_date": "2027-05-11",
-          "end_date": "2027-05-20",
-          "deadline": "2027-01-10",
-          "deadline_status": "uncertain",
-          "duration_days": 10,
-          "mode": "in-person",
-          "financial_summary": "No costs for selected students: FAPESP covers travel, accommodation and meals for all selected participants. · travel grant, accommodation support, meal support (conditional; not guaranteed)",
-          "financial_summary_zh": "费用：No costs for selected 学生: FAPESP covers travel, accommodation and meals for all selected participants. · 差旅资助、住宿资助、meal support（有条件申请，不保证获得）",
-          "funding_available": true,
-          "fee_eur": null,
-          "topics": [
-            "oceanography",
-            "bioinformatics",
-            "dynamical systems"
-          ],
-          "primary_topics": [
-            "oceanography",
-            "bioinformatics",
-            "dynamical systems"
-          ],
-          "secondary_topics": [],
-          "summary": "Mathematician working on dynamical systems, ergodic theory, systems biology, bioinformatics and mathematical modelling applied to genomics, bringing quantitative approaches to complex systems and microbial biodiversity.",
-          "summary_zh": "一位从事动力系统、遍历理论、系统生物学、生物信息学及应用于基因组学的数学建模的数学家，为复杂系统和微生物生物多样性带来定量方法。",
-          "sessions": []
-        }
-      ],
-      "edition_count": 1,
-      "latest_edition": {
-        "id": "ufscar-spsas-marine-genomics:2027",
-        "title": "Marine Genomics Advanced School 2027",
-        "title_zh": "Marine Genomics Advanced School 2027",
-        "detail_path": "opportunities/ufscar-spsas-marine-genomics-2027-d8ab1d13.html",
-        "official_url": "https://www.lmpb.ufscar.br/ESCA/",
-        "location": "Ubatuba, North Coast of São Paulo, Brazil",
-        "location_zh": "巴西圣保罗州北海岸乌巴图巴",
-        "start_date": "2027-05-11",
-        "end_date": "2027-05-20",
-        "deadline": "2027-01-10",
-        "deadline_status": "uncertain",
-        "duration_days": 10,
-        "mode": "in-person",
-        "financial_summary": "No costs for selected students: FAPESP covers travel, accommodation and meals for all selected participants. · travel grant, accommodation support, meal support (conditional; not guaranteed)",
-        "financial_summary_zh": "费用：No costs for selected 学生: FAPESP covers travel, accommodation and meals for all selected participants. · 差旅资助、住宿资助、meal support（有条件申请，不保证获得）",
-        "funding_available": true,
-        "fee_eur": null,
-        "topics": [
-          "oceanography",
-          "bioinformatics",
-          "dynamical systems"
-        ],
-        "primary_topics": [
-          "oceanography",
-          "bioinformatics",
-          "dynamical systems"
-        ],
-        "secondary_topics": [],
-        "summary": "Mathematician working on dynamical systems, ergodic theory, systems biology, bioinformatics and mathematical modelling applied to genomics, bringing quantitative approaches to complex systems and microbial biodiversity.",
-        "summary_zh": "一位从事动力系统、遍历理论、系统生物学、生物信息学及应用于基因组学的数学建模的数学家，为复杂系统和微生物生物多样性带来定量方法。",
-        "sessions": []
-      },
-      "primary_topics": [
-        "oceanography",
-        "bioinformatics",
-        "dynamical systems"
-      ]
-    },
-    {
       "id": "ncts-qft-school",
       "slug": "ncts-summer-school-on-qft-b29deb7c",
       "title": "NCTS Summer School on QFT",
@@ -16493,6 +16815,87 @@
         ],
         "summary": "The Spring College on the Physics of Complex Systems aims to expose students to a selection of topics at the forefront of research during an intensive, 4-week programme.",
         "summary_zh": "复杂系统物理学春季学院旨在通过为期4周的密集课程，让学生接触研究前沿的一系列专题。",
+        "sessions": []
+      },
+      "primary_topics": [
+        "physics"
+      ]
+    },
+    {
+      "id": "programme:559461c698b17b1b",
+      "slug": "spring-school-on-superstring-theory-and-related-topics-a4fd3507",
+      "title": "Spring School on Superstring Theory and Related Topics",
+      "title_zh": "超弦理论及相关专题春季学校",
+      "organizer": "ICTP in collaboration with INFN",
+      "organizer_zh": "国际理论物理中心（ICTP）与意大利国家核物理研究所（INFN）",
+      "summary": "The five-day school covers superstring theory and related topics through lectures by specialists in string theory and quantum field theory. Registration is free. The deadline for financial or visa support was 15 December 2026. Only applications without either type of support are due on 15 February 2027.",
+      "summary_zh": "课程为期五天，由弦论与量子场论学者讲授超弦理论及相关专题。免注册费。资助或签证支持申请已于 2026 年 12 月 15 日截止。2027 年 2 月 15 日的截止日期仅适用于无需这两类支持的申请人。",
+      "topics": [
+        "physics"
+      ],
+      "editions": [
+        {
+          "id": "edition:7b9e693dd982aa85",
+          "title": "Spring School on Superstring Theory and Related Topics",
+          "title_zh": "超弦理论及相关专题春季学校",
+          "detail_path": "opportunities/spring-school-on-superstring-theory-and-related-topics-c4b17e46.html",
+          "official_url": "https://indico.ictp.it/event/11419",
+          "source_url": "https://indico.ictp.it/event/11419",
+          "application_url": "https://indico.ictp.it/event/11419",
+          "location": "Budinich Lecture Hall, ICTP, Trieste, Italy",
+          "location_zh": "意大利的里雅斯特，ICTP 布迪尼奇报告厅",
+          "start_date": "2027-04-05",
+          "end_date": "2027-04-09",
+          "deadline": "2027-02-15",
+          "deadline_status": "uncertain",
+          "duration_days": 5,
+          "mode": "in-person",
+          "financial_summary": "Fee EUR 0",
+          "financial_summary_zh": "免注册费。资助或签证支持申请已于 2026 年 12 月 15 日截止。",
+          "funding_available": null,
+          "fee_eur": 0.0,
+          "topics": [
+            "physics"
+          ],
+          "primary_topics": [
+            "physics"
+          ],
+          "secondary_topics": [],
+          "summary": "The five-day school covers superstring theory and related topics through lectures by specialists in string theory and quantum field theory. Registration is free. The deadline for financial or visa support was 15 December 2026. Only applications without either type of support are due on 15 February 2027.",
+          "summary_zh": "课程为期五天，由弦论与量子场论学者讲授超弦理论及相关专题。免注册费。资助或签证支持申请已于 2026 年 12 月 15 日截止。2027 年 2 月 15 日的截止日期仅适用于无需这两类支持的申请人。",
+          "sessions": []
+        }
+      ],
+      "edition_count": 1,
+      "latest_edition": {
+        "id": "edition:7b9e693dd982aa85",
+        "title": "Spring School on Superstring Theory and Related Topics",
+        "title_zh": "超弦理论及相关专题春季学校",
+        "detail_path": "opportunities/spring-school-on-superstring-theory-and-related-topics-c4b17e46.html",
+        "official_url": "https://indico.ictp.it/event/11419",
+        "source_url": "https://indico.ictp.it/event/11419",
+        "application_url": "https://indico.ictp.it/event/11419",
+        "location": "Budinich Lecture Hall, ICTP, Trieste, Italy",
+        "location_zh": "意大利的里雅斯特，ICTP 布迪尼奇报告厅",
+        "start_date": "2027-04-05",
+        "end_date": "2027-04-09",
+        "deadline": "2027-02-15",
+        "deadline_status": "uncertain",
+        "duration_days": 5,
+        "mode": "in-person",
+        "financial_summary": "Fee EUR 0",
+        "financial_summary_zh": "免注册费。资助或签证支持申请已于 2026 年 12 月 15 日截止。",
+        "funding_available": null,
+        "fee_eur": 0.0,
+        "topics": [
+          "physics"
+        ],
+        "primary_topics": [
+          "physics"
+        ],
+        "secondary_topics": [],
+        "summary": "The five-day school covers superstring theory and related topics through lectures by specialists in string theory and quantum field theory. Registration is free. The deadline for financial or visa support was 15 December 2026. Only applications without either type of support are due on 15 February 2027.",
+        "summary_zh": "课程为期五天，由弦论与量子场论学者讲授超弦理论及相关专题。免注册费。资助或签证支持申请已于 2026 年 12 月 15 日截止。2027 年 2 月 15 日的截止日期仅适用于无需这两类支持的申请人。",
         "sessions": []
       },
       "primary_topics": [

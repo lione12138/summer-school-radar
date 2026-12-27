@@ -321,10 +321,17 @@
       "programme_id": "programme:a9319e675af3dddc",
       "source_url": "https://summerstudents.desy.de/",
       "application_url": "https://summerstudents.desy.de/application/",
-      "countries": [],
-      "cities": [],
-      "venues": [],
-      "location_basis": "unknown",
+      "countries": [
+        "Germany"
+      ],
+      "cities": [
+        "Hamburg",
+        "Zeuthen"
+      ],
+      "venues": [
+        "DESY sites in Hamburg and Zeuthen"
+      ],
+      "location_basis": "named_location",
       "levels": [
         "undergraduate",
         "master"
@@ -358,7 +365,7 @@
       "type": "summer_research_programme",
       "organizer": "DESY Summer Student",
       "organizer_zh": "DESY Summer Student",
-      "location": "Europe",
+      "location": "DESY sites in Hamburg and Zeuthen",
       "location_zh": "德国汉堡或措伊滕（Zeuthen）",
       "mode": "in-person",
       "start_date": "2027-07-20",
@@ -1537,6 +1544,86 @@
       "sessions": []
     },
     {
+      "id": "utah-realm-reu:2027",
+      "edition_id": "utah-realm-reu:2027",
+      "programme_id": "utah-realm-reu",
+      "source_url": "https://atmos.utah.edu/get_involved/reu/how-to-apply.php",
+      "application_url": "https://atmos.utah.edu/get_involved/reu/how-to-apply.php",
+      "countries": [],
+      "cities": [],
+      "venues": [],
+      "location_basis": "unknown",
+      "levels": [
+        "undergraduate"
+      ],
+      "benefits": [
+        "salary",
+        "lodging",
+        "travel"
+      ],
+      "filter_topics": [],
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/research-experiences-for-undergraduates-reu-department-of--66e371af.html",
+      "programme_language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/research-experiences-for-undergraduates-reu-department-of--66e371af.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/research-experiences-for-undergraduates-reu-department-of--66e371af.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/research-experiences-for-undergraduates-reu-department-of--66e371af.html"
+      },
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/utah-realm-reu-2027-4e8d2bb0.html",
+      "language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/utah-realm-reu-2027-4e8d2bb0.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/utah-realm-reu-2027-4e8d2bb0.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/utah-realm-reu-2027-4e8d2bb0.html"
+      },
+      "official_url": "https://atmos.utah.edu/get_involved/reu/how-to-apply.php",
+      "title": "Research Experiences for Undergraduates (REU) – Department of Atmospheric Sciences",
+      "title_zh": "本科生科研体验（REU）——大气科学系",
+      "type": "summer_research_programme",
+      "organizer": "The University of Utah",
+      "organizer_zh": "The University of Utah",
+      "location": "Salt Lake City",
+      "location_zh": "盐湖城",
+      "mode": "in-person",
+      "start_date": "2027-05-24",
+      "end_date": "2027-07-30",
+      "duration_days": 68,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-02-13",
+      "application_status": "open",
+      "directory_tier": "funded-or-low-fee",
+      "funding_tier": "funded",
+      "financial_summary": "stipend, travel grant, accommodation support · $6000",
+      "financial_summary_zh": "津贴、差旅资助、住宿资助 · 金额未说明",
+      "fee": "",
+      "fee_eur": null,
+      "funding_available": true,
+      "funding_type": [
+        "stipend",
+        "travel grant",
+        "accommodation support"
+      ],
+      "funding_scope": "",
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "offered",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "offered",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "topics": [],
+      "primary_topics": [],
+      "secondary_topics": [],
+      "summary": "One of the main purposes of participating in an REU is to experience what a career in research is like. It is essentially a full-time job and is mentally demanding. You will be learning new research skills and gaining substantial knowledge about your specific research topic.",
+      "summary_zh": "参加REU的主要目的之一是体验科研职业是什么样的。这基本上是一份全职工作，对脑力要求很高。你将学习新的科研技能，并深入了解你所研究的具体课题。",
+      "eligibility": "To be eligible for this research opportunity you must be : a US citizen, US national, or US permanent resident enrolled as an undergraduate in a degree program leading to a baccalaureate or associate degree most accepted applicants will have a minimum grade point average of 2.75 Non-US students and graduating seniors are not eligible for this program … However, there is one exception: you may graduate with an associate (two-year) degree and still participate, provided that you are enrolled for fall 2027 to continue toward a four-year undergraduate degree.",
+      "eligibility_zh": "要获得该科研机会的资格，你必须是：美国公民、美国国民或美国永久居民，并且是攻读学士或副学士学位的本科在读生。大多数被录取的申请人最低平均绩点应为2.75。非美国学生和即将毕业的大四学生不符合该项目的资格……但有一个例外：你可以获得副学士（两年制）学位后毕业并仍可参加，前提是你已注册2027年秋季学期以继续攻读四年制本科学位。",
+      "sessions": []
+    },
+    {
       "id": "cuahsi-water-prediction-institute:2027",
       "edition_id": "cuahsi-water-prediction-institute:2027",
       "programme_id": "cuahsi-water-prediction-institute",
@@ -2539,6 +2626,103 @@
       "summary_zh": "在夏季，MaineHealth Institute for Research (MHIR) 通过 MHIR 暑期本科生研究项目为本科生提供参与全职生物医学研究项目的机会。MHIR 的研究涵盖其多个研究中心范围内的生物医学科学：Center for Molecular Medicine、Center for Clinical and Translational Science、Center for Interdisciplinary Population & Heath Research 和 Center for Applied Science & Technology，以及各临床科室的研究。",
       "eligibility": "",
       "eligibility_zh": "",
+      "sessions": []
+    },
+    {
+      "id": "oregon-state-robotics-reu:2027",
+      "edition_id": "oregon-state-robotics-reu:2027",
+      "programme_id": "oregon-state-robotics-reu",
+      "source_url": "https://engineering.oregonstate.edu/research/CoRIS/reu-robots-real-world",
+      "application_url": "https://etap.nsf.gov/award/7375/opportunity/12362",
+      "countries": [],
+      "cities": [],
+      "venues": [],
+      "location_basis": "unknown",
+      "levels": [
+        "undergraduate"
+      ],
+      "benefits": [
+        "salary"
+      ],
+      "filter_topics": [
+        "robotics",
+        "physics",
+        "mathematics",
+        "engineering",
+        "social science",
+        "psychology"
+      ],
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/reu-robots-in-the-real-world-5bcdcdd7.html",
+      "programme_language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/reu-robots-in-the-real-world-5bcdcdd7.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/reu-robots-in-the-real-world-5bcdcdd7.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/reu-robots-in-the-real-world-5bcdcdd7.html"
+      },
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/oregon-state-robotics-reu-2027-701087c1.html",
+      "language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/oregon-state-robotics-reu-2027-701087c1.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/oregon-state-robotics-reu-2027-701087c1.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/oregon-state-robotics-reu-2027-701087c1.html"
+      },
+      "official_url": "https://etap.nsf.gov/award/7375/opportunity/12362",
+      "title": "REU: Robots in the Real World",
+      "title_zh": "REU：现实世界中的机器人",
+      "type": "summer_research_programme",
+      "organizer": "Oregon State University College of Engineering",
+      "organizer_zh": "Oregon State University College of Engineering",
+      "location": "Corvallis, OR",
+      "location_zh": "俄勒冈州科瓦利斯",
+      "mode": "in-person",
+      "start_date": "2027-06-21",
+      "end_date": "2027-08-27",
+      "duration_days": 68,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-02-10",
+      "application_status": "open",
+      "directory_tier": "funded-or-low-fee",
+      "funding_tier": "funded",
+      "financial_summary": "Fee not stated · The program covers the cost of the housing; however, participants whose home permanent address are within a 30-mile radius of the Corvallis campus may not qualify for on-campus housing.",
+      "financial_summary_zh": "津贴 · 金额未说明",
+      "fee": "",
+      "fee_eur": null,
+      "funding_available": true,
+      "funding_type": [
+        "stipend"
+      ],
+      "funding_scope": "The program covers the cost of the housing; however, participants whose home permanent address are within a 30-mile radius of the Corvallis campus may not qualify for on-campus housing.",
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "offered",
+        "support_scope": "The program covers the cost of the housing; however, participants whose home permanent address are within a 30-mile radius of the Corvallis campus may not qualify for on-campus housing.",
+        "accommodation": "conditional",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "topics": [
+        "robotics",
+        "physics",
+        "mathematics",
+        "engineering",
+        "social science",
+        "psychology"
+      ],
+      "primary_topics": [
+        "robotics",
+        "physics",
+        "mathematics",
+        "engineering",
+        "social science",
+        "psychology"
+      ],
+      "secondary_topics": [],
+      "summary": "Thank you for your interest in our 10-week \"Robots in the Real World\" summer Research Experiences for Undergraduates Site, which has been running for thirteen years, most recently supported by the National Science Foundation under award CNS 2349747. This year's program will run from June 21 to August 27, 2027 on the main OSU campus in Corvallis, OR. We offer research experiences in all areas of robotics, for students with backgrounds in computer science, mechanical engineering, electrical engineering, mathematics, physics, social science, or any closely related fields. The specific projects for 2027 are listed on the project page.",
+      "summary_zh": "感谢您对我们为期10周的“现实世界中的机器人”暑期本科生研究体验项目的关注。该项目已运行十三年，最近由美国国家科学基金会通过奖项CNS 2349747资助。今年的项目将于2027年6月21日至8月27日在俄勒冈州科瓦利斯的OSU主校区举行。我们为具有计算机科学、机械工程、电气工程、数学、物理、社会科学或任何密切相关领域背景的学生提供机器人学各领域的研究体验。2027年的具体项目列在项目页面上。",
+      "eligibility": "Cumulative GPA above 3.0 US Citizen or Permanent Resident Enrollment in an accredited college or university as an undergraduate in Fall 2027 Personal Health Insurance",
+      "eligibility_zh": "累计GPA高于3.0；美国公民或永久居民；2027年秋季在经认证的学院或大学注册为本科生；个人健康保险",
       "sessions": []
     },
     {
@@ -5654,6 +5838,102 @@
       "sessions": []
     },
     {
+      "id": "ntua-euro-sustainable-supply-chains:2027",
+      "edition_id": "ntua-euro-sustainable-supply-chains:2027",
+      "programme_id": "ntua-euro-sustainable-supply-chains",
+      "source_url": "https://orlog.simor.ntua.gr/index.php/phd-school-2027",
+      "application_url": "https://orlog.simor.ntua.gr/index.php/phd-school-2027",
+      "countries": [],
+      "cities": [],
+      "venues": [
+        "National Technical University of Athens, Greece – Zografou Campus"
+      ],
+      "location_basis": "unknown",
+      "levels": [
+        "phd",
+        "early-career"
+      ],
+      "benefits": [],
+      "filter_topics": [
+        "sustainability",
+        "engineering",
+        "education research",
+        "design",
+        "supply chain management",
+        "circular economy"
+      ],
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/euro-phd-school-on-sustainable-supply-chains-575634ac.html",
+      "programme_language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/euro-phd-school-on-sustainable-supply-chains-575634ac.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/euro-phd-school-on-sustainable-supply-chains-575634ac.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/euro-phd-school-on-sustainable-supply-chains-575634ac.html"
+      },
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/ntua-euro-sustainable-supply-chains-2027-beceb691.html",
+      "language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/ntua-euro-sustainable-supply-chains-2027-beceb691.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/ntua-euro-sustainable-supply-chains-2027-beceb691.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/ntua-euro-sustainable-supply-chains-2027-beceb691.html"
+      },
+      "official_url": "https://orlog.simor.ntua.gr/index.php/phd-school-2027",
+      "title": "EURO PhD School on Sustainable Supply Chains 2027",
+      "title_zh": "EURO 可持续供应链博士学校 2027",
+      "type": "summer school",
+      "organizer": "EURO Working Group on Sustainable Supply Chains (EWG-SSC) in cooperation with the Laboratory of Operational Research and Logistics (ORLOG) of the School of Mechanical Engineering, National Technical University of Athens",
+      "organizer_zh": "EURO Working Group on Sustainable Supply Chains (EWG-SSC) in cooperation with the Laboratory of Operational Research and Logistics (ORLOG) of the School of Mechanical Engineering, National Technical University of Athens",
+      "location": "National Technical University of Athens, Greece – Zografou Campus",
+      "location_zh": "National Technical University of Athens, Greece – Zografou Campus",
+      "mode": "in-person",
+      "start_date": "2027-06-14",
+      "end_date": "2027-06-17",
+      "duration_days": 4,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-02-22",
+      "application_status": "open",
+      "directory_tier": "funded-or-low-fee",
+      "funding_tier": "low-fee",
+      "financial_summary": "Fee about EUR 75",
+      "financial_summary_zh": "费用约 EUR 75",
+      "fee": "€75 per participant",
+      "fee_eur": 75.0,
+      "funding_available": null,
+      "funding_type": [],
+      "funding_scope": "",
+      "financial_terms": {
+        "participation_fee": "€75 per participant",
+        "fee_eur": 75.0,
+        "fee_status": "stated",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "paid",
+        "fee_options": []
+      },
+      "topics": [
+        "sustainability",
+        "engineering",
+        "education research",
+        "design",
+        "supply chain management",
+        "circular economy"
+      ],
+      "primary_topics": [
+        "sustainability",
+        "engineering",
+        "education research",
+        "design",
+        "supply chain management",
+        "circular economy"
+      ],
+      "secondary_topics": [],
+      "summary": "In-class lectures by internationally renowned academics, tutorials, and supervised training on selected topics at the interface of Operational Research and Sustainable Supply Chains; opportunity to discuss own PhD research with peers and expert lecturers from the field; supervised work on case studies. Dates: 14–17 June 2027 (lectures & tutorials), 18–19 June 2027 (optional participation in the 6th Conference on Sustainable Supply Chains).",
+      "summary_zh": "由国际知名学者进行课堂授课、辅导，并围绕运筹学与可持续供应链交叉领域的选定主题开展有指导的培训；有机会与同行及该领域专家讲师讨论自己的博士研究；在指导下开展案例研究。日期：2027年6月14–17日（讲座与辅导），2027年6月18–19日（可选参加第6届可持续供应链会议）。",
+      "eligibility": "Candidates should: Be from, or be studying in, a EURO member society country. Be enrolled in a PhD programme with a topic relevant to the PhD School topic area. Preference will be given to applicants in the first two years of their PhD. Positions may be offered to early career researchers if not filled by PhD students. Have sufficient quantitative background (e.g. through their undergraduate degree) to follow the PhD School. Have good knowledge of the English language. Be motivated to explore the application of OR tools and techniques to support decision-making towards sustainable supply chains. Preference will be given to applicants who have not previously received support from EURO for other PhD schools.",
+      "eligibility_zh": "申请人应：来自 EURO 成员学会所在国家，或正在该国学习。已注册博士项目，且研究主题与博士学校主题领域相关。优先考虑博士前两年的申请人。若博士学生名额未满，可能向早期职业研究人员提供名额。具备足够的定量背景（例如通过本科学位获得），以跟上博士学校课程。具备良好的英语知识。有动力探索应用 OR 工具和技术支持面向可持续供应链的决策。优先考虑此前未获得 EURO 对其他博士学校资助的申请人。",
+      "sessions": []
+    },
+    {
       "id": "viasm-iamp-probability-mathematical-physics:2027",
       "edition_id": "viasm-iamp-probability-mathematical-physics:2027",
       "programme_id": "viasm-iamp-probability-mathematical-physics",
@@ -5926,182 +6206,6 @@
       "summary_zh": "The Institute for Scientist & Engineer Educators (ISEE) at University of California Observatories and the University of California, Berkeley is pleased to announce the 2027 AstroTech Summer School to be held on the UC Berkeley campus June 21-25, 2027 . The AstroTech Summer School is designed for upper-level undergraduate students and early graduate students interested in pursuing a career in astronomical instrumentation and with a demonstrated interest in creating communities of practice where all students are welcome.",
       "eligibility": "The AstroTech Summer School is designed for upper-level undergraduate students and early graduate students interested in pursuing a career in astronomical instrumentation and with a demonstrated interest in creating communities of practice where all students are welcome. Individuals studying astronomy, engineering, physics, or computer science are invited to apply. Applicants should have some knowledge of astronomy/astrophysics.",
       "eligibility_zh": "AstroTech暑期学校面向有意从事天文仪器职业、并明确有兴趣创建欢迎所有学生的实践社群的高年级本科生和早期研究生。学习天文学、工程学、物理学或计算机科学的个人均可申请。申请者应具备一定的天文学/天体物理学知识。",
-      "sessions": []
-    },
-    {
-      "id": "opportunities/spring-college-in-the-physics-of-complex-systems-223446f8",
-      "edition_id": "edition:6024ea4de6c2efb5",
-      "programme_id": "programme:45fcb50a3b1593be",
-      "source_url": "https://indico.ictp.it/event/11412",
-      "application_url": "https://e-applications.ictp.it/applicant/login/4338",
-      "countries": [
-        "Italy"
-      ],
-      "cities": [],
-      "venues": [],
-      "location_basis": "country_label",
-      "levels": [
-        "master",
-        "phd"
-      ],
-      "benefits": [],
-      "filter_topics": [
-        "physics",
-        "statistical physics",
-        "engineering",
-        "neuroscience",
-        "economics"
-      ],
-      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/spring-college-in-the-physics-of-complex-systems-701c4578.html",
-      "programme_language_urls": {
-        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/spring-college-in-the-physics-of-complex-systems-701c4578.html",
-        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/spring-college-in-the-physics-of-complex-systems-701c4578.html",
-        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/spring-college-in-the-physics-of-complex-systems-701c4578.html"
-      },
-      "url": "https://lione12138.github.io/summer-school-radar/opportunities/spring-college-in-the-physics-of-complex-systems-223446f8.html",
-      "language_urls": {
-        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/spring-college-in-the-physics-of-complex-systems-223446f8.html",
-        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/spring-college-in-the-physics-of-complex-systems-223446f8.html",
-        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/spring-college-in-the-physics-of-complex-systems-223446f8.html"
-      },
-      "official_url": "https://e-applications.ictp.it/applicant/login/4338",
-      "title": "Spring College in the Physics of Complex Systems",
-      "title_zh": "复杂系统物理学春季学院",
-      "type": "spring college",
-      "organizer": "ICTP and SISSA",
-      "organizer_zh": "ICTP and SISSA",
-      "location": "ICTP Kastler Lecture Hall (AGH) Adriatico Guest House - Kastler Lecture Hall Riva Massimiliano e Carlotta, Grignano I - 34151 Trieste (Italy)",
-      "location_zh": "ICTP Kastler Lecture Hall (AGH) Adriatico Guest House - Kastler Lecture Hall Riva Massimiliano e Carlotta, Grignano I - 34151 Trieste (Italy)",
-      "mode": "in-person",
-      "start_date": "2027-02-15",
-      "end_date": "2027-03-12",
-      "duration_days": 26,
-      "flexible_research_dates": false,
-      "application_deadline": "2026-11-01",
-      "application_status": "closed",
-      "directory_tier": "programme-library",
-      "funding_tier": null,
-      "financial_summary": "Fee EUR 0 · A limited number of grants are available to support the attendance of selected participants, with priority given to participants from developing countries.",
-      "financial_summary_zh": "competitive grant · 金额未说明",
-      "fee": "Free registration; competitive grants for selected participants",
-      "fee_eur": 0.0,
-      "funding_available": true,
-      "funding_type": [
-        "competitive grant"
-      ],
-      "funding_scope": "A limited number of grants are available to support the attendance of selected participants, with priority given to participants from developing countries.",
-      "financial_terms": {
-        "participation_fee": "Free registration; competitive grants for selected participants",
-        "fee_eur": 0.0,
-        "fee_status": "stated",
-        "support_status": "conditional",
-        "support_scope": "A limited number of grants are available to support the attendance of selected participants, with priority given to participants from developing countries.",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "free",
-        "fee_options": []
-      },
-      "topics": [
-        "physics",
-        "statistical physics",
-        "engineering",
-        "neuroscience",
-        "economics"
-      ],
-      "primary_topics": [
-        "physics"
-      ],
-      "secondary_topics": [
-        "statistical physics",
-        "engineering",
-        "neuroscience",
-        "economics"
-      ],
-      "summary": "The Spring College on the Physics of Complex Systems aims to expose students to a selection of topics at the forefront of research during an intensive, 4-week programme.",
-      "summary_zh": "复杂系统物理学春季学院旨在通过为期4周的密集课程，让学生接触研究前沿的一系列专题。",
-      "eligibility": "The Spring College is part of the PCS Master programme and it is open to qualified Master and PhD students, and to young researchers.",
-      "eligibility_zh": "春季学院是PCS硕士项目的一部分，面向符合条件的硕士生、博士生和年轻研究人员开放。",
-      "sessions": []
-    },
-    {
-      "id": "opportunities/spring-school-on-superstring-theory-and-related-topics-c4b17e46",
-      "edition_id": "edition:7b9e693dd982aa85",
-      "programme_id": "programme:559461c698b17b1b",
-      "source_url": "https://indico.ictp.it/event/11419",
-      "application_url": "https://indico.ictp.it/event/11419",
-      "countries": [
-        "Italy"
-      ],
-      "cities": [
-        "Trieste"
-      ],
-      "venues": [],
-      "location_basis": "country_label",
-      "levels": [],
-      "benefits": [],
-      "filter_topics": [
-        "physics"
-      ],
-      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/spring-school-on-superstring-theory-and-related-topics-a4fd3507.html",
-      "programme_language_urls": {
-        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/spring-school-on-superstring-theory-and-related-topics-a4fd3507.html",
-        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/spring-school-on-superstring-theory-and-related-topics-a4fd3507.html",
-        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/spring-school-on-superstring-theory-and-related-topics-a4fd3507.html"
-      },
-      "url": "https://lione12138.github.io/summer-school-radar/opportunities/spring-school-on-superstring-theory-and-related-topics-c4b17e46.html",
-      "language_urls": {
-        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/spring-school-on-superstring-theory-and-related-topics-c4b17e46.html",
-        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/spring-school-on-superstring-theory-and-related-topics-c4b17e46.html",
-        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/spring-school-on-superstring-theory-and-related-topics-c4b17e46.html"
-      },
-      "official_url": "https://indico.ictp.it/event/11419",
-      "title": "Spring School on Superstring Theory and Related Topics",
-      "title_zh": "超弦理论及相关专题春季学校",
-      "type": "spring school",
-      "organizer": "ICTP in collaboration with INFN",
-      "organizer_zh": "国际理论物理中心（ICTP）与意大利国家核物理研究所（INFN）",
-      "location": "Budinich Lecture Hall, ICTP, Trieste, Italy",
-      "location_zh": "意大利的里雅斯特，ICTP 布迪尼奇报告厅",
-      "mode": "in-person",
-      "start_date": "2027-04-05",
-      "end_date": "2027-04-09",
-      "duration_days": 5,
-      "flexible_research_dates": false,
-      "application_deadline": "2027-02-15",
-      "application_status": "open",
-      "directory_tier": "funded-or-low-fee",
-      "funding_tier": "low-fee",
-      "financial_summary": "Fee EUR 0",
-      "financial_summary_zh": "免注册费。资助或签证支持申请已于 2026 年 12 月 15 日截止。",
-      "fee": "no registration fee",
-      "fee_eur": 0.0,
-      "funding_available": null,
-      "funding_type": [],
-      "funding_scope": "",
-      "financial_terms": {
-        "participation_fee": "no registration fee",
-        "fee_eur": 0.0,
-        "fee_status": "stated",
-        "support_status": "unknown",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "free",
-        "fee_options": []
-      },
-      "topics": [
-        "physics"
-      ],
-      "primary_topics": [
-        "physics"
-      ],
-      "secondary_topics": [],
-      "summary": "The five-day school covers superstring theory and related topics through lectures by specialists in string theory and quantum field theory. Registration is free. The deadline for financial or visa support was 15 December 2026. Only applications without either type of support are due on 15 February 2027.",
-      "summary_zh": "课程为期五天，由弦论与量子场论学者讲授超弦理论及相关专题。免注册费。资助或签证支持申请已于 2026 年 12 月 15 日截止。2027 年 2 月 15 日的截止日期仅适用于无需这两类支持的申请人。",
-      "eligibility": "Theoretical physicists or mathematicians familiar with quantum field theory, general relativity and string theory. Applicants may submit a poster abstract.",
-      "eligibility_zh": "面向具备量子场论、广义相对论与弦论基础的理论物理学者和数学研究者。申请人可提交海报摘要。",
       "sessions": []
     },
     {
@@ -11139,6 +11243,102 @@
       "sessions": []
     },
     {
+      "id": "ufscar-spsas-marine-genomics:2027",
+      "edition_id": "ufscar-spsas-marine-genomics:2027",
+      "programme_id": "ufscar-spsas-marine-genomics",
+      "source_url": "https://www.lmpb.ufscar.br/ESCA/",
+      "application_url": "https://www.lmpb.ufscar.br/ESCA/",
+      "countries": [
+        "Brazil"
+      ],
+      "cities": [
+        "North Coast of São Paulo"
+      ],
+      "venues": [],
+      "location_basis": "country_label",
+      "levels": [
+        "master",
+        "phd",
+        "postdoc",
+        "early-career"
+      ],
+      "benefits": [
+        "lodging",
+        "travel",
+        "meals"
+      ],
+      "filter_topics": [
+        "bioinformatics",
+        "dynamical systems"
+      ],
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/marine-genomics-advanced-school-7fe7b9ab.html",
+      "programme_language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/marine-genomics-advanced-school-7fe7b9ab.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/marine-genomics-advanced-school-7fe7b9ab.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/marine-genomics-advanced-school-7fe7b9ab.html"
+      },
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/ufscar-spsas-marine-genomics-2027-d8ab1d13.html",
+      "language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/ufscar-spsas-marine-genomics-2027-d8ab1d13.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/ufscar-spsas-marine-genomics-2027-d8ab1d13.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/ufscar-spsas-marine-genomics-2027-d8ab1d13.html"
+      },
+      "official_url": "https://www.lmpb.ufscar.br/ESCA/",
+      "title": "Marine Genomics Advanced School 2027",
+      "title_zh": "Marine Genomics Advanced School 2027",
+      "type": "research training",
+      "organizer": "Federal University of São Carlos Marine Genomics Advanced School",
+      "organizer_zh": "Federal University of São Carlos Marine Genomics Advanced School",
+      "location": "Ubatuba, North Coast of São Paulo, Brazil",
+      "location_zh": "巴西圣保罗州北海岸乌巴图巴",
+      "mode": "in-person",
+      "start_date": "2027-05-11",
+      "end_date": "2027-05-20",
+      "duration_days": 10,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-01-10",
+      "application_status": "open",
+      "directory_tier": "competitive-funding",
+      "funding_tier": "competitive",
+      "financial_summary": "travel grant, accommodation support, meal support · amount not stated",
+      "financial_summary_zh": "差旅资助、住宿资助、meal support · 金额未说明",
+      "fee": "",
+      "fee_eur": null,
+      "funding_available": true,
+      "funding_type": [
+        "travel grant",
+        "accommodation support",
+        "meal support"
+      ],
+      "funding_scope": "",
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "conditional",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "conditional",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "topics": [
+        "bioinformatics",
+        "dynamical systems"
+      ],
+      "primary_topics": [
+        "bioinformatics",
+        "dynamical systems"
+      ],
+      "secondary_topics": [],
+      "summary": "Mathematician working on dynamical systems, ergodic theory, systems biology, bioinformatics and mathematical modelling applied to genomics, bringing quantitative approaches to complex systems and microbial biodiversity.",
+      "summary_zh": "从事动力系统、遍历理论、系统生物学、生物信息学及应用于基因组学的数学建模的数学家，将定量方法引入复杂系统和微生物生物多样性研究。",
+      "eligibility": "The School is for graduate students (master's and PhD), postdocs and early-career researchers working in marine genomics, microbial ecology, ocean biodiversity, bioinformatics or omics applied to the oceans.",
+      "eligibility_zh": "该学校面向从事海洋基因组学、微生物生态学、海洋生物多样性、生物信息学或海洋组学应用的研究生（硕士和博士）、博士后及早期职业研究人员。",
+      "sessions": []
+    },
+    {
       "id": "scor-estuaries-salt-intrusion:2027",
       "edition_id": "scor-estuaries-salt-intrusion:2027",
       "programme_id": "scor-estuaries-salt-intrusion",
@@ -13416,6 +13616,113 @@
       "eligibility": "Open to: Asia-Pacific. Postdoctoral Fellows PhD Students Master Students Bachelor Students Medical Doctors (MD)",
       "eligibility_zh": "面向：亚太地区。博士后研究员、博士生、硕士生、本科生、医学博士（MD）",
       "sessions": []
+    },
+    {
+      "id": "bgu-summer-archaeology:2027",
+      "edition_id": "bgu-summer-archaeology:2027",
+      "programme_id": "bgu-summer-archaeology",
+      "source_url": "https://www.bgu.ac.il/en/study/short-term-programs/summer-programs/dig",
+      "application_url": "https://www.tfaforms.com/5204695",
+      "countries": [],
+      "cities": [],
+      "venues": [],
+      "location_basis": "unknown",
+      "levels": [
+        "undergraduate",
+        "graduate"
+      ],
+      "benefits": [],
+      "filter_topics": [
+        "archaeology",
+        "history"
+      ],
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/bgu-summer-archaeology-excavation-program-14c37e33.html",
+      "programme_language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/bgu-summer-archaeology-excavation-program-14c37e33.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/bgu-summer-archaeology-excavation-program-14c37e33.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/bgu-summer-archaeology-excavation-program-14c37e33.html"
+      },
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/bgu-summer-archaeology-2027-e140c44e.html",
+      "language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/bgu-summer-archaeology-2027-e140c44e.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/bgu-summer-archaeology-2027-e140c44e.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/bgu-summer-archaeology-2027-e140c44e.html"
+      },
+      "official_url": "https://www.tfaforms.com/5204695",
+      "title": "BGU Summer Archaeology Excavation Program",
+      "title_zh": "BGU夏季考古发掘项目",
+      "type": "research training",
+      "organizer": "Ben-Gurion University of the Negev",
+      "organizer_zh": "Ben-Gurion University of the Negev",
+      "location": "Hannathon, northern Israel",
+      "location_zh": "以色列北部Hannathon",
+      "mode": "in-person",
+      "start_date": "2027-07-17",
+      "end_date": "2027-08-12",
+      "duration_days": 13,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-05-15",
+      "application_status": "open",
+      "directory_tier": "verified-self-funded",
+      "funding_tier": "self-funded",
+      "financial_summary": "$950 per participant for one session $1,830 per participant for both sessions",
+      "financial_summary_zh": "费用：$950 per participant for one session $1,830 per participant for both sessions",
+      "fee": "$950 per participant for one session $1,830 per participant for both sessions",
+      "fee_eur": 902.5,
+      "funding_available": null,
+      "funding_type": [],
+      "funding_scope": "",
+      "financial_terms": {
+        "participation_fee": "$950 per participant for one session $1,830 per participant for both sessions",
+        "fee_eur": 902.5,
+        "fee_status": "stated",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "paid",
+        "fee_options": [
+          {
+            "amount": 950.0,
+            "currency": "USD",
+            "conditions": "per participant for one session"
+          },
+          {
+            "amount": 1830.0,
+            "currency": "USD",
+            "conditions": "per participant for both sessions"
+          }
+        ]
+      },
+      "topics": [
+        "archaeology",
+        "history"
+      ],
+      "primary_topics": [
+        "archaeology"
+      ],
+      "secondary_topics": [
+        "history"
+      ],
+      "summary": "The Field Techniques in Archaeology course offers hands-on training in the methods and practices of modern field archaeology, with a focus on prehistoric, Near Eastern, and classical archaeology. Utilizing real-world case studies from excavation sites managed by the Department of Archaeology at Ben-Gurion University of the Negev, students gain invaluable, practical experience in archaeological fieldwork.",
+      "summary_zh": "考古实地技术课程提供现代田野考古方法与实践的动手培训，重点涵盖史前考古、近东考古和古典考古。课程利用Ben-Gurion University of the Negev考古系管理的发掘遗址中的真实案例，使学生获得宝贵的考古田野工作实践经验。",
+      "eligibility": "The BGU Summer Archaeology Program welcomes international undergraduate and graduate students from all academic backgrounds who are interested in archaeology, history, or related fields. No prior experience is required , but participants should be prepared for physical outdoor activities and have proficiency in English.",
+      "eligibility_zh": "BGU夏季考古项目欢迎所有学术背景、对考古学、历史学或相关领域感兴趣的国际本科生和研究生。无需相关经验，但参与者应做好参加户外体力活动的准备，并具备英语能力。",
+      "sessions": [
+        {
+          "name": "First session",
+          "start_date": "2027-07-17",
+          "end_date": "2027-07-29",
+          "application_deadline": null
+        },
+        {
+          "name": "Second session",
+          "start_date": "2027-07-31",
+          "end_date": "2027-08-12",
+          "application_deadline": null
+        }
+      ]
     },
     {
       "id": "opportunities/mcdm-summer-school-2027-91166546",
