@@ -1743,6 +1743,62 @@
       }
     },
     {
+      "title": "Georgia Tech EAS REU Program",
+      "url": "https://easreu.eas.gatech.edu/node/8",
+      "organizer": "Georgia Tech School of Earth and Atmospheric Sciences",
+      "source_layer": "discovery",
+      "location": "",
+      "dates": {
+        "start": "2027-05-23",
+        "end": "2027-07-30",
+        "duration_days": 69
+      },
+      "deadline": "2027-02-15",
+      "deadline_status": "open",
+      "financial_access_status": "funded",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [
+        "climate",
+        "atmospheric science",
+        "oceanography"
+      ],
+      "needs_review": [
+        "in-person status is uncertain"
+      ],
+      "confidence": 0.75,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.75,
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "offered",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {
+        "climate": "nces, planetary science, atmospheric sciences, oceanography, and climate science. In addition to full time research, undergraduate researchers will participate in a number",
+        "atmospheric science": "U Program - Summer 2027 Georgia Tech Broadening Participation in Atmospheric Science, Oceanography, and Geosciences Summer Research Experiences for Undergraduates (REU) Program Program",
+        "oceanography": "27 Georgia Tech Broadening Participation in Atmospheric Science, Oceanography, and Geosciences Summer Research Experiences for Undergraduates (REU) Program Program Dates: Sunday"
+      },
+      "evidence": {
+        "deadline": "Application Deadline: Monday, February 15th, 2027",
+        "duration": "May 23rd, 2027 - Friday, July 30th, 2027",
+        "fee": "",
+        "funding": "Participants will receive a stipend of $7,000, travel allowances, and apartment-style housing on the Georgia Tech campus.",
+        "mode": ""
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
       "title": "International Summer School in Critical Theory 2027. Expropriation and Socialization - KTB",
       "url": "https://criticaltheoryinberlin.de/en/summer_school/international-summer-school-in-critical-theory-2027-expropriation-and-socialization/",
       "organizer": "KTB",
@@ -2144,6 +2200,60 @@
       }
     },
     {
+      "title": "17th HISTORY OF EDUCATION DOCTORAL SUMMER SCHOOL (HEDSS)",
+      "url": "https://eera-ecer.de/seasonschools/2027-histories-of-education-doctoral-summer-school",
+      "organizer": "",
+      "source_layer": "discovery",
+      "location": "University of the Balearic Islands, Palma (Mallorca), Spain",
+      "dates": {
+        "start": "2027-06-30",
+        "end": "2027-07-03",
+        "duration_days": 4
+      },
+      "deadline": "2026-12-31",
+      "deadline_status": "open",
+      "financial_access_status": "low-fee",
+      "fee": "free of charge",
+      "fee_eur": 0.0,
+      "topics": [
+        "history",
+        "education research"
+      ],
+      "needs_review": [
+        "conditional support needs coverage and eligibility review"
+      ],
+      "confidence": 1.0,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 1.0,
+      "financial_terms": {
+        "participation_fee": "free of charge",
+        "fee_eur": 0.0,
+        "fee_status": "stated",
+        "support_status": "conditional",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "free",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {
+        "education research": "Paedagogica Historica History of Education Society, UK European Educational Research Association (EERA) International Standing Conference for the History of Education (ISCHE) Departame",
+        "history": "2027 - Histories of Education Doctoral Summer School 17th HISTORY OF EDUCATION DOCTORAL SUMMER SCHOOL (HEDSS) Summer School Dates: 30 June – 3 July 2027 Venue: Unive"
+      },
+      "evidence": {
+        "deadline": "Application deadline: 31 December 2026",
+        "duration": "30 June – 3 July 2027",
+        "fee": "free of charge",
+        "funding": "ISCHE travel bursaries are available to students from low-GDP countries.",
+        "mode": "Venue: University of the Balearic Islands, Palma (Mallo"
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
       "title": "Telomeres and the Aging Brain: From Molecular Clocks to Diagnostic Innovation",
       "url": "https://ibro.org/training-opportunity/srilanka2027/",
       "organizer": "IBRO",
@@ -2190,6 +2300,67 @@
         "fee": "",
         "funding": "What costs are covered for participants? Travel Meals School fees Accommodation (for international students) Local Transportation (for international students)",
         "mode": "Location (Format): Homagama, Sri Lanka (In-Person)"
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
+      "title": "LERU Doctoral Summer School 2027, Sweden",
+      "url": "https://natur.cuni.cz/en/faculty/foreign-affairs/news/news/11959-leru-doctoral-summer-school-2027-sweden?casChecked=1",
+      "organizer": "Lund University",
+      "source_layer": "discovery",
+      "location": "",
+      "dates": {
+        "start": "2027-06-13",
+        "end": "2027-06-18",
+        "duration_days": 6
+      },
+      "deadline": "2027-01-11",
+      "deadline_status": "open",
+      "financial_access_status": "funded",
+      "fee": "of €600",
+      "fee_eur": 600.0,
+      "topics": [
+        "climate",
+        "climate change"
+      ],
+      "needs_review": [
+        "in-person status is uncertain"
+      ],
+      "confidence": 0.75,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.75,
+      "financial_terms": {
+        "participation_fee": "of €600",
+        "fee_eur": 600.0,
+        "fee_status": "stated",
+        "support_status": "offered",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "offered",
+        "cost_status": "paid",
+        "fee_options": []
+      },
+      "benefit_facts": [
+        {
+          "benefit": "travel",
+          "status": "covered",
+          "evidence": "Travel costs will be covered by the Rectorate of Charles University (RUK) through reimbursement to the faculty.",
+          "source_url": "https://natur.cuni.cz/en/faculty/foreign-affairs/news/news/11959-leru-doctoral-summer-school-2027-sweden?casChecked=1"
+        }
+      ],
+      "topic_evidence": {
+        "climate": "om 13 – 18 June 2027 . Theme of the summer school: “ Approaching Climate Change - Different Perspectives and Methods ”. This summer school is designed to provide doctoral c",
+        "climate change": "om 13 – 18 June 2027 . Theme of the summer school: “ Approaching Climate Change - Different Perspectives and Methods ”. This summer school is designed to provide doctoral candidat"
+      },
+      "evidence": {
+        "deadline": "Deadline for applications: 11 January 2027",
+        "duration": "13 – 18 June 2027",
+        "fee": "of €600",
+        "funding": "Travel costs will be covered by the Rectorate of Charles University (RUK) through reimbursement to the faculty.",
+        "mode": ""
       },
       "ai_advisory": {
         "available": false
@@ -2579,72 +2750,6 @@
       }
     },
     {
-      "title": "SustainERA Summer School 2027 – an international opportunity for PhD students in Tallinn",
-      "url": "https://pb.edu.pl/sjo/en/2026/12/15/sustainera-summer-school-2027-an-international-opportunity-for-phd-students-in-tallinn/",
-      "organizer": "Tallinn University",
-      "source_layer": "discovery",
-      "location": "Tallinn, Estonia Participation: free of charge Travel and accommodation costs: covered by participan",
-      "dates": {
-        "start": "2027-06-07",
-        "end": "2027-06-11",
-        "duration_days": 5
-      },
-      "deadline": "2027-02-01",
-      "deadline_status": "open",
-      "financial_access_status": "low-fee",
-      "fee": "free of charge",
-      "fee_eur": 0.0,
-      "topics": [
-        "sustainability"
-      ],
-      "needs_review": [
-        "conflicting benefit coverage statements",
-        "financial coverage evidence is contradictory"
-      ],
-      "confidence": 1.0,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 1.0,
-      "financial_terms": {
-        "participation_fee": "free of charge",
-        "fee_eur": 0.0,
-        "fee_status": "stated",
-        "support_status": "conflicting",
-        "support_scope": "",
-        "accommodation": "not_covered",
-        "meals": "unknown",
-        "travel_support": "not_covered",
-        "cost_status": "free",
-        "fee_options": []
-      },
-      "benefit_facts": [
-        {
-          "benefit": "accommodation",
-          "status": "not_covered",
-          "evidence": "Key information: Dates: 7–11 June 2027 Location: Tallinn, Estonia Participation: free of charge Travel and accommodation costs: covered by participants (the organisers encourage participants to apply for an Erasmus+ mobility grant) Lunches and excursions: covered by the host institution Certificate of completion and 2 ECTS credits upon successful completion of the summer school Application deadline: 1 February 2027.",
-          "source_url": "https://pb.edu.pl/sjo/en/2026/12/15/sustainera-summer-school-2027-an-international-opportunity-for-phd-students-in-tallinn/"
-        },
-        {
-          "benefit": "travel",
-          "status": "not_covered",
-          "evidence": "Key information: Dates: 7–11 June 2027 Location: Tallinn, Estonia Participation: free of charge Travel and accommodation costs: covered by participants (the organisers encourage participants to apply for an Erasmus+ mobility grant) Lunches and excursions: covered by the host institution Certificate of completion and 2 ECTS credits upon successful completion of the summer school Application deadline: 1 February 2027.",
-          "source_url": "https://pb.edu.pl/sjo/en/2026/12/15/sustainera-summer-school-2027-an-international-opportunity-for-phd-students-in-tallinn/"
-        }
-      ],
-      "topic_evidence": {
-        "sustainability": "n to PhD students from all disciplines whose research relates to sustainability and the ecosocial transition. The interdisciplinary programme will explore the theoretical, methodo"
-      },
-      "evidence": {
-        "deadline": "Application deadline: 1 February 2027",
-        "duration": "7–11 June 2027",
-        "fee": "free of charge",
-        "funding": "Key information: Dates: 7–11 June 2027 Location: Tallinn, Estonia Participation: free of charge Travel and accommodation costs: covered by participants (the organisers encourage participants to apply for an Erasmus+ mobility grant) Lunches and excursions: covered by the host institution Certificate of completion and 2 ECTS credits upon successful completion of the summer school Application deadline: 1 February 2027.",
-        "mode": ""
-      },
-      "ai_advisory": {
-        "available": false
-      }
-    },
-    {
       "title": "Karthaus summerschool",
       "url": "https://www.projects.science.uu.nl/iceclimate/karthaus/index.php",
       "organizer": "Karthaus Summer School",
@@ -2791,6 +2896,64 @@
       }
     },
     {
+      "title": "Summer School 2027",
+      "url": "https://www.universiteitleiden.nl/en/humanities/institute-for-area-studies/arabic-studies/summer-school",
+      "organizer": "",
+      "source_layer": "discovery",
+      "location": "",
+      "dates": {
+        "start": "2027-08-16",
+        "end": "2027-08-27",
+        "duration_days": 12
+      },
+      "deadline": "2027-05-03",
+      "deadline_status": "open",
+      "financial_access_status": "self-funded",
+      "fee": "€ 750 Level : The course is meant for graduate students (MA and PhD) and researchers",
+      "fee_eur": 750.0,
+      "topics": [
+        "law",
+        "education research",
+        "archaeology"
+      ],
+      "needs_review": [
+        "conditional support needs coverage and eligibility review",
+        "in-person status is uncertain",
+        "fee exceeds EUR 400 without explicit funding"
+      ],
+      "confidence": 0.75,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.75,
+      "financial_terms": {
+        "participation_fee": "€ 750 Level : The course is meant for graduate students (MA and PhD) and researchers",
+        "fee_eur": 750.0,
+        "fee_status": "stated",
+        "support_status": "conditional",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "paid",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {
+        "law": "rganisation Archaeology Governance and Global Affairs Humanities Law Medicine/LUMC Science Social and Behavioural Sciences African Studies Centre Leiden Honours Academy",
+        "education research": "or person and select category Searchterm All categories Persons Education Research News Events Dossiers Locations Courses Vacancies Other Keywords Search nl en Arabic Studies Summer",
+        "archaeology": "pen Days Master's Open Days Admission & Application Organisation Archaeology Governance and Global Affairs Humanities Law Medicine/LUMC Science Social and Behavioural Sciences"
+      },
+      "evidence": {
+        "deadline": "deadline for application is May 3, 2027",
+        "duration": "16 August - 27 August 2027",
+        "fee": "€ 750 Level : The course is meant for graduate students (MA and PhD) and researchers",
+        "funding": "Scholarships: There are two scholarships to cover the tuition for students who don't have access to funding from their home institutions or otherwise.",
+        "mode": ""
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
       "title": "About the Spring School",
       "url": "https://www.nanoic-project.eu/en/events/e3-international-spring-school-energy-efficient-electronics",
       "organizer": "imec",
@@ -2846,65 +3009,6 @@
         "duration": "April 26 - 30, 2027",
         "fee": "",
         "funding": "Please note that travel costs will not be reimbursed.",
-        "mode": ""
-      },
-      "ai_advisory": {
-        "available": false
-      }
-    },
-    {
-      "title": "European MEDIA AND Communication DOCTORAL SUMMER SCHOOL",
-      "url": "https://ecrea.eu/page-18213",
-      "organizer": "Bournemouth University",
-      "source_layer": "discovery",
-      "location": "",
-      "dates": {
-        "start": "2027-07-19",
-        "end": "2027-07-25",
-        "duration_days": 7
-      },
-      "deadline": "2027-07-19",
-      "deadline_status": "open",
-      "financial_access_status": "self-funded",
-      "fee": "1100 EUR for the ECREA members READ THE CALL HERE Summer SCHOOL GRANTS ECREA awards grants that will",
-      "fee_eur": 1100.0,
-      "topics": [
-        "cultural studies"
-      ],
-      "needs_review": [
-        "in-person status is uncertain",
-        "fee exceeds EUR 400 without explicit funding"
-      ],
-      "confidence": 0.75,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.75,
-      "financial_terms": {
-        "participation_fee": "1100 EUR for the ECREA members READ THE CALL HERE Summer SCHOOL GRANTS ECREA awards grants that will",
-        "fee_eur": 1100.0,
-        "fee_status": "stated",
-        "support_status": "unknown",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "paid",
-        "fee_options": [
-          {
-            "amount": 1100.0,
-            "currency": "EUR",
-            "conditions": "for the ECREA members READ THE CALL HERE Summer SCHOOL GRANTS ECREA awards grants that will"
-          }
-        ]
-      },
-      "benefit_facts": [],
-      "topic_evidence": {
-        "cultural studies": "order to debate contemporary issues in media, communication and cultural studies. The summer school aims to provide a supportive international setting where doctoral students can p"
-      },
-      "evidence": {
-        "deadline": "Deadline for the full papers July 19",
-        "duration": "July 19-25, 2027",
-        "fee": "1100 EUR for the ECREA members READ THE CALL HERE Summer SCHOOL GRANTS ECREA awards grants that will",
-        "funding": "",
         "mode": ""
       },
       "ai_advisory": {
@@ -4233,60 +4337,6 @@
       }
     },
     {
-      "title": "Field School – Universidad Peruana Cayetano Heredia",
-      "url": "https://fieldschool.cayetano.edu.pe/",
-      "organizer": "",
-      "source_layer": "discovery",
-      "location": "",
-      "dates": {
-        "start": "2027-07-05",
-        "end": "2027-07-14",
-        "duration_days": 10
-      },
-      "deadline": "2027-06-14",
-      "deadline_status": "open",
-      "financial_access_status": "unresolved",
-      "fee": "",
-      "fee_eur": null,
-      "topics": [
-        "epidemiology",
-        "public health"
-      ],
-      "needs_review": [
-        "funding is not explicit and fee is uncertain"
-      ],
-      "confidence": 0.75,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.75,
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "unknown",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "benefit_facts": [],
-      "topic_evidence": {
-        "epidemiology": "experts in infectious diseases and public health. Topics include epidemiology, disease vectors, and prevention strategies. Hands-on activities in small groups, introducing parti",
-        "public health": "Infectious Diseases and Public Health Field School Application deadline Dates June 14, 2027 July 5 to 14, 2027 (10 days) Overview The Inf"
-      },
-      "evidence": {
-        "deadline": "Application deadline Dates June 14, 2027",
-        "duration": "July 5 to 14, 2027",
-        "fee": "",
-        "funding": "",
-        "mode": "Field School Application deadline Dates June 14, 2027 July 5 t"
-      },
-      "ai_advisory": {
-        "available": false
-      }
-    },
-    {
       "title": "Industry Perspectives on Innovative Medicine",
       "url": "https://www.rug.nl/research/gradschool-medical-sciences/summer-schools/industry-perspectives-on-innovative-medicine/?lang=en",
       "organizer": "University of Groningen",
@@ -4336,62 +4386,6 @@
         "fee": "",
         "funding": "",
         "mode": ""
-      },
-      "ai_advisory": {
-        "available": false
-      }
-    },
-    {
-      "title": "2027 IEEE RAS Summer School on Multi-Robot Systems in Prague",
-      "url": "https://www.ieee-ras.org/2027-ieee-ras-summer-school-on-multi-robot-systems-in-prague/",
-      "organizer": "",
-      "source_layer": "discovery",
-      "location": "",
-      "dates": {
-        "start": "2027-08-04",
-        "end": "2027-08-10",
-        "duration_days": 7
-      },
-      "deadline": "2026-12-31",
-      "deadline_status": "open",
-      "financial_access_status": "unresolved",
-      "fee": "Open-Source Bimanual Mobile Manipulator for Embodied AI 23 December 2026 Scaling Vision-Language-Act",
-      "fee_eur": null,
-      "topics": [
-        "AI",
-        "artificial intelligence",
-        "robotics"
-      ],
-      "needs_review": [
-        "funding is not explicit and fee equivalence is uncertain"
-      ],
-      "confidence": 0.75,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.75,
-      "financial_terms": {
-        "participation_fee": "Open-Source Bimanual Mobile Manipulator for Embodied AI 23 December 2026 Scaling Vision-Language-Act",
-        "fee_eur": null,
-        "fee_status": "stated",
-        "support_status": "unknown",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "benefit_facts": [],
-      "topic_evidence": {
-        "AI": "A Low-Cost Open-Source Bimanual Mobile Manipulator for Embodied AI 23 December 2026 Scaling Vision-Language-Action models for embodied manipulation demands large volu",
-        "artificial intelligence": "ing the human form, they will rapidly be able Agility-robotics , artificial intelligence , autonomous , humanoid , Humanoids , Jpl , robot , robotics The Top 5 Robotics Stories of 2026 23",
-        "robotics": "promote the newest achievements in multi-robot systems and swarm robotics to students, academic researchers, and industrial practitioners to enable putting systems of cooper"
-      },
-      "evidence": {
-        "deadline": "DEADLINE: December 31, 2026",
-        "duration": "August 4 – 10, 2027",
-        "fee": "Open-Source Bimanual Mobile Manipulator for Embodied AI 23 December 2026 Scaling Vision-Language-Act",
-        "funding": "",
-        "mode": "in-person participation since the networking of students is"
       },
       "ai_advisory": {
         "available": false
@@ -4635,117 +4629,6 @@
       },
       "ai_advisory": {
         "available": false
-      }
-    },
-    {
-      "title": "Call for Applications – EUPeace Summer School 2027",
-      "url": "https://www.eupeace.eu/calls/call-for-applications-eupeace-summer-school-2027/",
-      "organizer": "International Graduate Centre for the Study of Culture",
-      "source_layer": "discovery",
-      "location": "International Graduate Centre for the Study of Culture (GCSC), Justus Liebig University Giessen",
-      "dates": {
-        "start": "2027-07-12",
-        "end": "2027-07-18",
-        "duration_days": 7
-      },
-      "deadline": "2027-02-10",
-      "deadline_status": "open",
-      "financial_access_status": "unresolved",
-      "fee": "",
-      "fee_eur": null,
-      "topics": [],
-      "needs_review": [
-        "funding is not explicit and fee is uncertain"
-      ],
-      "confidence": 0.75,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.75,
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "unknown",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "benefit_facts": [],
-      "topic_evidence": {},
-      "evidence": {
-        "deadline": "Application deadline: 10 February 2027",
-        "duration": "12–18 July 2027",
-        "fee": "",
-        "funding": "",
-        "mode": "Venue: International Graduate Centre for the Study of C"
-      },
-      "ai_advisory": {
-        "available": false
-      }
-    },
-    {
-      "title": "Summer School 2027 at Shimonoseki City University, Japan",
-      "url": "https://dsm.usz.edu.pl/en/japan-summer-school-2027/",
-      "organizer": "",
-      "source_layer": "discovery",
-      "location": "",
-      "dates": {
-        "start": "2027-08-23",
-        "end": "2027-09-12",
-        "duration_days": 21
-      },
-      "deadline": "2027-06-01",
-      "deadline_status": "open",
-      "financial_access_status": "unresolved",
-      "fee": "",
-      "fee_eur": null,
-      "topics": [],
-      "needs_review": [
-        "in-person status is uncertain",
-        "funding is not explicit and fee is uncertain"
-      ],
-      "confidence": 0.5,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.5,
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "unknown",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "benefit_facts": [],
-      "topic_evidence": {},
-      "evidence": {
-        "deadline": "application deadline set for June 1, 2027",
-        "duration": "August 23 to September 12, 2027",
-        "fee": "",
-        "funding": "",
-        "mode": ""
-      },
-      "ai_advisory": {
-        "available": true,
-        "validated_confidence": "medium",
-        "validation_warnings": [
-          "missing_evidence_id:other_deadlines",
-          "start_date_value_not_in_evidence"
-        ],
-        "chinese_summary": "下关市立大学2027年暑期学校将于2027年8月23日至9月12日在日本举行，面向什切青大学学生，并邀请合作大学学生参加。项目为期三周，包括日语课程和课外活动。住宿、日语课程及课外活动免费，参与者需自行承担旅行、保险和餐费。交流生申请预计于2027年5月1日公布，申请截止日期为2027年6月1日；提名及所需文件提交截止日期为2026年12月31日。",
-        "extracted_deadline": "2027-06-01",
-        "extracted_fee": "Free of charge for accommodation, Japanese language classes, and extracurricular activities; participants are responsible for travel, insurance, and meal expenses.",
-        "extracted_funding": "Shimonoseki City University provides accommodation, Japanese language classes, and extracurricular activities free of charge; participants cover travel, insurance, and meal expenses.",
-        "evidence_fields": {
-          "deadline": "The call for exchange student applications is scheduled to be announced on May 1, 2027 , with the application deadline set for June 1, 2027 .",
-          "fee": "Shimonoseki City University will provide the following, free of charge: Accommodation, Japanese language classes, Extracurricular activities. | Participants will only be responsible for covering their travel, insurance, and meal expenses.",
-          "funding": "Shimonoseki City University will provide the following, free of charge: Accommodation, Japanese language classes, Extracurricular activities. | Participants will only be responsible for covering their travel, insurance, and meal expenses."
-        }
       }
     },
     {
@@ -7144,6 +7027,58 @@
       }
     },
     {
+      "title": "ENROPE & LANGSCAPE Autumn School 2027 in Siegen: Kritische Sichtweisen auf Forschung und Praxis im Bereich mehrsprachig-mehrkultureller B...",
+      "url": "https://www.romanistik.de/aktuelles/9031",
+      "organizer": "",
+      "source_layer": "discovery",
+      "location": "Siegen",
+      "dates": {
+        "start": "2027-09-06",
+        "end": "2027-09-11",
+        "duration_days": 6
+      },
+      "deadline": null,
+      "deadline_status": "uncertain",
+      "financial_access_status": "low-fee",
+      "fee": "No participation fees",
+      "fee_eur": 0.0,
+      "topics": [
+        "design"
+      ],
+      "needs_review": [
+        "application deadline is uncertain"
+      ],
+      "confidence": 0.75,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.75,
+      "financial_terms": {
+        "participation_fee": "No participation fees",
+        "fee_eur": 0.0,
+        "fee_status": "stated",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "free",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {
+        "design": "designing educational structures and programmes in participatory design processes involving actors with different linguistic-cultural and pedagogical expertise. At the lev"
+      },
+      "evidence": {
+        "deadline": "",
+        "duration": "6 to 11 September 2027",
+        "fee": "No participation fees",
+        "funding": "",
+        "mode": "on-site ENROPE & LANGSCAPE Autumn School 2027 will take p"
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
       "title": "Structural Geology for Exploration and Mine Geologists",
       "url": "https://lpeg.geo.arizona.edu/structural-geology-exploration-and-mine-geologists",
       "organizer": "Lowell Program in Economic Geology",
@@ -7261,6 +7196,63 @@
       }
     },
     {
+      "title": "UCT Summer School 2027 returns with a focus on sustainability",
+      "url": "https://alumni.uct.ac.za/articles/2026-06-11-uct-summer-school-2027-returns-focus-sustainability",
+      "organizer": "",
+      "source_layer": "discovery",
+      "location": "",
+      "dates": {
+        "start": "2027-01-18",
+        "end": "2027-01-30",
+        "duration_days": 13
+      },
+      "deadline": null,
+      "deadline_status": "uncertain",
+      "financial_access_status": "funded",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [
+        "sustainability",
+        "AI",
+        "neuroscience"
+      ],
+      "needs_review": [
+        "application deadline is uncertain",
+        "in-person status is uncertain"
+      ],
+      "confidence": 0.5,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.5,
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "offered",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {
+        "sustainability": "UCT Summer School 2027 returns with a focus on sustainability 11 Jun 2026 11 Jun 2026 The University of Cape Town’s Summer School will take place from 18 to 30 J",
+        "AI": "22 Dec 2026 UCT alumni and innovators help shape South Africa’s AI future 22 Dec 2026 AI and the future of universities 22 Dec 2026 UCT initiative brings hope to chil",
+        "neuroscience": "ol 2027 will feature a thought-provoking lecture series from the Neuroscience Institute, offering interdisciplinary insights into contemporary scientific and societal questions."
+      },
+      "evidence": {
+        "deadline": "",
+        "duration": "18 to 30 January 2027",
+        "fee": "",
+        "funding": "Recognised as one of UCT’s flagship public engagement initiatives, Summer School will continue to provide a platform for lifelong learning while showcasing the university’s scholarship across a wide range of disciplines.",
+        "mode": ""
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
       "title": "UNSW Economics Summer School 2027 — full program (both courses)",
       "url": "https://www.unsw.edu.au/business/study-with-us/economics-summer-school",
       "organizer": "UNSW Sites",
@@ -7319,116 +7311,6 @@
       },
       "ai_advisory": {
         "available": false
-      }
-    },
-    {
-      "title": "International Summer School",
-      "url": "https://www.kozminski.edu.pl/en/programs/courses-and-trainings/international-summer-school",
-      "organizer": "",
-      "source_layer": "discovery",
-      "location": "",
-      "dates": {
-        "start": "2027-07-04",
-        "end": "2027-08-01",
-        "duration_days": 29
-      },
-      "deadline": null,
-      "deadline_status": "uncertain",
-      "financial_access_status": "self-funded",
-      "fee": "1000 EUR",
-      "fee_eur": 1000.0,
-      "topics": [
-        "climate",
-        "climate change",
-        "sustainability",
-        "AI",
-        "artificial intelligence",
-        "machine learning",
-        "data science",
-        "data analysis",
-        "data analytics",
-        "robotics",
-        "statistics",
-        "engineering",
-        "mechanics",
-        "law",
-        "international law",
-        "design",
-        "circular economy",
-        "philosophy",
-        "literature"
-      ],
-      "needs_review": [
-        "application deadline is uncertain",
-        "fee exceeds EUR 400 without explicit funding"
-      ],
-      "confidence": 0.75,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.75,
-      "financial_terms": {
-        "participation_fee": "1000 EUR",
-        "fee_eur": 1000.0,
-        "fee_status": "stated",
-        "support_status": "unknown",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "paid",
-        "fee_options": [
-          {
-            "amount": 1000.0,
-            "currency": "EUR",
-            "conditions": ""
-          }
-        ]
-      },
-      "benefit_facts": [],
-      "topic_evidence": {
-        "climate": "rkets in the EU – regulation and practice 3 ⭐⭐ New courses ⭐⭐ 1. Climate Change Law and Justice 2. Creative Thinking: From Ideas to Impact 3. The Investment Landscape: From",
-        "climate change": "rkets in the EU – regulation and practice 3 ⭐⭐ New courses ⭐⭐ 1. Climate Change Law and Justice 2. Creative Thinking: From Ideas to Impact 3. The Investment Landscape: From Stocks",
-        "sustainability": "s to Impact 3. The Investment Landscape: From Stocks to Crypto 4 Sustainability Transition in Business - CPD accredited About the accreditation The CPD Board is an independent, in",
-        "AI": "data visualization, storytelling, design thinking and generative AI while developing practical skills in creative problem-solving and effective communication. Through",
-        "artificial intelligence": "t of Central-Eastern Europe. Program Key topics BUSINESS COURSES Artificial Intelligence in Business Sustainability Transition in Business Data Visualization and Storytelling ( recommended",
-        "machine learning": "s an introduction to the application of Artificial Intelligence, machine learning, and data analytics in modern business environments. Students explore key AI concepts, including bi",
-        "data science": "ions of AI technologies and their business impact with practical data science exercises, enabling participants to develop foundational skills in data analysis, visualization, an",
-        "data analysis": "ercises, enabling participants to develop foundational skills in data analysis, visualization, and business problem-solving. No prior programming or AI experience is required. Pl",
-        "data analytics": "he application of Artificial Intelligence, machine learning, and data analytics in modern business environments. Students explore key AI concepts, including big data analytics, pr",
-        "robotics": "M), providing support to multinational corporations operating in robotics, power, and automation. From 2020 to 2022, he worked as an OCM with the world's largest biotech com",
-        "statistics": "zminski University, focusing on data scraping, machine learning, statistics, and social network analysis (SNA). His research explores the impact of social media on consumer se",
-        "engineering": "ed topics. Felipe holds an M.Phil. in Electrical and Information Engineering from the University of Sydney, is a certified Google Cloud Engineer, and served as an advisor to an",
-        "mechanics": "derstand the world of investing and would like to understand the mechanics of financial markets. The course is educational in nature and does not provide investment advice. L",
-        "law": "– regulation and practice 3 ⭐⭐ New courses ⭐⭐ 1. Climate Change Law and Justice 2. Creative Thinking: From Ideas to Impact 3. The Investment Landscape: From Stocks to",
-        "international law": "orld. It also evaluates strategies and obstacles under U.S. law, international law, and foreign domestic law in seeking to promote climate justice through strategic climate justice l",
-        "design": "tful stories. Students explore data visualization, storytelling, design thinking and generative AI while developing practical skills in creative problem-solving and effect",
-        "circular economy": "y. Director of Positive Entrepreneurship Research Lab. Expert on circular economy, values-driven transformation, and sustainable entrepreneurship. Co-founder of Climate Leadership p",
-        "philosophy": "lyst. He is a graduate of English Studies at SWPS University and Philosophy at the University of Warsaw. Kaśmir is currently completing his Ph.D. at Kozminski University, focu",
-        "literature": "unities (4 ECTS) The course is based on the newest international literature and research results in the field of creative thinking. International environment and group worksho"
-      },
-      "evidence": {
-        "deadline": "",
-        "duration": "July 4 - August 1, 2027",
-        "fee": "1000 EUR",
-        "funding": "",
-        "mode": "in person but glad I got the opportunity to take it being o"
-      },
-      "ai_advisory": {
-        "available": true,
-        "validated_confidence": "medium",
-        "validation_warnings": [
-          "missing_evidence_id:other_deadlines",
-          "start_date_value_not_in_evidence",
-          "application_deadline_value_not_in_evidence"
-        ],
-        "chinese_summary": "科兹明斯基大学国际暑期学校于2027年7月4日至8月1日举行，申请截止日期为2027年6月1日。课程涵盖投资、风险与收益、市场价格驱动因素、主动与被动投资方法，以及创新与创造力、商业机会识别和跨文化沟通。参与费按学生类别为600、800或1000欧元，涵盖1至4门课程但不含住宿；住宿可另行选择，价格为每周1400兹罗提、两周2150兹罗提或四周2900兹罗提。",
-        "extracted_deadline": "2027-06-01",
-        "extracted_fee": "Participation fee covers between 1 and 4 courses: 1000 EUR for students from non-partner universities, excluding accommodation; 800 EUR for students from KU partner universities, excluding accommodation; 600 EUR for Kozminski University students. Accommodation is offered separately at ZEITRAUM Solec: 1400 PLN per person for 1 week, 2150 PLN per person for 2 weeks, or 2900 PLN per person for 4 weeks, including a double room, utilities and maintenance, internet access, and shared facilities.",
-        "extracted_funding": "",
-        "evidence_fields": {
-          "deadline": "TERMS & ADMISSSION APPLICATION AVAILABLE UNTIL 1st of June Dates of the program: July 4 - August 1, 2027 (beginning of classes 5th of July / Sunday before = cultural and integration activities for participants) Apply online at https://kozminski.my.site.com/AdmissionsPortal/s/ - choose the International Summer School program (application path: 1. | Submit your application until 1st of June.",
-          "fee": "nnium SA PL 22 1160 2202 0000 0000 3260 4533 Swift BIGBPLPWXXX Participation fee (covers between 1 and 4 courses): 1000 EUR for students from non-partner Universities excluding accommodation; 800 EUR for students from KU partner Universities excluding accommodation; 600 EUR for Kozminski University students. | Special offer for ISS participants - ZEITRAUM Solec private dorm Rates: 1 week = 1400 PLN/person 2 weeks = 2150 PLN/person 4 weeks = 2900 PLN/person The listed prices include accommodation",
-          "funding": ""
-        }
       }
     },
     {
@@ -10906,6 +10788,59 @@
       }
     },
     {
+      "title": "Advanced Training 27393: Autumn School 2027 for Information Retrieval and Information Foraging",
+      "url": "https://www.dagstuhl.de/en/seminars/seminar-calendar/seminar-details/27393",
+      "organizer": "",
+      "source_layer": "discovery",
+      "location": "Schloss Dagstuhl – Leibniz Center for Informatics, Wadern, Germany",
+      "dates": {
+        "start": "2027-09-26",
+        "end": "2027-09-30",
+        "duration_days": 5
+      },
+      "deadline": null,
+      "deadline_status": "uncertain",
+      "financial_access_status": "unresolved",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [
+        "AI"
+      ],
+      "needs_review": [
+        "application deadline is uncertain",
+        "funding is not explicit and fee is uncertain"
+      ],
+      "confidence": 0.5,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.5,
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {
+        "AI": "d everyday life, they are also central building blocks of modern AI-based infrastructures. Information Foraging aims to model the entire process from the awareness of"
+      },
+      "evidence": {
+        "deadline": "",
+        "duration": "2001-08-27 - 2001-08-31",
+        "fee": "",
+        "funding": "",
+        "mode": ""
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
       "title": "Locandina ingrandita",
       "url": "https://www.cism.it/it/event/ductile-failure-bridging-physics-micromechanics-and-practical-applications-8459",
       "organizer": "cism",
@@ -11569,15 +11504,15 @@
       }
     },
     {
-      "title": "Microscopy Winter School 2027 Practical Course in Advanced Microscopy – European Microscopy Society (EMS)",
-      "url": "https://www.eurmicsoc.org/microscopy-winter-school-2027-practical-course-in-advanced-microscopy/",
-      "organizer": "Center for Microscopy and Image Analysis",
+      "title": "Short Course",
+      "url": "https://www.krirk.ac.th/en/short-course/",
+      "organizer": "",
       "source_layer": "discovery",
       "location": "",
       "dates": {
         "start": "2027-01-18",
-        "end": "2027-01-22",
-        "duration_days": 5
+        "end": "2027-08-27",
+        "duration_days": 54
       },
       "deadline": null,
       "deadline_status": "uncertain",
@@ -11609,7 +11544,7 @@
       "topic_evidence": {},
       "evidence": {
         "deadline": "",
-        "duration": "18 – 22 January 2027",
+        "duration": "Session 1: 2027-01-18 to 2027-02-19; Session 2: 2027-02-01 to 2027-03-26; Session 3: 2027-02-22 to 2027-04-02; Session 1: 2027-05-17 to 2027-06-25; Session 2: 2027-07-19 to 2027-08-27",
         "fee": "",
         "funding": "",
         "mode": ""
