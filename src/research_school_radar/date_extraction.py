@@ -516,9 +516,11 @@ _REGISTRATION_OPEN_UNTIL_NO_YEAR = re.compile(
     rf"(?:registration|applications?)\s+(?:opens?\s+)?until\s+({_NO_YEAR_DATE})\b(?!\s*,?\s*20\d{{2}})",
     flags=re.IGNORECASE,
 )
-_PAYMENT_DEADLINE_NO_YEAR = re.compile(
-    rf"(?:must be paid|payment[^.\n]{{0,20}}(?:due|before))[^.\n]{{0,30}}(?:before|by)?\s*({_NO_YEAR_DATE})\b(?!\s*,?\s*20\d{{2}})",
-    flags=re.IGNORECASE,
+_PAYMENT_MILESTONE = re.compile(
+    r"\b(?:payment deadline|deadline (?:for|of|to) (?:the )?(?:(?:course|registration|tuition) )?"
+    r"(?:fees? )?(?:payment|paying|pay)|payment (?:is |are )?due|must be paid)\b"
+    rf"(?:\s+(?:is|set|for|on|before|by|until|the|fees?|extended)){{0,5}}\s*[:–—-]?\s*"
+    rf"{_OPTIONAL_WEEKDAY}(?:{_SINGLE_DATE}|{_NO_YEAR_DATE})\b", re.I,
 )
 _TEACHING_PROPOSAL = re.compile(r"\b(?:course|tutorial|workshop|lecture) proposals?\b", re.I)
 _TWO_STEP_START = re.compile(r"\b(?:you )?apply(?: (?:to|for) [^.!?:;]{1,100})? in two steps\s*:", re.I)
@@ -588,6 +590,10 @@ def _all_deadlines(text: str, event_start: date | None = None) -> list[tuple[dat
     if period and period[1] not in seen:
         seen.add(period[1])
         found.append((period[1], period[2]))
+    # Once a place has been offered, a later payment date cannot extend the
+    # application window. Mask it for both forward and date-first matches,
+    # including yearless dates in flattened milestone lists.
+    text = _PAYMENT_MILESTONE.sub(lambda match: "." * len(match[0]), text)
     for match in re.finditer(
         rf"\b(?:applications for summer (20\d{{2}}) are due|application materials due:|"
         rf"applications must be submitted (?:before|no later than))\s+{_OPTIONAL_WEEKDAY}({_NAMED_DATE})\b",
@@ -663,7 +669,7 @@ def _no_year_deadlines(text: str, event_start: date) -> list[tuple[date, str]]:
         parsed = _infer_no_year_date(match.group(1), event_start)
         if parsed:
             found.append((parsed, clean_space(match.group(0))))
-    for pattern in (_REGISTRATION_OPEN_RANGE_NO_YEAR, _REGISTRATION_OPEN_UNTIL_NO_YEAR, _PAYMENT_DEADLINE_NO_YEAR):
+    for pattern in (_REGISTRATION_OPEN_RANGE_NO_YEAR, _REGISTRATION_OPEN_UNTIL_NO_YEAR):
         for match in pattern.finditer(text):
             parsed = _infer_no_year_date(match.group(match.lastindex or 1), event_start)
             if parsed:

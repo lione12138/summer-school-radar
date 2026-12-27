@@ -130,3 +130,19 @@ def test_reu_research_assignment_signals_do_not_grant_employment_or_alumni_cover
 ])
 def test_location_label_stops_at_adjacent_fact(label, location):
     assert _extract_location("", "Location : " + label, "Europe") == location
+
+
+@pytest.mark.parametrize("payment", [
+    "The deadline for payment is set for 9 July 2027",
+    "Registration fee payment deadline: July 9, 2027",
+    "Deadline for the tuition fee payment: 2027-07-09",
+    "Payment deadline: July 9",
+    "Fees must be paid before 9 July",
+    "Payment is due by July 9",
+])
+def test_payment_cannot_establish_or_extend_the_application_deadline(payment):
+    start = date(2027, 9, 14)
+    assert _all_deadlines(payment, start) == []
+    for call, cutoff in [("Deadline: 2 July 2027", 2), ("Application deadline: 12 July", 12)]:
+        for text in (f"{call}. {payment}", f"{payment} {call}"):
+            assert _all_deadlines(text, start) == [(date(2027, 7, cutoff), call)]
