@@ -161,6 +161,7 @@ def run_scan(
     curated = _refresh_curated_deadline_statuses(_load_curated_opportunities(data_dir / "opportunities.yml"))
     overrides = load_overrides(data_dir / "overrides.yml")
     discovery_failures: dict[str, str] = {}
+    discovery_skips: dict[str, str] = {}
     errors: list[str] = []
     semantic_pages: list[Page] = []
     unavailable: set[str] = set()
@@ -403,9 +404,7 @@ def run_scan(
             known_urls.update(known_aliases)
             discovery_stats["known_after_fetch"] = len(known_aliases)
             semantic_pages = unique_pages([*semantic_pages, *discovery_documents])
-            discovery_candidates = [
-                candidate for page in discovery_documents if (candidate := extract_candidate(page, profile))
-            ]
+            discovery_candidates = _extract_discovery_pages(discovery_documents, profile, discovery_skips)
             linked = complete_editions(
                 semantic_pages, discovery_candidates, profile,
                 unavailable=unavailable,
@@ -428,8 +427,7 @@ def run_scan(
             semantic_pages, attempted_urls=linked.attempt_log, unavailable=unavailable,
         )
         semantic_pages = unique_pages([*semantic_pages, *recovered_pages])
-        recovered_candidates = [candidate for page in recovered_pages
-                                if (candidate := extract_candidate(page, profile))]
+        recovered_candidates = _extract_discovery_pages(recovered_pages, profile, discovery_skips)
         candidates.extend(recovered_candidates)
         errors.extend(recovery_errors)
         discovery_stats["recovered_pages"] = len(recovered_pages)
@@ -542,6 +540,7 @@ def run_scan(
                 discovery_report["accepted_urls"], known_urls, search_results, search_pages,
                 [*discovery_candidates, *recovered_candidates], discovery_ranked, record_audit_items, approved_display,
                 recovered=recovered_pages, enriched=enriched, unavailable=unavailable, failure_reasons=discovery_failures,
+                extraction_skips=discovery_skips,
             )
             discovery_stats.update(search_metrics(discovery_report["outcomes"]))
             discovery_report["family_metrics"] = query_metrics(discovery_report, query_families)
@@ -550,7 +549,7 @@ def run_scan(
                 sorted(recheck_urls), known_urls, rechecks,
                 [p for p in discovery_pages if p.source.url in recheck_urls],
                 discovery_candidates, discovery_ranked, record_audit_items, approved_display, enriched=enriched,
-                failure_reasons=discovery_failures,
+                failure_reasons=discovery_failures, extraction_skips=discovery_skips,
             )
             discovery_stats["rechecks_published"] = search_metrics(discovery_report["rechecks"])["search_published"]
             discovery_report["provider_contribution"] = provider_contribution(
@@ -898,6 +897,19 @@ def _disabled_translation_config(path: Path, *, data_dir: Path) -> TranslationCo
     config = load_translation_config(path, data_dir=data_dir)
     config.enabled = False
     return config
+
+
+def _extract_discovery_pages(pages: list[Page], profile: dict, reasons: dict[str, str]) -> list[Candidate]:
+    records = []
+    for page in pages:
+        # Discovered pages can have the same (or empty) organizer name.
+        skips: dict[str, list[str]] = {}
+        record = extract_candidate(page, profile, skips=skips)
+        if record:
+            records.append(record)
+        elif skips:
+            reasons[page.url] = next(iter(skips.values()))[0]
+    return records
 
 
 def _collect_discovery_sources(sources: list[Source], *, max_workers: int, failure_reasons=None):

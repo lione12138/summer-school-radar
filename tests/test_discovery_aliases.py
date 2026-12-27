@@ -96,9 +96,9 @@ def test_cli_keeps_redirects_and_rechecks_but_extracts_each_new_destination_once
     extract = cli.extract_candidate
     complete = cli.complete_editions
 
-    def observe(doc, profile):
+    def observe(doc, profile, **kwargs):
         calls.append(doc.source.url)
-        return extract(doc, profile)
+        return extract(doc, profile, **kwargs)
 
     def observe_pages(pages, *args, **kwargs):
         semantic.extend(pages)

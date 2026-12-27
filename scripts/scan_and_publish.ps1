@@ -481,7 +481,22 @@ try {
         Log "Checking DeepSeek before the AI-assisted residential source scan"
         Run { python -m research_school_radar.ai_healthcheck --provider deepseek --strict }
         Log "Checking Brave Search (BRAVE_SEARCH_API_KEY) before refinement"
-        Run { python -m research_school_radar.search_healthcheck --provider brave --strict }
+        $preflight = & python -m research_school_radar.search_healthcheck --provider brave --strict 2>&1
+        $braveExit = $LASTEXITCODE
+        Log (($preflight | ForEach-Object { "    " + $_.ToString() }) -join [Environment]::NewLine)
+        if ($braveExit -eq 42 -and $Mode -eq "Auto" -and $hasCompleteSnapshot) {
+            # Do not let a missed full scan trigger a second paid audit on a status day.
+            $due = $scanStarted.Date
+            while ($fullScanDays -notcontains $due.DayOfWeek) { $due = $due.AddDays(-1) }
+            $dueDate = $due.ToString("yyyy-MM-dd", [Globalization.CultureInfo]::InvariantCulture)
+            Log "Brave quota unavailable. Checking private audit for $dueDate. Production snapshots remain unchanged."
+            Run { python -m research_school_radar.quota_audit --scan-date $scanDate --due-date $dueDate }
+            Log "=== quota fallback finished without publication ==="
+            exit 0
+        }
+        if ($braveExit -ne 0) {
+            throw "Brave Search preflight failed (exit $braveExit). Keeping the last successful snapshot."
+        }
         Log "Running AI-assisted full source scan from the local residential connection"
         $generatedRunStarted = $true
         Run { python -m research_school_radar.cli scan --include-discovery --enable-semantic --enable-llm-extraction --no-readme-update --scan-date $scanDate }

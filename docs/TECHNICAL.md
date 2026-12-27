@@ -1751,5 +1751,29 @@ HTTP 402 during the Brave preflight stops a production scan before collection.
 Brave distinguishes a monthly usage limit (`USAGE_LIMIT_EXCEEDED`) from
 insufficient prepaid credit (`CREDIT_EXHAUSTED`). The log only retains these
 [documented codes](https://api-dashboard.search.brave.com/documentation/guides/rate-limiting).
-An isolated search
-audit cannot replace the last successful source snapshots.
+An isolated search audit cannot replace the last successful source snapshots.
+
+In the Windows scheduler's Auto mode, only those two confirmed billing errors
+produce the special nonzero preflight result 42. With complete production
+snapshots, `quota_audit` runs the normal fixed-source and evidence pipeline in
+`logs/quota-audit/`. Serper discovery uses the usual query and page limits when
+configured. Without Serper the audit runs fixed sources only. Brave refinement
+stays disabled. A first copy of the private caches preserves validation times.
+The production baseline determines query rotation until a successful full scan.
+
+The audit checks fresh output dates, source health, AI output, snapshot
+retention and site integrity. The temporary site is discarded. Inspect
+`latest.json`, `search-audit.md` and dated private reports in that directory.
+The matching `.manifest.json` and `.preview.json` files let you compare the
+private preview to the public directory offline with `discovery_coverage`.
+The success marker explicitly records `published: false`. A completed audit
+covers that scheduled day and its catch-up runs. An interrupted attempt cannot
+start another paid batch that day. The next preflight still checks Brave.
+Manual Full mode and all other preflight failures remain strict. GitHub's
+daily deadline refresh continues from the last approved production snapshots.
+
+Discovery reports record an `extraction_skip` category on unextracted pages,
+keyed by final URL across redirects. Paired event timestamps must share their
+time zone and match the named school year. A field period with separate campus
+preparation retains the full schedule evidence. Unresolved total fees or
+overall duration keep the split programme out of public listings.

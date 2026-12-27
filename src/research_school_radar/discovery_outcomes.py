@@ -15,7 +15,7 @@ def _by_page(records):
 
 
 def discovery_outcomes(accepted_urls, known_urls, selected, pages, extracted, ranked, audits, approved,
-                       *, recovered=(), enriched=(), unavailable=(), failure_reasons=None):
+                       *, recovered=(), enriched=(), unavailable=(), failure_reasons=None, extraction_skips=None):
     """Match redirects to requested URLs. Never alter records or publication decisions."""
     requested = {hit.url for hit in selected}
     fetched = {page.source.url: page.url for page in pages}
@@ -42,7 +42,13 @@ def discovery_outcomes(accepted_urls, known_urls, selected, pages, extracted, ra
             if failure_reasons and url in failure_reasons:
                 row["failure_reason"] = failure_reasons[url]
         pages_seen.append(row)
-    return attribute_outcomes(pages_seen, ranked, audits, approved, enriched=enriched, initial=initial)
+    outcomes = attribute_outcomes(pages_seen, ranked, audits, approved, enriched=enriched, initial=initial)
+    for row in outcomes:
+        if row["outcome"] == "no_extraction" and extraction_skips:
+            final = row.get("resolved_url", row["url"])
+            if final in extraction_skips:
+                row["extraction_skip"] = extraction_skips[final]
+    return outcomes
 
 
 def attribute_outcomes(pages_seen, ranked, audits, approved, *, enriched=(), initial=None):

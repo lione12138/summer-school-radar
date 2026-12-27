@@ -2,10 +2,13 @@ from __future__ import annotations
 
 import pytest
 import responses
+import sys
 
 from research_school_radar.search import BRAVE_ENDPOINT
 from research_school_radar.search_healthcheck import (
+    QUOTA_EXIT,
     healthcheck_succeeded,
+    main,
     run_healthcheck,
 )
 
@@ -69,3 +72,17 @@ def test_402_diagnostic_only_exposes_recognized_categories(monkeypatch, capsys, 
     assert result.get("error_code") == (None if "private" in code else code)
     assert hint in result["warnings"][0]
     assert "private value" not in capsys.readouterr().out + str(result)
+
+
+@pytest.mark.parametrize("status,code,quota", [
+    (402, "USAGE_LIMIT_EXCEEDED", True), (402, "CREDIT_EXHAUSTED", True),
+    (402, "unrecognized", False), (401, "CREDIT_EXHAUSTED", False), (429, "RATE_LIMITED", False),
+])
+@responses.activate
+def test_strict_preflight_distinguishes_only_confirmed_billing_limits(monkeypatch, status, code, quota):
+    monkeypatch.setattr(sys, "argv", ["healthcheck", "--provider", "brave", "--strict"])
+    monkeypatch.setattr("research_school_radar.search_healthcheck._api_key", lambda name: "test-key")
+    responses.add(responses.GET, BRAVE_ENDPOINT, status=status, json={"error": {"code": code}})
+    with pytest.raises(SystemExit) as error:
+        main()
+    assert error.value.code and (error.value.code == QUOTA_EXIT) is quota

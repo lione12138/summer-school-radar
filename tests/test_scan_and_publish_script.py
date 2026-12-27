@@ -186,3 +186,54 @@ def test_runtime_path_is_shared_with_task_scheduler():
     source = SCRIPT.with_name("run_scheduled_scan.ps1").read_text(encoding="utf-8")
     assert 'Join-Path $env:USERPROFILE' in source
     assert 'Join-Path $env:LOCALAPPDATA' not in source
+
+
+@pytest.mark.skipif(os.name != "nt", reason="The production automation is a Windows PowerShell script")
+def test_auto_only_uses_isolated_audit_for_confirmed_quota_then_recovers(tmp_path):
+    repo = tmp_path / "repo"
+    remote = tmp_path / "origin.git"
+    for part in ["scripts", "bin", "data"]:
+        (repo / part).mkdir(parents=True)
+    shutil.copy2(SCRIPT, repo / "scripts" / SCRIPT.name)
+    (repo / ".gitignore").write_text("logs/\n")
+    for name in ["latest_candidates", "latest_scan_manifest", "latest_sources"]:
+        (repo / f"data/{name}.json").write_text('{"generated":"2020-01-01"}')
+    (repo / "bin/python.cmd").write_text(
+        "@echo off\r\necho %* >> logs\\calls.txt\r\n"
+        'if "%1"=="-c" exit /b 0\r\n'
+        'if "%2"=="research_school_radar.search_healthcheck" exit /b %BRAVE_EXIT%\r\n'
+        'if "%2"=="research_school_radar.cli" exit /b 7\r\n'
+        'if "%2"=="research_school_radar.quota_audit" exit /b %AUDIT_EXIT%\r\n'
+        "exit /b 0\r\n", encoding="ascii")
+    _run(["git", "init", "--bare", str(remote)], cwd=tmp_path)
+    for command in (["init", "-b", "main"], ["config", "user.name", "Test"],
+                    ["config", "user.email", "test@example.invalid"], ["add", "."],
+                    ["commit", "-m", "Baseline"], ["remote", "add", "origin", str(remote)],
+                    ["push", "-u", "origin", "main"]):
+        _run(["git", *command], cwd=repo)
+    first = _run(["git", "rev-parse", "HEAD"], cwd=repo).stdout
+    calls = repo / "logs/calls.txt"
+
+    def simulate(brave, mode="Auto", audit=0):
+        env = dict(os.environ, BRAVE_EXIT=str(brave), AUDIT_EXIT=str(audit))
+        env["PATH"] = str(repo / "bin") + os.pathsep + env["PATH"]
+        if calls.exists():
+            calls.write_text("")
+        run = subprocess.run(["powershell.exe", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass",
+                              "-File", str(repo / "scripts" / SCRIPT.name), "-Mode", mode],
+                             cwd=repo, env=env, timeout=35, capture_output=True)
+        return run.returncode, calls.read_text()
+
+    code, args = simulate(42)
+    assert code == 0 and "quota_audit --scan-date" in args and "--due-date" in args
+    assert "research_school_radar.cli" not in args
+    for brave, mode in [(1, "Auto"), (42, "Full")]:
+        code, args = simulate(brave, mode)
+        assert code != 0 and "quota_audit" not in args and "research_school_radar.cli" not in args
+    code, args = simulate(42, audit=1)
+    assert code != 0 and "quota_audit" in args and "research_school_radar.cli" not in args
+    code, args = simulate(0)
+    assert code != 0 and "cli scan" in args and "quota_audit" not in args  # fake scan stops before writes
+    assert _run(["git", "status", "--porcelain"], cwd=repo).stdout == ""
+    assert _run(["git", "rev-parse", "HEAD"], cwd=repo).stdout == first
+    assert _run(["git", f"--git-dir={remote}", "rev-parse", "main"], cwd=tmp_path).stdout == first

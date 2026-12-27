@@ -11,6 +11,7 @@ _BILLING_HINTS = {
     "USAGE_LIMIT_EXCEEDED": "The monthly usage limit has been reached. Check the limit or wait for its reset.",
     "CREDIT_EXHAUSTED": "The prepaid credit balance is too low. Check available credit before retrying.",
 }
+QUOTA_EXIT = 42  # Only the scheduled Auto path can use a private audit on this code.
 
 
 def main() -> None:
@@ -25,6 +26,8 @@ def main() -> None:
 
     result = run_healthcheck(args.provider)
     if args.strict and not healthcheck_succeeded(result):
+        if result.get("http_status") == 402 and result.get("error_code") in _BILLING_HINTS:
+            raise SystemExit(QUOTA_EXIT)
         raise SystemExit(
             "Brave Search health check failed; keeping the last successful published snapshot."
         )

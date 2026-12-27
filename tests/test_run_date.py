@@ -135,6 +135,8 @@ def test_scan_scripts_pin_both_processes_to_the_same_day():
     root = Path(__file__).parents[1]
     windows = (root / "scripts/scan_and_publish.ps1").read_text(encoding="utf-8")
     workflow = (root / ".github/workflows/ai_scan.yml").read_text(encoding="utf-8")
-    assert windows.count("--scan-date $scanDate") == 2
+    for command in ("cli scan", "quota_audit", "ai_output_validation"):
+        assert any(f"research_school_radar.{command} " in line and "--scan-date $scanDate" in line
+                   for line in windows.splitlines())
     assert '"reports/$scanDate.md"' in windows
     assert workflow.count('--scan-date "$SCAN_DATE"') == 2

@@ -9,6 +9,7 @@ from bs4 import BeautifulSoup
 from .discovery_catalogue import catalogue_links
 from .eligibility import programme_audience
 from .evidence_snippets import sentence_ends
+from .field_schedule import field_component
 from .models import Page
 from .programme_scope import PROGRAMME_RE, lab_attendance
 from .registration_tickets import discovery_tickets
@@ -364,4 +365,7 @@ def discovery_overrides(page: Page) -> dict[str, object]:
         if match.group("place"):
             result.setdefault("location", match.group("place"))
     result.update(discovery_tickets(page))
+    if component := field_component(page):
+        result.setdefault("source_conflicts", []).extend(component.pop("source_conflicts"))
+        result.update(component)
     return result

@@ -1605,3 +1605,21 @@ where every word belongs to a link. Keep the tuition paragraph and any
 recruitment language in the body. In an isolated replay the application
 deadline was extracted, but the field component and preparatory classes
 still lack a verified duration as a single programme. Keep it unpublished.
+
+### 2026-12-28 · Continue private collection through a Brave quota outage
+
+The provider identified a monthly usage limit. A missed production scan
+keeps triggering catch-up while the approved snapshot stays unchanged.
+Handle confirmed billing limits after the strict checks in scheduled Auto
+mode only. Use a separate audit workspace and stop before Git staging.
+Guard the paid batch by calendar day and the validated audit by scheduled
+date. Recheck Brave on the next due or catch-up run. A temporary Git remote
+and simulated provider exits exercise quota, failure and recovery paths.
+
+For the NeurotechEU winter school a 2026 news date preceded the March 2027
+start and end labels. Binding the timestamps to the school year recovered
+five days without relaxing evidence review. The Curaçao field school gave
+26 days for its off-campus component. Preserve separate tuition and
+preparation requirements as publication blockers. Keep per-page extraction
+reasons in private discovery reports to distinguish these cases from a
+failed HTTP request.

@@ -110,12 +110,16 @@ _ACCEPTED_REGISTRATION = re.compile(
     rf"\bregistration for accepted (?:applicants|students|participants) (?:will be|is) open from "
     rf"{_OPTIONAL_WEEKDAY}{_NAMED_DATE},?\s*{_SEP}\s*{_OPTIONAL_WEEKDAY}{_NAMED_DATE}\b", re.I,
 )
-_TIMED_DATE = rf"({_NAMED_DATE}),?\s+(?:[01]?\d|2[0-3]):[0-5]\d\b"
+_TIMED_DATE = rf"({_NAMED_DATE}|{_RANGE_DAY}\s+{_MONTH_NAME},\s+20\d{{2}}),?\s+(?:[01]?\d|2[0-3]):[0-5]\d\b"
 _LABELLED_TIMES = re.compile(
     rf"\bstart date and time\s*:\s*{_TIMED_DATE}\s+end(?: date and time)?\s*:\s*{_TIMED_DATE}", re.I,
 )
+_EVENT_TIMES = re.compile(
+    rf"\bevent start date(?:\s*:)?\s+{_TIMED_DATE}\s+(?P<zone>UTC|GMT|CET|CEST)\s+"
+    rf"event end date(?:\s*:)?\s+{_TIMED_DATE}\s+(?P=zone)\b", re.I,
+)
 _PROGRAMME_LABEL = r"(20\d{2})\s+program(?:me)?\s+(?:information|details)\s+dates"
-_SCHEDULE_LABEL = re.compile(rf"\b(?:start date and time|{_PROGRAMME_LABEL})\s*:", re.I)
+_SCHEDULE_LABEL = re.compile(rf"\b(?:event start date\b|(?:start date and time|{_PROGRAMME_LABEL})\s*:)", re.I)
 _PROGRAMME_DATES = re.compile(
     rf"{_PROGRAMME_LABEL}\s*:\s*({_MONTH_NAME}\s+{_RANGE_DAY})\s*{_SEP}\s*({_MONTH_NAME}\s+{_RANGE_DAY})\b"
     rf"(?!\s*[,;]?\s*(?:\d|/|{_MONTH_NAME}\b|weeks?\b|days?\b|months?\b|or\b|and\b))", re.I,
@@ -262,11 +266,22 @@ def _date_ranges(text: str, *, application_window: bool = False) -> list[tuple[d
         if len(labels) != 1:
             return ranges
         pos = labels[0].start()
-        heading = text[max(0, pos - 120):pos]
+        event = _EVENT_TIMES.match(text, pos)
+        heading = text[max(0, pos - (220 if event else 120)):pos]
         years = re.findall(r"\b20\d{2}\b", heading)
         if _OTHER_WINDOW.search(heading) or _NON_EVENT_RANGE_CONTEXT.search(heading):
             return ranges
-        if match := _LABELLED_TIMES.match(text, pos):
+        if event:
+            # A post timestamp can be in the previous year. Bind the year to
+            # the school name, never to a date on the news byline.
+            names = list(PROGRAMME_RE.finditer(heading))
+            if len(names) != 1 or len(re.findall(r"\bevent end date\b", text, re.I)) != 1:
+                return ranges
+            edition = re.match(r"\s+(20\d{2})\b", heading[names[0].end():])
+            start, end = _safe_parse_date(event[1]), _safe_parse_date(event[3])
+            if edition and start and end and start < end and start.year == end.year == int(edition[1]):
+                add(event, start, end)
+        elif match := _LABELLED_TIMES.match(text, pos):
             start, end = map(_safe_parse_date, match.groups())
             if (start and end and start.year == end.year and years == [str(start.year)]
                     and PROGRAMME_RE.search(heading)):
