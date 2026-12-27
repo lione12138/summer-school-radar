@@ -1534,3 +1534,9 @@ reference hits and repeated descriptions of the same course are not
 evidence of a corresponding increase in publication. Preserve both
 wordings, rotate them independently of the engine swap and leave the
 production request and fetch caps intact.
+
+The first full run stopped before snapshot replacement when the Utah and
+IEEE audits both lost their TLS connections. The audit loop previously used
+its second attempt for malformed output but stopped immediately on every
+transport error. Reuse the existing interruption classifier and attempt
+limit. Only a completed, validated audit may enter the audit cache.

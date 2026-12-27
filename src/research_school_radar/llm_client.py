@@ -7,9 +7,15 @@ from urllib.parse import urljoin
 
 import requests
 
+from .http_cache import interrupted_request
+
 
 class LLMUnavailableError(RuntimeError):
     """Raised when the optional DeepSeek LLM client cannot be used."""
+
+
+class LLMConnectionInterrupted(LLMUnavailableError):
+    """The caller may retry within its existing attempt limit."""
 
 
 @dataclass(slots=True)
@@ -93,7 +99,11 @@ class DeepSeekOpenAIClient:
                 warnings=[],
             )
         detail = f": {errors[-1]}" if errors else ""
-        raise LLMUnavailableError(
+        # A fallback must not hide an earlier permanent failure. Avoid replaying
+        # read timeouts where the model could still be generating a response.
+        interrupted = errors and all(_connection_interrupted(error) for error in errors)
+        failure = LLMConnectionInterrupted if interrupted else LLMUnavailableError
+        raise failure(
             f"DeepSeek endpoint unavailable at {self.config.base_url} for model {self.config.model}"
             f"{detail}. Check DEEPSEEK_API_KEY, model name, and account balance."
         )
@@ -120,6 +130,14 @@ def create_llm_client(config: LLMClientConfig) -> BaseLLMClient:
     if provider == "deepseek":
         return DeepSeekOpenAIClient(config)
     return UnsupportedLLMClient(config)
+
+
+def _connection_interrupted(error: Exception) -> bool:
+    if not isinstance(error, requests.ConnectionError) or not interrupted_request(error):
+        return False
+    # requests can wrap a response body ReadTimeoutError in ConnectionError.
+    message = str(error).lower()
+    return "read timed out" not in message and "readtimeout" not in message
 
 
 def _candidate_models(config: LLMClientConfig) -> list[str]:

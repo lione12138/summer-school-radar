@@ -1,8 +1,11 @@
 from __future__ import annotations
 
+import pytest
 import requests
 
-from research_school_radar.llm_client import DeepSeekOpenAIClient, LLMClientConfig
+from research_school_radar.llm_client import (
+    DeepSeekOpenAIClient, LLMClientConfig, LLMConnectionInterrupted, LLMUnavailableError,
+)
 
 
 def test_deepseek_request_uses_json_object_and_disables_thinking(monkeypatch) -> None:
@@ -48,6 +51,19 @@ def test_deepseek_missing_api_key_raises_clear_error() -> None:
         assert "DeepSeek API key is not configured" in str(exc)
     else:  # pragma: no cover
         raise AssertionError("expected DeepSeek API key failure")
+
+
+def test_interrupted_fallback_does_not_retry_permanent_failure(monkeypatch):
+    errors = iter([requests.HTTPError("401 Unauthorized"), requests.exceptions.SSLError("EOF occurred")])
+
+    def post(url, **kwargs):
+        raise next(errors)
+
+    monkeypatch.setattr("research_school_radar.llm_client.requests.post", post)
+    client = DeepSeekOpenAIClient(LLMClientConfig(api_key="test", fallback_model="secondary"))
+    with pytest.raises(LLMUnavailableError, match="EOF occurred") as caught:
+        client.complete("prompt")
+    assert not isinstance(caught.value, LLMConnectionInterrupted)
 
 
 def test_deepseek_unavailable_raises_clear_error(monkeypatch) -> None:

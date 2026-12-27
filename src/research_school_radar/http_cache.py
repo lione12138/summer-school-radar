@@ -234,7 +234,7 @@ class HttpCache:
         return self.directory / f"{digest}.json"
 
 
-def _interrupted_request(exc: requests.RequestException) -> bool:
+def interrupted_request(exc: requests.RequestException) -> bool:
     """Recognize connection interruptions, never HTTP responses or certificate failures."""
     if exc.response is not None or not isinstance(exc, (requests.ConnectionError, requests.Timeout)):
         return False
@@ -286,7 +286,7 @@ def get_with_cache(
     except requests.RequestException as exc:
         if cache is not None:
             cached = cache.response_on_error(
-                url, reason=f"exception:{type(exc).__name__}", retryable=_interrupted_request(exc),
+                url, reason=f"exception:{type(exc).__name__}", retryable=interrupted_request(exc),
             )
             if cached is not None:
                 if validate_text:

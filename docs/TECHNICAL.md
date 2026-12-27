@@ -1186,6 +1186,10 @@ refreshes. Such records enter review and cannot appear in any public tier. Audit
 evidence selection retains distinct windows and organizer/eligibility signals.
 Provider/JSON extraction failures are not reused as successful cache entries;
 record-audit JSON retries keep the same evidence and request a valid named schema.
+An interrupted DeepSeek connection, including an unexpected TLS EOF, can use
+the remaining `record_audit.max_attempts` with the unchanged prompt after a
+short delay. HTTP errors, certificate failures and read timeouts do not trigger
+this retry. An incomplete audit still blocks snapshot replacement.
 
 ## Seasonal research cohorts and announced calls (23 November 2026)
 

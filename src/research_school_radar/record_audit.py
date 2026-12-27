@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import re
+import time
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from contextvars import copy_context
@@ -14,7 +15,7 @@ from .run_date import current_date
 from .ai_cache import AICache
 from .atomic_io import write_text_atomic
 from .candidate_io import candidate_to_dict
-from .llm_client import BaseLLMClient, LLMUnavailableError
+from .llm_client import BaseLLMClient, LLMConnectionInterrupted, LLMUnavailableError
 from .models import Candidate, Page
 from .financial_normalization import financial_terms
 from .discovery_input import verified_discovery_claims
@@ -492,11 +493,14 @@ def run_record_audit(
         key, context, evidence, deterministic = pending[index]
         prompt = _audit_prompt(context, evidence)
         last_warning = "record_audit_invalid_json"
-        for _attempt in range(config.max_attempts):
+        for attempt in range(1, config.max_attempts + 1):
             try:
                 raw = client.complete(prompt)
             except LLMUnavailableError as exc:
                 last_warning = f"record_audit_unavailable:{exc}"
+                if isinstance(exc, LLMConnectionInterrupted) and attempt < config.max_attempts:
+                    time.sleep(min(2 * attempt, 8))
+                    continue
                 break
             parsed = _parse_json_object(raw)
             last_warning = _audit_contract_warning(parsed)

@@ -3,10 +3,13 @@ from __future__ import annotations
 import json
 from datetime import date
 
+import pytest
+import requests
+
 from research_school_radar.ai_cache import AICache
 from research_school_radar.extract import sample_candidate
 from research_school_radar.filter import apply_hard_filters
-from research_school_radar.llm_client import LLMClientConfig
+from research_school_radar.llm_client import DeepSeekOpenAIClient, LLMClientConfig
 from research_school_radar.models import Page, Source
 from research_school_radar.record_audit import (
     RecordAuditConfig,
@@ -88,6 +91,57 @@ def test_invalid_json_retry_requests_fresh_schema_compliant_audit():
     assert "shortest sufficient exact quote" in client.prompts[1]
     assert "Include every material issue" in client.prompts[1]
     assert item["validation_warnings"] == []
+
+
+def test_interrupted_audit_reuses_prompt_and_only_caches_success(monkeypatch, tmp_path):
+    prompts, delays = [], []
+
+    def post(url, **kwargs):
+        prompts.append(kwargs["json"]["messages"])
+        if len(prompts) == 1:
+            raise requests.exceptions.SSLError("[SSL: UNEXPECTED_EOF_WHILE_READING]")
+        response = requests.Response()
+        response.status_code = 200
+        content = json.dumps({"verdict": "pass", "issues": []})
+        response._content = json.dumps({"choices": [{"message": {"content": content}}]}).encode()
+        return response
+
+    monkeypatch.setattr("research_school_radar.llm_client.requests.post", post)
+    monkeypatch.setattr("research_school_radar.record_audit.time.sleep", delays.append)
+    client = DeepSeekOpenAIClient(LLMClientConfig(api_key="test"))
+    cache = AICache(enabled=True, directory=tmp_path)
+    for cached in (False, True):
+        item = run_record_audit([_candidate()], [_page()], client=client,
+                                config=RecordAuditConfig(max_attempts=2), cache=cache)[0]
+        assert item["cache_hit"] is cached
+        assert not item["gate_publication"] and not item["validation_warnings"]
+    assert len(prompts) == 2 and prompts[0] == prompts[1]
+    assert delays == [2]
+
+
+@pytest.mark.parametrize(("error", "limit", "expected"), [
+    (requests.ConnectionError("connection reset"), 2, 2),
+    (requests.exceptions.SSLError("EOF occurred"), 1, 1),
+    (requests.exceptions.SSLError("certificate verify failed"), 2, 1),
+    (requests.HTTPError("401 Unauthorized"), 2, 1),
+    (requests.ReadTimeout("response timed out"), 2, 1),
+    (requests.ConnectionError("Read timed out."), 2, 1),
+])
+def test_unavailable_audit_stays_blocked(monkeypatch, tmp_path, error, limit, expected):
+    calls, delays = [], []
+
+    def post(url, **kwargs):
+        calls.append(url)
+        raise error
+
+    monkeypatch.setattr("research_school_radar.llm_client.requests.post", post)
+    monkeypatch.setattr("research_school_radar.record_audit.time.sleep", delays.append)
+    item = run_record_audit([_candidate()], [_page()], client=DeepSeekOpenAIClient(LLMClientConfig(api_key="test")),
+                            config=RecordAuditConfig(max_attempts=limit), cache=AICache(True, tmp_path))[0]
+    assert len(calls) == expected and len(delays) == expected - 1
+    assert item["gate_publication"] and item["verdict"] == "reject"
+    assert item["validation_warnings"][0].startswith("record_audit_unavailable:")
+    assert not list(tmp_path.rglob("*.json"))
 
 
 def _page(text: str = "") -> Page:
