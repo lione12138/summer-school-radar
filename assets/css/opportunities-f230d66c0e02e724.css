@@ -1,0 +1,163 @@
+/* A stable filter column and a date column for comparing calls. */
+.opportunity-browser { display: grid; grid-template-columns: minmax(228px,21%) minmax(0,1fr); gap: clamp(24px,3.5vw,52px); align-items: start; }
+.opportunity-browser.is-empty { grid-template-columns: minmax(0,1fr); }
+.opportunity-results,.filter-sidebar,.filter-group { min-width: 0; }
+.filter-sidebar { position: sticky; top: calc(var(--bar-height) + 12px); max-height: calc(100dvh - var(--bar-height) - 28px); overflow-y: auto; padding: 4px; }
+.filter-sidebar h3 { margin: 0 0 20px; display: flex; gap: 8px; align-items: center; font-size: 1.125rem; }
+.filters { display: grid; grid-template-columns: 100%; gap: 16px; }
+.filters label,.library-search label { display: block; font-size: .875rem; font-weight: 600; margin-bottom: 6px; color: var(--body); }
+.filters select,.home-page input[type="search"] {
+  width: 100%; background-color: var(--panel); border: 1px solid var(--control-line); border-radius: var(--radius);
+  min-height: 44px; padding: 8px 12px; font-size: .9375rem; color: var(--ink); text-overflow: ellipsis;
+}
+.filters select:hover,.home-page input[type="search"]:hover { border-color: var(--accent); }
+.filters > .filter-group:first-child { position: relative; }
+.filters > .filter-group:first-child label { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+.filters .filter-group .icon { position: absolute; top: 13px; left: 12px; width: 18px; height: 18px; color: var(--muted); }
+.home-page #filter-search { padding-left: 38px; }
+.filter-reset,.filter-mobile-toggle,.pagination button {
+  background: var(--panel); color: var(--accent-ink); min-height: 44px; padding: 8px 12px; font-size: .875rem;
+  border: 1px solid var(--control-line); border-radius: var(--radius); font-weight: 600;
+}
+:is(.filter-reset,.filter-mobile-toggle,.pagination button):hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+.filter-mobile-toggle,.filter-mobile-toggle[aria-expanded="true"] span:first-of-type,.filter-mobile-toggle[aria-expanded="false"] span:last-of-type { display: none; }
+.filter-extra { border-top: 1px solid var(--line); padding-top: 8px; min-width: 0; }
+.filter-extra summary { font-weight: 600; font-size: .9375rem; color: var(--accent-ink); padding: 8px 0; }
+.filter-extra a,.filter-extra small { display: block; font-size: .875rem; padding-block: 6px; }
+.filter-extra small,.count,.library-count { font-size: .875rem; color: var(--muted); }
+.filter-extra .filter-group { margin: 12px 0; }
+.count { font-variant-numeric: tabular-nums; }
+.filter-empty { text-align: center; padding: 40px 20px; background: var(--panel-2); color: var(--body); }
+.pagination,.pagination-pages { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.pagination { margin-top: 28px; }
+.pagination button { min-width: 44px; }
+.pagination button:disabled { color: var(--muted); border-color: var(--line); }
+.pagination .is-current,.pagination .is-current:hover:not(:disabled) { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+
+.opportunity-tier + .opportunity-tier { margin-top: 40px; }
+.tier-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
+.tier-label { display: inline-flex; align-items: center; gap: 8px; }
+.tier-head h2 { font-size: 1.5rem; }
+.tier-head .icon { color: var(--signal); width: 22px; height: 22px; }
+.tier-head p { font-size: .875rem; color: var(--muted); margin: 0; }
+.opportunity-table,.opportunity-table tbody { display: block; width: 100%; }
+.opportunity-table thead,.row-number { display: none; }
+.opportunity-table tr {
+  display: grid; grid-template-columns: fit-content(35%) minmax(0,1fr) 200px;
+  grid-template-areas:
+    "title title deadline"
+    "host host deadline"
+    "place duration deadline"
+    "finance finance actions"
+    "topics topics actions";
+  column-gap: 20px; row-gap: 4px; padding: 22px 0;
+  border-bottom: 1px solid var(--line); font-size: .9375rem; color: var(--body);
+}
+.opportunity-table td { overflow-wrap: anywhere; min-width: 0; padding: 0; line-height: 1.55; }
+.opportunity-table td[title] { cursor: help; }
+.opportunity-table .call-title { grid-area: title; color: var(--ink); font: 700 1.3125rem/1.4 var(--serif); }
+:lang(zh) .call-title { font: 700 1.1875rem/1.5 var(--sans); }
+.call-title a,.library-card h3 a { color: inherit; text-decoration: none; }
+.call-title a:hover,.library-card h3 a:hover { color: var(--accent-ink); text-decoration: underline; }
+.badge-new { display: inline-block; font: 700 .75rem/1.6 var(--sans); color: var(--signal); vertical-align: middle; margin-left: 6px; }
+.call-host { grid-area: host; color: var(--muted); font-size: .875rem; }
+.call-place { grid-area: place; }
+.call-duration { grid-area: duration; }
+.call-place,.call-duration { display: flex; gap: 6px; font-size: .875rem; margin-top: 6px; }
+.call-place .icon,.call-duration .icon { color: var(--muted); width: 16px; height: 16px; margin-top: 3px; }
+.call-duration .session-list summary { color: var(--accent-ink); font-weight: 600; }
+.call-duration .session-list ul { padding-left: 20px; }
+.call-finance { grid-area: finance; display: flex; align-items: baseline; gap: 10px; margin-top: 8px; }
+.card-status { flex: none; padding: 2px 8px; background: var(--accent-soft); color: var(--accent-ink); font-size: .8125rem; font-weight: 600; border-radius: 3px; }
+tr[data-funding="competitive"] .card-status { color: var(--warn); background: var(--warn-soft); }
+tr[data-funding="self-funded"] .card-status,tr[data-funding="low-fee"] .card-status,tr[data-funding="unresolved"] .card-status { color: var(--body); background: var(--panel-2); }
+.call-topics { grid-area: topics; font-size: .8125rem; color: var(--muted); margin-top: 4px; }
+.call-deadline { grid-area: deadline; display: flex; flex-direction: column; align-items: end; text-align: right; font-weight: 700; color: var(--signal); font-size: 1.125rem; }
+.deadline-label { font-size: .8125rem; font-weight: 500; color: var(--muted); }
+.call-deadline .cal-menu { right: 0; left: auto; text-align: left; font-weight: 500; }
+.card-actions { grid-area: actions; display: flex; align-self: end; align-items: center; justify-content: end; flex-wrap: wrap; gap: 0 16px; }
+.opportunity-table .button { padding: 0; font-size: .875rem; border: 0; display: inline-flex; gap: 5px; background: transparent; color: var(--ink); }
+.opportunity-table .button:hover { background: transparent; color: var(--signal); }
+.opportunity-table .button.tonal { color: var(--muted); font-weight: 500; }
+.opportunity-table .button.tonal:hover { color: var(--signal); }
+.opportunity-table .button .icon { width: 14px; height: 14px; }
+.library-search { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+.library-search input { flex: 1 1 220px; max-width: 520px; }
+.library-search label { margin: 0; }
+.library-search select {
+  border: 1px solid var(--control-line); background: var(--panel); color: var(--ink);
+  padding: 8px 12px; min-height: 44px; min-width: 128px; border-radius: var(--radius);
+}
+.library-search .year-label { margin-left: 12px; }
+.library-status time { color: var(--ink); font-weight: 700; }
+.library-facts > div { display: flex; gap: 8px; align-items: baseline; }
+.library-facts .icon { color: var(--muted); }
+.library-card .card-actions .icon { width: 16px; height: 16px; }
+.library-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); column-gap: 32px; }
+.library-card { overflow-wrap: anywhere; display: flex; flex-direction: column; gap: 10px; padding: 20px 0 16px; border-top: 1px solid var(--line); }
+.library-status { font-size: .8125rem; color: var(--muted); }
+.library-card h3 { margin: 6px 0 0; font-size: 1.125rem; }
+.library-card p { color: var(--muted); font-size: .875rem; margin: 0; }
+.library-facts { display: grid; gap: 4px; color: var(--body); font-size: .9375rem; }
+.library-card .card-actions { margin-top: auto; justify-content: start; align-self: stretch; }
+.library-card .card-actions a { font-size: .875rem; display: inline-flex; min-height: 36px; align-items: center; }
+.library-card .button.tonal { border: 0; background: none; padding: 0; }
+@media (max-width: 1080px) {
+  .library-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .opportunity-table tr { grid-template-columns: minmax(0,1fr) 172px; grid-template-areas: "title deadline" "host deadline" "place deadline" "duration actions" "finance actions" "topics actions"; column-gap: 12px; }
+  .call-duration { align-self: center; margin-top: 0; }
+}
+@media (max-width: 920px) {
+  .opportunity-browser { grid-template-columns: minmax(0,1fr); gap: 16px; }
+  .filter-sidebar { position: relative; top: 0; max-height: none; overflow: visible; padding: 0; }
+  .filter-sidebar-head { position: absolute; top: 0; right: 0; }
+  .filter-sidebar-head h3 { display: none; }
+  .filter-mobile-toggle { display: inline-flex; align-items: center; gap: 6px; padding: 8px 10px; }
+  .filters { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+  .filters > .filter-group:first-child { grid-column: 1 / -1; margin-right: 136px; }
+  html[lang|="zh"] .filters > .filter-group:first-child { margin-right: 116px; }
+  .filters select,.home-page input[type="search"] { font-size: 1rem; }
+  .filter-extra { grid-column: 1/-1; }
+  .count { grid-column: 1; grid-row: 2; align-self: center; }
+  .filter-reset { grid-column: 2; grid-row: 2; justify-self: end; }
+  .filter-sidebar:not(.is-open) .filters > :is(.filter-group:not(:first-child),.filter-extra),
+  .filter-sidebar:not(.is-open,.has-filters) :is(.filter-reset,.count) { display: none; }
+}
+@media (max-width: 720px) {
+  .library-grid { grid-template-columns: minmax(0,1fr); }
+  .library-card .card-actions a { min-height: 44px; }
+  .library-search label { flex-basis: 100%; }
+  .library-search .year-label { margin: 0; flex-basis: auto; }
+  .library-search input { flex-basis: 100%; max-width: none; }
+  .library-search select { flex: 1; min-width: 0; }
+  .library-search .filter-reset { padding-inline: 8px; }
+  .opportunity-table tr {
+    grid-template-columns: minmax(0,1fr); row-gap: 6px; padding-block: 16px 8px;
+    grid-template-areas: "title" "host" "place" "duration" "finance" "topics" "deadline" "actions";
+  }
+  .tier-head { gap: 4px 8px; padding-bottom: 8px; }
+  .tier-head h2 { font-size: 1.25rem; }
+  .tier-head .icon { width: 18px; height: 18px; }
+  .tier-head p { font-size: .8125rem; }
+  .opportunity-table .call-title { font-size: 1.125rem; }
+  .call-host,.call-place,.call-duration { font-size: .875rem; }
+  .call-finance { margin-top: 4px; font-size: .9375rem; gap: 6px; display: block; }
+  .card-status { display: inline-block; margin-right: 4px; }
+  .call-topics { margin-top: 0; }
+  .call-deadline { margin-top: 4px; flex-direction: row; text-align: left; align-items: center; flex-wrap: wrap; gap: 0 8px; font-size: 1rem; }
+  .call-deadline .cal { margin-left: auto; }
+  .card-actions { justify-content: start; gap: 0 24px; }
+  .opportunity-table .button { font-size: .9375rem; }
+  .pagination { gap: 4px; }
+  .pagination .pagination-step { padding-inline: 8px; }
+}
+@media (max-width: 374px) {
+  html[lang="en"] .tier-head h2 { font-size: 1.125rem; }
+  html[lang="en"] .filters > .filter-group:first-child { margin-right: 100px; }
+  html[lang="en"] .filter-mobile-toggle .icon { display: none; }
+  html[lang="en"] .filter-mobile-toggle { padding-inline: 8px; font-size: .8125rem; }
+}
+
+@media (max-width: 420px) {
+  .library-search .year-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
