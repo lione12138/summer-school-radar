@@ -268,7 +268,7 @@
     "first_seen": "2026-12-26",
     "last_seen": "2026-12-27",
     "source_url": "https://ccas.nd.edu/outreach/surf-program/",
-    "status": "near_match",
+    "status": "qualified",
     "title": "SURF Program"
   },
   "cesm-tutorial:2027": {
@@ -278,6 +278,22 @@
     "source_url": "https://www.cesm.ucar.edu/events/tutorials/cesm",
     "status": "qualified",
     "title": "CESM Tutorial 2027"
+  },
+  "chemschool-helsinki-ai:2027": {
+    "deadline": "2027-04-30",
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27",
+    "source_url": "https://www.uib.no/en/research/research-schools/chemschool-norwegian-graduate-school-in-chemistry/featured/chemschool-will-offer-10-places-at-summer-school-in-helsinki-2027",
+    "status": "near_match",
+    "title": "ChemSchool will offer 10 places at Summer School in Helsinki 2027"
+  },
+  "cita-surf:2027": {
+    "deadline": "2027-01-22",
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27",
+    "source_url": "https://www.cita.utoronto.ca/summer-undergraduate-research-fellowship-surf/",
+    "status": "near_match",
+    "title": "Summer Undergraduate Research Fellowship (SURF) – Canadian Institute for Theoretical Astrophysics"
   },
   "cluj-stochastica:2027": {
     "deadline": null,
@@ -294,6 +310,14 @@
     "source_url": "https://rcsd.soc.cmu.ac.th/news-announcements/call-for-applications-myclimate-winter-school-january-2027/",
     "status": "near_match",
     "title": "Call for Applications: MyClimate Winter School January 2027"
+  },
+  "cmu-software-engineering-reuse:2027": {
+    "deadline": "2027-01-28",
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27",
+    "source_url": "https://www.cmu.edu/scs/s3d/reuse/index.html",
+    "status": "qualified",
+    "title": "Carnegie Mellon Research Experiences for Undergraduates"
   },
   "cnrs-inspect-speech:2027": {
     "deadline": null,
@@ -500,7 +524,7 @@
     "first_seen": "2026-12-27",
     "last_seen": "2026-12-27",
     "source_url": "https://education.esa.int/apply-for-the-first-edition-of-the-climate-action-training-course/",
-    "status": "near_match",
+    "status": "qualified",
     "title": "Apply for the first edition of the Climate Action Training Course"
   },
   "esera-doctoral-school:2027": {
@@ -582,6 +606,14 @@
     "source_url": "https://www.eng.ufl.edu/surf/",
     "status": "near_match",
     "title": "SURF-REU Program"
+  },
+  "fsu-applied-math-reu:2027": {
+    "deadline": "2027-01-31",
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27",
+    "source_url": "https://artsandsciences.fsu.edu/event/reu-2027-applied-mathematics-real-world-applications",
+    "status": "qualified",
+    "title": "REU 2027: Applied Mathematics in Real World Applications"
   },
   "gatech-eas-reu:2027": {
     "deadline": "2027-02-15",
@@ -931,6 +963,22 @@
     "status": "near_match",
     "title": "Summer Schools & Courses"
   },
+  "https://center.uoregon.edu/LSA/2027/": {
+    "deadline": null,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27",
+    "source_url": "https://center.uoregon.edu/LSA/2027/",
+    "status": "near_match",
+    "title": "Linguistics Society of America Summer Institute"
+  },
+  "https://center.uoregon.edu/LSA/2027/fellowships.php": {
+    "deadline": null,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27",
+    "source_url": "https://center.uoregon.edu/LSA/2027/fellowships.php",
+    "status": "near_match",
+    "title": "Fellowships"
+  },
   "https://ces.lums.edu.pk/course-details.php?cid=271": {
     "deadline": "2027-02-07",
     "first_seen": "2026-12-27",
@@ -1175,6 +1223,14 @@
     "status": "near_match",
     "title": "Winter School​"
   },
+  "https://daa-summer-school.github.io/info/": {
+    "deadline": "2026-08-30",
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27",
+    "source_url": "https://daa-summer-school.github.io/info/",
+    "status": "near_match",
+    "title": "Digital Applications in Assyriology Nordic Summer School"
+  },
   "https://datascience.ase.ro/": {
     "deadline": null,
     "first_seen": "2026-07-16",
@@ -1351,10 +1407,10 @@
   "https://eera-ecer.de/seasonschools/eera-summer-school-2027/application-/-cost-/-terms-of-registration": {
     "deadline": "2027-01-15",
     "first_seen": "2026-12-24",
-    "last_seen": "2026-12-25",
+    "last_seen": "2026-12-27",
     "source_url": "https://eera-ecer.de/seasonschools/eera-summer-school-2027/application-/-cost-/-terms-of-registration",
-    "status": "near_match",
-    "title": "Application / Cost / Terms of Registration"
+    "status": "qualified",
+    "title": "EERA Summer School 2027"
   },
   "https://ellis.eu/events": {
     "deadline": null,
@@ -2200,7 +2256,7 @@
     "first_seen": "2026-11-23",
     "last_seen": "2026-12-27",
     "source_url": "https://indico.ictp.it/event/11419",
-    "status": "near_match",
+    "status": "qualified",
     "title": "Spring School on Superstring Theory and Related Topics"
   },
   "https://indico.ictp.it/event/11444": {
@@ -2208,7 +2264,7 @@
     "first_seen": "2026-11-06",
     "last_seen": "2026-12-27",
     "source_url": "https://indico.ictp.it/event/11444",
-    "status": "near_match",
+    "status": "qualified",
     "title": "8th Summer School on Theory, Mechanisms and Hierarchical Modelling of Climate Dynamics: Global Waves, Local Extremes"
   },
   "https://indico.ictp.it/event/11447": {
@@ -2310,7 +2366,7 @@
   "https://law.uct.ac.za/ip-chair/wipo-south-africa-advanced-summer-school-intellectual-property-and-transfer-technology": {
     "deadline": "2026-06-30",
     "first_seen": "2026-12-24",
-    "last_seen": "2026-12-24",
+    "last_seen": "2026-12-27",
     "source_url": "https://law.uct.ac.za/ip-chair/wipo-south-africa-advanced-summer-school-intellectual-property-and-transfer-technology",
     "status": "near_match",
     "title": "WIPO South Africa Summer School"
@@ -2610,6 +2666,14 @@
     "status": "near_match",
     "title": "Perimeter Institute Undergraduate Summer School 2027"
   },
+  "https://natur.cuni.cz/en/faculty/foreign-affairs/summer-winter-schools/leru-doctoral-summer-school-2027-sweden?casChecked=1": {
+    "deadline": "2027-01-11",
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27",
+    "source_url": "https://natur.cuni.cz/en/faculty/foreign-affairs/summer-winter-schools/leru-doctoral-summer-school-2027-sweden?casChecked=1",
+    "status": "near_match",
+    "title": "LERU Doctoral Summer School 2027, Sweden"
+  },
   "https://natur.cuni.cz/en/faculty/foreign-affairs/summer-winter-schools/vienna-biocenter-summer-school-2027-open-program?casChecked=1": {
     "deadline": "2027-01-11",
     "first_seen": "2026-12-24",
@@ -2696,6 +2760,14 @@
     "source_url": "https://pci.jotform.com/form/262745222357155",
     "status": "near_match",
     "title": "2027 Dance Exchange Creative Aging Winter Institute"
+  },
+  "https://pcps-ce.eu/call-for-applications-young-researchers-and-innovators-yri-summer-school-2027/": {
+    "deadline": "2027-01-31",
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27",
+    "source_url": "https://pcps-ce.eu/call-for-applications-young-researchers-and-innovators-yri-summer-school-2027/",
+    "status": "near_match",
+    "title": "Call for Applications: Young Researchers and Innovators (YRI) Summer School 2027"
   },
   "https://people.disim.univaq.it/~antonio.cicone/2025/MaSAG25/MaSAG25_homepage.html": {
     "deadline": null,
@@ -2888,7 +2960,7 @@
     "title": "Applications Open: SustainERA Summer School 2027"
   },
   "https://szn.it/it/formazione/advanced-courses-summer-schools/international-summer-schools-bentacs-benthos-taxonomy-courses,09-13-june-2025": {
-    "deadline": "2025-04-30",
+    "deadline": "2025-03-31",
     "first_seen": "2026-09-23",
     "last_seen": "2026-12-27",
     "source_url": "https://szn.it/it/formazione/advanced-courses-summer-schools/international-summer-schools-bentacs-benthos-taxonomy-courses,09-13-june-2025",
@@ -2912,7 +2984,7 @@
     "title": "MiNaPOLL Winter School 2027 on New Frontiers in Micro- and Nanoplastic Pollution"
   },
   "https://szn.it/it/formazione/advanced-courses-summer-schools/summer-school-2025-ecowaves": {
-    "deadline": "2025-04-30",
+    "deadline": "2025-04-04",
     "first_seen": "2026-09-23",
     "last_seen": "2026-12-27",
     "source_url": "https://szn.it/it/formazione/advanced-courses-summer-schools/summer-school-2025-ecowaves",
@@ -2950,6 +3022,14 @@
     "source_url": "https://tinbergen.nl/deadlines",
     "status": "near_match",
     "title": "Deadlines"
+  },
+  "https://tinbergen.nl/economics-of-climate-change": {
+    "deadline": "2027-08-09",
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27",
+    "source_url": "https://tinbergen.nl/economics-of-climate-change",
+    "status": "near_match",
+    "title": "Economics of Climate Change"
   },
   "https://tinbergen.nl/event/2026/07/06/13261/inequalities-in-health-and-healthcare": {
     "deadline": null,
@@ -3082,7 +3162,7 @@
   "https://vascern.eu/news/vascern-summer-school-2027-applications/": {
     "deadline": "2026-10-26",
     "first_seen": "2026-12-23",
-    "last_seen": "2026-12-24",
+    "last_seen": "2026-12-27",
     "source_url": "https://vascern.eu/news/vascern-summer-school-2027-applications/",
     "status": "near_match",
     "title": "Apply Now for VASCERN Summer School 2027 Edition"
@@ -3201,7 +3281,7 @@
   "https://www.bnitm.de/en/training/summer-and-winter-schools/hamburg-transcriptomics-winter-school-2027": {
     "deadline": "2027-01-15",
     "first_seen": "2026-12-24",
-    "last_seen": "2026-12-24",
+    "last_seen": "2026-12-27",
     "source_url": "https://www.bnitm.de/en/training/summer-and-winter-schools/hamburg-transcriptomics-winter-school-2027",
     "status": "near_match",
     "title": "Hamburg Transcriptomics Winter School 2027"
@@ -3472,6 +3552,14 @@
     "status": "near_match",
     "title": "Propose a Workshop | Cuahsi.org"
   },
+  "https://www.dagstuhl.de/en/seminars/seminar-calendar/seminar-details/27393": {
+    "deadline": null,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27",
+    "source_url": "https://www.dagstuhl.de/en/seminars/seminar-calendar/seminar-details/27393",
+    "status": "near_match",
+    "title": "Advanced Training 27393: Autumn School 2027 for Information Retrieval and Information Foraging"
+  },
   "https://www.designsafe-ci.org/learning-center/summer-institute/": {
     "deadline": "2027-06-29",
     "first_seen": "2026-09-30",
@@ -3507,7 +3595,7 @@
   "https://www.eansnursing.eu/news/13556218": {
     "deadline": "2027-01-31",
     "first_seen": "2026-12-26",
-    "last_seen": "2026-12-26",
+    "last_seen": "2026-12-27",
     "source_url": "https://www.eansnursing.eu/news/13556218",
     "status": "near_match",
     "title": "EANS Summer School 2027: call for applications"
@@ -3696,6 +3784,14 @@
     "source_url": "https://www.embl.org/about/info/course-and-conference-office/events/met27-01/",
     "status": "near_match",
     "title": "Microbial metagenomics: a 360º approach"
+  },
+  "https://www.emetsoc.org/events/event/25th-swiss-climate-summer-school-2027/": {
+    "deadline": "2027-02-12",
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27",
+    "source_url": "https://www.emetsoc.org/events/event/25th-swiss-climate-summer-school-2027/",
+    "status": "near_match",
+    "title": "25th Swiss Climate Summer School 2027"
   },
   "https://www.erg.cuhk.edu.hk/erg/SummerResearchInternship": {
     "deadline": "2026-04-15",
@@ -3940,6 +4036,14 @@
     "status": "near_match",
     "title": "Course Funding - Helmholtz Information & Data Science Academy"
   },
+  "https://www.hks.harvard.edu/educational-programs/undergraduate-opportunities/public-policy-and-international-affairs-program": {
+    "deadline": "2026-11-06",
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27",
+    "source_url": "https://www.hks.harvard.edu/educational-programs/undergraduate-opportunities/public-policy-and-international-affairs-program",
+    "status": "near_match",
+    "title": "Public Policy and International Affairs Program (PPIA) Junior Summer Institute"
+  },
   "https://www.houches-school-physics.com/program/program-2027/doctoral-training-physics-with-trapped-charged-particles-1735413.kjsp": {
     "deadline": null,
     "first_seen": "2026-12-24",
@@ -4108,6 +4212,14 @@
     "status": "near_match",
     "title": "Breadcrumbs"
   },
+  "https://www.idia.ac.za/bigdata2bigideas-about-the-partners/": {
+    "deadline": null,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27",
+    "source_url": "https://www.idia.ac.za/bigdata2bigideas-about-the-partners/",
+    "status": "near_match",
+    "title": "The Big Data to Big Ideas Summer School 2027"
+  },
   "https://www.idia.ac.za/bigdata2bigideas/": {
     "deadline": "2026-12-09",
     "first_seen": "2026-12-24",
@@ -4250,6 +4362,14 @@
     "source_url": "https://www.keele.ac.uk/astronomy-summer-school/",
     "status": "near_match",
     "title": "STFC Summer School"
+  },
+  "https://www.kuleuven.be/english/summer-schools/history-of-education/history-of-education-summerschool-2027": {
+    "deadline": "2027-01-03",
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27",
+    "source_url": "https://www.kuleuven.be/english/summer-schools/history-of-education/history-of-education-summerschool-2027",
+    "status": "near_match",
+    "title": "History of Education Summer School 2027"
   },
   "https://www.kuleuven.be/english/summer-schools/spring-training-school-for-early-career-researchers-in-the-field-of-movement-analysis-2026": {
     "deadline": "2025-11-17",
@@ -4395,6 +4515,14 @@
     "status": "near_match",
     "title": "Winter school"
   },
+  "https://www.oeschger.unibe.ch/studies/summer_school/2027/index_eng.html": {
+    "deadline": "2027-02-12",
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27",
+    "source_url": "https://www.oeschger.unibe.ch/studies/summer_school/2027/index_eng.html",
+    "status": "near_match",
+    "title": "Summer School 2027"
+  },
   "https://www.pathwaystoscience.org/engineering.aspx?sort=region&subsort=Southeast": {
     "deadline": null,
     "first_seen": "2026-11-06",
@@ -4517,6 +4645,14 @@
     "source_url": "https://www.poplarforest.org/learn/educational-programs-and-resources/archaeology-field-school/",
     "status": "qualified",
     "title": "Archaeology Field School"
+  },
+  "https://www.ppiaprogram.org/JSI": {
+    "deadline": "2026-11-13",
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27",
+    "source_url": "https://www.ppiaprogram.org/JSI",
+    "status": "near_match",
+    "title": "Junior Summer Institute"
   },
   "https://www.projects.science.uu.nl/iceclimate/karthaus/": {
     "deadline": null,
@@ -4668,6 +4804,14 @@
     "status": "near_match",
     "title": "Humayma Archaeological Field School, Jordan"
   },
+  "https://www.uarctic.org/news/2026/12/arctic-wash-summer-school-2027/": {
+    "deadline": "2027-01-31",
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27",
+    "source_url": "https://www.uarctic.org/news/2026/12/arctic-wash-summer-school-2027/",
+    "status": "near_match",
+    "title": "Arctic WASH Summer School 2027"
+  },
   "https://www.uarctic.org/news/2026/12/call-for-applications-polar-winter-school-2027/": {
     "deadline": "2027-01-17",
     "first_seen": "2026-12-24",
@@ -4724,9 +4868,9 @@
     "title": "Una Europa Summer School 2026 for doctoral researchers: Sustainability for All"
   },
   "https://www.una-europa.eu/calendar/una-europa-winter-school-2027-for-doctoral-researchers-rethinking-cultural-heritage-collections": {
-    "deadline": "2026-10-19",
+    "deadline": null,
     "first_seen": "2026-08-07",
-    "last_seen": "2026-09-14",
+    "last_seen": "2026-12-27",
     "source_url": "https://www.una-europa.eu/calendar/una-europa-winter-school-2027-for-doctoral-researchers-rethinking-cultural-heritage-collections",
     "status": "near_match",
     "title": "Una Europa Winter School 2027 for doctoral researchers: Rethinking Cultural Heritage Collections"
@@ -4830,7 +4974,7 @@
   "https://www.universiteitleiden.nl/en/humanities/institute-for-area-studies/arabic-studies/summer-school": {
     "deadline": "2027-05-03",
     "first_seen": "2026-12-26",
-    "last_seen": "2026-12-26",
+    "last_seen": "2026-12-27",
     "source_url": "https://www.universiteitleiden.nl/en/humanities/institute-for-area-studies/arabic-studies/summer-school",
     "status": "near_match",
     "title": "Summer School 2027"
@@ -4854,7 +4998,7 @@
   "https://www.uu.se/en/department/linguistics-and-philology/study/summer-school-2027": {
     "deadline": "2026-08-30",
     "first_seen": "2026-12-24",
-    "last_seen": "2026-12-24",
+    "last_seen": "2026-12-27",
     "source_url": "https://www.uu.se/en/department/linguistics-and-philology/study/summer-school-2027",
     "status": "near_match",
     "title": "Digital Applications in Assyriology"
@@ -5417,7 +5561,7 @@
     "last_seen": "2026-12-27",
     "source_url": "https://www.arts.kuleuven.be/cetra/2027-summer-school",
     "status": "near_match",
-    "title": "2027 CETRA Research Summer School in Translation Studies — Centre for Translation Studies"
+    "title": "2027 CETRA Research Summer School in Translation Studies"
   },
   "kuleuven-sefi-education:2027": {
     "deadline": null,
@@ -5488,7 +5632,7 @@
     "first_seen": "2026-12-27",
     "last_seen": "2026-12-27",
     "source_url": "https://www.cancer.northwestern.edu/research/education-training/summer-research/lyric.html",
-    "status": "near_match",
+    "status": "qualified",
     "title": "Lurie Cancer Center Undergraduate Summer Research Internships"
   },
   "lyon-muskle-summer-school:2027": {
@@ -5506,6 +5650,14 @@
     "source_url": "https://maglabweb.magnet.fsu.edu/education/college-students/reu/",
     "status": "qualified",
     "title": "Research Experiences for Undergraduates (REU)"
+  },
+  "maglab-user-school:2027": {
+    "deadline": "2027-03-08",
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27",
+    "source_url": "https://nationalmaglab.org/user-summer-school",
+    "status": "near_match",
+    "title": "User Summer School"
   },
   "mainehealth-surp:2027": {
     "deadline": "2027-02-01",
@@ -5538,6 +5690,14 @@
     "source_url": "https://undergradresearch.missouri.edu/nsf-reu-forecasting-for-resilience-and-strategic-action-in-weather/",
     "status": "near_match",
     "title": "NSF REU: Forecasting for Resilience and Strategic Action in Weather"
+  },
+  "missouri-neural-reu:2027": {
+    "deadline": "2027-03-15",
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27",
+    "source_url": "https://nairs.mufaculty.umsystem.edu/research/nsf-neural-reu-project",
+    "status": "qualified",
+    "title": "Summer Research Experiences for Undergraduates in Neuroscience"
   },
   "modena-emerge-transport:2027": {
     "deadline": null,
@@ -5640,8 +5800,8 @@
     "first_seen": "2026-12-26",
     "last_seen": "2026-12-27",
     "source_url": "https://mrsec.northwestern.edu/education/undergraduate-opportunities.html",
-    "status": "near_match",
-    "title": "Undergraduate Opportunities"
+    "status": "qualified",
+    "title": "Summer Research Experience for Undergraduates (REU)"
   },
   "northwestern-srop:2027": {
     "deadline": null,
@@ -5744,7 +5904,7 @@
     "first_seen": "2026-12-26",
     "last_seen": "2026-12-27",
     "source_url": "https://www.ou.edu/ags/reu",
-    "status": "near_match",
+    "status": "qualified",
     "title": "Earth and Sky Research Experience"
   },
   "oulu-unic-mathematics:2027": {
@@ -5764,7 +5924,7 @@
     "title": "Field Robotics"
   },
   "pisa-text-analysis-management:2027": {
-    "deadline": "2027-07-09",
+    "deadline": "2027-07-02",
     "first_seen": "2026-12-27",
     "last_seen": "2026-12-27",
     "source_url": "https://www.unipi.it/en/education/courses/summer-schools/text-analysis-large-language-models-for-management-research/",
@@ -6803,6 +6963,14 @@
     "status": "near_match",
     "title": "Escuela de Verano en Ciencias de la Complejidad Social 2027"
   },
+  "ufs-promat-verao:2027": {
+    "deadline": null,
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27",
+    "source_url": "https://www.verao.mat.ufs.br/",
+    "status": "near_match",
+    "title": "XVI Escola de Verão - 2027"
+  },
   "ufscar-spsas-marine-genomics:2027": {
     "deadline": "2027-01-10",
     "first_seen": "2026-12-26",
@@ -6834,6 +7002,14 @@
     "source_url": "https://law.unh.edu/ipsi",
     "status": "near_match",
     "title": "Intellectual Property Summer Institute"
+  },
+  "unis-ag218-permafrost:2027": {
+    "deadline": "2027-03-01",
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27",
+    "source_url": "https://www.unis.no/courses/ag-218-international-bachelor-permafrost-summer-field-school/",
+    "status": "near_match",
+    "title": "AG-218 International Bachelor Permafrost Summer Field School (10 ECTS)"
   },
   "unr-medical-students:2027": {
     "deadline": null,
@@ -6883,6 +7059,14 @@
     "status": "near_match",
     "title": "Math REU"
   },
+  "utah-chemistry-reu:2027": {
+    "deadline": "2027-03-05",
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27",
+    "source_url": "https://www.chemistry.utah.edu/research/reu/",
+    "status": "near_match",
+    "title": "REU Program"
+  },
   "utah-intelligent-systems-reu:2027": {
     "deadline": "2027-02-03",
     "first_seen": "2026-12-26",
@@ -6922,6 +7106,14 @@
     "source_url": "https://iscrm.uw.edu/trainees/reu/?trk=public_profile__posts-text",
     "status": "near_match",
     "title": "Research Experience for Undergraduates"
+  },
+  "vanderbilt-survey-methods:2027": {
+    "deadline": "2027-02-08",
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27",
+    "source_url": "https://www.vanderbilt.edu/stone-center/event/summer-school-2027/",
+    "status": "near_match",
+    "title": "2027 Summer School in International Survey Methods"
   },
   "viadrina-european-human-rights:2027": {
     "deadline": "2027-04-30",
@@ -6963,6 +7155,14 @@
     "status": "near_match",
     "title": "univie: summer school current"
   },
+  "vienna-transnational-crime-justice:2027": {
+    "deadline": "2027-02-10",
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27",
+    "source_url": "https://crimealliance.org/events/507",
+    "status": "near_match",
+    "title": "Vienna International Summer School on Transnational Crime and Justice in partnership with the Alliance of NGOs on Crime Prevention and Cr..."
+  },
   "warwick-urbino-renaissance:2027": {
     "deadline": null,
     "first_seen": "2026-12-26",
@@ -7000,7 +7200,7 @@
     "first_seen": "2026-12-26",
     "last_seen": "2026-12-27",
     "source_url": "https://www.astro.wisc.edu/undergraduate-program/uw-madison-reu-program/",
-    "status": "near_match",
+    "status": "qualified",
     "title": "UW–Madison REU Program"
   },
   "wisconsin-mrsec-reu:2027": {
@@ -7018,6 +7218,14 @@
     "source_url": "https://hsc.wvu.edu/research-and-graduate-education/research/health-sciences-undergraduate-research/undergraduate-research-opportunities/wvu-cancer-institute-summer-undergraduate-research-program/",
     "status": "near_match",
     "title": "WVU Cancer Institute Summer Undergraduate Research Program"
+  },
+  "wyoming-astronomy-reu:2027": {
+    "deadline": "2027-02-15",
+    "first_seen": "2026-12-27",
+    "last_seen": "2026-12-27",
+    "source_url": "https://www.uwyo.edu/physics/reu-info.html",
+    "status": "near_match",
+    "title": "reu program information"
   },
   "yale-ysere:2027": {
     "deadline": "2027-03-14",
