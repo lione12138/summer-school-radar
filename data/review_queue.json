@@ -278,7 +278,7 @@
         "psychology": "dents in computer science, as well as many other fields, such as psychology, art/animation, interactive media, linguistics, and communications. Undergraduates will join a team"
       },
       "evidence": {
-        "deadline": "Application deadline: January 27, 2027",
+        "deadline": "Applications for summer 2027 are open from November 9, 2026 to January 27, 2027",
         "duration": "Start Date: June 1, 2027 End Date: August 5, 2027",
         "fee": "",
         "funding": "Travel will be reimbursed up to $600 for students living 95 miles or more outside of the Los Angeles area.",
@@ -354,58 +354,6 @@
         "duration": "June 14, 2027 to August 20, 2027",
         "fee": "",
         "funding": "Reimbursement of travel expenses to a maximum of $750.",
-        "mode": ""
-      },
-      "ai_advisory": {
-        "available": false
-      }
-    },
-    {
-      "title": "Summer Undergraduate Research Program",
-      "url": "https://www.cnup.pitt.edu/training-programs/summer-undergraduate-research-program",
-      "organizer": "University of Pittsburgh",
-      "source_layer": "1",
-      "location": "North America",
-      "dates": {
-        "start": "2027-06-01",
-        "end": "2027-08-06",
-        "duration_days": 67
-      },
-      "deadline": "2027-01-29",
-      "deadline_status": "open",
-      "financial_access_status": "funded",
-      "fee": "",
-      "fee_eur": null,
-      "topics": [
-        "neuroscience"
-      ],
-      "needs_review": [
-        "in-person status is uncertain"
-      ],
-      "confidence": 0.75,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.75,
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "offered",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "benefit_facts": [],
-      "topic_evidence": {
-        "neuroscience": "Summer Undergraduate Research Program | Center for Neuroscience Each summer the Center for Neuroscience at the University of Pittsburgh (CNUP) sponsors a vibrant a"
-      },
-      "evidence": {
-        "deadline": "deadline: Friday, January 29, 2027",
-        "duration": "2027 program dates: Tuesday, June 1 (Orientation) to Friday, August 6",
-        "fee": "",
-        "funding": "Funding A $4,000 stipend will be paid in two equal installments, on June 30 and July 30, 2027.",
         "mode": ""
       },
       "ai_advisory": {
@@ -524,6 +472,80 @@
         "duration": "June 1 through Friday, August 6, 2027",
         "fee": "",
         "funding": "Interns are paid a stipend of $4,000 during the program.",
+        "mode": ""
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
+      "title": "Robotics and Autonomous Systems",
+      "url": "https://www.cs.usc.edu/REU/",
+      "organizer": "USC Viterbi | Thomas Lord Department of Computer Science",
+      "source_layer": "1",
+      "location": "North America",
+      "dates": {
+        "start": "2027-05-24",
+        "end": "2027-07-30",
+        "duration_days": 68
+      },
+      "deadline": "2027-01-10",
+      "deadline_status": "open",
+      "financial_access_status": "funded",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [
+        "robotics",
+        "AI",
+        "machine learning",
+        "computer vision",
+        "data analysis",
+        "physics",
+        "engineering",
+        "design",
+        "neuroscience",
+        "social science",
+        "psychology",
+        "literature"
+      ],
+      "needs_review": [
+        "in-person status is uncertain"
+      ],
+      "confidence": 0.75,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.75,
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "offered",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {
+        "AI": "us on developing socially assistive robot (SAR) systems based on AI/machine learning and capable of perceiving and understanding user activity, goals, and affect in re",
+        "machine learning": "ntrol; using underwater, ground, and aerial robots; and control, machine learning, and perceptual algorithms for grasping, manipulation, and locomotion of humanoid robots. For a com",
+        "computer vision": "e robust and scalable. Prerequisites: basic machine learning and computer vision knowledge, solid Python programming skills. Robot learning from natural human feedback Faculty Ment",
+        "data analysis": "creens, web) and behavioral interventions, as well as multimodal data analysis and model learning. This applies to various projects in the PI’s lab, with different user populatio",
+        "robotics": "Robotics & Autonomous Systems REU - USC Viterbi | Thomas Lord Department of Computer Science Research Experi",
+        "physics": "nical engineering, electrical engineering, computer science, and physics, to discover the general principles governing the interactions between bio-inspired robots and thei",
+        "engineering": "inary field, involving expertise in computer science, mechanical engineering, electrical engineering, but also fields outside engineering; this gives the REU students an opport",
+        "design": "e models, multimodal retrieval, and robotics research. They will design controlled experiments, compare their approach with a simple memory baseline, and analyze when the",
+        "neuroscience": "and all fields of engineering, as well as other fields including neuroscience, psychology, kinesiology, etc. In addition to participating in seminars and social events, students",
+        "social science": "ill aid in gathering relevant literature both in robotics and in social science and behavioral science, aid in the development of software for the user interfaces (robot, tangible",
+        "psychology": "of engineering, as well as other fields including neuroscience, psychology, kinesiology, etc. In addition to participating in seminars and social events, students will also p",
+        "literature": "xiety and depression. The student will aid in gathering relevant literature both in robotics and in social science and behavioral science, aid in the development of software f"
+      },
+      "evidence": {
+        "deadline": "Application deadline: January 10, 2027",
+        "duration": "Start Date: May 24, 2027 End Date: Friday, July 30, 2027",
+        "fee": "",
+        "funding": "Robotics & Autonomous Systems REU - USC Viterbi | Thomas Lord Department of Computer Science Skip to content (opens in a new tab) (opens in a new tab) (opens in a new tab) (opens in a new tab) (opens in a new tab) (opens in a new tab) Thomas Lord Department of Computer Science Menu Search Research Experiences for Undergraduates Robotics and Autonomous Systems Summer 2027 · A 10-week research experience at USC Application Information Overview Research Projects Program Details How to Apply 10 weeks Summer research experience $6,200 Program stipend Housing + meals Provided with the program Program Overview The Department of Computer Science at University of Southern California offers a 10-week summer research program for undergraduates in Robotics and Autonomous Systems.",
         "mode": ""
       },
       "ai_advisory": {
@@ -650,58 +672,6 @@
       }
     },
     {
-      "title": "Research Experiences for Undergraduates (REU) Program",
-      "url": "https://chemistry.montana.edu/reu/index.html",
-      "organizer": "Montana State University Chemistry REU",
-      "source_layer": "1",
-      "location": "North America",
-      "dates": {
-        "start": "2027-05-31",
-        "end": "2027-08-07",
-        "duration_days": 69
-      },
-      "deadline": "2027-02-01",
-      "deadline_status": "open",
-      "financial_access_status": "funded",
-      "fee": "",
-      "fee_eur": null,
-      "topics": [
-        "chemistry"
-      ],
-      "needs_review": [
-        "in-person status is uncertain"
-      ],
-      "confidence": 0.75,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.75,
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "offered",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "benefit_facts": [],
-      "topic_evidence": {
-        "chemistry": "MSU Chemistry REU Program - Chemistry and Biochemistry | Montana State University Applications for Summer 2027 ar"
-      },
-      "evidence": {
-        "deadline": "deadline is February 1, 2027",
-        "duration": "May 31 - August 7, 2027",
-        "fee": "",
-        "funding": "Support for Participants Participants will receive a stipend of $7000 for the summer.",
-        "mode": ""
-      },
-      "ai_advisory": {
-        "available": false
-      }
-    },
-    {
       "title": "NSF REU Plastics",
       "url": "https://web.uri.edu/plastics-reu/apply/",
       "organizer": "University of Rhode Island Plastics Initiative REU",
@@ -773,58 +743,6 @@
           "fee": "",
           "funding": "Participants receive: A $7,000 stipend for the 10-week program. | Free on-campus housing and 15 meals per week Up to $500 in travel funds 7."
         }
-      }
-    },
-    {
-      "title": "WVU Cancer Institute Summer Undergraduate Research Program",
-      "url": "https://hsc.wvu.edu/research-and-graduate-education/research/health-sciences-undergraduate-research/undergraduate-research-opportunities/wvu-cancer-institute-summer-undergraduate-research-program/",
-      "organizer": "West Virginia University Cancer Institute",
-      "source_layer": "1",
-      "location": "North America",
-      "dates": {
-        "start": "2027-05-17",
-        "end": "2027-07-29",
-        "duration_days": 74
-      },
-      "deadline": "2027-03-01",
-      "deadline_status": "open",
-      "financial_access_status": "funded",
-      "fee": "",
-      "fee_eur": null,
-      "topics": [
-        "biomedical research"
-      ],
-      "needs_review": [
-        "in-person status is uncertain"
-      ],
-      "confidence": 0.75,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.75,
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "offered",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "benefit_facts": [],
-      "topic_evidence": {
-        "biomedical research": "tious undergraduates to immerse themselves in full-time hands-on biomedical research this summer. Work side-by-side with leading oncology scientists on real-world projects at an R1 res"
-      },
-      "evidence": {
-        "deadline": "Application closes: March 1, 2027",
-        "duration": "May 17, 2027 – July 29, 2027",
-        "fee": "",
-        "funding": "With a $5,200 stipend and immersive training in clinical and basic science labs, this program is an outstanding launchpad for students preparing for graduate studies, medical school, or a future in biotechnology.",
-        "mode": ""
-      },
-      "ai_advisory": {
-        "available": false
       }
     },
     {
@@ -1247,80 +1165,6 @@
       }
     },
     {
-      "title": "An NSF Research Experience for Undergraduates (REU) Program",
-      "url": "https://www.ece.utah.edu/reu-site-program/",
-      "organizer": "Electrical & Computer Engineering | University of Utah",
-      "source_layer": "1",
-      "location": "North America",
-      "dates": {
-        "start": "2027-05-24",
-        "end": "2027-07-30",
-        "duration_days": 68
-      },
-      "deadline": "2027-02-03",
-      "deadline_status": "open",
-      "financial_access_status": "unresolved",
-      "fee": "",
-      "fee_eur": null,
-      "topics": [
-        "remote sensing",
-        "AI",
-        "artificial intelligence",
-        "machine learning",
-        "optimization",
-        "engineering",
-        "design",
-        "neuroscience"
-      ],
-      "needs_review": [
-        "conditional support needs coverage and eligibility review",
-        "funding is not explicit and fee is uncertain"
-      ],
-      "confidence": 1.0,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 1.0,
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "conditional",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "conditional",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "benefit_facts": [
-        {
-          "benefit": "travel",
-          "status": "conditional",
-          "evidence": "most students selected to receive a stipend will be external to the University of Utah) Travel allowance for travel to/from Salt Lake City (at the beginning and end of the program",
-          "source_url": "https://www.ece.utah.edu/reu-site-program/"
-        }
-      ],
-      "topic_evidence": {
-        "remote sensing": "and they will apply them to a variety of applications, including remote sensing of people buried by avalanches (to help find victims when they are not wearing a beacon) and solvin",
-        "AI": "measurement, evaluation of the data and design of imaging and/or AI algorithms for that application. You may or may not have done any these things in the past. A willi",
-        "artificial intelligence": "etworks (IJCNN), pp. 1-8, 2018. COMMUNICATIONS Prof. Fayazi ● An Artificial Intelligence based Assisted Terahertz Communication Link with Rapid In-Field Performance Optimization Prof. Faya",
-        "machine learning": "rch projects, all students will receive hands-on experience with machine learning because it is anticipated that machine learning will increasingly be integrated into intelligent sy",
-        "optimization": "ted Terahertz Communication Link with Rapid In-Field Performance Optimization Prof. Fayazi The goal of this research is to design an Artificial Intelligence (AI)-assisted 300 GH",
-        "engineering": "REU Site Program - Electrical & Computer Engineering | University of Utah REU SITE - Intelligent Systems in Electrical and Computer Engineering An NSF R",
-        "design": "development of antennas, measurement, evaluation of the data and design of imaging and/or AI algorithms for that application. You may or may not have done any these things",
-        "neuroscience": "rahmane, and Benoit Miramond, “Confronting machine-learning with neuroscience for neuromorphic architectures design,” 2018 International Joint Conference on Neural Networks (IJC"
-      },
-      "evidence": {
-        "deadline": "Application deadline: Feb. 3, 2027 (other dates listed: 2027-02-05)",
-        "duration": "May 24 – July 30, 2027",
-        "fee": "",
-        "funding": "Below is a summary of the primary components of the REU program: A stipend of $7,000 for the summer (total; most students selected to receive a stipend will be external to the University of Utah) Travel allowance for travel to/from Salt Lake City (at the beginning and end of the program; only for students who need to move to the University of Utah area) On-campus housing will be provided free of charge for non-local students (if any local students would like to stay there over the summer and pay for it themselves, please alert the program directors) A research project, with mentoring provided by faculty and other research mentors Hands-on experience with machine learning An introduction to entrepreneurship Information about graduate school Lunchtime chats with faculty Industry tours Optional social events, including outdoor adventures and activities with other University of Utah REU programs Students will also be able to explore the idea of being an entrepreneur.",
-        "mode": "on site that is causing burns and shocks to the workers."
-      },
-      "ai_advisory": {
-        "available": false
-      }
-    },
-    {
       "title": "Min-Max Methods in Geometry (UC Berkeley)",
       "url": "https://www.slmath.org/summer-schools",
       "organizer": "SLMath",
@@ -1639,27 +1483,26 @@
       }
     },
     {
-      "title": "Announcing 2027 AstroTech Summer School - NASA Science",
-      "url": "https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/announcing-2027-astrotech-summer-school/",
-      "organizer": "NASA Science",
+      "title": "Rutgers Summer Doctoral Institute in Philosophy",
+      "url": "https://philosophy.sas.rutgers.edu/philosophyevents/summer-institute",
+      "organizer": "Rutgers University :: Department of Philosophy",
       "source_layer": "1",
       "location": "North America",
       "dates": {
         "start": "2027-06-21",
-        "end": "2027-06-25",
-        "duration_days": 5
+        "end": "2027-06-27",
+        "duration_days": 7
       },
-      "deadline": "2027-02-05",
+      "deadline": "2027-05-04",
       "deadline_status": "open",
       "financial_access_status": "funded",
       "fee": "",
       "fee_eur": null,
       "topics": [
-        "physics",
-        "astrophysics",
-        "astronomy",
-        "engineering",
-        "design"
+        "philosophy",
+        "statistics",
+        "probability",
+        "history"
       ],
       "needs_review": [
         "in-person status is uncertain"
@@ -1673,38 +1516,31 @@
         "fee_status": "unknown",
         "support_status": "offered",
         "support_scope": "",
-        "accommodation": "conditional",
+        "accommodation": "unknown",
         "meals": "unknown",
-        "travel_support": "conditional",
+        "travel_support": "offered",
         "cost_status": "unknown",
         "fee_options": []
       },
       "benefit_facts": [
         {
-          "benefit": "accommodation",
-          "status": "conditional",
-          "evidence": "With generous funding from the Heising-Simons Foundation, all applicants selected to participate in AstroTech will be provided with a fee waiver and substantial financial assistance for travel and accommodations.",
-          "source_url": "https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/announcing-2027-astrotech-summer-school/"
-        },
-        {
           "benefit": "travel",
-          "status": "conditional",
-          "evidence": "With generous funding from the Heising-Simons Foundation, all applicants selected to participate in AstroTech will be provided with a fee waiver and substantial financial assistance for travel and accommodations.",
-          "source_url": "https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/announcing-2027-astrotech-summer-school/"
+          "status": "covered",
+          "evidence": "The Institute will provide a $250 stipend and cover travel as well as room and board.",
+          "source_url": "https://philosophy.sas.rutgers.edu/philosophyevents/summer-institute"
         }
       ],
       "topic_evidence": {
-        "physics": "udents are welcome. Individuals studying astronomy, engineering, physics, or computer science are invited to apply. Applicants should have some knowledge of astronomy/astro",
-        "astrophysics": "ted to apply. Applicants should have some knowledge of astronomy/astrophysics. AstroTech participants spend a week working as part of a team to design and build an optical instr",
-        "astronomy": "of practice where all students are welcome. Individuals studying astronomy, engineering, physics, or computer science are invited to apply. Applicants should have some knowle",
-        "engineering": "where all students are welcome. Individuals studying astronomy, engineering, physics, or computer science are invited to apply. Applicants should have some knowledge of astron",
-        "design": "AstroTech participants spend a week working as part of a team to design and build an optical instrument, while learning about and practicing effective teamwork. Summer Sch"
+        "statistics": "Philosophy Seminar on History and Foundations of Probability and Statistics Past Events Rutgers Summer Doctoral Institute in Philosophy Event Type: Event RUTGERS SUMMER DOCTOR",
+        "probability": "shop on Chinese Philosophy Seminar on History and Foundations of Probability and Statistics Past Events Rutgers Summer Doctoral Institute in Philosophy Event Type: Event RUTGER",
+        "history": "in Philosophy Rutgers Workshop on Chinese Philosophy Seminar on History and Foundations of Probability and Statistics Past Events Rutgers Summer Doctoral Institute in Phil",
+        "philosophy": "Rutgers Summer Doctoral Institute in Philosophy Events Colloquia & Conferences Upcoming Events Department Calendar Class of 1970 Lectures Mesthene"
       },
       "evidence": {
-        "deadline": "Application deadline February 5, 2027",
-        "duration": "June 21-25, 2027",
+        "deadline": "Deadline is May 4, 2027",
+        "duration": "June 21-June 27, 2027",
         "fee": "",
-        "funding": "With generous funding from the Heising-Simons Foundation, all applicants selected to participate in AstroTech will be provided with a fee waiver and substantial financial assistance for travel and accommodations.",
+        "funding": "The Institute will provide a $250 stipend and cover travel as well as room and board.",
         "mode": ""
       },
       "ai_advisory": {
@@ -2219,77 +2055,78 @@
       }
     },
     {
-      "title": "LERU Doctoral Summer School 2027, Sweden",
-      "url": "https://natur.cuni.cz/en/faculty/foreign-affairs/summer-winter-schools/leru-doctoral-summer-school-2027-sweden?casChecked=1",
-      "organizer": "Lund University",
-      "source_layer": "discovery",
-      "location": "",
+      "title": "An NSF Research Experience for Undergraduates (REU) Program",
+      "url": "https://www.ece.utah.edu/reu-site-program/",
+      "organizer": "Electrical & Computer Engineering | University of Utah",
+      "source_layer": "1",
+      "location": "North America",
       "dates": {
-        "start": "2027-06-13",
-        "end": "2027-06-18",
-        "duration_days": 6
+        "start": "2027-05-24",
+        "end": "2027-07-30",
+        "duration_days": 68
       },
-      "deadline": "2027-01-11",
+      "deadline": "2027-02-03",
       "deadline_status": "open",
-      "financial_access_status": "funded",
-      "fee": "of €600",
-      "fee_eur": 600.0,
+      "financial_access_status": "unresolved",
+      "fee": "",
+      "fee_eur": null,
       "topics": [
-        "climate",
-        "climate change"
+        "remote sensing",
+        "AI",
+        "artificial intelligence",
+        "machine learning",
+        "optimization",
+        "engineering",
+        "design",
+        "neuroscience"
       ],
       "needs_review": [
-        "in-person status is uncertain"
+        "conditional support needs coverage and eligibility review",
+        "in-person status is uncertain",
+        "funding is not explicit and fee is uncertain"
       ],
       "confidence": 0.75,
       "confidence_kind": "heuristic_not_calibrated_probability",
       "field_completeness": 0.75,
       "financial_terms": {
-        "participation_fee": "of €600",
-        "fee_eur": 600.0,
-        "fee_status": "stated",
-        "support_status": "offered",
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "conditional",
         "support_scope": "",
         "accommodation": "unknown",
         "meals": "unknown",
-        "travel_support": "offered",
-        "cost_status": "paid",
+        "travel_support": "conditional",
+        "cost_status": "unknown",
         "fee_options": []
       },
       "benefit_facts": [
         {
           "benefit": "travel",
-          "status": "covered",
-          "evidence": "Travel costs will be covered by the Rectorate of Charles University (RUK) through reimbursement to the faculty.",
-          "source_url": "https://natur.cuni.cz/en/faculty/foreign-affairs/summer-winter-schools/leru-doctoral-summer-school-2027-sweden?casChecked=1"
+          "status": "conditional",
+          "evidence": "most students selected to receive a stipend will be external to the University of Utah) Travel allowance for travel to/from Salt Lake City (at the beginning and end of the program",
+          "source_url": "https://www.ece.utah.edu/reu-site-program/"
         }
       ],
       "topic_evidence": {
-        "climate": "om 13 – 18 June 2027 . Theme of the summer school: “ Approaching Climate Change - Different Perspectives and Methods ”. This summer school is designed to provide doctoral c",
-        "climate change": "om 13 – 18 June 2027 . Theme of the summer school: “ Approaching Climate Change - Different Perspectives and Methods ”. This summer school is designed to provide doctoral candidat"
+        "remote sensing": "and they will apply them to a variety of applications, including remote sensing of people buried by avalanches (to help find victims when they are not wearing a beacon) and solvin",
+        "AI": "measurement, evaluation of the data and design of imaging and/or AI algorithms for that application. You may or may not have done any these things in the past. A willi",
+        "artificial intelligence": "etworks (IJCNN), pp. 1-8, 2018. COMMUNICATIONS Prof. Fayazi ● An Artificial Intelligence based Assisted Terahertz Communication Link with Rapid In-Field Performance Optimization Prof. Faya",
+        "machine learning": "rch projects, all students will receive hands-on experience with machine learning because it is anticipated that machine learning will increasingly be integrated into intelligent sy",
+        "optimization": "ted Terahertz Communication Link with Rapid In-Field Performance Optimization Prof. Fayazi The goal of this research is to design an Artificial Intelligence (AI)-assisted 300 GH",
+        "engineering": "REU Site Program - Electrical & Computer Engineering | University of Utah REU SITE - Intelligent Systems in Electrical and Computer Engineering An NSF R",
+        "design": "development of antennas, measurement, evaluation of the data and design of imaging and/or AI algorithms for that application. You may or may not have done any these things",
+        "neuroscience": "rahmane, and Benoit Miramond, “Confronting machine-learning with neuroscience for neuromorphic architectures design,” 2018 International Joint Conference on Neural Networks (IJC"
       },
       "evidence": {
-        "deadline": "Deadline for applications: 11 January 2027",
-        "duration": "13 – 18 June 2027",
-        "fee": "of €600",
-        "funding": "Travel costs will be covered by the Rectorate of Charles University (RUK) through reimbursement to the faculty.",
+        "deadline": "Application deadline: Feb. 3, 2027 (other dates listed: 2027-02-05)",
+        "duration": "May 24 – July 30, 2027",
+        "fee": "",
+        "funding": "Below is a summary of the primary components of the REU program: A stipend of $7,000 for the summer (total; most students selected to receive a stipend will be external to the University of Utah) Travel allowance for travel to/from Salt Lake City (at the beginning and end of the program; only for students who need to move to the University of Utah area) On-campus housing will be provided free of charge for non-local students (if any local students would like to stay there over the summer and pay for it themselves, please alert the program directors) A research project, with mentoring provided by faculty and other research mentors Hands-on experience with machine learning An introduction to entrepreneurship Information about graduate school Lunchtime chats with faculty Industry tours Optional social events, including outdoor adventures and activities with other University of Utah REU programs Students will also be able to explore the idea of being an entrepreneur.",
         "mode": ""
       },
       "ai_advisory": {
-        "available": true,
-        "validated_confidence": "medium",
-        "validation_warnings": [
-          "funding_context_weak"
-        ],
-        "chinese_summary": "隆德大学主办的2027年第16届LERU博士生暑期学校将于2027年6月13日至18日在瑞典举行，申请截止日期为2027年1月11日。参与费为600欧元，查理大学选出的博士生无需支付；差旅费用由查理大学校长办公室通过学院报销。",
-        "extracted_deadline": "2027-01-11",
-        "extracted_fee": "Participation fee: €600; the selected PhD candidate from Charles University will not be required to pay it.",
-        "extracted_funding": "Travel costs will be covered by the Rectorate of Charles University (RUK) through reimbursement to the faculty.",
-        "evidence_fields": {
-          "deadline": "Application requirements Applications must be submitted via the online form and must include the following documents, all in English: First name Last name Gender Email Affiliation, Faculty/Department Title of PhD project Motivation letter CV Deadline for applications: 11 January 2027.",
-          "fee": "The selected PhD candidate from Charles University will not be required to pay the participation fee of €600.",
-          "funding": "Travel costs will be covered by the Rectorate of Charles University (RUK) through reimbursement to the faculty."
-        }
+        "available": false
       }
     },
     {
@@ -2551,11 +2388,15 @@
       "deadline": "2027-03-31",
       "deadline_status": "open",
       "financial_access_status": "self-funded",
-      "fee": "€500",
+      "fee": "€500, including tuition, lunches and coffee breaks Credits: 3 ECTS upon completion of the final exam",
       "fee_eur": 500.0,
       "topics": [
         "economics",
-        "sustainability"
+        "sustainability",
+        "ecology",
+        "architecture",
+        "design",
+        "agriculture"
       ],
       "needs_review": [
         "conditional support needs coverage and eligibility review",
@@ -2565,7 +2406,7 @@
       "confidence_kind": "heuristic_not_calibrated_probability",
       "field_completeness": 1.0,
       "financial_terms": {
-        "participation_fee": "€500",
+        "participation_fee": "€500, including tuition, lunches and coffee breaks Credits: 3 ECTS upon completion of the final exam",
         "fee_eur": 500.0,
         "fee_status": "stated",
         "support_status": "conditional",
@@ -2578,68 +2419,19 @@
       },
       "benefit_facts": [],
       "topic_evidence": {
-        "sustainability": "s of ecological economics, which will be used to explore current sustainability challenges and the recent concepts of post growth/degrowth. Students will be able to formulate thei",
-        "economics": "the founding epistemological and analytical tools of ecological economics, which will be used to explore current sustainability challenges and the recent concepts of post gr"
+        "sustainability": "alytical tools of ecological economics and apply them to current sustainability challenges, including debates on post-growth and degrowth. Workload The summer school is full-time",
+        "ecology": "and sustainable development (Luzzati) – Complexity, theoretical ecology and systems thinking (Matutinovic and Distefano) – KW Kapp and Georgescu Roegen (Luzzati) – Planned",
+        "architecture": "d mode Ludovica Marinaro is an architect with a PhD in Landscape Architecture (Doctor Europaeus distinction) and a researcher in Landscape Architecture at the Department of Arch",
+        "design": "f February 2027 Keynote lecture: The Energy of Landscape. How to Design as Nature Ludovica Marinaro, Università degli Studi Federico II di Napoli Friday 09/07/2027, 17:00",
+        "agriculture": "f the Partnerships and UN Collaboration Division at the Food and Agriculture Organization of the United Nations – FAO) TOPICs (in progress) – Basics in ecological economics and",
+        "economics": "Biennial Summer School in Ecological Economics: 2027 in cooperation with and under the patronage and sponsorship of the Back to the roots of Ecolo"
       },
       "evidence": {
         "deadline": "31 March 2027: application deadline",
-        "duration": "9-17 July 2027",
-        "fee": "€500",
+        "duration": "9–17 July 2027",
+        "fee": "€500, including tuition, lunches and coffee breaks Credits: 3 ECTS upon completion of the final exam",
         "funding": "FINANCIAL SUPPORT A very limited number of scholarships, in the form of fee discounts, are available.",
-        "mode": "Classes will be exclusively in person."
-      },
-      "ai_advisory": {
-        "available": false
-      }
-    },
-    {
-      "title": "IOEA: Summer School in Institutional & Organizational Economics",
-      "url": "https://www.ioea.eu/",
-      "organizer": "Institutional and Organizational Economics Academy (IOEA)",
-      "source_layer": "1",
-      "location": "Europe",
-      "dates": {
-        "start": "2027-06-09",
-        "end": "2027-06-12",
-        "duration_days": 4
-      },
-      "deadline": "2027-02-15",
-      "deadline_status": "open",
-      "financial_access_status": "self-funded",
-      "fee": "1,200 €, all inclusive, 5 nights, from Tuesday 8 June (evening) to Sunday 13 June (morning)",
-      "fee_eur": 1200.0,
-      "topics": [
-        "economics"
-      ],
-      "needs_review": [
-        "in-person status is uncertain",
-        "fee exceeds EUR 400 without explicit funding"
-      ],
-      "confidence": 0.5,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.75,
-      "financial_terms": {
-        "participation_fee": "1,200 €, all inclusive, 5 nights, from Tuesday 8 June (evening) to Sunday 13 June (morning)",
-        "fee_eur": 1200.0,
-        "fee_status": "stated",
-        "support_status": "unknown",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "paid",
-        "fee_options": []
-      },
-      "benefit_facts": [],
-      "topic_evidence": {
-        "economics": "IOEA: Summer School in Institutional & Organizational Economics 24 th session · 9-12 June 2027 Institutional and Organizational Economics Academy A summer school f"
-      },
-      "evidence": {
-        "deadline": "Applications are open until February 15th, 2027",
-        "duration": "9-12 June 2027",
-        "fee": "1,200 €, all inclusive, 5 nights, from Tuesday 8 June (evening) to Sunday 13 June (morning)",
-        "funding": "",
-        "mode": ""
+        "mode": "in person. On Monday afternoon, we’ll kick things off with"
       },
       "ai_advisory": {
         "available": false
@@ -2720,6 +2512,82 @@
       }
     },
     {
+      "title": "SISSP: SPSP summer school 2027",
+      "url": "https://www.easp.eu/news/itm/sissp_spsp_summer_school_2027-2344.html",
+      "organizer": "",
+      "source_layer": "discovery",
+      "location": "",
+      "dates": {
+        "start": "2027-07-11",
+        "end": "2027-07-22",
+        "duration_days": 12
+      },
+      "deadline": "2027-01-31",
+      "deadline_status": "open",
+      "financial_access_status": "low-fee",
+      "fee": "$350 USD, which covers tuition, housing in university accommodations (shared bedroom, shared bath",
+      "fee_eur": 332.5,
+      "topics": [
+        "statistics",
+        "psychology"
+      ],
+      "needs_review": [
+        "in-person status is uncertain"
+      ],
+      "confidence": 0.75,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.75,
+      "financial_terms": {
+        "participation_fee": "$350 USD, which covers tuition, housing in university accommodations (shared bedroom, shared bath",
+        "fee_eur": 332.5,
+        "fee_status": "stated",
+        "support_status": "not_offered",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "paid",
+        "fee_options": [
+          {
+            "amount": 350.0,
+            "currency": "USD",
+            "conditions": ", which covers tuition, housing in university accommodations (shared bedroom, shared bath"
+          }
+        ]
+      },
+      "benefit_facts": [],
+      "topic_evidence": {
+        "statistics": "mselves in a course taught by renown instructors as well as take statistics and methodology workshops. Students also participate in group collaboration through in-depth worksh",
+        "psychology": "o would like to attend a summer school in social and personality psychology to apply to the 2027 Summer Institute for Social and Personality Psychology (SISPP). EASP and SPSP"
+      },
+      "evidence": {
+        "deadline": "Application deadline: 31 January, 2027",
+        "duration": "July 11–22, 2027",
+        "fee": "$350 USD, which covers tuition, housing in university accommodations (shared bedroom, shared bath",
+        "funding": "Students are responsible for their travel to and from SISPP. EASP is supporting travel costs with up to 750€ per student. Application procedure: Applicants must",
+        "mode": ""
+      },
+      "ai_advisory": {
+        "available": true,
+        "validated_confidence": "low",
+        "validation_warnings": [
+          "funding_context_weak",
+          "application_deadline_value_not_in_evidence",
+          "The 2027 dates are described as tentative.",
+          "The application URL is provided as a link for more information on course and workshop offerings and how to apply; applications are also described as being sent directly to the EASP Executive Officer by email."
+        ],
+        "chinese_summary": "2027年SISPP社会与人格心理学暑期学校暂定于2027年7月11日至22日在加州大学伯克利分校举行。申请截止时间为2027年1月31日太平洋时间晚上11:59。费用为350美元，包含学费、大学住宿（共用卧室和浴室）及餐食，学生需自行承担往返交通。EASP可为每名学生提供最高750欧元的旅费支持。申请人须为信誉良好的EASP现任会员，项目面向100名博士前心理学学生。",
+        "extracted_deadline": "2027-01-31",
+        "extracted_fee": "The fee is $350 USD, which covers tuition, housing in university accommodations (shared bedroom, shared bathroom), and meals. Students are responsible for their travel to and from SISPP.",
+        "extracted_funding": "EASP is supporting travel costs with up to 750€ per student.",
+        "evidence_fields": {
+          "deadline": "SISSP: SPSP summer school 2027 01.10.2026, by Media Account in SISPP (SPSP) Application deadline: 31 January, 2027 | All applications should be sent directly to the EASP Executive Officer Wendy Rulkens ( office@easp.eu ) before 11:59 PM PT on January 31st, 2027 and include: • a motivation letter • a research statement describing your research interest (up to 2 pages) • one reference letter by a senior EASP member in good standing (can be PhD supervisor, but need not to be) For more information o",
+          "fee": "The fee is $350 USD, which covers tuition, housing in university accommodations (shared bedroom, shared bathroom), and meals. Students are responsible for their travel to and from SISPP.",
+          "funding": "EASP is supporting travel costs with up to 750€ per student."
+        }
+      }
+    },
+    {
       "title": "Wetland Delineation, Mapping and Monitoring Using GIS, Remote Sensing and Google Earth Engine",
       "url": "https://extension.ait.ac.th/course/wetland-delineation-mapping-and-monitoring-using-gis-remote-sensing-and-google-earth-engine",
       "organizer": "Asian Institute of Technology",
@@ -2788,81 +2656,6 @@
       },
       "ai_advisory": {
         "available": false
-      }
-    },
-    {
-      "title": "22st Summer school dedicated to Food & Drink Studies",
-      "url": "https://summerschool.iehca.univ-tours.fr/english/2027-edition",
-      "organizer": "Universite d ete",
-      "source_layer": "1",
-      "location": "Europe",
-      "dates": {
-        "start": "2027-06-28",
-        "end": "2027-07-03",
-        "duration_days": 6
-      },
-      "deadline": "2027-03-12",
-      "deadline_status": "open",
-      "financial_access_status": "self-funded",
-      "fee": "550 € The fee covers accommodation and meals during the week, the lectures, the seminars and the cul",
-      "fee_eur": 550.0,
-      "topics": [
-        "geography",
-        "food science",
-        "political science",
-        "anthropology",
-        "history"
-      ],
-      "needs_review": [
-        "in-person status is uncertain",
-        "fee exceeds EUR 400 without explicit funding"
-      ],
-      "confidence": 0.75,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.75,
-      "financial_terms": {
-        "participation_fee": "550 € The fee covers accommodation and meals during the week, the lectures, the seminars and the cul",
-        "fee_eur": 550.0,
-        "fee_status": "stated",
-        "support_status": "unknown",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "paid",
-        "fee_options": []
-      },
-      "benefit_facts": [],
-      "topic_evidence": {
-        "geography": "humanities and social sciences, from anthropology and history to geography and literary studies? How can early-career researchers find their place in a field with such wide-r",
-        "food science": "t-Ferrand (France) Jonatan LEER , Professor of Culinary Arts and Food Science, Örebro University (Sweden) Ronald RANTA , Senior Lecturer in International Relations and Political",
-        "political science": "n) Ronald RANTA , Senior Lecturer in International Relations and Political Science, Kingston University (United Kingdom) Viktoria VON HOFFMANN , Associate Professor, Cultural History",
-        "anthropology": "do they connect across the humanities and social sciences, from anthropology and history to geography and literary studies? How can early-career researchers find their place in",
-        "history": "across the humanities and social sciences, from anthropology and history to geography and literary studies? How can early-career researchers find their place in a field wit"
-      },
-      "evidence": {
-        "deadline": "Closing date for applications: Friday 12 March 2027",
-        "duration": "28 June to 3 July 2027",
-        "fee": "550 € The fee covers accommodation and meals during the week, the lectures, the seminars and the cul",
-        "funding": "Grants This year again, IEHCA will offer several grants covering all or part of the registration fee.",
-        "mode": ""
-      },
-      "ai_advisory": {
-        "available": true,
-        "validated_confidence": "low",
-        "validation_warnings": [
-          "location_context_weak",
-          "funding_context_weak"
-        ],
-        "chinese_summary": "图尔大学IEHCA食品与饮品研究暑期学校第22届将于2027年6月28日至7月3日在法国图尔举行，申请截止日期为2027年3月12日。项目面向论文涉及食品研究的博士生，符合条件的二年级硕士生也可申请，名额限15人。注册费为550欧元，包含住宿、餐食、讲座、研讨和文化活动；IEHCA将提供若干覆盖全部或部分注册费的资助，差旅费由参与者承担。",
-        "extracted_deadline": "2027-03-12",
-        "extracted_fee": "{'regular_fee': '550 €', 'reduced_fee_eligibility': 'unknown', 'included_costs': 'Accommodation and meals during the week, lectures, seminars and cultural activities.', 'provisional_prices': 'unknown'}",
-        "extracted_funding": "{'support': 'IEHCA will offer several grants covering all or part of the registration fee.', 'conditions': 'Grants are awarded on the basis of scientific quality and the potential of the applications.', 'award_limits': 'unknown', 'residual_participant_payments': \"Travel costs are the participants' responsibility; grants may cover only part of the registration fee.\", 'support_is_possible_only': False}",
-        "evidence_fields": {
-          "deadline": "22st Summer school dedicated to Food & Drink Studies from 28 June to 3 July 2027 in Tours Closing date for applications: Friday 12 March 2027 Access the application form Presentation True to its tradition, this 22nd edition will take a deliberately broad view of Food & Drink Studies from a multidisciplinary perspective.",
-          "fee": "Registration fee : 550 € The fee covers accommodation and meals during the week, the lectures, the seminars and the cultural activities.",
-          "funding": "Grants This year again, IEHCA will offer several grants covering all or part of the registration fee. | Travel costs are the participants' responsibility. | They will be awarded on the basis of scientific quality and the potential of the applications."
-        }
       }
     },
     {
@@ -2938,208 +2731,6 @@
       }
     },
     {
-      "title": "Research Training Institute on Cluster-Randomized Trials",
-      "url": "https://steppcenter.northwestern.edu/education-training/research-training-institute-on-cluster-randomized-trials.html",
-      "organizer": "Northwestern",
-      "source_layer": "1",
-      "location": "North America",
-      "dates": {
-        "start": "2027-07-26",
-        "end": "2027-08-05",
-        "duration_days": 11
-      },
-      "deadline": "2027-04-23",
-      "deadline_status": "open",
-      "financial_access_status": "unresolved",
-      "fee": "",
-      "fee_eur": null,
-      "topics": [
-        "data analysis",
-        "education research",
-        "design"
-      ],
-      "needs_review": [
-        "conditional support needs coverage and eligibility review",
-        "in-person status is uncertain",
-        "funding is not explicit and fee is uncertain"
-      ],
-      "confidence": 0.75,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.75,
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "conditional",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "conditional",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "benefit_facts": [
-        {
-          "benefit": "travel",
-          "status": "conditional",
-          "evidence": "A limited amount of travel support is available for special situations where a participant is accepted",
-          "source_url": "https://steppcenter.northwestern.edu/education-training/research-training-institute-on-cluster-randomized-trials.html"
-        }
-      ],
-      "topic_evidence": {
-        "data analysis": "computer packages. The Training Institute will include hands-on data analysis sessions. Participants are expected to know how to perform basic SPSS or SAS procedures, including",
-        "education research": "rthwestern University, with a grant from the National Center for Education Research (NCER) in the Institute of Education Sciences (IES) of the U.S. Department of Education, has provid",
-        "design": "is training is to prepare current education researchers to plan, design, conduct, and interpret cluster-randomized trials. The course will enable participants to: Describe"
-      },
-      "evidence": {
-        "deadline": "deadline for applications is Friday, April 23",
-        "duration": "July 26 - August 5, 2027",
-        "fee": "",
-        "funding": "A limited amount of travel support is available for special situations where a participant is accepted but lacks funding or for participants from school districts and state government.",
-        "mode": ""
-      },
-      "ai_advisory": {
-        "available": true,
-        "validated_confidence": "low",
-        "validation_warnings": [
-          "missing_evidence_id:other_deadlines",
-          "start_date_value_not_in_evidence",
-          "application_deadline_value_not_in_evidence",
-          "fee_value_not_in_evidence"
-        ],
-        "chinese_summary": "西北大学STEPP中心举办的整群随机试验研究培训学院，2027年7月26日至8月5日举行。申请截止日期为2027年4月23日。申请者须具有PhD或EdD学位、教育相关研究经验，并符合美国公民或永久居民身份要求。西北大学将支付住宿、教学和课程材料费用，特殊情况下可提供有限差旅支持。",
-        "extracted_deadline": "2027-04-23",
-        "extracted_fee": "No participant fee is stated; Northwestern University will pay for lodging, instruction, and course materials.",
-        "extracted_funding": "Northwestern University will pay for lodging, instruction, and course materials. A limited amount of travel support is available for special situations where a participant is accepted but lacks funding or for participants from school districts and state government.",
-        "evidence_fields": {
-          "deadline": "The deadline for applications is Friday, April 23 . | Application Procedures The Summer Training Institute will be offered July 26 - August 5, 2027. | izen or permanent resident) A list of currently funded research grants and the sources of funding Complete the online application form here by Friday, April 23.",
-          "fee": "Cost and Application Open Close Cost Northwestern University will pay for lodging, instruction, and course materials.",
-          "funding": "Cost and Application Open Close Cost Northwestern University will pay for lodging, instruction, and course materials. | A limited amount of travel support is available for special situations where a participant is accepted but lacks funding or for participants from school districts and state government."
-        }
-      }
-    },
-    {
-      "title": "One Health Approach for Emerging Healthcare Challenges through Connecting Human, Animal and Environmental Health",
-      "url": "https://extension.ait.ac.th/course/one-health-approach-emerging-healthcare-challenges-through-connecting-human-animal-and",
-      "organizer": "Asian Institute of Technology",
-      "source_layer": "2",
-      "location": "Southeast Asia",
-      "dates": {
-        "start": "2027-02-15",
-        "end": "2027-02-19",
-        "duration_days": 5
-      },
-      "deadline": "2027-02-01",
-      "deadline_status": "open",
-      "financial_access_status": "self-funded",
-      "fee": "USD 1,500 Includes tuition, training materials, lunch and refreshments on training days, the study v",
-      "fee_eur": 1425.0,
-      "topics": [
-        "climate",
-        "climate change",
-        "agriculture"
-      ],
-      "needs_review": [
-        "in-person status is uncertain",
-        "fee exceeds EUR 400 without explicit funding"
-      ],
-      "confidence": 0.75,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.75,
-      "financial_terms": {
-        "participation_fee": "USD 1,500 Includes tuition, training materials, lunch and refreshments on training days, the study v",
-        "fee_eur": 1425.0,
-        "fee_status": "stated",
-        "support_status": "unknown",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "paid",
-        "fee_options": [
-          {
-            "amount": 1500.0,
-            "currency": "USD",
-            "conditions": "Includes tuition, training materials, lunch and refreshments on training days, the study v"
-          }
-        ]
-      },
-      "benefit_facts": [],
-      "topic_evidence": {
-        "climate": "man, animal, and environmental health through zoonotic diseases, climate change, and AMR. 3. To build practical understanding of prevention, preparedness, and collaborative",
-        "climate change": "man, animal, and environmental health through zoonotic diseases, climate change, and AMR. 3. To build practical understanding of prevention, preparedness, and collaborative survei",
-        "agriculture": "cators and development practitioners in human and animal health, agriculture, food systems, environment and related fields who wish to understand and apply One Health through c"
-      },
-      "evidence": {
-        "deadline": "Registration Deadline: 1 February 2027",
-        "duration": "15 - 19 Feb 2027",
-        "fee": "USD 1,500 Includes tuition, training materials, lunch and refreshments on training days, the study v",
-        "funding": "",
-        "mode": ""
-      },
-      "ai_advisory": {
-        "available": false
-      }
-    },
-    {
-      "title": "Summer School 2027",
-      "url": "https://www.universiteitleiden.nl/en/humanities/institute-for-area-studies/arabic-studies/summer-school",
-      "organizer": "",
-      "source_layer": "discovery",
-      "location": "",
-      "dates": {
-        "start": "2027-08-16",
-        "end": "2027-08-27",
-        "duration_days": 12
-      },
-      "deadline": "2027-05-03",
-      "deadline_status": "open",
-      "financial_access_status": "self-funded",
-      "fee": "€ 750 Level : The course is meant for graduate students (MA and PhD) and researchers",
-      "fee_eur": 750.0,
-      "topics": [
-        "law",
-        "education research",
-        "archaeology"
-      ],
-      "needs_review": [
-        "conditional support needs coverage and eligibility review",
-        "in-person status is uncertain",
-        "fee exceeds EUR 400 without explicit funding"
-      ],
-      "confidence": 0.75,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.75,
-      "financial_terms": {
-        "participation_fee": "€ 750 Level : The course is meant for graduate students (MA and PhD) and researchers",
-        "fee_eur": 750.0,
-        "fee_status": "stated",
-        "support_status": "conditional",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "paid",
-        "fee_options": []
-      },
-      "benefit_facts": [],
-      "topic_evidence": {
-        "law": "rganisation Archaeology Governance and Global Affairs Humanities Law Medicine/LUMC Science Social and Behavioural Sciences African Studies Centre Leiden Honours Academy",
-        "education research": "or person and select category Searchterm All categories Persons Education Research News Events Dossiers Locations Courses Vacancies Other Keywords Search nl en Arabic Studies Summer",
-        "archaeology": "pen Days Master's Open Days Admission & Application Organisation Archaeology Governance and Global Affairs Humanities Law Medicine/LUMC Science Social and Behavioural Sciences"
-      },
-      "evidence": {
-        "deadline": "deadline for application is May 3, 2027",
-        "duration": "16 August - 27 August 2027",
-        "fee": "€ 750 Level : The course is meant for graduate students (MA and PhD) and researchers",
-        "funding": "Scholarships: There are two scholarships to cover the tuition for students who don't have access to funding from their home institutions or otherwise.",
-        "mode": ""
-      },
-      "ai_advisory": {
-        "available": false
-      }
-    },
-    {
       "title": "About the Spring School",
       "url": "https://www.nanoic-project.eu/en/events/e3-international-spring-school-energy-efficient-electronics",
       "organizer": "imec",
@@ -3202,72 +2793,48 @@
       }
     },
     {
-      "title": "EurOMA Summer School 2027: applications are now open",
-      "url": "https://euroma.org/euroma-summer-school-2027-applications-are-now-open/",
-      "organizer": "",
-      "source_layer": "discovery",
-      "location": "University of Udine, Italy",
+      "title": "Cancer Research Internship",
+      "url": "https://cancer.uthscsa.edu/education/cancer-research-internship",
+      "organizer": "Mays Cancer Center UT Health San Antonio",
+      "source_layer": "1",
+      "location": "North America",
       "dates": {
-        "start": "2027-07-04",
-        "end": "2027-07-09",
-        "duration_days": 6
+        "start": "2027-06-01",
+        "end": "2027-08-04",
+        "duration_days": 65
       },
-      "deadline": "2027-02-15",
+      "deadline": "2027-02-18",
       "deadline_status": "open",
-      "financial_access_status": "self-funded",
-      "fee": "EUR 550 for EurOMA members / EUR 650 for non-members",
-      "fee_eur": 650.0,
-      "topics": [
-        "AI",
-        "operations management",
-        "supply chain management",
-        "action research",
-        "circular economy"
-      ],
+      "financial_access_status": "funded",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [],
       "needs_review": [
-        "official source contains conflicting programme facts",
-        "fee exceeds EUR 400 without explicit funding"
+        "in-person status is uncertain"
       ],
-      "confidence": 1.0,
+      "confidence": 0.75,
       "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 1.0,
+      "field_completeness": 0.75,
       "financial_terms": {
-        "participation_fee": "EUR 550 for EurOMA members / EUR 650 for non-members",
-        "fee_eur": 650.0,
-        "fee_status": "stated",
-        "support_status": "unknown",
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "offered",
         "support_scope": "",
         "accommodation": "unknown",
         "meals": "unknown",
         "travel_support": "unknown",
-        "cost_status": "paid",
-        "fee_options": [
-          {
-            "amount": 550.0,
-            "currency": "EUR",
-            "conditions": "for EurOMA members"
-          },
-          {
-            "amount": 650.0,
-            "currency": "EUR",
-            "conditions": "for non-members"
-          }
-        ]
+        "cost_status": "unknown",
+        "fee_options": []
       },
       "benefit_facts": [],
-      "topic_evidence": {
-        "AI": "PhD students Methods sessions, including generative and agentic AI in research and action research for the circular economy Group activities and discussion of partici",
-        "operations management": "and Societal Expectations” . The week helps doctoral students in operations and supply chain management reflect on their research and on the kind of researcher they want to become. The programme includes",
-        "supply chain management": "pectations” . The week helps doctoral students in operations and supply chain management reflect on their research and on the kind of researcher they want to become. The programme includes",
-        "action research": "ds sessions, including generative and agentic AI in research and action research for the circular economy Group activities and discussion of participants’ own projects A day in Tri",
-        "circular economy": "enerative and agentic AI in research and action research for the circular economy Group activities and discussion of participants’ own projects A day in Trieste and a day in Venice"
-      },
+      "topic_evidence": {},
       "evidence": {
-        "deadline": "Deadline 15 February 2027",
-        "duration": "4 to 9 July 2027",
-        "fee": "Fee: €550 for EurOMA members and €650 for non-members, payable by 15 April 2027.",
-        "funding": "",
-        "mode": "The Summer School will take place at the University of Udine, Italy, from 4 to 9 July 2027 ."
+        "deadline": "Application Deadline: February 18, 2027",
+        "duration": "June 1 - August 4, 2027",
+        "fee": "",
+        "funding": "American Cancer Society Center for Innovation Cancer Research Training Program Summer Program Dates: June 1 - August 4, 2027 (10 weeks) Stipend: $5,000 Program Focus: Cancer Research Application Deadline: February 18, 2027 Awarded Trainees: Eight undergraduate students Program Details The Center for Innovation in Cancer Research Training (CICRT) Summer Program seeks to raise awareness of career opportunities in oncology while educating the next generation of researchers and physicians to advance innovative cancer prevention, detection and treatment strategies.",
+        "mode": ""
       },
       "ai_advisory": {
         "available": false
@@ -4435,6 +4002,59 @@
       }
     },
     {
+      "title": "2027 Research Experience for Undergraduates",
+      "url": "https://www.colorado.edu/physics-jila-reu/",
+      "organizer": "Physics/JILA REU Program",
+      "source_layer": "1",
+      "location": "North America",
+      "dates": {
+        "start": "2027-05-24",
+        "end": "2027-07-30",
+        "duration_days": 68
+      },
+      "deadline": "2027-02-03",
+      "deadline_status": "open",
+      "financial_access_status": "unresolved",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [
+        "physics"
+      ],
+      "needs_review": [
+        "in-person status is uncertain",
+        "funding is not explicit and fee is uncertain"
+      ],
+      "confidence": 0.25,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.5,
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {
+        "physics": "Home | Physics/JILA REU Program | University of Colorado Boulder Home 2027 Research Experience for Undergraduates"
+      },
+      "evidence": {
+        "deadline": "Application deadline: Wednesday, February 3, 2027",
+        "duration": "May 24 - July 30, 2027",
+        "fee": "",
+        "funding": "",
+        "mode": ""
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
       "title": "ARISE REU Summer 2027",
       "url": "https://ecse.engineering.arizona.edu/events/arise-reu-summer-2027",
       "organizer": "Electrical and Computer Engineering",
@@ -4485,192 +4105,6 @@
       "evidence": {
         "deadline": "Apply by February 7, 2027",
         "duration": "May 31 – Aug. 6, 2027",
-        "fee": "",
-        "funding": "",
-        "mode": ""
-      },
-      "ai_advisory": {
-        "available": false
-      }
-    },
-    {
-      "title": "Summer Undergraduate Research Fellowship (SURF)",
-      "url": "https://medicine.llu.edu/research/summer-research-programs/summer-undergraduate-research-fellowship-surf",
-      "organizer": "Loma Linda University School of Medicine",
-      "source_layer": "1",
-      "location": "North America",
-      "dates": {
-        "start": "2027-06-14",
-        "end": "2027-08-06",
-        "duration_days": 54
-      },
-      "deadline": "2027-02-19",
-      "deadline_status": "open",
-      "financial_access_status": "unresolved",
-      "fee": "",
-      "fee_eur": null,
-      "topics": [
-        "biomedical research",
-        "mathematics",
-        "engineering"
-      ],
-      "needs_review": [
-        "in-person status is uncertain",
-        "funding is not explicit and fee is uncertain"
-      ],
-      "confidence": 0.5,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.75,
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "not_offered",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "benefit_facts": [],
-      "topic_evidence": {
-        "biomedical research": "ogram at Loma Linda University School of Medicine. Gain hands-on biomedical research experience at Loma Linda University The Summer Undergraduate Research Fellowship (SURF) at Loma Lin",
-        "mathematics": "aduate students majoring in science, technology, engineering and mathematics (STEM) the opportunity to gain hands-on experience in biomedical research. Through this eight-week",
-        "engineering": "ne gives undergraduate students majoring in science, technology, engineering and mathematics (STEM) the opportunity to gain hands-on experience in biomedical research. Through"
-      },
-      "evidence": {
-        "deadline": "Applications Close: Friday, February 19, 2027",
-        "duration": "June 14-August 6, 2027",
-        "fee": "",
-        "funding": "students are responsible for housing, room and board costs. Who can apply? The SURF program is open to undergraduate students who: Have completed their sophomore year by June 202",
-        "mode": ""
-      },
-      "ai_advisory": {
-        "available": true,
-        "validated_confidence": "low",
-        "validation_warnings": [
-          "location_context_weak",
-          "deadline_context_weak",
-          "missing_evidence_id:other_deadlines",
-          "start_date_value_not_in_evidence",
-          "fee_value_not_in_evidence"
-        ],
-        "chinese_summary": "洛马琳达大学医学院2027年夏季本科生研究奖学金（SURF）是一项为期八周、于2027年6月14日至8月6日开展的生物医学研究项目。申请于2026年12月开放，截止日期为2027年2月19日。项目面向在2027年6月前完成大二学业的本科生，提供实验室研究、与科研人员合作及每周项目会议等经历。获录取学生每周约获600美元资助，共八周，但需自行承担住宿和餐饮费用。",
-        "extracted_deadline": "2027-02-19",
-        "extracted_fee": "No programme fee is stated. Accepted students are responsible for housing, room and board costs.",
-        "extracted_funding": "Accepted students receive approximately $600 per week for eight weeks in financial support. Housing, room and board costs remain the accepted students' responsibility.",
-        "evidence_fields": {
-          "deadline": "Key Dates SURF Program Dates: June 14-August 6, 2027 Applications Open: December 2026 Applications Close: Friday, February 19, 2027 Notice of SURF acceptance will be emailed by mid-March.",
-          "fee": "Accepted students are responsible for housing, room and board costs.",
-          "funding": "Accepted students receive approximately $600 per week for eight weeks in financial support. | Accepted students are responsible for housing, room and board costs."
-        }
-      }
-    },
-    {
-      "title": "Summer Undergraduate Research Program",
-      "url": "https://med.nyu.edu/research/vilcek-institute-graduate-biomedical-sciences/summer-undergraduate-research-program",
-      "organizer": "NYU Langone Health",
-      "source_layer": "1",
-      "location": "North America",
-      "dates": {
-        "start": "2027-06-01",
-        "end": "2027-07-30",
-        "duration_days": 60
-      },
-      "deadline": "2027-02-02",
-      "deadline_status": "open",
-      "financial_access_status": "unresolved",
-      "fee": "",
-      "fee_eur": null,
-      "topics": [
-        "biomedical research",
-        "epidemiology",
-        "biostatistics",
-        "neuroscience"
-      ],
-      "needs_review": [
-        "in-person status is uncertain",
-        "funding is not explicit and fee is uncertain"
-      ],
-      "confidence": 0.5,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.5,
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "unknown",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "benefit_facts": [],
-      "topic_evidence": {
-        "biomedical research": "h Program We offer college students a chance to conduct hands-on biomedical research in collaboration with our faculty. Share: Twitter Facebook Email Share: Twitter Facebook Email At N",
-        "epidemiology": "cs cell biology computational biomedicine developmental genetics epidemiology immunology and inflammation microbiology molecular biophysics molecular oncology and tumor immunolo",
-        "biostatistics": "ur biomedical training areas : biomedical imaging and technology biostatistics cell biology computational biomedicine developmental genetics epidemiology immunology and inflammat",
-        "neuroscience": "s molecular oncology and tumor immunology molecular pharmacology neuroscience and physiology population health stem cell biology Criteria for Admission The Summer Undergraduate"
-      },
-      "evidence": {
-        "deadline": "application deadline is February 2, 2027",
-        "duration": "June 1, 2027, through July 30, 2027",
-        "fee": "",
-        "funding": "",
-        "mode": ""
-      },
-      "ai_advisory": {
-        "available": false
-      }
-    },
-    {
-      "title": "Summer Research Program",
-      "url": "https://tnbrc.tulane.edu/summer-research-program",
-      "organizer": "Tulane National Biomedical Research Center",
-      "source_layer": "1",
-      "location": "North America",
-      "dates": {
-        "start": "2027-05-28",
-        "end": "2027-07-30",
-        "duration_days": 64
-      },
-      "deadline": "2027-01-28",
-      "deadline_status": "open",
-      "financial_access_status": "unresolved",
-      "fee": "",
-      "fee_eur": null,
-      "topics": [
-        "biomedical research"
-      ],
-      "needs_review": [
-        "in-person status is uncertain",
-        "funding is not explicit and fee is uncertain"
-      ],
-      "confidence": 0.5,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.5,
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "unknown",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "benefit_facts": [],
-      "topic_evidence": {
-        "biomedical research": "Summer Research Program | Tulane National Biomedical Research Center Summer Research Program The Tulane National Biomedical Research Center offers a nine-week Su"
-      },
-      "evidence": {
-        "deadline": "Application Deadline: January 28, 2027",
-        "duration": "May 28 – July 30, 2027",
         "fee": "",
         "funding": "",
         "mode": ""
@@ -4735,24 +4169,95 @@
       }
     },
     {
-      "title": "Arctic WASH Summer School 2027",
-      "url": "https://www.uarctic.org/news/2026/12/arctic-wash-summer-school-2027/",
+      "title": "TNU Winter School 2027: Exploring Behavioural Neuroscience",
+      "url": "https://theneurotech.eu/tnu-winter-school-2027-exploring-behavioural-neuroscience",
       "organizer": "",
       "source_layer": "discovery",
       "location": "",
       "dates": {
-        "start": "2027-08-23",
-        "end": "2027-08-28",
-        "duration_days": 6
+        "start": null,
+        "end": null,
+        "duration_days": null
       },
-      "deadline": "2027-01-31",
+      "deadline": "2027-01-15",
+      "deadline_status": "open",
+      "financial_access_status": "low-fee",
+      "fee": "€50",
+      "fee_eur": 50.0,
+      "topics": [
+        "neuroscience",
+        "AI",
+        "data analysis",
+        "design"
+      ],
+      "needs_review": [
+        "duration is uncertain",
+        "in-person status is uncertain"
+      ],
+      "confidence": 0.5,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.5,
+      "financial_terms": {
+        "participation_fee": "€50",
+        "fee_eur": 50.0,
+        "fee_status": "stated",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "paid",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {
+        "AI": "e brain research techniques and emerging technologies, including AI Learn about scientific reproducibility, animal welfare, and the 3Rs (Replacement, Reduction, and Re",
+        "data analysis": "al experience with behavioural measurements, video tracking, and data analysis Explore brain research techniques and emerging technologies, including AI Learn about scientific re",
+        "design": "-day programme, you will: Explore animal models and experimental design in behavioural neuroscience Discover key behavioural domains and assessment techniques Gain practic",
+        "neuroscience": "TNU Winter School 2027: Exploring Behavioural Neuroscience Workshop/Seminar / 08 Dec, 2026 Submitted by andra on December 8, 2026 Event Start date 15 Mar, 202"
+      },
+      "evidence": {
+        "deadline": "registration deadline is 15 January 2027",
+        "duration": "",
+        "fee": "€50",
+        "funding": "",
+        "mode": ""
+      },
+      "ai_advisory": {
+        "available": true,
+        "validated_confidence": "low",
+        "validation_warnings": [
+          "start_date_value_not_in_evidence",
+          "end_date_value_not_in_evidence"
+        ],
+        "chinese_summary": "TNU 2027冬季学校以行为神经科学为主题，于2027年3月15日至19日在荷兰奈梅亨的Radboud University和Radboudumc举办，提供啮齿动物行为神经科学的实践入门。注册截止日期为2027年1月15日，但申请量高时可能提前关闭。硕士生注册费为50欧元，其他参与者为80欧元，费用包括午餐及3月18日的社交活动。NeurotechEU成员大学、德布勒森大学和西安大略大学的学生及教职工均可申请。",
+        "extracted_deadline": "2027-01-15",
+        "extracted_fee": "Master’s students: €50; all other participants: €80. The registration fee includes lunches during the Winter School and a social outing on 18 March 2027 aboard the Pannekoekenboot in Nijmegen.",
+        "extracted_funding": "",
+        "evidence_fields": {
+          "deadline": "Registration & Application The registration deadline is 15 January 2027.",
+          "fee": "Registration Fees Master’s students: €50 All other participants: €80 The registration fee includes lunches during the Winter School and a social outing on 18 March 2027 aboard the Pannekoekenboot in Nijmegen.",
+          "funding": ""
+        }
+      }
+    },
+    {
+      "title": "MSK 2027 Medical Student Summer Research Fellowship",
+      "url": "https://www.mskcc.org/hcp-education-training/medical-student-opportunities/summer-fellowship/medical-students-faqs",
+      "organizer": "Memorial Sloan Kettering Medical Student Fellowship",
+      "source_layer": "1",
+      "location": "New York, NY",
+      "dates": {
+        "start": "2027-06-14",
+        "end": "2027-08-06",
+        "duration_days": 54
+      },
+      "deadline": "2027-01-29",
       "deadline_status": "open",
       "financial_access_status": "unresolved",
       "fee": "",
       "fee_eur": null,
-      "topics": [
-        "climate"
-      ],
+      "topics": [],
       "needs_review": [
         "funding is not explicit and fee is uncertain"
       ],
@@ -4772,191 +4277,13 @@
         "fee_options": []
       },
       "benefit_facts": [],
-      "topic_evidence": {
-        "climate": "tories” The UArctic Thematic Network on Local-scale Planning for Climate Resilience, in collaboration with the Northern Student’s Association at the University of Al... Wed"
-      },
+      "topic_evidence": {},
       "evidence": {
-        "deadline": "application deadline is January 31, 2027",
-        "duration": "August 23 to 28, 2027",
+        "deadline": "application will close on January 29, 2027",
+        "duration": "June 14, 2027 until August 6, 2027",
         "fee": "",
         "funding": "",
-        "mode": "onsite systems, and students will collaborate to solve r"
-      },
-      "ai_advisory": {
-        "available": false
-      }
-    },
-    {
-      "title": "Economics of Climate Change",
-      "url": "https://tinbergen.nl/economics-of-climate-change",
-      "organizer": "",
-      "source_layer": "discovery",
-      "location": "Tinbergen Institute Amsterdam, Roeterseiland Campus, Building E, Roetersstraat 11, 1018 WB Amsterdam, The Netherlands",
-      "dates": {
-        "start": "2027-08-23",
-        "end": "2027-08-27",
-        "duration_days": 5
-      },
-      "deadline": "2027-08-09",
-      "deadline_status": "open",
-      "financial_access_status": "unresolved",
-      "fee": "",
-      "fee_eur": null,
-      "topics": [
-        "climate",
-        "climate change",
-        "economics",
-        "mathematics",
-        "statistics",
-        "engineering"
-      ],
-      "needs_review": [
-        "funding is not explicit and fee is uncertain"
-      ],
-      "confidence": 0.75,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.75,
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "unknown",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "benefit_facts": [],
-      "topic_evidence": {
-        "climate": "Home | Events | Summer School | Economics of Climate Change Economics of Climate Change 23– 27 August 2027 | Amsterdam, the Netherlands Events Faculty C",
-        "climate change": "Home | Events | Summer School | Economics of Climate Change Economics of Climate Change 23– 27 August 2027 | Amsterdam, the Netherlands Events Faculty Carolyn",
-        "mathematics": "rije Universiteit Amsterdam. Florian Wagener obtained his PhD in Mathematics from the University of Groningen, The Netherlands, in 1998, and is Associate Professor at the Unive",
-        "statistics": "e. Especially a background in quantitative studies (mathematics, statistics, econometrics, engineering, etc.) and a basic knowledge of differential equations is useful, but no",
-        "engineering": "in quantitative studies (mathematics, statistics, econometrics, engineering, etc.) and a basic knowledge of differential equations is useful, but no formal specific background",
-        "economics": "Home | Events | Summer School | Economics of Climate Change Economics of Climate Change 23– 27 August 2027 | Amsterdam, the Netherlands Event"
-      },
-      "evidence": {
-        "deadline": "Application deadline August 09, 2027",
-        "duration": "23– 27 August 2027",
-        "fee": "",
-        "funding": "",
-        "mode": "in person in Amsterdam and the timeline below is provisiona"
-      },
-      "ai_advisory": {
-        "available": false
-      }
-    },
-    {
-      "title": "25th Swiss Climate Summer School 2027",
-      "url": "https://www.emetsoc.org/events/event/25th-swiss-climate-summer-school-2027/",
-      "organizer": "",
-      "source_layer": "discovery",
-      "location": "",
-      "dates": {
-        "start": "2027-08-29",
-        "end": "2027-09-03",
-        "duration_days": 6
-      },
-      "deadline": "2027-02-12",
-      "deadline_status": "open",
-      "financial_access_status": "unresolved",
-      "fee": "",
-      "fee_eur": null,
-      "topics": [
-        "climate",
-        "climate change",
-        "AI"
-      ],
-      "needs_review": [
-        "in-person status is uncertain",
-        "funding is not explicit and fee is uncertain"
-      ],
-      "confidence": 0.5,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.5,
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "unknown",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "benefit_facts": [],
-      "topic_evidence": {
-        "climate": "29/08/2027 – 03/09/2027 Ascona, Switzerland 25th Swiss Climate Summer School 2027 The 25 th Swiss Climate Summer School will take place from 29 August to 3 Septem",
-        "climate change": "Systems Modeling C2SM at ETH Zurich and the Oeschger Centre for Climate Change Research OCCR at the University of Bern, the summer school is open to international participants an",
-        "AI": "l transport? Can synergies between kilometre-scale modelling and AI/ML approaches accelerate model development, enhance process understanding, and increase the usabili"
-      },
-      "evidence": {
-        "deadline": "Application deadline: 12 February 2027",
-        "duration": "29 August to 3 September 2027",
-        "fee": "",
-        "funding": "",
-        "mode": ""
-      },
-      "ai_advisory": {
-        "available": false
-      }
-    },
-    {
-      "title": "Summer School 2027",
-      "url": "https://www.oeschger.unibe.ch/studies/summer_school/2027/index_eng.html",
-      "organizer": "",
-      "source_layer": "discovery",
-      "location": "",
-      "dates": {
-        "start": "2027-08-29",
-        "end": "2027-09-03",
-        "duration_days": 6
-      },
-      "deadline": "2027-02-12",
-      "deadline_status": "open",
-      "financial_access_status": "unresolved",
-      "fee": "",
-      "fee_eur": null,
-      "topics": [
-        "climate",
-        "climate modelling",
-        "AI"
-      ],
-      "needs_review": [
-        "in-person status is uncertain",
-        "funding is not explicit and fee is uncertain"
-      ],
-      "confidence": 0.5,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.5,
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "unknown",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "benefit_facts": [],
-      "topic_evidence": {
-        "climate": "Summer School 2027 A High-Resolution Perspective on Weather and Climate: From Processes to Impacts 29 August – 3 September 2027 Congressi Stefano Franscini, Monte Verità,",
-        "climate modelling": "l provide an indepth introduction to high-resolution weather and climate modelling and its role in advancing our understanding of the climate system, extreme events, and their impact",
-        "AI": "l transport? Can synergies between kilometre-scale modelling and AI/ML approaches accelerate model development, enhance process understanding, and increase the usabili"
-      },
-      "evidence": {
-        "deadline": "Application deadline: 12 th February 2027",
-        "duration": "29 August – 3 September 2027",
-        "fee": "",
-        "funding": "",
-        "mode": ""
+        "mode": "The summer program includes mandatory lectures, events, and team-building activities at our main campus in NYC (1275 York Avenue, New York, NY 10065)."
       },
       "ai_advisory": {
         "available": false
@@ -5155,17 +4482,17 @@
       }
     },
     {
-      "title": "EANS Summer School 2027: call for applications",
-      "url": "https://www.eansnursing.eu/news/13556218",
+      "title": "ICAR-IARI Nematology Winter School 2027: Nominations by 16 January",
+      "url": "https://agropathfinder.com/icar-iari-nematology-winter-school-february-2027/",
       "organizer": "",
       "source_layer": "discovery",
-      "location": "Coimbra (POR)",
+      "location": "New Delhi",
       "dates": {
-        "start": "2027-06-28",
-        "end": "2027-07-09",
-        "duration_days": 12
+        "start": "2027-02-16",
+        "end": "2027-03-09",
+        "duration_days": 22
       },
-      "deadline": "2027-01-31",
+      "deadline": "2027-01-16",
       "deadline_status": "open",
       "financial_access_status": "unresolved",
       "fee": "",
@@ -5192,11 +4519,11 @@
       "benefit_facts": [],
       "topic_evidence": {},
       "evidence": {
-        "deadline": "deadline for applications is January 31, 2027",
-        "duration": "June 28th, 2027, to July 9th, 2027",
+        "deadline": "deadline 16 January 2027",
+        "duration": "16 February–9 March 2027",
         "fee": "",
         "funding": "",
-        "mode": "will take place in Coimbra (POR) from June 28th untill July 9th. More"
+        "mode": "In person Nomination deadline 16 January 2027 Official sche"
       },
       "ai_advisory": {
         "available": false
@@ -5275,7 +4602,7 @@
         "duration": "May 26 – July 30, 2027",
         "fee": "",
         "funding": "edu Program Benefits Participants receive a fully supported research experience , including: $7,000 stipend for the 10-week program On-campus housing and travel support (students are responsible for their food expenses).",
-        "mode": "residential Impact Fellow Chancellor EDGES Fellow Engineering"
+        "mode": "Hybrid Organic-Inorganic Perovskite Semiconductors Mento"
       },
       "ai_advisory": {
         "available": false
@@ -5367,76 +4694,6 @@
           "fee": "",
           "funding": ""
         }
-      }
-    },
-    {
-      "title": "Research Experiences for Undergraduates",
-      "url": "https://www.smu.edu/provost/saes/academic-enrichment/engaged-learning/research/research-experiences-undergraduates",
-      "organizer": "SMU",
-      "source_layer": "1",
-      "location": "North America",
-      "dates": {
-        "start": "2027-06-02",
-        "end": "2027-07-23",
-        "duration_days": 52
-      },
-      "deadline": null,
-      "deadline_status": "uncertain",
-      "financial_access_status": "funded",
-      "fee": "",
-      "fee_eur": null,
-      "topics": [
-        "artificial intelligence",
-        "data science",
-        "software engineering",
-        "robotics",
-        "mathematics",
-        "statistics",
-        "chemistry",
-        "engineering",
-        "social science",
-        "psychology"
-      ],
-      "needs_review": [
-        "application deadline is uncertain"
-      ],
-      "confidence": 0.75,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.75,
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "offered",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "benefit_facts": [],
-      "topic_evidence": {
-        "artificial intelligence": "zation at the Molecular Level Computer Science Brown University: Artificial Intelligence for Computational Creativity Carnegie Mellon University: Research Experiences for Undergraduates in",
-        "data science": "mmer Research Symposium . Questions? email reu@smu.edu Advancing Data Science in the Public Interest NSF REU Site:Advancing Data Science in the Public Interest June 2 - July 23,",
-        "software engineering": "ie Mellon University: Research Experiences for Undergraduates in Software Engineering (REUSE) Program Texas A&M: Applied Computational Robotics Data Science and Statistics Boise State U",
-        "robotics": "are Engineering (REUSE) Program Texas A&M: Applied Computational Robotics Data Science and Statistics Boise State University: Blockchain Technology for a Secure Data and Com",
-        "mathematics": "mer Research Program Texas A&M University: Energy and Combustion Mathematics Tufts University: Visiting and Early Research Scholars' Experiences in Mathematics UT Tyler: Algebr",
-        "statistics": "ior Year of college with a strong academic record Major in math, statistics, computer science or related field and an interest in social science OR major in social science fie",
-        "chemistry": "orest School of Medicine: Biomedical Engineering and Informatics Chemistry Mississippi State University: Food, Energy and Water Security Summer Research Program University of",
-        "engineering": "ement and performance Wake Forest School of Medicine: Biomedical Engineering and Informatics Chemistry Mississippi State University: Food, Energy and Water Security Summer Rese",
-        "social science": "statistics, computer science or related field and an interest in social science OR major in social science field and an interest in data science Apply for Summer 2027 Read more ab",
-        "psychology": "nces in Mathematics UT Tyler: Algebra, Graphs, and Number Theory Psychology New York University: Center for Neural Science Rice University: Translating Research in the Psychol"
-      },
-      "evidence": {
-        "deadline": "",
-        "duration": "June 2 - July 23, 2027",
-        "fee": "",
-        "funding": "In an REU, you will Be part of a small group of student researchers Work under the mentorship of a science faculty member Receive training in research methods and professional development Receive a stipend, room and board, and social activities REUs are held all over the US, so there is one for you somewhere! REUs at SMU SMU currently offers the following REU programs.",
-        "mode": "residential Center Current Students Information for Faculty &"
-      },
-      "ai_advisory": {
-        "available": false
       }
     },
     {
@@ -6269,6 +5526,77 @@
       }
     },
     {
+      "title": "Research Experiences for Undergraduates",
+      "url": "https://www.smu.edu/provost/saes/academic-enrichment/engaged-learning/research/research-experiences-undergraduates",
+      "organizer": "SMU",
+      "source_layer": "1",
+      "location": "North America",
+      "dates": {
+        "start": "2027-06-02",
+        "end": "2027-07-23",
+        "duration_days": 52
+      },
+      "deadline": null,
+      "deadline_status": "uncertain",
+      "financial_access_status": "funded",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [
+        "artificial intelligence",
+        "data science",
+        "software engineering",
+        "robotics",
+        "mathematics",
+        "statistics",
+        "chemistry",
+        "engineering",
+        "social science",
+        "psychology"
+      ],
+      "needs_review": [
+        "application deadline is uncertain",
+        "in-person status is uncertain"
+      ],
+      "confidence": 0.5,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.5,
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "offered",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {
+        "artificial intelligence": "zation at the Molecular Level Computer Science Brown University: Artificial Intelligence for Computational Creativity Carnegie Mellon University: Research Experiences for Undergraduates in",
+        "data science": "mmer Research Symposium . Questions? email reu@smu.edu Advancing Data Science in the Public Interest NSF REU Site:Advancing Data Science in the Public Interest June 2 - July 23,",
+        "software engineering": "ie Mellon University: Research Experiences for Undergraduates in Software Engineering (REUSE) Program Texas A&M: Applied Computational Robotics Data Science and Statistics Boise State U",
+        "robotics": "are Engineering (REUSE) Program Texas A&M: Applied Computational Robotics Data Science and Statistics Boise State University: Blockchain Technology for a Secure Data and Com",
+        "mathematics": "mer Research Program Texas A&M University: Energy and Combustion Mathematics Tufts University: Visiting and Early Research Scholars' Experiences in Mathematics UT Tyler: Algebr",
+        "statistics": "ior Year of college with a strong academic record Major in math, statistics, computer science or related field and an interest in social science OR major in social science fie",
+        "chemistry": "orest School of Medicine: Biomedical Engineering and Informatics Chemistry Mississippi State University: Food, Energy and Water Security Summer Research Program University of",
+        "engineering": "ement and performance Wake Forest School of Medicine: Biomedical Engineering and Informatics Chemistry Mississippi State University: Food, Energy and Water Security Summer Rese",
+        "social science": "statistics, computer science or related field and an interest in social science OR major in social science field and an interest in data science Apply for Summer 2027 Read more ab",
+        "psychology": "nces in Mathematics UT Tyler: Algebra, Graphs, and Number Theory Psychology New York University: Center for Neural Science Rice University: Translating Research in the Psychol"
+      },
+      "evidence": {
+        "deadline": "",
+        "duration": "June 2 - July 23, 2027",
+        "fee": "",
+        "funding": "In an REU, you will Be part of a small group of student researchers Work under the mentorship of a science faculty member Receive training in research methods and professional development Receive a stipend, room and board, and social activities REUs are held all over the US, so there is one for you somewhere! REUs at SMU SMU currently offers the following REU programs.",
+        "mode": ""
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
       "title": "Research Experiences for Undergraduates (REU)",
       "url": "https://coastal.ecu.edu/reu/",
       "organizer": "Coastal Research at ECU",
@@ -6433,6 +5761,76 @@
         "duration": "June 7, 2027 to August 6, 2027",
         "fee": "",
         "funding": "24 MB) Features of the program include: Nine weeks long: June 7, 2027 to August 6, 2027 SIBMI 2027 application is now live, please apply here Based in the Department of Biomedical Informatics (DBMI) at Harvard Medical School (HMS) Located in the Longwood Medical Area of Boston Curriculum includes didactic lectures and clinical case studies Mentored research projects and presentation of findings Carefully matched faculty mentors from DBMI Academic and career guidance Peer networks for group learning and social events Opportunities to meet program alumni and top bioinformatics researchers in industry and academia Housing provided in apartment-style residence halls walking distance to campus Summer stipend (approximately $4500) Rolling admissions; if necessary, application review will be expedited Contact: BMIsummer@hms.",
+        "mode": ""
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
+      "title": "Research Experiences for Undergraduates",
+      "url": "https://physics.georgetown.edu/reu/",
+      "organizer": "Department of Physics",
+      "source_layer": "1",
+      "location": "North America",
+      "dates": {
+        "start": "2027-06-01",
+        "end": "2027-08-06",
+        "duration_days": 67
+      },
+      "deadline": null,
+      "deadline_status": "uncertain",
+      "financial_access_status": "funded",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [
+        "climate",
+        "climate change",
+        "physics",
+        "quantum computing",
+        "chemistry",
+        "engineering"
+      ],
+      "needs_review": [
+        "application deadline is uncertain",
+        "in-person status is uncertain"
+      ],
+      "confidence": 0.5,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.5,
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "offered",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "offered",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [
+        {
+          "benefit": "travel",
+          "status": "covered",
+          "evidence": "Stipends and Housing Each participant will receive a $7000 stipend, housing in an on-campus residence hall, and up to $600 in reimbursements for travel expenses.",
+          "source_url": "https://physics.georgetown.edu/reu/"
+        }
+      ],
+      "topic_evidence": {
+        "climate": "today have a significant scientific component. Problems such as climate change, rising energy demands, and nuclear proliferation cannot be effectively addressed without su",
+        "climate change": "today have a significant scientific component. Problems such as climate change, rising energy demands, and nuclear proliferation cannot be effectively addressed without sustained",
+        "physics": "Research Experiences for Undergraduates | Department of Physics | Georgetown University Research Experiences for Undergraduates Welcome to the Georgetown REU Site",
+        "quantum computing": "k in nanoscale physics, soft matter, device physics, biophysics, quantum computing and quantum education. Students will work closely with a faculty mentor, as well as post-doctoral a",
+        "chemistry": "ll have completed) at least one year of college-level physics or chemistry, and who are majoring in (or considering a major in) physics, chemistry, engineering, or related fi",
+        "engineering": "are majoring in (or considering a major in) physics, chemistry, engineering, or related fields, are encouraged to apply. Participants must be continuing in an undergraduate de"
+      },
+      "evidence": {
+        "deadline": "",
+        "duration": "June 1 to August 6, 2027",
+        "fee": "",
+        "funding": "Stipends and Housing Each participant will receive a $7000 stipend, housing in an on-campus residence hall, and up to $600 in reimbursements for travel expenses.",
         "mode": ""
       },
       "ai_advisory": {
@@ -6928,6 +6326,62 @@
         "fee": "",
         "funding": "Current Projects Apply Now Program Highlights 10-week summer program offers opportunities: Intensive training in machine learning / deep learning methodology and relevant software, as well as open source software development methodologies Leading-edge research projects supervised by NCSA researchers and interdisciplinary faculty members, leading to open source models or tools Develop ability to apply ML/DL to real-world, cutting-edge research problems ML/DL subject matter mentoring by a graduate student Access to state-of-the-art computing facilities to run these tools and models Immersion in interdisciplinary research activities Seminars by visiting researchers from industry and academia Social activities, networking and professional development events $700/week stipend, paid housing (arranged by the program), meal plan, one round trip to and from campus Eligibility Criteria All students who apply to FoDOMMaT must be: Citizens of the United States or permanent residents Enrolled in a degree program (part-time or full-time) leading to a baccalaureate or associate degree In good academic standing at their college or university Enrolled in any major and in any year of undergraduate studies Available full-time during the program At least 18 years of age by the start date of the program Some software development experience with Python is required as well as some exposure to machine learning via coursework, self-study, or other projects Advanced academic training in ML and software development is a plus, but not required Program Requirements All REU fellows must: Live in campus housing — arranged by the REU site program coordinator Attend weekly seminars and professional development events Prepare and submit a written report of the work done Give an oral presentation of work performed at the REU Site Work at least 35 hours per week on projects and up to 5 hours per week on professional development, attending program-wide activities and other engagements REU fellows are asked to assist in further recruitments at their respective school.",
         "mode": "on-site summer Research Experience for Undergraduates (RE"
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
+      "title": "Research Experience for Undergraduates (REU)",
+      "url": "https://mse.stanford.edu/REU",
+      "organizer": "Materials Science and Engineering",
+      "source_layer": "1",
+      "location": "North America",
+      "dates": {
+        "start": "2027-06-21",
+        "end": "2027-08-27",
+        "duration_days": 68
+      },
+      "deadline": null,
+      "deadline_status": "uncertain",
+      "financial_access_status": "unresolved",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [
+        "materials science",
+        "engineering"
+      ],
+      "needs_review": [
+        "conditional support needs coverage and eligibility review",
+        "application deadline is uncertain",
+        "funding is not explicit and fee is uncertain"
+      ],
+      "confidence": 0.75,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.75,
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "conditional",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {
+        "materials science": "Research Experience for Undergraduates (REU) | Materials Science and Engineering Research Experience for Undergraduates (REU) Main navigation Skip Secondary Navigat",
+        "engineering": "arch Experience for Undergraduates (REU) | Materials Science and Engineering Research Experience for Undergraduates (REU) Main navigation Skip Secondary Navigation Main content"
+      },
+      "evidence": {
+        "deadline": "",
+        "duration": "June 21 to August 27, 2027",
+        "fee": "",
+        "funding": "Admitted REU students will receive a $9000 stipend (with a need-based supplement of up to $1500 for eligible students) for the 10-week program.",
+        "mode": "Hybrid Materials Labs & Centers Bio-X Geballe Laboratory"
       },
       "ai_advisory": {
         "available": false
@@ -7459,68 +6913,6 @@
       }
     },
     {
-      "title": "Una Europa Winter School 2027 for doctoral researchers: Rethinking Cultural Heritage Collections",
-      "url": "https://www.una-europa.eu/calendar/una-europa-winter-school-2027-for-doctoral-researchers-rethinking-cultural-heritage-collections",
-      "organizer": "",
-      "source_layer": "discovery",
-      "location": "",
-      "dates": {
-        "start": "2027-02-22",
-        "end": "2027-02-26",
-        "duration_days": 5
-      },
-      "deadline": null,
-      "deadline_status": "uncertain",
-      "financial_access_status": "low-fee",
-      "fee": "no tuition fee",
-      "fee_eur": 0.0,
-      "topics": [
-        "linguistics",
-        "sociology",
-        "anthropology",
-        "history",
-        "archaeology",
-        "digital humanities"
-      ],
-      "needs_review": [
-        "application deadline is uncertain"
-      ],
-      "confidence": 0.75,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.75,
-      "financial_terms": {
-        "participation_fee": "no tuition fee",
-        "fee_eur": 0.0,
-        "fee_status": "stated",
-        "support_status": "unknown",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "free",
-        "fee_options": []
-      },
-      "benefit_facts": [],
-      "topic_evidence": {
-        "linguistics": "science, University of Edinburgh Prof. Dr. Antje Wilton English Linguistics, Freie Universität Berlin Prof. Dr. Benito Rial Costas Library and Documentation Science, Universid",
-        "sociology": "sto/Helsingfors universitet Prof. Dr. Niki Vermeulen History and sociology of science, University of Edinburgh Prof. Dr. Antje Wilton English Linguistics, Freie Universität B",
-        "anthropology": "Scientific Committee Prof . Dr. Magdalena Banaszkiewicz Cultural Anthropology, Uniwersytet Jagielloński w Krakowie Prof. Dr. Giovanni Colavizza Computer Science, Alma Mater Stud",
-        "history": "ir own research with experts in archaeology, digital humanities, history, museology, natural history, library science, literary studies, and related fields. Upon successful",
-        "archaeology": "ss disciplines and to discuss their own research with experts in archaeology, digital humanities, history, museology, natural history, library science, literary studies, and re",
-        "digital humanities": "s and to discuss their own research with experts in archaeology, digital humanities, history, museology, natural history, library science, literary studies, and related fields. Upon s"
-      },
-      "evidence": {
-        "deadline": "",
-        "duration": "22 - 26 Feb, 2027",
-        "fee": "no tuition fee",
-        "funding": "",
-        "mode": "onsite programme at Freie Universität Berlin. At most Un"
-      },
-      "ai_advisory": {
-        "available": false
-      }
-    },
-    {
       "title": "Hohenheim Summer School",
       "url": "https://wiso.uni-hohenheim.de/summerschool",
       "organizer": "Fakultät Wirtschafts- und Sozialwissenschaften",
@@ -7855,6 +7247,116 @@
       }
     },
     {
+      "title": "MFD Advanced Summer School 2027",
+      "url": "https://mfd.dma.ens.fr/2027/",
+      "organizer": "",
+      "source_layer": "discovery",
+      "location": "",
+      "dates": {
+        "start": null,
+        "end": null,
+        "duration_days": null
+      },
+      "deadline": "2027-03-01",
+      "deadline_status": "open",
+      "financial_access_status": "unresolved",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [
+        "mathematics",
+        "applied mathematics"
+      ],
+      "needs_review": [
+        "duration is uncertain",
+        "funding is not explicit and fee is uncertain"
+      ],
+      "confidence": 0.5,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.75,
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "not_offered",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {
+        "mathematics": "retical mathematical developments on fluids and the more applied mathematics. The themes are fluid–structure interactions and passive and active suspensions . Two courses will",
+        "applied mathematics": "the theoretical mathematical developments on fluids and the more applied mathematics. The themes are fluid–structure interactions and passive and active suspensions . Two courses will"
+      },
+      "evidence": {
+        "deadline": "deadline is 01 March 2027",
+        "duration": "",
+        "fee": "",
+        "funding": "Participants are responsible for travel and dinner costs. Housing is provided for 12 nights (Mon 7 June – Sat 19 June). Extensions are not possible. Shared room: €730 · Single",
+        "mode": "Venue The summer school will be held at the Institut d'"
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
+      "title": "Field School",
+      "url": "https://liberalarts.utexas.edu/anthropology/undergraduate-programs/field-school.html",
+      "organizer": "",
+      "source_layer": "discovery",
+      "location": "",
+      "dates": {
+        "start": null,
+        "end": null,
+        "duration_days": null
+      },
+      "deadline": "2027-01-05",
+      "deadline_status": "open",
+      "financial_access_status": "unresolved",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [
+        "anthropology",
+        "archaeology"
+      ],
+      "needs_review": [
+        "duration is uncertain",
+        "funding is not explicit and fee is uncertain"
+      ],
+      "confidence": 0.5,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.5,
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {
+        "anthropology": "ts to gain hands-on archaeological experience. The Department of Anthropology alongside the Texas Archaeological Research Laboratory directly sponsors the Programme for Belize A",
+        "archaeology": "ours of Upper Division coursework by enrolling in ANT 662. Prior Archaeology coursework or experience is not required but encouraged. Students are encouraged to take part in no"
+      },
+      "evidence": {
+        "deadline": "Application Deadline: January 5, 2027",
+        "duration": "",
+        "fee": "",
+        "funding": "",
+        "mode": "Field School Field schools are opportunities for undergraduate"
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
       "title": "Summer schools in AngersUniversity of Angers",
       "url": "https://summerschools.univ-angers.fr/en/summer-schools/molecular-materials-the-next-frontiers.html",
       "organizer": "University of Angers Molecular Materials Summer School",
@@ -8035,6 +7537,109 @@
       }
     },
     {
+      "title": "IARC Summer School 2027 – Call is now open",
+      "url": "https://training.iarc.who.int/news-events/iarc-summer-school-2027-call-is-now-open/",
+      "organizer": "",
+      "source_layer": "discovery",
+      "location": "",
+      "dates": {
+        "start": null,
+        "end": null,
+        "duration_days": null
+      },
+      "deadline": "2027-01-10",
+      "deadline_status": "open",
+      "financial_access_status": "unresolved",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [
+        "epidemiology"
+      ],
+      "needs_review": [
+        "duration is uncertain",
+        "in-person status is uncertain",
+        "funding is not explicit and fee is uncertain"
+      ],
+      "confidence": 0.25,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.25,
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {
+        "epidemiology": "chool 2027. Two modules will be offered: “Introduction to Cancer Epidemiology” and “Implementing Cancer Prevention and Early Detection”. Each module will comprise an online sess"
+      },
+      "evidence": {
+        "deadline": "deadline for applications is 10 January 2027",
+        "duration": "",
+        "fee": "",
+        "funding": "",
+        "mode": ""
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
+      "title": "NCCU International Summer School (ISS)",
+      "url": "https://nccuiss.nccu.edu.tw/",
+      "organizer": "",
+      "source_layer": "discovery",
+      "location": "",
+      "dates": {
+        "start": "2027-06-27",
+        "end": "2027-08-07",
+        "duration_days": 42
+      },
+      "deadline": null,
+      "deadline_status": "uncertain",
+      "financial_access_status": "funded",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [],
+      "needs_review": [
+        "application deadline is uncertain",
+        "in-person status is uncertain"
+      ],
+      "confidence": 0.5,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.5,
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "offered",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {},
+      "evidence": {
+        "deadline": "",
+        "duration": "Jun. 27 - Aug. 07, 2027",
+        "fee": "",
+        "funding": "Application Guidelines Scholarship Social & Cultural Field Trips NCCU International Summer School provides a variety of social and cultural programs which will help participants better understand Taiwan in various aspects by visiting places that are geopolitically and culturally important and facilitating interactions with local people.",
+        "mode": ""
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
       "title": "The Field School",
       "url": "https://corigliaproject.org/field-school",
       "organizer": "Coriglia Excavation Project",
@@ -8082,6 +7687,59 @@
         "fee": "",
         "funding": "",
         "mode": "on-site lab. Our staff members are trained archaeologists"
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
+      "title": "Three programmes, one curriculum",
+      "url": "https://www.oxfordml.school/2027",
+      "organizer": "Oxford ML Summer School",
+      "source_layer": "2",
+      "location": "Oxford, United Kingdom, GB",
+      "dates": {
+        "start": "2027-06-03",
+        "end": "2027-08-15",
+        "duration_days": 74
+      },
+      "deadline": null,
+      "deadline_status": "uncertain",
+      "financial_access_status": "unresolved",
+      "fee": "and registration OxML 2027 registration Find your programme",
+      "fee_eur": null,
+      "topics": [
+        "machine learning"
+      ],
+      "needs_review": [
+        "application deadline is uncertain",
+        "funding is not explicit and fee equivalence is uncertain"
+      ],
+      "confidence": 0.5,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.5,
+      "financial_terms": {
+        "participation_fee": "and registration OxML 2027 registration Find your programme",
+        "fee_eur": null,
+        "fee_status": "stated",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {
+        "machine learning": "OxML 2027 OxML 2027 — Oxford Machine Learning School Loading…"
+      },
+      "evidence": {
+        "deadline": "",
+        "duration": "10–11 June 2027",
+        "fee": "and registration OxML 2027 registration Find your programme",
+        "funding": "",
+        "mode": ""
       },
       "ai_advisory": {
         "available": false
@@ -10266,12 +9924,14 @@
       },
       "ai_advisory": {
         "available": true,
-        "validated_confidence": "high",
-        "validation_warnings": [],
-        "chinese_summary": "智利大学数学建模中心举办的第八届概率与随机过程暑期学校，计划于2027年1月18日至22日在圣地亚哥的Beauchef校区线下举行。注册页面提供申请表，并允许学生、博士后和青年研究人员申请差旅或住宿资助；具体费用、申请截止日期和注册状态未在证据中说明。",
+        "validated_confidence": "low",
+        "validation_warnings": [
+          "location_context_weak"
+        ],
+        "chinese_summary": "智利大学数学建模中心举办的第八届概率与随机过程暑期学校，于2027年1月18日至22日在圣地亚哥线下举行，面向概率领域的学生和研究人员，课程内容适合硕士和博士生；学生、博士后和青年研究人员可申请差旅和/或住宿资助，但未说明资助额度或条件。",
         "extracted_deadline": "",
         "extracted_fee": "",
-        "extracted_funding": "Students, postdocs and young researchers may indicate in the registration form whether they need to apply for financial support for travel and/or accommodation.",
+        "extracted_funding": "Financial support for travel and/or accommodation may be requested by students, postdocs and young researchers; award limits and conditions are not stated.",
         "evidence_fields": {
           "deadline": "",
           "fee": "",
@@ -11127,59 +10787,6 @@
       }
     },
     {
-      "title": "Advanced Training 27393: Autumn School 2027 for Information Retrieval and Information Foraging",
-      "url": "https://www.dagstuhl.de/en/seminars/seminar-calendar/seminar-details/27393",
-      "organizer": "",
-      "source_layer": "discovery",
-      "location": "Schloss Dagstuhl – Leibniz Center for Informatics, Wadern, Germany",
-      "dates": {
-        "start": "2027-09-26",
-        "end": "2027-09-30",
-        "duration_days": 5
-      },
-      "deadline": null,
-      "deadline_status": "uncertain",
-      "financial_access_status": "unresolved",
-      "fee": "",
-      "fee_eur": null,
-      "topics": [
-        "AI"
-      ],
-      "needs_review": [
-        "application deadline is uncertain",
-        "funding is not explicit and fee is uncertain"
-      ],
-      "confidence": 0.5,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.5,
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "unknown",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "benefit_facts": [],
-      "topic_evidence": {
-        "AI": "d everyday life, they are also central building blocks of modern AI-based infrastructures. Information Foraging aims to model the entire process from the awareness of"
-      },
-      "evidence": {
-        "deadline": "",
-        "duration": "2001-08-27 - 2001-08-31",
-        "fee": "",
-        "funding": "",
-        "mode": ""
-      },
-      "ai_advisory": {
-        "available": false
-      }
-    },
-    {
       "title": "Locandina ingrandita",
       "url": "https://www.cism.it/it/event/ductile-failure-bridging-physics-micromechanics-and-practical-applications-8459",
       "organizer": "cism",
@@ -11482,64 +11089,6 @@
       }
     },
     {
-      "title": "The Big Data to Big Ideas Summer School 2027",
-      "url": "https://www.idia.ac.za/bigdata2bigideas-about-the-partners/",
-      "organizer": "",
-      "source_layer": "discovery",
-      "location": "",
-      "dates": {
-        "start": "2027-02-01",
-        "end": "2027-02-05",
-        "duration_days": 5
-      },
-      "deadline": null,
-      "deadline_status": "uncertain",
-      "financial_access_status": "unresolved",
-      "fee": "",
-      "fee_eur": null,
-      "topics": [
-        "astronomy",
-        "mathematics",
-        "engineering"
-      ],
-      "needs_review": [
-        "application deadline is uncertain",
-        "in-person status is uncertain",
-        "funding is not explicit and fee is uncertain"
-      ],
-      "confidence": 0.25,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.25,
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "unknown",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "benefit_facts": [],
-      "topic_evidence": {
-        "astronomy": "raduate students, combining hands-on technical training in radio astronomy with tours to world-class astronomy facilities, proposal writing workshops, professional developmen",
-        "mathematics": "nomy encompasses all of the science, technology, engineering and mathematics (STEM) skills that underpin the emergence of a strong developed economy. The project aims to train",
-        "engineering": "that radio astronomy encompasses all of the science, technology, engineering and mathematics (STEM) skills that underpin the emergence of a strong developed economy. The projec"
-      },
-      "evidence": {
-        "deadline": "",
-        "duration": "1 – 5 February 2027",
-        "fee": "",
-        "funding": "",
-        "mode": ""
-      },
-      "ai_advisory": {
-        "available": false
-      }
-    },
-    {
       "title": "Summer Research Programme",
       "url": "https://www.cruk.cam.ac.uk/students/undergraduate-summer-research-programme/",
       "organizer": "Cancer Research UK Cambridge Institute",
@@ -11604,7 +11153,7 @@
       }
     },
     {
-      "title": "2027 CETRA Research Summer School in Translation Studies",
+      "title": "2027 CETRA Research Summer School in Translation Studies — Centre for Translation Studies",
       "url": "https://www.arts.kuleuven.be/cetra/2027-summer-school",
       "organizer": "Faculteit Letteren",
       "source_layer": "1",
