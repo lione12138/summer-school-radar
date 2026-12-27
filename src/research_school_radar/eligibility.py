@@ -68,6 +68,25 @@ def programme_audience(text: str) -> str:
     """Keep attached restrictions, including semicolon lists. Never clip at a word budget."""
     if not _LEVEL.search(text):
         return _membership_quota(text)
+    # A joint FAQ heading can introduce several eligibility conditions and
+    # then a separate checklist. Keep the whole answer, including exceptions.
+    faq = re.compile(
+        r"\bWho (?:can|may) apply and what (?:does the application include|should I submit)\?",
+        re.I,
+    )
+    questions = list(faq.finditer(text))
+    if questions:
+        if len(questions) != 1:
+            return ""
+        answer = re.match(
+            r" (Applicants (?:are|must be) [^?]{20,1100}?[.!]) "
+            r"(?=The application (?:process )?includes:|Application materials:)",
+            text[questions[0].end():], re.I,
+        )
+        if (answer and _LEVEL.search(answer[1][len("Applicants "):])
+                and not (_UNRELATED.search(answer[1]) or _LABEL.search(answer[1]))):
+            return answer[1]
+        return ""
     # Eligibility may span several paragraphs, including a separate condition
     # for international applicants. Do not stop at the first GPA requirement.
     sections = re.findall(

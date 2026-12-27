@@ -103,10 +103,50 @@ def labelled_school(page: Page) -> dict:
                 eligibility=f"Open to: {values['Open to:']}. {audience[0]}", **costs)
 
 
+def _exclude_old_event_news(page: Page, soup: BeautifulSoup) -> Page:
+    """A neighbouring event's registration announcement is not the school's call."""
+    if not page.source.programme_key or page.stale_if_error or not re.search(r"news-?card", page.html, re.I):
+        return page
+    articles = soup.select("main article, main .article")
+    if len(articles) != 1 or articles[0].find_parent("aside"):
+        return page
+    article = articles[0]
+    heading = article.find(["h1", "h2"])
+    body = clean_space(article.get_text(" "))
+    if not heading or not re.search(r"\bschool\b", heading.get_text(" "), re.I) or body not in page.text:
+        return page
+    periods = _date_ranges(body)
+    deadlines = _all_deadlines(body)
+    if len(periods) != 1 or len(deadlines) != 1 or deadlines[0][0] > periods[0][0]:
+        return page
+
+    text = page.text
+    for card in article.parent.select(":scope > aside a.newsCard[href], :scope > aside a.news-card[href]"):
+        label = card.find(["h2", "h3", "h4", "h5", "h6"])
+        if not label or not re.search(r"\b(?:congress|conference|symposium)\b", label.get_text(" "), re.I):
+            continue
+        try:
+            target = safe_external_url(urljoin(page.url, card["href"]))
+        except ValueError:
+            continue
+        notice = clean_space(card.get_text(" "))
+        years = re.findall(r"\b20\d{2}\b", notice)
+        if (not target or target.partition("#")[0] == page.url.partition("#")[0]
+                or not years or int(max(years)) >= deadlines[0][0].year or text.count(notice) != 1
+                or not re.search(r"\bregistration for\b", notice, re.I)
+                or re.search(r"\b(?:school|training|course|tuition|fees?|funding|closed|cancelled|postponed)\b",
+                             notice, re.I)):
+            continue
+        text = clean_space(text.replace(notice, " "))
+        card.decompose()
+    return replace(page, html=str(soup), text=text) if text != page.text else page
+
+
 def course_body(page: Page) -> Page:
     if page.source.source_type != "research_training_provider" or not page.html:
         return page
     soup = BeautifulSoup(page.html, "html.parser")
+    page = _exclude_old_event_news(page, soup)
     menus = soup.select("header nav, header [role=navigation]")
     roots = soup.select("main, [role=main]")
     if not menus or len(roots) != 1 or len(roots[0].select("h1")) != 1:

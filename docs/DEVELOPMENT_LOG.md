@@ -1456,3 +1456,18 @@ dated application openings, including whitespace before a colon. One initial
 test caught an adjacent year being borrowed across conflicting editions. The
 parser now rejects that range. Added negative tests cover competing dates,
 unrelated addresses, stale pages, remote participation and ambiguous rooms.
+
+The first live validation exposed a later payment deadline on a Pisa course.
+The scanner had chosen July 9 instead of the July 2 application cutoff. We
+pushed the date fix during the run so the existing branch check discarded
+the outdated output. A synthetic July 3 replay now closes the application.
+Only one of eight cached pages mentioning limited grants gained a competitive
+label. A different school listing a past aid deadline stayed in the free
+registration tier. Of 410 registered provider pages replayed, only Vienna
+needed removal of an unrelated sidebar announcement about a past congress.
+
+The live discovery audit also caught a 500-character eligibility cutoff in
+a multi-page application. The FAQ answer now retains the subject requirement
+and the exception for graduates. The EERA example belongs to the initial
+reference sample, so report this as a known regression case and keep the
+untouched holdouts separate. No reference URL was added to the query plan.

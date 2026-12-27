@@ -94,6 +94,35 @@ STIPEND_HOUSING = re.compile(
 )
 
 
+_ATTENDANCE_GRANT = re.compile(
+    r"(?:^|(?<=[.!?] ))(?:Grants?: )?"
+    r"(A limited number of grants are available to support the attendance of selected participants"
+    r"(?:, with priority given to participants from developing countries)?\.)", re.I,
+)
+_GRANT_CONFLICT = re.compile(
+    r"\b(?:grants?|funds|funding|financial|assistance|visas?|scholarships?|bursaries|"
+    r"closed|expired|withdrawn|exhausted|unavailable|cancelled|canceled|"
+    r"not|never|cannot|no (?!registration fee\b)|without|suspended|discontinued|"
+    r"previous(?:ly)?|former(?:ly)?|past|archive[ds]?|last year|last edition|"
+    r"other applicants|self[- ]funded|"
+    r"(?:deadlines?|apply|applications?|requests?)\b[^.;]{0,80}\bsupport|"
+    r"support\b[^.;]{0,80}\b(?:deadlines?|by|before|due|until|requests?|applications?))\b", re.I,
+)
+
+
+def attendance_grant(text: str, edition_year: int) -> str:
+    """Bind one explicit attendance offer to one call, never to a separate aid window."""
+    match = _ATTENDANCE_GRANT.search(text)
+    if not match:
+        return ""
+    # The general deadline may be the only *parsed* date, even when an
+    # earlier cutoff for financial or visa support appears elsewhere.
+    rest = text[:match.start()] + text[match.end():]
+    if _GRANT_CONFLICT.search(rest) or any(int(year) != edition_year for year in re.findall(r"\b20\d\d\b", rest)):
+        return ""
+    return match[1]
+
+
 def benefit_facts(text: str) -> tuple[BenefitFact, ...]:
     facts = []
     # A capped meal card does not promise full board.

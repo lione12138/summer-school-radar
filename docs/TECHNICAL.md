@@ -1248,6 +1248,14 @@ menu, an applicant's housing allowance, or an organizer's address alone is
 insufficient. Explicit application dates and school periods are handled
 separately. Conflicting opening dates are held back.
 
+The text parser excludes payment milestones from application deadlines,
+including dates that omit the year. Limited attendance grants require an
+explicit offer to selected participants in a single open call. A separate
+financial support window prevents this inference from the general deadline.
+An admission FAQ with a separate application checklist can supply a complete
+literal answer. The model field for eligibility is capped at 1,100 characters.
+Longer values are discarded to avoid dropping conditions mid-sentence.
+
 A fresh source response or a revalidated 304 counts toward the 70% coverage
 gate. A source page or direct collector relying on `stale_if_error` can still
 supply cached content. It counts as a failed attempt, preserves `last_success`

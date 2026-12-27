@@ -427,13 +427,19 @@ def _normalize_parsed_field(key: str, parsed_value: Any, default_value: Any) -> 
 
 
 def _trim_extraction_text(extraction: dict[str, Any]) -> dict[str, Any]:
-    for value in extraction.values():
+    for key, value in extraction.items():
         if not isinstance(value, dict):
             continue
         value["evidence_ids"] = _coerce_evidence_ids(value.get("evidence_ids", []))
         value["resolved_evidence_texts"] = [str(item)[:500] for item in value.get("resolved_evidence_texts", []) if str(item).strip()]
         if isinstance(value.get("value"), str):
-            value["value"] = value["value"][:500]
+            # Do not truncate an exception or a restriction halfway through
+            # its sentence. Use the same bound as literal eligibility sections.
+            if key == "eligibility":
+                if len(value["value"]) > 1100:
+                    value.update(value="unknown", evidence_ids=[], resolved_evidence_texts=[])
+            else:
+                value["value"] = value["value"][:500]
     return extraction
 
 

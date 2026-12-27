@@ -19,7 +19,7 @@ from .date_extraction import (
     strip_edition_dates,
 )
 from .fee_extraction import _extract_fee, _fee_to_eur, required_participant_fee
-from .financial_evidence import FEE_INCLUSION, SELF_PAID_TRAVEL
+from .financial_evidence import FEE_INCLUSION, SELF_PAID_TRAVEL, attendance_grant
 from .location_extraction import HELD_IN, _extract_location, _html_label_value as _html_label_value
 from .models import Candidate, Page, Source
 from .eligibility import programme_audience
@@ -448,18 +448,6 @@ def extract_candidate(page: Page, profile: dict, *, as_of: date | None = None,
         if period := cohort_period(text):
             duration_days, duration_evidence = period
 
-    # Transparent confidence: the fraction of the four high-risk fields that were
-    # resolved. This is field completeness, not a calibrated probability that
-    # the values are correct or a measure of opportunity quality.
-    resolved = sum(
-        [
-            deadline is not None,
-            duration_days is not None,
-            funding_available is True or fee_eur is not None,
-            mode in {"in-person", "hybrid", "online"},
-        ]
-    )
-
     opening = overrides.get("application_opens")
     opening_evidence = str(overrides.get("opening_evidence", ""))
     status = overrides.get("deadline_status") or _deadline_status_from_text(text, deadline, as_of=as_of)
@@ -477,6 +465,28 @@ def extract_candidate(page: Page, profile: dict, *, as_of: date | None = None,
         status = "closed"
     elif opening and opening > (as_of or current_date(date.today)) and status != "closed":
         status = "not_open"
+    if (funding_available is None and not (funding_types or funding_evidence or funding_scope)
+            and "funding_available" not in overrides and status == "open"
+            and not (sessions or page.stale_if_error or overrides.get("source_conflicts"))
+            and start and end and deadline and deadline <= start <= end
+            and len(deadlines) == 1 and deadlines[0][0] == deadline
+            and len(ranges) == 1 and ranges[0][:2] == (start, end)
+            and (offer := attendance_grant(text, start.year))):
+        funding_available = True
+        funding_types = ["competitive grant"]
+        funding_scope = funding_evidence = offer
+
+    # Transparent confidence: the fraction of the four high-risk fields that were
+    # resolved. This is field completeness, not a calibrated probability that
+    # the values are correct or a measure of opportunity quality.
+    resolved = sum(
+        [
+            deadline is not None,
+            duration_days is not None,
+            funding_available is True or fee_eur is not None,
+            mode in {"in-person", "hybrid", "online"},
+        ]
+    )
     return Candidate(
         title=str(overrides.get("title") or title),
         application_opens=opening,

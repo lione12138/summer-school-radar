@@ -66,6 +66,11 @@ def _overview_summary(page: Page, fallback: str) -> str:
         if block.find(["div", "p", "a", "nav", "ul", "button"]):
             continue
         text = clean_space(block.get_text(" "))
+        # A quoted heading followed by a full explanatory sentence is a
+        # common consequence of flattening a heading and a line break.
+        lead = re.match(r'^(?:"[^"]{5,120}"|“[^”]{5,120}”) (?=The (?:central )?theme\b)', text)
+        if lead:
+            text = text[lead.end():]
         if (90 <= len(text) <= 650 and text in page.text and text.endswith(".")
                 and re.search(r"\b(?:research|participants|course|school|training)\b", text, re.I)):
             return text
