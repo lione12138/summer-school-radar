@@ -15,17 +15,33 @@ _BENEFITS = {
     'meals': r'\bmeals\b|\bfull board\b',
     'travel': r'\btravel\b|\bairfare\b|国内旅費',
 }
-_PAYER = r'\b(?:applicants?|participants?|students?|attendees?) '
+_PAYER = r'\b(?:applicants?|participants?|students?|attendees?|delegates?) '
 _SCHOOL_GROUP = r'for the (?:summer|winter|spring|autumn|fall|training|doctoral) school '
 # In "grants for participants cover travel" the grant is the payer.
 _PAYMENT = (
     rf'(?:{_PAYER}are asked to make their own travel arrangements and cover their |'
     rf'(?:(?:^|(?<=[.!?;:] ))(?:each |all |every |other )?{_PAYER}'
-    rf'|(?<!for ){_PAYER}(?:{_SCHOOL_GROUP})?(?:must|should|will|have to|need to|are required to|are expected to) )'
-    r'(?:cover|pay for|fund) (?:(?:all|their|the|own|any) ){0,3}(?:costs? of )?)'
+    rf'|(?<!for ){_PAYER}(?:{_SCHOOL_GROUP})?(?:must|should|will|(?:will )?have to|need to|are required to|are expected to) )'
+    r'(?:cover|pay for|fund) (?:(?:all|their|the|own|any) ){0,3}(?:costs? (?:of |for their ))?)'
 )
 _TRAVEL = r'(?:travel(?: costs?| expenses?)?|airfare|flights?)\b'
 SELF_PAID_TRAVEL = re.compile(_PAYMENT + _TRAVEL, re.I)
+FREE_PARTICIPATION = re.compile(
+    r"\bParticipation in the (?:(?:summer|winter|spring|autumn) school|school|conference|course) is free of charge\s*\.",
+    re.I,
+)
+# A restricted travel bursary does not change who normally pays the fare.
+# Keep its audience and optional sponsor available to both language views.
+_TRAVEL_BURSARY = re.compile(
+    r"(?!(?:NO|NOT|NEVER|IF|ONLY|FORMERLY|PREVIOUSLY)\b)(?:(?P<sponsor>[A-Z]{2,12}) )?"
+    r"[Tt]ravel bursaries are available to students from (?P<group>low-GDP|low-income) countries\."
+)
+MIXED_BOARD_OFFER = re.compile(
+    r"\bAccommodation and meals will be provided, but (?:delegates|participants|students) "
+    r"(?:will have to|must) cover (?:the cost for their|their own) travel"
+    r"(?: to [A-Z][\w’'-]*(?: [A-Z][\w’'-]*){0,3})?\. "
+    + _TRAVEL_BURSARY.pattern
+)
 FREE_WITH_OWN_COSTS = re.compile(
     r"\bThere is no participation fee for the [\w ]{2,14}school; "
     r"applicants cover their own accommodation and travel\b\.?", re.I,
@@ -163,6 +179,8 @@ def benefit_facts(text: str) -> tuple[BenefitFact, ...]:
                 status = 'unknown'
             elif _NEGATIVE.search(sentence) or (payment and re.search(pattern, payment['costs'], re.I)):
                 status = 'not_covered'
+            elif benefit == 'travel' and _TRAVEL_BURSARY.fullmatch(sentence.strip()):
+                status = 'conditional'
             elif promised or _POSITIVE.search(sentence) or re.search(
                     r"\bUniversity will pay for lodging, instruction, and course materials\.", sentence):
                 status = 'conditional' if _CONDITIONAL.search(sentence) or AWARD_RESTRICTION.search(sentence) else 'covered'

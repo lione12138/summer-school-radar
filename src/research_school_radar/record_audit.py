@@ -18,6 +18,7 @@ from .candidate_io import candidate_to_dict
 from .llm_client import BaseLLMClient, LLMConnectionInterrupted, LLMUnavailableError
 from .models import Candidate, Page
 from .financial_normalization import financial_terms
+from .localization import attendance_label
 from .discovery_input import verified_discovery_claims
 from .evidence import (
     APPLICATION_ACTION,
@@ -137,13 +138,17 @@ def record_context(candidate: Candidate) -> dict[str, Any]:
     return {
         **({"date_sources": linked} if linked else {}),
         **({"supplement_sources": supplements} if supplements else {}),
+        **{key: candidate.evidence_excerpts[key] for key in ("coordinator", "application_institution")
+           if key in candidate.evidence_excerpts},
+        **({"attendance_details": candidate.evidence_excerpts["mode"]}
+           if "application_institution" in candidate.evidence_excerpts and "mode" in candidate.evidence_excerpts else {}),
         **({"application_track": candidate.evidence_excerpts.get("track_heading", "")}
            if is_discovery_track(candidate) else {}),
         "audit_date": current_date(date.today).isoformat(),
         "title": candidate.title,
         "organizer": candidate.organizer,
         "location": candidate.location,
-        "mode": candidate.mode,
+        "mode": attendance_label(candidate)[0],
         "start_date": _iso(candidate.start_date),
         "end_date": _iso(candidate.end_date),
         "duration_days": candidate.duration_days,
@@ -338,6 +343,14 @@ def build_evidence_packet(
                 width = config.max_chars_per_snippet
                 offset = max(0, min(content.index(fact) - width // 4, len(content) - width))
                 windows = [content[offset:offset + width], *(w for w in windows if fact not in w)]
+            # A short call may be barely longer than the credit window. A
+            # shared quote does not make the title and application text redundant.
+            if (doc == document_key(candidate.source_url) and "organizer" in candidate.evidence_excerpts
+                    and candidate.title and candidate.title in content
+                    and not any(candidate.title in w for w in (*literals, *windows[:2]))):
+                start = content.index(candidate.title)
+                windows = [content[start:start + config.max_chars_per_snippet],
+                           *(w for w in windows if candidate.title not in w)]
         if discovery and not anchors and doc == document_key(candidate.source_url):
             windows = _project_windows(candidate, page.text, windows, config.max_chars_per_snippet)
             if doc == document_key(candidate.application_link):
@@ -887,6 +900,16 @@ def _audit_prompt(context: dict[str, Any], evidence: Sequence[dict[str, str]]) -
         "For application_link cite a literal official_page excerpt from the application URL itself.\n"
         if context.get("date_sources") or context.get("supplement_sources") else ""
     )
+    if context.get("application_institution"):
+        linked_rule += (
+            "Audit application_institution (where applications are handled) and any coordinator against both pages. "
+            "Report incorrect roles under organizer. Require explicit evidence of organizing responsibility before "
+            "assigning an organizer, including for proposed corrections. Registration, contact offices, teaching, "
+            "coordination and sponsorship alone do not establish this role. "
+            "Check mode together with the displayed attendance_details. Distinguish a streamed lecture from an "
+            "option to attend the course remotely. "
+            "For application_link quote the sentence explaining how to submit via the portal.\n"
+        )
     if context.get("application_track"):
         linked_rule += (
             "This record covers just one application track. Verify its name, required attendance and "

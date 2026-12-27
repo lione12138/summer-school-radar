@@ -19,6 +19,7 @@ from .date_extraction import (
     strip_edition_dates,
 )
 from .fee_extraction import _extract_fee, _fee_to_eur, required_participant_fee
+from .evidence import record_origin
 from .financial_evidence import FEE_INCLUSION, SELF_PAID_TRAVEL, attendance_grant
 from .location_extraction import HELD_IN, _extract_location, _html_label_value as _html_label_value
 from .models import Candidate, Page, Source
@@ -531,7 +532,7 @@ def extract_candidate(page: Page, profile: dict, *, as_of: date | None = None,
             mode in {"in-person", "hybrid", "online"},
         ]
     )
-    return Candidate(
+    candidate = Candidate(
         title=str(overrides.get("title") or title),
         application_opens=opening,
         opening_evidence=opening_evidence,
@@ -573,6 +574,11 @@ def extract_candidate(page: Page, profile: dict, *, as_of: date | None = None,
         extraction_confidence=round(resolved / 4, 2),
         fee_evidence=str(overrides.get("fee_evidence") or fee),
     )
+    if (page.source.layer == "discovery" and (credit := overrides.get("organizer_evidence"))
+            and credit == candidate.organizer and credit in page.text):
+        candidate.evidence_excerpts["organizer"] = credit
+        record_origin(candidate, "organizer", page.url)
+    return candidate
 
 
 def sample_candidate(profile: dict) -> Candidate:

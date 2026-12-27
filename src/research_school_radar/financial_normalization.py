@@ -10,7 +10,10 @@ import re
 from typing import TYPE_CHECKING
 
 from .fee_extraction import _fee_currency, _labelled_prices, _parse_amount
-from .financial_evidence import AWARD_RESTRICTION, FREE_WITH_OWN_COSTS, SELF_PAID_TRAVEL, benefit_facts, benefit_status
+from .financial_evidence import (
+    AWARD_RESTRICTION, FREE_PARTICIPATION, FREE_WITH_OWN_COSTS, MIXED_BOARD_OFFER, SELF_PAID_TRAVEL,
+    benefit_facts, benefit_status,
+)
 
 if TYPE_CHECKING:
     from .models import Candidate
@@ -230,6 +233,33 @@ def financial_terms(candidate: Candidate) -> FinancialTerms:
 def recommendation_funding(candidate: Candidate) -> bool:
     """Conditional awards alone do not qualify a course as funded."""
     return financial_terms(candidate).support_status == 'offered'
+
+
+def limited_fee_discounts(candidate: Candidate) -> bool:
+    """Separate a possible reduction from the ordinary registration price."""
+    return bool(
+        candidate.fee and candidate.fee_eur and candidate.fee_eur > 0 and not candidate.has_tiered_fee
+        and candidate.funding_available is True and candidate.funding_scope in {"", candidate.funding_evidence}
+        and re.fullmatch(r"(?:Financial support )?A (?:very )?limited number of scholarships, "
+                         r"in the form of fee discounts, are available\.", candidate.funding_evidence.strip(), re.I)
+        and financial_terms(candidate).support_status == "conditional"
+    )
+
+
+def board_and_travel_bursary(candidate: Candidate) -> tuple[str, str] | None:
+    """Return the travel award's audience and sponsor only for an explicit fee-free package."""
+    if (candidate.funding_available is not True or candidate.fee_eur != 0
+            or candidate.fee.casefold() != "free of charge"
+            or not FREE_PARTICIPATION.fullmatch(candidate.fee_evidence.strip())
+            or (candidate.funding_scope and candidate.funding_scope != candidate.funding_evidence)):
+        return None
+    offer = MIXED_BOARD_OFFER.fullmatch(candidate.funding_evidence.strip())
+    if not offer:
+        return None
+    terms = financial_terms(candidate)
+    if (terms.accommodation, terms.meals, terms.travel_support) != ("covered", "covered", "conditional"):
+        return None
+    return offer["group"], offer["sponsor"] or ""
 
 
 def stipend_and_travel_cap(candidate: Candidate) -> tuple[str, str]:

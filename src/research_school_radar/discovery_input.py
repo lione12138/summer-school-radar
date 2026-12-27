@@ -118,6 +118,25 @@ def verified_discovery_claims(payload, evidence, candidate):
     primary = document_key(candidate.source_url)
     if linked and "deadline" not in supplements and application != document_key(linked["deadline"]):
         return False
+    if not is_discovery_track(candidate):
+        excerpts = candidate.evidence_excerpts
+        if "organizer" in excerpts and (
+            excerpts["organizer"] != candidate.organizer
+            or document_key(candidate.evidence_sources.get("organizer", "")) != primary
+        ):
+            return False
+        if "application_institution" in excerpts or "coordinator" in excerpts:
+            institution = excerpts.get("application_institution")
+            if (not institution or institution not in excerpts.get("application_notice", "")
+                    or document_key(candidate.evidence_sources.get("application_institution", "")) != primary
+                    or document_key(candidate.evidence_sources.get("application_overview", "")) != application
+                    or excerpts.get("location") != candidate.location
+                    or document_key(candidate.evidence_sources.get("location", "")) != primary
+                    or "mode" in excerpts and excerpts["mode"] != candidate.mode_evidence):
+                return False
+            if ("coordinator" in excerpts
+                    and document_key(candidate.evidence_sources.get("coordinator", "")) != application):
+                return False
     # Legacy schedules may be on the overview, but unmarked charges, terms
     # and deadlines never belong to a separate FAQ, Funding or Dates page.
     for field in ("deadline", "fee", "funding", "eligibility"):

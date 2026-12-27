@@ -3,8 +3,8 @@ from __future__ import annotations
 from datetime import date
 from typing import Any
 
-from .evidence import evidence_url, is_discovery_track, supplement_sources
-from .localization import date_zh, financial_summary_zh, mode_zh, status_zh, topics_label_zh
+from .evidence import document_key, evidence_url, is_discovery_track, supplement_sources
+from .localization import attendance_label, date_zh, financial_summary_zh, mode_zh, status_zh, topics_label_zh
 from .models import Candidate
 from .detail_content import normalize_detail_sections
 from .publication import is_archive_candidate
@@ -41,8 +41,20 @@ def _official_evidence(candidate: Candidate) -> dict[str, dict[str, str]]:
         ("funding", "detail.funding.evidence", "Funding evidence", candidate.funding_evidence),
         # The eligibility summary may be editorial or translated, never quote it.
         ("eligibility", "detail.eligibility.evidence", "Eligibility evidence", ""),
+        ("organizer", "detail.organizer.evidence", "Organizing team", ""),
+        ("coordinator", "detail.coordinator.evidence", "Course coordinator", ""),
+        ("application_link", "detail.application.evidence", "How to apply", ""),
+        ("mode", "detail.attendance.evidence", "Attendance details", ""),
         ("application_instructions", "detail.track.application", "How to apply for this track", ""),
     ):
+        if key in {"organizer", "coordinator", "application_link", "mode"}:
+            expected = candidate.application_link if key in {"coordinator", "application_link"} else candidate.source_url
+            if (candidate.source_layer != "discovery" or not candidate.discovery_verified
+                    or not safe_external_url(expected) or is_discovery_track(candidate)
+                    or document_key(candidate.evidence_sources.get(key, "")) != document_key(expected)
+                    or key == "organizer" and candidate.evidence_excerpts.get(key) != candidate.organizer
+                    or key != "organizer" and "application_institution" not in candidate.evidence_excerpts):
+                continue
         if key == "application_instructions" and (
             not is_discovery_track(candidate) or not candidate.discovery_verified
             or candidate.evidence_sources.get(key) != candidate.application_link
@@ -86,8 +98,19 @@ def render_opportunity_detail(
     topics_cn = topics_label_zh(candidate.topic_keywords) or "科研训练"
     summary = candidate.summary.strip() or candidate.recommendation_reason.strip()
     if not summary:
-        summary = f"A {candidate.type or 'research training opportunity'} from {candidate.organizer}."
+        attribution = f" from {candidate.organizer}" if candidate.organizer else ""
+        summary = f"A {candidate.type or 'research training opportunity'}{attribution}."
     evidence = _official_evidence(candidate)
+    credit = candidate.organizer
+    credit_cn = candidate.organizer_zh or credit
+    if "organizer" in evidence and credit.startswith(("Local organisers: ", "Local organizers: ")):
+        credit_cn = "当地组织者：" + credit.split(": ", 1)[1]
+    if not credit and "application_link" in evidence:
+        institution = candidate.evidence_excerpts.get("application_institution")
+        if institution and institution in candidate.evidence_excerpts.get("application_notice", ""):
+            credit = f"Applications via {institution}"
+            credit_cn = f"由 {institution} 受理申请"
+    mode, mode_cn = attendance_label(candidate) if "mode" in evidence else (candidate.mode, mode_zh(candidate.mode))
     eligibility = candidate.eligibility.strip() or evidence.get("eligibility", {}).get("text", "")
     qualification = candidate.recommendation_reason.strip() or financial_summary_short(candidate)
     canonical = SITE_URL + candidate_detail_href(candidate)
@@ -125,12 +148,12 @@ def render_opportunity_detail(
         status=bilingual(status_label, status_zh(status_label)),
         bilingual_title=bilingual(candidate.title, candidate.title_zh),
         organization=bilingual(
-            f"{candidate.organizer} · {location}",
-            f"{candidate.organizer_zh or candidate.organizer} · {location_cn}",
+            " · ".join(filter(None, (credit, location))),
+            " · ".join(filter(None, (credit_cn, location_cn))),
         ),
         duration=bilingual(duration, duration_cn),
         deadline=bilingual(deadline, deadline_cn),
-        mode=bilingual(candidate.mode or "Mode uncertain", mode_zh(candidate.mode)),
+        mode=bilingual(mode or "Mode uncertain", mode_cn),
         summary=bilingual(summary, candidate.summary_zh),
         eligibility=bilingual(
             eligibility or "No specific eligibility criteria were confirmed in the available evidence.",

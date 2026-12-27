@@ -32,6 +32,7 @@ from .linked_heading import heading_targets, supplement_heading
 from .linked_tracks import split_tracks, track_target
 from .models import Candidate, Page, Source
 from .run_date import current_date
+from .university_call import confirm_university_call, university_referral
 from .utils import clean_space
 
 
@@ -378,10 +379,26 @@ def _named_routes(docs: _Documents, profile: dict) -> None:
 def _application_routes(docs: _Documents) -> None:
     """Only spend the remaining common budget. Never treat a form as a new lead."""
     result = docs.result
+    catalogues = set()
     for index, row in enumerate(result.candidates):
         if not _eligible(row) or row.source_url in result.scoped_urls:
             continue
         parent = docs.available.get(row.source_url.rstrip("/"))
+        if parent and (referral := university_referral(parent, row)):
+            result.candidates[index] = _conflict(row, parent, "Unverified university application route")
+            if not referral.url:
+                continue
+            course, trace = docs.obtain(row.source_url, referral.url, "application_route")
+            if course and (updated := confirm_university_call(row, parent, referral, course)):
+                result.candidates[index] = updated
+                result.evidence.append(course)
+                result.scoped_urls.add(course.url)
+                catalogues.add(course.url.rstrip("/"))
+                fields = ["location", "application_institution", "application_overview", "application_link"]
+                if "coordinator" in updated.evidence_excerpts:
+                    fields.append("coordinator")
+                trace.update(outcome="completed", fields=fields)
+            continue
         if parent and (portal := portal_notice(parent, row)):
             url, notice = portal
             result.candidates[index] = _conflict(row, parent, "Unverified application website")
@@ -417,6 +434,13 @@ def _application_routes(docs: _Documents) -> None:
         else:
             trace.update(outcome="completed", fields=["application_link"])
             result.scoped_urls.add(child.url)
+    # A catalogue page can also arrive independently in organic results.
+    # Only consume the unstructured duplicate after a successful pairing.
+    if catalogues:
+        result.candidates = [
+            row for row in result.candidates
+            if row.source_layer != "discovery" or row.identity_key or row.source_url.rstrip("/") not in catalogues
+        ]
 
 
 def complete_editions(pages: list[Page], candidates: list[Candidate], profile: dict, *, limit: int = 4,

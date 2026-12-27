@@ -231,6 +231,18 @@ def topic_zh(topic: str) -> str:
     return TOPIC_ZH.get(topic, topic)
 
 
+def attendance_label(candidate: Candidate) -> tuple[str, str]:
+    """The audit and the detail header must describe the same attendance options."""
+    text = candidate.evidence_excerpts.get("mode", "")
+    if (candidate.mode == "in-person" and candidate.source_layer == "discovery"
+            and candidate.evidence_sources.get("mode") == candidate.source_url
+            and candidate.evidence_excerpts.get("application_institution") and text == candidate.mode_evidence
+            and re.fullmatch(r"The (?:summer|winter|spring|autumn) school will open [^.]{1,60}with a keynote lecture "
+                             r"\(also streamed online\)\. From [^.]{1,60}all classes will take place in person\.", text, re.I)):
+        return "In person · Opening keynote also streamed online", "线下授课 · 开幕主旨讲座同步直播"
+    return candidate.mode, mode_zh(candidate.mode)
+
+
 def mode_zh(mode: str) -> str:
     return MODE_ZH.get(mode, mode or "形式待确认")
 
@@ -269,9 +281,16 @@ def financial_summary_zh(candidate: Candidate) -> str:
     if candidate.financial_note_zh:
         return candidate.financial_note_zh
     from .financial_normalization import (
-        includes_lunch_and_excursions, paid_room_and_board, participant_travel_costs, registration_only_free,
-        stipend_and_travel_cap,
+        board_and_travel_bursary, includes_lunch_and_excursions, limited_fee_discounts, paid_room_and_board,
+        participant_travel_costs, registration_only_free, stipend_and_travel_cap,
     )
+    if limited_fee_discounts(candidate):
+        return f"费用 {candidate.fee} · 少数参加者可获费用减免"
+    if bursary := board_and_travel_bursary(candidate):
+        group, sponsor = bursary
+        countries = "低 GDP 国家" if group == "low-GDP" else "低收入国家"
+        award = f" {sponsor} " if sponsor else ""
+        return f"免参加费 · 提供食宿 · 差旅自理 · 来自{countries}的学生有机会获得{award}差旅补助"
     if participant_travel_costs(candidate):
         included = " · 含午餐和参访" if includes_lunch_and_excursions(candidate) else ""
         return f"免参加费{included} · 差旅及住宿自理"

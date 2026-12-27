@@ -13,6 +13,7 @@ from .field_schedule import field_component
 from .models import Page
 from .programme_scope import PROGRAMME_RE, lab_attendance
 from .registration_tickets import discovery_tickets
+from .school_roles import doctoral_school_details
 from .utils import clean_space
 
 
@@ -201,7 +202,7 @@ def _call_title(heading: str, document_title: str, text: str) -> str:
     return heading
 
 
-def _dated_announcement(page: Page) -> dict:
+def _dated_announcement(page: Page, audience: str, organizer: str) -> dict:
     """Keep a single schedule, its location and its own application instructions together."""
     from .date_extraction import _all_deadlines, _date_ranges, _jsonld_events, _safe_parse_date
     from .fee_extraction import membership_fee, registration_tier_fee
@@ -254,6 +255,8 @@ def _dated_announcement(page: Page) -> dict:
     if "location" not in result and not re.search(r"\b(?:venue|location)\b", text, re.I):
         result.update(lab_attendance(page.title, text))
     result.update(registration_tier_fee(text, start))
+    if audience and not (result.get("source_conflicts") or "fee" in result or "funding_evidence" in result):
+        result.update(doctoral_school_details(page, audience, organizer))
     return result
 
 
@@ -372,7 +375,8 @@ def discovery_overrides(page: Page) -> dict[str, object]:
     if page.source.layer != "discovery":
         return {}
     from .fee_extraction import country_tier_fee
-    result: dict[str, object] = {"organizer": _organizer(page.text, page.title), "topic_text": page.text}
+    organizer = _organizer(page.text, page.title)
+    result: dict[str, object] = {"organizer": organizer, "topic_text": page.text}
     result.update(country_tier_fee(page.text))
     venue = _VENUE_BEFORE_LINK.search(page.text)
     if venue:
@@ -380,7 +384,7 @@ def discovery_overrides(page: Page) -> dict[str, object]:
     audience = programme_audience(page.text)
     if audience:
         result["eligibility"] = _extended_audience(page.text, audience)
-    result.update(_dated_announcement(page))
+    result.update(_dated_announcement(page, audience, organizer))
     if "funding_evidence" not in result and (
             result.get("mode") == "in-person" or re.search(r"\bdoctoral summer school\b", page.title, re.I)):
         result.update(_call_benefits(page.text))

@@ -125,6 +125,10 @@ def required_page_quotes(candidate: Candidate) -> list[tuple[str, str]]:
     if "application_overview" in candidate.evidence_excerpts:
         quotes.append((candidate.evidence_sources.get("application_overview", ""),
                        candidate.evidence_excerpts["application_overview"]))
+    if candidate.source_layer == "discovery" and not is_discovery_track(candidate):
+        for field in ("organizer", "application_institution", "coordinator"):
+            if field in candidate.evidence_excerpts:
+                quotes.append((candidate.evidence_sources.get(field, ""), candidate.evidence_excerpts[field]))
     if is_discovery_track(candidate):
         quotes.append((candidate.source_url, candidate.summary))
         for field, text in candidate.evidence_excerpts.items():

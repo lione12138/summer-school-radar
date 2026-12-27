@@ -1812,3 +1812,20 @@ precedence over an identically named report. These comparisons affect
 fetch order only. A streamed opening talk does not establish remote class
 attendance. Require an explicit in-person teaching statement and no competing
 remote option. Keep a complete registration quote apart from academic credits.
+
+A dated school subsite can refer applicants to a university catalogue entry.
+`university_call` uses the shared link budget and checks the university host,
+visible application links, a reciprocal edition link, course heading, city,
+teaching period, cutoff, tuition and submission instructions. Only an
+explicit cancellation window may be excluded from teaching dates. A failed
+referral blocks the candidate. Keep the stable instructions URL and never
+visit or store the student portal session link. Record the receiving
+institution and a corroborated coordinator separately from the organizer.
+
+For a doctoral school, a named local team retains its exact role. A sponsor,
+tutor or campus alone establishes no organizing responsibility. The audit
+and detail page share the attendance label. Role credits must survive the
+bounded official evidence packet with their original URLs. A guaranteed
+room and meals can coexist with self-paid travel and a restricted travel
+bursary. A limited fee discount keeps the regular price and remains
+competitive. Neither case changes the discovery approval requirements.

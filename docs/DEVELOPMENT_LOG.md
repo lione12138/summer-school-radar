@@ -1659,3 +1659,24 @@ unsuccessful slots changed in the latest queue. Replacements need fresh
 evidence and audit. In the Pisa replay, the updated learning objective,
 audience, on-site classes and registration charge were supported, but
 organizer and location remained unresolved in the record audit.
+
+### 2026-12-28 · Keep application, teaching and funding roles distinct
+
+The Pisa announcement linked to one university entry twice. The entry
+included a cancellation period, a coordinator and a session-specific portal.
+Validate the reciprocal course references and the regular price, preserve
+the campus city and identify the application institution without guessing
+the organizer. A first audit still queried the streamed opening lecture.
+Sharing the full displayed attendance label with the audit preserved the
+in-person filter and the qualification about streaming.
+
+The EERA call described a school as a conference in the invitation. Its
+teaching and doctoral feedback paragraph, local team and travel restrictions
+are now cited separately. A narrowly clipped credit could displace the
+school heading, so test this case with a short synthetic call.
+
+Isolated replays on the two fetched examples passed record audit and the
+ordinary publication checks. Pisa qualified for competitive support, EERA
+for provided accommodation and meals. These targeted checks do not measure
+organic search recall. Give the earlier closing call first place among
+temporary rechecks, keeping the same page limit and full scan requirements.

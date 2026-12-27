@@ -5,6 +5,11 @@ regional_families: [east_asia, south_asia_pacific, europe, americas, africa_midd
 # Temporary links from the Dec 26 paired audit. These are retrieval dates,
 # never application deadlines. All facts must be collected again.
 recheck_windows:
+  # The doctoral school closes first. Keep its check inside the shared budget.
+  - start: "2026-12-26"
+    end: "2026-12-31"
+    urls:
+      - https://eera-ecer.de/seasonschools/2027-histories-of-education-doctoral-summer-school
   # Temporary follow-up on the two evidence fixes. Re-fetch the announcements
   # from scratch and keep these out of organic search counts.
   - start: "2026-12-28"
@@ -15,9 +20,7 @@ recheck_windows:
   - start: "2026-12-26"
     end: "2026-12-30"
     urls:
-      - https://eera-ecer.de/seasonschools/2027-histories-of-education-doctoral-summer-school
       - https://springai.ktiml.mff.cuni.cz/
-      - https://ecologicaleconomicstuscany.ec.unipi.it/summer-schools/summer-school-2027-ecological-economics/
       - https://somgrad.pitt.edu/prospective-students/summer-undergraduate-research-program-surp
       - https://mcdmsummerschool.agh.edu.pl/
   # A society announcement with a separate university application page.

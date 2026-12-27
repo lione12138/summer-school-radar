@@ -192,9 +192,18 @@ class Candidate:
     @property
     def financial_summary(self) -> str:
         from .financial_normalization import (
-            includes_lunch_and_excursions, paid_room_and_board, participant_travel_costs, registration_only_free,
-            stipend_and_travel_cap,
+            board_and_travel_bursary, includes_lunch_and_excursions, limited_fee_discounts, paid_room_and_board,
+            participant_travel_costs, registration_only_free, stipend_and_travel_cap,
         )
+        if limited_fee_discounts(self):
+            return f"{self.fee} · A limited number of participants may receive a fee discount"
+        if bursary := board_and_travel_bursary(self):
+            group, sponsor = bursary
+            award = f"{sponsor} travel bursaries".strip()
+            return (
+                "No participation fee · Accommodation and meals provided · Participants pay for travel · "
+                f"Students from {group} countries may qualify for {award}"
+            )
         if participant_travel_costs(self):
             included = " · Lunch and excursions included" if includes_lunch_and_excursions(self) else ""
             return f"No participation fee{included} · Travel and accommodation at your expense"
