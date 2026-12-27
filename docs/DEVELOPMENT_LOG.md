@@ -1548,3 +1548,10 @@ evidence only. Validate normalized costs after advisory merging and after
 the deterministic audit, including the weekend exclusion in paid field
 sessions. Restrict teaching topics to the course overview so navigation
 and the sponsoring department do not create extra subjects.
+
+A subsequent full run passed all 190 record audits but stopped on malformed
+extraction JSON for one social sciences school. The same snippets parsed on
+isolated replay. No invalid response was retained, so the exact syntax error
+is unknown. Request a compact object on a formatting retry and count a
+transport interruption against the same two attempts. Empty responses now
+follow the invalid JSON path and cannot silently survive the gate.

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import re
+import time
 from collections import defaultdict
 from datetime import date
 from pathlib import Path
@@ -10,7 +11,7 @@ from typing import Any, Sequence
 from .run_date import current_date
 from .ai_cache import AICache, llm_cache_key
 from .evidence_snippets import build_evidence_snippets
-from .llm_client import BaseLLMClient, LLMClientConfig
+from .llm_client import BaseLLMClient, LLMClientConfig, LLMConnectionInterrupted
 from .llm_validate import reconcile_temporal_status, validate_llm_extraction
 from .models import Candidate
 from .semantic import SemanticChunk, semantic_page_matches_candidate
@@ -61,6 +62,33 @@ def parse_llm_json(response: str) -> dict[str, Any] | None:
         except json.JSONDecodeError:
             continue
         return parsed if isinstance(parsed, dict) else None
+    return None
+
+
+def _request_extraction(client: BaseLLMClient, prompt: str, warnings: list[str]) -> dict[str, Any] | None:
+    """Share one retry between transient interruptions and malformed completions."""
+    for attempt in range(2):
+        try:
+            raw = client.complete(prompt)
+        except Exception as exc:  # noqa: BLE001 - advisory extraction must not abort scan.
+            if not attempt and isinstance(exc, LLMConnectionInterrupted):
+                time.sleep(2)
+                continue
+            warnings.append(f"llm_unavailable:{exc}")
+            return None
+        if (parsed := parse_llm_json(raw or "")) is not None:
+            return parsed
+        # Re-extract from the same evidence. Never guess missing JSON members.
+        prompt += (
+            '\nThe previous response was invalid JSON and was discarded. '
+            'Return a single compact JSON object without markdown or indentation. '
+            'Quote every key and evidence ID: "evidence_ids":["E1","E2"], never [E1,E2]. '
+            'Escape quotes inside string values. Cite IDs instead of repeating evidence. '
+            'Keep all price tiers, eligibility restrictions and funding conditions. '
+            'Use brief phrases and at most one sentence for chinese_summary. '
+            'Close every array and object. Do not include extra fields.'
+        )
+    warnings.append("llm_json_parse_failed")
     return None
 
 
@@ -145,31 +173,9 @@ def run_llm_extraction(
 
         prompt = build_llm_prompt(page_chunks, existing, evidence_snippets=evidence_snippets)
         warnings: list[str] = [*limit_warnings]
-        extraction: dict[str, Any] = {}
-        try:
-            raw_response = client.complete(prompt)
-        except Exception as exc:  # noqa: BLE001 - advisory extraction must not abort scan.
-            warnings.append(f"llm_unavailable:{exc}")
-            raw_response = ""
+        parsed = _request_extraction(client, prompt, warnings)
+        extraction = _with_schema_defaults(parsed) if parsed is not None else {}
         warnings.extend(str(warning) for warning in getattr(client, "warnings", []))
-        if raw_response:
-            parsed = parse_llm_json(raw_response)
-            if parsed is None:
-                # One bounded retry, retaining the evidence and strict parser.
-                # Do not "repair" unquoted IDs or guess missing JSON members.
-                try:
-                    parsed = parse_llm_json(client.complete(prompt + (
-                        '\nThe previous response was invalid JSON and was discarded. '
-                        'Repeat extraction as valid JSON. Quote every object key and every evidence ID: '
-                        '"evidence_ids":["E1","E2"], never [E1,E2]. '
-                        'Return the complete object without markdown.'
-                    )))
-                except Exception as exc:  # noqa: BLE001 - keep production failure visible.
-                    warnings.append(f"llm_unavailable:{exc}")
-            if parsed is None:
-                warnings.append("llm_json_parse_failed")
-            else:
-                extraction = _with_schema_defaults(parsed)
         extraction = reconcile_temporal_status(extraction)
         extraction = resolve_evidence_texts(extraction, evidence_snippets)
         validation_warnings, confidence = validate_llm_extraction(

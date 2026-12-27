@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from research_school_radar.ai_pipeline import _load_llm_config, _load_semantic_config
+from research_school_radar.llm_client import LLMConnectionInterrupted
 from research_school_radar.llm_extract import run_llm_extraction
 from research_school_radar.semantic import SemanticChunk
 
@@ -65,6 +66,8 @@ def test_malformed_evidence_ids_retry_without_repairing_model_facts():
             if len(self.prompts) == 1:
                 return '{"fee":{"value":"EUR 300","evidence_ids":[E1]}}'
             assert 'previous response was invalid JSON' in prompt
+            assert prompt.startswith(self.prompts[0]) and "compact JSON object" in prompt
+            assert "all price tiers" in prompt
             return '{"fee":{"value":"EUR 300","evidence_ids":["E1"]}}'
 
     client = RetryClient()
@@ -73,6 +76,23 @@ def test_malformed_evidence_ids_retry_without_repairing_model_facts():
     assert len(client.prompts) == 2
     assert "llm_json_parse_failed" not in item["validation_warnings"]
     assert item["llm_extraction"]["fee"]["value"] == "EUR 300"
+
+
+def test_extraction_disconnect_and_empty_response_share_one_retry(monkeypatch):
+    calls, delays = [], []
+
+    class Interrupted:
+        def complete(self, prompt):
+            calls.append(prompt)
+            if len(calls) == 1:
+                raise LLMConnectionInterrupted("TLS EOF")
+            return ""
+
+    monkeypatch.setattr("research_school_radar.llm_extract.time.sleep", delays.append)
+    item = run_llm_extraction([_chunk()], candidates=[], client=Interrupted(),
+                              max_pages_for_llm=1, max_chunks_per_page=1)[0]
+    assert len(calls) == 2 and calls[0] == calls[1] and delays == [2]
+    assert "llm_json_parse_failed" in item["validation_warnings"]
 
 
 def test_llm_timeout_is_recorded_as_warning() -> None:

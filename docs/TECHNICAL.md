@@ -1190,6 +1190,10 @@ An interrupted DeepSeek connection, including an unexpected TLS EOF, can use
 the remaining `record_audit.max_attempts` with the unchanged prompt after a
 short delay. HTTP errors, certificate failures and read timeouts do not trigger
 this retry. An incomplete audit still blocks snapshot replacement.
+Field extraction shares a single retry between an interrupted connection
+and an empty or malformed response. For a formatting failure it requests
+compact JSON from the same snippets, preserving price tiers and restrictions.
+The parser and evidence checks are unchanged.
 
 ## Seasonal research cohorts and announced calls (23 November 2026)
 
