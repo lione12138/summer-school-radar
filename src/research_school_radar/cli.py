@@ -60,7 +60,7 @@ from .scan_health import (
     write_scan_manifest,
 )
 from .semantic import unique_pages
-from .scan_quality import build_scan_quality, persistent_source_failures, attach_extraction_health, explain_coverage
+from .scan_quality import _failure_stage, build_scan_quality, persistent_source_failures, attach_extraction_health, explain_coverage
 from .site import write_site
 from .site_withdrawal import reconcile_withdrawals
 from .site_freshness import latest_full_scan
@@ -159,6 +159,7 @@ def run_scan(
     site_config = _load_optional_yaml(config_dir / "site.yaml")
     curated = _refresh_curated_deadline_statuses(_load_curated_opportunities(data_dir / "opportunities.yml"))
     overrides = load_overrides(data_dir / "overrides.yml")
+    discovery_failures: dict[str, str] = {}
     errors: list[str] = []
     semantic_pages: list[Page] = []
     unavailable: set[str] = set()
@@ -372,7 +373,9 @@ def run_scan(
                 for result in [*search_results, *rechecks]
                 if result.url
             ]
-            discovery_pages, discovery_errors = _collect_discovery_sources(discovery_sources, max_workers=max_workers)
+            discovery_pages, discovery_errors = _collect_discovery_sources(
+                discovery_sources, max_workers=max_workers, failure_reasons=discovery_failures,
+            )
             recheck_urls = {hit.url for hit in rechecks}
             search_pages = [p for p in discovery_pages if p.source.url not in recheck_urls]
             discovery_stats["pages_fetched"] = len(search_pages)
@@ -520,7 +523,7 @@ def run_scan(
             discovery_report["outcomes"] = discovery_outcomes(
                 discovery_report["accepted_urls"], known_urls, search_results, search_pages,
                 [*discovery_candidates, *recovered_candidates], discovery_ranked, record_audit_items, approved_display,
-                recovered=recovered_pages, enriched=enriched, unavailable=unavailable,
+                recovered=recovered_pages, enriched=enriched, unavailable=unavailable, failure_reasons=discovery_failures,
             )
             discovery_stats.update(search_metrics(discovery_report["outcomes"]))
             discovery_report["family_metrics"] = query_metrics(discovery_report, query_families)
@@ -529,6 +532,7 @@ def run_scan(
                 sorted(recheck_urls), known_urls, rechecks,
                 [p for p in discovery_pages if p.source.url in recheck_urls],
                 discovery_candidates, discovery_ranked, record_audit_items, approved_display, enriched=enriched,
+                failure_reasons=discovery_failures,
             )
             discovery_stats["rechecks_published"] = search_metrics(discovery_report["rechecks"])["search_published"]
             discovery_report["provider_contribution"] = provider_contribution(
@@ -877,7 +881,7 @@ def _disabled_translation_config(path: Path, *, data_dir: Path) -> TranslationCo
     return config
 
 
-def _collect_discovery_sources(sources: list[Source], *, max_workers: int):
+def _collect_discovery_sources(sources: list[Source], *, max_workers: int, failure_reasons=None):
     """Overlap independent hosts without changing search order, retries or URL checks."""
     groups = {}
     for index, source in enumerate(sources):
@@ -890,7 +894,7 @@ def _collect_discovery_sources(sources: list[Source], *, max_workers: int):
             try:
                 results[index] = (fetch_discovery_page(source), None)
             except Exception as exc:  # noqa: BLE001 - isolate errors from arbitrary result pages.
-                results[index] = (None, f"{source.name}: {exc}")
+                results[index] = (None, str(exc))
 
     results = [None] * len(sources)
     workers = min(max_workers, 3, len(groups))
@@ -901,7 +905,13 @@ def _collect_discovery_sources(sources: list[Source], *, max_workers: int):
             jobs = [executor.submit(copy_context().run, collect, indices) for indices in groups.values()]
             for job in jobs:
                 job.result()
-    return [page for page, _ in results if page is not None], [err for _, err in results if err]
+    errors = []
+    for source, (_, error) in zip(sources, results):
+        if error is not None:
+            errors.append(f"{source.name}: {error}")
+            if failure_reasons is not None:
+                failure_reasons[source.url] = _failure_stage(error)
+    return [page for page, _ in results if page is not None], errors
 
 
 def collect_linked_opportunity_pages(

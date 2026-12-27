@@ -8,7 +8,7 @@ import json
 from pathlib import Path
 from time import sleep
 
-from .discovery_benchmark import REFERENCE_SETS, _document, _index, _measure
+from .discovery_benchmark import REFERENCE_SETS, _document, _measure, active_references
 from .discovery_filter import discovery_url_key, filter_discovery_results
 from .empty_source_recovery import DISCOVERY_BUDGET, RECOVERY_BUDGET, discovery_round, grouped_query_plan
 from .search import BRAVE_REQUEST_INTERVAL_SECONDS, SearchResult, _api_key, run_discovery_queries, run_refinement_queries
@@ -39,24 +39,6 @@ def _queries(rows: list, provider: str) -> dict[str, list[SearchResult] | None]:
             hits.append(SearchResult(item["title"], item["url"], item["snippet"], query, provider, position))
         queries[query] = None if failed else hits
     return queries
-
-
-def _references(references: dict, day: date) -> tuple[dict, dict, dict]:
-    """Keep all aliases for lookup, including expired anchors on shared pages."""
-    samples, active, aliases, seen = {}, {}, {}, set()
-    for name, (_, path) in references.items():
-        gold = json.loads(path.read_text(encoding="utf-8"))
-        editions, addresses = _index(gold)
-        if seen.intersection(editions) or aliases.keys() & addresses.keys():
-            raise ValueError("Overlapping reference samples")
-        seen.update(editions)
-        aliases.update(addresses)
-        started = date.fromisoformat(gold["as_of"]) <= day
-        keys = {key for key, row in editions.items() if started and day <= date.fromisoformat(row["deadline"])}
-        active.update((key, editions[key]) for key in keys)
-        status = "ok" if keys else ("expired" if started else "not_yet_valid")
-        samples[name] = (keys, status)
-    return samples, active, aliases
 
 
 def _overlap(a: set, b: set) -> dict[str, int]:
@@ -94,7 +76,7 @@ def compare_wordings(pairs: list, *, day: date, depth: int, references=REFERENCE
     """Compare two phrasings per slot on one engine. Never combine unrelated scan rounds."""
     if type(depth) is not int or depth < 1 or not isinstance(pairs, list) or not pairs:
         raise ValueError("Expected paired captures and a positive depth")
-    _, active, aliases = _references(references, day)
+    _, active, aliases = active_references(references, day)
     seen = set()
     usable = []
     for pair in pairs:
@@ -139,7 +121,7 @@ def compare(serper: list, brave: list, *, day: date, depth: int, references=REFE
     sources = {"serper": _queries(serper, "serper"), "brave": _queries(brave, "brave")}
     queries = sources["serper"].keys() | sources["brave"].keys()
     paired = sorted(q for q in queries if all(rows.get(q) is not None for rows in sources.values()))
-    samples, active, aliases = _references(references, day)
+    samples, active, aliases = active_references(references, day)
     result_counts, hits, urls = {}, {}, {}
     if paired:
         for provider, rows in sources.items():

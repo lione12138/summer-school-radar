@@ -1555,3 +1555,14 @@ isolated replay. No invalid response was retained, so the exact syntax error
 is unknown. Request a compact object on a formatting retry and count a
 transport interruption against the same two attempts. Empty responses now
 follow the invalid JSON path and cannot silently survive the gate.
+
+## 2026-12-28 · Search hits already in the directory
+
+Four of round 12's five matching reference calls were already open. The
+Vienna application page missed the queue but its July track was present
+via the programme page. The June track shared the page and deadline.
+Compare dates and official aliases before interpreting lost budget as
+missing coverage. Treat changed edition IDs and ambiguous matches separately.
+Concordia was the single missing call among these five hits. A later
+isolated check timed out. The original capture recorded only fetch failure,
+so retain a bounded reason code for future runs without adding retries.

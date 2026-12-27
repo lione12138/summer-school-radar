@@ -72,6 +72,24 @@ def _index(gold: dict) -> tuple[dict, dict]:
     return programmes, aliases
 
 
+def active_references(references: dict, day: date) -> tuple[dict, dict, dict]:
+    """Keep all aliases for lookup, including expired anchors on shared pages."""
+    samples, active, aliases, seen = {}, {}, {}, set()
+    for name, (_, path) in references.items():
+        gold = json.loads(path.read_text(encoding="utf-8"))
+        editions, addresses = _index(gold)
+        if seen.intersection(editions) or aliases.keys() & addresses.keys():
+            raise ValueError("Overlapping reference samples")
+        seen.update(editions)
+        aliases.update(addresses)
+        started = date.fromisoformat(gold["as_of"]) <= day
+        keys = {key for key, row in editions.items() if started and day <= date.fromisoformat(row["deadline"])}
+        active.update((key, editions[key]) for key in keys)
+        status = "ok" if keys else ("expired" if started else "not_yet_valid")
+        samples[name] = (keys, status)
+    return samples, active, aliases
+
+
 def evaluate(gold: dict, capture: dict) -> dict:
     """Replay a historical capture using the complete sample on its reference date.
 

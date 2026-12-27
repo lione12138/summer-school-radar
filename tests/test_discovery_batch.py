@@ -3,12 +3,32 @@ from datetime import date
 from threading import Event, Lock
 
 from research_school_radar import cli
+from research_school_radar.discovery_outcomes import discovery_outcomes
 from research_school_radar.models import Source
 from research_school_radar.run_date import current_date, evaluation_date
 
 
 def source(name):
     return Source(name, "https://" + name, "discovery", "global", "search_result")
+
+
+def test_private_fetch_reasons_distinguish_host_failures_without_logging_exception_text(monkeypatch):
+    items = [source("a.edu/course"), source("b.edu/apply"), source("c.edu/over-budget")]
+    items[0].name = items[1].name = "Discovery: SSL Summer School"
+
+    def fetch(src):
+        if src is items[0]:
+            raise ValueError("403 Client Error: https://a.edu/timeout?private=123")
+        raise TimeoutError("read timed out")
+
+    monkeypatch.setattr(cli, "fetch_discovery_page", fetch)
+    reasons = {}
+    pages, _ = cli._collect_discovery_sources(items[:2], max_workers=3, failure_reasons=reasons)
+    rows = discovery_outcomes([s.url for s in items], set(), items[:2], pages, [], [], [], [],
+                              failure_reasons=reasons)
+    assert [row.get("failure_reason") for row in rows] == ["http_403", "timeout", None]
+    assert rows[2]["outcome"] == "page_budget"
+    assert "private" not in str(rows) and "timed out" not in str(rows)
 
 
 def test_distinct_hosts_overlap_but_siblings_do_not_and_scan_date_is_preserved(monkeypatch):

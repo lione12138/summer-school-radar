@@ -1693,3 +1693,21 @@ topics from the teaching overview or programme description.
 Source health retains `linked_failure_reasons` when a listing loses any
 linked requests, even if other editions were extracted. Only counts by
 reason are stored. A clean scan clears the previous counts.
+
+### Comparing search hits and inventory
+
+Use `python -m research_school_radar.discovery_coverage` offline. Supply
+`--capture` with the private discovery report, `--manifest` with its full
+scan manifest and `--directory` with the same run's public
+`api/opportunities.json`. An optional `--previous` takes an earlier copy of
+that public API. Preserve the files together, especially on days with
+multiple runs. The command checks dates, query round and result count.
+It cannot distinguish two same-day API exports from the date alone.
+
+Active reference editions must match a listed official document or alias,
+both programme dates and the application deadline. Only open records count.
+Multiple matching edition IDs are ambiguous. A search can miss the fetch
+queue even when the programme is already public via another route.
+The comparison measures inventory changes, without attributing them to
+search. The private discovery report records a bounded failure category
+for unsuccessful requests when available. No additional fetches are made.
