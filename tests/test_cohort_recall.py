@@ -6,6 +6,7 @@ import pytest
 
 from research_school_radar.extract import extract_candidate
 from research_school_radar.filter import apply_hard_filters
+from research_school_radar.localization import financial_summary_zh
 from research_school_radar.models import Page, Source
 from research_school_radar.publication import public_tier
 from research_school_radar.run_date import evaluation_date
@@ -72,6 +73,11 @@ def test_yearless_close_is_paired_with_dated_review_and_not_acceptance():
     assert row.application_link == PORTAL and row.location == "Lake City, OR"
     assert "Personal Health Insurance" in row.eligibility
     assert "$7,000" in row.funding_evidence and "may not qualify" in row.funding_scope
+    local = replace(row, funding_scope="The program covers the cost of the housing; however, participants "
+                    "whose home permanent address is within a 30-mile radius of the Lake campus "
+                    "may not qualify for on-campus housing.")
+    assert "$7,000" in local.financial_summary and "may not qualify" in local.financial_summary
+    assert "津贴 $7,000" in financial_summary_zh(local) and "30 英里" in financial_summary_zh(local)
     assert read(page(PROJECT), date(2027, 2, 11)).deadline_status == "closed"
 
 
@@ -82,6 +88,10 @@ def test_reference_date_does_not_extend_student_call():
     assert row.location == "Lake City" and "must arrive" in row.mode_evidence
     assert "one exception" in row.eligibility and "fall 2027" in row.eligibility
     assert "up to $1000" in row.funding_evidence
+    assert "$6000 stipend" in row.financial_summary and "up to $1000" in row.financial_summary
+    assert "津贴 $6000 · 差旅报销上限 $1000" in financial_summary_zh(row)
+    partial = replace(row, funding_evidence="Travel to/from Lake City is covered up to $1000.")
+    assert "津贴 $1000" not in financial_summary_zh(partial)
     assert read(page(STAY), date(2027, 2, 14)).deadline_status == "closed"
     assert public_tier(row) == "funded"
 

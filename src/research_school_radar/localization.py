@@ -158,6 +158,7 @@ FUNDING_TYPE_ZH = {
     "travel support": "差旅资助",
     "registration fee waiver": "注册费减免",
     "meals": "餐食支持",
+    "meal support": "餐食支持",
     "access fund": "可及性基金",
     "accommodation": "住宿支持",
     "bursary": "助学金",
@@ -269,6 +270,7 @@ def financial_summary_zh(candidate: Candidate) -> str:
         return candidate.financial_note_zh
     from .financial_normalization import (
         includes_lunch_and_excursions, paid_room_and_board, participant_travel_costs, registration_only_free,
+        stipend_and_travel_cap,
     )
     if participant_travel_costs(candidate):
         included = " · 含午餐和参访" if includes_lunch_and_excursions(candidate) else ""
@@ -280,6 +282,13 @@ def financial_summary_zh(candidate: Candidate) -> str:
         return f"{_tiered_fee_zh(candidate.fee)} · 含食宿，周末除外"
     if package == "included":
         return f"{_tiered_fee_zh(candidate.fee)} · 含食宿，往返差旅自理"
+    stipend, travel_cap = stipend_and_travel_cap(candidate)
+    if travel_cap:
+        return f"津贴 {stipend} · 差旅报销上限 {travel_cap} · 提供校内住宿"
+    if stipend:
+        radius = re.search(r"within a (\d+)-mile radius", candidate.funding_scope, re.I)
+        limits = f"住址在校区 {radius[1]} 英里内者可能不符合校内住宿条件" if radius else "校内住宿有资格限制"
+        return f"津贴 {stipend}，另有差旅及食宿补助 · {limits}"
     if (candidate.fee and candidate.funding_available is True and candidate.fee_eur != 0
             and candidate.funding_scope != "registration fee covered"
             and not candidate.funding_scope.startswith("Fee GBP 0 for STFC")):

@@ -58,6 +58,10 @@ _SUPPORT_REFERRAL = re.compile(
 )
 
 _CURRENCY = r'EUR|USD|GBP|CHF|CNY|RMB|JPY|INR|KRW|SGD|AUD|CAD'
+_SUMMER_STIPEND = re.compile(
+    r"All participants will receive a (\$[1-9][\d,]*) stipend for the summer, plus a "
+    r"stipend for travel, housing, and food allowance\."
+)
 _PACKAGE_LIMIT = re.compile(
     r"\b(?:not|except|excluding|excluded|optional|extra|additional|only|without|unavailable|limited)\b", re.I,
 )
@@ -169,9 +173,7 @@ def financial_terms(candidate: Candidate) -> FinancialTerms:
     meals = benefit_status(facts, 'meals')
     travel = benefit_status(facts, 'travel')
     # Scope can restrict one benefit without making every award competitive.
-    if (status == "conditional" and re.fullmatch(
-            r"All participants will receive a \$[1-9][\d,]* stipend for the summer, plus a "
-            r"stipend for travel, housing, and food allowance\.", candidate.funding_evidence)
+    if (status == "conditional" and _SUMMER_STIPEND.fullmatch(candidate.funding_evidence)
             and re.fullmatch(r"The program covers the cost of the housing; however, participants whose "
                              r"home permanent address (?:is|are) within a \d+-mile radius of the "
                              r"[\w -]+ campus may not qualify for on-campus housing\.", candidate.funding_scope)):
@@ -228,6 +230,22 @@ def financial_terms(candidate: Candidate) -> FinancialTerms:
 def recommendation_funding(candidate: Candidate) -> bool:
     """Conditional awards alone do not qualify a course as funded."""
     return financial_terms(candidate).support_status == 'offered'
+
+
+def stipend_and_travel_cap(candidate: Candidate) -> tuple[str, str]:
+    """Keep a fixed stipend separate from travel reimbursement and fee amounts."""
+    if (candidate.funding_available is not True or "stipend" not in candidate.funding_type
+            or candidate.fee or candidate.fee_eur is not None or not recommendation_funding(candidate)):
+        return "", ""
+    evidence = candidate.funding_evidence
+    amount = r"(\$[1-9]\d*(?:,\d{3})*)"
+    award = _SUMMER_STIPEND.fullmatch(evidence)
+    if award and "may not qualify for on-campus housing" in candidate.funding_scope:
+        return award[1], ""
+    offer = re.fullmatch(r"You receive a stipend of " + amount + r" \(distributed in \d+ payments\)\. "
+                         r"These funds [^.]{1,180}\. Travel to/from [\w -]+ is covered up to " + amount
+                         + r"\. We provide housing: [^.]{1,100} campus apartments\.", evidence, re.I)
+    return (offer[1], offer[2]) if offer and not candidate.funding_scope else ("", "")
 
 
 def participant_travel_costs(candidate: Candidate) -> bool:

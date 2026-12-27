@@ -193,6 +193,7 @@ class Candidate:
     def financial_summary(self) -> str:
         from .financial_normalization import (
             includes_lunch_and_excursions, paid_room_and_board, participant_travel_costs, registration_only_free,
+            stipend_and_travel_cap,
         )
         if participant_travel_costs(self):
             included = " · Lunch and excursions included" if includes_lunch_and_excursions(self) else ""
@@ -221,6 +222,11 @@ class Candidate:
         if self.funding_available is not True and self.fee and any(word in self.fee.lower() for word in ('confirmed', 'includes', 'included', 'no additional')):
             return f"{self.fee} · Apply on official page"
         if self.funding_available is True:
+            stipend, travel_cap = stipend_and_travel_cap(self)
+            if travel_cap:
+                return f"{stipend} stipend · Travel up to {travel_cap} · Campus housing provided"
+            if stipend:
+                return f"{stipend} stipend plus travel, housing and meal allowances · {self.funding_scope}"
             if self.funding_scope == "registration fee covered":
                 if self.fee:
                     return (
