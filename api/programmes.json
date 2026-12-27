@@ -99,13 +99,6 @@
         "anthropology",
         "history"
       ],
-      "primary_topics": [
-        "geography",
-        "food science",
-        "political science",
-        "anthropology",
-        "history"
-      ],
       "editions": [
         {
           "id": "tours-iehca-food-studies:2027",
@@ -186,7 +179,14 @@
         "summary": "True to its tradition, this 22nd edition will take a deliberately broad view of Food & Drink Studies from a multidisciplinary perspective. New themes are emerging and renewing Food Studies. How do they connect across the humanities and social sciences, from anthropology and history to geography and literary studies? How can early-career researchers find their place in a field with such wide-ranging possibilities? Leading specialists from various disciplines will address these questions in light of their own work.",
         "summary_zh": "秉承传统，本届（第22届）暑期学校将从多学科视角对饮食研究采取刻意宽泛的视野。新主题不断涌现，推动饮食研究更新。这些主题如何在人文与社会科学之间相互关联，从人类学、历史学到地理学和文学研究？早期职业研究者如何在这样一个可能性广泛的领域中找到自己的位置？来自不同学科的顶尖专家将结合自身工作探讨这些问题。",
         "sessions": []
-      }
+      },
+      "primary_topics": [
+        "geography",
+        "food science",
+        "political science",
+        "anthropology",
+        "history"
+      ]
     },
     {
       "id": "eneoli-lexical-innovation",
@@ -7330,18 +7330,6 @@
         "design",
         "psychology"
       ],
-      "primary_topics": [
-        "artificial intelligence",
-        "machine learning",
-        "linguistics",
-        "language technology",
-        "data analysis",
-        "human-computer interaction",
-        "computer graphics",
-        "robotics",
-        "design",
-        "psychology"
-      ],
       "editions": [
         {
           "id": "usc-ict-reu:2027",
@@ -7442,7 +7430,19 @@
         "summary": "The Institute for Creative Technologies (ICT) offers a 10-week summer research program for undergraduates in intelligent interactive experiences. A multidisciplinary research institute affiliated with the University of Southern California, the ICT was established in 1999 to combine leading academic researchers in computing with the creative talents of Hollywood and the video game industry. Having grown to encompass over 130 faculty, staff, and students in a diverse array of fields, the ICT represents a unique interdisciplinary community brought together with a core unifying mission: advancing the state-of-the-art for creating virtual…",
         "summary_zh": "Institute for Creative Technologies（ICT）为本科生提供为期10周的暑期研究项目，聚焦智能交互体验。ICT是隶属于University of Southern California的多学科研究机构，成立于1999年，旨在将计算领域的顶尖学术研究人员与好莱坞及电子游戏行业的创意人才相结合。如今，ICT已发展为由130多名教师、员工和学生组成的多元化跨学科群体，其核心使命是推动虚拟……创建技术的前沿发展。",
         "sessions": []
-      }
+      },
+      "primary_topics": [
+        "artificial intelligence",
+        "machine learning",
+        "linguistics",
+        "language technology",
+        "data analysis",
+        "human-computer interaction",
+        "computer graphics",
+        "robotics",
+        "design",
+        "psychology"
+      ]
     },
     {
       "id": "washu-physics-reu",
