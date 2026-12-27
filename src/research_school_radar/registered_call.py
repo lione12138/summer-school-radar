@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import re
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 
 from bs4 import BeautifulSoup
 
@@ -11,7 +11,7 @@ from .edition_links import visible_programme_html
 from .financial_evidence import CAMPUS_AWARD
 from .localized_school import localized_school
 from .models import Page
-from .programme_scope import ACADEMIC_HOST_RE, is_summer_research, research_cohort_evidence
+from .programme_scope import ACADEMIC_HOST_RE, is_summer_research, research_cohort_evidence, supervised_placement
 from .urls import safe_external_url
 from .utils import clean_space
 
@@ -89,6 +89,8 @@ def _attendance(body: str, soup: BeautifulSoup, when: str) -> dict:
     if re.search(r"\b(?:online.only|fully online|hybrid|remote option|virtual attendance)\b", body, re.I):
         return {}
     patterns = (
+        r"\bThe (?:research )?experience will be held in person at (?:the )?"
+        r"(?P<venue>[A-Z][\w -]{5,85} Campus): \d{2,6} [A-Z][\w -]{3,45}",
         r"\b(?:[Ss]chool|[Cc]ourse) (?:will be held|will take place) at (?:the )?"
         r"(?P<venue>[A-ZÀ-ÖØ-Þ][^.;]{6,115}?)(?= from \w+ \d| \([a-z]+\)\.)",
         r"\bParticipants will receive (?:[^.]{1,120} and )?(?:apartment-style )?housing on the "
@@ -213,6 +215,91 @@ def _portal(page: Page, soup: BeautifulSoup, text: str, year: int) -> str:
     return next(iter(links)) if len(links) == 1 else ""
 
 
+def _institute_project(page: Page, soup: BeautifulSoup, text: str, title: str) -> dict:
+    """Bind an acronym-only call to its named research host and mentored project."""
+    institute = re.fullmatch(re.escape(title) + r", ([A-Z][\w'’ -]{2,70} Research Institute)", page.title)
+    if not institute:
+        return {}
+    acronym = title.split()[0]
+    host = institute[1].replace("’", "'")
+    intro = re.search(
+        rf"\b{re.escape(acronym)} provides undergraduate students with a (?:paid )?summer research opportunity "
+        r"[^.;]{5,170}\bunder the mentorship of [^.;]{5,180}\.", text,
+    )
+    if (not intro or intro[0] not in page.text
+            or f"{acronym} is sponsored by {host}" not in text.replace("’", "'")
+            or host not in intro[0].replace("’", "'")):
+        return {}
+    terms = dict(eligibility=intro[0], summary=intro[0], organizer=host)
+    # Keep the official instructions as a link. No unseen eligibility
+    # requirements or form URLs are derived from its label.
+    anchors = [a for a in soup.select("p a[href]") if _text(a).lower().startswith("application guidelines")]
+    try:
+        urls = {safe_external_url(urljoin(page.url, a["href"])) for a in anchors if _text(a.parent) in page.text}
+    except ValueError:
+        return terms
+    if urls == {page.url.rstrip("/") + "/application-guidelines/"}:
+        terms["application_link"] = urls.pop()
+    return terms
+
+
+def _summer_placement(page: Page, soup: BeautifulSoup, text: str, period: tuple) -> dict:
+    """Confirm a single registered intake before using non-standard cohort names."""
+    from .cohort_terms import placement_terms
+
+    if page.url != page.source.url:
+        return {}
+    headings = soup.select("h1")
+    title = _text(headings[0]) if len(headings) == 1 else ""
+    if not title or not supervised_placement(title, text):
+        return {}
+    institute = {}
+    if re.fullmatch(r"[A-Z]{3,12} Program(?:me)?", title):
+        institute = _institute_project(page, soup, text, title)
+        if not institute:
+            return {}
+    elif (title != re.split(r" [|-] ", page.title)[0]
+          or not ACADEMIC_HOST_RE.search(urlsplit(page.url).hostname or "")
+          or not re.search(r"\bapplication deadline\b", text, re.I)):
+        return {}
+    start, end, span = period
+    deadlines = _all_deadlines(text, start)
+    if (title not in page.text
+            or not re.search(r"\bundergraduate\b", text, re.I)
+            or len(deadlines) != 1 or deadlines[0][0] > start or _jsonld_events(page.html)
+            or start.year != end.year or not 5 <= start.month <= end.month <= 9
+            or not 7 <= (end - start).days + 1 <= 112
+            or _date_ranges(page.text) != [period] or _all_deadlines(page.text, start) != deadlines
+            or not re.search(r"\bprogram(?:me)? (?:dates:?|runs from|will run from) " + re.escape(span), text, re.I)):
+        return {}
+    return dict(programme_confirmed=True, registered_cohort=True, title=title,
+                **(institute or placement_terms(soup, text)))
+
+
+def _fellowship_faq(page: Page, soup: BeautifulSoup, text: str, year: int) -> dict:
+    """A research fellowship can publish dates and requirements in its student FAQ."""
+    name = page.title.partition(" | ")[0]
+    heads = soup.select("h1")
+    if (page.url != page.source.url or len(heads) != 1 or _text(heads[0]) != name
+            or not re.fullmatch(r"[\w -]{3,60} Student Summer Fellowship Program(?:me)? FAQs", name)
+            or not research_cohort_evidence(page.text)
+            or len(_all_deadlines(text)) != 1 or re.search(r"\b(?:virtual|remote|hybrid|online only)\b", text, re.I)):
+        return {}
+    field = name.partition(" Summer Fellowship")[0]
+    titles = set(re.findall(rf"\b(?:[A-Z]{{2,10}} ){year} {re.escape(field)} Summer Research Fellowship\b", page.text))
+    attendance = re.search(
+        r"\bThe summer program(?:me)? includes mandatory [^.;]{2,100} at our main campus in "
+        r"[^.;]{2,45} \(\d+ [\w -]{2,65}, ([\w' -]{2,45}, [A-Z]{2}) \d{5}\)\.", text,
+    )
+    if len(titles) != 1 or not attendance:
+        return {}
+    result = dict(title=titles.pop(), location=attendance[1], mode_evidence=attendance[0])
+    paragraphs = [_text(p) for p in soup.select("p") if _text(p).startswith(attendance[0])]
+    if len(paragraphs) == 1 and paragraphs[0] in text and len(paragraphs[0]) <= 650:
+        result["summary"] = paragraphs[0]
+    return result
+
+
 def labelled_call(page: Page) -> dict:
     """Read only literal, visible claims. Never derive a year or location from a registry label."""
     if not page.html or page.stale_if_error or not page.source.programme_key or page.source.layer not in {"1", "1.5"}:
@@ -237,6 +324,10 @@ def labelled_call(page: Page) -> dict:
     if len(periods) > 1:
         return {}
     result = _attendance(text, soup, periods[0][2]) if periods else {}
+    if periods and not is_summer_research(page.title):
+        result.update(_summer_placement(page, soup, text, periods[0]))
+    if periods and "FAQs" in page.title:
+        result.update(_fellowship_faq(page, soup, text, periods[0][0].year))
     # A faculty may brand a supervised research cohort as a Scholars
     # Program. Require its own title, application and single teaching period.
     if (periods and page.url == page.source.url and not is_summer_research(page.title)

@@ -57,6 +57,18 @@ def record_signal(rows: list[Candidate]) -> str:
     return "deadline_unconfirmed" if rows else "not_retained"
 
 
+def explain_empty_sources(health: list[dict], skips: dict[str, list[str]]) -> dict[str, int]:
+    """Count each observed gate once per empty source, even for repeated child pages."""
+    counts = Counter()
+    for row in health:
+        if row.get("coverage_stage") != "no_extraction" or row.get("status") != "healthy":
+            continue
+        reasons = sorted(set(skips.get(row["name"], []))) or ["unattributed"]
+        row["extraction_blockers"] = reasons
+        counts.update(reasons)
+    return dict(sorted(counts.items()))
+
+
 def summarize_yield(health: list[dict], pages: list[Page], records: dict[str, str]) -> dict[str, int]:
     """Assign one outcome per attempted source. Skip deferred rows and untrusted stale pages."""
     grouped = defaultdict(list)

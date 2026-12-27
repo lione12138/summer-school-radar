@@ -18,7 +18,8 @@ from .utils import clean_space
 
 _NON_CALL = re.compile(
     r"\b(?:election of officers|submit (?:a |your )?(?:training |short )?course|"
-    r"seed funding call|project funding|membership application|call for (?:topics|instructors))\b", re.I,
+    r"seed funding call|project funding|membership application|call for (?:topics|instructors)|"
+    r"visa application cent(?:re|er)s?|my (?:funding|event) applications|fund your network|funding database)\b", re.I,
 )
 _CLOSED = re.compile(r"\b(?:cancelled|canceled|closed|postponed|virtual|online.only|call for topics)\b", re.I)
 
@@ -106,13 +107,42 @@ def _visible_link(anchor: Tag) -> bool:
                 and trigger.get("aria-controls") == hidden["id"] and trigger.get("aria-expanded") == "false")
 
 
+_REGISTRATION = {"register", "fees and registration", "registration and fees", "view registration options"}
+
+
+def _annual_school_link(page: Page, label: str, href: str) -> bool:
+    """A school homepage can link to the cohort by acronym and year alone."""
+    home, target = urlsplit(page.url), urlsplit(href)
+    if (page.source.source_type != "summer_school" or home.netloc != target.netloc
+            or home.path.rstrip("/") or not re.search(r"\bschool\b", page.title, re.I)):
+        return False
+    annual = re.fullmatch(r"/(20\d{2})(/register|/registration)?/?", target.path)
+    if not annual:
+        return False
+    year = annual[1]
+    if annual[2]:
+        if label not in _REGISTRATION or year not in page.text:
+            return False
+    else:
+        name = label.removeprefix("explore ").removesuffix(" " + year)
+        if (not label.endswith(" " + year) or not re.fullmatch(r"[a-z]{3,12}", name)
+                or not _words(page.title).startswith(name + " ")):
+            return False
+    today = current_date(page.fetched_at)
+    return any(s > today and str(s.year) == year for s, _, _ in _date_ranges(page.text))
+
+
 def contextual_link(page: Page, anchor: Tag, label: str, href: str) -> bool:
     """Resolve otherwise unranked references only inside the original link budget."""
     label = label.casefold()
-    if not (label in {"website", "official website", "fellowships"} or label.endswith((" academy", " school"))):
+    annual = label in _REGISTRATION or bool(re.search(r" 20\d{2}$", label))
+    if not (annual or label in {"website", "official website", "fellowships"}
+            or label.endswith((" academy", " school"))):
         return False
     if page.stale_if_error or not _usable(href) or not _visible_link(anchor):
         return False
+    if annual:
+        return _annual_school_link(page, label, href)
     target, home = urlsplit(href), urlsplit(page.url)
     if label in {"website", "official website"}:
         return (page.source.source_type == "community_index" and "." in target.hostname

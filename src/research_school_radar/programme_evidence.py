@@ -10,13 +10,15 @@ from copy import deepcopy
 from dataclasses import replace
 import re
 
-from .date_extraction import _safe_parse_date
+from .date_extraction import _all_deadlines, _date_ranges, _safe_parse_date
+from .edition_links import _links, _usable, visible_programme_html
 from .extract import _deadline_status_from_text, extract_candidate
 from .models import Candidate, Page
 from .partner_award import partner_award
 from .run_date import current_date
 from .seasonal_adapters import seasonal_body
 from .topic_taxonomy import classify_topics
+from .utils import clean_space
 
 
 ROLE_FIELDS = {
@@ -30,22 +32,26 @@ ROLE_FIELDS = {
 }
 
 
-def extract_with_programme_evidence(pages: list[Page], profile: dict) -> list[Candidate]:
+def extract_with_programme_evidence(pages: list[Page], profile: dict,
+                                    skips: dict[str, list[str]] | None = None) -> list[Candidate]:
     output = []
     grouped = defaultdict(list)
     for page in pages:
         if page.source.programme_key:
             grouped[page.source.programme_key].append(page)
-        elif candidate := extract_candidate(page, profile):
+        elif candidate := extract_candidate(page, profile, skips=skips):
             output.append(candidate)
     for key, group in grouped.items():
         # Non-registered linked pages are not evidence for this programme.
         roots = [p for p in group if p.url not in p.source.evidence_urls.values()
                  and not p.source.notes.startswith("Linked from ")]
         if len(roots) != 1:
+            if skips is not None:
+                for name in {p.source.name for p in group}:
+                    skips.setdefault(name, []).append("ambiguous_programme_root")
             continue
         root = roots[0]
-        primary = extract_candidate(root, profile)
+        primary = extract_candidate(root, profile, skips=skips)
         if primary is None:
             continue
         if primary.start_date is not None:
@@ -56,6 +62,8 @@ def extract_with_programme_evidence(pages: list[Page], profile: dict) -> list[Ca
             # without fabricating dates or joining ambiguous/undated records.
             years = set(re.findall(r"\b20\d{2}\b", primary.title))
             if primary.type != "summer_research_programme" or len(years) != 1 or not primary.duration_days:
+                if skips is not None:
+                    skips.setdefault(root.source.name, []).append("edition_unconfirmed")
                 continue
             edition = int(next(iter(years)))
         primary.programme_key = key
@@ -64,6 +72,20 @@ def extract_with_programme_evidence(pages: list[Page], profile: dict) -> list[Ca
                                     if getattr(primary, field) not in (None, "", "uncertain", [])}
         by_url = {p.url: p for p in group}
         application = by_url.get(root.source.evidence_urls.get("application"))
+        if (primary.type == "summer_research_programme" and not primary.flexible_research_dates
+                and not primary.deadline and set(root.source.evidence_urls) == {"application", "programme"}):
+            details = by_url.get(root.source.evidence_urls["programme"])
+            if application and details and (terms := _paired_call(primary, root, application, details)):
+                cutoff, quote, audience = terms
+                _copy_role(primary, "application", application.url, {
+                    "deadline": cutoff, "deadline_evidence": quote, "deadline_status": "open",
+                    "application_link": application.url,
+                })
+                _copy_role(primary, "application", details.url, {"eligibility": audience})
+            else:
+                primary.source_conflicts.append("Unconfirmed programme and application instructions.")
+            output.append(primary)
+            continue
         if award := partner_award(primary, root, application, profile):
             output.append(award)
             continue
@@ -119,6 +141,61 @@ def extract_with_programme_evidence(pages: list[Page], profile: dict) -> list[Ca
                 primary.topic_keywords = classification.primary + classification.secondary
         output.append(primary)
     return output
+
+
+def _paired_call(primary: Candidate, root: Page, application: Page, details: Page):
+    """A sparse application and a separate eligibility page need the same dated call."""
+    if (not primary.start_date or not primary.end_date or primary.sessions or primary.source_conflicts
+            or primary.deadline_status in {"closed", "not_open"} or primary.eligibility
+            or len({root.url, application.url, details.url}) != 3):
+        return None
+    year = primary.start_date.year
+    bodies = []
+    for page in (root, application, details):
+        if (page.stale_if_error or not _usable(page.url)
+                or page.source.programme_key != root.source.programme_key):
+            return None
+        soup = visible_programme_html(page, keep_navigation=True)
+        targets = {url for url, _ in _links(page, soup=soup)}
+        # Reciprocal navigation ties both registered documents to this edition.
+        if not ({root.url, application.url, details.url} - {page.url}).issubset(targets):
+            return None
+        articles = soup.select("main")
+        if len(articles) != 1:
+            return None
+        text = clean_space(articles[0].get_text(" "))
+        if (text not in page.text or set(re.findall(r"\b20\d{2}\b", text)) != {str(year)}
+                or not _same_edition(replace(page, text=text), year)
+                or re.search(r"\b(?:cancelled|canceled|closed|postponed|withdrawn|sold out)\b", text, re.I)):
+            return None
+        bodies.append(text)
+    home, call, programme = bodies
+    periods = _date_ranges(home)
+    opens = re.compile(rf"\bapplications are (?:now )?open for summer {year}\b", re.I)
+    if (len(periods) != 1 or periods[0][:2] != (primary.start_date, primary.end_date)
+            or not opens.search(home) or not opens.search(call)
+            or _date_ranges(call) or _date_ranges(programme)):
+        return None
+    cutoffs = _all_deadlines(call, primary.start_date)
+    if len(cutoffs) != 1:
+        return None
+    cutoff, quote = cutoffs[0]
+    if (not re.match(r"^application deadline\b", quote, re.I) or str(year) not in quote
+            or cutoff > primary.start_date
+            or any(_deadline_status_from_text(t, cutoff) != "open" for t in bodies)):
+        return None
+    # A lengthy enrolment label can fall outside the short date-parser window.
+    corroboration = re.findall(
+        rf"\bapplication deadline for enroll?ment in the Summer {year} [\w -]{{2,45}} is "
+        rf"([A-Za-z]+ \d{{1,2}}, {year})\b", programme, re.I,
+    )
+    audience = re.findall(r"\bEligibility (All student participants in [^?]{25,690}?) Application Materials\b",
+                          programme, re.I)
+    if (len(corroboration) != 1 or _safe_parse_date(corroboration[0]) != cutoff
+            or any(d != cutoff for d, _ in _all_deadlines(programme, primary.start_date))
+            or len(audience) != 1 or " must:" not in audience[0]):
+        return None
+    return cutoff, quote, audience[0]
 
 
 def _copy_role(primary: Candidate, role: str, url: str, values: dict) -> None:

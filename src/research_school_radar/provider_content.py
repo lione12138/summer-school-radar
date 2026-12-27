@@ -142,11 +142,42 @@ def _exclude_old_event_news(page: Page, soup: BeautifulSoup) -> Page:
     return replace(page, html=str(soup), text=text) if text != page.text else page
 
 
+_UNRELATED_MENU_LABEL = re.compile(
+    r"(?:(?:dual[- ]|double |undergraduate |graduate )?degree program(?:me)?s?|"
+    r"doctoral program(?:me)?s?|language courses?)", re.I,
+)
+
+
+def _remove_menu_labels(page: Page, soup: BeautifulSoup) -> Page:
+    """Remove standalone navigation labels without losing any adjacent notices."""
+    if (not page.source.programme_key or page.stale_if_error
+            or not _UNRELATED_MENU_LABEL.search(page.text)
+            or not re.search(r"\b(?:application|registration|apply)\b", page.text, re.I)):
+        return page
+    if clean_space(soup.get_text(" ")) != page.text:
+        return page
+    # Preserve everything else, including visible warnings, sidebars and
+    # any occurrences of the same label in recruitment text in the article.
+    for node in soup.select('nav li, header li, [role="navigation"] li'):
+        if not node.parent or node.find_parent("article"):
+            continue
+        for label in node.select(":scope > a, :scope > button, :scope > span, :scope > .link-wrapper > span"):
+            phrase = clean_space(label.get_text(" "))
+            if not _UNRELATED_MENU_LABEL.fullmatch(phrase):
+                continue
+            label.decompose()
+    visible = clean_space(soup.get_text(" "))
+    if visible == page.text:
+        return page
+    return replace(page, html=str(soup), text=visible)
+
+
 def course_body(page: Page) -> Page:
     if page.source.source_type != "research_training_provider" or not page.html:
         return page
     soup = BeautifulSoup(page.html, "html.parser")
     page = _exclude_old_event_news(page, soup)
+    page = _remove_menu_labels(page, soup)
     menus = soup.select("header nav, header [role=navigation]")
     roots = soup.select("main, [role=main]")
     if not menus or len(roots) != 1 or len(roots[0].select("h1")) != 1:

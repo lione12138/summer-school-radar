@@ -64,6 +64,33 @@ def _membership_quota(text: str) -> str:
     return ""
 
 
+_ADMISSION_BLOCKS = (
+    r"\bImportant Notice: (A high proficiency in English is required to attend this course\. "
+    r".{10,340}?you are required to use a Google Gmail account\.) (?=Application deadline)",
+    r"\b(The summer university is aimed at doctoral students [^.]{10,95}\. Second-year Master's students "
+    r"may also apply if [^.]{5,95}\. All discussions are held in [^.]+\.)",
+    r"\bWho can apply\? (The [\w-]+ program(?:me)? is open to undergraduate students who: "
+    r".{50,700}? International students: .{30,340}?\.) (?=Key Dates\b)",
+    r"\bCriteria for Admission (The [^.!?]{2,110} application is open to U\.S\. citizens and permanent "
+    r"residents\. We welcome applications [^.!?]{10,220}\. To qualify, [^.!?]{10,180}\.)",
+    r"\bWhat are the eligibility criteria for [^?]{1,95}\? (We are only considering applicants who "
+    r".{10,360}?\.) (?=Beyond these eligibility criteria\b)",
+    r"\bEligibility Criteria (Rising [^.]{15,230} are encouraged to apply\. U\.S\. citizenship or "
+    r"permanent resident status Application Requirements A [^.]{1,35}\d\.\d and above\.)",
+    r"\bRequirements (Current student in good academic standing [^.]{10,320} "
+    r"Own transportation and housing arrangements\.)",
+    r"\bApplications & Fees (Applications are invited from [^.]{20,280}\.) (?=If you are unsure of your eligibility)",
+)
+
+
+def admission_section(text: str) -> str:
+    """A complete labelled answer outranks a partial match to its opening sentence."""
+    answers = [m[1] for pattern in _ADMISSION_BLOCKS for m in re.finditer(pattern, text, re.I)]
+    if len(answers) == 1 and not _UNRELATED.search(answers[0]):
+        return answers[0]
+    return ""
+
+
 def programme_audience(text: str) -> str:
     """Keep attached restrictions, including semicolon lists. Never clip at a word budget."""
     if not _LEVEL.search(text):

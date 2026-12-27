@@ -107,6 +107,11 @@ def is_excluded_programme(text: str) -> bool:
     if re.search(r"\bdoctoral (?:summer|winter|spring|autumn) school\b", lowered):
         lowered = re.sub(r"\b(?:completed|finished) (?:at least )?(?:one|two|three|[123]) years? "
                          r"of (?:their|your) doctoral program(?:me)?\b", "", lowered)
+    if re.search(r"\bphd summer school\b", lowered):
+        # An applicant's home department may be a possible external payer.
+        # This does not offer admission to that department or guarantee a grant.
+        lowered = re.sub(r"\b(?:departments?, )?doctoral program(?:me)?s, etc\. may provide "
+                         r"(?:small-scale )?grants for attending training\.", "", lowered)
     # A navigation link to "Postdoctoral Programs" is not doctoral recruitment.
     if any(re.search(r"\b" + re.escape(term), lowered) for term in DEGREE_RECRUITMENT_TERMS):
         return True
@@ -114,6 +119,7 @@ def is_excluded_programme(text: str) -> bool:
         # An REU can require ongoing enrolment. Keep rejecting a separate
         # offer of degree admission on the same page.
         lowered = re.sub(r"\benrolled (?:in|within) an undergraduate degree program(?:me)?\b", "", lowered)
+        lowered = re.sub(r"\bwhat does it mean to be enrolled in a degree program(?:me)?\?", "", lowered)
         lowered = re.sub(
             r"\benrolled (?:as an undergraduate )?in a degree program(?:me)? "
             r"(?:\(part-time or full-time\) )?leading to a (?:baccalaureate|bachelor|associate)\b", "", lowered,

@@ -18,8 +18,18 @@ _CITY = rf"{_PLACE}, {_PLACE}(?:, {_PLACE})?"
 # optional remote participation and alternate teaching formats still veto.
 _ADMIN = re.compile(
     r"\bonline (?:application|registration|payment|submission|form|portal)s?\b"
+    r"|\bapplication available online\b"
+    r"|\binterviews which may be conducted via telephone or virtually\b"
     r"|\b(?:apply|submitted|pay(?:pal)?) online\b|\bvirtual info(?:rmation)? session\b"
     r"|\b(?:program(?:me)? )?info(?:rmation)? session: held virtually on [^.!?]{1,55}", re.I,
+)
+# Match only incidental subjects and standalone resources. Keep their
+# descriptors so a separate online or hybrid option still vetoes attendance.
+_OTHER_RESOURCES = re.compile(
+    r"\bremote sensing\b"
+    r"|(\bFor more videos, please visit (?:[\w’'-]+ ){1,12})virtual tour\s*\."
+    r"|(\bFree video lectures Learn (?:[\w&-]+ ){1,10})online(?= Short lectures [^.]{5,200}watched in any order\b)",
+    re.I,
 )
 _CONFLICT = re.compile(
     r"\b(?:online|virtual(?:ly)?|remote(?:ly)?|webinar|hybrid|blended|distance learning|"
@@ -29,7 +39,7 @@ _CONFLICT = re.compile(
 _DENIAL = re.compile(
     r"\b(?:not|never|no longer|previous(?:ly)?|last year|formerly|optional|possibly|tentative(?:ly)?|"
     r"proposed|planned|cancelled|instead|could|might|may be|subject to|except|only if|past|prior|last summer|"
-    r"upon request|if needed|for some participants|where possible)\b", re.I,
+    r"upon request|if needed|for some participants|where possible|info(?:rmation)? session)\b", re.I,
 )
 
 
@@ -67,6 +77,8 @@ def _school_places(text: str, period: str):
     """Require a teaching clause, a place and the selected date range together."""
     when = re.escape(period)
     patterns = (
+        rf"(?i:\b(?:school|course|programme?) (?:will |to )be held on (?:the )?)"
+        rf"(?P<place>{_PLACE} campus)(?: from)? {when}(?=[., ]|$)",
         rf"(?i:\b(?:school|course|programme?)\b[^.;!?]{{0,90}}?\bheld in )(?P<place>{_CITY}),? from {when}",
         rf"(?i:\bhosted at )(?P<place>{_PLACE} (?:University|Institute|College) in {_CITY}),? from {when}, "
         r"(?i:the (?:summer |winter |spring |training )?(?:school|course|programme?))\b",
@@ -78,6 +90,85 @@ def _school_places(text: str, period: str):
     for pattern in patterns:
         for match in re.finditer(pattern, text):
             yield match, match["place"]
+
+
+def _registered_venue(text: str, period: str, start: date):
+    """Connect the named school to a dedicated venue or to its practical teaching site."""
+    when = re.escape(period)
+    for match in re.finditer(
+        r"\b(?:Workshop|Course|School) Location (?:The )?(Training Institute|Summer School|Course)"
+        rf" will be held at ({_PLACE} University in {_PLACE})\.", text,
+    ):
+        if re.search(rf"\b{match[1]} will be offered {when}\b", text):
+            yield match, match[2]
+    for match in re.finditer(
+        rf"\b[A-Z]{{3,10}} {start.year} takes place on {when} at the "
+        rf"((?:Study|Research|Training|Conference) Cent(?:er|re) {_CITY})\.", text,
+    ):
+        yield match, match[1]
+    for match in re.finditer(
+        rf"(?i:\b(?:summer|winter|spring|autumn) school\b[^.;?!]{{0,80}} from )"
+        rf"{when} in ({_PLACE})(?= (?:Closing date|Application deadline)|[.,])", text,
+    ):
+        if (re.search(r"\bdiscussions at the (?:Villa|Campus|University|Institute|College) \w+ will continue\b", text)
+                and re.search(r"\bThe fee covers accommodation and meals during the week\b", text, re.I)):
+            yield match, match[1]
+
+
+def _field_instruction(text: str, period: str):
+    """Require classroom teaching AND study visits with local course transport."""
+    transport = re.search(
+        r"\bincludes tuition[^.;]{0,125}\bstudy visits?, local transport for course activities\b", text, re.I,
+    )
+    if (f"Date Range {period}" not in text or not transport or _DENIAL.search(transport[0])
+            or re.search(r"\bexcludes?\b", transport[0], re.I)):
+        return
+    for match in re.finditer(
+        r"\bHow you will learn (?:participants will learn through )?classroom sessions\b[^.;?!]{0,130}"
+        r"\bstudy visits? (?:in|to) [^.;?!]{5,165}\.", text, re.I,
+    ):
+        yield match, ""
+
+
+def _lab_placement(text: str, days: int):
+    """A placement describes participants' own lab work, distinct from a lab tour or a research topic."""
+    for match in re.finditer(
+        r"\b(?:students|participants|fellows) (?:are expected to|must|will) work in the (?:lab|laboratory)"
+        r" full[- ]time throughout the (\d{1,2})[- ]week program(?:me)?\.", text, re.I,
+    ):
+        if abs(days - int(match[1]) * 7) <= 3:
+            yield match, ""
+    for match in re.finditer(
+        r"\b(?:Each (?:REU )?(?:student|participant|fellow) will spend the summer working on "
+        r"[^.;]{1,90}\bin the lab of their (?:assigned )?(?:faculty )?(?:advisor|mentor)"
+        r"|Students accepted into the [^.;]{5,80} will: (?:Gain hands-on research experience: )?"
+        r"Work in a faculty mentor['’]s research laboratory and participate in [\w -]{1,45} experiments"
+        r"|In a typical week, you spend most of your time conducting hands-on research "
+        r"[^.;]{0,65}\bmentor['’]s direction in [\w ]{1,16} lab)\.", text, re.I,
+    ):
+        yield match, ""
+    for match in re.finditer(
+        r"\bfull[- ]time hands-on [\w -]{0,45}research this summer\. Work side-by-side with "
+        r"[^.;]{10,115} at an? (?:R1 )?research university\.", text, re.I,
+    ):
+        if re.search(r"\bimmersive training in [\w -]{0,60}(?:labs|laboratories)\b", text, re.I):
+            yield match, ""
+
+
+def _required_commute(text: str, days: int):
+    """Tie compulsory attendance to commuting to the research site, not to a travel allowance."""
+    notices = list(re.finditer(r"\bAttendance is required for the (\d{1,2})[- ]week duration\b", text, re.I))
+    if len(notices) != 1 or abs(days - int(notices[0][1]) * 7) > 3:
+        return
+    notice = notices[0]
+    if not re.match(r"(?:, only apply if you can make this commitment)?\.", text[notice.end():], re.I):
+        return
+    for match in re.finditer(
+        r"\bparticipate in (?:ongoing )?research projects at the ([A-Z]{3,10}) "
+        rf"Own transportation and housing arrangements\. \1 is located in ({_PLACE})(?=[,.])", text,
+    ):
+        if 0 < match.start() - notice.end() <= 650:
+            yield match, match[2]
 
 
 def _residential_period(text: str, start: date, end: date):
@@ -117,6 +208,13 @@ def _programme_places(text: str, start: date, end: date, cohort: bool):
             yield match, match[1]
         return
     yield from _residential_period(text, start, end)
+    yield from _lab_placement(text, (end - start).days + 1)
+    yield from _required_commute(text, (end - start).days + 1)
+    for match in re.finditer(
+        r"\bstudents work (?:3[5-9]|40) hours per week at one of our [^.;]{2,55} research locations "
+        rf"in the ({_PLACE}, [A-Z]{{2}}) area\.", text,
+    ):
+        yield match, match[1]
     # An allowance, a campus address, or housing availability alone does
     # not establish that participants conduct their research on site.
     for match in re.finditer(
@@ -145,6 +243,8 @@ def onsite_evidence(
     page: Page, start: date, end: date, period: str, *, cohort: bool,
 ) -> tuple[str, str] | None:
     """Return the location, if stated, and a verbatim quote. Never infer from a host's address."""
+    if page.stale_if_error:
+        return None
     doc = BeautifulSoup(page.html, "html.parser")
     for block in doc.select("nav, footer, aside, script, style, noscript, [hidden]"):
         block.decompose()
@@ -153,7 +253,8 @@ def onsite_evidence(
     if body is None or len(body.get_text(strip=True)) < 50:
         body = doc
     text = clean_space(body.get_text(" ") if page.html else page.text)
-    if _CONFLICT.search(_ADMIN.sub(" ", text)) or re.search(
+    mode_text = _OTHER_RESOURCES.sub(r"\1\2 ", text)
+    if _CONFLICT.search(_ADMIN.sub(" ", mode_text)) or re.search(
         r"\b(?:not required|no requirement) to (?:attend|travel|relocate|live)"
         r"|\b(?:may|can) (?:also )?(?:attend|participate|work) from home\b", text, re.I,
     ):
@@ -166,6 +267,10 @@ def onsite_evidence(
     matches = list(_school_places(text, period))
     if page.source.programme_key:
         matches.extend(_programme_places(text, start, end, cohort))
+        if not cohort:
+            matches.extend(_registered_venue(text, period, start))
+    if not cohort and page.source.source_type == "research_training_provider":
+        matches.extend(_field_instruction(text, period))
     if not matches or len({place for _, place in matches if place}) > 1:
         return None
     for match, place in matches:

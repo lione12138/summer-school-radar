@@ -66,6 +66,17 @@ _MONEY = re.compile(
 
 def fee_options(fee: str) -> tuple[FeeOption, ...]:
     """Parse only the participant fee field, never amounts from award evidence."""
+    if re.match(r"^Early bird until \d+ \w+ [–-] \d+ EUR Standard fee from ", fee, re.I):
+        offers = []
+        group = ""
+        for match in re.finditer(
+            r"(?:Tuition fee for ([^:]{2,100}): )?((?:Early bird until|Standard fee from) \d+ \w+) "
+            r"[–-] (\d+) EUR\b", fee, re.I,
+        ):
+            group = match[1] or group
+            offers.append(FeeOption(float(match[3]), "EUR", " ".join(filter(None, (group, match[2])))))
+        if len(offers) in (2, 4):
+            return tuple(offers)
     prices = _labelled_prices(fee)
     if prices:
         return tuple(
@@ -117,7 +128,7 @@ def financial_terms(candidate: Candidate) -> FinancialTerms:
     fee_status = 'stated' if candidate.fee or candidate.fee_eur is not None else 'unknown'
     if re.search(r'to be confirmed|provisional|tentative|subject to change', candidate.fee, re.I):
         fee_status = 'provisional'
-    included = re.search(r'(?<!not )\b(?:includes?|encompass)\s+(.+?)(?:but not|not including|excluding|does not include|excludes?|[.;]|$)', candidate.fee, re.I)
+    included = re.search(r'(?<!not )\b(?:includes?|encompass|the fee covers)\s+(.+?)(?:but not|not including|excluding|does not include|excludes?|[.;]|$)', candidate.fee, re.I)
     included_text = included[1] if included else ''
     if 'meals and accommodation require no additional payment' in candidate.fee:
         included_text = 'meals and accommodation'
@@ -132,6 +143,8 @@ def financial_terms(candidate: Candidate) -> FinancialTerms:
     accommodation = benefit_status(facts, 'accommodation')
     meals = benefit_status(facts, 'meals')
     travel = benefit_status(facts, 'travel')
+    if re.search(r"\bTravel costs are the participants['’] responsibility\.", candidate.fee, re.I) and travel == "unknown":
+        travel = "not_covered"
     # A separately guaranteed housing benefit can coexist with competitive
     # travel support. A limitation applying to the entire award still wins.
     if (accommodation == 'covered' and travel == 'conditional' and candidate.funding_available is True

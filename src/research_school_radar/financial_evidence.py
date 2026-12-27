@@ -125,6 +125,20 @@ def attendance_grant(text: str, edition_year: int) -> str:
 
 def benefit_facts(text: str) -> tuple[BenefitFact, ...]:
     facts = []
+    if re.search(r"\b(?:accepted|admitted) (?:students|participants) (?:will )?receive "
+                 r"[^.;]{1,60}, free housing, and reimbursement for round-trip travel expenses\.", text, re.I):
+        facts.append(BenefitFact('accommodation', 'covered', text.strip()))
+    if re.match(r"Participants are given a university residence hall room(?: \(single occupancy\))? "
+                r"and a (?:modest )?living allowance of [$£€]\d", text):
+        facts.append(BenefitFact('accommodation', 'covered', text.strip()))
+    if re.search(r"\bAccepted students are responsible for housing, room and board costs\.", text, re.I):
+        facts.append(BenefitFact('accommodation', 'not_covered', text.strip()))
+    # A cash award is a distinct benefit even when the participant uses
+    # it to pay for their own lodging. Never infer that lodging is free.
+    cash = re.match(r"(?:Accepted|Admitted) (?:students|participants) (?:will )?receive "
+                    r"(?:approximately )?[$£€][1-9][\d,]* per week for \w+ weeks in financial support\.", text)
+    if cash:
+        facts.append(BenefitFact('stipend', 'covered', cash[0]))
     # A capped meal card does not promise full board.
     if STIPEND_HOUSING.fullmatch(text.strip()):
         facts.append(BenefitFact('accommodation', 'covered', text.strip()))
@@ -145,7 +159,8 @@ def benefit_facts(text: str) -> tuple[BenefitFact, ...]:
                 status = 'unknown'
             elif _NEGATIVE.search(sentence) or (payment and re.search(pattern, payment['costs'], re.I)):
                 status = 'not_covered'
-            elif promised or _POSITIVE.search(sentence):
+            elif promised or _POSITIVE.search(sentence) or re.search(
+                    r"\bUniversity will pay for lodging, instruction, and course materials\.", sentence):
                 status = 'conditional' if _CONDITIONAL.search(sentence) or AWARD_RESTRICTION.search(sentence) else 'covered'
             else:
                 continue

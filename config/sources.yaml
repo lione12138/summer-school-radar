@@ -2455,6 +2455,9 @@ sources:
     source_type: research_training_provider
     programme_key: cu-boulder-physics-jila-reu
     follow_links: false
+    evidence_urls:
+      application: https://www.colorado.edu/physics-jila-reu/application
+      programme: https://www.colorado.edu/physics-jila-reu/program-details
     keywords: [physics, optics]
     notes: Physics research with a faculty mentor in Boulder. Check the current call for eligibility and financial support.
     notes_zh: 博尔德校区导师指导的物理暑研。按当届公告核实报名资格和资助条款。

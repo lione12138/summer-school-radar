@@ -127,6 +127,9 @@ _PROJECT = re.compile(
     r"hands-on research under (?:your|a) (?:research |faculty )?mentor[’']s direction|"
     r"collaborate closely with faculty mentors|"
     r"participants are assigned to labs|"
+    r"hands-on research experience is a core requirement, students will have an assigned desk "
+    r"onsite for the duration of the summer\. Daily schedules will be determined by the "
+    r"research department in which each student is placed|"
     r"personalized research mentorship[^.;]{0,110}conduct laboratory research|"
     r"research questions alongside faculty and graduate-student mentors|"
     r"work with (?:one|two|a) faculty mentors? on a (?:real )?project|"
@@ -138,9 +141,54 @@ _PROJECT = re.compile(
     re.I,
 )
 
+
+def supervised_placement(title: str, text: str) -> bool:
+    """Require active supervised research in a fixed academic summer placement.
+
+    A list of previous projects or a career opportunity with a stipend is
+    insufficient. The caller verifies the academic host, title and calendar.
+    """
+    if re.search(
+        r"\b(?:company|corporate|industry|job openings?|employment opportunity|high[- ]school|"
+        r"secondary[- ]school|semester|flexible dates|study abroad|choose your projects?|"
+        r"optional research|(?:past|prior|former|previous) (?:participants?|students?|cohorts?|editions?)|"
+        r"(?:no longer|never|not) (?:has|offers?|available|accepting)|"
+        r"cancel(?:l?ed|lation)|postponed|closed|hybrid|remote|virtual (?!interviews?\b)|online[- ]only)\b",
+        text, re.I,
+    ):
+        return False
+    if re.search(r"\bundergraduate research experiences?\b", title, re.I):
+        return bool(re.search(
+            r"\b(?:has|offers?) (?:paid )?mentored (?:\d{1,2}[- ]week )?(?:full[- ]time )?"
+            r"summer experiences? in [\w -]{3,70} research in (?:our|the) research laborator(?:y|ies)\.",
+            text, re.I,
+        ))
+    if re.fullmatch(r"[A-Z]{3,12} Program(?:me)?", title):
+        return bool(re.search(r"\bstudents will be matched with a faculty mentor\b", text, re.I)
+                    and re.search(r"\bwork directly with their mentor to complete a research project\b", text, re.I))
+    if not re.search(r"\bresearch internships?$", title, re.I):
+        return False
+    # Look for both a faculty collaboration and an academic research
+    # commitment for the participants in this programme.
+    faculty_research = (
+        re.search(r"\bsummer undergraduate research internship\b", text, re.I)
+        and re.search(r"\bto research [\w -]{4,60} with (?:[\w-]+ )?faculty members\.", text, re.I)
+        and re.search(r"\bparticipating in (?:the )?(?:[\w-]+ )?academic research, interns\b", text, re.I)
+    )
+    lab_project = (
+        re.search(r"\bstudents will be matched with [\w -]{2,70} researchers\.", text, re.I)
+        and re.search(r"\bparticipants will engage in [\w -]{2,60} research with an ongoing project, "
+                      r"learn new laboratory techniques\b", text, re.I)
+        and re.search(r"\bthe summer program(?:me)?, students will present their summer work\b", text, re.I)
+    )
+    return bool(faculty_research or lab_project)
+
+
 _REU_ASSIGNMENT = re.compile(
     r"\b(?:accepted (?:students|participants) will work (?:closely )?with (?:[A-Z]{2,10} )?faculty "
     r"(?:and researchers )?on research (?:problems|projects)|"
+    r"(?<!not all )(?<!no )undergraduate students are paired (?:up )?with (?:preeminent )?faculty "
+    r"to (?:do|conduct) (?:cutting-edge )?research|"
     r"you will begin work in your mentor['’]s lab(?:oratory)? on (?:[a-z]+day,\s*)?\d{1,2}\s+[a-z]+|"
     r"will provide undergraduate students with an? (?:engaging )?collaborative research experience)\b", re.I,
 )

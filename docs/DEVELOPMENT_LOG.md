@@ -1478,3 +1478,21 @@ Vienna school had moved to its registered identity. The scanner shortened
 the long heading and used a slash between city and country. Replaying the
 published catalogue with the exact truncation and source checks merged only
 that pair, reducing 179 history entries to 178 without removing an open call.
+
+## 2026-12-27 · Review the yield of the 600 existing sources
+
+Freeze the four groups from the pre-change manifest for comparison. There
+were 29 sources with dates and a call, 24 missing attendance, 44 with future
+dates and 87 with an application signal. Counting the new groups alone would
+lose the sources which moved between stages. Keep the registry size and
+search budget fixed. Attribute extraction skips to the source that supplied
+the page and count repeated reasons only once.
+
+Some apparent exclusions came from degree and language links in navigation.
+Only remove standalone menu labels on registered pages whose visible text
+matches their HTML. Keep article text and closure notices. A replay also
+exposed false attendance matches inside “application site” and “on Sitemap”.
+Require complete words and preserve conflicts about teaching mode. Evidence
+for a venue, a stipend or a travel subsidy has a separate scope in each case.
+The timing tests distinguish applying, paying and attending, including two
+calls for one teaching period and an application spanning New Year.

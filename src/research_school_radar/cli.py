@@ -65,7 +65,7 @@ from .site import write_site
 from .site_withdrawal import reconcile_withdrawals
 from .site_freshness import latest_full_scan
 from .source_day_streaks import day_streak_totals
-from .source_yield import summarize_yield
+from .source_yield import explain_empty_sources, summarize_yield
 from .source_history import match_sources, read_source_snapshot, source_history, validate_health_ids, with_snapshot_urls
 from .source_schedule import deferred_sources
 from .storage import prepare_seen, write_seen
@@ -230,7 +230,8 @@ def run_scan(
             or page.source.source_type == "research_training_provider"
         ]
         candidate_pages.extend(linked_pages)
-        candidates = extract_with_programme_evidence(candidate_pages, profile)
+        extraction_skips: dict[str, list[str]] = {}
+        candidates = extract_with_programme_evidence(candidate_pages, profile, extraction_skips)
 
         collector_outcomes: list[CollectorOutcome] = []
         api_candidates, api_errors = collect_api_candidates(
@@ -573,6 +574,7 @@ def run_scan(
             source_health, sources, [*candidate_pages, *collector_pages], collection_errors, _linked_errors, collector_outcomes,
             listings=pages,
         )
+        quality["extraction_blockers"] = explain_empty_sources(source_health, extraction_skips)
         quality["source_yield"] = summarize_yield(
             source_health, [*candidate_pages, *collector_pages], quality.pop("scanner_signals", {}),
         )

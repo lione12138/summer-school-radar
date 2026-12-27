@@ -11,6 +11,52 @@ def _text(node) -> str:
     return clean_space(node.get_text(" "))
 
 
+def _requirements_list(soup, text: str, label: str) -> str:
+    headings = [h for h in soup.select("h2,h3,h4") if _text(h).rstrip(":").casefold() == label]
+    if len(headings) != 1:
+        return ""
+    items = headings[0].find_next_sibling()
+    if not items and headings[0].parent.get("href") == "#":
+        panel = headings[0].parent.find_next_sibling()
+        if panel and panel.has_attr("data-tab-content"):
+            items = panel.find(["ul", "ol"], recursive=False)
+    if items and _text(items).lower().startswith("all requirements below must be met"):
+        items = items.find_next_sibling()
+    if not items or items.name not in {"ul", "ol"}:
+        return ""
+    value = _text(items)
+    return value if value in text and len(value) <= 1000 else ""
+
+
+def placement_terms(soup, text: str) -> dict:
+    """Keep complete admission lists and award conditions with the student call."""
+    result = {}
+    requirements = list(filter(None, (_requirements_list(soup, text, label)
+                                      for label in ("eligibility", "internship requirements"))))
+    if len(requirements) == 1 and re.search(r"\b(?:college|university|undergraduate|GPA)\b", requirements[0], re.I):
+        result["eligibility"] = requirements[0]
+    benefits = _requirements_list(soup, text, "program benefits")
+    if re.match(r"Compensation of \$[1-9][\d,]* Free housing provided for those\b", benefits):
+        # Separate the optional conference from compensation for the placement.
+        award, _, optional = benefits.partition(" Option to attend ")
+        if not re.search(r"\bunpaid\b|\bno (?:funding|compensation|stipend)\b|"
+                         r"\b(?:not guaranteed|subject to funding|withdrawn)\b", text, re.I):
+            result.update(funding_available=True, funding_type=["stipend"],
+                          funding_scope=award, funding_evidence=award)
+        if (re.search(r"\bmeeting\b.*\bregistration fees covered free of charge\.", optional, re.I)
+                and not re.search(r"\b(?:fees?|tuition|costs?|charge|free of charge)\b",
+                                  text.replace(optional, ""), re.I)):
+            result.update(fee="", fee_eur=None, fee_evidence="")
+    # A visitor award may exclude enrolled students or provide a different
+    # allowance. Never carry just the first benefit tier into the record.
+    packages = re.findall(r"\b[A-Z]{2,12} is an? [^.]{0,75}in-person program(?:me)?, offering "
+                          r"[^.]{5,170}\bstipend for visiting students[^.]{0,120}\. "
+                          r"For [^.]{2,60} students, [^.]{3,135}\bstipend[^.]{0,130}\.", text)
+    if len(packages) == 1 and not benefits:
+        result.update(funding_scope=packages[0], funding_evidence=packages[0])
+    return result
+
+
 def _eligibility(soup, text: str) -> str:
     headings = [h for h in soup.select("h1,h2,h3,h4")
                 if re.fullmatch(r"Eligibility(?: and Selection Criteria)?:?", _text(h), re.I)]

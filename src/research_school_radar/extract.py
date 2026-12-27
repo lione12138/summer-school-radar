@@ -216,24 +216,32 @@ def _applications_not_open(text: str) -> bool:
 
 
 IN_PERSON_PATTERNS = [
-    r"in[- ]person",
-    r"on[- ]?site",
-    r"residential",
+    r"\bin[- ]person\b",
+    r"\bon[- ]?site\b",
+    r"\bresidential\b",
     r"field school",
-    r"\bvenue\b(?!\s+(?:financial (?:support|aid)|scholarships|registration fees?)\b)",
+    r"\bvenue\b(?!\s+(?:financial (?:support|aid)|scholarships|registration fees?|programme? lecturers)\b)",
     r"hosted in",
     r"will be hosted at",
     rf"will {HELD_IN}",
     r"(?:takes?|will take) place at (?:the )?[^.]{1,50}\bsites? in [A-Z]",
     r"course at (?:EMBL|the European Bioinformatics Institute)",
 ]
+
+
 def extract_candidate(page: Page, profile: dict, *, as_of: date | None = None,
-                      allow_undated_discovery: bool = False) -> Candidate | None:
+                      allow_undated_discovery: bool = False,
+                      skips: dict[str, list[str]] | None = None) -> Candidate | None:
     from .provider_content import course_body, labelled_school, multiple_training_cards
     from .programme_scope import research_visit
+
+    def skip(reason: str) -> None:
+        if skips is not None:
+            skips.setdefault(page.source.name, []).append(reason)
+
     page = course_body(page)
     if multiple_training_cards(page):
-        return None
+        return skip("multiple_programmes")
     from .asia_adapters import school_body as asian_school_body
     page = asian_school_body(page)
     from .training_adapters import programme_body
@@ -254,16 +262,16 @@ def extract_candidate(page: Page, profile: dict, *, as_of: date | None = None,
         overrides.setdefault("programme_confirmed", True)
     academic = academic_call(page.title, page.url)
     if academic and not supervised_cohort(page.text):
-        return None
+        return skip("academic_placement_unconfirmed")
     if (
         not _has_opportunity_signal(page.text)
         and not academic
         and not has_provider_course_signal(page)
         and not overrides.get("programme_confirmed")
     ):
-        return None
+        return skip("programme_type_unconfirmed")
     if is_excluded_programme(page.text) or is_virtual_provider_course(page):
-        return None
+        return skip("excluded_programme_or_mode")
 
     text = page.text
     # schema.org JSON-LD is authoritative when the page describes exactly one
@@ -283,6 +291,24 @@ def extract_candidate(page: Page, profile: dict, *, as_of: date | None = None,
 
     ranges = _date_ranges(text)
     sessions = list(overrides.get("sessions", [])) or extract_programme_sessions(text, page.html)
+    if (page.source.programme_key and not page.stale_if_error and not sessions and not jsonld
+            and not overrides.get("start_date") and not overrides.get("source_conflicts")):
+        if len(ranges) >= 3:
+            from .registered_schedule import resolved_schedule
+            overrides.update(resolved_schedule(page))
+        if len(ranges) == 1:
+            from .participant_terms import participant_terms
+            terms = participant_terms(page, ranges[0])
+            has_support = any(key.startswith("funding_") for key in overrides)
+            has_fee = not overrides.keys().isdisjoint({"fee", "fee_eur", "fee_evidence"})
+            has_mode = not overrides.keys().isdisjoint({"mode", "mode_evidence"})
+            for field, value in terms.items():
+                # Never attach a new quote to a different, pre-existing claim.
+                if ((field.startswith("funding_") and has_support)
+                        or (field.startswith("fee") and has_fee)
+                        or (field.startswith("mode") and has_mode)):
+                    continue
+                overrides.setdefault(field, value)
     structured_dates = overrides.get("start_date") is not None or bool(sessions)
     session_start = min((session.start_date for session in sessions), default=None)
     session_end = max((session.end_date for session in sessions), default=None)
@@ -334,7 +360,7 @@ def extract_candidate(page: Page, profile: dict, *, as_of: date | None = None,
     if (not overrides.get("flexible_research_dates")
             and (event_count >= 3 or (deadline is None and event_count != 1
                                      and not supplemental_application_page and not provisional))):
-        return None
+        return skip("multiple_periods" if event_count > 1 else "missing_schedule_and_deadline")
 
     preferred_topics = profile.get("preferred_topics", [])
     topic_text = overrides.get("topic_text") or _topic_source_text(page, title_hint=str(overrides.get("jsonld_name", "")))
@@ -342,7 +368,7 @@ def extract_candidate(page: Page, profile: dict, *, as_of: date | None = None,
     title_hint = page.title + " " + text
     cohort_signals = title_hint + (" Application" if page.source.evidence_urls.get("application") else "")
     if not academic and is_summer_research(title_hint) and not research_cohort_evidence(cohort_signals):
-        return None
+        return skip("research_cohort_unconfirmed")
     cohort = academic or is_summer_research(title_hint) or overrides.get("registered_cohort")
     programme_type = "summer_research_programme" if cohort else _programme_type(text)
     if "funding_type" in overrides:
@@ -386,7 +412,7 @@ def extract_candidate(page: Page, profile: dict, *, as_of: date | None = None,
     # generic ("Home", "Events", ...).
     title = str(overrides.get("title") or "") or _extract_title(page) or _clean_title(str(overrides.get("jsonld_name", "")))
     if not title or is_workshop_title(title):
-        return None
+        return skip("missing_title" if not title else "workshop_title")
     classification = classify_topics(title, topic_text, preferred_topics)
     # A focused teaching paragraph can describe activities without repeating
     # the subject in the heading. Keep the heading as its own verbatim quote.
@@ -576,6 +602,8 @@ _DECLINED_AWARD = re.compile(
 
 def _funding_offer_match(text: str, pattern: str) -> re.Match | None:
     for match in re.finditer(pattern, text, flags=re.IGNORECASE):
+        if match[0].lower() == "scholarship" and re.match(r"\s+organi[sz]ation\b", text[match.end():], re.I):
+            continue
         if match[0].casefold() == "scholarships" and text.startswith(" & Awards", match.end()):
             # Repeated department navigation can be adjacent to a genuine stipend.
             continue

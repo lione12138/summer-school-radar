@@ -1234,6 +1234,21 @@ and a future application deadline. They can still refer to different editions.
 `future_dates`, `application_signal`, `past_dates_only` and `no_dated_signal`
 record weaker observations. No signal grants publication or supplies a field.
 
+For healthy sources at `no_extraction`, `source_health[].extraction_blockers`
+lists the reasons observed when individual pages were skipped. Each reason
+counts once per source in `quality.extraction_blockers`. Several pages can
+fail for different reasons, so totals overlap. `unattributed` means no
+instrumented extraction gate reported a reason.
+
+For a registered call the scanner keeps teaching dates separate from
+application windows and payment deadlines. It can check a dated timetable
+against two rounds for the same class, or corroborate a cutoff across
+registered programme and application pages for one edition. It retains the
+original attendance and award text. A stipend can coexist with self-paid
+housing, and a limited travel award does not change guaranteed lodging.
+The ordinary fee and any restricted or early rates remain distinguishable.
+All recovered records still pass through the existing publication checks.
+
 The four source-recovery queries still share the 24-query discovery budget.
 They use same-host results, rotate eligible sources and distinguish research
 cohorts, field schools and other named formats. Dated or application-bearing

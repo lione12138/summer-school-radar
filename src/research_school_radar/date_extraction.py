@@ -101,7 +101,8 @@ _APPLICATION_RANGE_CONTEXT = re.compile(
 _NAMED_DATE = rf"(?:{_RANGE_DAY}\s+{_MONTH_NAME}\s+20\d{{2}}|{_MONTH_NAME}\s+{_RANGE_DAY},?\s+20\d{{2}})"
 _SEASON = r"(?:summer|winter|spring|autumn|fall)"
 _SCHOOL_WINDOW = re.compile(
-    rf"\bapplications for (?:the )?(?:(20\d{{2}}) )?{_SEASON} school (?:are|will be) accepted "
+    rf"\bapplications for (?:the )?(?:(?:(20\d{{2}}) )?{_SEASON} school (?:are|will be) accepted"
+    rf"|{_SEASON} (20\d{{2}}) (?:are|will be) open) "
     rf"(?:from )?{_OPTIONAL_WEEKDAY}({_MONTH_NAME}\s+{_RANGE_DAY}(?:,?\s+20\d{{2}})?),?\s*{_SEP}\s*"
     rf"{_OPTIONAL_WEEKDAY}({_MONTH_NAME}\s+{_RANGE_DAY},?\s+20\d{{2}})\b", re.I,
 )
@@ -123,7 +124,8 @@ _OTHER_WINDOW = re.compile(
     r"\b(?:applications?|submission|registration|deadlines?|arrival|departure|housing|session|track|webinar)\b", re.I,
 )
 _PAIRED_DATES = re.compile(
-    rf"\bstart date:\s*({_NAMED_DATE})\s+end date:\s*({_NAMED_DATE})\b", re.I,
+    rf"\b(?P<prefix>program(?:me)? )?start date:\s*(?:(?P<begin>{_WEEKDAY}),? )?({_NAMED_DATE})"
+    rf"\s+(?(prefix)(?P=prefix))end date:\s*(?:(?P<finish>{_WEEKDAY}),? )?({_NAMED_DATE})\b", re.I,
 )
 _COHORT_DATES = re.compile(
     rf"\b(?=Summer 20\d{{2}} dates:|20\d{{2}} program(?:me)? dates:)"
@@ -238,6 +240,12 @@ def _date_ranges(text: str, *, application_window: bool = False) -> list[tuple[d
                         or _OTHER_WINDOW.search(heading)):
                     return ranges
             if not (_OTHER_WINDOW.search(context) or _APPLICATION_RANGE_CONTEXT.search(context)):
+                if match.re is _PAIRED_DATES:
+                    start, end = _safe_parse_date(match[3]), _safe_parse_date(match[5])
+                    if (start and end and (not match["begin"] or match["begin"].lower() == _WEEKDAYS[start.weekday()])
+                            and (not match["finish"] or match["finish"].lower() == _WEEKDAYS[end.weekday()])):
+                        add(match, start, end)
+                    return ranges
                 if match.re in (_SEASON_PROGRAM, _SCHOOL_NARRATIVE):
                     add(match, *_season_endpoints(match))
                     return ranges
@@ -425,11 +433,12 @@ def school_application_period(text: str, event_start: date | None = None) -> tup
     if len(periods) != 1:
         return None
     match = periods[0]
-    if re.search(r"\b(?:grants?|financial aid|fee waivers?|scholarships?|visas?|housing|early[- ]bird|"
+    if re.search(r"\b(?:grants?|financial aid|fee waivers?|scholarships?|visas?|housing|accommodation|early[- ]bird|priority|support|"
                  r"travel|funding|abstract|proposal|poster|faculty|teaching|late)\s+$",
                  text[max(0, match.start() - 40):match.start()], re.I):
         return None
-    edition, first, last = match.groups()
+    named_year, season_year, first, last = match.groups()
+    edition = named_year or season_year
     closes = _safe_parse_date(last)
     if not closes or (event_start and closes > event_start):
         return None
@@ -595,11 +604,12 @@ def _all_deadlines(text: str, event_start: date | None = None) -> list[tuple[dat
     # including yearless dates in flattened milestone lists.
     text = _PAYMENT_MILESTONE.sub(lambda match: "." * len(match[0]), text)
     for match in re.finditer(
-        rf"\b(?:applications for summer (20\d{{2}}) are due|application materials due:|"
+        rf"\b(?:applications for summer (20\d{{2}}) are due|applications? will close on|application materials due:|"
         rf"applications must be submitted (?:before|no later than))\s+{_OPTIONAL_WEEKDAY}({_NAMED_DATE})\b",
         text, re.I,
     ):
-        if re.search(r"\b(?:funding|scholarship|grant|waiver|visa|housing|financial aid)\s+$",
+        if re.search(r"\b(?:funding|scholarship|grant|waiver|visa|housing|financial aid|support|"
+                     r"accommodation|early[- ]bird|priority|poster|abstract|proposal|travel|late)\s+$",
                      text[max(0, match.start() - 30):match.start()], re.I):
             continue
         if match[1] and event_start and int(match[1]) != event_start.year:
