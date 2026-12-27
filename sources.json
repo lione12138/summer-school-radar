@@ -751,7 +751,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 11,
+      "consecutive_empty_scans": 12,
       "before_scan_day": {
         "scanned": 2,
         "empty": 2
@@ -795,7 +795,7 @@
       "status": "failed",
       "last_attempt": "2026-12-27",
       "last_success": "2026-11-27",
-      "consecutive_failures": 21,
+      "consecutive_failures": 22,
       "fetch_health": "failed",
       "scanner_records": 0,
       "extracted_records": 0,
@@ -914,7 +914,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 51,
+      "consecutive_empty_scans": 52,
       "before_scan_day": {
         "scanned": 2,
         "empty": 2
@@ -929,6 +929,9 @@
       "coverage_stage": "linked_fetch_failed",
       "extraction_pages": 0,
       "linked_fetch_failures": 1,
+      "linked_failure_reasons": {
+        "http_403": 1
+      },
       "yield_signal": "linked_fetch_failed"
     }
   },
@@ -1176,7 +1179,7 @@
       "status": "failed",
       "last_attempt": "2026-12-27",
       "last_success": "2026-12-25",
-      "consecutive_failures": 6,
+      "consecutive_failures": 7,
       "cached_announcement_rechecked": true,
       "fetch_health": "failed",
       "scanner_records": 1,
@@ -1274,7 +1277,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 13,
+      "consecutive_empty_scans": 14,
       "before_scan_day": {
         "scanned": 2,
         "empty": 2
@@ -1319,7 +1322,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 53,
+      "consecutive_empty_scans": 54,
       "before_scan_day": {
         "scanned": 2,
         "empty": 2
@@ -1382,7 +1385,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 53,
+      "consecutive_empty_scans": 54,
       "before_scan_day": {
         "scanned": 2,
         "empty": 2
@@ -1509,7 +1512,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 6,
+      "consecutive_empty_scans": 7,
       "before_scan_day": {
         "scanned": 2,
         "empty": 1
@@ -1665,7 +1668,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 36,
+      "consecutive_empty_scans": 37,
       "before_scan_day": {
         "scanned": 2,
         "empty": 2
@@ -1711,7 +1714,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 6,
+      "consecutive_empty_scans": 7,
       "before_scan_day": {
         "scanned": 2,
         "empty": 1
@@ -1760,7 +1763,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 11,
+      "consecutive_empty_scans": 12,
       "before_scan_day": {
         "scanned": 2,
         "empty": 2
@@ -1986,7 +1989,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 53,
+      "consecutive_empty_scans": 54,
       "before_scan_day": {
         "scanned": 2,
         "empty": 2
@@ -2238,7 +2241,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 38,
+      "consecutive_empty_scans": 39,
       "before_scan_day": {
         "scanned": 2,
         "empty": 2
@@ -2345,6 +2348,9 @@
       "coverage_stage": "records_found",
       "extraction_pages": 2,
       "linked_fetch_failures": 1,
+      "linked_failure_reasons": {
+        "http_403": 1
+      },
       "yield_signal": "closed_only"
     }
   },
@@ -2377,7 +2383,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 53,
+      "consecutive_empty_scans": 54,
       "before_scan_day": {
         "scanned": 2,
         "empty": 2
@@ -2793,7 +2799,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 53,
+      "consecutive_empty_scans": 54,
       "before_scan_day": {
         "scanned": 2,
         "empty": 2
@@ -2931,7 +2937,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 31,
+      "consecutive_empty_scans": 32,
       "before_scan_day": {
         "scanned": 2,
         "empty": 2
@@ -2946,6 +2952,10 @@
       "coverage_stage": "no_extraction",
       "extraction_pages": 1,
       "linked_fetch_failures": 5,
+      "linked_failure_reasons": {
+        "http_502": 4,
+        "tls_error": 1
+      },
       "extraction_blockers": [
         "multiple_periods"
       ],
@@ -3075,7 +3085,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 53,
+      "consecutive_empty_scans": 54,
       "before_scan_day": {
         "scanned": 2,
         "empty": 2
@@ -3260,7 +3270,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 4,
+      "consecutive_empty_scans": 5,
       "before_scan_day": {
         "scanned": 2
       },
@@ -3306,7 +3316,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 53,
+      "consecutive_empty_scans": 54,
       "before_scan_day": {
         "scanned": 2,
         "empty": 2
@@ -3321,6 +3331,9 @@
       "coverage_stage": "linked_fetch_failed",
       "extraction_pages": 0,
       "linked_fetch_failures": 1,
+      "linked_failure_reasons": {
+        "access_challenge": 1
+      },
       "yield_signal": "linked_fetch_failed"
     }
   },
@@ -3439,7 +3452,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 53,
+      "consecutive_empty_scans": 54,
       "before_scan_day": {
         "scanned": 2,
         "empty": 2
@@ -3484,7 +3497,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 53,
+      "consecutive_empty_scans": 54,
       "before_scan_day": {
         "scanned": 2,
         "empty": 2
@@ -3574,7 +3587,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 53,
+      "consecutive_empty_scans": 54,
       "before_scan_day": {
         "scanned": 2,
         "empty": 2
@@ -3620,7 +3633,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 33,
+      "consecutive_empty_scans": 34,
       "before_scan_day": {
         "scanned": 2,
         "empty": 2
@@ -3668,7 +3681,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 53,
+      "consecutive_empty_scans": 54,
       "before_scan_day": {
         "scanned": 2,
         "empty": 2
@@ -3714,7 +3727,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 53,
+      "consecutive_empty_scans": 54,
       "before_scan_day": {
         "scanned": 2,
         "empty": 2
@@ -3757,7 +3770,7 @@
       "status": "failed",
       "last_attempt": "2026-12-27",
       "last_success": "2026-12-27",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "fetch_health": "failed",
       "scanner_records": 0,
       "extracted_records": 0,
@@ -3810,7 +3823,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 53,
+      "consecutive_empty_scans": 54,
       "before_scan_day": {
         "scanned": 2,
         "empty": 2
@@ -3856,7 +3869,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 7,
+      "consecutive_empty_scans": 8,
       "before_scan_day": {
         "scanned": 2,
         "empty": 2
@@ -3901,7 +3914,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 6,
+      "consecutive_empty_scans": 7,
       "before_scan_day": {
         "scanned": 2,
         "empty": 1
@@ -3963,7 +3976,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 38,
+      "consecutive_empty_scans": 39,
       "before_scan_day": {
         "scanned": 2,
         "empty": 2
@@ -4049,7 +4062,7 @@
       "status": "failed",
       "last_attempt": "2026-12-27",
       "last_success": "2026-11-13",
-      "consecutive_failures": 28,
+      "consecutive_failures": 29,
       "fetch_health": "failed",
       "scanner_records": 0,
       "extracted_records": 0,
@@ -4254,7 +4267,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 20,
+      "consecutive_empty_scans": 21,
       "before_scan_day": {
         "scanned": 2,
         "empty": 2
@@ -4300,7 +4313,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 1,
+      "consecutive_empty_scans": 2,
       "before_scan_day": {
         "scanned": 2,
         "empty": 1
@@ -4347,7 +4360,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 53,
+      "consecutive_empty_scans": 54,
       "before_scan_day": {
         "scanned": 2,
         "empty": 2
@@ -4617,7 +4630,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 53,
+      "consecutive_empty_scans": 54,
       "before_scan_day": {
         "scanned": 2,
         "empty": 2
@@ -4657,7 +4670,7 @@
       "status": "failed",
       "last_attempt": "2026-12-27",
       "last_success": "2026-12-25",
-      "consecutive_failures": 6,
+      "consecutive_failures": 7,
       "fetch_health": "failed",
       "scanner_records": 0,
       "extracted_records": 0,
@@ -4819,7 +4832,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 53,
+      "consecutive_empty_scans": 54,
       "before_scan_day": {
         "scanned": 2,
         "empty": 2
@@ -4866,7 +4879,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 53,
+      "consecutive_empty_scans": 54,
       "before_scan_day": {
         "scanned": 2,
         "empty": 2
@@ -4931,7 +4944,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 7,
+      "consecutive_empty_scans": 8,
       "before_scan_day": {
         "scanned": 2,
         "empty": 2
@@ -4978,9 +4991,9 @@
       "last_success": "2026-12-27",
       "consecutive_failures": 0,
       "fetch_health": "healthy",
-      "scanner_records": 2,
-      "extracted_records": 2,
-      "public_open_records": 1,
+      "scanner_records": 4,
+      "extracted_records": 4,
+      "public_open_records": 2,
       "extraction_health": "records_found",
       "consecutive_empty_scans": 0,
       "before_scan_day": {
@@ -4994,8 +5007,8 @@
         "empty": 0
       },
       "coverage_stage": "records_found",
-      "extraction_pages": 2,
-      "linked_fetch_failures": 2,
+      "extraction_pages": 4,
+      "linked_fetch_failures": 0,
       "yield_signal": "published_open"
     }
   },
@@ -5115,7 +5128,7 @@
       "status": "failed",
       "last_attempt": "2026-12-27",
       "last_success": "2026-12-27",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "fetch_health": "failed",
       "scanner_records": 1,
       "extracted_records": 1,
@@ -5213,7 +5226,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 6,
+      "consecutive_empty_scans": 7,
       "before_scan_day": {
         "scanned": 2,
         "empty": 1
@@ -5259,7 +5272,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 6,
+      "consecutive_empty_scans": 7,
       "before_scan_day": {
         "scanned": 2,
         "empty": 1
@@ -5310,7 +5323,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 53,
+      "consecutive_empty_scans": 54,
       "before_scan_day": {
         "scanned": 2,
         "empty": 2
@@ -5625,7 +5638,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 53,
+      "consecutive_empty_scans": 54,
       "before_scan_day": {
         "scanned": 2,
         "empty": 2
@@ -5716,7 +5729,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 53,
+      "consecutive_empty_scans": 54,
       "before_scan_day": {
         "scanned": 2,
         "empty": 2
@@ -5949,7 +5962,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 3,
+      "consecutive_empty_scans": 4,
       "before_scan_day": {
         "scanned": 2,
         "failed": 1,
@@ -5997,7 +6010,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 53,
+      "consecutive_empty_scans": 54,
       "before_scan_day": {
         "scanned": 2,
         "empty": 2
@@ -6043,7 +6056,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 6,
+      "consecutive_empty_scans": 7,
       "before_scan_day": {
         "scanned": 2,
         "empty": 1
@@ -6058,6 +6071,9 @@
       "coverage_stage": "no_extraction",
       "extraction_pages": 1,
       "linked_fetch_failures": 1,
+      "linked_failure_reasons": {
+        "http_404": 1
+      },
       "extraction_blockers": [
         "missing_schedule_and_deadline"
       ],
@@ -6138,7 +6154,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 53,
+      "consecutive_empty_scans": 54,
       "before_scan_day": {
         "scanned": 2,
         "empty": 2
@@ -6285,7 +6301,7 @@
       "status": "failed",
       "last_attempt": "2026-12-27",
       "last_success": "2026-12-23",
-      "consecutive_failures": 10,
+      "consecutive_failures": 11,
       "fetch_health": "failed",
       "scanner_records": 0,
       "extracted_records": 0,
@@ -6385,7 +6401,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 53,
+      "consecutive_empty_scans": 54,
       "before_scan_day": {
         "scanned": 2,
         "empty": 2
@@ -6431,7 +6447,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 53,
+      "consecutive_empty_scans": 54,
       "before_scan_day": {
         "scanned": 2,
         "empty": 2
@@ -6516,31 +6532,31 @@
       "name": "SOLAS",
       "health_id": "solas",
       "source_url": "https://www.solas-int.org/",
-      "status": "healthy",
+      "status": "failed",
       "last_attempt": "2026-12-27",
       "last_success": "2026-12-27",
-      "consecutive_failures": 0,
-      "fetch_health": "healthy",
+      "consecutive_failures": 1,
+      "fetch_health": "failed",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
-      "extraction_health": "no_records",
-      "consecutive_empty_scans": 28,
+      "extraction_health": "unavailable",
+      "consecutive_empty_scans": 0,
       "before_scan_day": {
         "scanned": 2,
         "empty": 2
       },
       "observed_days": {
         "scanned": 3,
-        "failed": 0,
+        "failed": 1,
         "stale_if_error": 0,
-        "no_fallback": 0,
-        "empty": 3
+        "no_fallback": 1,
+        "empty": 0
       },
-      "coverage_stage": "no_eligible_page",
+      "coverage_stage": "http_412",
       "extraction_pages": 0,
       "linked_fetch_failures": 0,
-      "yield_signal": "no_eligible_page"
+      "yield_signal": "unavailable"
     }
   },
   {
@@ -6571,7 +6587,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 53,
+      "consecutive_empty_scans": 54,
       "before_scan_day": {
         "scanned": 2,
         "empty": 2
@@ -6705,7 +6721,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 53,
+      "consecutive_empty_scans": 54,
       "before_scan_day": {
         "scanned": 2,
         "empty": 2
@@ -6745,7 +6761,7 @@
       "status": "failed",
       "last_attempt": "2026-12-27",
       "last_success": "2026-12-16",
-      "consecutive_failures": 13,
+      "consecutive_failures": 14,
       "fetch_health": "failed",
       "scanner_records": 0,
       "extracted_records": 0,
@@ -6798,7 +6814,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 49,
+      "consecutive_empty_scans": 50,
       "before_scan_day": {
         "scanned": 2,
         "empty": 2
@@ -7076,7 +7092,10 @@
       },
       "coverage_stage": "records_found",
       "extraction_pages": 3,
-      "linked_fetch_failures": 1,
+      "linked_fetch_failures": 2,
+      "linked_failure_reasons": {
+        "http_403": 2
+      },
       "yield_signal": "excluded_by_override"
     }
   },
@@ -7190,7 +7209,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 29,
+      "consecutive_empty_scans": 30,
       "before_scan_day": {
         "scanned": 2,
         "empty": 2
@@ -7241,7 +7260,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 31,
+      "consecutive_empty_scans": 32,
       "before_scan_day": {
         "scanned": 2,
         "empty": 2
@@ -7287,7 +7306,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 53,
+      "consecutive_empty_scans": 54,
       "before_scan_day": {
         "scanned": 2,
         "empty": 2
@@ -7466,7 +7485,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 38,
+      "consecutive_empty_scans": 39,
       "before_scan_day": {
         "scanned": 2,
         "empty": 2
@@ -7513,7 +7532,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 53,
+      "consecutive_empty_scans": 54,
       "before_scan_day": {
         "scanned": 2,
         "empty": 2
@@ -7641,7 +7660,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 53,
+      "consecutive_empty_scans": 54,
       "before_scan_day": {
         "scanned": 2,
         "empty": 2
@@ -7687,7 +7706,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 6,
+      "consecutive_empty_scans": 7,
       "before_scan_day": {
         "scanned": 2,
         "empty": 1
@@ -7728,7 +7747,7 @@
       "status": "failed",
       "last_attempt": "2026-12-27",
       "last_success": "2026-12-27",
-      "consecutive_failures": 1,
+      "consecutive_failures": 2,
       "fetch_health": "failed",
       "scanner_records": 0,
       "extracted_records": 0,
@@ -7998,7 +8017,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 6,
+      "consecutive_empty_scans": 7,
       "before_scan_day": {
         "scanned": 2,
         "empty": 1
@@ -8089,7 +8108,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 53,
+      "consecutive_empty_scans": 54,
       "before_scan_day": {
         "scanned": 2,
         "empty": 2
@@ -8318,7 +8337,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 53,
+      "consecutive_empty_scans": 54,
       "before_scan_day": {
         "scanned": 2,
         "empty": 2
@@ -8364,7 +8383,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 53,
+      "consecutive_empty_scans": 54,
       "before_scan_day": {
         "scanned": 2,
         "empty": 2
@@ -8501,7 +8520,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 53,
+      "consecutive_empty_scans": 54,
       "before_scan_day": {
         "scanned": 2,
         "empty": 2
@@ -8878,7 +8897,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 6,
+      "consecutive_empty_scans": 7,
       "before_scan_day": {
         "scanned": 2,
         "empty": 1
@@ -8941,6 +8960,9 @@
       "coverage_stage": "records_found",
       "extraction_pages": 1,
       "linked_fetch_failures": 1,
+      "linked_failure_reasons": {
+        "http_404": 1
+      },
       "yield_signal": "not_open_yet"
     }
   },
@@ -9907,7 +9929,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 6,
+      "consecutive_empty_scans": 7,
       "before_scan_day": {
         "scanned": 1,
         "empty": 1
@@ -9999,7 +10021,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 6,
+      "consecutive_empty_scans": 7,
       "before_scan_day": {
         "scanned": 1,
         "empty": 1
@@ -10048,7 +10070,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 6,
+      "consecutive_empty_scans": 7,
       "before_scan_day": {
         "scanned": 1,
         "empty": 1
@@ -10322,7 +10344,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 6,
+      "consecutive_empty_scans": 7,
       "before_scan_day": {
         "scanned": 1,
         "empty": 1
@@ -10459,7 +10481,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 6,
+      "consecutive_empty_scans": 7,
       "before_scan_day": {
         "scanned": 1,
         "empty": 1
@@ -10727,7 +10749,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 6,
+      "consecutive_empty_scans": 7,
       "before_scan_day": {
         "scanned": 1,
         "empty": 1
@@ -11267,7 +11289,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 6,
+      "consecutive_empty_scans": 7,
       "before_scan_day": {
         "scanned": 1,
         "empty": 1
@@ -11316,7 +11338,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 6,
+      "consecutive_empty_scans": 7,
       "before_scan_day": {
         "scanned": 1,
         "empty": 1
@@ -11504,7 +11526,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 6,
+      "consecutive_empty_scans": 7,
       "before_scan_day": {
         "scanned": 1,
         "empty": 1
@@ -11920,7 +11942,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 6,
+      "consecutive_empty_scans": 7,
       "before_scan_day": {
         "scanned": 1,
         "empty": 1
@@ -12107,7 +12129,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 6,
+      "consecutive_empty_scans": 7,
       "before_scan_day": {
         "scanned": 1,
         "empty": 1
@@ -12383,7 +12405,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 6,
+      "consecutive_empty_scans": 7,
       "before_scan_day": {
         "scanned": 1,
         "empty": 1
@@ -12897,7 +12919,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 6,
+      "consecutive_empty_scans": 7,
       "before_scan_day": {
         "scanned": 1,
         "empty": 1
@@ -12948,7 +12970,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 6,
+      "consecutive_empty_scans": 7,
       "before_scan_day": {
         "scanned": 1,
         "empty": 1
@@ -12998,7 +13020,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 6,
+      "consecutive_empty_scans": 7,
       "before_scan_day": {
         "scanned": 1,
         "empty": 1
@@ -13097,7 +13119,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 6,
+      "consecutive_empty_scans": 7,
       "before_scan_day": {
         "scanned": 1,
         "empty": 1
@@ -13240,7 +13262,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 6,
+      "consecutive_empty_scans": 7,
       "before_scan_day": {
         "scanned": 1,
         "empty": 1
@@ -13340,7 +13362,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 6,
+      "consecutive_empty_scans": 7,
       "before_scan_day": {
         "scanned": 1,
         "empty": 1
@@ -13436,7 +13458,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 6,
+      "consecutive_empty_scans": 7,
       "before_scan_day": {
         "scanned": 1,
         "empty": 1
@@ -13720,7 +13742,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 6,
+      "consecutive_empty_scans": 7,
       "before_scan_day": {
         "scanned": 1,
         "empty": 1
@@ -13816,7 +13838,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 6,
+      "consecutive_empty_scans": 7,
       "before_scan_day": {
         "scanned": 1,
         "empty": 1
@@ -13866,7 +13888,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 6,
+      "consecutive_empty_scans": 7,
       "before_scan_day": {
         "scanned": 1,
         "empty": 1
@@ -14193,7 +14215,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 6,
+      "consecutive_empty_scans": 7,
       "before_scan_day": {
         "scanned": 1,
         "empty": 1
@@ -14290,7 +14312,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 6,
+      "consecutive_empty_scans": 7,
       "before_scan_day": {
         "scanned": 1,
         "empty": 1
@@ -14478,7 +14500,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 6,
+      "consecutive_empty_scans": 7,
       "before_scan_day": {
         "scanned": 1,
         "empty": 1
@@ -14715,7 +14737,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -14841,7 +14863,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -14885,7 +14907,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -14929,7 +14951,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 1,
+      "consecutive_empty_scans": 2,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -15055,7 +15077,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -15140,7 +15162,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -15184,7 +15206,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -15269,7 +15291,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -15478,7 +15500,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -15563,7 +15585,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -15648,7 +15670,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -15692,7 +15714,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -15941,7 +15963,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -15985,7 +16007,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -16070,7 +16092,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -16114,7 +16136,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -16158,7 +16180,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -16325,7 +16347,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -16451,7 +16473,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -16536,7 +16558,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -16580,7 +16602,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -16625,7 +16647,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -16711,7 +16733,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -16756,7 +16778,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -16800,7 +16822,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -16927,7 +16949,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -17013,7 +17035,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -17098,7 +17120,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -17143,7 +17165,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -17187,7 +17209,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -17357,7 +17379,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -17401,7 +17423,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -17445,7 +17467,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -17489,7 +17511,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -17534,7 +17556,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -17578,7 +17600,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -17663,7 +17685,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -17707,7 +17729,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -17751,7 +17773,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -17795,7 +17817,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -17840,7 +17862,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -17884,7 +17906,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -17928,7 +17950,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -18098,7 +18120,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -18227,7 +18249,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -18272,7 +18294,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -18359,7 +18381,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -18614,7 +18636,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -18659,7 +18681,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -18703,7 +18725,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -18748,7 +18770,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -18783,30 +18805,28 @@
       "name": "Washington State University Physics REU",
       "health_id": "wsu-physics-reu",
       "source_url": "https://physics.wsu.edu/overview-research/reu/",
-      "status": "healthy",
+      "stale_if_error": true,
+      "status": "failed",
       "last_attempt": "2026-12-27",
       "last_success": "2026-12-27",
-      "consecutive_failures": 0,
-      "fetch_health": "healthy",
+      "consecutive_failures": 1,
+      "fetch_health": "failed",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
-      "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "extraction_health": "unavailable",
+      "consecutive_empty_scans": 0,
       "observed_days": {
         "scanned": 1,
-        "failed": 0,
-        "stale_if_error": 0,
+        "failed": 1,
+        "stale_if_error": 1,
         "no_fallback": 0,
-        "empty": 1
+        "empty": 0
       },
-      "coverage_stage": "no_extraction",
+      "coverage_stage": "stale_if_error",
       "extraction_pages": 1,
       "linked_fetch_failures": 0,
-      "extraction_blockers": [
-        "missing_schedule_and_deadline"
-      ],
-      "yield_signal": "application_signal"
+      "yield_signal": "unavailable"
     }
   },
   {
@@ -18921,7 +18941,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -18965,7 +18985,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -19052,7 +19072,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -19222,7 +19242,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -19307,7 +19327,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -19346,7 +19366,7 @@
       "status": "failed",
       "last_attempt": "2026-12-27",
       "last_success": "2026-12-27",
-      "consecutive_failures": 2,
+      "consecutive_failures": 3,
       "fetch_health": "failed",
       "scanner_records": 0,
       "extracted_records": 0,
@@ -19394,7 +19414,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -19439,7 +19459,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -19483,7 +19503,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -19651,7 +19671,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -19695,7 +19715,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -19739,7 +19759,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -19784,7 +19804,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -19829,7 +19849,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -19873,7 +19893,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -19917,7 +19937,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -20004,7 +20024,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -20049,7 +20069,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -20084,30 +20104,27 @@
       "name": "University of Georgia Summer Undergraduate Research Opportunity in Engineering",
       "health_id": "uga-suroe",
       "source_url": "https://engineering.uga.edu/research/undergraduate-research-opportunities/suroe/",
-      "status": "healthy",
+      "status": "failed",
       "last_attempt": "2026-12-27",
       "last_success": "2026-12-27",
-      "consecutive_failures": 0,
-      "fetch_health": "healthy",
+      "consecutive_failures": 1,
+      "fetch_health": "failed",
       "scanner_records": 0,
       "extracted_records": 0,
       "public_open_records": 0,
-      "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "extraction_health": "unavailable",
+      "consecutive_empty_scans": 0,
       "observed_days": {
         "scanned": 1,
-        "failed": 0,
+        "failed": 1,
         "stale_if_error": 0,
-        "no_fallback": 0,
-        "empty": 1
+        "no_fallback": 1,
+        "empty": 0
       },
-      "coverage_stage": "no_extraction",
-      "extraction_pages": 1,
+      "coverage_stage": "http_403",
+      "extraction_pages": 0,
       "linked_fetch_failures": 0,
-      "extraction_blockers": [
-        "edition_unconfirmed"
-      ],
-      "yield_signal": "application_signal"
+      "yield_signal": "unavailable"
     }
   },
   {
@@ -20180,7 +20197,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -20266,7 +20283,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -20393,7 +20410,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -20437,7 +20454,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -20523,7 +20540,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -20609,7 +20626,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -20653,7 +20670,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -20697,7 +20714,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -20741,7 +20758,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -20826,7 +20843,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -20912,7 +20929,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -20999,7 +21016,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -21085,7 +21102,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -21171,7 +21188,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -21256,7 +21273,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -21720,7 +21737,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -21766,7 +21783,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -21812,7 +21829,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -21903,7 +21920,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -21949,7 +21966,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -22129,7 +22146,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -22177,7 +22194,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -22225,7 +22242,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -22271,7 +22288,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -22319,7 +22336,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -22365,7 +22382,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -22411,7 +22428,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -22457,7 +22474,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -22502,7 +22519,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -22547,7 +22564,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -22592,7 +22609,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -22637,7 +22654,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -22682,7 +22699,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -22727,7 +22744,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -22772,7 +22789,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -22817,7 +22834,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -22862,7 +22879,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -22908,7 +22925,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -22954,7 +22971,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -23000,7 +23017,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -23046,7 +23063,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -23092,7 +23109,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -23138,7 +23155,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -23226,7 +23243,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -23272,7 +23289,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -23318,7 +23335,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -23450,7 +23467,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -23496,7 +23513,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -23585,7 +23602,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -24015,7 +24032,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -24495,7 +24512,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -24583,7 +24600,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -24713,7 +24730,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -24758,7 +24775,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -24931,7 +24948,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -24977,7 +24994,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -25151,7 +25168,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -25536,7 +25553,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -25667,7 +25684,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -25755,7 +25772,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -25800,7 +25817,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -25845,7 +25862,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -25890,7 +25907,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -25936,7 +25953,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -25980,7 +25997,7 @@
       "fetch_health": "healthy",
       "scanner_records": 1,
       "extracted_records": 1,
-      "public_open_records": 0,
+      "public_open_records": 1,
       "extraction_health": "records_found",
       "consecutive_empty_scans": 0,
       "observed_days": {
@@ -25993,7 +26010,7 @@
       "coverage_stage": "records_found",
       "extraction_pages": 1,
       "linked_fetch_failures": 0,
-      "yield_signal": "open_scanner_record"
+      "yield_signal": "published_open"
     }
   },
   {
@@ -26195,7 +26212,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -26240,7 +26257,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -26456,7 +26473,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -26544,7 +26561,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -26674,7 +26691,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -26720,7 +26737,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -26766,7 +26783,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -26897,7 +26914,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,
@@ -27028,7 +27045,7 @@
       "extracted_records": 0,
       "public_open_records": 0,
       "extraction_health": "no_records",
-      "consecutive_empty_scans": 5,
+      "consecutive_empty_scans": 6,
       "observed_days": {
         "scanned": 1,
         "failed": 0,

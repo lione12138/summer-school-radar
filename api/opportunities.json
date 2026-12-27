@@ -5478,6 +5478,82 @@
       "sessions": []
     },
     {
+      "id": "ecadoc-career-guidance:2027",
+      "edition_id": "ecadoc-career-guidance:2027",
+      "programme_id": "ecadoc-career-guidance",
+      "source_url": "https://projects.au.dk/ecadoc",
+      "application_url": "https://projects.au.dk/fileadmin/projects/ECADOC/ECADOC_Application_form_2027.pdf",
+      "countries": [
+        "Croatia"
+      ],
+      "cities": [
+        "Zagreb"
+      ],
+      "venues": [],
+      "location_basis": "country_label",
+      "levels": [
+        "phd"
+      ],
+      "benefits": [],
+      "filter_topics": [],
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/14th-ecadoc-summer-school-459e5859.html",
+      "programme_language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/14th-ecadoc-summer-school-459e5859.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/14th-ecadoc-summer-school-459e5859.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/14th-ecadoc-summer-school-459e5859.html"
+      },
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/ecadoc-career-guidance-2027-be5e4f6d.html",
+      "language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/ecadoc-career-guidance-2027-be5e4f6d.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/ecadoc-career-guidance-2027-be5e4f6d.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/ecadoc-career-guidance-2027-be5e4f6d.html"
+      },
+      "official_url": "https://projects.au.dk/fileadmin/projects/ECADOC/ECADOC_Application_form_2027.pdf",
+      "title": "14th ECADOC Summer School",
+      "title_zh": "第14届 ECADOC 暑期学校",
+      "type": "summer school",
+      "organizer": "Ivo Pilar Institute of Social Sciences",
+      "organizer_zh": "Ivo Pilar Institute of Social Sciences",
+      "location": "Zagreb, Croatia",
+      "location_zh": "克罗地亚萨格勒布",
+      "mode": "in-person",
+      "start_date": "2027-09-20",
+      "end_date": "2027-09-24",
+      "duration_days": 5,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-01-29",
+      "application_status": "open",
+      "directory_tier": "funded-or-low-fee",
+      "funding_tier": "low-fee",
+      "financial_summary": "No participation fee · Travel and accommodation at your expense",
+      "financial_summary_zh": "免参加费 · 差旅及住宿自理",
+      "fee": "no participation fee",
+      "fee_eur": 0.0,
+      "funding_available": null,
+      "funding_type": [],
+      "funding_scope": "",
+      "financial_terms": {
+        "participation_fee": "no participation fee",
+        "fee_eur": 0.0,
+        "fee_status": "stated",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "not_covered",
+        "meals": "unknown",
+        "travel_support": "not_covered",
+        "cost_status": "free",
+        "fee_options": []
+      },
+      "topics": [],
+      "primary_topics": [],
+      "secondary_topics": [],
+      "summary": "The theme of the 2027 Summer School is “Rethinking Vocational Pathways, Transitions and Mobility: Critical Perspectives on Policy and Practice”. The Summer School will explore vocational pathways, educational and career transitions, and youth mobility, with particular attention to how social inequalities, institutional structures, and labour market policies shape career opportunities and choices.",
+      "summary_zh": "2027年暑期学校的主题为“重新思考职业路径、过渡与流动性：政策与实践的批判性视角”。暑期学校将探讨职业路径、教育与职业过渡以及青年流动性，特别关注社会不平等、制度结构和劳动力市场政策如何塑造职业机会与选择。",
+      "eligibility": "doctoral students in career guidance and counselling",
+      "eligibility_zh": "职业指导与咨询方向的博士生",
+      "sessions": []
+    },
+    {
       "id": "berlin-critical-theory-summer-school:2027",
       "edition_id": "berlin-critical-theory-summer-school:2027",
       "programme_id": "berlin-critical-theory-summer-school",
@@ -5856,9 +5932,6 @@
       "benefits": [],
       "filter_topics": [
         "sustainability",
-        "engineering",
-        "education research",
-        "design",
         "supply chain management",
         "circular economy"
       ],
@@ -5912,17 +5985,11 @@
       },
       "topics": [
         "sustainability",
-        "engineering",
-        "education research",
-        "design",
         "supply chain management",
         "circular economy"
       ],
       "primary_topics": [
         "sustainability",
-        "engineering",
-        "education research",
-        "design",
         "supply chain management",
         "circular economy"
       ],
@@ -6206,6 +6273,182 @@
       "summary_zh": "The Institute for Scientist & Engineer Educators (ISEE) at University of California Observatories and the University of California, Berkeley is pleased to announce the 2027 AstroTech Summer School to be held on the UC Berkeley campus June 21-25, 2027 . The AstroTech Summer School is designed for upper-level undergraduate students and early graduate students interested in pursuing a career in astronomical instrumentation and with a demonstrated interest in creating communities of practice where all students are welcome.",
       "eligibility": "The AstroTech Summer School is designed for upper-level undergraduate students and early graduate students interested in pursuing a career in astronomical instrumentation and with a demonstrated interest in creating communities of practice where all students are welcome. Individuals studying astronomy, engineering, physics, or computer science are invited to apply. Applicants should have some knowledge of astronomy/astrophysics.",
       "eligibility_zh": "AstroTech暑期学校面向有意从事天文仪器职业、并明确有兴趣创建欢迎所有学生的实践社群的高年级本科生和早期研究生。学习天文学、工程学、物理学或计算机科学的个人均可申请。申请者应具备一定的天文学/天体物理学知识。",
+      "sessions": []
+    },
+    {
+      "id": "opportunities/spring-college-in-the-physics-of-complex-systems-223446f8",
+      "edition_id": "edition:6024ea4de6c2efb5",
+      "programme_id": "programme:45fcb50a3b1593be",
+      "source_url": "https://indico.ictp.it/event/11412",
+      "application_url": "https://e-applications.ictp.it/applicant/login/4338",
+      "countries": [
+        "Italy"
+      ],
+      "cities": [],
+      "venues": [],
+      "location_basis": "country_label",
+      "levels": [
+        "master",
+        "phd"
+      ],
+      "benefits": [],
+      "filter_topics": [
+        "physics",
+        "statistical physics",
+        "engineering",
+        "neuroscience",
+        "economics"
+      ],
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/spring-college-in-the-physics-of-complex-systems-701c4578.html",
+      "programme_language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/spring-college-in-the-physics-of-complex-systems-701c4578.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/spring-college-in-the-physics-of-complex-systems-701c4578.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/spring-college-in-the-physics-of-complex-systems-701c4578.html"
+      },
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/spring-college-in-the-physics-of-complex-systems-223446f8.html",
+      "language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/spring-college-in-the-physics-of-complex-systems-223446f8.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/spring-college-in-the-physics-of-complex-systems-223446f8.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/spring-college-in-the-physics-of-complex-systems-223446f8.html"
+      },
+      "official_url": "https://e-applications.ictp.it/applicant/login/4338",
+      "title": "Spring College in the Physics of Complex Systems",
+      "title_zh": "复杂系统物理学春季学院",
+      "type": "spring college",
+      "organizer": "ICTP and SISSA",
+      "organizer_zh": "ICTP and SISSA",
+      "location": "ICTP Kastler Lecture Hall (AGH) Adriatico Guest House - Kastler Lecture Hall Riva Massimiliano e Carlotta, Grignano I - 34151 Trieste (Italy)",
+      "location_zh": "ICTP Kastler Lecture Hall (AGH) Adriatico Guest House - Kastler Lecture Hall Riva Massimiliano e Carlotta, Grignano I - 34151 Trieste (Italy)",
+      "mode": "in-person",
+      "start_date": "2027-02-15",
+      "end_date": "2027-03-12",
+      "duration_days": 26,
+      "flexible_research_dates": false,
+      "application_deadline": "2026-11-01",
+      "application_status": "closed",
+      "directory_tier": "programme-library",
+      "funding_tier": null,
+      "financial_summary": "Fee EUR 0 · A limited number of grants are available to support the attendance of selected participants, with priority given to participants from developing countries.",
+      "financial_summary_zh": "competitive grant · 金额未说明",
+      "fee": "Free registration; competitive grants for selected participants",
+      "fee_eur": 0.0,
+      "funding_available": true,
+      "funding_type": [
+        "competitive grant"
+      ],
+      "funding_scope": "A limited number of grants are available to support the attendance of selected participants, with priority given to participants from developing countries.",
+      "financial_terms": {
+        "participation_fee": "Free registration; competitive grants for selected participants",
+        "fee_eur": 0.0,
+        "fee_status": "stated",
+        "support_status": "conditional",
+        "support_scope": "A limited number of grants are available to support the attendance of selected participants, with priority given to participants from developing countries.",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "free",
+        "fee_options": []
+      },
+      "topics": [
+        "physics",
+        "statistical physics",
+        "engineering",
+        "neuroscience",
+        "economics"
+      ],
+      "primary_topics": [
+        "physics"
+      ],
+      "secondary_topics": [
+        "statistical physics",
+        "engineering",
+        "neuroscience",
+        "economics"
+      ],
+      "summary": "The Spring College on the Physics of Complex Systems aims to expose students to a selection of topics at the forefront of research during an intensive, 4-week programme.",
+      "summary_zh": "复杂系统物理学春季学院旨在通过为期4周的密集课程，让学生接触研究前沿的一系列专题。",
+      "eligibility": "The Spring College is part of the PCS Master programme and it is open to qualified Master and PhD students, and to young researchers.",
+      "eligibility_zh": "春季学院是PCS硕士项目的一部分，面向符合条件的硕士生、博士生和年轻研究人员开放。",
+      "sessions": []
+    },
+    {
+      "id": "opportunities/spring-school-on-superstring-theory-and-related-topics-c4b17e46",
+      "edition_id": "edition:7b9e693dd982aa85",
+      "programme_id": "programme:559461c698b17b1b",
+      "source_url": "https://indico.ictp.it/event/11419",
+      "application_url": "https://indico.ictp.it/event/11419",
+      "countries": [
+        "Italy"
+      ],
+      "cities": [
+        "Trieste"
+      ],
+      "venues": [],
+      "location_basis": "country_label",
+      "levels": [],
+      "benefits": [],
+      "filter_topics": [
+        "physics"
+      ],
+      "programme_url": "https://lione12138.github.io/summer-school-radar/programmes/spring-school-on-superstring-theory-and-related-topics-a4fd3507.html",
+      "programme_language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/programmes/spring-school-on-superstring-theory-and-related-topics-a4fd3507.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/programmes/spring-school-on-superstring-theory-and-related-topics-a4fd3507.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/spring-school-on-superstring-theory-and-related-topics-a4fd3507.html"
+      },
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/spring-school-on-superstring-theory-and-related-topics-c4b17e46.html",
+      "language_urls": {
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/spring-school-on-superstring-theory-and-related-topics-c4b17e46.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/spring-school-on-superstring-theory-and-related-topics-c4b17e46.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/spring-school-on-superstring-theory-and-related-topics-c4b17e46.html"
+      },
+      "official_url": "https://indico.ictp.it/event/11419",
+      "title": "Spring School on Superstring Theory and Related Topics",
+      "title_zh": "超弦理论及相关专题春季学校",
+      "type": "spring school",
+      "organizer": "ICTP in collaboration with INFN",
+      "organizer_zh": "国际理论物理中心（ICTP）与意大利国家核物理研究所（INFN）",
+      "location": "Budinich Lecture Hall, ICTP, Trieste, Italy",
+      "location_zh": "意大利的里雅斯特，ICTP 布迪尼奇报告厅",
+      "mode": "in-person",
+      "start_date": "2027-04-05",
+      "end_date": "2027-04-09",
+      "duration_days": 5,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-02-15",
+      "application_status": "open",
+      "directory_tier": "funded-or-low-fee",
+      "funding_tier": "low-fee",
+      "financial_summary": "Fee EUR 0",
+      "financial_summary_zh": "免注册费。资助或签证支持申请已于 2026 年 12 月 15 日截止。",
+      "fee": "no registration fee",
+      "fee_eur": 0.0,
+      "funding_available": null,
+      "funding_type": [],
+      "funding_scope": "",
+      "financial_terms": {
+        "participation_fee": "no registration fee",
+        "fee_eur": 0.0,
+        "fee_status": "stated",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "free",
+        "fee_options": []
+      },
+      "topics": [
+        "physics"
+      ],
+      "primary_topics": [
+        "physics"
+      ],
+      "secondary_topics": [],
+      "summary": "The five-day school covers superstring theory and related topics through lectures by specialists in string theory and quantum field theory. Registration is free. The deadline for financial or visa support was 15 December 2026. Only applications without either type of support are due on 15 February 2027.",
+      "summary_zh": "课程为期五天，由弦论与量子场论学者讲授超弦理论及相关专题。免注册费。资助或签证支持申请已于 2026 年 12 月 15 日截止。2027 年 2 月 15 日的截止日期仅适用于无需这两类支持的申请人。",
+      "eligibility": "Theoretical physicists or mathematicians familiar with quantum field theory, general relativity and string theory. Applicants may submit a poster abstract.",
+      "eligibility_zh": "面向具备量子场论、广义相对论与弦论基础的理论物理学者和数学研究者。申请人可提交海报摘要。",
       "sessions": []
     },
     {
@@ -11506,11 +11749,11 @@
       "sessions": []
     },
     {
-      "id": "opportunities/applications-open-sustainera-summer-school-2027-3bb046ac",
-      "edition_id": "edition:cc6827cab27225a4",
+      "id": "opportunities/applications-open-sustainera-summer-school-2027-52f929a5",
+      "edition_id": "edition:a30668caef802833",
       "programme_id": "programme:a836d6e6341e7451",
-      "source_url": "https://sustainera.tlu.ee/applications-open-sustainera-summer-school-2027/?utm_source=chatgpt.com",
-      "application_url": "https://sustainera.tlu.ee/applications-open-sustainera-summer-school-2027/?utm_source=chatgpt.com",
+      "source_url": "https://sustainera.tlu.ee/applications-open-sustainera-summer-school-2027/",
+      "application_url": "https://sustainera.tlu.ee/applications-open-sustainera-summer-school-2027/",
       "countries": [
         "Estonia"
       ],
@@ -11533,13 +11776,13 @@
         "en": "https://lione12138.github.io/summer-school-radar/en/programmes/applications-open-sustainera-summer-school-2fa863d6.html",
         "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/programmes/applications-open-sustainera-summer-school-2fa863d6.html"
       },
-      "url": "https://lione12138.github.io/summer-school-radar/opportunities/applications-open-sustainera-summer-school-2027-3bb046ac.html",
+      "url": "https://lione12138.github.io/summer-school-radar/opportunities/applications-open-sustainera-summer-school-2027-52f929a5.html",
       "language_urls": {
-        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/applications-open-sustainera-summer-school-2027-3bb046ac.html",
-        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/applications-open-sustainera-summer-school-2027-3bb046ac.html",
-        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/applications-open-sustainera-summer-school-2027-3bb046ac.html"
+        "x-default": "https://lione12138.github.io/summer-school-radar/opportunities/applications-open-sustainera-summer-school-2027-52f929a5.html",
+        "en": "https://lione12138.github.io/summer-school-radar/en/opportunities/applications-open-sustainera-summer-school-2027-52f929a5.html",
+        "zh-Hans": "https://lione12138.github.io/summer-school-radar/zh/opportunities/applications-open-sustainera-summer-school-2027-52f929a5.html"
       },
-      "official_url": "https://sustainera.tlu.ee/applications-open-sustainera-summer-school-2027/?utm_source=chatgpt.com",
+      "official_url": "https://sustainera.tlu.ee/applications-open-sustainera-summer-school-2027/",
       "title": "Applications Open: SustainERA Summer School 2027",
       "title_zh": "申请开放：SustainERA Summer School 2027",
       "type": "summer school",
@@ -11586,8 +11829,8 @@
       "secondary_topics": [],
       "summary": "Organised by Tallinn University within the framework of the EU-funded project ERA Chair in Sustainable Futures (SustainERA), with further support from The Baltic University Programme (BUP) , the SustainERA Summer School 2027 will take place on 7–11 June 2027 in Tallinn, Estonia. We invite PhD students from all disciplines who are affiliated with BUP participating universities and whose research relates to sustainability and the ecosocial transition to apply.",
       "summary_zh": "SustainERA Summer School 2027 由 Tallinn University 在欧盟资助项目 ERA Chair in Sustainable Futures（SustainERA）框架下组织，并获得 The Baltic University Programme（BUP）的进一步支持，将于 2027 年 6 月 7–11 日在爱沙尼亚塔林举行。我们邀请来自 BUP 参与大学、研究领域与可持续性及生态社会转型相关的各学科博士生申请。",
-      "eligibility": "PhD student at a BUP participating university; Research clearly connected to sustainability and the ecosocial transition of societies; Demonstrates a clear and strong motivation for participating in the summer school; Articulates a clear understanding of how the summer school will support the participant's research; Equal distribution of participants is also taken into account to ensure diversity of location, country of origin, gender, discipline, and research topic; Participants are required to attend a mandatory online orientation prior to the summer school; Participants must prepare a 20-30 minute presentation about the current state of their research for feedback in small groups on the first two days",
-      "eligibility_zh": "BUP 参与大学的博士生；研究明确涉及可持续性及社会的生态社会转型；对参加暑期学校表现出明确而强烈的动机；清楚说明暑期学校将如何支持其研究；同时考虑参与者均衡分布，以确保地点、原籍国、性别、学科和研究主题的多样性；参与者须在暑期学校开始前参加必修的线上说明会；参与者须准备一场 20-30 分钟的演讲，介绍其研究现状，以便在前两天的小组中获得反馈",
+      "eligibility": "PhD student at a BUP participating university; Research clearly connected to sustainability and the ecosocial transition of societies; Demonstrates a clear and strong motivation for participating in the summer school; Articulates a clear understanding of how the summer school will support the participant's research; Equal distribution of participants is also taken into account to ensure diversity of location, country of origin, gender, discipline, and research topic; Participants are required to attend a mandatory online orientation prior to the summer school and prepare a 20-30 minute presentation about the current state of their research",
+      "eligibility_zh": "BUP 参与大学的博士生；研究明确涉及可持续性及社会的生态社会转型；对参加暑期学校表现出明确而强烈的动机；清楚说明暑期学校将如何支持其研究；同时考虑参与者均衡分布，以确保地点、原籍国、性别、学科和研究主题的多样性；参与者须在暑期学校前参加必修的线上说明会，并准备一场 20-30 分钟的报告，介绍其研究现状",
       "sessions": []
     },
     {
