@@ -11738,6 +11738,10 @@
     "source_type": "research_training_provider",
     "programme_key": "cu-boulder-physics-jila-reu",
     "follow_links": false,
+    "evidence_urls": {
+      "application": "https://www.colorado.edu/physics-jila-reu/application",
+      "programme": "https://www.colorado.edu/physics-jila-reu/program-details"
+    },
     "keywords": [
       "physics",
       "optics"
