@@ -27108,5 +27108,2449 @@
       "linked_fetch_failures": 0,
       "yield_signal": "deadline_unconfirmed"
     }
+  },
+  {
+    "name": "CRDD Drylands Summer School",
+    "health_id": "crdd-drylands-school",
+    "url": "https://www.crdd-kenya.org/careers/career/call-for-applications",
+    "layer": 1,
+    "region": "Africa",
+    "source_type": "research_training_provider",
+    "programme_key": "crdd-drylands-school",
+    "follow_links": false,
+    "keywords": [
+      "dryland ecology",
+      "pastoralism",
+      "development studies"
+    ],
+    "notes": "Field-based training on pastoral resilience in Isiolo County, Kenya. Check eligibility and travel terms.",
+    "notes_zh": "\u80af\u5c3c\u4e9a\u4f0a\u897f\u5965\u6d1b\u90e1\u7267\u533a\u97e7\u6027\u7530\u91ce\u8bad\u7ec3\u3002\u6838\u5bf9\u7533\u8bf7\u8d44\u683c\u548c\u4ea4\u901a\u5b89\u6392\u3002"
+  },
+  {
+    "name": "IDIA Big Data to Big Ideas Summer School",
+    "health_id": "idia-big-data-big-ideas",
+    "url": "https://www.idia.ac.za/bigdata2bigideas/",
+    "layer": 1,
+    "region": "Africa",
+    "source_type": "research_training_provider",
+    "programme_key": "idia-big-data-big-ideas",
+    "follow_links": false,
+    "keywords": [
+      "radio astronomy",
+      "data science"
+    ],
+    "notes": "Postgraduate radio astronomy training in Cape Town. Check practical sessions, site visits and participation costs.",
+    "notes_zh": "\u5f00\u666e\u6566\u7814\u7a76\u751f\u5c04\u7535\u5929\u6587\u6691\u6821\u3002\u6838\u5b9e\u6570\u636e\u5b9e\u64cd\u3001\u8bbe\u65bd\u53c2\u8bbf\u548c\u53c2\u52a0\u8d39\u7528\u3002"
+  },
+  {
+    "name": "CHPC and NITheCS Coding Summer School",
+    "health_id": "chpc-nithecs-coding-school",
+    "url": "https://nicis.ac.za/registration-opens-for-the-2027-chpc-nithecs-coding-summer-school-on-data-science-and-machine-learning/",
+    "layer": 1,
+    "region": "Africa",
+    "source_type": "research_training_provider",
+    "programme_key": "chpc-nithecs-coding-school",
+    "follow_links": false,
+    "keywords": [
+      "data science",
+      "machine learning",
+      "scientific computing"
+    ],
+    "notes": "Check the compulsory in-person component and the assigned venue alongside the online lectures.",
+    "notes_zh": "\u5357\u975e\u6570\u636e\u79d1\u5b66\u4e0e\u673a\u5668\u5b66\u4e60\u7f16\u7a0b\u6691\u6821\u3002\u6838\u5b9e\u7ebf\u4e0a\u8bb2\u5ea7\u4ee5\u5916\u7684\u5fc5\u4fee\u7ebf\u4e0b\u73af\u8282\u548c\u5404\u6559\u5b66\u70b9\u3002"
+  },
+  {
+    "name": "African School on Electronic Structure Methods and Applications",
+    "health_id": "ictp-asesma",
+    "url": "https://indico.ictp.it/event/11433/",
+    "layer": 1,
+    "region": "Africa",
+    "source_type": "research_training_provider",
+    "programme_key": "ictp-asesma",
+    "follow_links": false,
+    "keywords": [
+      "materials science",
+      "computational physics"
+    ],
+    "notes": "The Dakar school combines electronic structure methods and supervised group projects. Check the ICTP call status.",
+    "notes_zh": "\u8fbe\u5580\u5c14\u7535\u5b50\u7ed3\u6784\u8ba1\u7b97\u65b9\u6cd5\u5b66\u6821\u542b\u5bfc\u5e08\u6307\u5bfc\u7684\u5c0f\u7ec4\u7814\u7a76\u3002\u6838\u5bf9 ICTP \u5f53\u5c4a\u7533\u8bf7\u72b6\u6001\u3002"
+  },
+  {
+    "name": "ICTP Ghana School on Non-Equilibrium Physics",
+    "health_id": "ictp-ghana-nonequilibrium",
+    "url": "https://indico.ictp.it/event/11443",
+    "layer": 1,
+    "region": "Africa",
+    "source_type": "research_training_provider",
+    "programme_key": "ictp-ghana-nonequilibrium",
+    "follow_links": false,
+    "keywords": [
+      "statistical physics",
+      "non-equilibrium physics"
+    ],
+    "notes": "Check the Accra training dates and current call status. A poster deadline may differ from the application deadline.",
+    "notes_zh": "\u963f\u514b\u62c9\u975e\u5e73\u8861\u7269\u7406\u5b66\u6821\u3002\u6309\u5f53\u5c4a\u516c\u544a\u6838\u5b9e\u6388\u8bfe\u548c\u62a5\u540d\u65f6\u95f4\uff0c\u533a\u5206\u6d77\u62a5\u622a\u6b62\u65e5\u4e0e\u7533\u8bf7\u622a\u6b62\u65e5\u3002"
+  },
+  {
+    "name": "T\u00dcB\u0130TAK TBAE Astronomy Data Analysis Winter School",
+    "health_id": "tbae-astroda",
+    "url": "https://tbae.tubitak.gov.tr/astronomy-data-analysis-school/",
+    "layer": 1,
+    "region": "Western Asia",
+    "source_type": "research_training_provider",
+    "programme_key": "tbae-astroda",
+    "follow_links": false,
+    "keywords": [
+      "astronomy",
+      "data analysis"
+    ],
+    "notes": "Check the limited in-person places separately from participation by Zoom.",
+    "notes_zh": "\u5929\u6587\u6570\u636e\u5206\u6790\u51ac\u6821\u3002\u7ebf\u4e0b\u540d\u989d\u6709\u9650\uff0c\u987b\u4e0e\u8fdc\u7a0b\u53c2\u4e0e\u65b9\u5f0f\u5206\u5f00\u6838\u5bf9\u3002"
+  },
+  {
+    "name": "ESO Observing School at La Silla",
+    "health_id": "eso-la-silla-observing",
+    "url": "https://www.eso.org/sci/meetings/2027/lasilla_school2027.html",
+    "layer": 1,
+    "region": "Latin America",
+    "source_type": "research_training_provider",
+    "programme_key": "eso-la-silla-observing",
+    "follow_links": false,
+    "keywords": [
+      "astronomy",
+      "observational astrophysics"
+    ],
+    "notes": "Telescope observations and data reduction in Chile. Verify travel support and costs with the school and home institution.",
+    "notes_zh": "\u667a\u5229\u62c9\u897f\u62c9\u5929\u6587\u53f0\u89c2\u6d4b\u4e0e\u6570\u636e\u5904\u7406\u5b66\u6821\u3002\u5206\u522b\u6838\u5b9e\u5b66\u6821\u548c\u6240\u5728\u5355\u4f4d\u63d0\u4f9b\u7684\u5dee\u65c5\u652f\u6301\u3002"
+  },
+  {
+    "name": "USP Ribeir\u00e3o Preto Curso de Ver\u00e3o em Gen\u00e9tica",
+    "health_id": "usp-ribeirao-genetics",
+    "url": "https://veraogen.fmrp.usp.br/inscricoes/",
+    "layer": 1,
+    "region": "Latin America",
+    "source_type": "research_training_provider",
+    "programme_key": "usp-ribeirao-genetics",
+    "follow_links": false,
+    "keywords": [
+      "genetics",
+      "life sciences"
+    ],
+    "notes": "On-site genetics school at the Ribeir\u00e3o Preto medical faculty. Check registration, places and selection dates.",
+    "notes_zh": "\u5723\u4fdd\u7f57\u5927\u5b66\u91cc\u8d1d\u6717\u666e\u96f7\u56fe\u533b\u5b66\u9662\u9057\u4f20\u5b66\u6691\u6821\u3002\u6838\u5b9e\u62a5\u540d\u3001\u540d\u989d\u548c\u5f55\u53d6\u65e5\u671f\u3002"
+  },
+  {
+    "name": "USP Curso de Ver\u00e3o em Pesquisa em Educa\u00e7\u00e3o F\u00edsica e Esporte",
+    "health_id": "usp-sport-research",
+    "url": "https://www.eefe.usp.br/node/2736",
+    "layer": 1,
+    "region": "Latin America",
+    "source_type": "research_training_provider",
+    "programme_key": "usp-sport-research",
+    "follow_links": false,
+    "keywords": [
+      "sport science",
+      "physical education",
+      "research methods"
+    ],
+    "notes": "Check the research modules, attendance dates and payment instructions from the physical education and sport faculty.",
+    "notes_zh": "\u5723\u4fdd\u7f57\u5927\u5b66\u4f53\u80b2\u4e0e\u8fd0\u52a8\u7814\u7a76\u6691\u6821\u3002\u6838\u5bf9\u7814\u7a76\u6a21\u5757\u3001\u4e0a\u8bfe\u65e5\u671f\u548c\u7f34\u8d39\u8bf4\u660e\u3002"
+  },
+  {
+    "name": "Universidad de Chile Escuela de Verano en Matem\u00e1ticas Discretas",
+    "health_id": "uchile-discrete-mathematics",
+    "url": "https://eventos.cmm.uchile.cl/discretas2027/",
+    "layer": 1,
+    "region": "Latin America",
+    "source_type": "research_training_provider",
+    "programme_key": "uchile-discrete-mathematics",
+    "follow_links": false,
+    "keywords": [
+      "discrete mathematics",
+      "combinatorics"
+    ],
+    "notes": "Check the discrete mathematics courses, timetable and registration for the current edition.",
+    "notes_zh": "\u667a\u5229\u5927\u5b66\u79bb\u6563\u6570\u5b66\u6691\u6821\u3002\u6309\u5f53\u5c4a\u8bfe\u8868\u6838\u5b9e\u7814\u7a76\u8bfe\u7a0b\u548c\u62a5\u540d\u529e\u6cd5\u3002"
+  },
+  {
+    "name": "Universidad de Chile Active Faults and Earthquakes Summer School",
+    "health_id": "uchile-active-faults",
+    "url": "https://uchile.cl/noticias/248023/uchile-realizara-la-summer-school-active-faults-and-earthquakes",
+    "layer": 1,
+    "region": "Latin America",
+    "source_type": "research_training_provider",
+    "programme_key": "uchile-active-faults",
+    "follow_links": false,
+    "keywords": [
+      "geology",
+      "seismology",
+      "geophysics"
+    ],
+    "notes": "Check field activities and the student categories eligible for free participation at the engineering faculty.",
+    "notes_zh": "\u667a\u5229\u5927\u5b66\u6d3b\u52a8\u65ad\u5c42\u4e0e\u5730\u9707\u6691\u6821\u3002\u6838\u5b9e\u91ce\u5916\u73af\u8282\u548c\u9002\u7528\u514d\u8d39\u653f\u7b56\u7684\u5b66\u751f\u7c7b\u522b\u3002"
+  },
+  {
+    "name": "Universidad de Santiago de Chile Escuela de Verano FIU",
+    "health_id": "usach-fiu-gut-brain",
+    "url": "https://www.ingenieriabiomedica.usach.cl/?q=noticia%2Fescuela-de-verano-fiu-invitar%C3%A1-explorar-la-conexi%C3%B3n-intestino-cerebro-y-su-impacto-en-la",
+    "layer": 1,
+    "region": "Latin America",
+    "source_type": "research_training_provider",
+    "programme_key": "usach-fiu-gut-brain",
+    "follow_links": false,
+    "keywords": [
+      "neuroscience",
+      "biomedical engineering"
+    ],
+    "notes": "In-person training in Santiago on the gut-brain connection. Check the research audience and registration details.",
+    "notes_zh": "\u5723\u5730\u4e9a\u54e5\u80a0\u8111\u8054\u7cfb\u7814\u7a76\u6691\u6821\u3002\u6838\u5bf9\u7ebf\u4e0b\u8bfe\u7a0b\u3001\u7814\u7a76\u80cc\u666f\u8981\u6c42\u53ca\u62a5\u540d\u529e\u6cd5\u3002"
+  },
+  {
+    "name": "UNTDF Escuela Internacional de Verano en Estudios Ant\u00e1rticos",
+    "health_id": "untdf-antarctic-studies",
+    "url": "https://www.untdf.edu.ar/2026/11/06/la-untdf-abre-la-convocatoria-a-la-escuela-internacional-de-verano-en-estudios-antarticos/",
+    "layer": 1,
+    "region": "Latin America",
+    "source_type": "research_training_provider",
+    "programme_key": "untdf-antarctic-studies",
+    "follow_links": false,
+    "keywords": [
+      "polar science",
+      "antarctic studies"
+    ],
+    "notes": "Ushuaia summer school in Antarctic studies. Verify the training dates, admission conditions and local costs.",
+    "notes_zh": "\u4e4c\u65af\u6000\u4e9a\u5357\u6781\u7814\u7a76\u56fd\u9645\u6691\u6821\u3002\u6838\u5b9e\u57f9\u8bad\u65e5\u671f\u3001\u5f55\u53d6\u6761\u4ef6\u548c\u5f53\u5730\u652f\u51fa\u3002"
+  },
+  {
+    "name": "Escuela Latinoamericana de Verano de Investigaci\u00f3n Operativa",
+    "health_id": "elavio-operations-research",
+    "url": "https://epio.org.ar/2026/09/10/primer-llamado-y-convocatoria-elavio-2027/",
+    "layer": 1,
+    "region": "Latin America",
+    "source_type": "research_training_provider",
+    "programme_key": "elavio-operations-research",
+    "follow_links": false,
+    "keywords": [
+      "operations research",
+      "optimization"
+    ],
+    "notes": "Check the Montevideo school\u2019s regional eligibility, student stage and separate scholarship requirements.",
+    "notes_zh": "\u8499\u5f97\u7ef4\u7684\u4e9a\u62c9\u7f8e\u8fd0\u7b79\u5b66\u6691\u6821\u3002\u5206\u5f00\u6838\u5bf9\u5730\u533a\u3001\u5b66\u4e1a\u9636\u6bb5\u4e0e\u5956\u5b66\u91d1\u7533\u8bf7\u8981\u6c42\u3002"
+  },
+  {
+    "name": "UNAHUR Escuela Internacional de Verano en Educaci\u00f3n F\u00edsica y Curr\u00edculum",
+    "health_id": "unahur-education-curriculum",
+    "url": "https://unahur.edu.ar/escuela-internacional-de-verano-en-educacion-fisica-y-curriculum/",
+    "layer": 1,
+    "region": "Latin America",
+    "source_type": "research_training_provider",
+    "programme_key": "unahur-education-curriculum",
+    "follow_links": false,
+    "keywords": [
+      "physical education",
+      "education research"
+    ],
+    "notes": "On-site seminars in Argentina. Distinguish the selection calendar from the teaching week.",
+    "notes_zh": "\u963f\u6839\u5ef7\u4f53\u80b2\u6559\u80b2\u4e0e\u8bfe\u7a0b\u7814\u7a76\u56fd\u9645\u6691\u6821\u3002\u533a\u5206\u9074\u9009\u65e5\u7a0b\u548c\u7ebf\u4e0b\u6388\u8bfe\u5468\u3002"
+  },
+  {
+    "name": "UNSAM Curso de Verano de Investigaci\u00f3n en Salud",
+    "health_id": "unsam-health-research",
+    "url": "https://noticias.unsam.edu.ar/2026/12/22/chi2027-como-investigamos-en-salud-inscripciones-abiertas/",
+    "layer": 1,
+    "region": "Latin America",
+    "source_type": "research_training_provider",
+    "programme_key": "unsam-health-research",
+    "follow_links": false,
+    "keywords": [
+      "health science",
+      "research methods"
+    ],
+    "notes": "Intensive health research methods course on the Miguelete campus. Check student eligibility and hours.",
+    "notes_zh": "\u7c73\u683c\u83b1\u7279\u6821\u533a\u5065\u5eb7\u7814\u7a76\u65b9\u6cd5\u6691\u671f\u5f3a\u5316\u8bfe\u3002\u6838\u5b9e\u5b66\u751f\u8d44\u683c\u548c\u9762\u6388\u65f6\u95f4\u3002"
+  },
+  {
+    "name": "University of Amsterdam ASPIRE Summer School",
+    "health_id": "uva-aspire-astronomy",
+    "url": "https://aspire.science.uva.nl/index.html",
+    "layer": 1,
+    "region": "continental Europe",
+    "source_type": "research_training_provider",
+    "programme_key": "uva-aspire-astronomy",
+    "follow_links": false,
+    "evidence_urls": {
+      "application": "https://aspire.science.uva.nl/apply.html",
+      "programme": "https://aspire.science.uva.nl/info.html"
+    },
+    "keywords": [
+      "astronomy",
+      "astrophysics"
+    ],
+    "notes": "Six weeks of on-site astronomy research. Verify the application window separately from the summer dates.",
+    "notes_zh": "\u963f\u59c6\u65af\u7279\u4e39\u5927\u5b66\u516d\u5468\u7ebf\u4e0b\u5929\u6587\u7814\u7a76\u6691\u6821\u3002\u5206\u522b\u6838\u5b9e\u7533\u8bf7\u671f\u548c\u6691\u671f\u7814\u7a76\u65f6\u95f4\u3002"
+  },
+  {
+    "name": "Niels Bohr Institute PhD Summer School on Neutrinos",
+    "health_id": "nbi-neutrinos-phd",
+    "url": "https://indico.nbi.ku.dk/event/2335/",
+    "layer": 1,
+    "region": "continental Europe",
+    "source_type": "research_training_provider",
+    "programme_key": "nbi-neutrinos-phd",
+    "follow_links": false,
+    "keywords": [
+      "particle physics",
+      "cosmology",
+      "neutrinos"
+    ],
+    "notes": "Check the limited on-site registration, fee and selection in Copenhagen.",
+    "notes_zh": "\u54e5\u672c\u54c8\u6839\u4e2d\u5fae\u5b50\u535a\u58eb\u6691\u6821\u3002\u6838\u5b9e\u5230\u573a\u540d\u989d\u3001\u6ce8\u518c\u8d39\u4e0e\u9074\u9009\u6761\u4ef6\u3002"
+  },
+  {
+    "name": "University of Bergen Digital Narrative PhD Summer School",
+    "health_id": "uib-digital-narrative",
+    "url": "https://www.uib.no/en/research/research-centres/center-for-digital-narrative/featured/cfp-2027-digital-narrative-phd-summer-school",
+    "layer": 1,
+    "region": "continental Europe",
+    "source_type": "research_training_provider",
+    "programme_key": "uib-digital-narrative",
+    "follow_links": false,
+    "keywords": [
+      "digital humanities",
+      "narrative studies"
+    ],
+    "notes": "Check the tuition waiver separately from competitive travel and accommodation scholarships.",
+    "notes_zh": "\u5351\u5c14\u6839\u5927\u5b66\u6570\u5b57\u53d9\u4e8b\u535a\u58eb\u6691\u6821\u3002\u514d\u5b66\u8d39\u4e0e\u7ade\u4e89\u6027\u5dee\u65c5\u4f4f\u5bbf\u8865\u52a9\u5206\u522b\u6838\u5b9e\u3002"
+  },
+  {
+    "name": "EAJS Summer School on Materiality in Jewish Studies",
+    "health_id": "eajs-materiality",
+    "url": "https://www.eurojewishstudies.org/homepage-announcements/call-for-applications-10-bursaries-for-the-eajs-summer-school-materiality-in-jewish-studies-university-of-hamburg-26-30-july-2027-deadline-15-january-2027/",
+    "layer": 1,
+    "region": "continental Europe",
+    "source_type": "research_training_provider",
+    "programme_key": "eajs-materiality",
+    "follow_links": false,
+    "keywords": [
+      "history",
+      "material culture",
+      "jewish studies"
+    ],
+    "notes": "Check the Hamburg call and the limited bursaries offered by the European Association for Jewish Studies.",
+    "notes_zh": "\u6c49\u5821\u72b9\u592a\u7814\u7a76\u7269\u8d28\u6587\u5316\u6691\u6821\u3002\u6838\u5b9e\u6b27\u6d32\u72b9\u592a\u7814\u7a76\u534f\u4f1a\u63d0\u4f9b\u7684\u6709\u9650\u52a9\u5b66\u91d1\u53ca\u7533\u8bf7\u8981\u6c42\u3002"
+  },
+  {
+    "name": "Toulouse Summer School in Quantitative Social Sciences",
+    "health_id": "tse-quantitative-social-sciences",
+    "url": "https://www.tse-fr.eu/fr/node/256",
+    "layer": 1,
+    "region": "continental Europe",
+    "source_type": "research_training_provider",
+    "programme_key": "tse-quantitative-social-sciences",
+    "follow_links": false,
+    "keywords": [
+      "economics",
+      "quantitative methods",
+      "social science"
+    ],
+    "notes": "Doctoral training hosted by Toulouse School of Economics. Check course prerequisites, fees and application materials.",
+    "notes_zh": "\u56fe\u5362\u5179\u7ecf\u6d4e\u5b66\u9662\u5b9a\u91cf\u793e\u4f1a\u79d1\u5b66\u535a\u58eb\u6691\u6821\u3002\u6838\u5b9e\u5148\u4fee\u6761\u4ef6\u3001\u8d39\u7528\u548c\u7533\u8bf7\u6750\u6599\u3002"
+  },
+  {
+    "name": "EUPeace Summer School on Research, Teaching and Outreach",
+    "health_id": "eupeace-summer-school",
+    "url": "https://www.eupeace.eu/calls/call-for-applications-eupeace-summer-school-2027/",
+    "layer": 1,
+    "region": "continental Europe",
+    "source_type": "research_training_provider",
+    "programme_key": "eupeace-summer-school",
+    "follow_links": false,
+    "keywords": [
+      "cultural studies",
+      "social science",
+      "research methods"
+    ],
+    "notes": "Check doctoral eligibility, partner institutions and the Giessen teaching programme.",
+    "notes_zh": "\u5409\u68ee\u7814\u7a76\u3001\u6559\u5b66\u4e0e\u516c\u5171\u4f20\u64ad\u6691\u6821\u3002\u6838\u5b9e\u535a\u58eb\u751f\u8d44\u683c\u3001\u5408\u4f5c\u9662\u6821\u548c\u6388\u8bfe\u5b89\u6392\u3002"
+  },
+  {
+    "name": "University of Padua Summer School in Space Ethics",
+    "health_id": "padua-space-ethics",
+    "url": "https://www.unipd.it/en/space-ethics",
+    "layer": 1,
+    "region": "continental Europe",
+    "source_type": "research_training_provider",
+    "programme_key": "padua-space-ethics",
+    "follow_links": false,
+    "keywords": [
+      "ethics",
+      "space science",
+      "philosophy"
+    ],
+    "notes": "Check activities in Padua and Asiago and the eligibility of students and researchers.",
+    "notes_zh": "\u7a7a\u95f4\u4f26\u7406\u6691\u6821\u3002\u6838\u5b9e\u5e15\u591a\u74e6\u548c\u963f\u590f\u6208\u4e24\u5730\u7684\u6d3b\u52a8\u5b89\u6392\u4e0e\u7533\u8bf7\u8d44\u683c\u3002"
+  },
+  {
+    "name": "CERN Winter School on Supergravity, Strings and Gauge Theory",
+    "health_id": "cern-winter-supergravity",
+    "url": "https://indico.cern.ch/event/1723862/",
+    "layer": 1,
+    "region": "continental Europe",
+    "source_type": "research_training_provider",
+    "programme_key": "cern-winter-supergravity",
+    "follow_links": false,
+    "keywords": [
+      "theoretical physics",
+      "string theory",
+      "particle physics"
+    ],
+    "notes": "Verify the on-site winter school schedule at CERN and any separate presentation deadlines.",
+    "notes_zh": "\u6b27\u6d32\u6838\u5b50\u7814\u7a76\u4e2d\u5fc3\u8d85\u5f15\u529b\u3001\u5f26\u4e0e\u89c4\u8303\u7406\u8bba\u51ac\u6821\u3002\u533a\u5206\u5230\u573a\u62a5\u540d\u4e0e\u62a5\u544a\u63d0\u4ea4\u671f\u9650\u3002"
+  },
+  {
+    "name": "Summer School Alpbach",
+    "health_id": "alpbach-space-school",
+    "url": "https://www.summerschoolalpbach.at/index.php?file=overview.htm",
+    "layer": 1,
+    "region": "continental Europe",
+    "source_type": "research_training_provider",
+    "programme_key": "alpbach-space-school",
+    "follow_links": false,
+    "keywords": [
+      "planetary science",
+      "space science",
+      "astronomy"
+    ],
+    "notes": "Space mission design in Tyrol. Confirm the annual topic, eligibility and national application arrangements.",
+    "notes_zh": "\u5965\u5730\u5229\u8482\u7f57\u5c14\u7a7a\u95f4\u4efb\u52a1\u8bbe\u8ba1\u6691\u6821\u3002\u6309\u5c4a\u6838\u5bf9\u7814\u7a76\u4e3b\u9898\u3001\u7533\u8bf7\u8d44\u683c\u548c\u5404\u56fd\u7533\u8bf7\u6d41\u7a0b\u3002"
+  },
+  {
+    "name": "Les Houches MaNiTou Summer School on Gravitational Waves",
+    "health_id": "les-houches-manitou",
+    "url": "https://www.houches-school-physics.com/program/program-2027/summer-school-manitou-summer-school-on-gravitational-waves-2027-1739135.kjsp",
+    "layer": 1,
+    "region": "continental Europe",
+    "source_type": "research_training_provider",
+    "programme_key": "les-houches-manitou",
+    "follow_links": false,
+    "keywords": [
+      "astrophysics",
+      "gravitational waves"
+    ],
+    "notes": "Check the gravitational-wave training dates and registration terms at Les Houches.",
+    "notes_zh": "\u6cd5\u56fd\u83b1\u82cf\u4ec0\u5f15\u529b\u6ce2\u6691\u6821\u3002\u6838\u5b9e\u8be5\u671f\u6388\u8bfe\u65e5\u671f\u548c\u6ce8\u518c\u6761\u4ef6\u3002"
+  },
+  {
+    "name": "European Academy for Nursing Science Summer School",
+    "health_id": "eans-nursing-science",
+    "url": "https://www.eansnursing.eu/news/13556218",
+    "layer": 1,
+    "region": "continental Europe",
+    "source_type": "research_training_provider",
+    "programme_key": "eans-nursing-science",
+    "follow_links": false,
+    "keywords": [
+      "nursing",
+      "health science",
+      "research methods"
+    ],
+    "notes": "Check the doctoral training cohort, application documents and Coimbra venue.",
+    "notes_zh": "\u6b27\u6d32\u62a4\u7406\u79d1\u5b66\u7814\u7a76\u6691\u6821\u3002\u6838\u5b9e\u535a\u58eb\u57f9\u8bad\u6279\u6b21\u3001\u7533\u8bf7\u6750\u6599\u548c\u79d1\u82f1\u5e03\u62c9\u573a\u5730\u3002"
+  },
+  {
+    "name": "University of Groningen Migration, Diversity and Discrimination Summer School",
+    "health_id": "groningen-migration-diversity",
+    "url": "https://www.rug.nl/education/summer-winter-schools/religion-equity-environmental-justice/?lang=en",
+    "layer": 1,
+    "region": "continental Europe",
+    "source_type": "research_training_provider",
+    "programme_key": "groningen-migration-diversity",
+    "follow_links": false,
+    "keywords": [
+      "migration studies",
+      "sociology",
+      "inequality"
+    ],
+    "notes": "The school is held in Bilbao. Check eligibility and the requirement to present research in English.",
+    "notes_zh": "\u6bd5\u5c14\u5df4\u9102\u79fb\u6c11\u3001\u591a\u6837\u6027\u4e0e\u6b67\u89c6\u7814\u7a76\u6691\u6821\u3002\u6838\u5b9e\u5165\u9009\u6761\u4ef6\u53ca\u82f1\u8bed\u7814\u7a76\u6c47\u62a5\u8981\u6c42\u3002"
+  },
+  {
+    "name": "European Commission JRC Summer School on Non-Animal Approaches in Science",
+    "health_id": "jrc-non-animal-science",
+    "url": "https://joint-research-centre.ec.europa.eu/events/jrc-summer-school-non-animal-approaches-science-2027-05-24_en",
+    "layer": 1,
+    "region": "continental Europe",
+    "source_type": "research_training_provider",
+    "programme_key": "jrc-non-animal-science",
+    "follow_links": false,
+    "keywords": [
+      "research methods",
+      "toxicology",
+      "life sciences"
+    ],
+    "notes": "Check eligibility and selection for the Joint Research Centre training in Ispra, Italy.",
+    "notes_zh": "\u6b27\u76df\u8054\u5408\u7814\u7a76\u4e2d\u5fc3\u975e\u52a8\u7269\u7814\u7a76\u65b9\u6cd5\u6691\u6821\u3002\u6838\u5b9e\u610f\u5927\u5229\u4f0a\u65af\u666e\u62c9\u7ebf\u4e0b\u8bfe\u7a0b\u7684\u7533\u8bf7\u4e0e\u9009\u62d4\u8981\u6c42\u3002"
+  },
+  {
+    "name": "WTMC Summer School",
+    "health_id": "wtmc-summer-school",
+    "url": "https://www.wtmc.eu/wtmc-summer-school-2026-2/",
+    "layer": 1,
+    "region": "continental Europe",
+    "source_type": "research_training_provider",
+    "programme_key": "wtmc-summer-school",
+    "follow_links": false,
+    "keywords": [
+      "science and technology studies",
+      "science policy"
+    ],
+    "notes": "Check the research theme, enrolment conditions and residential arrangements at Soeterbeeck.",
+    "notes_zh": "\u8377\u5170\u79d1\u5b66\u6280\u672f\u4e0e\u793e\u4f1a\u7814\u7a76\u6691\u6821\u3002\u6838\u5b9e\u5f53\u5c4a\u7814\u7a76\u4e3b\u9898\u3001\u6ce8\u518c\u6761\u4ef6\u548c\u4f4f\u5bbf\u5b89\u6392\u3002"
+  },
+  {
+    "name": "European Regional Science Association Summer School",
+    "health_id": "ersa-regional-science",
+    "url": "https://ersa.org/40th-ersa-summer-school/",
+    "layer": 1,
+    "region": "continental Europe",
+    "source_type": "research_training_provider",
+    "programme_key": "ersa-regional-science",
+    "follow_links": false,
+    "keywords": [
+      "regional science",
+      "economics",
+      "economic geography"
+    ],
+    "notes": "Early-career training in Budapest on regional structural change. Check the research submission requirements.",
+    "notes_zh": "\u5e03\u8fbe\u4f69\u65af\u533a\u57df\u7ed3\u6784\u8f6c\u578b\u6691\u6821\u3002\u6838\u5b9e\u9752\u5e74\u7814\u7a76\u4eba\u5458\u7684\u7814\u7a76\u6750\u6599\u63d0\u4ea4\u8981\u6c42\u3002"
+  },
+  {
+    "name": "University of Pisa Consciousness and Cognition Summer School",
+    "health_id": "pisa-consciousness-cognition",
+    "url": "https://www.unipi.it/en/education/courses/summer-schools/consciousness-and-cognition/",
+    "layer": 1,
+    "region": "continental Europe",
+    "source_type": "research_training_provider",
+    "programme_key": "pisa-consciousness-cognition",
+    "follow_links": false,
+    "keywords": [
+      "cognitive science",
+      "philosophy",
+      "neuroscience"
+    ],
+    "notes": "Check the campus attendance fee and doctoral concessions separately from the online rate.",
+    "notes_zh": "\u6bd4\u8428\u5927\u5b66\u610f\u8bc6\u4e0e\u8ba4\u77e5\u6691\u6821\u3002\u5206\u5f00\u6838\u5b9e\u7ebf\u4e0b\u8d39\u7528\u3001\u535a\u58eb\u751f\u4f18\u60e0\u548c\u7ebf\u4e0a\u8d39\u7387\u3002"
+  },
+  {
+    "name": "University of Pisa Designing Human-Centered AI in an Evolving Society",
+    "health_id": "pisa-human-centered-ai",
+    "url": "https://www.unipi.it/en/education/courses/summer-schools/designing-human-centered-ai-in-evolving-society/",
+    "layer": 1,
+    "region": "continental Europe",
+    "source_type": "research_training_provider",
+    "programme_key": "pisa-human-centered-ai",
+    "follow_links": false,
+    "keywords": [
+      "artificial intelligence",
+      "human-computer interaction"
+    ],
+    "notes": "Check the full-time training week and selection requirements for human-centred AI research.",
+    "notes_zh": "\u6bd4\u8428\u5927\u5b66\u4ee5\u4eba\u4e3a\u672c\u7684\u4eba\u5de5\u667a\u80fd\u7814\u7a76\u8bfe\u7a0b\u3002\u6838\u5bf9\u5168\u65e5\u5236\u6388\u8bfe\u5468\u53ca\u9074\u9009\u8981\u6c42\u3002"
+  },
+  {
+    "name": "WHO Europe Summer School on Systems Thinking and Healthy Ageing",
+    "health_id": "who-systems-thinking-ageing",
+    "url": "https://www.who.int/europe/news-room/articles/item/call-for-applications--2027-summer-school---systems-thinking-and-innovation-for-the-prevention-of-noncommunicable-diseases-and-a-healthy-ageing-population-in-the-who-european-region/",
+    "layer": 1,
+    "region": "continental Europe",
+    "source_type": "research_training_provider",
+    "programme_key": "who-systems-thinking-ageing",
+    "follow_links": false,
+    "keywords": [
+      "public health",
+      "systems science",
+      "ageing"
+    ],
+    "notes": "In-person training in Nice on noncommunicable disease prevention. Check travel and lodging expenses separately.",
+    "notes_zh": "\u5c3c\u65af\u975e\u4f20\u67d3\u6027\u75be\u75c5\u9884\u9632\u4e0e\u5065\u5eb7\u8001\u9f84\u5316\u6691\u6821\u3002\u5355\u72ec\u6838\u5b9e\u4ea4\u901a\u53ca\u4f4f\u5bbf\u652f\u51fa\u3002"
+  },
+  {
+    "name": "European Astrobiology Institute Summer School on Habitable Planets and Moons",
+    "health_id": "eai-habitable-planets",
+    "url": "https://europeanastrobiology.eu/summer-school-2027-1/",
+    "layer": 1,
+    "region": "continental Europe",
+    "source_type": "research_training_provider",
+    "programme_key": "eai-habitable-planets",
+    "follow_links": false,
+    "keywords": [
+      "astrobiology",
+      "planetary science"
+    ],
+    "notes": "Check the La Palma teaching programme, accommodation costs and application terms.",
+    "notes_zh": "\u62c9\u5e15\u5c14\u9a6c\u5c9b\u5b9c\u5c45\u884c\u661f\u4e0e\u536b\u661f\u6691\u6821\u3002\u6838\u5bf9\u6559\u5b66\u5b89\u6392\u3001\u4f4f\u5bbf\u8d39\u548c\u7533\u8bf7\u6761\u4ef6\u3002"
+  },
+  {
+    "name": "IIASA ACT4CAP27 and BrightSpace Summer School",
+    "health_id": "iiasa-act4cap-brightspace",
+    "url": "https://act4cap27.eu/iiasa-summer-school-2027/",
+    "layer": 1,
+    "region": "continental Europe",
+    "source_type": "research_training_provider",
+    "programme_key": "iiasa-act4cap-brightspace",
+    "follow_links": false,
+    "keywords": [
+      "agricultural economics",
+      "policy modelling"
+    ],
+    "notes": "Policy modelling training in Laxenburg, Austria. Check the target research experience and funding terms.",
+    "notes_zh": "\u5965\u5730\u5229\u62c9\u514b\u68ee\u5821\u519c\u4e1a\u653f\u7b56\u5efa\u6a21\u6691\u6821\u3002\u6838\u5b9e\u7814\u7a76\u7ecf\u9a8c\u8981\u6c42\u53ca\u8d44\u52a9\u6761\u4ef6\u3002"
+  },
+  {
+    "name": "ICTP and CCQ School on Computational Approaches and Strongly Correlated Systems",
+    "health_id": "ictp-ccq-correlated-systems",
+    "url": "https://indico.ictp.it/event/11424/",
+    "layer": 1,
+    "region": "continental Europe",
+    "source_type": "research_training_provider",
+    "programme_key": "ictp-ccq-correlated-systems",
+    "follow_links": false,
+    "keywords": [
+      "condensed matter physics",
+      "computational physics"
+    ],
+    "notes": "Check the Trieste computational physics tutorials and eligibility for doctoral and early postdoctoral researchers.",
+    "notes_zh": "\u7684\u91cc\u96c5\u65af\u7279\u5f3a\u5173\u8054\u4f53\u7cfb\u8ba1\u7b97\u65b9\u6cd5\u5b66\u6821\u3002\u6838\u5b9e\u4e0a\u673a\u6559\u7a0b\u548c\u535a\u58eb\u751f\u53ca\u535a\u58eb\u540e\u65e9\u671f\u7814\u7a76\u4eba\u5458\u8d44\u683c\u3002"
+  },
+  {
+    "name": "Cherenkov Telescope Array Observatory Summer School",
+    "health_id": "ctao-summer-school",
+    "url": "https://school.ctao.org/",
+    "layer": 1,
+    "region": "continental Europe",
+    "source_type": "research_training_provider",
+    "programme_key": "ctao-summer-school",
+    "follow_links": false,
+    "evidence_urls": {
+      "application": "https://school.ctao.org/programme/important-dates",
+      "fees": "https://school.ctao.org/application"
+    },
+    "keywords": [
+      "astronomy",
+      "astrophysics",
+      "data analysis"
+    ],
+    "notes": "Check the La Palma application deadline separately from the fee payment date. Confirm the inconsistent notification year with CTAO.",
+    "notes_zh": "\u62c9\u5e15\u5c14\u9a6c\u5c9b\u9ad8\u80fd\u5929\u6587\u6691\u6821\u3002\u5206\u5f00\u6838\u5b9e\u7533\u8bf7\u4e0e\u7f34\u8d39\u622a\u6b62\u65e5\uff0c\u5f55\u53d6\u901a\u77e5\u5e74\u4efd\u5b58\u5728\u7591\u70b9\uff0c\u987b\u5411 CTAO \u6838\u5b9e\u3002"
+  },
+  {
+    "name": "Lancaster Summer Schools in Corpus Linguistics",
+    "health_id": "lancaster-corpus-linguistics",
+    "url": "https://www.lancaster.ac.uk/corpussummerschools/",
+    "layer": 1,
+    "region": "UK",
+    "source_type": "research_training_provider",
+    "follow_links": false,
+    "keywords": [
+      "linguistics",
+      "corpus linguistics",
+      "research methods"
+    ],
+    "notes": "Annual lectures and practical training at Lancaster University. Check the current tracks and distinguish the separate online degree courses.",
+    "notes_zh": "\u5170\u5361\u65af\u7279\u5927\u5b66\u8bed\u6599\u5e93\u8bed\u8a00\u5b66\u6691\u6821\u3002\u6838\u5bf9\u5f53\u5c4a\u5b9e\u64cd\u8bfe\u7a0b\uff0c\u533a\u5206\u53e6\u8bbe\u7684\u5728\u7ebf\u5b66\u4f4d\u8bfe\u7a0b\u3002"
+  },
+  {
+    "name": "Universidade Federal da Para\u00edba Escola de Ver\u00e3o do PPGMAT",
+    "health_id": "ufpb-ppgmat-verao",
+    "url": "https://mat.ufpb.br/pt/eventos/ppgmat-escola-de-verao",
+    "layer": 1,
+    "region": "Latin America",
+    "source_type": "research_training_provider",
+    "follow_links": false,
+    "keywords": [
+      "mathematics",
+      "research methods"
+    ],
+    "notes": "Mathematics training in Brazil. Check each short course and seminar schedule separately within the school calendar.",
+    "notes_zh": "\u5df4\u897f\u5e15\u62c9\u4f0a\u5df4\u8054\u90a6\u5927\u5b66\u6570\u5b66\u6691\u6821\u3002\u6309\u8bfe\u8868\u6838\u5b9e\u5404\u77ed\u8bfe\u4e0e\u7814\u8ba8\u73ed\u7684\u5b9e\u9645\u65e5\u671f\u3002"
+  },
+  {
+    "name": "UTokyo Amgen Scholars Program",
+    "health_id": "utokyo-amgen-scholars",
+    "url": "https://www.u-tokyo.ac.jp/en/prospective-students/amgen_program.html",
+    "layer": 1,
+    "region": "East Asia",
+    "source_type": "research_training_provider",
+    "programme_key": "utokyo-amgen-scholars",
+    "follow_links": false,
+    "keywords": [
+      "biomedical science",
+      "biology"
+    ],
+    "notes": "Verify the Tokyo host laboratory and Asia eligibility for this undergraduate research cohort.",
+    "notes_zh": "\u4e1c\u4eac\u5927\u5b66 Amgen \u672c\u79d1\u6691\u7814\u3002\u6838\u5bf9\u4e9a\u6d32\u5730\u533a\u7533\u8bf7\u8d44\u683c\u548c\u63a5\u6536\u5b9e\u9a8c\u5ba4\u3002"
+  },
+  {
+    "name": "Kyoto University Amgen Scholars Program",
+    "health_id": "kyoto-amgen-scholars",
+    "url": "https://www.kugd.k.kyoto-u.ac.jp/en/amgenscholars",
+    "layer": 1,
+    "region": "East Asia",
+    "source_type": "research_training_provider",
+    "programme_key": "kyoto-amgen-scholars",
+    "follow_links": false,
+    "keywords": [
+      "biomedical science",
+      "biology"
+    ],
+    "notes": "Use Kyoto's own laboratory list, application deadline and support rules for Amgen scholars.",
+    "notes_zh": "\u4eac\u90fd\u5927\u5b66 Amgen \u6691\u7814\u3002\u6309\u4eac\u90fd\u6821\u533a\u5f53\u5c4a\u516c\u544a\u6838\u5bf9\u5b9e\u9a8c\u5ba4\u3001\u7533\u8bf7\u622a\u6b62\u65f6\u95f4\u4e0e\u8d44\u52a9\u3002"
+  },
+  {
+    "name": "The University of Osaka International Summer Program in Science",
+    "health_id": "osaka-science-isp",
+    "url": "https://www.sci.osaka-u.ac.jp/en/international-summer-program-isp/",
+    "layer": 1,
+    "region": "East Asia",
+    "source_type": "research_training_provider",
+    "programme_key": "osaka-science-isp",
+    "follow_links": false,
+    "keywords": [
+      "natural sciences",
+      "physics",
+      "chemistry"
+    ],
+    "notes": "Check host groups and dates for the Graduate School of Science research placement for overseas students.",
+    "notes_zh": "\u5927\u962a\u5927\u5b66\u7406\u5b66\u7814\u7a76\u79d1\u9762\u5411\u6d77\u5916\u5b66\u751f\u7684\u6691\u671f\u7814\u7a76\u9879\u76ee\u3002\u6838\u5bf9\u8bfe\u9898\u7ec4\u53ca\u8fdb\u7ec4\u65f6\u95f4\u3002"
+  },
+  {
+    "name": "National Institute of Genetics NIG-INTERN",
+    "health_id": "nig-intern",
+    "url": "https://www.nig.ac.jp/en/students/nig-intern/",
+    "layer": 1,
+    "region": "East Asia",
+    "source_type": "research_training_provider",
+    "programme_key": "nig-intern",
+    "follow_links": false,
+    "evidence_urls": {
+      "application": "https://www.nig.ac.jp/en/students/application-guideline/"
+    },
+    "keywords": [
+      "genetics",
+      "genomics"
+    ],
+    "notes": "Laboratory research in Japan with a final presentation. Check the separate application guide for the deadline in Japan time.",
+    "notes_zh": "\u65e5\u672c\u56fd\u7acb\u9057\u4f20\u5b66\u7814\u7a76\u6240\u6691\u671f\u5b9e\u9a8c\u5ba4\u7814\u7a76\uff0c\u542b\u7ed3\u9879\u6c47\u62a5\u3002\u7533\u8bf7\u6307\u5357\u7684\u622a\u6b62\u65f6\u95f4\u4ee5\u65e5\u672c\u65f6\u95f4\u4e3a\u51c6\u3002"
+  },
+  {
+    "name": "RIKEN Center for Brain Science Summer Program",
+    "health_id": "riken-cbs-summer",
+    "url": "https://cbs.riken.jp/en/summer/",
+    "layer": 1,
+    "region": "East Asia",
+    "source_type": "research_training_provider",
+    "programme_key": "riken-cbs-summer",
+    "follow_links": false,
+    "tls_trust": "system",
+    "evidence_urls": {
+      "application": "https://cbs.riken.jp/en/summer/apply.html"
+    },
+    "keywords": [
+      "neuroscience",
+      "brain science"
+    ],
+    "notes": "Track internship and lecture options separately. Verify any financial assistance against the chosen plan.",
+    "notes_zh": "RIKEN \u8111\u79d1\u5b66\u6691\u671f\u9879\u76ee\u3002\u533a\u5206\u5b9e\u9a8c\u5ba4\u7814\u7a76\u548c\u8bb2\u5ea7\u65b9\u6848\uff0c\u6309\u6240\u9009\u65b9\u6848\u6838\u5bf9\u8d44\u52a9\u6761\u4ef6\u3002"
+  },
+  {
+    "name": "Hong Kong University of Science and Technology Summer UG Research Program",
+    "health_id": "hkust-summer-ug-research",
+    "url": "https://summercampus.hkust.edu.hk/hkust-summer-ug-research-program",
+    "layer": 1,
+    "region": "East Asia",
+    "source_type": "research_training_provider",
+    "programme_key": "hkust-summer-ug-research",
+    "follow_links": false,
+    "evidence_urls": {
+      "application": "https://summercampus.hkust.edu.hk/summer-school-ug-application"
+    },
+    "keywords": [
+      "science",
+      "engineering",
+      "research methods"
+    ],
+    "notes": "Use the supervised research dates. Check exchange nominations, application costs and the separate housing and services fee.",
+    "notes_zh": "\u9999\u6e2f\u79d1\u6280\u5927\u5b66\u672c\u79d1\u751f\u6691\u7814\u3002\u6309\u5bfc\u5e08\u6307\u5bfc\u7684\u7814\u7a76\u671f\u8ba1\u7b97\u65f6\u957f\uff0c\u6838\u5bf9\u4ea4\u6362\u63d0\u540d\u3001\u7533\u8bf7\u8d39\u548c\u4f4f\u5bbf\u670d\u52a1\u8d39\u3002"
+  },
+  {
+    "name": "Hong Kong Baptist University Physics Summer Research Experience Programme",
+    "health_id": "hkbu-physics-summer-research",
+    "url": "https://physics.hkbu.edu.hk/programme/postgraduate/summer-research-experience-programme",
+    "layer": 1,
+    "region": "East Asia",
+    "source_type": "research_training_provider",
+    "programme_key": "hkbu-physics-summer-research",
+    "follow_links": false,
+    "keywords": [
+      "physics",
+      "materials science"
+    ],
+    "notes": "One month of research in the Department of Physics. Check graduation year restrictions separately from the placement dates.",
+    "notes_zh": "\u9999\u6e2f\u6d78\u4f1a\u5927\u5b66\u7269\u7406\u7cfb\u4e3a\u671f\u4e00\u4e2a\u6708\u7684\u6691\u7814\u3002\u5206\u5f00\u6838\u5bf9\u6bd5\u4e1a\u5e74\u4efd\u8981\u6c42\u548c\u9879\u76ee\u65e5\u7a0b\u3002"
+  },
+  {
+    "name": "Chinese University of Hong Kong Summer Undergraduate Research Programme",
+    "health_id": "cuhk-summer-undergraduate-research",
+    "url": "https://www.summer.cuhk.edu.hk/surp/",
+    "layer": 1,
+    "region": "East Asia",
+    "source_type": "research_training_provider",
+    "programme_key": "cuhk-summer-undergraduate-research",
+    "follow_links": false,
+    "tls_trust": "system",
+    "keywords": [
+      "interdisciplinary research",
+      "science",
+      "engineering"
+    ],
+    "notes": "Verify the current eight-week undergraduate research projects and visiting student eligibility at CUHK.",
+    "notes_zh": "\u9999\u6e2f\u4e2d\u6587\u5927\u5b66\u672c\u79d1\u751f\u6691\u7814\u3002\u6838\u5bf9\u5f53\u5c4a\u516b\u5468\u8bfe\u9898\u548c\u5916\u6821\u5b66\u751f\u7533\u8bf7\u8d44\u683c\u3002"
+  },
+  {
+    "name": "Chinese University of Hong Kong Engineering Summer Research Internship",
+    "health_id": "cuhk-engineering-summer-research",
+    "url": "https://www.erg.cuhk.edu.hk/erg/SummerResearchInternship",
+    "layer": 1,
+    "region": "East Asia",
+    "source_type": "research_training_provider",
+    "programme_key": "cuhk-engineering-summer-research",
+    "follow_links": false,
+    "keywords": [
+      "engineering",
+      "research methods"
+    ],
+    "notes": "Faculty research placements with a report and poster. Check internal eligibility and award conditions independently of SURP.",
+    "notes_zh": "\u9999\u6e2f\u4e2d\u6587\u5927\u5b66\u5de5\u7a0b\u5b66\u9662\u6691\u7814\u8981\u6c42\u63d0\u4ea4\u62a5\u544a\u548c\u6d77\u62a5\u3002\u5355\u72ec\u6838\u5bf9\u6821\u5185\u8d44\u683c\u548c\u5956\u52b1\u6761\u4ef6\uff0c\u4e0e\u5168\u6821 SURP \u533a\u5206\u3002"
+  },
+  {
+    "name": "KAIST Summer Research Internship",
+    "health_id": "kaist-summer-research",
+    "url": "https://summer.kaist.ac.kr/programs/program2",
+    "layer": 1,
+    "region": "East Asia",
+    "source_type": "research_training_provider",
+    "programme_key": "kaist-summer-research",
+    "follow_links": false,
+    "keywords": [
+      "natural sciences",
+      "engineering"
+    ],
+    "notes": "Seven-week laboratory projects for students at partner universities. Check partner status and credit requirements.",
+    "notes_zh": "KAIST \u5408\u4f5c\u9662\u6821\u5b66\u751f\u4e03\u5468\u5b9e\u9a8c\u5ba4\u7814\u7a76\u9879\u76ee\u3002\u6838\u5bf9\u5408\u4f5c\u9662\u6821\u8d44\u683c\u548c\u5b66\u5206\u8981\u6c42\u3002"
+  },
+  {
+    "name": "KAIST KAI-X Summer Research Internship",
+    "health_id": "kaist-kai-x-summer",
+    "url": "https://kai-x.kaist.ac.kr/experience-internship/view",
+    "layer": 1,
+    "region": "East Asia",
+    "source_type": "research_training_provider",
+    "programme_key": "kaist-kai-x-summer",
+    "follow_links": false,
+    "keywords": [
+      "natural sciences",
+      "life sciences"
+    ],
+    "notes": "Research placements for international students in KAIST laboratories. Verify year of study and travel support limits.",
+    "notes_zh": "KAIST KAI-X \u56fd\u9645\u6691\u671f\u5b9e\u9a8c\u5ba4\u7814\u7a76\u3002\u6838\u5bf9\u5728\u8bfb\u5e74\u7ea7\u548c\u5dee\u65c5\u652f\u6301\u4e0a\u9650\u3002"
+  },
+  {
+    "name": "University of Science and Technology of China FuSEP Summer Research",
+    "health_id": "ustc-fusep-summer",
+    "url": "https://fusep.ustc.edu.cn/fusep/",
+    "layer": 1,
+    "region": "East Asia",
+    "source_type": "research_training_provider",
+    "programme_key": "ustc-fusep-summer",
+    "follow_links": false,
+    "keywords": [
+      "natural sciences",
+      "engineering"
+    ],
+    "notes": "Future Scientist Exchange Program in Hefei. Verify the current research projects and scholarship selection terms.",
+    "notes_zh": "\u4e2d\u56fd\u79d1\u5b66\u6280\u672f\u5927\u5b66\u5728\u5408\u80a5\u4e3e\u529e\u7684 FuSEP \u6691\u7814\u3002\u6838\u5b9e\u5f53\u5c4a\u8bfe\u9898\u548c\u5956\u5b66\u91d1\u9074\u9009\u6761\u4ef6\u3002"
+  },
+  {
+    "name": "Shenzhen Loop Area Institute Global Deep Sight Research Program",
+    "health_id": "slai-global-deep-sight",
+    "url": "https://www.slai.edu.cn/en/global-deep-sight-research-program",
+    "layer": 1,
+    "region": "East Asia",
+    "source_type": "research_training_provider",
+    "programme_key": "slai-global-deep-sight",
+    "follow_links": false,
+    "keywords": [
+      "artificial intelligence",
+      "computer science"
+    ],
+    "notes": "Use the dates for each mentored AI research round in Shenzhen and check its own application deadline.",
+    "notes_zh": "\u6df1\u5733\u6cb3\u5957\u5b66\u9662\u4eba\u5de5\u667a\u80fd\u5bfc\u5e08\u5236\u79d1\u7814\u9879\u76ee\u3002\u9010\u6279\u6838\u5bf9\u7814\u7a76\u65e5\u671f\u4e0e\u7533\u8bf7\u622a\u6b62\u65e5\u3002"
+  },
+  {
+    "name": "Shanghai Jiao Tong University Summer Research Internship Program",
+    "health_id": "sjtu-summer-research-internship",
+    "url": "https://global.sjtu.edu.cn/summer-program/",
+    "layer": 1,
+    "region": "East Asia",
+    "source_type": "research_training_provider",
+    "programme_key": "sjtu-summer-research-internship",
+    "follow_links": false,
+    "keywords": [
+      "science",
+      "engineering"
+    ],
+    "notes": "Check the active laboratory roster, student eligibility and placement dates for the university-wide summer call.",
+    "notes_zh": "\u4e0a\u6d77\u4ea4\u901a\u5927\u5b66\u6821\u7ea7\u6691\u7814\u3002\u6838\u5bf9\u5f53\u5c4a\u63a5\u6536\u5b9e\u9a8c\u5ba4\u3001\u5b66\u751f\u8d44\u683c\u548c\u7814\u7a76\u65e5\u671f\u3002"
+  },
+  {
+    "name": "SJTU International Summer School on Physics",
+    "health_id": "sjtu-tdli-physics-school",
+    "url": "https://tdli.sjtu.edu.cn/en/study/page/10330?rootid=10344",
+    "layer": 1,
+    "region": "East Asia",
+    "source_type": "research_training_provider",
+    "programme_key": "sjtu-tdli-physics-school",
+    "follow_links": false,
+    "keywords": [
+      "physics",
+      "particle physics"
+    ],
+    "notes": "Zhiyuan College and Tsung-Dao Lee Institute run specialist lectures and team projects. Verify the current summer school announcement.",
+    "notes_zh": "\u4e0a\u6d77\u4ea4\u901a\u5927\u5b66\u81f4\u8fdc\u5b66\u9662\u4e0e\u674e\u653f\u9053\u7814\u7a76\u6240\u8054\u5408\u4e3e\u529e\u7269\u7406\u6691\u6821\uff0c\u542b\u4e13\u9898\u8bfe\u7a0b\u4e0e\u5c0f\u7ec4\u7814\u7a76\u3002\u6838\u5bf9\u5f53\u5c4a\u901a\u77e5\u3002"
+  },
+  {
+    "name": "Tsung-Dao Lee Institute Astronomy Research Experiences for Undergraduates",
+    "health_id": "tdli-astronomy-reu",
+    "url": "https://tdli.sjtu.edu.cn/en/study/page/10331?rootid=10344",
+    "layer": 1,
+    "region": "East Asia",
+    "source_type": "research_training_provider",
+    "programme_key": "tdli-astronomy-reu",
+    "follow_links": false,
+    "keywords": [
+      "astronomy",
+      "astrophysics"
+    ],
+    "notes": "Supervised astronomy research for early-year undergraduates. Check the current summer placement and application call.",
+    "notes_zh": "\u674e\u653f\u9053\u7814\u7a76\u6240\u5929\u6587\u672c\u79d1\u751f\u6691\u7814\u3002\u6838\u5bf9\u4f4e\u5e74\u7ea7\u5b66\u751f\u7684\u62db\u52df\u6761\u4ef6\u53ca\u5f53\u5c4a\u7814\u7a76\u5b89\u6392\u3002"
+  },
+  {
+    "name": "National Taiwan University Summer+ Research and Culture Program",
+    "health_id": "ntu-plus-research-culture",
+    "url": "https://oia.ntu.edu.tw/short-term-programs/courses/aA19bbecAb5F",
+    "layer": 1,
+    "region": "East Asia",
+    "source_type": "research_training_provider",
+    "programme_key": "ntu-plus-research-culture",
+    "follow_links": false,
+    "keywords": [
+      "science",
+      "engineering",
+      "research methods"
+    ],
+    "notes": "The supervised research course carries five credits alongside two cultural credits. Verify the complete fee for the selected project.",
+    "notes_zh": "\u53f0\u6e7e\u5927\u5b66 Summer+ \u542b\u4e94\u5b66\u5206\u5bfc\u5e08\u5236\u7814\u7a76\u548c\u4e24\u5b66\u5206\u6587\u5316\u8bfe\u7a0b\u3002\u6838\u5bf9\u6240\u9009\u9879\u76ee\u5b8c\u6574\u8d39\u7528\u3002"
+  },
+  {
+    "name": "Academia Sinica Taiwan International Internship Program",
+    "health_id": "academia-sinica-tiip",
+    "url": "https://tigpsip.apps.sinica.edu.tw/index.php",
+    "layer": 1,
+    "region": "East Asia",
+    "source_type": "research_training_provider",
+    "programme_key": "academia-sinica-tiip",
+    "follow_links": false,
+    "evidence_urls": {
+      "programme": "https://tiip.dia.sinica.edu.tw/pages/4048"
+    },
+    "keywords": [
+      "science",
+      "engineering",
+      "interdisciplinary research"
+    ],
+    "notes": "Verify the host mentors and eligibility restrictions. The online application window only covers submissions.",
+    "notes_zh": "\u4e2d\u592e\u7814\u7a76\u9662 TIIP \u7814\u7a76\u9879\u76ee\u3002\u6838\u5bf9\u63a5\u6536\u5bfc\u5e08\u4e0e\u7533\u8bf7\u9650\u5236\uff0c\u7cfb\u7edf\u5f00\u653e\u65f6\u95f4\u4ec5\u4ee3\u8868\u7533\u8bf7\u7a97\u53e3\u3002"
+  },
+  {
+    "name": "Tsinghua University Amgen Scholars Program",
+    "health_id": "tsinghua-amgen-scholars",
+    "url": "https://amgenscholars.com/university/tsinghua-university/",
+    "layer": 1,
+    "region": "East Asia",
+    "source_type": "research_training_provider",
+    "programme_key": "tsinghua-amgen-scholars",
+    "follow_links": false,
+    "keywords": [
+      "biomedical science",
+      "biology"
+    ],
+    "notes": "Sponsor profile for undergraduate laboratory research at Tsinghua. Check the current host call before using dates or support terms.",
+    "notes_zh": "Amgen \u5b98\u65b9\u5217\u51fa\u7684\u6e05\u534e\u5927\u5b66\u672c\u79d1\u5b9e\u9a8c\u5ba4\u6691\u7814\u3002\u6309\u5f53\u5c4a\u6821\u65b9\u901a\u77e5\u6838\u5bf9\u65e5\u671f\u4e0e\u652f\u6301\u6761\u4ef6\u3002"
+  },
+  {
+    "name": "National University of Singapore Amgen Scholars Program",
+    "health_id": "nus-amgen-scholars",
+    "url": "https://amgenscholars.com/university/national-university-of-singapore/",
+    "layer": 1,
+    "region": "Southeast Asia",
+    "source_type": "research_training_provider",
+    "programme_key": "nus-amgen-scholars",
+    "follow_links": false,
+    "keywords": [
+      "biotechnology",
+      "biology"
+    ],
+    "notes": "Sponsor profile for summer research in Singapore. Verify host-specific project choices, eligibility and support.",
+    "notes_zh": "Amgen \u5b98\u65b9\u5217\u51fa\u7684\u65b0\u52a0\u5761\u56fd\u7acb\u5927\u5b66\u6691\u7814\u3002\u6309\u6821\u65b9\u5f53\u5c4a\u516c\u544a\u6838\u5bf9\u8bfe\u9898\u3001\u8d44\u683c\u4e0e\u652f\u6301\u3002"
+  },
+  {
+    "name": "IIT Kanpur RISE Summer Research Internship",
+    "health_id": "iitk-rise-summer",
+    "url": "https://www.iitk.ac.in/oir/iitk-rise-internship-programme",
+    "layer": 1,
+    "region": "South Asia",
+    "source_type": "research_training_provider",
+    "programme_key": "iitk-rise-summer",
+    "follow_links": false,
+    "keywords": [
+      "science",
+      "engineering"
+    ],
+    "notes": "Track the six-to-eight-week on-site summer module for international students. Exclude the virtual winter module and check support separately.",
+    "notes_zh": "\u5370\u5ea6\u7406\u5de5\u5b66\u9662\u574e\u666e\u5c14\u5206\u6821\u9762\u5411\u56fd\u9645\u5b66\u751f\u7684\u6691\u7814\u4e3a\u516d\u81f3\u516b\u5468\u3002\u6392\u9664\u7ebf\u4e0a\u51ac\u5b63\u9879\u76ee\uff0c\u5355\u72ec\u6838\u5b9e\u8d44\u52a9\u3002"
+  },
+  {
+    "name": "IIT Kharagpur GRISHMA Undergraduate Summer Research Program",
+    "health_id": "iitkgp-grishma",
+    "url": "https://kriti.iitkgp.ac.in/programs/GRISHMA",
+    "layer": 1,
+    "region": "South Asia",
+    "source_type": "research_training_provider",
+    "programme_key": "iitkgp-grishma",
+    "follow_links": false,
+    "keywords": [
+      "science",
+      "engineering",
+      "humanities"
+    ],
+    "notes": "Eight-week faculty projects for undergraduates at other institutions in India. Check the current call before applying prior dates.",
+    "notes_zh": "\u5370\u5ea6\u7406\u5de5\u5b66\u9662\u514b\u52d2\u683c\u5e03\u5c14\u5206\u6821\u9762\u5411\u5370\u5ea6\u5176\u4ed6\u9662\u6821\u672c\u79d1\u751f\u7684\u516b\u5468\u6691\u7814\u3002\u6309\u5f53\u5c4a\u901a\u77e5\u6838\u5bf9\u65e5\u671f\u3002"
+  },
+  {
+    "name": "IISER Pune Summer Student Programmes",
+    "health_id": "iiser-pune-summer-students",
+    "url": "https://www.iiserpune.ac.in/SummerStudentProgrammes",
+    "layer": 1,
+    "region": "South Asia",
+    "source_type": "research_training_provider",
+    "programme_key": "iiser-pune-summer-students",
+    "follow_links": false,
+    "keywords": [
+      "natural sciences",
+      "mathematics",
+      "humanities"
+    ],
+    "notes": "Faculty research for students outside IISER Pune. External fellowship recipients use a separate route.",
+    "notes_zh": "IISER Pune \u9762\u5411\u5916\u6821\u5b66\u751f\u7684\u5bfc\u5e08\u5236\u7814\u7a76\u9879\u76ee\u3002\u5df2\u83b7\u5916\u90e8\u7814\u7a76\u5956\u5b66\u91d1\u8005\u4f7f\u7528\u5176\u4ed6\u7533\u8bf7\u6e20\u9053\u3002"
+  },
+  {
+    "name": "Chennai Mathematical Institute Summer Internships",
+    "health_id": "cmi-summer-mathematics",
+    "url": "https://www.cmi.ac.in/admissions/internships.php/",
+    "layer": 1,
+    "region": "South Asia",
+    "source_type": "research_training_provider",
+    "follow_links": false,
+    "keywords": [
+      "mathematics",
+      "computer science"
+    ],
+    "notes": "Check mathematics and computer science summer deadlines separately. Exclude semester placements.",
+    "notes_zh": "\u91d1\u5948\u6570\u5b66\u7814\u7a76\u6240\u6691\u7814\u3002\u6570\u5b66\u548c\u8ba1\u7b97\u673a\u79d1\u5b66\u5404\u6709\u7533\u8bf7\u671f\u9650\uff0c\u6392\u9664\u5b66\u671f\u5236\u5b9e\u4e60\u3002"
+  },
+  {
+    "name": "Indian Institute of Science Q-Daksha Student Internship Program",
+    "health_id": "iisc-q-daksha",
+    "url": "https://iqti.iisc.ac.in/q-daksha/",
+    "layer": 1,
+    "region": "South Asia",
+    "source_type": "research_training_provider",
+    "programme_key": "iisc-q-daksha",
+    "follow_links": false,
+    "keywords": [
+      "quantum technology",
+      "physics"
+    ],
+    "notes": "Stipend-supported quantum research for students enrolled in Karnataka. Check the eligible degree years and host institute.",
+    "notes_zh": "\u5370\u5ea6\u79d1\u5b66\u7814\u7a76\u9662 Q-Daksha \u91cf\u5b50\u7814\u7a76\u9879\u76ee\u63d0\u4f9b\u6d25\u8d34\uff0c\u9650\u5728\u5361\u7eb3\u5854\u514b\u90a6\u5c31\u8bfb\u7684\u5b66\u751f\u3002\u6838\u5bf9\u5e74\u7ea7\u548c\u63a5\u6536\u673a\u6784\u3002"
+  },
+  {
+    "name": "Indian Institute of Space Science and Technology Summer Internship",
+    "health_id": "iist-summer-internship",
+    "url": "https://www.iist.ac.in/summer-internship",
+    "layer": 1,
+    "region": "South Asia",
+    "source_type": "research_training_provider",
+    "programme_key": "iist-summer-internship",
+    "follow_links": false,
+    "keywords": [
+      "space science",
+      "engineering"
+    ],
+    "notes": "Use the June and July summer projects for students from Indian institutions. Separate year-round placements and visiting doctoral schemes.",
+    "notes_zh": "\u5370\u5ea6\u7a7a\u95f4\u79d1\u5b66\u4e0e\u6280\u672f\u7814\u7a76\u6240\u9762\u5411\u5370\u5ea6\u9662\u6821\u5b66\u751f\u7684\u516d\u6708\u81f3\u4e03\u6708\u6691\u7814\u3002\u533a\u5206\u5168\u5e74\u5b9e\u4e60\u548c\u535a\u58eb\u8bbf\u95ee\u9879\u76ee\u3002"
+  },
+  {
+    "name": "Sabanc\u0131 University Program for Undergraduate Research",
+    "health_id": "sabanci-pure-summer",
+    "url": "https://pure.sabanciuniv.edu/requirements.php",
+    "layer": 1,
+    "region": "Western Asia",
+    "source_type": "research_training_provider",
+    "programme_key": "sabanci-pure-summer",
+    "follow_links": false,
+    "evidence_urls": {
+      "programme": "https://pure.sabanciuniv.edu/about.php"
+    },
+    "keywords": [
+      "science",
+      "engineering",
+      "interdisciplinary research"
+    ],
+    "notes": "Check the summer intake for external undergraduates. Shared housing is provided in summer, while travel and meals remain personal costs.",
+    "notes_zh": "Sabanc\u0131 University \u9762\u5411\u5916\u6821\u672c\u79d1\u751f\u7684\u6691\u7814\u3002\u6691\u671f\u63d0\u4f9b\u5408\u4f4f\u5bbf\u820d\uff0c\u4ea4\u901a\u548c\u9910\u996e\u7531\u5b66\u751f\u81ea\u7406\u3002"
+  },
+  {
+    "name": "University of Sydney Science Summer Research Program",
+    "health_id": "sydney-denison-summer",
+    "url": "https://www.sydney.edu.au/scholarships/d/science-summer-research-program.html",
+    "layer": 1,
+    "region": "Australia and New Zealand",
+    "source_type": "research_training_provider",
+    "programme_key": "sydney-denison-summer",
+    "follow_links": false,
+    "keywords": [
+      "natural sciences",
+      "research methods"
+    ],
+    "notes": "Six-week supervised research under the Denison scheme. Check current enrolment and DENR3901 requirements.",
+    "notes_zh": "\u6089\u5c3c\u5927\u5b66 Denison \u516d\u5468\u7406\u5b66\u6691\u7814\u3002\u6838\u5bf9\u5728\u6821\u751f\u8eab\u4efd\u548c DENR3901 \u9009\u8bfe\u8d44\u683c\u3002"
+  },
+  {
+    "name": "University of Sydney Image X Institute Summer Research Program",
+    "health_id": "sydney-image-x-summer",
+    "url": "https://image-x.sydney.edu.au/about-image-x-institute/opportunities/summer-scholarships/",
+    "layer": 1,
+    "region": "Australia and New Zealand",
+    "source_type": "research_training_provider",
+    "programme_key": "sydney-image-x-summer",
+    "follow_links": false,
+    "keywords": [
+      "medical imaging",
+      "physics",
+      "biomedical engineering"
+    ],
+    "notes": "Imaging projects for University of Sydney students in January and February. Check the current project list and scholarship selection.",
+    "notes_zh": "\u6089\u5c3c\u5927\u5b66 Image X \u7814\u7a76\u6240\u4e00\u81f3\u4e8c\u6708\u533b\u5b66\u5f71\u50cf\u6691\u7814\u3002\u6838\u5bf9\u6821\u5185\u8d44\u683c\u3001\u5f53\u5c4a\u8bfe\u9898\u548c\u5956\u5b66\u91d1\u9074\u9009\u6761\u4ef6\u3002"
+  },
+  {
+    "name": "Australian National University Physics Summer Research Scholarships",
+    "health_id": "anu-physics-summer-research",
+    "url": "https://physics.anu.edu.au/study/summerscholarships/",
+    "layer": 1,
+    "region": "Australia and New Zealand",
+    "source_type": "research_training_provider",
+    "programme_key": "anu-physics-summer-research",
+    "follow_links": false,
+    "keywords": [
+      "physics",
+      "natural sciences"
+    ],
+    "notes": "Distinguish scholarships for external students at Australian or New Zealand institutions from the ANU student internship track.",
+    "notes_zh": "\u6fb3\u5927\u5229\u4e9a\u56fd\u7acb\u5927\u5b66\u7269\u7406\u6691\u7814\u3002\u533a\u5206\u9762\u5411\u6fb3\u65b0\u5176\u4ed6\u9ad8\u6821\u5b66\u751f\u7684\u5956\u5b66\u91d1\u548c\u672c\u6821\u5b9e\u4e60\u901a\u9053\u3002"
+  },
+  {
+    "name": "University of Queensland Faculty of Science Summer Research Program",
+    "health_id": "uq-science-summer-research",
+    "url": "https://science.uq.edu.au/student-support/scholarships/summer-and-winter-research/uq-summer-research-program",
+    "layer": 1,
+    "region": "Australia and New Zealand",
+    "source_type": "research_training_provider",
+    "programme_key": "uq-science-summer-research",
+    "follow_links": false,
+    "keywords": [
+      "natural sciences",
+      "research methods"
+    ],
+    "notes": "Six-week research projects. Confirm the faculty's extra undergraduate eligibility criteria and supervisor endorsement.",
+    "notes_zh": "\u6606\u58eb\u5170\u5927\u5b66\u7406\u5b66\u9662\u516d\u5468\u6691\u7814\u3002\u6838\u5b9e\u5b66\u9662\u989d\u5916\u7684\u672c\u79d1\u751f\u8d44\u683c\u8981\u6c42\u548c\u5bfc\u5e08\u786e\u8ba4\u6d41\u7a0b\u3002"
+  },
+  {
+    "name": "University of Queensland Health and Rehabilitation Sciences Summer and Winter Research Projects",
+    "health_id": "uq-shrs-vacation-research",
+    "url": "https://shrs.uq.edu.au/research/research-experience/summer-winter-research-projects",
+    "layer": 1,
+    "region": "Australia and New Zealand",
+    "source_type": "research_training_provider",
+    "follow_links": false,
+    "keywords": [
+      "rehabilitation",
+      "health sciences"
+    ],
+    "notes": "Check each research period and award separately. Students must maintain UQ enrolment throughout the placement.",
+    "notes_zh": "\u6606\u58eb\u5170\u5927\u5b66\u5065\u5eb7\u4e0e\u5eb7\u590d\u79d1\u5b66\u7814\u7a76\u9879\u76ee\u3002\u5206\u522b\u6838\u5bf9\u5bd2\u6691\u5047\u7814\u7a76\u671f\u548c\u5956\u5b66\u91d1\uff0c\u5168\u7a0b\u987b\u4fdd\u7559\u8be5\u6821\u5b66\u7c4d\u3002"
+  },
+  {
+    "name": "University of Queensland Law School Summer and Winter Research Programs",
+    "health_id": "uq-law-vacation-research",
+    "url": "https://law.uq.edu.au/current-students/summer-and-winter-research-programs",
+    "layer": 1,
+    "region": "Australia and New Zealand",
+    "source_type": "research_training_provider",
+    "follow_links": false,
+    "keywords": [
+      "law",
+      "human rights"
+    ],
+    "notes": "Separate summer and winter research calls and deadlines. Eligibility is limited to current UQ undergraduates.",
+    "notes_zh": "\u6606\u58eb\u5170\u5927\u5b66\u6cd5\u5b66\u9662\u7814\u7a76\u9879\u76ee\u9650\u8be5\u6821\u5728\u8bfb\u672c\u79d1\u751f\u3002\u5206\u522b\u6838\u5b9e\u5bd2\u6691\u5047\u8bfe\u9898\u548c\u5404\u81ea\u7533\u8bf7\u671f\u9650\u3002"
+  },
+  {
+    "name": "Flinders University Medicine and Public Health Summer Research Scholarship",
+    "health_id": "flinders-cmph-summer-research",
+    "url": "https://www.flinders.edu.au/scholarships/college-of-medicine-and-public-health-summer-research-scholarship",
+    "layer": 1,
+    "region": "Australia and New Zealand",
+    "source_type": "research_training_provider",
+    "programme_key": "flinders-cmph-summer-research",
+    "follow_links": false,
+    "keywords": [
+      "medicine",
+      "public health"
+    ],
+    "notes": "Four-to-six-week research at FHMRI for eligible Australian university undergraduates. Distinguish the weekly rate from total support.",
+    "notes_zh": "Flinders University \u533b\u5b66\u4e0e\u516c\u5171\u536b\u751f\u6691\u7814\u4e3a\u671f\u56db\u81f3\u516d\u5468\u3002\u6838\u5bf9\u6fb3\u5927\u5229\u4e9a\u9ad8\u6821\u672c\u79d1\u751f\u8d44\u683c\uff0c\u533a\u5206\u6bcf\u5468\u6d25\u8d34\u4e0e\u8d44\u52a9\u603b\u989d\u3002"
+  },
+  {
+    "name": "University of Newcastle Biomedical Sciences and Pharmacy Vacation Scholarship",
+    "health_id": "newcastle-biomedical-vacation",
+    "url": "https://www.newcastle.edu.au/scholarships/SUM_210",
+    "layer": 1,
+    "region": "Australia and New Zealand",
+    "source_type": "research_training_provider",
+    "programme_key": "newcastle-biomedical-vacation",
+    "follow_links": false,
+    "keywords": [
+      "biomedical science",
+      "pharmacy"
+    ],
+    "notes": "Supervised research projects last six to eight weeks within the vacation. Check first- and second-year degree restrictions.",
+    "notes_zh": "\u6fb3\u5927\u5229\u4e9a\u7ebd\u5361\u65af\u5c14\u5927\u5b66\u751f\u7269\u533b\u5b66\u4e0e\u836f\u5b66\u7814\u7a76\u9879\u76ee\u3002\u5047\u671f\u5185\u5b9e\u9645\u7814\u7a76\u4e3a\u516d\u81f3\u516b\u5468\uff0c\u6838\u5bf9\u4e00\u3001\u4e8c\u5e74\u7ea7\u548c\u4e13\u4e1a\u9650\u5236\u3002"
+  },
+  {
+    "name": "UNSW Biotechnology and Biomolecular Sciences Vacation Research Scholarships",
+    "health_id": "unsw-babs-vacation-research",
+    "url": "https://www.unsw.edu.au/science/our-schools/babs/student-life-resources/scholarships/undergraduate-scholarships",
+    "layer": 1,
+    "region": "Australia and New Zealand",
+    "source_type": "research_training_provider",
+    "programme_key": "unsw-babs-vacation-research",
+    "follow_links": false,
+    "keywords": [
+      "biotechnology",
+      "biochemistry",
+      "genetics"
+    ],
+    "notes": "Six-week projects for students at Australian universities. Verify the current school's SVRS dates and minimum year of study.",
+    "notes_zh": "\u65b0\u5357\u5a01\u5c14\u58eb\u5927\u5b66\u751f\u7269\u6280\u672f\u4e0e\u751f\u7269\u5206\u5b50\u79d1\u5b66\u516d\u5468\u6691\u7814\u3002\u6838\u5bf9\u6fb3\u5927\u5229\u4e9a\u9ad8\u6821\u5728\u8bfb\u5e74\u7ea7\u548c\u5f53\u5c4a SVRS \u65e5\u671f\u3002"
+  },
+  {
+    "name": "UC San Diego Engineers for Exploration Summer Research Program",
+    "health_id": "ucsd-engineers-exploration",
+    "url": "https://e4e.ucsd.edu/news-and-updates/2027-summer-reu",
+    "layer": 1,
+    "region": "North America",
+    "source_type": "research_training_provider",
+    "programme_key": "ucsd-engineers-exploration",
+    "follow_links": false,
+    "keywords": [
+      "engineering",
+      "ecology",
+      "computer vision"
+    ],
+    "notes": "The 2027 call requires ten weeks of on-campus research in conservation technology. Review the edition URL annually.",
+    "notes_zh": "2027 \u5c4a\u8981\u6c42\u5728\u6821\u5f00\u5c55\u5341\u5468\u4fdd\u62a4\u6280\u672f\u7814\u7a76\uff0c\u6bcf\u5e74\u6838\u5bf9\u5f53\u5c4a\u516c\u544a\u7f51\u5740\u3002"
+  },
+  {
+    "name": "California State University Monterey Bay Ocean Science REU",
+    "health_id": "csumb-ocean-science-reu",
+    "url": "https://csumb.edu/marinescience/research/research-experiences-for-undergraduates/",
+    "layer": 1,
+    "region": "North America",
+    "source_type": "research_training_provider",
+    "programme_key": "csumb-ocean-science-reu",
+    "follow_links": false,
+    "keywords": [
+      "oceanography",
+      "marine science"
+    ],
+    "notes": "The programme resumes in 2027. The advertised summer window includes travel days.",
+    "notes_zh": "\u9879\u76ee\u4e8e 2027 \u5e74\u6062\u590d\uff0c\u516c\u5e03\u7684\u6691\u671f\u8d77\u6b62\u65e5\u671f\u5305\u542b\u5f80\u8fd4\u4ea4\u901a\u65e5\u3002"
+  },
+  {
+    "name": "University of Arkansas EcoREU",
+    "health_id": "arkansas-eco-reu",
+    "url": "https://biology.uark.edu/academics/undergraduate/eco-reu/",
+    "layer": 1,
+    "region": "North America",
+    "source_type": "research_training_provider",
+    "programme_key": "arkansas-eco-reu",
+    "follow_links": false,
+    "keywords": [
+      "ecology",
+      "environmental science"
+    ],
+    "notes": "Check campus housing and meal arrangements against the rules for students living off campus.",
+    "notes_zh": "\u5206\u522b\u6838\u5bf9\u4f4f\u6821\u548c\u6821\u5916\u4f4f\u5bbf\u5b66\u751f\u7684\u98df\u5bbf\u652f\u6301\u3002"
+  },
+  {
+    "name": "Dauphin Island Sea Lab NSF REU",
+    "health_id": "dauphin-island-marine-reu",
+    "url": "https://www.disl.edu/university-programs/nsf-reu/",
+    "layer": 1,
+    "region": "North America",
+    "source_type": "research_training_provider",
+    "programme_key": "dauphin-island-marine-reu",
+    "follow_links": false,
+    "keywords": [
+      "marine science",
+      "oceanography"
+    ],
+    "notes": "The ten-week marine research programme lists a stipend, campus accommodation and food support.",
+    "notes_zh": "\u5341\u5468\u6d77\u6d0b\u79d1\u7814\u9879\u76ee\u5217\u660e\u6d25\u8d34\u3001\u6821\u5185\u4f4f\u5bbf\u548c\u9910\u8d39\u652f\u6301\u3002"
+  },
+  {
+    "name": "UC Riverside Center for Plant Cell Biology REU",
+    "health_id": "ucr-plant-cell-reu",
+    "url": "https://cepceb.ucr.edu/research-training/reu",
+    "layer": 1,
+    "region": "North America",
+    "source_type": "research_training_provider",
+    "programme_key": "ucr-plant-cell-reu",
+    "follow_links": false,
+    "keywords": [
+      "plant science",
+      "cell biology"
+    ],
+    "notes": "Use the research dates rather than the application window. Check lodging and travel arrangements.",
+    "notes_zh": "\u6309\u79d1\u7814\u6d3b\u52a8\u7684\u8d77\u6b62\u65e5\u671f\u8ba1\u7b97\u65f6\u957f\uff0c\u53e6\u884c\u6838\u5bf9\u7533\u8bf7\u7a97\u53e3\u3001\u4f4f\u5bbf\u53ca\u4ea4\u901a\u5b89\u6392\u3002"
+  },
+  {
+    "name": "Colorado State University Molecular Biosciences REU",
+    "health_id": "csu-molecular-biosciences-reu",
+    "url": "https://www.bmb.colostate.edu/reu-program-description/",
+    "layer": 1,
+    "region": "North America",
+    "source_type": "research_training_provider",
+    "programme_key": "csu-molecular-biosciences-reu",
+    "follow_links": false,
+    "keywords": [
+      "molecular biology",
+      "biochemistry"
+    ],
+    "notes": "Check the molecular biosciences research dates and the current application instructions separately.",
+    "notes_zh": "\u5206\u522b\u6838\u5b9e\u5206\u5b50\u751f\u7269\u79d1\u5b66\u79d1\u7814\u5468\u671f\u4e0e\u672c\u5c4a\u7533\u8bf7\u8bf4\u660e\u3002"
+  },
+  {
+    "name": "University of Kansas The Stressed Life of Cells REU",
+    "health_id": "ku-stressed-cells-reu",
+    "url": "https://mb-reu.ku.edu/",
+    "layer": 1,
+    "region": "North America",
+    "source_type": "research_training_provider",
+    "programme_key": "ku-stressed-cells-reu",
+    "follow_links": false,
+    "keywords": [
+      "cell biology",
+      "molecular biology"
+    ],
+    "notes": "Ten weeks of research in Lawrence. The programme distinguishes the stipend from travel and living support.",
+    "notes_zh": "\u52b3\u4f26\u65af\u5341\u5468\u7ec6\u80de\u751f\u7269\u5b66\u7814\u7a76\u9879\u76ee\uff0c\u533a\u5206\u79d1\u7814\u6d25\u8d34\u4e0e\u5dee\u65c5\u53ca\u751f\u6d3b\u652f\u6301\u3002"
+  },
+  {
+    "name": "UC Berkeley Molecular and Cell Biology NSF REU",
+    "health_id": "berkeley-mcb-reu",
+    "url": "https://mcb.berkeley.edu/nsfreu/",
+    "layer": 1,
+    "region": "North America",
+    "source_type": "research_training_provider",
+    "programme_key": "berkeley-mcb-reu",
+    "follow_links": false,
+    "keywords": [
+      "cell biology",
+      "developmental biology"
+    ],
+    "notes": "Check the housing and food allowance and cap on travel reimbursement for the current cohort.",
+    "notes_zh": "\u6838\u5b9e\u5f53\u5c4a\u4f4f\u5bbf\u3001\u9910\u8865\u548c\u5dee\u65c5\u62a5\u9500\u4e0a\u9650\u3002"
+  },
+  {
+    "name": "University of Notre Dame Biological Sciences REU",
+    "health_id": "notre-dame-bios-reu",
+    "url": "https://academicweb.nd.edu/~biosreu/apply.html",
+    "layer": 1,
+    "region": "North America",
+    "source_type": "research_training_provider",
+    "programme_key": "notre-dame-bios-reu",
+    "follow_links": false,
+    "keywords": [
+      "biology"
+    ],
+    "notes": "The award separates student pay, lab supplies, campus accommodation and capped travel expenses.",
+    "notes_zh": "\u5b66\u751f\u6d25\u8d34\u3001\u5b9e\u9a8c\u5ba4\u8017\u6750\u7ecf\u8d39\u3001\u6821\u5185\u4f4f\u5bbf\u53ca\u9650\u989d\u5dee\u65c5\u62a5\u9500\u5e94\u5206\u5f00\u6838\u7b97\u3002"
+  },
+  {
+    "name": "University of North Dakota Biomedical Sciences REU",
+    "health_id": "und-biomedical-reu",
+    "url": "https://med.und.edu/education-training/biomedical-sciences/reu/index.html",
+    "layer": 1,
+    "region": "North America",
+    "source_type": "research_training_provider",
+    "programme_key": "und-biomedical-reu",
+    "follow_links": false,
+    "keywords": [
+      "biomedical research"
+    ],
+    "notes": "Keep the application closing date separate from the earlier start of review and the notification date.",
+    "notes_zh": "\u533a\u5206\u5ba1\u6838\u5f00\u59cb\u65e5\u3001\u6b63\u5f0f\u7533\u8bf7\u622a\u6b62\u65e5\u4e0e\u901a\u77e5\u65e5\u671f\u3002"
+  },
+  {
+    "name": "University of Rhode Island Biomaterials, Biomedical Engineering, and Biology REU",
+    "health_id": "uri-biomaterials-reu",
+    "url": "https://web.uri.edu/bbb-reu/",
+    "layer": 1,
+    "region": "North America",
+    "source_type": "research_training_provider",
+    "programme_key": "uri-biomaterials-reu",
+    "follow_links": false,
+    "keywords": [
+      "biomedical engineering",
+      "biomaterials"
+    ],
+    "notes": "Check the application dates and project options for this ten-week paid cohort.",
+    "notes_zh": "\u6838\u5b9e\u672c\u5c4a\u5341\u5468\u5e26\u85aa\u79d1\u7814\u9879\u76ee\u7684\u7533\u8bf7\u65e5\u671f\u548c\u7814\u7a76\u9009\u9898\u3002"
+  },
+  {
+    "name": "Rochester Institute of Technology Advanced Manufacturing for Biomedical Applications REU",
+    "health_id": "rit-biomedical-manufacturing-reu",
+    "url": "https://www.rit.edu/engineeringtechnology/nsf-reu-advanced-manufacturing-biomedical-applications",
+    "layer": 1,
+    "region": "North America",
+    "source_type": "research_training_provider",
+    "programme_key": "rit-biomedical-manufacturing-reu",
+    "follow_links": false,
+    "keywords": [
+      "biomedical engineering",
+      "manufacturing"
+    ],
+    "notes": "The 2027 call sets out a stipend, campus housing, a meal allowance and a travel support limit.",
+    "notes_zh": "2027 \u5c4a\u516c\u544a\u5206\u522b\u5217\u660e\u6d25\u8d34\u3001\u6821\u5185\u4f4f\u5bbf\u3001\u9910\u8865\u548c\u5dee\u65c5\u8d44\u52a9\u4e0a\u9650\u3002"
+  },
+  {
+    "name": "Brigham Young University Robotics Pioneers REU",
+    "health_id": "byu-robotics-pioneers-reu",
+    "url": "https://robotics.byu.edu/reu/",
+    "layer": 1,
+    "region": "North America",
+    "source_type": "research_training_provider",
+    "programme_key": "byu-robotics-pioneers-reu",
+    "follow_links": false,
+    "keywords": [
+      "robotics",
+      "engineering"
+    ],
+    "notes": "Check the Provo research window. Travel funding for presenting work is conditional.",
+    "notes_zh": "\u6838\u5b9e\u666e\u7f57\u6c83\u79d1\u7814\u5468\u671f\uff0c\u6210\u679c\u5c55\u793a\u7684\u5dee\u65c5\u8d44\u52a9\u6709\u9644\u52a0\u6761\u4ef6\u3002"
+  },
+  {
+    "name": "University of Kentucky Engineered Bioactive Interfaces and Devices REU",
+    "health_id": "uky-bioactive-devices-reu",
+    "url": "https://ptc.engr.uky.edu/academics/undergraduate-studies/academic-enhancements/undergraduate-research/summer-research",
+    "layer": 1,
+    "region": "North America",
+    "source_type": "research_training_provider",
+    "programme_key": "uky-bioactive-devices-reu",
+    "follow_links": false,
+    "keywords": [
+      "biomedical engineering",
+      "materials science"
+    ],
+    "notes": "Ten weeks of multidisciplinary research. Check the capped relocation benefit separately from campus housing.",
+    "notes_zh": "\u5341\u5468\u8de8\u5b66\u79d1\u7814\u7a76\uff0c\u642c\u8fc1\u8865\u52a9\u8bbe\u4e0a\u9650\uff0c\u4e0e\u6821\u5185\u4f4f\u5bbf\u5206\u5f00\u6838\u5b9e\u3002"
+  },
+  {
+    "name": "University of Illinois Urbana-Champaign Materials Research Science and Engineering Center REU",
+    "health_id": "illinois-mrsec-reu",
+    "url": "https://mrsec.illinois.edu/reu-program",
+    "layer": 1,
+    "region": "North America",
+    "source_type": "research_training_provider",
+    "programme_key": "illinois-mrsec-reu",
+    "follow_links": false,
+    "keywords": [
+      "materials science",
+      "engineering"
+    ],
+    "notes": "Use the undergraduate programme application dates and distinguish them from faculty and outreach schedules.",
+    "notes_zh": "\u6309\u672c\u79d1\u79d1\u7814\u9879\u76ee\u7684\u7533\u8bf7\u65e5\u671f\u6838\u5bf9\uff0c\u907f\u514d\u4e0e\u5bfc\u5e08\u548c\u79d1\u666e\u6d3b\u52a8\u7684\u65e5\u7a0b\u6df7\u6dc6\u3002"
+  },
+  {
+    "name": "University of Utah Physics and Astronomy REU",
+    "health_id": "utah-physics-astronomy-reu",
+    "url": "https://www.physics.utah.edu/reu-opportunities/",
+    "layer": 1,
+    "region": "North America",
+    "source_type": "research_training_provider",
+    "programme_key": "utah-physics-astronomy-reu",
+    "follow_links": false,
+    "keywords": [
+      "physics",
+      "astronomy"
+    ],
+    "notes": "The Salt Lake City programme lists travel costs, a stipend and university housing. Check the time zone of the application deadline.",
+    "notes_zh": "\u76d0\u6e56\u57ce\u9879\u76ee\u5217\u660e\u5f80\u8fd4\u5dee\u65c5\u3001\u6d25\u8d34\u4e0e\u5927\u5b66\u4f4f\u5bbf\uff0c\u6838\u5b9e\u7533\u8bf7\u622a\u6b62\u65f6\u95f4\u6240\u5728\u65f6\u533a\u3002"
+  },
+  {
+    "name": "Kent State University Mathematical Sciences REU",
+    "health_id": "kent-mathematical-sciences-reu",
+    "url": "https://www.kent.edu/math/research-experiences-undergraduates",
+    "layer": 1,
+    "region": "North America",
+    "source_type": "research_training_provider",
+    "programme_key": "kent-mathematical-sciences-reu",
+    "follow_links": false,
+    "keywords": [
+      "mathematics"
+    ],
+    "notes": "Keep the REU research projects and dates separate from other Kent State summer programmes.",
+    "notes_zh": "\u6838\u5b9e\u6570\u5b66\u7cfb REU \u8bfe\u9898\u548c\u65e5\u7a0b\uff0c\u4e0e\u6821\u5185\u5176\u4ed6\u6691\u671f\u9879\u76ee\u533a\u5206\u3002"
+  },
+  {
+    "name": "SickKids Summer Research Program",
+    "health_id": "sickkids-ssure",
+    "url": "https://www.sickkids.ca/en/research/research-training-centre/summer-research-program",
+    "layer": 1,
+    "region": "North America",
+    "source_type": "research_training_provider",
+    "programme_key": "sickkids-ssure",
+    "follow_links": false,
+    "keywords": [
+      "biomedical research",
+      "medicine"
+    ],
+    "notes": "Each research posting has its own application date and work arrangement. Check on-site participation per project.",
+    "notes_zh": "\u9010\u4e2a\u6838\u5b9e\u8bfe\u9898\u7533\u8bf7\u65e5\u548c\u5de5\u4f5c\u5f62\u5f0f\uff0c\u53ea\u6309\u5177\u4f53\u8bfe\u9898\u786e\u8ba4\u5230\u573a\u8981\u6c42\u3002"
+  },
+  {
+    "name": "University of Toronto Healthy Populations Summer Research and Training Program",
+    "health_id": "toronto-nnnhp-undergraduate",
+    "url": "https://healthypopulationsnetwork.utoronto.ca/undergraduate-program-stream",
+    "layer": 1,
+    "region": "North America",
+    "source_type": "research_training_provider",
+    "programme_key": "toronto-nnnhp-undergraduate",
+    "follow_links": false,
+    "keywords": [
+      "public health",
+      "epidemiology"
+    ],
+    "notes": "Follow the undergraduate stream and check its application window against the current application form.",
+    "notes_zh": "\u6838\u5bf9\u672c\u79d1\u7ec4\u7684\u7533\u8bf7\u7a97\u53e3\u53ca\u672c\u5c4a\u62a5\u540d\u8868\u5f00\u653e\u72b6\u6001\u3002"
+  },
+  {
+    "name": "University of Toronto Pathways to Research Excellence Program",
+    "health_id": "toronto-prep-research",
+    "url": "https://canadasrop.ca/apply/",
+    "layer": 1,
+    "region": "North America",
+    "source_type": "research_training_provider",
+    "programme_key": "toronto-prep-research",
+    "follow_links": false,
+    "keywords": [
+      "psychology",
+      "neuroscience"
+    ],
+    "notes": "Distinguish the standard eight-week cohort from placements extended through a separate research award.",
+    "notes_zh": "\u533a\u5206\u5e38\u89c4\u516b\u5468\u7ec4\u4e0e\u83b7\u5f97\u53e6\u4e00\u9879\u79d1\u7814\u8d44\u52a9\u540e\u5ef6\u957f\u7684\u7814\u7a76\u5b89\u6392\u3002"
+  },
+  {
+    "name": "Stanford University Sustainability Undergraduate Research in Geoscience and Engineering",
+    "health_id": "stanford-surge",
+    "url": "https://sustainability.stanford.edu/our-community/access-belonging-community/surge/",
+    "layer": 1,
+    "region": "North America",
+    "source_type": "research_training_provider",
+    "programme_key": "stanford-surge",
+    "follow_links": false,
+    "keywords": [
+      "earth science",
+      "environmental science",
+      "engineering"
+    ],
+    "notes": "Check the residential research dates and funded travel, housing and student stipend terms.",
+    "notes_zh": "\u6838\u5b9e\u9a7b\u6821\u7814\u7a76\u7684\u65e5\u671f\u4ee5\u53ca\u5dee\u65c5\u3001\u4f4f\u5bbf\u548c\u79d1\u7814\u6d25\u8d34\u6761\u4ef6\u3002"
+  },
+  {
+    "name": "University of Georgia Population Biology of Infectious Diseases REU",
+    "health_id": "uga-infectious-diseases-reu",
+    "url": "https://reu.ecology.uga.edu/",
+    "layer": 1,
+    "region": "North America",
+    "source_type": "research_training_provider",
+    "programme_key": "uga-infectious-diseases-reu",
+    "follow_links": false,
+    "keywords": [
+      "ecology",
+      "epidemiology"
+    ],
+    "notes": "The nine-week programme resumes in 2027. Verify the current student application date independently of typical past deadlines.",
+    "notes_zh": "\u4e5d\u5468\u9879\u76ee\u4e8e 2027 \u5e74\u6062\u590d\uff0c\u987b\u6838\u5bf9\u5f53\u5c4a\u5b66\u751f\u7533\u8bf7\u65e5\u671f\uff0c\u4e0d\u6cbf\u7528\u60ef\u5e38\u5f80\u5c4a\u622a\u6b62\u65e5\u3002"
+  },
+  {
+    "name": "University of Kansas ERC EARTH FROST REU",
+    "health_id": "ku-frost-reu",
+    "url": "https://erc-earth.ku.edu/frost-reu-fostering-research-opportunities-sustainable-technologies",
+    "layer": 1,
+    "region": "North America",
+    "source_type": "research_training_provider",
+    "programme_key": "ku-frost-reu",
+    "follow_links": false,
+    "keywords": [
+      "sustainable engineering",
+      "environmental science"
+    ],
+    "notes": "Check the FROST research location for each intake. The 2027 cohort works at the University of Notre Dame.",
+    "notes_zh": "\u53ef\u6301\u7eed\u6280\u672f\u7814\u7a76\u9879\u76ee\u7531\u582a\u8428\u65af\u5927\u5b66\u53d1\u5e03\u30022027 \u5c4a\u5728\u5723\u6bcd\u5927\u5b66\u5f00\u5c55\u7814\u7a76\uff0c\u5730\u70b9\u6309\u5c4a\u6838\u5b9e\u3002"
+  },
+  {
+    "name": "University of Wisconsin\u2013Madison Chemistry and Chemical Engineering REU",
+    "health_id": "wisconsin-chem-cbe-reu",
+    "url": "https://reucbe.chem.wisc.edu/",
+    "layer": 1,
+    "region": "North America",
+    "source_type": "research_training_provider",
+    "programme_key": "wisconsin-chem-cbe-reu",
+    "follow_links": false,
+    "keywords": [
+      "chemistry",
+      "chemical engineering"
+    ],
+    "notes": "Use the Madison research cohort dates and check the separate food allowance, housing and travel support.",
+    "notes_zh": "\u6309\u9ea6\u8fea\u900a\u79d1\u7814\u9879\u76ee\u7684\u65e5\u671f\u6838\u5b9e\uff0c\u53e6\u884c\u6838\u5bf9\u9910\u8865\u3001\u4f4f\u5bbf\u548c\u4ea4\u901a\u652f\u6301\u3002"
+  },
+  {
+    "name": "Yale University Wu Tsai Institute Undergraduate Fellowships",
+    "health_id": "yale-wu-tsai-undergrad",
+    "url": "https://wti.yale.edu/initiatives/undergraduate",
+    "layer": 1,
+    "region": "North America",
+    "source_type": "research_training_provider",
+    "programme_key": "yale-wu-tsai-undergrad",
+    "follow_links": false,
+    "keywords": [
+      "neuroscience",
+      "cognitive science"
+    ],
+    "notes": "Review Yale student eligibility and the distinction between the application deadline and the start of research.",
+    "notes_zh": "\u6838\u5b9e\u8036\u9c81\u5728\u6821\u751f\u8d44\u683c\uff0c\u533a\u5206\u7533\u8bf7\u622a\u6b62\u65e5\u4e0e\u7814\u7a76\u5f00\u59cb\u65e5\u3002"
+  },
+  {
+    "name": "Oregon State University GROW With Us REEU",
+    "health_id": "oregon-state-grow-reeu",
+    "url": "https://agsci.oregonstate.edu/research-and-extension-experiences-undergraduates",
+    "layer": 1,
+    "region": "North America",
+    "source_type": "research_training_provider",
+    "programme_key": "oregon-state-grow-reeu",
+    "follow_links": false,
+    "keywords": [
+      "agriculture",
+      "artificial intelligence"
+    ],
+    "notes": "Check research sites across Oregon and project dates for this paid agricultural research and extension programme.",
+    "notes_zh": "\u6838\u5b9e\u4fc4\u52d2\u5188\u5dde\u4e0d\u540c\u7814\u7a76\u70b9\u548c\u5e26\u85aa\u519c\u4e1a\u79d1\u7814\u4e0e\u63a8\u5e7f\u9879\u76ee\u7684\u65e5\u7a0b\u3002"
+  },
+  {
+    "name": "University of Georgia Food and Agriculture Research and Extension Experience",
+    "health_id": "uga-food-agriculture-reeu",
+    "url": "https://engineering.uga.edu/research/undergraduate-research-opportunities/fareeu/",
+    "layer": 1,
+    "region": "North America",
+    "source_type": "research_training_provider",
+    "programme_key": "uga-food-agriculture-reeu",
+    "follow_links": false,
+    "keywords": [
+      "agriculture",
+      "engineering"
+    ],
+    "notes": "Eight weeks of faculty-led work in Athens, Georgia. Use the student submission date separately from April selection notices.",
+    "notes_zh": "\u5728\u4f50\u6cbb\u4e9a\u5dde\u96c5\u5178\u5e02\u5f00\u5c55\u516b\u5468\u5bfc\u5e08\u6307\u5bfc\u7814\u7a76\uff0c\u533a\u5206\u5b66\u751f\u63d0\u4ea4\u65e5\u548c\u56db\u6708\u5f55\u53d6\u901a\u77e5\u3002"
+  },
+  {
+    "name": "Colorado State University Applied Research and IPM for Dryland Systems REEU",
+    "health_id": "csu-arids-reeu",
+    "url": "https://agsci.colostate.edu/agbio/ipm/reeu-information/",
+    "layer": 1,
+    "region": "North America",
+    "source_type": "research_training_provider",
+    "programme_key": "csu-arids-reeu",
+    "follow_links": false,
+    "keywords": [
+      "agriculture",
+      "ecology"
+    ],
+    "notes": "The eight-week programme lists a stipend, lodging and meals and travel reimbursement.",
+    "notes_zh": "\u516b\u5468\u65f1\u5730\u7efc\u5408\u866b\u5bb3\u7ba1\u7406\u7814\u7a76\u9879\u76ee\u5217\u660e\u6d25\u8d34\u3001\u98df\u5bbf\u548c\u5dee\u65c5\u62a5\u9500\u3002"
+  },
+  {
+    "name": "Cornell University CROPPS Research Experiences for Undergraduates",
+    "health_id": "cornell-cropps-reu",
+    "url": "https://cropps.cornell.edu/broader-impact/research-experience-for-undergrads/",
+    "layer": 1,
+    "region": "North America",
+    "source_type": "research_training_provider",
+    "programme_key": "cornell-cropps-reu",
+    "follow_links": false,
+    "keywords": [
+      "plant science",
+      "engineering"
+    ],
+    "notes": "Check the CROPPS call for the application deadline and confirm the host site for each research project.",
+    "notes_zh": "\u53ef\u7f16\u7a0b\u690d\u7269\u7cfb\u7edf\u7814\u7a76\u6691\u7814\u3002\u6309\u5f53\u5c4a\u516c\u544a\u6838\u5b9e\u7533\u8bf7\u622a\u6b62\u65e5\u53ca\u5404\u8bfe\u9898\u5b9e\u9645\u63a5\u6536\u5730\u70b9\u3002"
+  },
+  {
+    "name": "Rice University Plant Invasion REU",
+    "health_id": "rice-plant-invasion-reu",
+    "url": "https://reu.rice.edu/plant-invasion-reu",
+    "layer": 1,
+    "region": "North America",
+    "source_type": "research_training_provider",
+    "programme_key": "rice-plant-invasion-reu",
+    "follow_links": false,
+    "keywords": [
+      "ecology",
+      "botany"
+    ],
+    "notes": "The ten-week ecology project targets a Houston-area community college student. Check the specific eligibility restriction.",
+    "notes_zh": "\u5341\u5468\u751f\u6001\u7814\u7a76\u9762\u5411\u4f11\u65af\u6566\u5730\u533a\u793e\u533a\u5b66\u9662\u5b66\u751f\uff0c\u987b\u6838\u5bf9\u5730\u57df\u4e0e\u9662\u6821\u9650\u5236\u3002"
+  },
+  {
+    "name": "Washington State University Agriculture in a Changing Climate REEU",
+    "health_id": "wsu-agriculture-climate-reeu",
+    "url": "https://ibc.wsu.edu/undergraduate-summer-research/",
+    "layer": 1,
+    "region": "North America",
+    "source_type": "research_training_provider",
+    "programme_key": "wsu-agriculture-climate-reeu",
+    "follow_links": false,
+    "keywords": [
+      "agriculture",
+      "climate science"
+    ],
+    "notes": "Check weekday and calendar date consistency. The programme prorates support for late starters.",
+    "notes_zh": "\u6838\u5bf9\u65e5\u671f\u4e0e\u661f\u671f\u662f\u5426\u4e00\u81f4\uff0c\u5ef6\u8fdf\u5165\u7ec4\u8005\u7684\u6d25\u8d34\u6309\u53c2\u52a0\u65f6\u957f\u8c03\u6574\u3002"
+  },
+  {
+    "name": "University of Illinois Chicago Summer Research Opportunities Program",
+    "health_id": "uic-srop",
+    "url": "https://undergradresearch.uic.edu/about-us/programs/summer-research-opportunities-program-for-undergraduates/",
+    "layer": 1,
+    "region": "North America",
+    "source_type": "research_training_provider",
+    "programme_key": "uic-srop",
+    "follow_links": false,
+    "keywords": [
+      "interdisciplinary research"
+    ],
+    "notes": "Check eligibility for graduating seniors and the specific UIC summer schedule.",
+    "notes_zh": "\u6838\u5b9e\u5e94\u5c4a\u6bd5\u4e1a\u751f\u7684\u9644\u52a0\u7533\u8bf7\u6761\u4ef6\u53ca\u829d\u52a0\u54e5\u6821\u533a\u65e5\u7a0b\u3002"
+  },
+  {
+    "name": "Penn State Summer Research Opportunities Program",
+    "health_id": "penn-state-srop",
+    "url": "https://gradschool.psu.edu/engagement/summer-research-opportunities",
+    "layer": 1,
+    "region": "North America",
+    "source_type": "research_training_provider",
+    "programme_key": "penn-state-srop",
+    "follow_links": false,
+    "keywords": [
+      "interdisciplinary research"
+    ],
+    "notes": "Use the Penn State call and confirm which undergraduate status requirements apply to the current cohort.",
+    "notes_zh": "\u4ee5\u5bbe\u5dde\u5dde\u7acb\u5927\u5b66\u672c\u5c4a\u516c\u544a\u6838\u5b9e\u672c\u79d1\u5728\u8bfb\u8d44\u683c\u3002"
+  },
+  {
+    "name": "Georgia Tech Human Neuroscience Techniques and Training REU",
+    "health_id": "gatech-human-neuroscience-reu",
+    "url": "https://reu.neuroscience.gatech.edu/",
+    "layer": 1,
+    "region": "North America",
+    "source_type": "research_training_provider",
+    "programme_key": "gatech-human-neuroscience-reu",
+    "follow_links": false,
+    "keywords": [
+      "neuroscience",
+      "psychology"
+    ],
+    "notes": "Separate the application period from the residency. The announcement lists a stipend and housing.",
+    "notes_zh": "\u533a\u5206\u7533\u8bf7\u7a97\u53e3\u4e0e\u9a7b\u6821\u7814\u7a76\u65e5\u671f\uff0c\u516c\u544a\u5217\u660e\u6d25\u8d34\u548c\u4f4f\u5bbf\u3002"
+  },
+  {
+    "name": "College of Staten Island Computer Science REU",
+    "health_id": "csi-cuny-cs-reu",
+    "url": "https://www.csi.cuny.edu/academics-and-research/departments-programs/computer-science/research-experiences-undergraduates-reu",
+    "layer": 1,
+    "region": "North America",
+    "source_type": "research_training_provider",
+    "programme_key": "csi-cuny-cs-reu",
+    "follow_links": false,
+    "keywords": [
+      "computer science"
+    ],
+    "notes": "The announcement distinguishes registration opening, admission notices and research dates. Check each before publication.",
+    "notes_zh": "\u516c\u544a\u5206\u522b\u5217\u51fa\u62a5\u540d\u5f00\u653e\u65e5\u3001\u5f55\u53d6\u901a\u77e5\u548c\u7814\u7a76\u65e5\u671f\uff0c\u987b\u9010\u9879\u6838\u5bf9\u3002"
+  },
+  {
+    "name": "University of Tennessee at Chattanooga iCompBio REU",
+    "health_id": "utc-icompbio-reu",
+    "url": "https://www.utc.edu/engineering-and-computer-science/programs/undergraduate-programs/computer-science-and-engineering/research/icompbio-reu",
+    "layer": 1,
+    "region": "North America",
+    "source_type": "research_training_provider",
+    "programme_key": "utc-icompbio-reu",
+    "follow_links": false,
+    "keywords": [
+      "computational biology",
+      "computer science"
+    ],
+    "notes": "The on-site research schedule is tentative. Verify the application window separately from rolling review and remote options.",
+    "notes_zh": "\u7ebf\u4e0b\u6691\u7814\u65e5\u671f\u6682\u5b9a\u3002\u5206\u522b\u6838\u5b9e\u7533\u8bf7\u7a97\u53e3\u3001\u5f00\u59cb\u5ba1\u9605\u6750\u6599\u7684\u65f6\u95f4\u548c\u53ef\u9009\u8fdc\u7a0b\u5b89\u6392\u3002"
+  },
+  {
+    "name": "Caltech Summer Undergraduate Research Fellowships",
+    "health_id": "caltech-campus-surf",
+    "url": "https://sfp.caltech.edu/undergraduate-research/programs/surf",
+    "layer": 1,
+    "region": "North America",
+    "source_type": "research_training_provider",
+    "programme_key": "caltech-campus-surf",
+    "follow_links": false,
+    "keywords": [
+      "interdisciplinary research"
+    ],
+    "notes": "Track SURF at Caltech separately from LIGO and JPL opportunities. Check mentor and proposal requirements.",
+    "notes_zh": "\u533a\u5206 Caltech \u6821\u672c\u90e8\u3001LIGO \u548c JPL \u9879\u76ee\uff0c\u6838\u5b9e\u5bfc\u5e08\u548c\u7533\u8bf7\u63d0\u6848\u8981\u6c42\u3002"
+  },
+  {
+    "name": "Purdue University Summer Undergraduate Research Fellowships",
+    "health_id": "purdue-surf",
+    "url": "https://engineering.purdue.edu/Engr/Academics/Research/Research/EURO/students/about-SURF",
+    "layer": 1,
+    "region": "North America",
+    "source_type": "research_training_provider",
+    "programme_key": "purdue-surf",
+    "follow_links": false,
+    "keywords": [
+      "engineering"
+    ],
+    "notes": "Keep the earlier J-1 visa application date distinct from the general priority deadline and rolling review.",
+    "notes_zh": "\u533a\u5206 J-1 \u7b7e\u8bc1\u7533\u8bf7\u8005\u63d0\u524d\u622a\u6b62\u65e5\u3001\u4e00\u822c\u4f18\u5148\u622a\u6b62\u65e5\u548c\u6eda\u52a8\u5ba1\u6838\u3002"
+  },
+  {
+    "name": "Rice University Summer Undergraduate Research Fellowships",
+    "health_id": "rice-undergraduate-surf",
+    "url": "https://ouri.rice.edu/surf",
+    "layer": 1,
+    "region": "North America",
+    "source_type": "research_training_provider",
+    "programme_key": "rice-undergraduate-surf",
+    "follow_links": false,
+    "keywords": [
+      "interdisciplinary research"
+    ],
+    "notes": "Check the Rice undergraduate enrolment and prior research experience criteria.",
+    "notes_zh": "\u6838\u5b9e\u83b1\u65af\u5927\u5b66\u672c\u79d1\u5728\u8bfb\u8d44\u683c\u53ca\u65e2\u5f80\u7814\u7a76\u7ecf\u5386\u8981\u6c42\u3002"
+  },
+  {
+    "name": "Rochester Institute of Technology Multimessenger Astrophysics REU",
+    "health_id": "rit-multimessenger-reu",
+    "url": "https://www.rit.edu/ccrg/research-experience-undergraduates-multimessenger-astrophysics",
+    "layer": 1,
+    "region": "North America",
+    "source_type": "research_training_provider",
+    "programme_key": "rit-multimessenger-reu",
+    "follow_links": false,
+    "keywords": [
+      "astrophysics",
+      "astronomy"
+    ],
+    "notes": "Verify the summer research dates separately from follow-on support for presenting the work.",
+    "notes_zh": "\u6691\u671f\u7814\u7a76\u65e5\u7a0b\u4e0e\u540e\u7eed\u5b66\u672f\u6210\u679c\u5c55\u793a\u652f\u6301\u5e94\u5206\u522b\u6838\u5b9e\u3002"
+  },
+  {
+    "name": "Center for Astrophysics Harvard & Smithsonian AstroAI Summer Program",
+    "health_id": "harvard-cfa-astroai",
+    "url": "https://astroai.cfa.harvard.edu/summer/index.html",
+    "layer": 1,
+    "region": "North America",
+    "source_type": "research_training_provider",
+    "programme_key": "harvard-cfa-astroai",
+    "follow_links": false,
+    "keywords": [
+      "astrophysics",
+      "artificial intelligence"
+    ],
+    "notes": "Check the application cutoff and the stipend, travel and accommodation terms for the summer cohort.",
+    "notes_zh": "\u6838\u5b9e\u5929\u4f53\u7269\u7406\u4e0e\u4eba\u5de5\u667a\u80fd\u6691\u7814\u7684\u7533\u8bf7\u622a\u6b62\u65e5\u53ca\u6d25\u8d34\u3001\u5dee\u65c5\u548c\u4f4f\u5bbf\u6761\u4ef6\u3002"
+  },
+  {
+    "name": "EPFL School of Life Sciences Summer Research Program",
+    "health_id": "epfl-life-sciences-srp",
+    "url": "https://www.epfl.ch/schools/sv/education/summer-research-program/",
+    "layer": 1,
+    "region": "continental Europe",
+    "source_type": "research_training_provider",
+    "programme_key": "epfl-life-sciences-srp",
+    "follow_links": false,
+    "keywords": [
+      "life sciences",
+      "bioengineering",
+      "biophysics"
+    ],
+    "notes": "Eight weeks of laboratory research in Lausanne. Check the portal status before treating an intake as open.",
+    "notes_zh": "\u6d1b\u6851\u751f\u547d\u79d1\u5b66\u5b9e\u9a8c\u5ba4\u6691\u671f\u79d1\u7814\u9879\u76ee\uff0c\u4e3a\u671f\u516b\u5468\u3002\u4ee5\u5f53\u5c4a\u7533\u8bf7\u5165\u53e3\u72b6\u6001\u4e3a\u51c6\u3002"
+  },
+  {
+    "name": "ETH Zurich Student Summer Research Fellowship in Computer Science",
+    "health_id": "eth-student-summer-research-fellowship",
+    "url": "https://inf.ethz.ch/studies/summer-research-fellowship/how-to-apply.html",
+    "layer": 1,
+    "region": "continental Europe",
+    "source_type": "research_training_provider",
+    "programme_key": "eth-student-summer-research-fellowship",
+    "follow_links": false,
+    "keywords": [
+      "computer science",
+      "artificial intelligence"
+    ],
+    "notes": "Check the computer science fellowship application window, eligibility and required attendance in Zurich.",
+    "notes_zh": "\u82cf\u9ece\u4e16\u8ba1\u7b97\u673a\u79d1\u5b66\u6691\u671f\u7814\u7a76\u5956\u5b66\u91d1\u3002\u6838\u5b9e\u7533\u8bf7\u7a97\u53e3\u3001\u8d44\u683c\u548c\u5230\u6821\u8981\u6c42\u3002"
+  },
+  {
+    "name": "Summer@EPFL Computer and Communication Sciences",
+    "health_id": "epfl-summer-computer-science",
+    "url": "https://summer.epfl.ch/",
+    "layer": 1,
+    "region": "continental Europe",
+    "source_type": "research_training_provider",
+    "programme_key": "epfl-summer-computer-science",
+    "follow_links": false,
+    "keywords": [
+      "computer science",
+      "communication systems"
+    ],
+    "notes": "Summer placements in EPFL research groups. Distinguish the next application deadline from the research dates.",
+    "notes_zh": "EPFL \u8ba1\u7b97\u673a\u4e0e\u901a\u4fe1\u79d1\u5b66\u7814\u7a76\u7ec4\u6691\u671f\u9879\u76ee\u3002\u6ce8\u610f\u533a\u5206\u4e0b\u4e00\u8f6e\u7533\u8bf7\u622a\u6b62\u65e5\u548c\u7814\u7a76\u65e5\u671f\u3002"
+  },
+  {
+    "name": "University of Fribourg Bio-Inspired Materials Undergraduate Summer Research Internship",
+    "health_id": "fribourg-bioinspired-uri",
+    "url": "https://www.bioinspired-materials.ch/en/education/summerschool/uri-application-process/",
+    "layer": 1,
+    "region": "continental Europe",
+    "source_type": "research_training_provider",
+    "programme_key": "fribourg-bioinspired-uri",
+    "follow_links": false,
+    "keywords": [
+      "materials science",
+      "chemistry",
+      "biology"
+    ],
+    "notes": "The NCCR application page lists seasonal research placements. Check the host laboratory for each project.",
+    "notes_zh": "\u5f17\u91cc\u5821\u5927\u5b66\u4eff\u751f\u6750\u6599\u672c\u79d1\u751f\u6691\u671f\u79d1\u7814\u9879\u76ee\u3002\u6309\u8bfe\u9898\u6838\u5b9e\u63a5\u6536\u5b9e\u9a8c\u5ba4\u53ca\u5f53\u5c4a\u8981\u6c42\u3002"
+  },
+  {
+    "name": "University of Cambridge Amgen Scholars Programme",
+    "health_id": "cambridge-amgen-scholars",
+    "url": "https://amgenscholars.bio.cam.ac.uk/cambridge-programme/guide-applying",
+    "layer": 1,
+    "region": "UK",
+    "source_type": "research_training_provider",
+    "programme_key": "cambridge-amgen-scholars",
+    "follow_links": false,
+    "keywords": [
+      "biomedical research",
+      "biology"
+    ],
+    "notes": "Cambridge application guide for undergraduate research in Europe. Keep the student deadline separate from reference submission.",
+    "notes_zh": "\u5251\u6865\u5927\u5b66 Amgen Scholars \u672c\u79d1\u751f\u79d1\u7814\u9879\u76ee\u3002\u533a\u5206\u5b66\u751f\u7533\u8bf7\u548c\u63a8\u8350\u4fe1\u63d0\u4ea4\u671f\u9650\u3002"
+  },
+  {
+    "name": "Karolinska Institutet Amgen Scholars Program",
+    "health_id": "karolinska-amgen-scholars",
+    "url": "https://education.ki.se/student-at-ki/studies-and-traineeships-abroad/amgen-scholars-program-at-karolinska-institutet",
+    "layer": 1,
+    "region": "continental Europe",
+    "source_type": "research_training_provider",
+    "programme_key": "karolinska-amgen-scholars",
+    "follow_links": false,
+    "keywords": [
+      "biomedical research",
+      "life sciences"
+    ],
+    "notes": "Eight-week research placement at KI. Check the European enrolment rules and stipend separately from the Cambridge symposium.",
+    "notes_zh": "\u5361\u7f57\u7433\u65af\u5361\u533b\u5b66\u9662\u516b\u5468\u6691\u671f\u79d1\u7814\u9879\u76ee\u3002\u6838\u5b9e\u6b27\u6d32\u9662\u6821\u5b66\u7c4d\u53ca\u6d25\u8d34\uff0c\u5251\u6865\u7814\u8ba8\u4f1a\u53e6\u8ba1\u3002"
+  },
+  {
+    "name": "Institut Pasteur Amgen Scholars Program",
+    "health_id": "pasteur-amgen-scholars",
+    "url": "https://www.pasteur.fr/en/about-us/our-missions/education/training-programs/internships-and-research-immersion/amgen-scholars-program",
+    "layer": 1,
+    "region": "continental Europe",
+    "source_type": "research_training_provider",
+    "programme_key": "pasteur-amgen-scholars",
+    "follow_links": false,
+    "keywords": [
+      "microbiology",
+      "biomedical research"
+    ],
+    "notes": "Paris laboratory projects. Verify study cycle restrictions, student housing and living allowance for the current intake.",
+    "notes_zh": "\u5df4\u9ece\u5df4\u65af\u5fb7\u7814\u7a76\u6240\u6691\u671f\u5b9e\u9a8c\u5ba4\u79d1\u7814\u9879\u76ee\u3002\u6838\u5b9e\u5b66\u4e60\u9636\u6bb5\u9650\u5236\u3001\u5b66\u751f\u4f4f\u5bbf\u548c\u751f\u6d3b\u6d25\u8d34\u3002"
+  },
+  {
+    "name": "LMU Munich Amgen Scholars Programme",
+    "health_id": "lmu-munich-amgen-scholars",
+    "url": "https://amgenscholars.bio.lmu.de/apply_active/index.html",
+    "layer": 1,
+    "region": "continental Europe",
+    "source_type": "research_training_provider",
+    "programme_key": "lmu-munich-amgen-scholars",
+    "follow_links": false,
+    "keywords": [
+      "life sciences",
+      "molecular biology"
+    ],
+    "notes": "Munich undergraduate research programme. Separate the application and reference cutoff from selection results and symposium dates.",
+    "notes_zh": "\u6155\u5c3c\u9ed1 LMU \u751f\u547d\u79d1\u5b66\u672c\u79d1\u751f\u6691\u671f\u79d1\u7814\u9879\u76ee\u3002\u533a\u5206\u7533\u8bf7\u53ca\u63a8\u8350\u4fe1\u622a\u6b62\u65e5\u3001\u5f55\u53d6\u901a\u77e5\u548c\u7814\u8ba8\u4f1a\u65e5\u671f\u3002"
+  },
+  {
+    "name": "John Innes Centre International Undergraduate Summer School",
+    "health_id": "john-innes-international-summer",
+    "url": "https://jic.ac.uk/training-careers/summer-%20schools/international-undergraduate/",
+    "layer": 1,
+    "region": "UK",
+    "source_type": "research_training_provider",
+    "programme_key": "john-innes-international-summer",
+    "follow_links": false,
+    "keywords": [
+      "plant science",
+      "microbiology",
+      "genomics"
+    ],
+    "notes": "Plant and microbial research in Norwich. Check the host project, housing and contribution to living costs.",
+    "notes_zh": "\u8bfa\u91cc\u5947\u690d\u7269\u4e0e\u5fae\u751f\u7269\u79d1\u5b66\u672c\u79d1\u751f\u6691\u6821\u3002\u6838\u5b9e\u63a5\u6536\u8bfe\u9898\u7ec4\u3001\u4f4f\u5bbf\u548c\u751f\u6d3b\u8865\u8d34\u3002"
+  },
+  {
+    "name": "Munich Center for Quantum Science and Technology Summer Bachelor Program",
+    "health_id": "mcqst-summer-bachelor",
+    "url": "https://www.mcqst.de/support/summer-bachelor-program/index.html",
+    "layer": 1,
+    "region": "continental Europe",
+    "source_type": "research_training_provider",
+    "programme_key": "mcqst-summer-bachelor",
+    "follow_links": false,
+    "keywords": [
+      "quantum science",
+      "physics"
+    ],
+    "notes": "Bachelor research projects in Munich. Keep retreat expenses separate from support for the full research period.",
+    "notes_zh": "\u6155\u5c3c\u9ed1\u91cf\u5b50\u79d1\u5b66\u4e0e\u6280\u672f\u672c\u79d1\u751f\u79d1\u7814\u9879\u76ee\u3002\u533a\u5206\u5f00\u8425\u6d3b\u52a8\u8d39\u7528\u548c\u6574\u4e2a\u7814\u7a76\u671f\u7684\u8d44\u52a9\u3002"
+  },
+  {
+    "name": "Swiss Federal Institute WSL Summer School on Biodiversity Theory",
+    "health_id": "wsl-biodiversity-theory",
+    "url": "https://www.wsl.ch/de/veranstaltungen-und-kurse/summer-school-2027-biodiversity-theory/",
+    "layer": 1,
+    "region": "continental Europe",
+    "source_type": "research_training_provider",
+    "programme_key": "wsl-biodiversity-theory",
+    "follow_links": false,
+    "keywords": [
+      "biodiversity",
+      "ecology"
+    ],
+    "notes": "Doctoral research training in Davos. Check the country and institution restrictions on competitive travel grants.",
+    "notes_zh": "\u8fbe\u6c83\u65af\u751f\u7269\u591a\u6837\u6027\u7406\u8bba\u6691\u6821\u3002\u6838\u5b9e\u7ade\u4e89\u6027\u5dee\u65c5\u8865\u52a9\u7684\u56fd\u5bb6\u548c\u673a\u6784\u9650\u5236\u3002"
+  },
+  {
+    "name": "ETH Zurich and University of Bern Swiss Climate Summer School",
+    "health_id": "swiss-climate-summer-school",
+    "url": "https://c2sm.ethz.ch/education/summer-school-2027.html",
+    "layer": 1,
+    "region": "continental Europe",
+    "source_type": "research_training_provider",
+    "programme_key": "swiss-climate-summer-school",
+    "follow_links": false,
+    "keywords": [
+      "climate science",
+      "climate modelling"
+    ],
+    "notes": "Check the Ascona programme fee, full board and the limited grants available through separate selection.",
+    "notes_zh": "\u963f\u65af\u79d1\u7eb3\u745e\u58eb\u6c14\u5019\u6691\u6821\u3002\u533a\u5206\u542b\u98df\u5bbf\u7684\u5e38\u89c4\u6536\u8d39\u548c\u53e6\u884c\u8bc4\u9009\u7684\u6709\u9650\u8d44\u52a9\u3002"
+  },
+  {
+    "name": "University of Pisa Computer-Aided Drug Design Summer School",
+    "health_id": "pisa-computer-aided-drug-design",
+    "url": "https://www.unipi.it/en/education/courses/summer-schools/computer-aided-drug-design/",
+    "layer": 1,
+    "region": "continental Europe",
+    "source_type": "research_training_provider",
+    "programme_key": "pisa-computer-aided-drug-design",
+    "follow_links": false,
+    "keywords": [
+      "computational chemistry",
+      "drug design"
+    ],
+    "notes": "Campus course on molecular modelling in Pisa. Check the school dates, tuition and application deadline for each edition.",
+    "notes_zh": "\u6bd4\u8428\u5927\u5b66\u8ba1\u7b97\u673a\u8f85\u52a9\u836f\u7269\u8bbe\u8ba1\u6691\u6821\uff0c\u5305\u542b\u5206\u5b50\u5efa\u6a21\u8bad\u7ec3\u3002\u6309\u5f53\u5c4a\u8bfe\u7a0b\u9875\u6838\u5b9e\u65e5\u671f\u3001\u5b66\u8d39\u548c\u7533\u8bf7\u622a\u6b62\u65f6\u95f4\u3002"
+  },
+  {
+    "name": "University of Cambridge Robert Henderson Summer Internships",
+    "health_id": "cambridge-robert-henderson",
+    "url": "https://www.phar.cam.ac.uk/outreach/robert-henderson-summer-internships",
+    "layer": 1,
+    "region": "UK",
+    "source_type": "research_training_provider",
+    "programme_key": "cambridge-robert-henderson",
+    "follow_links": false,
+    "keywords": [
+      "pharmacology",
+      "biomedical research"
+    ],
+    "notes": "Department of Pharmacology undergraduate research studentships. Check eligibility, stipend and Emmanuel College accommodation for the current call.",
+    "notes_zh": "\u5251\u6865\u5927\u5b66\u836f\u7406\u5b66\u7cfb\u672c\u79d1\u6691\u671f\u79d1\u7814\u9879\u76ee\u3002\u6309\u5f53\u5c4a\u901a\u77e5\u6838\u5b9e\u8d44\u683c\u3001\u6d25\u8d34\u4e0e\u4f0a\u66fc\u7ebd\u5c14\u5b66\u9662\u4f4f\u5bbf\u5b89\u6392\u3002"
+  },
+  {
+    "name": "Cambridge Infectious Diseases Summer Internships",
+    "health_id": "cambridge-infectious-diseases-summer",
+    "url": "https://www.infectiousdisease.cam.ac.uk/summer-internships-0",
+    "layer": 1,
+    "region": "UK",
+    "source_type": "research_training_provider",
+    "programme_key": "cambridge-infectious-diseases-summer",
+    "follow_links": false,
+    "keywords": [
+      "infectious diseases",
+      "biomedical research"
+    ],
+    "notes": "Eight-week Cambridge research projects with a limited living-cost stipend. Separate the call for host projects from student applications.",
+    "notes_zh": "\u5251\u6865\u5927\u5b66\u4f20\u67d3\u75c5\u7814\u7a76\u6691\u671f\u9879\u76ee\u4e3a\u671f\u516b\u5468\uff0c\u751f\u6d3b\u6d25\u8d34\u540d\u989d\u6709\u9650\u3002\u5206\u522b\u6838\u5b9e\u5bfc\u5e08\u9879\u76ee\u5f81\u96c6\u548c\u5b66\u751f\u7533\u8bf7\u65f6\u95f4\u3002"
+  },
+  {
+    "name": "University of Manchester MRC Undergraduate Research Placements",
+    "health_id": "manchester-mrc-undergraduate-placements",
+    "url": "https://www.bmh.manchester.ac.uk/study/research/projects-programmes-degrees/undergraduateplacements/",
+    "layer": 1,
+    "region": "UK",
+    "source_type": "research_training_provider",
+    "programme_key": "manchester-mrc-undergraduate-placements",
+    "follow_links": false,
+    "keywords": [
+      "cancer research",
+      "biomedical research"
+    ],
+    "notes": "Paid undergraduate summer research in cancer sciences. Check each NW-DMS project's dates, on-site requirements and student restrictions.",
+    "notes_zh": "\u66fc\u5f7b\u65af\u7279\u5927\u5b66\u764c\u75c7\u7814\u7a76\u672c\u79d1\u6691\u671f\u79d1\u7814\u9879\u76ee\uff0c\u63d0\u4f9b\u62a5\u916c\u3002\u6309\u5404\u8bfe\u9898\u6838\u5b9e\u65e5\u671f\u3001\u7ebf\u4e0b\u8981\u6c42\u548c\u5b66\u751f\u8d44\u683c\u3002"
+  },
+  {
+    "name": "Heidelberg University IZN Neuroscience Summer School",
+    "health_id": "heidelberg-izn-neuroscience",
+    "url": "https://www.izn.uni-heidelberg.de/en/teaching/neuroscience-summer-school-2027",
+    "layer": 1,
+    "region": "continental Europe",
+    "source_type": "research_training_provider",
+    "programme_key": "heidelberg-izn-neuroscience",
+    "follow_links": false,
+    "keywords": [
+      "neuroscience",
+      "neuropathology"
+    ],
+    "notes": "Training in modelling human neuropathologies at Hohenwart Forum. Rates for senior master's students differ from doctoral and postdoctoral fees.",
+    "notes_zh": "\u6d77\u5fb7\u5821\u5927\u5b66\u8de8\u5b66\u79d1\u795e\u7ecf\u79d1\u5b66\u4e2d\u5fc3\u795e\u7ecf\u75c5\u7406\u5efa\u6a21\u6691\u6821\uff0c\u5728 Hohenwart Forum \u4e3e\u529e\u3002\u7855\u58eb\u9ad8\u5e74\u7ea7\u5b66\u751f\u4e0e\u535a\u58eb\u751f\u3001\u535a\u58eb\u540e\u7684\u6536\u8d39\u4e0d\u540c\u3002"
+  },
+  {
+    "name": "WE-Heraeus Summer School on Foundations and New Methods of Theoretical Physics",
+    "health_id": "heraeus-theoretical-physics",
+    "url": "https://www.we-heraeus-stiftung.de/veranstaltungen/foundations-and-new-methods-of-theoretical-physics/",
+    "layer": 1,
+    "region": "continental Europe",
+    "source_type": "research_training_provider",
+    "programme_key": "heraeus-theoretical-physics",
+    "follow_links": false,
+    "keywords": [
+      "theoretical physics"
+    ],
+    "notes": "Graduate summer school in Bayrischzell. Verify participation terms on the foundation's school page for the current edition.",
+    "notes_zh": "WE-Heraeus \u7406\u8bba\u7269\u7406\u57fa\u7840\u4e0e\u65b0\u65b9\u6cd5\u7814\u7a76\u751f\u6691\u6821\uff0c\u5728 Bayrischzell \u4e3e\u529e\u3002\u6309\u57fa\u91d1\u4f1a\u7684\u5f53\u5c4a\u9875\u9762\u6838\u5b9e\u53c2\u52a0\u6761\u4ef6\u3002"
+  },
+  {
+    "name": "Aarhus University Hands-on Liquid Chromatography\u2013Mass Spectrometry PhD Summer School",
+    "health_id": "aarhus-lcms-small-molecules",
+    "url": "https://phd.tech.au.dk/for-phd-students/courses/scientific-courses/courses-2027/agroecology/hands-on-liquid-chromatography-mass-spectrometry-course-in-the-analysis-of-small-molecules-phytochemicals-contaminants-specialized-metabolites-phd-summer-school",
+    "layer": 1,
+    "region": "continental Europe",
+    "source_type": "research_training_provider",
+    "programme_key": "aarhus-lcms-small-molecules",
+    "follow_links": false,
+    "keywords": [
+      "analytical chemistry",
+      "mass spectrometry"
+    ],
+    "notes": "Doctoral practical training on small-molecule analysis. Distinguish the campus training dates from preparatory reading time.",
+    "notes_zh": "\u5965\u80e1\u65af\u5927\u5b66\u5c0f\u5206\u5b50\u6db2\u76f8\u8272\u8c31\u8d28\u8c31\u5206\u6790\u535a\u58eb\u751f\u6691\u6821\u3002\u533a\u5206\u7ebf\u4e0b\u8bfe\u7a0b\u65e5\u671f\u4e0e\u8bfe\u524d\u9605\u8bfb\u65f6\u95f4\u3002"
+  },
+  {
+    "name": "Aarhus University Aeromicrobiology Summer School",
+    "health_id": "aarhus-aeromicrobiology",
+    "url": "https://space.au.dk/currently/news/nyhed/artikel/aeromicrobiology-summer-school-2027-where-microbiology-meets-atmospheric-science",
+    "layer": 1,
+    "region": "continental Europe",
+    "source_type": "research_training_provider",
+    "programme_key": "aarhus-aeromicrobiology",
+    "follow_links": false,
+    "keywords": [
+      "microbiology",
+      "atmospheric science"
+    ],
+    "notes": "Interdisciplinary training for advanced master's students, doctoral students and early-career researchers. Wait for explicit application dates.",
+    "notes_zh": "\u5965\u80e1\u65af\u5927\u5b66\u7a7a\u6c14\u5fae\u751f\u7269\u5b66\u6691\u6821\uff0c\u9762\u5411\u7855\u58eb\u9ad8\u5e74\u7ea7\u5b66\u751f\u3001\u535a\u58eb\u751f\u548c\u9752\u5e74\u7814\u7a76\u4eba\u5458\u3002\u7533\u8bf7\u65f6\u95f4\u4ee5\u6b63\u5f0f\u901a\u77e5\u4e3a\u51c6\u3002"
+  },
+  {
+    "name": "Finnish Summer School on Probability and Statistics",
+    "health_id": "finnish-probability-statistics",
+    "url": "https://fdnss.fi/summer-school/",
+    "layer": 1,
+    "region": "continental Europe",
+    "source_type": "research_training_provider",
+    "programme_key": "finnish-probability-statistics",
+    "follow_links": false,
+    "keywords": [
+      "probability",
+      "statistics"
+    ],
+    "notes": "Recurring intensive research school at Lammi for doctoral students and related audiences. Keep the next session distinct from the archive.",
+    "notes_zh": "\u82ac\u5170\u6982\u7387\u4e0e\u7edf\u8ba1\u6691\u6821\uff0c\u5728 Lammi \u4e3e\u529e\uff0c\u4e3b\u8981\u9762\u5411\u535a\u58eb\u751f\u3002\u533a\u5206\u4e0b\u5c4a\u62a5\u540d\u4fe1\u606f\u548c\u5386\u5c4a\u8bfe\u7a0b\u6863\u6848\u3002"
+  },
+  {
+    "name": "Aalto University Spring School on Open Quantum Systems and Mesoscopic Physics",
+    "health_id": "aalto-open-quantum-systems",
+    "url": "https://www.aalto.fi/en/events/oqs2027",
+    "layer": 1,
+    "region": "continental Europe",
+    "source_type": "research_training_provider",
+    "programme_key": "aalto-open-quantum-systems",
+    "follow_links": false,
+    "keywords": [
+      "quantum physics",
+      "mesoscopic physics"
+    ],
+    "notes": "Research training on Seili Island in the Turku archipelago. Initial application and post-selection registration have separate deadlines.",
+    "notes_zh": "\u963f\u5c14\u6258\u5927\u5b66\u5f00\u653e\u91cf\u5b50\u7cfb\u7edf\u4e0e\u4ecb\u89c2\u7269\u7406\u6625\u6821\uff0c\u5730\u70b9\u4e3a\u56fe\u5c14\u5e93\u7fa4\u5c9b\u7684 Seili \u5c9b\u3002\u533a\u5206\u9996\u6b21\u7533\u8bf7\u548c\u5f55\u53d6\u540e\u6ce8\u518c\u7684\u622a\u6b62\u65e5\u671f\u3002"
+  },
+  {
+    "name": "University of Groningen Arts in Health Summer School",
+    "health_id": "groningen-arts-in-health",
+    "url": "https://www.rug.nl/education/summer-winter-schools/arts-in-health/?lang=en",
+    "layer": 1,
+    "region": "continental Europe",
+    "source_type": "research_training_provider",
+    "programme_key": "groningen-arts-in-health",
+    "follow_links": false,
+    "keywords": [
+      "arts in health",
+      "health sciences"
+    ],
+    "notes": "Interdisciplinary health training in Groningen. Verify the bursary application separately from ordinary course payment.",
+    "notes_zh": "\u683c\u7f57\u5b81\u6839\u5927\u5b66\u827a\u672f\u4e0e\u5065\u5eb7\u8de8\u5b66\u79d1\u6691\u6821\u3002\u52a9\u5b66\u91d1\u7533\u8bf7\u6761\u4ef6\u548c\u5e38\u89c4\u8bfe\u7a0b\u6536\u8d39\u5206\u522b\u6838\u5b9e\u3002"
+  },
+  {
+    "name": "VIB Machine Learning and AI Summer School",
+    "health_id": "vib-machine-learning-ai",
+    "url": "https://www.vibconferences.be/events/machine-learning-and-ai-summer-school-2nd-edition",
+    "layer": 1,
+    "region": "continental Europe",
+    "source_type": "research_training_provider",
+    "programme_key": "vib-machine-learning-ai",
+    "follow_links": false,
+    "keywords": [
+      "machine learning",
+      "artificial intelligence"
+    ],
+    "notes": "Research training in Blankenberge. Verify the selection form and ticket status separately before treating applications as open.",
+    "notes_zh": "VIB \u5728\u6bd4\u5229\u65f6\u5e03\u5170\u80af\u8d1d\u8d6b\u4e3e\u529e\u7684\u673a\u5668\u5b66\u4e60\u4e0e\u4eba\u5de5\u667a\u80fd\u6691\u6821\u3002\u6838\u5bf9\u9009\u62d4\u7533\u8bf7\u8868\u548c\u8d2d\u7968\u72b6\u6001\u540e\u518d\u5224\u65ad\u662f\u5426\u5f00\u653e\u3002"
+  },
+  {
+    "name": "Utrecht Summer School EUREKA International Summer Course on Translational Medicine",
+    "health_id": "utrecht-eureka-translational-medicine",
+    "url": "https://utrechtsummerschool.nl/courses/life-sciences/eureka-international-summer-course-on-translational-medicine",
+    "layer": 1,
+    "region": "continental Europe",
+    "source_type": "research_training_provider",
+    "programme_key": "utrecht-eureka-translational-medicine",
+    "follow_links": false,
+    "keywords": [
+      "translational medicine",
+      "biomedical sciences"
+    ],
+    "notes": "Advanced course coordinated through UMC Utrecht. Confirm EUREKA partner recruitment, supporting documents and final assessment requirements.",
+    "notes_zh": "\u4e4c\u5f97\u52d2\u652f\u5927\u5b66\u533b\u5b66\u4e2d\u5fc3\u534f\u8c03\u7684 EUREKA \u8f6c\u5316\u533b\u5b66\u6691\u671f\u8bfe\u7a0b\u3002\u6838\u5b9e\u5408\u4f5c\u65b9\u9009\u62d4\u3001\u7533\u8bf7\u6750\u6599\u548c\u6700\u7ec8\u5ba1\u6838\u8981\u6c42\u3002"
+  },
+  {
+    "name": "University of Pisa Fiber-Optic Sensing Summer School",
+    "health_id": "pisa-fiber-optic-sensing",
+    "url": "https://www.unipi.it/en/education/courses/summer-schools/fiber-optic-sensing-for-geological-geophysical-environmental-applications/",
+    "layer": 1,
+    "region": "continental Europe",
+    "source_type": "research_training_provider",
+    "programme_key": "pisa-fiber-optic-sensing",
+    "follow_links": false,
+    "keywords": [
+      "geophysics",
+      "fiber-optic sensing"
+    ],
+    "notes": "Campus training on geological, geophysical and environmental applications of optical fibres. Separate application dates from refunds.",
+    "notes_zh": "\u6bd4\u8428\u5927\u5b66\u5730\u8d28\u3001\u5730\u7403\u7269\u7406\u4e0e\u73af\u5883\u5149\u7ea4\u4f20\u611f\u6691\u6821\u3002\u533a\u5206\u7533\u8bf7\u4e0e\u9000\u8d39\u65e5\u671f\u3002"
+  },
+  {
+    "name": "University of Pisa From Tissues to the Organelles Summer School",
+    "health_id": "pisa-tissues-to-organelles",
+    "url": "https://www.unipi.it/en/education/courses/summer-schools/from-tissues-to-organelles/",
+    "layer": 1,
+    "region": "continental Europe",
+    "source_type": "research_training_provider",
+    "programme_key": "pisa-tissues-to-organelles",
+    "follow_links": false,
+    "keywords": [
+      "microscopy",
+      "cell biology"
+    ],
+    "notes": "Laboratory training in optical and transmission electron microscopy at Polo Nobili. Confirm the current course fee and dates.",
+    "notes_zh": "\u6bd4\u8428\u5927\u5b66\u7ec4\u7ec7\u4e0e\u7ec6\u80de\u5668\u5f62\u6001\u5b66\u6691\u6821\uff0c\u5728 Polo Nobili \u5f00\u5c55\u5149\u5b66\u4e0e\u900f\u5c04\u7535\u955c\u5b9e\u9a8c\u8bad\u7ec3\u3002\u6309\u5f53\u5c4a\u8bfe\u7a0b\u9875\u6838\u5b9e\u5b66\u8d39\u548c\u65e5\u671f\u3002"
+  },
+  {
+    "name": "University of Pisa Flow Cytometry Summer School",
+    "health_id": "pisa-flow-cytometry",
+    "url": "https://www.unipi.it/en/education/courses/summer-schools/flow-cytometry-fundamentals-cell-viability-assays/",
+    "layer": 1,
+    "region": "continental Europe",
+    "source_type": "research_training_provider",
+    "programme_key": "pisa-flow-cytometry",
+    "follow_links": false,
+    "keywords": [
+      "flow cytometry",
+      "cell biology"
+    ],
+    "notes": "Hands-on cell viability assays. Keep the two sessions separate and account for the additional teaching materials charge.",
+    "notes_zh": "\u6bd4\u8428\u5927\u5b66\u6d41\u5f0f\u7ec6\u80de\u672f\u4e0e\u7ec6\u80de\u6d3b\u529b\u68c0\u6d4b\u5b9e\u64cd\u6691\u6821\u3002\u5206\u522b\u8bb0\u5f55\u4e24\u671f\u65e5\u7a0b\uff0c\u5e76\u6838\u5b9e\u53e6\u6536\u7684\u6559\u5b66\u6750\u6599\u8d39\u3002"
+  },
+  {
+    "name": "Helmholtz-Zentrum Berlin Photon School",
+    "health_id": "hzb-photon-school",
+    "url": "https://www.helmholtz-berlin.de/jobskarriere/schule-und-studium/summer-schools/photonschool_en.html",
+    "layer": 1,
+    "region": "continental Europe",
+    "source_type": "research_training_provider",
+    "programme_key": "hzb-photon-school",
+    "follow_links": false,
+    "keywords": [
+      "photon science",
+      "materials science"
+    ],
+    "notes": "BESSY II lectures offer hybrid attendance. Practical sessions are on site and subject to facility availability.",
+    "notes_zh": "\u67cf\u6797\u4ea5\u59c6\u970d\u5179\u4e2d\u5fc3 BESSY II \u5149\u5b50\u5b66\u6821\u3002\u8bb2\u5ea7\u53ef\u7ebf\u4e0a\u6216\u7ebf\u4e0b\u53c2\u4e0e\uff0c\u5b9e\u64cd\u987b\u5230\u573a\u5e76\u53d6\u51b3\u4e8e\u8bbe\u65bd\u5f00\u653e\u60c5\u51b5\u3002"
+  },
+  {
+    "name": "Eawag Summer School in Bayesian Methods for Environmental Modelling",
+    "health_id": "eawag-bayesian-environmental-modelling",
+    "url": "https://www.eawag.ch/en/department/siam/teaching/summer-school-in-bayesian-methods-for-environmental-modelling/",
+    "layer": 1,
+    "region": "continental Europe",
+    "source_type": "research_training_provider",
+    "programme_key": "eawag-bayesian-environmental-modelling",
+    "follow_links": false,
+    "keywords": [
+      "environmental modelling",
+      "bayesian statistics"
+    ],
+    "notes": "Research training on Bayesian methods for environmental models. The course fee includes meals and accommodation is charged separately.",
+    "notes_zh": "\u745e\u58eb Eawag \u73af\u5883\u5efa\u6a21\u8d1d\u53f6\u65af\u65b9\u6cd5\u6691\u6821\u3002\u8bfe\u7a0b\u8d39\u7528\u542b\u9910\uff0c\u4f4f\u5bbf\u53e6\u8ba1\u3002"
+  },
+  {
+    "name": "University of Fribourg SLLS Summer School on Longitudinal and Lifecourse Research",
+    "health_id": "fribourg-slls-longitudinal-studies",
+    "url": "https://projects.unifr.ch/pophealthlab/?page_id=1602",
+    "layer": 1,
+    "region": "continental Europe",
+    "source_type": "research_training_provider",
+    "programme_key": "fribourg-slls-longitudinal-studies",
+    "follow_links": false,
+    "keywords": [
+      "population health",
+      "epidemiology"
+    ],
+    "notes": "Population Health Lab and SLLS research methods school in Fribourg. Wait for confirmed dates and application details.",
+    "notes_zh": "\u5f17\u91cc\u5821\u5927\u5b66\u4eba\u53e3\u5065\u5eb7\u5b9e\u9a8c\u5ba4\u4e0e SLLS \u5408\u529e\u7684\u7eb5\u5411\u4e0e\u751f\u547d\u5386\u7a0b\u7814\u7a76\u65b9\u6cd5\u6691\u6821\u3002\u51c6\u786e\u65e5\u671f\u548c\u7533\u8bf7\u5b89\u6392\u5f85\u5b98\u7f51\u786e\u8ba4\u3002"
+  },
+  {
+    "name": "University of Pisa Cardiovascular Summer School",
+    "health_id": "pisa-cardiovascular-school",
+    "url": "https://www.unipi.it/en/education/courses/summer-schools/cardiovascular-summer-school-clinical-and-experimental/",
+    "layer": 1,
+    "region": "continental Europe",
+    "source_type": "research_training_provider",
+    "programme_key": "pisa-cardiovascular-school",
+    "follow_links": false,
+    "keywords": [
+      "cardiovascular medicine",
+      "clinical research"
+    ],
+    "notes": "On-campus clinical and experimental cardiovascular training at Le Benedettine. Check admission requirements for each edition.",
+    "notes_zh": "\u6bd4\u8428\u5927\u5b66\u5fc3\u8840\u7ba1\u4e34\u5e8a\u4e0e\u5b9e\u9a8c\u7814\u7a76\u6691\u6821\uff0c\u5728 Le Benedettine \u7ebf\u4e0b\u4e3e\u529e\u3002\u6309\u5f53\u5c4a\u9875\u9762\u6838\u5b9e\u5f55\u53d6\u8981\u6c42\u3002"
+  },
+  {
+    "name": "University of Pisa Introduction to Python for Geoscience Applications",
+    "health_id": "pisa-python-geoscience",
+    "url": "https://www.unipi.it/en/education/courses/summer-schools/introduction-to-python-for-geoscience-applications/",
+    "layer": 1,
+    "region": "continental Europe",
+    "source_type": "research_training_provider",
+    "programme_key": "pisa-python-geoscience",
+    "follow_links": false,
+    "keywords": [
+      "geoscience",
+      "scientific computing"
+    ],
+    "notes": "In-person summer course at the Department of Earth Sciences in Pisa. Confirm application and tuition on the course page.",
+    "notes_zh": "\u6bd4\u8428\u5927\u5b66\u5730\u7403\u79d1\u5b66\u7cfb Python \u5730\u5b66\u5e94\u7528\u7ebf\u4e0b\u6691\u671f\u8bfe\u7a0b\u3002\u4ee5\u8bfe\u7a0b\u9875\u9762\u6838\u5b9e\u7533\u8bf7\u4e0e\u5b66\u8d39\u3002"
   }
 ]
