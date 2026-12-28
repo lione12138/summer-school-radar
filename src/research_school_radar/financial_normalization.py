@@ -62,6 +62,19 @@ _SUPPORT_REFERRAL = re.compile(
 )
 
 _CURRENCY = r'EUR|USD|GBP|CHF|CNY|RMB|JPY|INR|KRW|SGD|AUD|CAD'
+_STIPEND_USE = re.compile(
+    rf"\bA stipend of (?:{_CURRENCY}|[€$£])\s?[1-9][\d,]* will be provided and may be used at your discretion for\b",
+    re.I,
+)
+_SEPARATE_TRAVEL_CLAIM = re.compile(
+    r"Non-local (?:Scholars|students|participants) may claim up to [€$£]\s?[1-9][\d,]* as travel expenses "
+    r"for their travel to [\w -]{2,60}\. To receive the reimbursement of travel expenses, "
+    r"students will need to provide original receipts and validated boarding passes\.", re.I,
+)
+_LIVING_STIPEND = re.compile(
+    r"\b(?:Scholars|students|participants) will receive a (?:total )?stipend of [€$£]\s?[1-9][\d,]* "
+    r"to cover living expenses\.$", re.I,
+)
 _SUMMER_STIPEND = re.compile(
     r"All participants will receive a (\$[1-9][\d,]*) stipend for the summer, plus a "
     r"stipend for travel, housing, and food allowance\."
@@ -146,11 +159,22 @@ def financial_terms(candidate: Candidate) -> FinancialTerms:
     # Scope is normalized from evidence by adapters / validated AI. Include both
     # so that dropping 'may' from a scope cannot override the original evidence.
     support = f"{candidate.funding_evidence} {candidate.funding_scope}".strip()
+    conditions = support
+    # Only ignore a spending choice attached to an explicit stipend promise.
+    # Any separate uncertainty about receiving the award must remain visible.
+    if _STIPEND_USE.search(candidate.funding_evidence):
+        conditions = _STIPEND_USE.sub("", conditions)
+        conditions = re.sub(r"\bmay require commuting by train\.", "", conditions, flags=re.I)
+    capped_travel = (candidate.funding_available is True
+                     and _SEPARATE_TRAVEL_CLAIM.fullmatch(candidate.funding_scope)
+                     and _LIVING_STIPEND.search(candidate.funding_evidence))
+    if capped_travel:
+        conditions = candidate.funding_evidence
     if candidate.funding_available is False:
         status = 'not_offered'
     elif candidate.funding_available is not True or not candidate.funding_evidence.strip():
         status = 'unknown'
-    elif _CONDITIONAL.search(support):
+    elif _CONDITIONAL.search(conditions):
         status = 'conditional'
     elif _SUPPORT_REFERRAL.search(candidate.funding_evidence):
         status = 'unknown'
@@ -176,6 +200,8 @@ def financial_terms(candidate: Candidate) -> FinancialTerms:
     accommodation = benefit_status(facts, 'accommodation')
     meals = benefit_status(facts, 'meals')
     travel = benefit_status(facts, 'travel')
+    if capped_travel and travel == "unknown":
+        travel = "conditional"
     # Scope can restrict one benefit without making every award competitive.
     if (status == "conditional" and _SUMMER_STIPEND.fullmatch(candidate.funding_evidence)
             and re.fullmatch(r"The program covers the cost of the housing; however, participants whose "

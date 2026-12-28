@@ -11,6 +11,58 @@ def _record(evidence, scope=""):
                            funding_evidence=evidence, funding_scope=scope)
 
 
+_DISCRETIONARY_USE = (
+    "Some laboratories may require commuting by train. "
+    "The program will provide round-trip airfare for the most economical route. "
+    "A stipend of JPY 120,000 will be provided and may be used at your discretion for meals and personal expenses."
+)
+_LIVING = "Scholars will receive a total stipend of € 1600 to cover living expenses."
+_RECEIPTS = (
+    "Non-local Scholars may claim up to € 350 as travel expenses for their travel to Berlin. "
+    "To receive the reimbursement of travel expenses, students will need to provide original receipts "
+    "and validated boarding passes."
+)
+
+
+def test_choice_of_how_to_spend_confirmed_stipend_is_not_a_condition_of_receipt():
+    record = _record(_DISCRETIONARY_USE, "Participants must arrange their own health insurance.")
+    terms = financial_terms(record)
+    assert terms.support_status == terms.travel_support == "offered"
+    assert terms.meals == "unknown"
+    assert record.funding_evidence == _DISCRETIONARY_USE
+
+
+def test_conditional_reimbursement_does_not_downgrade_separate_living_stipend():
+    terms = financial_terms(_record(_LIVING, _RECEIPTS))
+    assert terms.support_status == "offered" and terms.travel_support == "conditional"
+    assert terms.support_scope == _RECEIPTS
+    assert terms.meals == terms.accommodation == "unknown"
+
+
+@pytest.mark.parametrize(("evidence", "scope"), [
+    (_DISCRETIONARY_USE.replace("will be provided", "may be provided"), ""),
+    (_DISCRETIONARY_USE, "Only for students at partner universities."),
+    (_DISCRETIONARY_USE, "Students may receive funding if selected."),
+    ("A stipend may be used at your discretion for travel.", ""),
+    ("Subject to availability. " + _LIVING, _RECEIPTS),
+    (_LIVING, _RECEIPTS + " All support is conditional."),
+    (_LIVING.replace("will receive", "may receive"), _RECEIPTS),
+])
+def test_separate_conditions_still_apply_to_stipend(evidence, scope):
+    assert financial_terms(_record(evidence, scope)).support_status == "conditional"
+
+
+@pytest.mark.parametrize("promise", [
+    "Additionally, students receive free housing, travel to/from the REU site, and other benefits.",
+    "Participants will receive a $5,000 stipend and University housing is provided.",
+    "Housing and travel expenses will be covered.",
+])
+def test_housing_requires_a_positive_promise(promise):
+    assert financial_terms(_record(promise)).accommodation == "covered"
+    assert financial_terms(_record("Last year " + promise)).accommodation != "covered"
+    assert financial_terms(_record("Housing information is available.")).accommodation == "unknown"
+
+
 @pytest.mark.parametrize("evidence", [
     "Travel grants are available to assist: Students enrolled at AMSI Member Universities.",
     "Flight assistance is provided for students of AINSE affiliated universities.",

@@ -7,10 +7,10 @@ import re
 
 from .attendance import _ADMIN
 from .date_extraction import _all_deadlines, _date_ranges, _jsonld_events, _NAMED_DATE, _safe_parse_date, _WEEKDAY
-from .edition_links import visible_programme_html
+from .edition_links import registered_single_page, visible_programme_html
 from .fee_extraction import _PRICE, SUPPORTED_FEE_CURRENCIES
 from .financial_evidence import AWARD_RESTRICTION
-from .models import Page
+from .models import Candidate, Page
 from .parse import is_excluded_programme
 from .utils import clean_space
 
@@ -151,13 +151,16 @@ def _terms(text: str) -> dict | None:
 
 def research_intake(page: Page) -> tuple[Page, dict] | None:
     source = page.source
-    if (not source.enabled or not source.health_id or not source.programme_key or source.layer != "1"
-            or source.source_type != "research_training_provider" or source.follow_links
-            or source.evidence_urls or page.url != source.url or page.stale_if_error or not page.html
-            or not _NAME.search(source.name) or _EXCLUDED.search(page.title) or _jsonld_events(page.html)):
+    if not registered_single_page(page) or _EXCLUDED.search(page.title) or _jsonld_events(page.html):
         return None
 
     soup = visible_programme_html(page)
+    if source.region == "North America" and re.search(r"\b(?:REE?U|Summer Program)\b", source.name, re.I):
+        from .reu_intake import university_call
+        if fields := university_call(page, soup):
+            return fields
+    if not _NAME.search(source.name):
+        return None
     # Degree catalogue links and a future degree benefit are not part of the
     # current student research call. Leave all other admissions terms intact.
     for node in soup.select("a, strong"):
@@ -217,3 +220,55 @@ def research_intake(page: Page) -> tuple[Page, dict] | None:
         supervised_project_evidence=project[0], start_date=start, end_date=end, duration_evidence=span,
     )
     return replace(page, text=text), fields
+
+
+def recover_intake(page: Page, rejected: list[str], prior: Candidate | None) -> tuple[Page, dict] | None:
+    """All single-page repairs must cite supervision, the main period and the student call."""
+    # Without a date or duration the edition join would discard this call.
+    # Only try to complete an unambiguous student deadline, never supersede
+    # an existing period, attendance decision, conflicting terms or fee.
+    if prior and (prior.type != "summer_research_programme" or prior.start_date or prior.end_date
+                  or prior.duration_days or prior.flexible_research_dates or prior.sessions
+                  or prior.duration_evidence or prior.mode != "uncertain" or prior.source_conflicts
+                  or not prior.deadline or prior.deadline_status != "open" or prior.funding_available is False
+                  or prior.fee or prior.fee_eur is not None):
+        return None
+
+    if not prior and (len(rejected) != 1 or rejected[0] not in {
+        "programme_type_unconfirmed", "academic_placement_unconfirmed", "research_cohort_unconfirmed",
+        "missing_schedule_and_deadline", "excluded_programme_or_mode", "multiple_periods",
+    }):
+        return None
+    intake = None
+    if not prior and re.search(r"\bscholars program(?:me)?\b", page.source.name, re.I):
+        from .disclosed_intake import disclosed_intake
+        from .scholar_schedule import scholar_schedule
+        intake = disclosed_intake(page) or scholar_schedule(page)
+    # Only the explicitly reconciled scholar calendar can disambiguate
+    # several periods. Other intakes still require one unique period.
+    if not intake and rejected != ["multiple_periods"]:
+        intake = research_intake(page)
+    if not intake:
+        return None
+    scoped, fields = intake
+    if (not fields.get("registered_cohort") or not fields.get("programme_confirmed")
+            or scoped.url != page.url or scoped.source != page.source
+            or not all(fields.get(k) for k in ("start_date", "end_date", "deadline",
+                                               "supervised_project_evidence", "duration_evidence", "deadline_evidence"))
+            or any(v not in page.text or v not in scoped.text for k, v in fields.items()
+                   if k.endswith("_evidence") and v)
+            or not fields["deadline"] < fields["start_date"] <= fields["end_date"]):
+        return None
+    if prior:
+        if (prior.deadline != fields["deadline"] or (prior.application_opens
+                and prior.application_opens != fields.get("application_opens"))
+                or prior.application_link not in (page.url, fields.get("application_link"))):
+            return None
+        # A more detailed benefits section can extend the quoted offer,
+        # but must not erase an existing restriction or contradict the old offer.
+        if prior.funding_available:
+            quote = prior.funding_evidence
+            if (not fields.get("funding_available") or not quote or quote not in fields.get("funding_evidence", "")
+                    or prior.funding_scope not in fields.get("funding_scope", "")):
+                return None
+    return intake

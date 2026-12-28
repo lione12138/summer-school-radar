@@ -1606,6 +1606,17 @@ calendar endpoints and keeps post-admission registration separate from applicati
 The ICTP parser uses the earlier aid cutoff while it is open. A fresh scan
 after that date can retain regular registration without advertising expired grants.
 
+The single-page research retry shares one registration check and requires
+verbatim project, date and student deadline evidence. `disclosures.py`
+admits a collapsed section only through its own active control. This leaves
+the default page reader unchanged. A required closing symposium can corroborate
+the end of a continuous programme. Contradictory years, unconfirmed attendance
+and unrelated application windows still block publication. `reu_intake.py`
+separates the sponsor, host institution and student application portal.
+When a literal eligibility quote exceeds one audit snippet, the audit can
+use a second snippet within the existing total budget to retain the final
+language or attendance requirement.
+
 Scheduled discovery logs aggregate provider counts for a scan and, when
 available, four consecutive scans. A missing baseline leaves the incremental
 count unknown. Nine reference sets track 84 editions in total. Use

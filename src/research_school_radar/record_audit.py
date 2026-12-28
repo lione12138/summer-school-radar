@@ -298,6 +298,19 @@ def _application_anchor(candidate: Candidate, page: Page) -> str:
     return f"{label} (href={href})" if href == candidate.application_link else ""
 
 
+def _eligibility_parts(quote: str, limit: int) -> tuple[str, ...]:
+    """Keep the final requirements of a long quote within two bounded excerpts."""
+    if not limit < len(quote) <= 2 * limit:
+        return (quote,)
+    earliest = len(quote) - limit - 1
+    for separator in (". ", "; ", " "):
+        start = quote.rfind(separator, max(0, earliest), limit + 1)
+        if start >= 0:
+            split = start + len(separator) - 1
+            return quote[:split], quote[split + 1:]
+    return (quote,)
+
+
 def build_evidence_packet(
     candidate: Candidate,
     pages: Sequence[Page],
@@ -317,8 +330,20 @@ def build_evidence_packet(
         ("eligibility_extract", candidate.eligibility),
         ("summary_extract", candidate.summary),
     ):
-        if clean_space(value):
-            snippets.append((label, evidence_url(candidate, label), clean_space(value)))
+        quote = clean_space(value)
+        if not quote:
+            continue
+        url = evidence_url(candidate, label)
+        parts = (quote,)
+        # A language or mandatory attendance requirement often follows a long
+        # enrolment list. Split only a literal, single-document quotation.
+        if (label == "eligibility_extract" and candidate.source_layer == "1"
+                and candidate.type == "summer_research_programme" and len(quote) > config.max_chars_per_snippet
+                and (False, document_key(url)) not in shared_docs
+                and any(not p.stale_if_error and p.source.layer == "1" and p.url == url
+                        and quote in clean_space(p.text) for p in pages)):
+            parts = _eligibility_parts(quote, config.max_chars_per_snippet)
+        snippets.extend((label, url, part) for part in parts)
 
     # A shared catalogue can still supply the row-specific excerpts above.
     # Free-form page windows and page-level AI snippets have no row identity.

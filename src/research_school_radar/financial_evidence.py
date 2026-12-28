@@ -106,6 +106,16 @@ RESIDENTIAL_AWARD = re.compile(
     r"room, board and round[- ]trip travel, plus a stipend \(\$[1-9][\d,]*/week\)\."
 )
 
+_HOUSING_PROMISE = re.compile(
+    r"(?:Additionally, )?(?:students|participants|interns) (?:will )?receive free housing|"
+    r"(?:Stipends, Lodging, and Travel Expenses: )?(?:students|participants|interns) will receive "
+    r"a \$[1-9][\d,]* stipend and university housing is provided\.|"
+    r"Housing and travel expenses will be covered\.", re.I,
+)
+_AIRFARE_PROMISE = re.compile(
+    r"(?:Travel Expenses : )?The program(?:me)? will provide round-trip airfare for [^.]{1,240}\.", re.I,
+)
+
 
 STIPEND_HOUSING = re.compile(
     r"Participants will receive: A \$[1-9]\d*(?:,\d{3})* stipend\. "
@@ -196,8 +206,11 @@ def benefit_facts(text: str) -> tuple[BenefitFact, ...]:
         if package and re.search(r"\b(?:not|never|no|formerly|last year)\b", sentence[:package.start()], re.I):
             package = None
         residential = RESIDENTIAL_AWARD.fullmatch(sentence.strip())
+        airfare = _AIRFARE_PROMISE.fullmatch(sentence)
+        housing = _HOUSING_PROMISE.fullmatch(sentence)
         for benefit, pattern in _BENEFITS.items():
-            promised = residential or (package and benefit in {"travel", "accommodation"})
+            promised = (residential or (package and benefit in {"travel", "accommodation"})
+                        or (airfare and benefit == "travel") or (housing and benefit == "accommodation"))
             if not promised and not re.search(pattern, sentence, re.I):
                 continue
             if included or re.search(r'not stated|not specified', sentence, re.I):

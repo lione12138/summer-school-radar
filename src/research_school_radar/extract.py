@@ -233,31 +233,25 @@ IN_PERSON_PATTERNS = [
 def extract_candidate(page: Page, profile: dict, *, as_of: date | None = None,
                       allow_undated_discovery: bool = False,
                       skips: dict[str, list[str]] | None = None) -> Candidate | None:
-    source = page.source
-    single = (source.layer == "1" and source.source_type == "research_training_provider"
-              and source.health_id and source.programme_key and not source.follow_links
-              and not source.evidence_urls and not page.stale_if_error and page.url == source.url)
+    from .edition_links import registered_single_page
+
+    single = registered_single_page(page)
     reasons = {} if single else skips
     candidate = _extract_candidate(page, profile, as_of=as_of, allow_undated_discovery=allow_undated_discovery,
                                    skips=reasons, verified_intake=False)
-    if candidate is not None or not single:
+    if not single or (candidate and candidate.start_date):
         return candidate
-    # A separate pass must not replace a successful extraction or turn
-    # an ambiguous calendar, workshop or missing title into a student call.
-    rejected = reasons.get(source.name, [])
-    if len(rejected) == 1 and rejected[0] in {
-        "programme_type_unconfirmed", "academic_placement_unconfirmed", "research_cohort_unconfirmed",
-        "missing_schedule_and_deadline", "excluded_programme_or_mode",
-    }:
-        from .research_intake import research_intake
-        if intake := research_intake(page):
-            scoped, fields = intake
-            if (proof := fields.get("supervised_project_evidence")) and proof in scoped.text and proof in page.text:
-                return _extract_candidate(scoped, profile, as_of=as_of, skips=skips,
-                                          verified_intake=False, research_fields=fields)
+    from .research_intake import recover_intake
+    rejected = reasons.get(page.source.name, [])
+    with evaluation_date(as_of):
+        intake = recover_intake(page, rejected, candidate)
+    if intake:
+        scoped, fields = intake
+        return _extract_candidate(scoped, profile, as_of=as_of, skips=skips,
+                                  verified_intake=False, research_fields=fields)
     if skips is not None and rejected:
-        skips.setdefault(source.name, []).extend(rejected)
-    return None
+        skips.setdefault(page.source.name, []).extend(rejected)
+    return candidate
 
 
 def _extract_candidate(page: Page, profile: dict, *, verified_intake: bool, as_of: date | None = None,
@@ -622,6 +616,9 @@ def _extract_candidate(page: Page, profile: dict, *, verified_intake: bool, as_o
         extraction_confidence=round(resolved / 4, 2),
         fee_evidence=str(overrides.get("fee_evidence") or fee),
     )
+    if (research_fields and funding_scope and funding_scope not in funding_evidence
+            and funding_scope == research_fields.get("funding_scope") and funding_scope in page.text):
+        candidate.evidence_excerpts["funding_scope"] = funding_scope
     if (page.source.layer == "discovery" and (credit := overrides.get("organizer_evidence"))
             and credit == candidate.organizer and credit in page.text):
         candidate.evidence_excerpts["organizer"] = credit

@@ -43,9 +43,20 @@ def _edition(title: str, url: str) -> bool:
             and bool(set(re.findall(r"[a-z]{2,}", remainder)) - {"the", "international", "annual"}))
 
 
+def registered_single_page(page: Page) -> bool:
+    """One fresh, explicitly registered programme, without linked documents."""
+    source = page.source
+    return bool(source.enabled and source.layer == "1" and source.source_type == "research_training_provider"
+                and source.health_id and source.programme_key and not source.follow_links and not source.evidence_urls
+                and not page.stale_if_error and page.url == source.url and page.html)
+
+
 def visible_programme_html(page: Page, *, keep_navigation: bool = False) -> BeautifulSoup:
     """Keep links and their visible context together, excluding withdrawn or hidden material."""
-    soup = BeautifulSoup(page.html, "html.parser")
+    return _visible_content(BeautifulSoup(page.html, "html.parser"), keep_navigation=keep_navigation)
+
+
+def _visible_content(soup: BeautifulSoup, *, keep_navigation: bool = False) -> BeautifulSoup:
     for node in soup.select("footer, script, style, template, noscript, del, s, [hidden], [aria-hidden=true]"):
         node.decompose()
     for node in soup.find_all(style=re.compile(r"display\s*:\s*none|visibility\s*:\s*hidden", re.I)):

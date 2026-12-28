@@ -1838,3 +1838,29 @@ had ambiguous periods and one lacked an academic placement match. These
 are parser decisions on a selected development sample. An independent
 holdout is needed for recall. Only a full scan with the normal audit and
 snapshot gates can establish new public listings.
+
+## 2026-12-28 — Checking the remaining 70 programme pages
+
+We kept the previous 150-page sample, nine supporting documents and
+28 December evaluation date. Against `572e6111`, the revised run raised
+candidate count from 80 to 89, open deadline count from 37 to 46,
+initial passes from 24 to 31 and provisional directory classifications
+from 23 to 30. Of the prior 80 candidates, 79 were identical. One gained
+an explicit audit excerpt for a funding restriction. Recomputing financial
+terms and tiers on the 27 December snapshot produced identical results
+for all 507 display and 522 scanner records.
+
+The new candidates came from one Japanese, two European and six US pages.
+Six had explicit support and one had conditional support. Rice lacked
+evidence for on-site attendance. LMU linked laboratory availability to a
+different year. Both stayed private. We kept the conflicting schedules at
+Karolinska, the incomplete research period at Cambridge and ambiguous
+student application portals out of this sample's results.
+
+The default HTML parser still discards hidden text. The opt-in parser checks
+the adjacent control and panel before extracting selected sections. We also
+checked the audit payload for each new candidate. A one-snippet limit had
+cut the compulsory symposium from the end of a long eligibility paragraph.
+The revised audit preserves both halves of an exact quote within the same
+snippet and total character budgets. No search or model calls were made
+in the replay. A fresh production scan must still validate public entries.
