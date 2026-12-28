@@ -16,6 +16,7 @@ DIRECTORY_MAX_TOTAL_FEE_EUR = 1500
 DIRECTORY_MAX_FEE_EUR_PER_DAY = 150
 
 GENERIC_FOUND_TITLES = {
+    "about the practical course",
     "featured",
     "featured posts",
     "application process",

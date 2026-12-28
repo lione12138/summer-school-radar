@@ -1631,6 +1631,13 @@ calendar endpoints remain unset. The API and edition history expose
 `duration_min_days` and `duration_max_days` only for these verified ranges.
 The existing `duration_days` field uses the minimum for filtering.
 
+For registered practical courses, the visible course label, single main
+heading and neighbouring dates must agree with the page title, source name
+and extracted period before they can supply the organiser and venue.
+Keep the full award statement when travel grants and fee waivers depend
+on abstract quality. Both benefits are competitive and the published
+registration prices still apply. Conflicting award terms block this recovery.
+
 Scheduled discovery logs aggregate provider counts for a scan and, when
 available, four consecutive scans. A missing baseline leaves the incremental
 count unknown. Nine reference sets track 84 editions in total. Use

@@ -6,11 +6,13 @@ import pytest
 
 from research_school_radar.date_extraction import _all_deadlines, _date_ranges, application_opening
 from research_school_radar.extract import _extract_mode, _funding_offer_match, extract_candidate
+from research_school_radar.filter import apply_hard_filters
 from research_school_radar.financial_normalization import fee_options, financial_terms
 from research_school_radar.models import Page, Source
 from research_school_radar.participant_terms import participant_terms
 from research_school_radar.programme_evidence import extract_with_programme_evidence
 from research_school_radar.provider_content import course_body
+from research_school_radar.publication import has_meaningful_title, public_tier
 from research_school_radar.run_date import evaluation_date
 from research_school_radar.source_yield import explain_empty_sources
 from research_school_radar.utils import clean_space
@@ -38,6 +40,58 @@ def terms(text):
 def candidate(text):
     with evaluation_date(DAY):
         return extract_candidate(page(INFO + text), {"financial_access": {"approximate_currency_to_eur": {"EUR": 1}}})
+
+
+COURSE = """<div><h3>ABC Practical Course</h3><h1>Population biology</h1>
+<p>05 – 12 June 2027 | Padua, Italy</p></div>
+Registration Deadline 29 January 2027
+<h2>About the Practical Course</h2> This in-person course provides research training in population biology.
+<h2>Registration</h2> STUDENTS/POSTDOCS EUR 550 ACADEMIC EUR 550 INDUSTRY EUR 1100
+<h3>Travel grants and registration fee waivers</h3>
+<p>Travel grants and registration fee waivers are available for participants.
+Selection of awardees is handled directly by the organizers.
+ABC travel grants and registration fee waivers are allocated on the basis of the quality of the submitted abstract.
+Applicants do not need to apply separately for these but should indicate on the registration form if they wish to be considered.</p>"""
+
+
+def _course(html=COURSE):
+    root = page(html)
+    source = replace(root.source, name="ABC Practical Course on Population Biology", health_id="abc-biology",
+                     follow_links=False)
+    return replace(root, source=source, title="Population biology")
+
+
+def test_practical_course_keeps_title_location_full_fee_and_competitive_terms():
+    root = _course()
+    profile = {"financial_access": {"approximate_currency_to_eur": {"EUR": 1}}}
+    with evaluation_date(DAY):
+        row, = extract_with_programme_evidence([root], profile)
+        assert row.title == "ABC Practical Course: Population biology"
+        assert row.organizer == "ABC" and row.location == "Padua, Italy"
+        assert row.deadline == date(2027, 1, 29) and row.duration_days == 8
+        assert row.fee_eur == 550 and "INDUSTRY EUR 1100" in row.fee_evidence
+        assert row.funding_evidence in root.text and "quality of the submitted abstract" in row.funding_evidence
+        assert "registration form" in row.funding_evidence
+        terms = financial_terms(row)
+        assert terms.support_status == terms.travel_support == "conditional"
+        assert public_tier(apply_hard_filters(row, profile)) == "competitive"
+    assert not has_meaningful_title("About the Practical Course")
+
+
+@pytest.mark.parametrize("html", [
+    COURSE.replace("<h1>", "<h1 hidden>"),
+    COURSE.replace("<h1>", "<h1>Another edition</h1><h1>"),
+    COURSE.replace("ABC travel", "DEF travel"),
+    COURSE.replace("quality of the submitted abstract", "another condition"),
+    COURSE.replace("Padua, Italy", "Online, Italy"),
+    COURSE.replace("<p>Travel grants", "<p hidden>Travel grants"),
+    COURSE + " Grants are unavailable.",
+])
+def test_unconfirmed_course_terms_do_not_supply_a_new_award(html):
+    root = _course(html)
+    result = participant_terms(root, _date_ranges(root.text)[0])
+    assert not result.get("funding_available")
+    assert not result.get("title")
 
 
 @pytest.mark.parametrize("label", ["application site", "construction site", "on Sitemap", "in personnel"])

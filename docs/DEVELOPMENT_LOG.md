@@ -1886,3 +1886,34 @@ revised notice supersede the opening date in an older timetable. Its
 different hosts and award descriptions need separate reconciliation.
 This replay did not call a model, promote a curated record or alter a
 production snapshot. Actual additions require the next audited full scan.
+
+## 2026-12-29 — Expanding the registry to 1,000 enabled sources
+
+We reviewed 367 candidate pages in four batches. The 250 additions span
+204 hostnames, including 180 absent from the previous registry. Each
+returned HTTP 200, passed the content check and contained a reference to
+2027. The year alone establishes neither an open application nor a dated
+cohort. Each new entry has a distinct health ID, programme key and official
+URL, bilingual notes and link following disabled. The existing ten disabled
+entries remain disabled. The A3Net school moved to the 2027 host at Peking
+University under its existing key and does not count toward the 250.
+
+We excluded duplicate notices for the Vienna drug design and Hamburg
+materiality schools, remote-only training and ambiguous charges such as
+application fees or accommodation being read as tuition. Some practical
+courses had a section heading in place of the title. Their award notices
+also continued beyond the first sentence to specify selection by abstract
+quality. Requiring the visible header and full terms yielded six competitive
+classifications. Replaying the 27 December snapshot at the previous
+evaluation date left the financial terms and tiers of all 507 display
+and 522 scanner records unchanged.
+
+We replayed the saved HTML through the collector and ranked the 250 pages
+together on 29 December. Of 46 candidates, 19 had open deadlines and 12
+passed the initial directory rules. Seven had competitive support, one
+was self-funded and four had unresolved costs. The audit packets retained
+all 50 populated date, duration, attendance, price and support quotes for
+those 12 records. None had a deterministic audit issue. The 204 pages
+without records include 96 with unconfirmed programme type and 31 with
+unconfirmed research cohorts. These are diagnostics for a selected batch.
+The replay made no model calls and changed no production snapshots.

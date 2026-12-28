@@ -6,8 +6,10 @@ import re
 
 from .attendance import _ADMIN
 from .date_extraction import _all_deadlines
+from .edition_links import registered_single_page, visible_programme_html
 from .eligibility import admission_section
 from .models import Page
+from .utils import clean_space
 
 _AMOUNT = r"(?:[$£€]|USD |EUR |GBP )[1-9]\d*(?:,\d{3})*(?:\.\d{1,2})?"
 _PAYMENT = re.compile(
@@ -144,6 +146,48 @@ def _hybrid_terms(text: str) -> dict:
                 funding_scope=cost[2])
 
 
+def _course_header(page: Page, span: str) -> dict:
+    """Reconcile a course heading and the neighbouring schedule with the registered title."""
+    if ("Practical Course" not in page.source.name or not registered_single_page(page)
+            or "Travel grants and registration fee waivers" not in page.text):
+        return {}
+    doc = visible_programme_html(page)
+    headings = doc.select("h1")
+    if len(headings) != 1:
+        return {}
+    heading, = headings
+    label, schedule = heading.find_previous_sibling(), heading.find_next_sibling()
+    if not label or label.name not in {"h2", "h3", "p"} or not schedule or schedule.name != "p":
+        return {}
+    host = re.fullmatch(r"([A-Z][A-Z0-9-]{1,14}) Practical Course", clean_space(label.get_text(" ")))
+    title = clean_space(heading.get_text(" "))
+    line = clean_space(schedule.get_text(" "))
+    dates, _, place = line.partition(" | ")
+    if (not host or not title or title != page.title or dates != span
+            or f"{host[0]} on {title}".casefold() != page.source.name.casefold()
+            or f"{host[0]} {title} {line}" not in page.text
+            or not re.fullmatch(r"[^\W\d_][\w.' -]+(?:, [^\W\d_][\w.' -]+){1,2}", place)
+            or _REMOTE.search(place) or "online" in place.casefold()):
+        return {}
+    # Do not truncate an award at "available": the next sentences can
+    # restrict *both* benefits to a competitively selected subset.
+    award = re.compile(
+        r"Travel grants and registration fee waivers are available for participants\. "
+        r"Selection of awardees is handled directly by the organi[sz]ers\. "
+        + re.escape(host[1]) + r" travel grants and registration fee waivers are allocated on the basis of "
+        r"the quality of the submitted abstract\."
+        r"(?: Applicants do not need to apply separately for these but should indicate on the "
+        r"registration form if they wish to be considered\.)?"
+    )
+    body = clean_space(doc.get_text(" "))
+    matches = award.findall(body)
+    if len(matches) != 1 or matches[0] not in page.text or _CONFLICT.search(body):
+        return {"source_conflicts": ["Unconfirmed travel grant and fee waiver terms."]}
+    return dict(title=f"{host[0]}: {title}", organizer=host[1], location=place,
+                funding_type=["travel grant", "fee waiver"], funding_available=True,
+                funding_evidence=matches[0], funding_scope="")
+
+
 def participant_terms(page: Page, period: tuple[date, date, str]) -> dict:
     if not page.source.programme_key or page.stale_if_error or page.source.layer == "discovery":
         return {}
@@ -153,6 +197,8 @@ def participant_terms(page: Page, period: tuple[date, date, str]) -> dict:
     if len(deadlines) != 1 or not deadlines[0][0] <= start <= end:
         return {}
     terms = {**_award(text), **_fees(text)}
+    if not any(field.startswith("funding_") for field in terms):
+        terms.update(_course_header(page, span))
     if audience := admission_section(text):
         terms["eligibility"] = audience
     if re.search(r"\bhybrid\b", text, re.I):
