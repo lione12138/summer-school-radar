@@ -1864,3 +1864,25 @@ cut the compulsory symposium from the end of a long eligibility paragraph.
 The revised audit preserves both halves of an exact quote within the same
 snippet and total character budgets. No search or model calls were made
 in the replay. A fresh production scan must still validate public entries.
+
+## 2026-12-28 — Recovering calls from registered companion documents
+
+The same 150 programme pages were replayed against `d37887ea` on 28 December.
+We registered nine additional official documents for five existing sources,
+keeping 750 enabled sources. This measures the combined change in input
+coverage and extraction on a development set. Candidates rose from 89 to
+94, open deadlines from 46 to 50, initial passes from 31 to 35 and
+provisional directory classifications from 30 to 34. All 89 previous
+records matched field for field. Financial terms and tiers were unchanged
+on the 507 display and 522 scanner records in the 27 December snapshot.
+
+The four initially eligible calls were Cambridge, Fribourg, Colorado State
+and Rhode Island. Oregon State opens on 25 January and remained outside
+the open directory. Each new candidate had a complete evidence packet with
+no deterministic audit issues. We retained the separate symposium at
+Cambridge and the project-dependent 8–11 week interval at Fribourg. The
+other 56 sources produced no candidate. The TIIP application system and
+revised notice supersede the opening date in an older timetable. Its
+different hosts and award descriptions need separate reconciliation.
+This replay did not call a model, promote a curated record or alter a
+production snapshot. Actual additions require the next audited full scan.

@@ -9,9 +9,11 @@ from collections import defaultdict
 from copy import deepcopy
 from dataclasses import replace
 import re
+from urllib.parse import urlsplit
 
 from .date_extraction import _all_deadlines, _date_ranges, _safe_parse_date
 from .edition_links import _links, _usable, visible_programme_html
+from .evidence import evidence_url
 from .extract import _deadline_status_from_text, extract_candidate
 from .models import Candidate, Page
 from .partner_award import partner_award
@@ -30,6 +32,59 @@ ROLE_FIELDS = {
     "fees": ("fee", "fee_eur", "fee_evidence", "funding_available", "funding_type",
              "funding_evidence", "funding_scope"),
 }
+
+
+def _documented_intake(root: Page, pages: dict[str, Page], primary: Candidate | None,
+                       reasons: list[str], profile: dict) -> Candidate | None:
+    """Recover a sparse call only as one complete, registered set of documents."""
+    source = root.source
+    roles = source.evidence_urls
+    if (not roles or source.follow_links or not source.health_id
+            or source.source_type != "research_training_provider"
+            or len(pages) != 1 + len(roles) or set(pages) != {root.url, *roles.values()}):
+        return None
+    for page in pages.values():
+        owner = page.source
+        if (page.stale_if_error or not page.html or not _usable(page.url) or page.url != owner.url
+                or not owner.enabled or owner.layer != "1" or owner.source_id != source.source_id
+                or owner.programme_key != source.programme_key or urlsplit(page.url).netloc != urlsplit(root.url).netloc):
+            return None
+    details = pages.get(roles.get("programme"))
+    application = pages.get(roles.get("application"))
+    support = pages.get(roles.get("support"))
+    if primary is not None:
+        if (set(roles) != {"programme"} or primary.type != "summer_research_programme"
+                or primary.start_date or primary.end_date or primary.duration_days or not primary.deadline):
+            return None
+        from .research_stay import research_stay
+        row = research_stay(root, details, primary, profile)
+    elif reasons not in (["programme_type_unconfirmed"], ["missing_schedule_and_deadline"]):
+        return None
+    elif set(roles) == {"application", "programme", "support"}:
+        from .scholar_documents import scholar_documents
+        row = scholar_documents(root, application, details, profile, support)
+    elif set(roles) in ({"programme"}, {"application", "support"}):
+        from .reu_documents import reu_documents
+        row = reu_documents(root, application, details or support, profile)
+    else:
+        return None
+    if not row or not row.deadline or not row.duration_days or row.source_url != root.url:
+        return None
+    for field in ("duration_evidence", "deadline_evidence", "mode_evidence", "opening_evidence",
+                  "fee_evidence", "funding_evidence", "funding_scope", "eligibility"):
+        quote = getattr(row, field)
+        page = pages.get(evidence_url(row, field))
+        if quote and (not page or quote not in page.text):
+            return None
+    if row.start_date:
+        edition = row.start_date.year
+    elif row.flexible_research_dates and len(years := set(re.findall(r"\b20\d\d\b", row.title))) == 1:
+        edition = int(next(iter(years)))
+    else:
+        return None
+    row.programme_key = source.programme_key
+    row.identity_key = f"{source.programme_key}:{edition}"
+    return row
 
 
 def extract_with_programme_evidence(pages: list[Page], profile: dict,
@@ -55,6 +110,11 @@ def extract_with_programme_evidence(pages: list[Page], profile: dict,
         application = by_url.get(root.source.evidence_urls.get("application"))
         root_skips = {}
         primary = extract_candidate(root, profile, skips=root_skips)
+        if root.source.evidence_urls and len(group) == len(by_url):
+            intake = _documented_intake(root, by_url, primary, root_skips.get(root.source.name, []), profile)
+            if intake:
+                output.append(intake)
+                continue
         if (primary is None and root_skips.get(root.source.name) == ["programme_type_unconfirmed"]
                 and application and len(by_url) == len(group)):
             roles = set(root.source.evidence_urls)

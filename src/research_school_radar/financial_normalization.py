@@ -10,10 +10,11 @@ import re
 from typing import TYPE_CHECKING
 
 from .fee_extraction import _fee_currency, _labelled_prices, _parse_amount
-from .stipend_terms import stipend_terms
+from .stipend_terms import STATION_HOUSING, stipend_terms
 from .financial_evidence import (
     AWARD_RESTRICTION, FREE_PARTICIPATION, FREE_WITH_OWN_COSTS, MIXED_BOARD_OFFER, SELF_PAID_TRAVEL,
-    COHORT_STIPEND, COHORT_TRAVEL, PARTNER_WAIVER, STUDENT_EXEMPTION, benefit_facts, benefit_status, dated_stipend,
+    COHORT_STIPEND, COHORT_TRAVEL, PARTNER_WAIVER, RESEARCH_STAY_AWARD, SCHOLAR_HOUSING, SCHOLAR_TRAVEL, STUDENT_EXEMPTION,
+    benefit_facts, benefit_status, dated_stipend,
 )
 
 if TYPE_CHECKING:
@@ -170,6 +171,9 @@ def financial_terms(candidate: Candidate) -> FinancialTerms:
                      and _LIVING_STIPEND.search(candidate.funding_evidence))
     if capped_travel:
         conditions = candidate.funding_evidence
+    # "May include" lists housing options for an already promised allowance.
+    if "Housing may include" in candidate.funding_scope and STATION_HOUSING.fullmatch(candidate.funding_scope):
+        conditions = candidate.funding_evidence
     if candidate.funding_available is False:
         status = 'not_offered'
     elif candidate.funding_available is not True or not candidate.funding_evidence.strip():
@@ -197,10 +201,18 @@ def financial_terms(candidate: Candidate) -> FinancialTerms:
             and not SELF_PAID_TRAVEL.search(candidate.funding_evidence)):
         facts += tuple(f for f in benefit_facts(candidate.funding_scope)
                        if f.benefit == 'travel' and f.status == 'not_covered')
+    if "Local living expenses (such as meals and local transportation) are not covered" in candidate.funding_scope:
+        facts += tuple(f for f in benefit_facts(candidate.funding_scope)
+                       if f.benefit == 'meals' and f.status == 'not_covered')
     accommodation = benefit_status(facts, 'accommodation')
     meals = benefit_status(facts, 'meals')
     travel = benefit_status(facts, 'travel')
     if capped_travel and travel == "unknown":
+        travel = "conditional"
+    if (status == "offered" and accommodation == "covered" and travel == "unknown"
+            and (housing := SCHOLAR_HOUSING.match(candidate.funding_evidence))
+            and (claim := SCHOLAR_TRAVEL.fullmatch(candidate.funding_scope))
+            and housing["city"] == claim["city"]):
         travel = "conditional"
     # Scope can restrict one benefit without making every award competitive.
     if (status == "conditional" and _SUMMER_STIPEND.fullmatch(candidate.funding_evidence)
@@ -266,6 +278,30 @@ def financial_terms(candidate: Candidate) -> FinancialTerms:
         'free' if candidate.fee_eur == 0 else 'paid' if candidate.fee_eur is not None and candidate.fee_eur > 0 else 'unknown',
         fee_options(candidate.fee),
     )
+
+
+def residential_summary(candidate: Candidate) -> tuple[str, str] | None:
+    """Describe guaranteed housing alongside travel conditions and personal costs."""
+    if candidate.fee or candidate.fee_eur is not None or candidate.funding_available is not True:
+        return None
+    quote, scope = candidate.funding_evidence, candidate.funding_scope
+    if (housing := SCHOLAR_HOUSING.match(quote)) and (claim := SCHOLAR_TRAVEL.fullmatch(scope)):
+        city, cap = claim["city"], claim["cap"]
+        if (city == housing["city"] and quote.endswith("will receive a stipend in line with the national minimum wage requirements.")
+                and financial_terms(candidate).support_status == "offered"):
+            return (
+                f"Stipend and free college housing · Scholars normally living outside {city} can claim up to {cap} "
+                f"for travel from home to {city} with receipts",
+                f"提供津贴及免费学院住宿 · 通常居住在 {city} 以外的学生可凭票报销前往当地的交通费，最高 {cap}",
+            )
+    if (award := RESEARCH_STAY_AWARD.fullmatch(quote)) and candidate.flexible_research_dates:
+        if ("meals and local transportation) are not covered" in scope and "Insurance costs are not reimbursed" in scope
+                and financial_terms(candidate).support_status == "offered"):
+            return (
+                f"Housing covered · Travel to {award['country']} reimbursed · Meals, local transport and insurance at your expense",
+                "提供住宿并报销前往项目所在国的交通费 · 餐食、当地交通及保险自理",
+            )
+    return None
 
 
 def recommendation_funding(candidate: Candidate) -> bool:

@@ -106,6 +106,17 @@ RESIDENTIAL_AWARD = re.compile(
     r"room, board and round[- ]trip travel, plus a stipend \(\$[1-9][\d,]*/week\)\."
 )
 
+RESEARCH_STAY_AWARD = re.compile(
+    r"The host research group covers the costs of housing for the whole period of the research stay "
+    r"and reimburses travel costs to (?P<country>[A-Z][\w-]*(?: [A-Z][\w-]*){0,3}) for the selected applicant\."
+)
+SCHOLAR_HOUSING = re.compile(r"All [\w-]+ Scholars will be housed in a (?P<city>[A-Z][\w-]+) college, free of charge\.")
+SCHOLAR_TRAVEL = re.compile(
+    r"Scholars not normally resident in (?P<city>[A-Z][\w-]+) will be able to claim up to (?P<cap>£[1-9]\d*(?:,\d{3})*) "
+    r"towards the cost of travel from their home to (?P=city)\. "
+    r"Receipts and reimbursement claim forms will need to be provided\."
+)
+
 _HOUSING_PROMISE = re.compile(
     r"(?:Additionally, )?(?:students|participants|interns) (?:will )?receive free housing|"
     r"(?:Stipends, Lodging, and Travel Expenses: )?(?:students|participants|interns) will receive "
@@ -207,7 +218,12 @@ def benefit_facts(text: str) -> tuple[BenefitFact, ...]:
             package = None
         residential = RESIDENTIAL_AWARD.fullmatch(sentence.strip())
         airfare = _AIRFARE_PROMISE.fullmatch(sentence)
-        housing = _HOUSING_PROMISE.fullmatch(sentence)
+        housing = _HOUSING_PROMISE.fullmatch(sentence) or SCHOLAR_HOUSING.fullmatch(sentence)
+        # In this promise selection means admission to the research stay.
+        # A separate restriction on the whole award still applies at normalization.
+        if RESEARCH_STAY_AWARD.fullmatch(sentence):
+            facts.extend(BenefitFact(benefit, "covered", sentence) for benefit in ("accommodation", "travel"))
+            continue
         for benefit, pattern in _BENEFITS.items():
             promised = (residential or (package and benefit in {"travel", "accommodation"})
                         or (airfare and benefit == "travel") or (housing and benefit == "accommodation"))

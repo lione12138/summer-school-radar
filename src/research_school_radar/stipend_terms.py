@@ -34,6 +34,37 @@ HOUSING = re.compile(
 )
 WEEKS = dict(zip("three four five six seven eight nine ten eleven twelve".split(), range(3, 13)))
 
+# Use the same literal offer for collection and display. A food allowance
+# doesn't promise full board, and housing support doesn't promise a room.
+REU_APARTMENTS = re.compile(
+    rf"Participants in the 10-week program are provided ({_AMOUNT}) stipends, housing in nearby "
+    rf"apartments, and ({_AMOUNT}) for food\. In addition, they receive up to ({_AMOUNT}) for documented "
+    r"travel expenses \(direct (?:travel only|route from either home or school to begin the program, "
+    r"and by direct route to home or school at the end of the program)\)\."
+)
+REU_EXTRAS = re.compile(
+    r"The costs of some optional planned recreational activities \([^)]+\) are borne by the student\."
+)
+REU_CAMPUS = re.compile(
+    rf"A ({_AMOUNT}) stipend for the 10 weeks On-campus housing at ([A-Z]+) "
+    rf"Travel support of up to ({_AMOUNT}) to and from the program\b"
+)
+STATION_STIPEND = re.compile(
+    rf"All ([\w -]{{2,64}}) participants receive a paid summer appointment for the full 11-week program\. "
+    rf"The ({_AMOUNT}) stipend is designed to [^.]+\."
+)
+STATION_HOUSING = re.compile(
+    r"each student receives housing support for both the ([\w-]+)-based program activities "
+    r"and their summer station placement\."
+    r"(?: Housing may include university residence halls, Branch Experiment Station housing, apartments, "
+    r"shared rentals, or other approved accommodations\. Program staff work closely with students and station "
+    r"personnel to identify housing options that are safe, affordable, and convenient\. "
+    r"(?:Image ){0,2}Transportation Support Getting Where You Need to Go "
+    r"(?P<travel>Participants receive a travel allowance to help offset transportation costs associated with the program\. "
+    r"Support is intended to assist with travel to and from \1, transportation to assigned Branch Experiment Stations, "
+    r"and local travel related to research and program activities\.))?"
+)
+
 
 def weekly_totals_match(award: re.Match, days: int) -> bool:
     weekly, food, _, weeks, total, meals = (int(n.replace(",", "").lstrip("$")) for n in award.groups())
@@ -58,6 +89,33 @@ def stipend_terms(c: Candidate) -> StipendTerms | None:
             or c.fee or c.fee_eur is not None or not c.duration_days or not c.start_date):
         return None
     quote = c.funding_evidence
+    if c.type == "summer_research_programme" and "housing" in c.funding_type:
+        if (66 <= c.duration_days <= 70 and (award := REU_APARTMENTS.fullmatch(quote))
+                and REU_EXTRAS.fullmatch(c.funding_scope)):
+            return StipendTerms(
+                f"{award[1]} stipend · Nearby apartment provided · {award[2]} food allowance · "
+                f"Documented direct travel up to {award[3]} · Some optional activities at your expense",
+                f"津贴 {award[1]} · 提供附近公寓 · 餐补 {award[2]} · 直达差旅凭票报销，最高 {award[3]} · 部分自选活动自费",
+                "covered", "unknown", "conditional",
+            )
+        if (66 <= c.duration_days <= 70 and quote == c.funding_scope and (award := REU_CAMPUS.fullmatch(quote))
+                and f"@{award[2]})" in c.summary):
+            return StipendTerms(
+                f"{award[1]} stipend · Campus housing provided · Round-trip travel support up to {award[3]}",
+                f"津贴 {award[1]} · 提供校内住宿 · 往返差旅补助上限 {award[3]}",
+                "covered", "unknown", "offered",
+            )
+        if (75 <= c.duration_days <= 79 and (award := STATION_STIPEND.fullmatch(quote))
+                and f'"{award[1]}"' in c.title and (housing := STATION_HOUSING.fullmatch(c.funding_scope))
+                and f"orientation in {housing[1]} " in c.duration_evidence):
+            travel = bool(housing["travel"])
+            return StipendTerms(
+                f"{award[2]} stipend · Housing assistance for activities in {housing[1]} and at the field station"
+                + (" · Travel allowance for programme activities" if travel else ""),
+                f"津贴 {award[2]} · 在 {housing[1]} 参加活动和驻站研究期间提供住房补助"
+                + (" · 提供项目相关交通补助" if travel else ""),
+                "conditional", travel="offered" if travel else "unknown",
+            )
     if not c.funding_scope and (award := LIVING.fullmatch(quote)) and award[1] in c.title:
         return StipendTerms(f"{award[2]} summer living stipend", f"暑期生活津贴 {award[2]}")
     if not quote or quote.replace(" … ", " ") != c.funding_scope.replace(" … ", " "):

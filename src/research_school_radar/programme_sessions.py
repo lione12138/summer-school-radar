@@ -1,9 +1,34 @@
 from __future__ import annotations
 
+import re
+
 from .models import Candidate, ProgrammeSession
 
 
+STAY_LENGTH = re.compile(
+    r"Research stays last at least ([1-9]\d?) weeks and have a maximum duration of ([1-9]\d?) weeks "
+    r"in the period from "
+)
+
+
+def _stay_weeks(candidate: Candidate) -> tuple[int, int] | None:
+    if (not candidate.flexible_research_dates or candidate.sessions or candidate.start_date or candidate.end_date
+            or not (match := STAY_LENGTH.match(candidate.duration_evidence))):
+        return None
+    low, high = map(int, match.groups())
+    return (low, high) if low < high <= 16 and low * 7 == candidate.duration_days else None
+
+
+def duration_bounds_fields(candidate: Candidate) -> dict[str, int]:
+    """Keep duration_days as the guaranteed minimum for existing filters and clients."""
+    if weeks := _stay_weeks(candidate):
+        return {"duration_min_days": weeks[0] * 7, "duration_max_days": weeks[1] * 7}
+    return {}
+
+
 def programme_duration_label(candidate: Candidate) -> str:
+    if weeks := _stay_weeks(candidate):
+        return f"{weeks[0]}–{weeks[1]} weeks"
     if not candidate.sessions:
         return ""
     low, high = _duration_bounds(candidate.sessions)
@@ -13,6 +38,8 @@ def programme_duration_label(candidate: Candidate) -> str:
 
 
 def programme_duration_label_zh(candidate: Candidate) -> str:
+    if weeks := _stay_weeks(candidate):
+        return f"{weeks[0]}–{weeks[1]} 周"
     if not candidate.sessions:
         return ""
     low, high = _duration_bounds(candidate.sessions)

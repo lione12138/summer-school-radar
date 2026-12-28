@@ -8,6 +8,7 @@ from typing import Any
 
 from .run_date import current_date
 from .models import Candidate
+from .programme_sessions import duration_bounds_fields
 from .topic_taxonomy import primary_topic_keywords
 from .localization import financial_summary_zh
 from .site_components import financial_summary_short, public_location
@@ -355,6 +356,7 @@ def _edition_record(candidate: Candidate) -> dict[str, Any]:
         "deadline": _iso(candidate.deadline),
         "deadline_status": candidate.deadline_status,
         "duration_days": candidate.duration_days,
+        **duration_bounds_fields(candidate),
         "mode": candidate.mode,
         "financial_summary": financial_summary_short(candidate),
         "financial_summary_zh": financial_summary_zh(candidate),

@@ -22,6 +22,40 @@ _RECEIPTS = (
     "To receive the reimbursement of travel expenses, students will need to provide original receipts "
     "and validated boarding passes."
 )
+_COLLEGE = "All Summer Scholars will be housed in a Lakes college, free of charge."
+_TRAVEL = (
+    "Scholars not normally resident in Lakes will be able to claim up to £240 towards the cost of travel "
+    "from their home to Lakes. Receipts and reimbursement claim forms will need to be provided."
+)
+_LAB = (
+    "The host research group covers the costs of housing for the whole period of the research stay "
+    "and reimburses travel costs to Switzerland for the selected applicant."
+)
+_EXCLUSIONS = (
+    "Local living expenses (such as meals and local transportation) are not covered by the host research group. "
+    "Insurance costs are not reimbursed by the host research group."
+)
+
+
+def test_nonresident_claim_is_limited_to_the_same_city_as_the_free_college_accommodation():
+    terms = financial_terms(_record(_COLLEGE, _TRAVEL))
+    assert terms.support_status == "offered" and terms.accommodation == "covered"
+    assert terms.travel_support == "conditional" and terms.support_scope == _TRAVEL
+    assert terms.meals == "unknown"
+    for scope in (_TRAVEL.replace("Lakes", "York"), _TRAVEL.replace("£240", "£0"), _TRAVEL.partition(". ")[0]):
+        assert financial_terms(_record(_COLLEGE, scope)).travel_support == "unknown"
+    assert financial_terms(_record("Housing details follow.", _TRAVEL)).travel_support == "unknown"
+    assert financial_terms(_record(_COLLEGE, _TRAVEL + " Only for selected students.")).support_status == "conditional"
+
+
+@pytest.mark.parametrize("evidence, scope", [(_LAB, _EXCLUSIONS), (_LAB + " " + _EXCLUSIONS, "")])
+def test_research_stay_reimburses_travel_to_destination_but_not_local_costs(evidence, scope):
+    terms = financial_terms(_record(evidence, scope))
+    assert terms.support_status == terms.travel_support == "offered"
+    assert terms.accommodation == "covered" and terms.meals == "not_covered"
+    assert financial_terms(_record("Last year " + _LAB)).accommodation != "covered"
+    restricted = financial_terms(_record(_LAB, "A limited number of grants are available."))
+    assert restricted.support_status == restricted.travel_support == restricted.accommodation == "conditional"
 
 
 def test_choice_of_how_to_spend_confirmed_stipend_is_not_a_condition_of_receipt():

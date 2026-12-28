@@ -1617,6 +1617,20 @@ When a literal eligibility quote exceeds one audit snippet, the audit can
 use a second snippet within the existing total budget to retain the final
 language or attendance requirement.
 
+For a sparse research call with registered companion pages, `programme_evidence.py`
+checks the whole document set before reading the calendar, applicant criteria
+or support terms. The pages must belong to one enabled registry entry, match
+the exact same-host URLs and contain current, reciprocal links. Each retained
+quotation must be present at its cited URL. A later reference deadline,
+laboratory allocation or capped travel claim cannot stand in for the student
+deadline, stipend or unconditional travel coverage.
+
+For flexible laboratory stays the published duration range must agree with
+the project description and fit inside the permitted visit window. The
+calendar endpoints remain unset. The API and edition history expose
+`duration_min_days` and `duration_max_days` only for these verified ranges.
+The existing `duration_days` field uses the minimum for filtering.
+
 Scheduled discovery logs aggregate provider counts for a scan and, when
 available, four consecutive scans. A missing baseline leaves the incremental
 count unknown. Nine reference sets track 84 editions in total. Use

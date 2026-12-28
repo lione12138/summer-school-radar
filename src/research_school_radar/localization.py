@@ -286,8 +286,10 @@ def financial_summary_zh(candidate: Candidate) -> str:
         return award.zh
     from .financial_normalization import (
         board_and_travel_bursary, cohort_support, includes_lunch_and_excursions, limited_fee_discounts, paid_room_and_board,
-        participant_travel_costs, registration_only_free, stipend_and_travel_cap, student_exemption,
+        participant_travel_costs, registration_only_free, residential_summary, stipend_and_travel_cap, student_exemption,
     )
+    if support := residential_summary(candidate):
+        return support[1]
     if exemption := student_exemption(candidate):
         kind, group = exemption
         item = "注册费" if kind == "registration" else "参加费用"

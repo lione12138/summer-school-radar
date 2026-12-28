@@ -97,7 +97,8 @@ def _programme_pattern(editions: list[dict[str, Any]]) -> dict[str, str]:
     durations = sorted(
         int(value)
         for edition in editions
-        if (value := edition.get("duration_days")) is not None and int(value) > 0
+        for value in (edition.get("duration_days"), edition.get("duration_max_days"))
+        if value is not None and int(value) > 0
     )
     locations = _unique(str(edition.get("location") or "") for edition in editions)
     locations_zh = _unique(str(edition.get("location_zh") or "") for edition in editions)

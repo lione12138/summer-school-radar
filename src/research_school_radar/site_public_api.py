@@ -10,6 +10,7 @@ from .models import Candidate
 from .financial_normalization import financial_terms
 from .localization import financial_summary_zh
 from .programme_catalog import edition_identity, programme_identity, programme_path
+from .programme_sessions import duration_bounds_fields
 from .publication import (
     is_archive_candidate,
     public_tier,
@@ -45,6 +46,7 @@ def public_api_payload(
              "title": c.title, "title_zh": c.title_zh, "type": c.type, "application_status": "not_open",
              "application_opens": _iso(c.application_opens),
              "application_deadline": _iso(c.deadline), "duration_days": c.duration_days,
+             **duration_bounds_fields(c),
              "flexible_research_dates": c.flexible_research_dates,
              "official_url": safe_external_url(c.source_url), "opening_evidence": c.opening_evidence}
             for c in (upcoming_candidates or []) if is_upcoming_candidate(c)
@@ -108,6 +110,7 @@ def _public_record(candidate: Candidate, programme: dict[str, Any] | None) -> di
         "start_date": _iso(candidate.start_date),
         "end_date": _iso(candidate.end_date),
         "duration_days": candidate.duration_days,
+        **duration_bounds_fields(candidate),
         "flexible_research_dates": candidate.flexible_research_dates,
         "application_deadline": _iso(candidate.deadline),
         "application_status": "closed" if archived else candidate.deadline_status,
