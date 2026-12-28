@@ -28464,6 +28464,10 @@
     "source_type": "research_training_provider",
     "programme_key": "csu-molecular-biosciences-reu",
     "follow_links": false,
+    "evidence_urls": {
+      "application": "https://www.bmb.colostate.edu/reu-how-to-apply/",
+      "support": "https://www.bmb.colostate.edu/reu-what-participants-receive/"
+    },
     "keywords": [
       "molecular biology",
       "biochemistry"
@@ -28542,6 +28546,9 @@
     "source_type": "research_training_provider",
     "programme_key": "uri-biomaterials-reu",
     "follow_links": false,
+    "evidence_urls": {
+      "programme": "https://web.uri.edu/bbb-reu/eligibility-dates/"
+    },
     "keywords": [
       "biomedical engineering",
       "biomaterials"
@@ -28782,6 +28789,10 @@
     "source_type": "research_training_provider",
     "programme_key": "oregon-state-grow-reeu",
     "follow_links": false,
+    "evidence_urls": {
+      "application": "https://agsci.oregonstate.edu/reeu-how-to-apply",
+      "support": "https://agsci.oregonstate.edu/reeu-student-support"
+    },
     "keywords": [
       "agriculture",
       "artificial intelligence"
@@ -29081,6 +29092,9 @@
     "source_type": "research_training_provider",
     "programme_key": "fribourg-bioinspired-uri",
     "follow_links": false,
+    "evidence_urls": {
+      "programme": "https://www.bioinspired-materials.ch/en/education/summerschool/"
+    },
     "keywords": [
       "materials science",
       "chemistry",
@@ -29098,6 +29112,11 @@
     "source_type": "research_training_provider",
     "programme_key": "cambridge-amgen-scholars",
     "follow_links": false,
+    "evidence_urls": {
+      "programme": "https://amgenscholars.bio.cam.ac.uk/cambridge-programme",
+      "application": "https://amgenscholars.bio.cam.ac.uk/cambridge-programme/eligibility",
+      "support": "https://amgenscholars.bio.cam.ac.uk/cambridge-programme/whats-included"
+    },
     "keywords": [
       "biomedical research",
       "biology"
