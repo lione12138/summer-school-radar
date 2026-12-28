@@ -5,12 +5,33 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 from research_school_radar.cli import _load_sources, collect_linked_opportunity_pages
+from research_school_radar.discovery_filter import discovery_url_key
 from research_school_radar.extract import extract_candidate
 from research_school_radar.filter import apply_hard_filters
 from research_school_radar.models import Page
 from research_school_radar.publication import public_tier
 from research_school_radar.run_date import evaluation_date
 from research_school_radar.utils import load_yaml
+
+
+def test_active_sources_have_distinct_entrypoints_and_unambiguous_programme_roots():
+    sources = _load_sources(Path("config/sources.yaml"))
+    roots = {}
+    programmes = {}
+    for source in sources:
+        url = discovery_url_key(source.url)
+        assert url not in roots, (url, source.name, roots.get(url))
+        roots[url] = source.name
+        if source.programme_key:
+            key = source.programme_key
+            assert key not in programmes, (key, source.name, programmes.get(key))
+            programmes[key] = source.name
+
+    # A shared document may supply several roles without being an extra entrypoint.
+    for source in sources:
+        for link in source.evidence_urls.values():
+            owner = roots.get(discovery_url_key(link))
+            assert owner is None or owner == source.name, (link, source.name, owner)
 
 
 def test_ait_catalogue_follows_detail_links_without_changing_source_identity_or_fee_limits(monkeypatch):

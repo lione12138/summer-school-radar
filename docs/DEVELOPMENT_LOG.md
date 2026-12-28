@@ -1778,3 +1778,27 @@ and public indexes. A stale marker, mixed files, redirect or transport
 failure causes a bounded retry. No scan credentials are passed to this job.
 The job can be rerun independently after delayed propagation. Neither the
 private audit path nor a skipped build starts a public probe.
+
+## 2026-12-28 — Expanding the source directory to 750 enabled entries
+
+We checked 187 proposed entry points against the existing registry, evidence
+URLs, the last scan and the short-lived discovery rechecks. We kept 150
+official entries across ten regions. They include five in Africa and eleven in
+Latin America. Each has a stable health key and bilingual notes. Link following
+is off for this batch. Seven sources name nine additional documents for the
+same programme. The disabled entries and collector settings are unchanged.
+
+On 28 December, a replay of the captured HTML using the normal programme
+evidence join and hard filters produced 53 candidates. Of these, 22 had an
+open deadline status and 12 passed the initial hard filters. This experiment
+used no model, audit, translation or publication step. It cannot establish
+the number of publishable opportunities or measure recall. The other 97
+sources need follow-up, particularly the 42 with unconfirmed programme types
+and the 20 missing both a usable schedule and a deadline.
+
+We left out 37 entries, including duplicates, schools shorter than four days
+and cases where the parser
+confused the application period with teaching dates, used a host call as a
+student deadline or treated a materials fee as the full cost. A registry
+test checks normalized entry points, programme roots and separate evidence
+URLs. Only a successful full scan can update the recorded scan history.
