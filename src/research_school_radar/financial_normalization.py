@@ -91,6 +91,9 @@ _MONEY = re.compile(
 
 def fee_options(fee: str) -> tuple[FeeOption, ...]:
     """Parse only the participant fee field, never amounts from award evidence."""
+    combined = re.fullmatch(r"Course fee ([1-9]\d{0,4}) EUR \+ application fee of ([1-9]\d{0,3}) EUR", fee)
+    if combined:
+        return (FeeOption(float(combined[1]) + float(combined[2]), "EUR", fee),)
     if re.match(r"^Early bird until \d+ \w+ [–-] \d+ EUR Standard fee from ", fee, re.I):
         offers = []
         group = ""

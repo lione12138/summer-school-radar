@@ -1971,3 +1971,33 @@ destination to an audit of a registered single programme.
 For research stipends, check weekly amounts against the stated totals.
 Keep completion payments, packages that can include housing or travel,
 separate grant applications and conference travel distinct in both languages.
+
+### Registered evidence and dates on sparse calls
+
+The active source count stays at 1,000. The economics school index has one
+registered edition page. Its unique open link, dates, reciprocal link, venue,
+application form and repeated deadline must agree. All facts come from that
+edition. Check the partial award against the full fee and the remaining
+balance. The ordinary price determines the directory ceiling even when
+the selected applicants' price would qualify.
+
+For a flexible summer fellowship, the project, admissions and FAQ pages
+must point to one another. Check the application banner against the dated
+FAQ and require evidence of an on-site visit, research supervision and a
+working application route. Both answers about duration must agree. Keep
+the minimum and maximum in the public projection and leave exact dates
+empty. Compare the submission time and time zone in both documents and
+check for closure notices outside the article. Stale, missing or conflicting
+documents cannot supply the join.
+
+An overview can combine paragraphs for display. Only a contiguous excerpt
+from the fresh document for that field may enter the audit as a summary
+quote. Omit editorial ellipses and skip unverified summaries.
+
+On a single registered page, distinguish programme dates from application
+windows and early discounts. Mandatory application charges contribute to
+the single-course total. A virtual open day does not determine teaching
+mode. Online classes with an unknown in-person share remain unresolved.
+Residential research calls require an identified, supervised cohort.
+Numeric dates must be unambiguous. A total package value cannot be used
+as the cash stipend, and housing alone cannot establish the venue.

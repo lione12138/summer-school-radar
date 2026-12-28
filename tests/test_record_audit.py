@@ -14,6 +14,7 @@ from research_school_radar.models import Page, Source
 from research_school_radar.record_audit import (
     RecordAuditConfig,
     audit_key,
+    build_evidence_packet,
     deterministic_record_issues,
     filter_display_candidates_by_audit,
     run_record_audit,
@@ -31,6 +32,32 @@ PROFILE = {
     },
     "financial_access": {"maximum_unfunded_fee_eur": 400},
 }
+
+
+def test_summary_excerpts_require_contiguous_text_on_the_correct_document():
+    row = _candidate()
+    url = row.source_url + "/programme"
+    row.evidence_sources["summary"] = url
+    lead = "Participants work in small groups with a mentor on a supervised project."
+    end = "Students present a poster."
+    row.summary = lead + " " + end
+    source = Source("Institute", url, "1", "Europe", "research_training_provider")
+    page = Page(url, row.title, f"{lead} An omitted paragraph. {end}", "", source, date(2026, 12, 29))
+    other = Page(row.source_url, row.title, row.summary, "", source, page.fetched_at)
+
+    def summary_quotes():
+        packet = build_evidence_packet(row, [page, other], None, RecordAuditConfig(max_evidence_snippets=20))
+        return [(x["source_url"], x["text"]) for x in packet if x["kind"] == "summary_extract"]
+
+    assert summary_quotes() == [(url, lead)]
+    assert row.summary == lead + " " + end
+    row.summary = lead + " An omitted…"
+    assert summary_quotes() == [(url, lead + " An omitted")]
+    page.stale_if_error = True
+    assert not summary_quotes()
+    page.stale_if_error = False
+    row.summary = "A claim that is not on this programme page."
+    assert not summary_quotes()
 
 
 class StubClient:

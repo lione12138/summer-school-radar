@@ -311,6 +311,20 @@ def _eligibility_parts(quote: str, limit: int) -> tuple[str, ...]:
     return (quote,)
 
 
+def _summary_quote(summary: str, url: str, pages: Sequence[Page]) -> str:
+    """The display synopsis may skip short paragraphs or end with an editorial ellipsis."""
+    matches = [p for p in pages if p.url == url and not p.stale_if_error]
+    if len(matches) != 1:
+        return ""
+    text = clean_space(matches[0].text)
+    excerpt = summary.removesuffix("…").rstrip()
+    if excerpt in text:
+        return excerpt
+    # Only a contiguous, sentence-complete prefix can stand in for a composite.
+    boundaries = [m.end() for m in re.finditer(r"[.!?。！？](?=\s)", excerpt)]
+    return next((excerpt[:end] for end in reversed(boundaries) if end >= 40 and excerpt[:end] in text), "")
+
+
 def build_evidence_packet(
     candidate: Candidate,
     pages: Sequence[Page],
@@ -334,6 +348,10 @@ def build_evidence_packet(
         if not quote:
             continue
         url = evidence_url(candidate, label)
+        if label == "summary_extract":
+            quote = _summary_quote(quote, url, pages)
+            if not quote:
+                continue
         parts = (quote,)
         # A language or mandatory attendance requirement often follows a long
         # enrolment list. Split only a literal, single-document quotation.

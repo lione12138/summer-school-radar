@@ -5,8 +5,10 @@ from dataclasses import dataclass
 import re
 
 from .models import Candidate
+from .programme_sessions import FELLOWSHIP_LENGTH
 
 _AMOUNT = r"\$[1-9]\d*(?:,\d{3})*"
+RESIDENTIAL_PAY = re.compile(rf"Earn a (?P<pay>{_AMOUNT}) stipend over a (?P<weeks>\d{{1,2}})[- ]week period\.")
 COMPLETION = re.compile(rf"({_AMOUNT}) stipend upon successful completion of the program\b")
 COSTS = re.compile(
     r"\bAll costs associated with participation in the (20\d{2}) ([A-Z]+) Cohort "
@@ -33,6 +35,15 @@ HOUSING = re.compile(
     r"(?: and payments will be accepted in three installments)?\."
 )
 WEEKS = dict(zip("three four five six seven eight nine ten eleven twelve".split(), range(3, 13)))
+FELLOWSHIP_HOUSING = "Institution housing is provided for all Fellowship recipients."
+FELLOWSHIP_AWARD = re.compile(
+    r"(?P<name>[\w -]{2,70} Fellowship) awards provide a weekly stipend for the "
+    r"(?P<minimum>\w+)- to (?P<maximum>\w+)-week program(?:me)?\. "
+    rf"The stipend for the summer of (?P<year>20\d\d) is (?P<pay>{_AMOUNT}) per week\."
+    r"(?: \( Please note: International students will have a \d+% U\.S\. Federal income tax "
+    r"deducted from their stipend payments\.\))? "
+    rf"A travel allowance of up to (?P<cap>{_AMOUNT}) is also provided\."
+)
 LAB_HOUSING = re.compile(
     rf"On-campus housing (?:\(paid by program\) and (?P<summer>{_AMOUNT}) summer stipend"
     rf"|provided, (?P<total>{_AMOUNT}) stipend for (?P<weeks>[a-z]+|\d+) weeks of REU)"
@@ -52,6 +63,11 @@ REU_EXTRAS = re.compile(
 REU_CAMPUS = re.compile(
     rf"A ({_AMOUNT}) stipend for the 10 weeks On-campus housing at ([A-Z]+) "
     rf"Travel support of up to ({_AMOUNT}) to and from the program\b"
+)
+REU_BOARD_ALLOWANCE = re.compile(
+    r"Undergraduate researchers participating in the (?P<tag>[A-Z][A-Z-]{1,16}) program are provided "
+    rf"a (?P<stipend>{_AMOUNT}) stipend, a (?P<meals>{_AMOUNT}) meal allowance, on-campus housing, "
+    r"and travel to/from the (?P<campus>(?P<host>[A-Z][\w -]{1,48} University) [\w -]{2,48} campus)\."
 )
 STATION_STIPEND = re.compile(
     rf"All ([\w -]{{2,64}}) participants receive a paid summer appointment for the full 11-week program\. "
@@ -90,10 +106,33 @@ def stipend_terms(c: Candidate) -> StipendTerms | None:
     """Use the published total only when the rest of the recorded offer agrees."""
     # Fee-only projections have no edition against which to verify an award.
     if (not isinstance(c, Candidate) or c.funding_available is not True or "stipend" not in c.funding_type
-            or c.fee or c.fee_eur is not None or not c.duration_days or not c.start_date):
+            or c.fee or c.fee_eur is not None or not c.duration_days):
         return None
     quote = c.funding_evidence
+    if not c.start_date:
+        if (c.flexible_research_dates and not c.end_date and not c.sessions and c.deadline
+                and c.type == "summer_research_programme" and c.funding_scope == FELLOWSHIP_HOUSING
+                and (award := FELLOWSHIP_AWARD.fullmatch(quote))
+                and c.title.endswith(f"{award['name']} {award['year']}") and c.deadline.year == int(award["year"])
+                and (length := FELLOWSHIP_LENGTH.fullmatch(c.duration_evidence))
+                and WEEKS.get(award["minimum"]) == int(length[1]) == c.duration_days / 7
+                and WEEKS.get(award["maximum"]) == int(length[2]) > int(length[1])):
+            return StipendTerms(
+                f"{award['pay']} weekly stipend · Housing provided · Travel allowance up to {award['cap']}",
+                f"每周津贴 {award['pay']} · 提供住宿 · 交通补助最高 {award['cap']}",
+                accommodation="covered", travel="offered",
+            )
+        return None
     if c.type == "summer_research_programme" and "housing" in c.funding_type:
+        if (quote == c.funding_scope and (award := REU_BOARD_ALLOWANCE.fullmatch(quote))
+                and f"({award['tag']})" in c.title and award["campus"] == c.location
+                and award["host"] == c.organizer):
+            return StipendTerms(
+                f"{award['stipend']} stipend · {award['meals']} meal allowance · "
+                "Campus housing and round-trip travel provided",
+                f"津贴 {award['stipend']} · 餐补 {award['meals']} · 提供校内住宿和往返交通",
+                "covered", "unknown", "offered",
+            )
         if quote == c.funding_scope and (award := LAB_HOUSING.fullmatch(quote)):
             weeks = award["weeks"]
             if weeks:
@@ -133,6 +172,13 @@ def stipend_terms(c: Candidate) -> StipendTerms | None:
         return StipendTerms(f"{award[2]} summer living stipend", f"暑期生活津贴 {award[2]}")
     if not quote or quote.replace(" … ", " ") != c.funding_scope.replace(" … ", " "):
         return None
+    if c.type == "summer_research_programme" and " Undergraduate Research Experience" in c.title:
+        provider = c.title.partition(" Undergraduate Research Experience")[0]
+        label, _, amount = quote.partition(": ")
+        if (re.fullmatch(rf"(?:Students|Participants) participating in the {re.escape(provider)} URE Program(?:me)? receive",
+                         label) and (award := RESIDENTIAL_PAY.fullmatch(amount))
+                and abs(int(award["weeks"]) * 7 - c.duration_days) <= 3):
+            return StipendTerms(f"{award['pay']} total stipend", f"津贴共计 {award['pay']}")
     first, _, last = quote.partition(" … ")
     if ((costs := COSTS.fullmatch(first)) and (award := COMPLETION.fullmatch(last))
             and int(costs[1]) == c.start_date.year and f"({costs[2]})" in c.title and costs[3] == c.organizer):

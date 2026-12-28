@@ -58,6 +58,13 @@ def _documented_intake(root: Page, pages: dict[str, Page], primary: Candidate | 
             return None
         from .research_stay import research_stay
         row = research_stay(root, details, primary, profile)
+    elif reasons == ["multiple_periods"] and set(roles) == {"programme"}:
+        from .linked_edition import current_edition
+        row = current_edition(root, details, profile)
+    elif (reasons in (["missing_schedule_and_deadline"], ["programme_type_unconfirmed"])
+          and set(roles) == {"application", "programme"} and root.source.name.endswith(" Fellowship")):
+        from .fellowship_documents import fellowship_documents
+        row = fellowship_documents(root, application, details, profile)
     elif reasons not in (["programme_type_unconfirmed"], ["missing_schedule_and_deadline"]):
         return None
     elif set(roles) == {"application", "programme", "support"}:

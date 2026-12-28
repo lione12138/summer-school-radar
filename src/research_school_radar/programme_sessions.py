@@ -9,11 +9,15 @@ STAY_LENGTH = re.compile(
     r"Research stays last at least ([1-9]\d?) weeks and have a maximum duration of ([1-9]\d?) weeks "
     r"in the period from "
 )
+FELLOWSHIP_LENGTH = re.compile(
+    r"The program(?:me)? duration is a minimum of ([1-9]\d?) weeks and a maximum of ([1-9]\d?) weeks\."
+)
 
 
 def _stay_weeks(candidate: Candidate) -> tuple[int, int] | None:
     if (not candidate.flexible_research_dates or candidate.sessions or candidate.start_date or candidate.end_date
-            or not (match := STAY_LENGTH.match(candidate.duration_evidence))):
+            or not (match := STAY_LENGTH.match(candidate.duration_evidence)
+                    or FELLOWSHIP_LENGTH.fullmatch(candidate.duration_evidence))):
         return None
     low, high = map(int, match.groups())
     return (low, high) if low < high <= 16 and low * 7 == candidate.duration_days else None

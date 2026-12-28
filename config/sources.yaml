@@ -8375,6 +8375,8 @@ sources:
     source_type: research_training_provider
     programme_key: iseo-economics-summer-school
     follow_links: false
+    evidence_urls:
+      programme: https://www.istiseo.org/summerschool/summer-school-2027/
     keywords: [economics, public policy]
     notes: Economics summer school in Iseo. Use the current edition and check terms for graduate participants.
     notes_zh: 意大利伊塞奥经济学暑校，按当届通知核实研究生资格和费用。
@@ -9755,12 +9757,15 @@ sources:
     notes_zh: 核实九周材料科学研究时长及另列的差旅资助限额。
   - name: Woods Hole Oceanographic Institution Summer Student Fellowship
     health_id: whoi-summer-student-fellowship
-    url: https://www.whoi.edu/what-we-do/educate/undergraduate-programs/summer-student-fellowship/?pid=36375
+    url: https://www.whoi.edu/what-we-do/educate/undergraduate-programs/summer-student-fellowship/
     layer: 1
     region: North America
     source_type: research_training_provider
     programme_key: whoi-summer-student-fellowship
     follow_links: false
+    evidence_urls:
+      application: https://www.whoi.edu/what-we-do/educate/undergraduate-programs/summer-student-fellowship/ssf-admissions/
+      programme: https://www.whoi.edu/what-we-do/educate/undergraduate-programs/summer-student-fellowship/ssf-faqs/
     keywords: [oceanography, marine science]
     notes: Verify the research project, supervisor and student deadline separately from the GFD programme.
     notes_zh: 核实海洋研究课题、导师与学生截止日，与地球流体动力学项目区分。

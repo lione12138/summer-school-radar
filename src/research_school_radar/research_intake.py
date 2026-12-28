@@ -155,6 +155,10 @@ def research_intake(page: Page) -> tuple[Page, dict] | None:
         return None
 
     soup = visible_programme_html(page)
+    if source.region == "North America" and re.search(r"\b(?:REU|undergraduate research)\b", source.name, re.I):
+        from .research_dates import dated_research_call
+        if fields := dated_research_call(page, soup):
+            return fields
     if source.region == "North America" and re.search(r"\b(?:REE?U|Summer Program)\b", source.name, re.I):
         from .reu_intake import university_call
         if fields := university_call(page, soup):
@@ -245,7 +249,11 @@ def recover_intake(page: Page, rejected: list[str], prior: Candidate | None) -> 
     }):
         return None
     intake = None
-    if not prior and re.search(r"\bscholars program(?:me)?\b", page.source.name, re.I):
+    if not prior and rejected == ["excluded_programme_or_mode"] and re.search(
+            r"\bundergraduate research experiences?\b", page.source.name, re.I):
+        from .residential_research import residential_research
+        intake = residential_research(page)
+    if not intake and not prior and re.search(r"\bscholars program(?:me)?\b", page.source.name, re.I):
         from .disclosed_intake import disclosed_intake
         from .scholar_schedule import scholar_schedule
         intake = disclosed_intake(page) or scholar_schedule(page)

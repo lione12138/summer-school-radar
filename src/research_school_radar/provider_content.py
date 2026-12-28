@@ -5,6 +5,7 @@ from urllib.parse import urljoin
 
 from bs4 import BeautifulSoup
 
+from .course_information import course_information
 from .date_extraction import _all_deadlines, _date_ranges, _jsonld_events
 from .models import Page
 from .urls import safe_external_url
@@ -38,6 +39,8 @@ def _participant_costs(text: str) -> dict:
 
 def labelled_school(page: Page) -> dict:
     """One provider detail with explicit application, teaching and delivery labels."""
+    if details := course_information(page):
+        return details
     if (page.source.source_type != "research_training_provider" or "Location (Format):" not in page.text
             or not re.search(r"\bschool\b", page.title, re.I) or page.stale_if_error
             or re.search(r"\b(?:either or both|plan [AB]|online.only|applications? (?:are )?closed)\b", page.text, re.I)
@@ -146,6 +149,7 @@ _UNRELATED_MENU_LABEL = re.compile(
     r"(?:(?:dual[- ]|double |full |undergraduate |graduate )?degree program(?:me)?s?|"
     r"doctoral program(?:me)?s?|language courses?)", re.I,
 )
+_COMBINED_DEGREE_LABEL = re.compile(r"\bdoctoral program(?:me)?s and cent(?:res|ers)\b", re.I)
 
 
 def _remove_menu_labels(page: Page, soup: BeautifulSoup) -> Page:
@@ -158,6 +162,7 @@ def _remove_menu_labels(page: Page, soup: BeautifulSoup) -> Page:
         return page
     # Preserve everything else, including visible warnings, sidebars and
     # any occurrences of the same label in recruitment text in the article.
+    course = _COMBINED_DEGREE_LABEL.search(page.text) and course_information(page)
     for node in soup.select('nav li, header li, [role="navigation"] li, .nav-menu .nav-menu__list-item, '
                             'ul.menu > li.main-menu li'):
         if (not node.parent or node.find_parent(["main", "article"])
@@ -165,7 +170,7 @@ def _remove_menu_labels(page: Page, soup: BeautifulSoup) -> Page:
             continue
         for label in node.select(":scope > a, :scope > button, :scope > span, :scope > .link-wrapper > span"):
             phrase = clean_space(label.get_text(" "))
-            if not _UNRELATED_MENU_LABEL.fullmatch(phrase):
+            if not _UNRELATED_MENU_LABEL.fullmatch(phrase) and not (course and _COMBINED_DEGREE_LABEL.fullmatch(phrase)):
                 continue
             label.decompose()
     visible = clean_space(soup.get_text(" "))

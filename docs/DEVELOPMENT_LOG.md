@@ -1948,3 +1948,37 @@ audit packets. We checked the 14 localized detail pages for the seven new
 records and compared financial terms and tiers on the 507 display and 522
 scanner records from 27 December. This check did not call a model or
 replace snapshots. Only the normal audited full scan can publish new records.
+
+## 2026-12-29 · Registered evidence and missed calls
+
+Of the latest 250 sources, the previous replay left 39 with a future date
+signal and 72 with an application signal. We replayed this group using the
+captured pages and three registered companion documents for two sources.
+The fellowship now uses the verified canonical URL with its existing health
+ID. The FAQ confirms the dates are flexible and independently corroborates
+the length through the weekly stipend. For the economics school, the active
+edition confirms the application deadline. Its recommended visa date does
+not close the call. Its standard price exceeds the directory cap even though
+selected applicants can pay less.
+
+On 29 December the 250-source replay went from 57 to 65 extracted candidates
+and from 19 to 22 provisional listings. Eight recoveries included three
+funded placements, three courses awaiting their opening dates, one research
+programme without sufficient attendance evidence and one above the price
+limit. The 103 remaining flagged sources cannot be counted as missed
+opportunities without checking their calls. This is a development sample.
+
+All 57 existing candidates and the previous 150-source regression set
+were unchanged. All 90 populated date, duration, delivery, fee and funding
+quotes on the 22 provisional listings were present in their audit packets
+at the expected URLs. Six localized details for the new provisional records
+were rendered and checked. The 27 December display and scanner snapshot
+projections retained their financial terms and tiers. No model was called,
+no snapshot was replaced and the registry still has 1,000 active sources.
+
+Checking the entire evidence packet uncovered five non-contiguous summary
+excerpts. Display summaries can still combine paragraphs, but the audit now
+receives only a literal prefix from the cited page. After this change all
+69 snippets for the eight new candidates matched their respective captures.
+The fellowship also checks the time zone and submission clock against the
+FAQ and retains the additional subject-interest requirement.
