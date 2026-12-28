@@ -52,7 +52,7 @@ from .query_metrics import capture_results, provider_contribution, query_metrics
 from .rank import rank_candidates
 from .report import update_readme, write_report
 from .review import apply_overrides, load_overrides, write_review_queue, with_current_normalization_review
-from .search import primary_routes, run_discovery_queries, run_primary_queries
+from .search import primary_routes, run_discovery_queries, run_primary_queries, serper_configured
 from .search_usage import search_session, search_usage
 from .scan_health import (
     SourceCoverage,
@@ -89,6 +89,8 @@ def main() -> None:
     scan.add_argument("--no-site", action="store_true")
     scan.add_argument("--no-readme-update", action="store_true")
     scan.add_argument("--include-discovery", action="store_true")
+    scan.add_argument("--brave-quota", action="store_true",
+                      help="Suspend Brave for this scan after a confirmed quota preflight failure")
     scan.add_argument("--offline-sample", action="store_true",
                       help="Run a fixture scan with outputs under logs/offline-sample by default")
     scan.add_argument("--enable-semantic", action="store_true")
@@ -110,7 +112,7 @@ def main() -> None:
 
     if args.command == "scan":
         output_root = ROOT / "logs" / "offline-sample" if args.offline_sample else ROOT
-        with evaluation_date(args.scan_date):
+        with evaluation_date(args.scan_date), search_session(brave_quota=args.brave_quota):
             run_scan(
                 config_dir=args.config_dir,
                 data_dir=args.data_dir or output_root / "data",
@@ -170,6 +172,7 @@ def run_scan(
     semantic_pages: list[Page] = []
     unavailable: set[str] = set()
     linked = Completion([])
+    recheck_only = include_discovery and search_usage().brave_quota and not serper_configured()
     http_cache = HttpCache(data_dir / "http_cache", refresh=refresh_http_cache)
     coverage = SourceCoverage(attempted=0, succeeded=0)
     previous_manifest = load_scan_manifest(data_dir / "latest_scan_manifest.json")
@@ -290,15 +293,22 @@ def run_scan(
             discovery_stats["query_round"] = (private_search.round_number if private_search
                                               else discovery_round(previous_manifest))
             live = [s for s in sources if s.name in succeeded_names and s.name not in stale_names]
-            recovery_plan = recovery_queries(live, previous_manifest, today=search_date,
-                                             round_number=discovery_stats["query_round"])
-            query_families = grouped_query_plan(
+            # Keep the bounded URL recheck queue even without either search
+            # provider. The next real search should still use this round.
+            if recheck_only:
+                discovery_stats["query_round"] -= 1
+            recovery_plan = [] if recheck_only else recovery_queries(
+                live, previous_manifest, today=search_date, round_number=discovery_stats["query_round"],
+            )
+            query_families = {} if recheck_only else grouped_query_plan(
                 query_config.get("queries", {}), today=search_date,
                 round_number=discovery_stats["query_round"], limit=DISCOVERY_BUDGET - len(recovery_plan),
             )
             queries = list(query_families)
             regions = query_config.get("regional_families", [])
-            if regions:
+            if recheck_only:
+                query_providers, search_results, search_errors = {}, [], []
+            elif regions:
                 query_providers = primary_routes(query_families, regions, discovery_stats["query_round"])
                 search_results, search_errors = run_primary_queries(query_providers)
             else:
@@ -591,11 +601,13 @@ def run_scan(
         published_candidates=len(ranked),
         semantic_enabled=enable_semantic,
         llm_enabled=enable_llm_extraction,
-        discovery_enabled=include_discovery,
+        discovery_enabled=include_discovery and not recheck_only,
         discovery_provider=discovery_provider if include_discovery and not offline_sample else "none",
         discovery_stats=discovery_stats if include_discovery else None,
         source_health=source_health,
     )
+    if search_usage().brave_quota:
+        manifest["ai"].update(refinement_provider="disabled", brave_preflight="quota_exhausted")
     if usage := search_usage().summary():
         manifest["ai"]["search_usage"] = usage
     quality = build_scan_quality(

@@ -30,10 +30,14 @@ class SearchResult:
     position: int = 0
 
 
+def serper_configured() -> bool:
+    return bool(_api_key("SERPER_API_KEY") or _api_key("SERPER_SEARCH_API_KEY"))
+
+
 def primary_routes(plan: dict[str, str], regions: list[str], round_number: int) -> dict[str, str]:
     """Split core pairs within each family and swap engines on the next four-scan cycle."""
-    serper = bool(_api_key("SERPER_API_KEY") or _api_key("SERPER_SEARCH_API_KEY"))
-    brave = bool(_api_key("BRAVE_SEARCH_API_KEY"))
+    serper = serper_configured()
+    brave = not search_usage().brave_quota and bool(_api_key("BRAVE_SEARCH_API_KEY"))
     default = "serper" if serper else "brave" if brave else "unavailable"
     routes = dict.fromkeys(plan, default)
     if serper and brave:
@@ -58,7 +62,7 @@ def run_primary_queries(routes: dict[str, str]) -> tuple[list[SearchResult], lis
     if set(routes.values()) == {"brave"}:
         # One batch keeps the pause between requests, including in fallback mode.
         hits, errors = run_refinement_queries(list(routes))
-        if not (_api_key("SERPER_API_KEY") or _api_key("SERPER_SEARCH_API_KEY")):
+        if not serper_configured():
             errors.insert(0, "Discovery used Brave fallback: SERPER_API_KEY is not set.")
         return hits, errors
     results, errors = [], []
@@ -85,7 +89,7 @@ def run_discovery_queries(queries: list[str], max_results_per_query: int = 5) ->
     """
     api_key = _api_key("SERPER_API_KEY") or _api_key("SERPER_SEARCH_API_KEY")
     if not api_key:
-        if _api_key("BRAVE_SEARCH_API_KEY"):
+        if not search_usage().brave_quota and _api_key("BRAVE_SEARCH_API_KEY"):
             results, errors = run_refinement_queries(queries, max_results_per_query)
             return results, ["Discovery used Brave fallback: SERPER_API_KEY is not set.", *errors]
         usage = search_usage()

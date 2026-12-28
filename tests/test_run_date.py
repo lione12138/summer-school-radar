@@ -131,11 +131,33 @@ def test_validator_accepts_only_a_complete_scan_for_the_pinned_day(tmp_path, mon
             ai_output_validation.main()
 
 
+def test_quota_validation_rejects_private_or_mismatched_attempts(tmp_path, monkeypatch):
+    _write_outputs(tmp_path)
+    generated = json.loads((tmp_path / "semantic_chunks.json").read_text())["generated"]
+    (tmp_path / "candidates.json").write_text(json.dumps({"generated": generated}))
+    monkeypatch.setattr(sys, "argv", ["check", "--site-dir", str(tmp_path), "--scan-date", generated, "--brave-quota"])
+    ai = {"brave_preflight": "quota_exhausted", "refinement_provider": "disabled",
+          "broad_discovery_provider": "serper", "search_usage": {"stopped_http_status": {"brave": 402}}}
+    manifest = {"mode": "full", "healthy": True, "generated": generated, "ai": ai}
+    path = tmp_path / "scan-manifest.json"
+    path.write_text(json.dumps(manifest))
+    ai_output_validation.main()
+    for change in [
+        {"published": False}, {"ai": {}}, {"ai": dict(ai, refinement_provider="brave")},
+        {"ai": dict(ai, broad_discovery_provider="brave+serper")},
+        {"ai": dict(ai, search_usage={"stopped_http_status": {"brave": 402},
+                                     "discovery": {"brave": {"attempted": 1}}})},
+    ]:
+        path.write_text(json.dumps({**manifest, **change}))
+        with pytest.raises(SystemExit, match="AI output validation failed"):
+            ai_output_validation.main()
+
+
 def test_scan_scripts_pin_both_processes_to_the_same_day():
     root = Path(__file__).parents[1]
     windows = (root / "scripts/scan_and_publish.ps1").read_text(encoding="utf-8")
     workflow = (root / ".github/workflows/ai_scan.yml").read_text(encoding="utf-8")
-    for command in ("cli scan", "quota_audit", "ai_output_validation"):
+    for command in ("cli scan", "ai_output_validation"):
         assert any(f"research_school_radar.{command} " in line and "--scan-date $scanDate" in line
                    for line in windows.splitlines())
     assert '"reports/$scanDate.md"' in windows

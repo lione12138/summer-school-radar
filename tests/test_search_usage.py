@@ -1,22 +1,108 @@
 from datetime import date
 import json
+from pathlib import Path
+import sys
 
 import pytest
 import requests
 import responses
 
 from research_school_radar import cli, search, search_healthcheck
+from research_school_radar.ai_pipeline import _load_follow_up_config
 from research_school_radar.audit_report import build_audit_report, render_markdown
+from research_school_radar.candidate_io import candidate_to_dict
 from research_school_radar.models import Page, Source
 from research_school_radar.query_metrics import query_metrics
 from research_school_radar.run_date import evaluation_date
 from research_school_radar.search_usage import search_session, search_usage
+from research_school_radar.utils import load_yaml
 
 
 @pytest.fixture(autouse=True)
 def fake_keys(monkeypatch):
     monkeypatch.setattr(search, "_api_key", lambda name: "private-key")
     monkeypatch.setattr(search.time, "sleep", lambda *_: None)
+
+
+@responses.activate
+def test_preflight_quota_routes_to_serper_and_restores_brave_on_the_next_scan(tmp_path):
+    config = tmp_path / "ai.yaml"
+    config.write_text("follow_up: {enabled: true, external_search_enabled: true}")
+    plan = {"one": "school", "two": "school"}
+    responses.add(responses.POST, search.SERPER_ENDPOINT, json={"organic": []})
+    with search_session(brave_quota=True) as usage:
+        routes = search.primary_routes(plan, ["school"], 1)
+        assert set(routes.values()) == {"serper"}
+        assert search.run_primary_queries(routes) == ([], [])
+        assert search.run_discovery_queries(["resolve"]) == ([], [])
+        assert _load_follow_up_config(config).enabled
+        assert not _load_follow_up_config(config).external_search_enabled
+        # A stale route handed to a lower-level client cannot spend a request.
+        assert search.run_refinement_queries(["should not run"])[0] == []
+        assert [c.request.url for c in responses.calls] == [search.SERPER_ENDPOINT] * 3
+        assert usage.summary()["stopped_http_status"] == {"brave": 402}
+    assert set(search.primary_routes(plan, ["school"], 1).values()) == {"serper", "brave"}
+    assert _load_follow_up_config(config).external_search_enabled
+    assert not search_usage().stopped
+
+
+@pytest.mark.parametrize("serper", [None, 200, 402])
+@responses.activate
+def test_quota_still_rechecks_live_official_urls(monkeypatch, tmp_path, serper):
+    day = date(2026, 12, 28)
+    config = tmp_path / "config"
+    data = tmp_path / "data"
+    config.mkdir()
+    data.mkdir()
+    (config / "profile.yaml").write_text("{}")
+    (config / "queries.yaml").write_text("queries: {school: [one, two]}\nregional_families: [school]")
+    source = Source("University", "https://school.edu/events", "1", "Europe", "university")
+    page = Page(source.url, "", "", "", source, day)
+    monkeypatch.setattr(cli, "_load_sources", lambda *_: [source])
+    monkeypatch.setattr(cli, "collect_sources", lambda *a, **kw: ([page], []))
+    if serper is None:
+        monkeypatch.setattr(search, "_api_key", lambda key: "private-key" if key == "BRAVE_SEARCH_API_KEY" else "")
+    else:
+        responses.add(responses.POST, search.SERPER_ENDPOINT, json={"organic": []}, status=serper)
+    (data / "latest_scan_manifest.json").write_text(json.dumps({
+        "mode": "full", "healthy": True, "generated": "2026-12-27", "ai": {"broad_discovery": {"query_round": 12}},
+    }))
+    with evaluation_date(day):
+        profile = load_yaml(Path("config/profile.yaml"))
+        previous = cli.apply_hard_filters(cli.sample_candidate(profile), profile)
+        previous.source_layer = "discovery"
+        previous.discovery_verified = True
+        previous.source_url = "https://another.edu/summer-school"
+        (data / "latest_candidates.json").write_text(json.dumps({"opportunities": [candidate_to_dict(previous)]}))
+    fetched = []
+
+    def fetch(item):
+        fetched.append(item.url)
+        return Page(item.url, "", "", "", item, day)
+
+    monkeypatch.setattr(cli, "fetch_discovery_page", fetch)
+    monkeypatch.setattr(sys, "argv", [
+        "summa", "scan", "--config-dir", str(config), "--data-dir", str(data), "--reports-dir", str(tmp_path / "reports"),
+        "--site-dir", str(tmp_path / "site"), "--no-site", "--no-readme-update", "--scan-date", str(day),
+        "--include-discovery", "--brave-quota",
+    ])
+    cli.main()
+    assert fetched == [previous.source_url]
+    assert [c.request.url for c in responses.calls] == [search.SERPER_ENDPOINT] * {None: 0, 200: 2, 402: 1}[serper]
+    manifest = json.loads((data / "latest_scan_manifest.json").read_text(encoding="utf-8"))
+    assert manifest["healthy"] is True and manifest["source_coverage"]["succeeded"] == 1
+    ai = manifest["ai"]
+    assert ai["refinement_provider"] == "disabled" and ai["brave_preflight"] == "quota_exhausted"
+    stopped = {"brave": 402, "serper": 402} if serper == 402 else {"brave": 402}
+    assert ai["search_usage"]["stopped_http_status"] == stopped
+    assert ai["broad_discovery_provider"] == ("none" if serper is None else "serper")
+    assert ai["broad_discovery_enabled"] == (serper is not None)
+    stats = ai["broad_discovery"]
+    assert stats["queries"] == (0 if serper is None else 2)
+    assert stats["query_round"] == (12 if serper is None else 13)
+    assert stats["rechecks_requested"] == stats["rechecks_fetched"] == 1
+    assert stats["rechecks_published"] == 0  # No old approval without current evidence.
+    assert not search_usage().stopped
 
 
 @pytest.mark.parametrize("status", [401, 402, 403, 429])

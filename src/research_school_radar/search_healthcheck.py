@@ -11,7 +11,7 @@ _BILLING_HINTS = {
     "USAGE_LIMIT_EXCEEDED": "The monthly usage limit has been reached. Check the limit or wait for its reset.",
     "CREDIT_EXHAUSTED": "The prepaid credit balance is too low. Check available credit before retrying.",
 }
-QUOTA_EXIT = 42  # Only the scheduled Auto path can use a private audit on this code.
+QUOTA_EXIT = 42  # Only Auto with a healthy baseline can proceed without Brave.
 
 
 def main() -> None:

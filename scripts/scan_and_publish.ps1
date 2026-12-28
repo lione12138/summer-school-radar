@@ -21,31 +21,33 @@ function Test-MissedScheduledFullScan {
         [DayOfWeek[]]$ScheduledDays,
         [datetime]$Now = (Get-Date)
     )
-    if (-not (Test-Path -LiteralPath $ManifestPath -PathType Leaf)) {
-        return $true
-    }
-    try {
-        $manifest = Get-Content -LiteralPath $ManifestPath -Raw -Encoding UTF8 -ErrorAction Stop |
-            ConvertFrom-Json -ErrorAction Stop
-        if ($manifest.mode -cne "full" -or $manifest.healthy -isnot [bool] -or
-                -not $manifest.healthy -or $manifest.published -eq $false) {
-            return $true
-        }
-        $generated = [datetime]::ParseExact(
-            [string]$manifest.generated, "yyyy-MM-dd", [Globalization.CultureInfo]::InvariantCulture
-        )
-    } catch {
-        return $true
-    }
-    if ($generated -gt $Now.Date) { return $true }
-    # Include today's scheduled run, but only after the last healthy full
-    # manifest. A queued push recovered on this invocation can already cover it.
+    $generated = Get-HealthyScanDate $ManifestPath $Now
+    if (-not $generated) { return $true }
+    # A queued push recovered on this invocation can already cover today.
     for ($day = $Now.Date; $day -gt $generated; $day = $day.AddDays(-1)) {
         if ($ScheduledDays -contains $day.DayOfWeek) {
             return $true
         }
     }
     return $false
+}
+
+function Get-HealthyScanDate([string]$ManifestPath, [datetime]$Now) {
+    try {
+        $manifest = Get-Content -LiteralPath $ManifestPath -Raw -Encoding UTF8 -ErrorAction Stop |
+            ConvertFrom-Json -ErrorAction Stop
+        if ($manifest.mode -cne "full" -or $manifest.healthy -isnot [bool] -or
+                -not $manifest.healthy -or $manifest.published -eq $false) {
+            return $null
+        }
+        $generated = [datetime]::ParseExact(
+            [string]$manifest.generated, "yyyy-MM-dd", [Globalization.CultureInfo]::InvariantCulture
+        )
+    } catch {
+        return $null
+    }
+    if ($generated -le $Now.Date) { return $generated }
+    return $null
 }
 
 # Native tools (git, python) write normal status to stderr; keep going and check
@@ -258,7 +260,16 @@ function Restore-GeneratedWork([string[]]$paths) {
         }
     }
     if ($tracked.Count -gt 0) {
+        # Windows copies can preserve both size and timestamp. Invalidate
+        # Git's cached stat for the generated paths before restoring them.
+        foreach ($path in $tracked) {
+            $file = Join-Path $repo $path
+            if (Test-Path -LiteralPath $file -PathType Leaf) {
+                [IO.File]::SetLastWriteTimeUtc($file, [DateTime]::UtcNow)
+            }
+        }
         & git restore --source=HEAD --staged --worktree -- $tracked 2>&1 | Out-Null
+        if ($LASTEXITCODE -ne 0) { throw "failed to restore generated files" }
     }
 }
 
@@ -484,23 +495,28 @@ try {
     }
 
     if ($runFullScan) {
-        # Recheck Brave on every catch-up so a restored quota can resume production.
-        # The private path checks whether work is due before loading models or testing DeepSeek.
+        # A failed fallback (or a private audit started before this upgrade)
+        # must not start another paid batch during today's automatic retries.
+        $quotaAttempt = Join-Path $logDir "brave-quota-$scanDate.started"
+        $privateAttempt = Join-Path $logDir "quota-audit\reports\$scanDate.started"
+        if ($Mode -eq "Auto" -and (Test-Path -LiteralPath $quotaAttempt)) {
+            throw "A quota-limited scan already started on $scanDate. Check the log before retrying."
+        }
+        if ($Mode -eq "Auto" -and (Test-Path -LiteralPath $privateAttempt)) {
+            Log "A private audit already started on $scanDate. Production is still due on the next day."
+            exit 0
+        }
+        $quotaArgs = @()
         Log "Checking Brave Search (BRAVE_SEARCH_API_KEY) before refinement"
         $preflight = & python -m research_school_radar.search_healthcheck --provider brave --strict 2>&1
         $braveExit = $LASTEXITCODE
         Log (($preflight | ForEach-Object { "    " + $_.ToString() }) -join [Environment]::NewLine)
-        if ($braveExit -eq 42 -and $Mode -eq "Auto" -and $hasCompleteSnapshot) {
-            # Do not let a missed full scan trigger a second paid audit on a status day.
-            $due = $scanStarted.Date
-            while ($fullScanDays -notcontains $due.DayOfWeek) { $due = $due.AddDays(-1) }
-            $dueDate = $due.ToString("yyyy-MM-dd", [Globalization.CultureInfo]::InvariantCulture)
-            Log "Brave quota unavailable. Checking private audit for $dueDate. Production snapshots remain unchanged."
-            Run { python -m research_school_radar.quota_audit --scan-date $scanDate --due-date $dueDate }
-            Log "=== quota fallback finished without publication ==="
-            exit 0
-        }
-        if ($braveExit -ne 0) {
+        if ($braveExit -eq 42 -and $Mode -eq "Auto" -and $hasCompleteSnapshot -and
+                (Get-HealthyScanDate $manifestSnapshot $scanStarted)) {
+            Log "Brave quota exhausted. Validating the baseline before scanning registered sources, official links and available Serper discovery."
+            Run { python -m research_school_radar.snapshot_validation --candidate-json data/latest_candidates.json }
+            $quotaArgs = @("--brave-quota")
+        } elseif ($braveExit -ne 0) {
             throw "Brave Search preflight failed (exit $braveExit). Keeping the last successful snapshot."
         }
         Log 'Checking semantic/LLM dependencies (install with: pip install -e ".[semantic,llm]")'
@@ -508,9 +524,21 @@ try {
         Log "Checking DeepSeek before the AI-assisted residential source scan"
         Run { python -m research_school_radar.ai_healthcheck --provider deepseek --strict }
         Log "Running AI-assisted full source scan from the local residential connection"
+        if ($quotaArgs.Count) {
+            # CreateNew fails atomically on a second attempt. Dependency and
+            # DeepSeek preflight failures above remain retryable.
+            [IO.File]::Open($quotaAttempt, 'CreateNew', 'Write', 'None').Dispose()
+        }
         $generatedRunStarted = $true
-        Run { python -m research_school_radar.cli scan --include-discovery --enable-semantic --enable-llm-extraction --no-readme-update --scan-date $scanDate }
-        Run { python -m research_school_radar.ai_output_validation --site-dir site --scan-date $scanDate }
+        Run { python -m research_school_radar.cli scan --include-discovery --enable-semantic --enable-llm-extraction --no-readme-update --scan-date $scanDate @quotaArgs }
+        Run { python -m research_school_radar.ai_output_validation --site-dir site --scan-date $scanDate @quotaArgs }
+        if ($quotaArgs.Count) {
+            $checkedManifest = [IO.File]::ReadAllText((Join-Path $repo "site\scan-manifest.json"))
+            if (-not [string]::Equals([IO.File]::ReadAllText($manifestSnapshot), $checkedManifest)) {
+                throw "The generated scan manifest differs from the validated site manifest."
+            }
+            Run { python -m research_school_radar.site_integrity --site-dir site --allow-build-artifacts }
+        }
     } else {
         Log "Running no-network status refresh from latest generated candidates"
         $siteSources = Join-Path $repo "site\sources.json"

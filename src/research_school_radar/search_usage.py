@@ -13,6 +13,7 @@ class SearchUsage:
     # Discovery, resolution and follow-up run sequentially. Keep query text
     # only for the already-private discovery capture, never in the manifest.
     phase: str = "discovery"
+    brave_quota: bool = False
     stopped: dict[str, int] = field(default_factory=dict)
     execution: dict[str, str] = field(default_factory=dict)
     providers: dict[str, str] = field(default_factory=dict)
@@ -47,9 +48,11 @@ def search_usage() -> SearchUsage:
 
 
 @contextmanager
-def search_session() -> Iterator[SearchUsage]:
+def search_session(*, brave_quota: bool = False) -> Iterator[SearchUsage]:
     """Share failures across batches without poisoning subsequent scans."""
-    usage = search_usage()
+    # Only a confirmed preflight changes routing. An in-flight failure stops
+    # that provider without reallocating already scheduled queries.
+    usage = SearchUsage(brave_quota=True, stopped={"brave": 402}) if brave_quota else search_usage()
     token = _active.set(usage)
     try:
         yield usage

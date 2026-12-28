@@ -655,10 +655,11 @@ Collection and publication are deliberately separated. The maintainer's Windows
 machine runs `scripts/scan_and_publish.ps1` daily because its residential
 connection reaches more official sites than a GitHub-hosted runner. On Monday,
 Wednesday, and Friday the script performs a semantic + DeepSeek-assisted full
-scan. It requires strict DeepSeek and Brave Search health checks, the combined
-source-coverage gate from `scan_health.py`, `ai_output_validation.py`, and the
-schema/retention gate in `snapshot_validation.py` before replacing the
-last-known-good publish snapshot.
+scan. Manual Full requires both the DeepSeek and Brave preflights to pass.
+Auto can suspend Brave on a confirmed billing limit as described below.
+Every production collection must pass strict DeepSeek checks, the combined
+coverage gate in `scan_health.py`, `ai_output_validation.py` and the schema
+and retention checks in `snapshot_validation.py` before replacing snapshots.
 
 Scheduled Git synchronization reuses a reachable Windows user proxy when Git
 has no explicit proxy configuration, then applies bounded retries. The proxy is
@@ -1775,43 +1776,42 @@ match across an ID change. Ambiguous matches and unmatched outcomes stay
 separate. Rechecks alone earn no search credit. Pages that lead to another
 document are exempt from the recent-miss rule even if the parent had no record.
 
-HTTP 402 during the Brave preflight stops a production scan before collection.
-Brave distinguishes a monthly usage limit (`USAGE_LIMIT_EXCEEDED`) from
-insufficient prepaid credit (`CREDIT_EXHAUSTED`). The log only retains these
-[documented codes](https://api-dashboard.search.brave.com/documentation/guides/rate-limiting).
-An isolated search audit cannot replace the last successful source snapshots.
+### Scheduled scans during a Brave billing limit
 
-In the Windows scheduler's Auto mode, only those two confirmed billing errors
-produce the special nonzero preflight result 42. With complete production
-snapshots, `quota_audit` runs the normal fixed-source and evidence pipeline in
-`logs/quota-audit/`. Serper discovery uses the usual query and page limits when
-configured. Without Serper the audit runs fixed sources only. Brave refinement
-stays disabled. A first copy of the private caches preserves validation times.
-The first private search continues the production rotation. Subsequent
-private searches advance both the core queries and empty-source recovery
-from the last completed private search. The marker, healthy manifest and
-capture must agree, contain no search errors and be newer than production.
-Otherwise planning resumes from production. Misses still expire independently.
-Production ignores all private rounds, candidates and source health.
+Only an HTTP 402 with `USAGE_LIMIT_EXCEEDED` or `CREDIT_EXHAUSTED` produces
+preflight exit 42. Auto checks for complete snapshots, a healthy production
+manifest with a valid date and a valid candidate baseline before using this
+path. Unknown errors, missing credentials and manual Full requests still
+require a successful Brave preflight.
 
-The audit checks fresh output dates, source health, AI output, snapshot
-retention and site integrity. The temporary site is discarded. Inspect
-`latest.json`, `search-audit.md` and dated private reports in that directory.
-The matching `.manifest.json` and `.preview.json` files let you compare the
-private preview to the public directory offline with `discovery_coverage`.
-The success marker explicitly records `published: false`. A completed audit
-covers that scheduled day and its catch-up runs. An interrupted attempt cannot
-start another paid batch that day. The next preflight still checks Brave.
-Manual Full mode and all other preflight failures remain strict. GitHub's
-daily deadline refresh continues from the last approved production snapshots.
+Auto passes `--brave-quota` to the regular scan and its validator. The search
+session suspends Brave for this run. Serper can use the existing discovery
+budget. Without a Serper key, the query round stays in place and no new
+search queries are issued. Both paths keep registered sources, direct
+official links and the bounded queue of previously verified or time-limited
+URLs. Each recheck needs fresh extraction and approval. Private approvals
+cannot enter the production batch.
 
-Auto checks the synchronized production manifest, including any recovered
-pending push. When a healthy full run already covers the latest scheduled
-day, a repeat invocation only refreshes status. Explicit Full still forces
-both preflights. Check Brave first. On a confirmed billing limit, consult
-the private completion and attempt markers before starting semantic models
-or contacting DeepSeek. A new private batch still requires its own strict
-DeepSeek preflight. It cannot satisfy a production catch-up.
+The production manifest retains `mode: full` for the registry scan and
+records `ai.brave_preflight` as `quota_exhausted` with refinement disabled.
+Validation checks for zero Brave requests after preflight, matching site
+and production manifests, and site integrity with build artifacts allowed.
+The usual date, coverage, evidence, AI, translation and retention checks
+still apply. Failure restores generated files even when a Windows copy
+preserves the original size and timestamp.
+
+Auto first synchronizes any queued Git push and checks the latest healthy
+production run. A run covering the scheduled date only needs a status
+refresh. After DeepSeek preflight and before paid collection, the fallback
+reserves `logs/brave-quota-YYYY-MM-DD.started`. Same-day automatic retries
+cannot start a second batch. A new day can catch up on missed production
+work and checks Brave again.
+
+The optional `quota_audit` command keeps an independent search rotation,
+reports and preview under `logs/quota-audit/`. Its same-day attempt marker
+also prevents duplicate automatic collection. Its `published: false`
+marker cannot satisfy a production scan. Use the matching manifest and
+preview with `discovery_coverage` for offline comparisons.
 
 Discovery reports record an `extraction_skip` category on unextracted pages,
 keyed by final URL across redirects. Paired event timestamps must share their

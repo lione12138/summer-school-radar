@@ -1740,3 +1740,26 @@ evidence. Use the programme description in the summary and retain the
 composition of compensation in funding evidence. A previous Grenoble fix
 was counted separately. The remaining eight sources were pending and nine
 fell outside scope or affordability limits. No scan snapshot was replaced.
+
+## 2026-12-28 · Keep source scans running when Brave reaches its limit
+
+The scheduled job previously exited after a private audit on a confirmed
+Brave billing limit. A successful audit left the last public scan date
+unchanged. Auto now suspends Brave for one run and uses the same production
+collection, review and Git publishing steps. Other preflight failures and
+manual Full runs remain strict. The first fallback requires a valid baseline.
+
+Removing discovery entirely would also remove the official URL rechecks.
+The 27 December snapshot still had seven open discovery editions on six
+official documents the next day. Replaying the queue for 28 and 29 December
+with both search providers unavailable kept all six URLs within eight slots.
+The separate 28 December private preview matched 137 of the 138 previously
+open editions by ID, including all seven from discovery. One registered
+source had only a stale response. This comparison measures retention on
+one day. It does not measure recall or approve a new snapshot.
+
+Windows integration tests use a local Git remote and simulated providers.
+The rollback test exposed an equal-size, equal-timestamp copy that Git
+treated as unchanged. Refresh the file timestamps on the generated paths
+before restoring them. Compare the site manifest and production manifest
+directly so the scheduled PowerShell environment needs no extra cmdlet.

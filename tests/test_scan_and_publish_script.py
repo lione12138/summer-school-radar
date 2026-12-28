@@ -26,7 +26,7 @@ def test_scheduled_scan_retries_git_and_recovers_pending_publish() -> None:
     assert "BRAVE_SEARCH_API_KEY" in source
     assert "search_healthcheck --provider brave --strict" in source
     assert (source.index("search_healthcheck --provider brave --strict")
-            < source.index("research_school_radar.quota_audit --scan-date")
+            < source.index("--brave-quota")
             < source.index("import sentence_transformers")
             < source.index("ai_healthcheck --provider deepseek --strict")
             < source.index("research_school_radar.cli scan"))
@@ -222,7 +222,7 @@ def test_runtime_path_is_shared_with_task_scheduler():
 
 
 @pytest.mark.skipif(os.name != "nt", reason="The production automation is a Windows PowerShell script")
-def test_auto_only_uses_isolated_audit_for_confirmed_quota_then_recovers(tmp_path):
+def test_auto_keeps_production_gates_for_confirmed_quota_then_recovers(tmp_path):
     repo = tmp_path / "repo"
     remote = tmp_path / "origin.git"
     for part in ["scripts", "bin", "data"]:
@@ -232,15 +232,31 @@ def test_auto_only_uses_isolated_audit_for_confirmed_quota_then_recovers(tmp_pat
     )
     (repo / "scripts" / SCRIPT.name).write_text(script, encoding="utf-8-sig")
     (repo / ".gitignore").write_text("logs/\nsite/\n")
-    for name in ["latest_candidates", "latest_scan_manifest", "latest_sources"]:
-        (repo / f"data/{name}.json").write_text('{"generated":"2020-01-01"}')
+    for name in ["latest_candidates", "latest_scan_manifest", "latest_sources", "review_queue", "seen"]:
+        (repo / f"data/{name}.json").write_text('{"generated":"2026-12-27","mode":"full","healthy":true}\n')
+    (repo / "bin/new.json").write_text('{"generated":"2026-12-28","mode":"full","healthy":true}\n')
+    # Windows copy preserves timestamps. A failed scan can have exactly
+    # the same file size and modification time as the previous commit.
+    for path in [*repo.glob("data/*.json"), repo / "bin/new.json"]:
+        os.utime(path, (1600000000, 1600000000))
     (repo / "bin/python.cmd").write_text(
         "@echo off\r\necho %* >> logs\\calls.txt\r\n"
         'if "%1"=="-c" exit /b 0\r\n'
         'if "%2"=="research_school_radar.search_healthcheck" exit /b %BRAVE_EXIT%\r\n'
         'if "%2"=="research_school_radar.ai_healthcheck" exit /b %AI_EXIT%\r\n'
-        'if "%2"=="research_school_radar.cli" exit /b 7\r\n'
-        'if "%2"=="research_school_radar.quota_audit" exit /b %AUDIT_EXIT%\r\n'
+        'if "%2"=="research_school_radar.cli" goto scan\r\n'
+        'if "%2"=="research_school_radar.%FAIL_AT%" exit /b 5\r\n'
+        "exit /b 0\r\n"
+        ":scan\r\n"
+        'if not "%3"=="scan" exit /b 7\r\n'
+        'if not exist site mkdir site\r\n'
+        'copy /y bin\\new.json site\\candidates.json >nul\r\n'
+        'copy /y bin\\new.json site\\sources.json >nul\r\n'
+        'copy /y bin\\new.json site\\scan-manifest.json >nul\r\n'
+        'copy /y bin\\new.json data\\latest_scan_manifest.json >nul\r\n'
+        'copy /y bin\\new.json data\\review_queue.json >nul\r\n'
+        'copy /y bin\\new.json data\\seen.json >nul\r\n'
+        'if "%FAIL_AT%"=="cli" exit /b 7\r\n'
         "exit /b 0\r\n", encoding="ascii")
     _run(["git", "init", "--bare", str(remote)], cwd=tmp_path)
     for command in (["init", "-b", "main"], ["config", "user.name", "Test"],
@@ -251,45 +267,68 @@ def test_auto_only_uses_isolated_audit_for_confirmed_quota_then_recovers(tmp_pat
     first = _run(["git", "rev-parse", "HEAD"], cwd=repo).stdout
     calls = repo / "logs/calls.txt"
 
-    def simulate(brave, mode="Auto", audit=0, ai=0):
-        env = dict(os.environ, BRAVE_EXIT=str(brave), AUDIT_EXIT=str(audit), AI_EXIT=str(ai))
+    def simulate(brave, mode="Auto", fail_at="cli", ai=0):
+        env = dict(os.environ, BRAVE_EXIT=str(brave), FAIL_AT=fail_at, AI_EXIT=str(ai))
         env["PATH"] = str(repo / "bin") + os.pathsep + env["PATH"]
         if calls.exists():
             calls.write_text("")
         run = subprocess.run(["powershell.exe", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass",
                               "-File", str(repo / "scripts" / SCRIPT.name), "-Mode", mode],
                              cwd=repo, env=env, timeout=35, capture_output=True)
-        return run.returncode, calls.read_text()
+        return run.returncode, calls.read_text() if calls.exists() else ""
 
-    code, args = simulate(42)
-    assert code == 0 and "quota_audit --scan-date" in args and "--due-date" in args
-    assert "research_school_radar.cli" not in args
-    assert "ai_healthcheck" not in args and "sentence_transformers" not in args
     for brave, mode in [(1, "Auto"), (42, "Full")]:
         code, args = simulate(brave, mode)
         assert code != 0 and "quota_audit" not in args and "research_school_radar.cli" not in args
         assert "ai_healthcheck" not in args and "sentence_transformers" not in args
-    code, args = simulate(42, audit=1)
-    assert code != 0 and "quota_audit" in args and "research_school_radar.cli" not in args
-    code, args = simulate(0, ai=1)
-    assert code != 0 and "cli scan" not in args and "quota_audit" not in args
-    assert args.index("search_healthcheck") < args.index("ai_healthcheck --provider deepseek --strict")
+    for brave in (0, 42):
+        code, args = simulate(brave, ai=1)
+        assert code != 0 and "cli scan" not in args and "quota_audit" not in args
+        assert args.index("search_healthcheck") < args.index("ai_healthcheck --provider deepseek --strict")
     code, args = simulate(0)
-    assert code != 0 and "cli scan" in args and "quota_audit" not in args  # fake scan stops before writes
+    assert code != 0 and "cli scan" in args and "--brave-quota" not in args
     assert args.index("search_healthcheck") < args.index("ai_healthcheck") < args.index("cli scan")
+    assert json.loads((repo / "data/latest_scan_manifest.json").read_text())["generated"] == "2026-12-27"
     assert _run(["git", "status", "--porcelain"], cwd=repo).stdout == ""
     assert _run(["git", "rev-parse", "HEAD"], cwd=repo).stdout == first
     assert _run(["git", f"--git-dir={remote}", "rev-parse", "main"], cwd=tmp_path).stdout == first
 
-    # A same-day Monday snapshot on synced main covers Auto but cannot
-    # suppress a manually requested Full scan.
-    (repo / "data/latest_scan_manifest.json").write_text(
-        '{"generated":"2026-12-28","mode":"full","healthy":true}', encoding="utf-8",
-    )
-    _run(["git", "commit", "-am", "Recovered full scan"], cwd=repo)
-    _run(["git", "push"], cwd=repo)
+    legacy_attempt = repo / "logs/quota-audit/reports/2026-12-28.started"
+    legacy_attempt.parent.mkdir(parents=True)
+    legacy_attempt.touch()
+    code, args = simulate(42)
+    assert code == 0 and not args
+    legacy_attempt.rename(legacy_attempt.with_name("2026-12-27.started"))
+    code, args = simulate(42, fail_at="ai_output_validation")
+    assert code != 0 and "--brave-quota" in args and "ai_output_validation" in args
+    assert "site_integrity" not in args
+    for path in repo.glob("data/*.json"):
+        assert json.loads(path.read_text())["generated"] == "2026-12-27"
+    assert _run(["git", f"--git-dir={remote}", "rev-parse", "main"], cwd=tmp_path).stdout == first
+    for brave in (42, 0):
+        code, args = simulate(brave)
+        assert code != 0 and not args
+    # An attempt from an earlier date cannot prevent the next catch-up.
+    marker = repo / "logs/brave-quota-2026-12-28.started"
+    marker.rename(marker.with_name("brave-quota-2026-12-27.started"))
+    code, args = simulate(42, fail_at="site_integrity")
+    assert code != 0 and "site_integrity" in args and "snapshot_validation --candidate-json site" not in args
+    assert json.loads((repo / "data/latest_scan_manifest.json").read_text())["generated"] == "2026-12-27"
+    marker.rename(marker.with_name("brave-quota-2026-12-26.started"))
+    code, args = simulate(42, fail_at="")
+    assert code == 0 and "quota_audit" not in args
+    assert "cli scan --include-discovery" in args and "--brave-quota" in args
+    assert args.index("ai_healthcheck") < args.index("cli scan") < args.index("ai_output_validation")
+    assert args.count("--brave-quota") == 2
+    assert "site_integrity --site-dir site --allow-build-artifacts" in args
+    assert "snapshot_validation --candidate-json site/candidates.json" in args
+    for artifact in ("latest_candidates", "latest_sources", "latest_scan_manifest"):
+        published = _run(["git", f"--git-dir={remote}", "show", f"main:data/{artifact}.json"], cwd=repo)
+        assert json.loads(published.stdout)["generated"] == "2026-12-28"
+
+    # The published collection covers Monday even with Brave suspended.
     code, args = simulate(42)
     assert code != 0 and "cli refresh-status" in args  # fake CLI stops before writes
     assert "healthcheck" not in args and "quota_audit" not in args and "cli scan" not in args
     code, args = simulate(0, mode="Full")
-    assert code != 0 and "cli scan" in args and "cli refresh-status" not in args
+    assert code != 0 and "cli scan" in args and "cli refresh-status" not in args and "--brave-quota" not in args

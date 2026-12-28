@@ -29,6 +29,7 @@ from .record_audit import (
     run_record_audit,
     write_record_audit_sidecars,
 )
+from .search_usage import search_usage
 from .semantic import SemanticRanker, write_semantic_sidecars
 from .utils import ROOT, clean_space, load_yaml
 
@@ -327,7 +328,7 @@ def _write_llm_outputs(
         "max_total_chars_per_followup_request": follow_up_config.max_total_chars_per_followup_request,
         "official_domains_only": follow_up_config.official_domains_only,
         "external_search_enabled": follow_up_config.external_search_enabled,
-        "search_provider": "brave",
+        "search_provider": "brave" if follow_up_config.external_search_enabled else "disabled",
         "opportunities_reprocessed": 0,
     }
     collection = FollowUpCollection()
@@ -535,7 +536,7 @@ def _load_follow_up_config(path: Path) -> FollowUpConfig:
         max_followup_chunks_per_opportunity=max(0, int(config["max_followup_chunks_per_opportunity"])),
         max_total_chars_per_followup_request=max(1000, int(config["max_total_chars_per_followup_request"])),
         official_domains_only=bool(config["official_domains_only"]),
-        external_search_enabled=bool(config["external_search_enabled"]),
+        external_search_enabled=bool(config["external_search_enabled"]) and not search_usage().brave_quota,
     )
 
 

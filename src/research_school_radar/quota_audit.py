@@ -1,11 +1,10 @@
-"""Non-publishing scheduled collection when Brave reports a billing limit."""
+"""Optional, non-publishing collection for studying a Brave billing limit."""
 from __future__ import annotations
 
 import argparse
 from datetime import date
 from importlib import import_module
 import json
-import os
 from pathlib import Path
 import shutil
 from tempfile import TemporaryDirectory
@@ -21,6 +20,7 @@ from .cli import run_scan
 from .discovery_history import private_rotation
 from .run_date import evaluation_date
 from .search import _api_key
+from .search_usage import search_session
 from .site_integrity import require_valid_site
 from .snapshot_validation import validate_candidate_snapshot
 from .utils import ROOT, load_yaml
@@ -66,28 +66,18 @@ def _seed(root: Path, work: Path) -> None:
 
 def _collect(root: Path, work: Path, site: Path, day: date) -> dict:
     config = load_yaml(root / "config" / "ai.yaml")
-    config.setdefault("follow_up", {})["external_search_enabled"] = False
     config.setdefault("cache", {})["directory"] = "data/ai_cache"
     config.setdefault("translation", {})["cache_directory"] = "translation_cache"
     ai_path = site.parent / "ai.yaml"
     ai_path.write_text(yaml.safe_dump(config, allow_unicode=True), encoding="utf-8")
-    # The scheduler starts this module in a separate process. A missing key
-    # would be reloaded from .env by the normal provider routing code.
-    prior = os.environ.get("BRAVE_SEARCH_API_KEY")
-    try:
-        os.environ["BRAVE_SEARCH_API_KEY"] = ""
+    # Use the same per-scan search policy as Auto without modifying credentials.
+    with search_session(brave_quota=True), evaluation_date(day):
         discovery = bool(_api_key("SERPER_API_KEY") or _api_key("SERPER_SEARCH_API_KEY"))
         rotation = private_rotation(work, root / "data/latest_scan_manifest.json", today=day) if discovery else None
-        with evaluation_date(day):
-            run_scan(config_dir=root / "config", data_dir=work / "data", reports_dir=work / "reports",
-                     site_dir=site, ai_config=ai_path, update_readme_latest=False,
-                     private_search=rotation,
-                     include_discovery=discovery, enable_semantic=True, enable_llm_extraction=True)
-    finally:
-        if prior is None:
-            os.environ.pop("BRAVE_SEARCH_API_KEY", None)
-        else:
-            os.environ["BRAVE_SEARCH_API_KEY"] = prior
+        run_scan(config_dir=root / "config", data_dir=work / "data", reports_dir=work / "reports",
+                 site_dir=site, ai_config=ai_path, update_readme_latest=False,
+                 private_search=rotation,
+                 include_discovery=discovery, enable_semantic=True, enable_llm_extraction=True)
     manifest = _read(site / "scan-manifest.json")
     if (manifest.get("generated") != day.isoformat() or manifest.get("healthy") is not True
             or manifest.get("mode") != "full" or _read(site / "candidates.json").get("generated") != day.isoformat()):

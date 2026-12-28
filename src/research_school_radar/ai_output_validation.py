@@ -190,19 +190,40 @@ def _meaningful(value: Any) -> bool:
     return True
 
 
+def _validate_quota_run(manifest: dict[str, Any]) -> None:
+    """A normal run from earlier today cannot stand in for a quota-limited scan."""
+    try:
+        ai = manifest["ai"]
+        usage = ai["search_usage"]
+        if (ai["brave_preflight"] == "quota_exhausted"
+                and ai["refinement_provider"] == "disabled"
+                and ai["broad_discovery_provider"] in ("none", "serper")
+                and usage["stopped_http_status"]["brave"] == 402
+                and all(usage.get(phase, {}).get("brave", {}).get("attempted", 0) == 0
+                        for phase in ("discovery", "refinement"))):
+            return
+    except (AttributeError, KeyError, TypeError):
+        pass
+    raise AIOutputValidationError("expected a quota-limited scan with no Brave requests after preflight")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Validate generated semantic and DeepSeek sidecars.")
     parser.add_argument("--site-dir", type=Path, default=ROOT / "site")
+    parser.add_argument("--brave-quota", action="store_true", help="Verify the scheduled Brave quota fallback")
     parser.add_argument("--scan-date", type=date.fromisoformat,
                         help="The date pinned by the scheduler before starting this full scan (YYYY-MM-DD)")
     args = parser.parse_args()
     try:
         expected = (args.scan_date or current_date(date.today)).isoformat()
-        if args.scan_date:
+        if args.scan_date or args.brave_quota:
             # Never infer the expected day from potentially stale output.
             manifest = _read_object(args.site_dir / "scan-manifest.json")
-            if manifest.get("mode") != "full" or manifest.get("healthy") is not True:
+            if (manifest.get("mode") != "full" or manifest.get("healthy") is not True
+                    or manifest.get("published") is False):
                 raise AIOutputValidationError("expected a healthy full scan manifest")
+            if args.brave_quota:
+                _validate_quota_run(manifest)
             for filename, payload in (("scan manifest", manifest),
                                       ("candidates", _read_object(args.site_dir / "candidates.json"))):
                 if payload.get("generated") != expected:
