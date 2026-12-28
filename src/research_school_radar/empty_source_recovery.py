@@ -264,6 +264,26 @@ def _recovery_query(source, year: str, signal: str) -> str:
     return f"site:{host} {year} {focus}{action}"
 
 
+def _priority_empty(row: dict) -> bool:
+    # A fresh call on one page can justify looking for a better description
+    # on the same host. A calendar, exclusion or unknown skip reason cannot.
+    days = row.get("observed_days") or {}
+    blockers = row.get("extraction_blockers")
+    return (row.get("status") == "healthy" and row.get("coverage_stage") == "no_extraction"
+            and row.get("yield_signal") == "future_dates_and_call"
+            and isinstance(days, dict) and isinstance(days.get("empty"), int) and days["empty"] >= 2
+            and isinstance(blockers, list) and len(blockers) == 1
+            and blockers[0] in ("research_cohort_unconfirmed", "programme_type_unconfirmed",
+                                "academic_placement_unconfirmed", "missing_title"))
+
+
+def _rotation(pool: list, slots: int, index: int) -> list:
+    if not pool or not slots:
+        return []
+    offset = index * slots % len(pool)
+    return (pool[offset:] + pool[:offset])[:slots]
+
+
 def recovery_queries(sources, manifest, *, today=None, limit=RECOVERY_BUDGET, round_number=None):
     today = today or current_date()
     # Northern summer calls span New Year. Keep the current cohort through
@@ -281,15 +301,25 @@ def recovery_queries(sources, manifest, *, today=None, limit=RECOVERY_BUDGET, ro
     eligible.sort(key=lambda s: (-int(health[s.name].get("consecutive_empty_scans", 0)), s.name))
     # Multiple registries on the same host would issue identical searches.
     hosts = {}
+    priority = {}
     for source in eligible:
         host = (urlsplit(source.url).hostname or "").removeprefix("www.")
         if host:
             hosts.setdefault(host, source)
+            if _priority_empty(health[source.name]):
+                priority.setdefault(host, source)
     if not hosts or limit <= 0:
         return []
-    offset = ((round_number or discovery_round(manifest)) - 1) * limit % len(hosts)
-    batch = list(hosts.values())
-    batch = (batch[offset:] + batch[:offset])[:limit]
+    index = (round_number or discovery_round(manifest)) - 1
+    if priority and limit >= 2:
+        # Normally one of four searches. Rotate the other hosts independently
+        # so priority never displaces a particular position on every pass.
+        regular = [s for host, s in hosts.items() if host not in priority]
+        ordinary_slots = min(len(regular), limit - 1)
+        batch = _rotation(list(priority.values()), limit - ordinary_slots, index)
+        batch += _rotation(regular, ordinary_slots, index)
+    else:
+        batch = _rotation(list(hosts.values()), limit, index)
     return [(s, _recovery_query(s, year, health[s.name].get("yield_signal", ""))) for s in batch]
 
 

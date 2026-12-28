@@ -4,6 +4,7 @@ from __future__ import annotations
 from datetime import date, timedelta
 import re
 
+from .cohort_intake import student_intake
 from .date_extraction import _all_deadlines, _date_ranges, _NAMED_DATE, _safe_parse_date
 from .edition_links import visible_programme_html
 from .models import Page
@@ -121,17 +122,22 @@ def _mandatory_stay(text: str, start: date, span: str) -> dict:
                 funding_type=["stipend", "travel grant", "accommodation support"])
 
 
-def confirmed_cohort(page: Page, period: tuple[date, date, str]) -> dict:
+def confirmed_cohort(page: Page, period: tuple[date, date, str], *, as_of: date | None = None) -> dict:
     """Only a single, current, registered academic call can use this corroboration."""
     if (not page.html or page.stale_if_error or not page.source.programme_key or page.source.layer not in {"1", "1.5"}
-            or page.url != page.source.url or not re.search(r"^https://[\w.-]+\.edu/", page.url)
-            or not re.search(r"\bREU\b", page.text)):
+            or page.url != page.source.url or not re.search(r"^https://[\w.-]+\.edu/", page.url)):
         return {}
     start, end, span = period
     soup = visible_programme_html(page)
     text = clean_space(soup.get_text(" "))
     if (not is_summer_research(text) or _date_ranges(text) != [period] or not 21 <= (end - start).days <= 112
             or start.year != end.year or not re.search(r"\bUniversity\b", text)):
+        return {}
+    # Never infer physical attendance from a research topic, a housing
+    # allocation or a list of participating campuses.
+    if intake := student_intake(page, soup, text, period, _CONFLICT, as_of):
+        return intake
+    if not re.search(r"\bREU\b", page.text):
         return {}
     # A question about graduates entering college, and a scientific topic,
     # are not invitations to current pupils or an alternative teaching mode.

@@ -1698,3 +1698,26 @@ no inherited suspension. Record actual attempts separately from the
 planned searches and direct page fetches. The scheduler tests include
 duplicate Auto triggers, private-only runs, delayed pushes, and restored
 health checks. Private results cannot advance the production scan date.
+
+## 2026-12-28 · Replay empty sources against the same captures
+
+The 27 December production scan and 28 December private scan shared 225
+healthy sources with zero extractions. Replaying 461 cached pages from
+427 registered sources, including 167 of those empty sources, changed the
+extracted count from 260 to 266. All original records kept their tier and
+hard checks. Two private records gained structural biology metadata.
+Three new records cleared the deterministic checks. Three more had student
+dates but insufficient evidence of physical attendance and stayed private.
+
+The Grenoble call was checked separately because its official registration
+page replaced the general training page. The initial audit cut off a joint
+credit and read a form option as a subject. Prioritize the labeled organizers
+and classify the course description. Keep the in-page application form.
+After corrections, the four eligible examples passed isolated record audits.
+No private records or approvals were copied into production.
+
+For an offline planning comparison, substitute the private source health
+into the last production manifest and hold it constant through rounds
+13–22. Both plans used 40 distinct hosts. The new rotation reached all ten
+priority hosts, up from two. This measures planned coverage only. The live
+manifest lacked enough separate days for the same priority set.

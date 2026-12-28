@@ -857,8 +857,10 @@ def _relevant_page_windows(text: str, title: str, config: RecordAuditConfig) -> 
     windows: list[tuple[int, int, int, str]] = []
     # A short, labelled organizer list can otherwise be pushed out by many
     # occurrences of application and fee terms or by a scientific committee.
-    institutions = re.search(r"\borganis(?:ing institutions|ing organisations)\b|\borganizing institutions\b",
-                             cleaned, re.I)
+    institutions = re.search(
+        r"\borganis(?:ing institutions|ing organisations)\b|\borganizing institutions\b|"
+        r"\borgani[sz]ers:?\s+This [\w -]{3,40} is organi[sz]ed by\b", cleaned, re.I,
+    )
     if institutions:
         start = institutions.start()
         end = min(len(cleaned), start + config.max_chars_per_snippet)

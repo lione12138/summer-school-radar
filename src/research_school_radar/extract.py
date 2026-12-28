@@ -305,11 +305,16 @@ def extract_candidate(page: Page, profile: dict, *, as_of: date | None = None,
     title_hint = page.title + " " + text
     cohort_signals = title_hint + (" Application" if page.source.evidence_urls.get("application") else "")
     needs_cohort = not academic and is_summer_research(title_hint) and not research_cohort_evidence(cohort_signals)
+    if (needs_cohort and not (ranges or sessions or jsonld) and overrides.get("registered_cohort")
+            and (supervision := overrides.get("supervised_project_evidence")) and supervision in text):
+        # Separately stated calendar endpoints have already been checked
+        # against the placement, supervision, campus and student call.
+        needs_cohort = False
     if needs_cohort and len(ranges) == 1 and not (overrides or sessions or jsonld):
         # Resolve the student cutoff before the generic selector sees later
         # deadlines for accepting an offer or submitting a recommendation.
         from .cohort_recall import confirmed_cohort
-        overrides.update(confirmed_cohort(page, ranges[0]))
+        overrides.update(confirmed_cohort(page, ranges[0], as_of=as_of))
         needs_cohort = not overrides
     if (page.source.programme_key and not page.stale_if_error and not sessions and not jsonld
             and not overrides.get("start_date") and not overrides.get("source_conflicts")):
@@ -474,6 +479,9 @@ def extract_candidate(page: Page, profile: dict, *, as_of: date | None = None,
         if attendance:
             place, overrides["mode_evidence"] = attendance
             location, mode = place or location, "in-person"
+    if overrides.get("attendance_unconfirmed"):
+        # A research topic or a host address alone does not establish attendance.
+        mode, location = "uncertain", ""
     duration_days = (
         max((session.duration_days for session in sessions), default=None)
         if sessions
@@ -570,7 +578,7 @@ def extract_candidate(page: Page, profile: dict, *, as_of: date | None = None,
         sessions=sessions,
         deadline_evidence=deadline_evidence,
         duration_evidence=duration_evidence,
-        mode_evidence=overrides.get("mode_evidence") or _mode_evidence(text),
+        mode_evidence="" if overrides.get("attendance_unconfirmed") else overrides.get("mode_evidence") or _mode_evidence(text),
         extraction_confidence=round(resolved / 4, 2),
         fee_evidence=str(overrides.get("fee_evidence") or fee),
     )

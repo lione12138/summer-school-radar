@@ -130,6 +130,31 @@ _GRANT_CONFLICT = re.compile(
 )
 
 
+STUDENT_EXEMPTION = re.compile(
+    r"\b(Participation|Registration) is free(?: of charge)? for ([\w '’-]{2,60}) students\.", re.I,
+)
+COHORT_TRAVEL = "Funds are available to cover travel costs at the start and end of the program."
+COHORT_STIPEND = re.compile(
+    r"\bStudents will receive a total (\$[1-9]\d*(?:,\d{3})*) stipend for the (\d{1,2})-week program duration\. "
+    r"Students will be housed on campus at no cost and provided with a weekly stipend for food\."
+)
+PARTNER_WAIVER = re.compile(
+    r"\bTuition and registration fees are waived for students from "
+    r"([\w -]{2,50}) partner institutions and institutions by invitation\."
+)
+
+
+def dated_stipend(text: str, edition_year: int) -> re.Match[str] | None:
+    """A unique participant award must name the same year as the scheduled cohort."""
+    offers = list(re.finditer(
+        r"\bApplicants selected to participate in (?P<code>[A-Z][A-Z0-9]{1,15}) receive a stipend"
+        r"(?: and are provided housing on an as-needed basis)?\. "
+        r"The stipend for (?P<year>20\d{2}) is (?P<amount>\$[1-9]\d*(?:,\d{3})*)(?:\.00)?"
+        r"(?:, and is provided to participants in two equal payments)?\.(?!\d)", text,
+    ))
+    return offers[0] if len(offers) == 1 and int(offers[0]["year"]) == edition_year else None
+
+
 def attendance_grant(text: str, edition_year: int) -> str:
     """Bind one explicit attendance offer to one call, never to a separate aid window."""
     match = _ATTENDANCE_GRANT.search(text)

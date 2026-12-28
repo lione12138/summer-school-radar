@@ -281,9 +281,19 @@ def financial_summary_zh(candidate: Candidate) -> str:
     if candidate.financial_note_zh:
         return candidate.financial_note_zh
     from .financial_normalization import (
-        board_and_travel_bursary, includes_lunch_and_excursions, limited_fee_discounts, paid_room_and_board,
-        participant_travel_costs, registration_only_free, stipend_and_travel_cap,
+        board_and_travel_bursary, cohort_support, includes_lunch_and_excursions, limited_fee_discounts, paid_room_and_board,
+        participant_travel_costs, registration_only_free, stipend_and_travel_cap, student_exemption,
     )
+    if exemption := student_exemption(candidate):
+        kind, group = exemption
+        item = "注册费" if kind == "registration" else "参加费用"
+        return f"{group} 学生免{item}，其他参加者的收费标准未说明"
+    if support := cohort_support(candidate):
+        kind, value = support
+        if kind == "partner":
+            return f"{value} 合作院校及受邀院校的学生免学费和注册费"
+        travel = " · 另有往返差旅资助" if kind == "residential_travel" else ""
+        return f"津贴 {value} · 免费校内住宿 · 每周发放餐补{travel}"
     if limited_fee_discounts(candidate):
         return f"费用 {candidate.fee} · 少数参加者可获费用减免"
     if bursary := board_and_travel_bursary(candidate):
@@ -305,6 +315,10 @@ def financial_summary_zh(candidate: Candidate) -> str:
     if travel_cap:
         return f"津贴 {stipend} · 差旅报销上限 {travel_cap} · 提供校内住宿"
     if stipend:
+        if "may not qualify for on-campus housing" not in candidate.funding_scope:
+            if "are not provided with reimbursement for travel" in candidate.funding_scope:
+                return f"津贴 {stipend} · 住宿有地区限制 · 差旅不报销"
+            return f"津贴 {stipend}"
         radius = re.search(r"within a (\d+)-mile radius", candidate.funding_scope, re.I)
         limits = f"住址在校区 {radius[1]} 英里内者可能不符合校内住宿条件" if radius else "校内住宿有资格限制"
         return f"津贴 {stipend}，另有差旅及食宿补助 · {limits}"

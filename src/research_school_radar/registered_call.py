@@ -346,8 +346,26 @@ def labelled_call(page: Page) -> dict:
         return {}
     if local := localized_school(page):
         return local
+    if re.search(r"\bis scheduled to begin\b", page.text, re.I):
+        from .cohort_prose import prose_cohort
+        if cohort := prose_cohort(page):
+            return cohort
     soup = visible_programme_html(page)
     text = _text(soup)
+    if re.search(r"\b(?:summer lab(?:oratory)?|REU Site)\b", page.title, re.I):
+        from .cohort_calendar import checked_calendar
+        if calendar := checked_calendar(page, soup, text):
+            return calendar
+    if "registration is open until" in text.lower() and soup.main:
+        from .campus_call import campus_call
+        from .financial_evidence import STUDENT_EXEMPTION
+        if call := campus_call(page, soup):
+            return call
+        if exemption := STUDENT_EXEMPTION.search(text):
+            # A disabled form or conflicting rates must not fall through to
+            # the generic prefix "Participation is free" and become EUR 0.
+            return dict(fee=exemption[0], fee_evidence=exemption[0], fee_eur=None,
+                        source_conflicts=["unverified registration or restricted rate"])
     if re.search(r"\b(?:excavation program(?:me)?|summer undergraduate [\w -]{2,40} research at)\b", text, re.I):
         from .training_formats import training_format
         if call := training_format(page, soup):

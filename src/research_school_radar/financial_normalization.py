@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING
 from .fee_extraction import _fee_currency, _labelled_prices, _parse_amount
 from .financial_evidence import (
     AWARD_RESTRICTION, FREE_PARTICIPATION, FREE_WITH_OWN_COSTS, MIXED_BOARD_OFFER, SELF_PAID_TRAVEL,
-    benefit_facts, benefit_status,
+    COHORT_STIPEND, COHORT_TRAVEL, PARTNER_WAIVER, STUDENT_EXEMPTION, benefit_facts, benefit_status, dated_stipend,
 )
 
 if TYPE_CHECKING:
@@ -262,6 +262,31 @@ def board_and_travel_bursary(candidate: Candidate) -> tuple[str, str] | None:
     return offer["group"], offer["sponsor"] or ""
 
 
+def cohort_support(candidate: Candidate) -> tuple[str, str] | None:
+    """Describe the scope of a specific offer only when the reviewed facts still agree."""
+    if (candidate.funding_available is not True or candidate.fee or candidate.fee_eur is not None
+            or not candidate.funding_scope or candidate.funding_scope != candidate.funding_evidence):
+        return None
+    if ("fee waiver" in candidate.funding_type and candidate.fee_evidence == candidate.funding_scope
+            and (waiver := PARTNER_WAIVER.fullmatch(candidate.funding_scope))):
+        return "partner", waiver[1]
+    base = candidate.funding_scope.removesuffix(" … " + COHORT_TRAVEL)
+    if ("stipend" in candidate.funding_type and (award := COHORT_STIPEND.fullmatch(base))
+            and candidate.duration_days and 0 <= int(award[2]) * 7 - candidate.duration_days <= 2):
+        travel = base != candidate.funding_scope and "travel grant" in candidate.funding_type
+        return "residential_travel" if travel else "residential", award[1]
+    return None
+
+
+def student_exemption(candidate: Candidate) -> tuple[str, str] | None:
+    """An explicitly named student group pays nothing. Other rates remain unknown."""
+    if (candidate.fee_eur is not None or candidate.funding_available is True
+            or not candidate.fee or candidate.fee != candidate.fee_evidence):
+        return None
+    match = STUDENT_EXEMPTION.fullmatch(candidate.fee)
+    return (match[1].casefold(), match[2]) if match else None
+
+
 def stipend_and_travel_cap(candidate: Candidate) -> tuple[str, str]:
     """Keep a fixed stipend separate from travel reimbursement and fee amounts."""
     if (candidate.funding_available is not True or "stipend" not in candidate.funding_type
@@ -272,6 +297,8 @@ def stipend_and_travel_cap(candidate: Candidate) -> tuple[str, str]:
     award = _SUMMER_STIPEND.fullmatch(evidence)
     if award and "may not qualify for on-campus housing" in candidate.funding_scope:
         return award[1], ""
+    if candidate.start_date and (dated := dated_stipend(evidence, candidate.start_date.year)) and dated[0] == evidence:
+        return dated["amount"], ""
     offer = re.fullmatch(r"You receive a stipend of " + amount + r" \(distributed in \d+ payments\)\. "
                          r"These funds [^.]{1,180}\. Travel to/from [\w -]+ is covered up to " + amount
                          + r"\. We provide housing: [^.]{1,100} campus apartments\.", evidence, re.I)

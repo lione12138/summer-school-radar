@@ -1333,6 +1333,14 @@ additional searches for empty sources. Unused recovery slots can supplement
 the core rotation without changing its stride. A status refresh does not
 advance the rotation. The cohort year rolls over in October.
 
+Among eligible hosts with three or more consecutive empty scans, one of
+the four searches rotates through a narrower set. It requires at least two
+distinct empty scan days, a future period and application signal on the
+same page, and a single gap in title, training type or research placement.
+The remaining hosts rotate independently. Unused slots return to the other
+group. Multiple conflicting periods never receive priority. Older manifests
+without the extra observations keep the previous rotation.
+
 With both keys, each of the ten families assigns one core query to Brave
 and one to Serper. The next four-scan rotation swaps the providers. Over
 eight rounds each engine sees all 80 templates once. Each query goes to
@@ -1853,3 +1861,19 @@ bounded official evidence packet with their original URLs. A guaranteed
 room and meals can coexist with self-paid travel and a restricted travel
 bursary. A limited fee discount keeps the regular price and remains
 competitive. Neither case changes the discovery approval requirements.
+
+### Evidence from registered calls
+
+A registered call can describe a supervised cohort in prose, as a start
+date and number of weeks, or with numeric dates. Check repeated values,
+weekdays and the application route together. Keep the end date absent when
+only a start and length are published. Interpret US numeric dates locally
+only when a day exceeds twelve and both weekdays agree. Keep student calls
+separate from faculty proposals. An unresolved attendance requirement still
+blocks publication, even when a campus address appears elsewhere.
+
+For inline registration, check the form and its submission destination.
+Keep student exemptions separate from general fees, and partner waivers
+separate from unconditional funding. Extract disciplines before the form
+and retain complete organizer credits in the audit excerpts. A stipend
+alone carries no promise of meals, accommodation or travel.

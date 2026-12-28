@@ -192,9 +192,17 @@ class Candidate:
     @property
     def financial_summary(self) -> str:
         from .financial_normalization import (
-            board_and_travel_bursary, includes_lunch_and_excursions, limited_fee_discounts, paid_room_and_board,
-            participant_travel_costs, registration_only_free, stipend_and_travel_cap,
+            board_and_travel_bursary, cohort_support, includes_lunch_and_excursions, limited_fee_discounts, paid_room_and_board,
+            participant_travel_costs, registration_only_free, stipend_and_travel_cap, student_exemption,
         )
+        if student_exemption(self):
+            return f"{self.fee} · Other rates not stated"
+        if support := cohort_support(self):
+            kind, value = support
+            if kind == "partner":
+                return self.funding_scope
+            travel = " · Travel support available" if kind == "residential_travel" else ""
+            return f"{value} stipend · Free campus housing · Weekly food allowance{travel}"
         if limited_fee_discounts(self):
             return f"{self.fee} · A limited number of participants may receive a fee discount"
         if bursary := board_and_travel_bursary(self):
@@ -235,6 +243,8 @@ class Candidate:
             if travel_cap:
                 return f"{stipend} stipend · Travel up to {travel_cap} · Campus housing provided"
             if stipend:
+                if "may not qualify for on-campus housing" not in self.funding_scope:
+                    return f"{stipend} stipend" + (f" · {self.funding_scope}" if self.funding_scope else "")
                 return f"{stipend} stipend plus travel, housing and meal allowances · {self.funding_scope}"
             if self.funding_scope == "registration fee covered":
                 if self.fee:
