@@ -1802,3 +1802,39 @@ confused the application period with teaching dates, used a host call as a
 student deadline or treated a materials fee as the full cost. A registry
 test checks normalized entry points, programme roots and separate evidence
 URLs. Only a successful full scan can update the recorded scan history.
+
+## 2026-12-28 — Replaying the 97 new sources with no candidate
+
+We replayed the same 150 registered pages and nine supporting documents
+against `125ef65f` and the revised parser with the evaluation date fixed to
+28 December. We kept all 750 sources and the existing publication thresholds.
+Neither run made network or model calls. All 53 prior candidate records
+matched field for field. Each non-empty duration, deadline, mode, fee and
+funding excerpt on the 27 recovered records matched its attributed page.
+
+| Stage | Before | After |
+| --- | ---: | ---: |
+| Sources producing a candidate | 53 | 80 |
+| Candidates with an open deadline | 22 | 37 |
+| Candidates passing the initial hard filters | 12 | 24 |
+| Candidates with a provisional directory tier | 12 | 23 |
+
+The 27 recovered records include nine supervised single-page calls, two
+paired intakes, six Spanish or Portuguese schools and ten calendar, scope
+or ICTP cases. Fifteen failed an initial gate. The Swiss school also
+exceeded the daily fee cap at its regular rate. The other eleven had
+five funded, four competitive and two self-funded classifications before
+audit. Funded includes partial support with explicit participant costs.
+
+Several false positives informed the tests. A remote sensing lecture in
+the navigation provides no evidence of remote delivery. A local doctoral
+waiver or online price cannot replace the regular on-campus fee. The later
+registration date for admitted students cannot extend the student call.
+
+Of the 70 that still produced no record, 26 lacked a confirmed programme
+type, 18 lacked a usable schedule and deadline, 11 lacked a confirmed
+research cohort, six lacked an edition match, five hit exclusions, three
+had ambiguous periods and one lacked an academic placement match. These
+are parser decisions on a selected development sample. An independent
+holdout is needed for recall. Only a full scan with the normal audit and
+snapshot gates can establish new public listings.

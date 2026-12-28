@@ -389,6 +389,10 @@ def labelled_call(page: Page) -> dict:
     periods = _date_ranges(text)
     if len(periods) > 1:
         return {}
+    if not periods and not _jsonld_events(page.html):
+        from .registered_schedule import school_calendar
+        if event := school_calendar(page, soup, text):
+            return event
     result = _attendance(text, soup, periods[0][2]) if periods else {}
     if periods and "is pleased to announce" in text and "The application is open and can be found" in text:
         result.update(_announced_school(page, soup, periods[0]))

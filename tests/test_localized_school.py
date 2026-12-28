@@ -119,3 +119,80 @@ def test_registered_call_preserves_evidence_and_usd_normalization():
     assert candidate.fee_eur == 570
     for quote in (candidate.fee_evidence, candidate.deadline_evidence, candidate.duration_evidence):
         assert quote and quote in p.text
+
+
+def _single(body, title="Escuela de Verano en Física 2027"):
+    p = page(body, title)
+    return replace(p, source=replace(p.source, health_id="escuela", follow_links=False))
+
+
+def test_date_below_heading_does_not_reuse_scholarship_deadline():
+    p = _single("11 al 15 de enero, 2027. Formación en investigación. Scholarship deadline: December 5, 2026.")
+    c = extract_candidate(p, {}, as_of=date(2026, 11, 1))
+    assert c and (c.start_date, c.end_date) == (date(2027, 1, 11), date(2027, 1, 15))
+    assert c.duration_evidence == "11 al 15 de enero, 2027"
+    assert c.deadline is None and c.deadline_status == "uncertain" and not c.deadline_evidence
+
+
+def test_call_timeline_repeats_dates_and_separates_payment_cutoff():
+    p = _single("21 al 26 de febrero de 2027. La escuela está dirigida a investigadores. "
+                "30 de octubre de 2026: Fecha límite para presentar las postulaciones "
+                "20 de diciembre de 2026: Fecha límite para confirmar la asistencia "
+                "21 al 26 de febrero de 2027: ELAVIO 2027", "Escuela Latinoamericana de Verano de Investigación")
+    c = extract_candidate(p, {}, as_of=date(2026, 11, 1))
+    assert c and c.deadline == date(2026, 10, 30) and c.deadline_status == "closed"
+    assert c.deadline_evidence in p.text and "postulaciones" in c.deadline_evidence
+    assert c.duration_days == 6
+
+
+def test_portuguese_yearless_signup_never_infers_a_deadline_or_full_funding():
+    p = _single("O Curso de Verão em Genética já tem data para acontecer: 18 de fevereiro a 26 de fevereiro de 2027! "
+                "O Curso de Verão ocorrerá presencialmente na Universidade de Pesquisa. "
+                "Os trabalhos serão exibidos na seção de pôsteres física e virtual. "
+                "Período de inscrição: 05/10 a 01/11", "Inscrições para o XXXII Curso de Verão em Genética")
+    c = extract_candidate(p, {}, as_of=date(2026, 11, 1))
+    assert c and c.title == "XXXII Curso de Verão em Genética" and c.duration_days == 9
+    assert c.mode == "in-person" and c.location == "Universidade de Pesquisa"
+    assert c.mode_evidence in p.text and c.duration_evidence in p.text
+    assert c.deadline_status == "uncertain" and c.deadline is None
+    assert c.funding_available is None and c.fee_eur is None
+
+
+def test_hosted_school_and_restricted_student_cost():
+    p = _single('Entre el 5 y el 9 de enero de 2027, la Escuela de Investigación realizará la Summer School '
+                '"Active faults". Esta Escuela de Verano incluye visitas. Datos clave Fechas: 5 al 9 de enero de 2027 '
+                'Lugar: dependencias de la Facultad de Ciencias Costo: sin costo para estudiantes de postgrado.',
+                'Universidad realizará la Summer School "Active faults"')
+    result = localized_school(p)
+    assert result["title"] == 'Summer School "Active faults"'
+    assert result["location"] == "Facultad de Ciencias"
+    assert result["duration_evidence"] in p.text and result["mode_evidence"] in p.text
+    assert "fee_eur" not in result and result["deadline"] is None
+
+
+def test_spanish_call_preserves_explicit_four_digit_fee():
+    p = _single("Se dictará del 1 al 26 de febrero de 2027. Investigación de posgrado. "
+                "Se desarrolla desde el 1 al 26 de febrero de 2027. Costo de la formación: USD $2.000.",
+                "La Universidad abre la convocatoria a la Escuela Internacional de Verano en Estudios Polares")
+    c = extract_candidate(p, {"financial_access": {"approximate_currency_to_eur": {"USD": 0.95}}})
+    assert c and c.title == "Escuela Internacional de Verano en Estudios Polares"
+    assert c.duration_days == 26 and c.fee_eur == 1900 and c.fee_evidence in p.text
+
+
+@pytest.mark.parametrize("body", [
+    "Inscripciones del 3 al 8 de febrero de 2027.",
+    "Entre el 3 y el 8 de febrero de 2027, la Universidad seleccionará a los estudiantes.",
+    "3 al 8 de febrero de 2027. Se desarrolla desde el 9 al 18 de febrero de 2027.",
+    "3 al 8 de febrero de 2027. Cursada del 4/2 al 8/2.",
+    "3 al 8 de febrero de 2027. 30 de marzo de 2027: Fecha límite para presentar las postulaciones.",
+    "3 al 8 de febrero de 2027. Cierre de inscripciones: 04/12/2026. Período de inscrição: 05/10 a 01/11.",
+])
+def test_unrelated_or_conflicting_announcements_fail_closed(body):
+    assert not localized_school(_single(body + " Investigación de posgrado."))
+
+
+def test_heading_needs_registered_single_source():
+    p = _single("3 al 8 de febrero de 2027. Investigación de posgrado.")
+    assert localized_school(p)
+    assert not localized_school(replace(p, source=replace(p.source, health_id="")))
+    assert not localized_school(replace(p, source=replace(p.source, follow_links=True)))

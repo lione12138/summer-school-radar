@@ -17,6 +17,53 @@ _CREDIT = re.compile(r"\bThis course may be validated for \d+(?:\.\d+)? ECTS cre
                      r"doctoral program(?:me)? of [^.!?]{2,80} after acceptance by the corresponding institution\.", re.I)
 _NETWORK = re.compile(r"\bWelcome to the website of ((?:[A-Z][\w-]+ )?Doctoral Programme in "
                       r"[\w &-]{4,90} \(([A-Z]{3,12})\))\.")
+_ENROLMENT = re.compile(r"\b(?:Be currently enrolled in a doctoral programme|"
+                        r"PhD students enrolled in doctoral programs?(?= of the [^.!?]{4,190}"
+                        r" are exempt from the payment of the tuition fees\.))\b", re.I)
+_SPONSOR = re.compile(r"\bfinancially supported by [^.!?]{3,80} and by the Doctoral Programme in "
+                      r"[A-Z][\w ]{3,90} of the University of [A-Z][\w ]{2,55}\s*\.")
+
+
+def _school_context(page: Page, span: str) -> tuple[str, dict]:
+    """Only remove degree mentions with a known non-recruitment role."""
+    from .edition_links import visible_programme_html
+
+    body = visible_programme_html(page)
+    visible = clean_space(body.get_text(" "))
+    names = [clean_space(h.get_text(" ")) for h in body.select("h1")]
+    school = re.compile(r"\b(?:summer|winter|spring|autumn) school\b", re.I)
+    if span not in visible or not (school.search(page.title) or any(
+        school.search(name) or (len(name) > 8 and f"Summer School {name}" in visible) for name in names
+    )):
+        return page.text, {}
+    scope = _ENROLMENT.sub("", _SPONSOR.sub("", page.text))
+    # A menu item can be the only reference to a doctoral programme.
+    if re.search(r"\bdoctoral program(?:me)?\b", scope, re.I):
+        doc = BeautifulSoup(page.html, "html.parser")
+        for link in doc.select("nav a, footer a"):
+            label = clean_space(link.get_text(" "))
+            if (re.fullmatch(r"(?:[A-Z]{2,10} )?Doctoral Program(?:me)?", label)
+                    and label not in visible and scope.count(label) == 1):
+                scope = scope.replace(label, "")
+    if scope == page.text:
+        return page.text, {}
+    facts = {}
+    # An online discount is not a price for attending the residential school.
+    prices = set(re.findall(r"\bTuition fees: \d+€ for on campus attendance \d+€ for online attendance", visible))
+    if len(prices) > 1:
+        return page.text, {}
+    if len(prices) == 1 and (quote := next(iter(prices))) in page.text:
+        rate = quote.removeprefix("Tuition fees: ").split(" for ", 1)[0]
+        facts.update(fee=rate + " for on campus attendance", fee_evidence=quote)
+        venue = re.search(r"\bThe School will take place in a residential form at ([^.,;]{3,95}, "
+                          r"\d+ [Kk]m from [\w -]{2,48})(?=,|\.)", visible)
+        if venue and venue[0] in page.text:
+            facts.update(location=venue[1].strip(), mode="hybrid", mode_evidence=quote)
+        host = re.search(r"\bSummer School [^.!?]{3,110} is organized by the (University of [\w -]+?) "
+                         r"in collaboration with the [^,.]{3,90},", visible)
+        if host and host[0] in page.text:
+            facts["organizer"] = host[1]
+    return scope, facts
 
 
 def degree_context(page: Page) -> tuple[str, dict]:
@@ -28,6 +75,10 @@ def degree_context(page: Page) -> tuple[str, dict]:
             or page.url != page.source.url or len(periods := _date_ranges(text)) != 1):
         return unchanged
     start, _, span = periods[0]
+    if page.source.health_id and not page.source.follow_links and not page.source.evidence_urls:
+        scope, facts = _school_context(page, span)
+        if scope != text:
+            return scope, facts
     if "For full consideration" in text:
         from .cohort_cutoff import undergraduate_context
         if facts := undergraduate_context(page, periods[0]):

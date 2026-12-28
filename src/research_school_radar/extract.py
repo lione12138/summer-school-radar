@@ -3,7 +3,7 @@ from __future__ import annotations
 import re
 from datetime import date, timedelta
 
-from .run_date import current_date
+from .run_date import current_date, evaluation_date
 from .adapters import resolve_overrides
 from .attendance import onsite_evidence
 from .date_extraction import (
@@ -233,13 +233,37 @@ IN_PERSON_PATTERNS = [
 def extract_candidate(page: Page, profile: dict, *, as_of: date | None = None,
                       allow_undated_discovery: bool = False,
                       skips: dict[str, list[str]] | None = None) -> Candidate | None:
-    return _extract_candidate(page, profile, as_of=as_of, allow_undated_discovery=allow_undated_discovery,
-                              skips=skips, verified_intake=False)
+    source = page.source
+    single = (source.layer == "1" and source.source_type == "research_training_provider"
+              and source.health_id and source.programme_key and not source.follow_links
+              and not source.evidence_urls and not page.stale_if_error and page.url == source.url)
+    reasons = {} if single else skips
+    candidate = _extract_candidate(page, profile, as_of=as_of, allow_undated_discovery=allow_undated_discovery,
+                                   skips=reasons, verified_intake=False)
+    if candidate is not None or not single:
+        return candidate
+    # A separate pass must not replace a successful extraction or turn
+    # an ambiguous calendar, workshop or missing title into a student call.
+    rejected = reasons.get(source.name, [])
+    if len(rejected) == 1 and rejected[0] in {
+        "programme_type_unconfirmed", "academic_placement_unconfirmed", "research_cohort_unconfirmed",
+        "missing_schedule_and_deadline", "excluded_programme_or_mode",
+    }:
+        from .research_intake import research_intake
+        if intake := research_intake(page):
+            scoped, fields = intake
+            if (proof := fields.get("supervised_project_evidence")) and proof in scoped.text and proof in page.text:
+                return _extract_candidate(scoped, profile, as_of=as_of, skips=skips,
+                                          verified_intake=False, research_fields=fields)
+    if skips is not None and rejected:
+        skips.setdefault(source.name, []).extend(rejected)
+    return None
 
 
 def _extract_candidate(page: Page, profile: dict, *, verified_intake: bool, as_of: date | None = None,
                        allow_undated_discovery: bool = False,
-                       skips: dict[str, list[str]] | None = None) -> Candidate | None:
+                       skips: dict[str, list[str]] | None = None,
+                       research_fields: dict | None = None) -> Candidate | None:
     from .provider_content import course_body, labelled_school, multiple_training_cards
     from .programme_scope import research_visit
 
@@ -258,10 +282,11 @@ def _extract_candidate(page: Page, profile: dict, *, verified_intake: bool, as_o
     page = school_body(page)
     from .seasonal_adapters import seasonal_body
     page = seasonal_body(page)
-    overrides = {**labelled_school(page), **resolve_overrides(page)}
-    if page.source.programme_key and not overrides:
-        from .registered_call import labelled_call
-        overrides = labelled_call(page)
+    with evaluation_date(as_of):
+        overrides = research_fields or {**labelled_school(page), **resolve_overrides(page)}
+        if page.source.programme_key and not overrides:
+            from .registered_call import labelled_call
+            overrides = labelled_call(page)
     # A linked student intake has already established the programme type
     # from its registered documents. All other checks still run on the root.
     if (verified_intake and page.source.programme_key and page.source.layer == "1"
@@ -317,7 +342,8 @@ def _extract_candidate(page: Page, profile: dict, *, verified_intake: bool, as_o
     sessions = list(overrides.get("sessions", [])) or extract_programme_sessions(text, page.html)
     title_hint = page.title + " " + text
     cohort_signals = title_hint + (" Application" if page.source.evidence_urls.get("application") else "")
-    needs_cohort = not academic and is_summer_research(title_hint) and not research_cohort_evidence(cohort_signals)
+    needs_cohort = (not academic and not research_fields and is_summer_research(title_hint)
+                    and not research_cohort_evidence(cohort_signals))
     if (needs_cohort and not (ranges or sessions or jsonld) and overrides.get("registered_cohort")
             and (supervision := overrides.get("supervised_project_evidence")) and supervision in text):
         # Separately stated calendar endpoints have already been checked
@@ -457,7 +483,8 @@ def _extract_candidate(page: Page, profile: dict, *, verified_intake: bool, as_o
             and title in page.title and page.title in text):
         classification = classify_topics(title, title, preferred_topics)
     topics = classification.primary + classification.secondary
-    eligibility = str(overrides.get("eligibility") or programme_audience(text))
+    with evaluation_date(as_of):
+        eligibility = str(overrides.get("eligibility") or programme_audience(text))
     if "fee" not in overrides and (charge := required_participant_fee(text)):
         if "source_conflicts" in charge:
             charge["source_conflicts"] = [*overrides.get("source_conflicts", []), *charge["source_conflicts"]]

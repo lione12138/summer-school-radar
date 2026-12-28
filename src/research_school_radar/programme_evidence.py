@@ -56,11 +56,15 @@ def extract_with_programme_evidence(pages: list[Page], profile: dict,
         root_skips = {}
         primary = extract_candidate(root, profile, skips=root_skips)
         if (primary is None and root_skips.get(root.source.name) == ["programme_type_unconfirmed"]
-                and application and len(by_url) == len(group) == 3
-                and set(root.source.evidence_urls) == {"application", "programme"}
-                and (details := by_url.get(root.source.evidence_urls["programme"]))):
-            from .cohort_documents import linked_intake
-            primary = linked_intake(root, application, details, profile)
+                and application and len(by_url) == len(group)):
+            roles = set(root.source.evidence_urls)
+            if len(group) == 2 and roles == {"application"}:
+                from .paired_intake import paired_intake
+                primary = paired_intake(root, application, profile)
+            elif (len(group) == 3 and roles == {"application", "programme"}
+                  and (details := by_url.get(root.source.evidence_urls["programme"]))):
+                from .cohort_documents import linked_intake
+                primary = linked_intake(root, application, details, profile)
             if primary and primary.start_date:
                 primary.programme_key = key
                 primary.identity_key = f"{key}:{primary.start_date.year}"

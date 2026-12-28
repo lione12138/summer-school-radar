@@ -7,10 +7,137 @@ from urllib.parse import urljoin, urlsplit
 
 from bs4 import BeautifulSoup
 
-from .date_extraction import _all_deadlines, _date_ranges, _NAMED_DATE, _safe_parse_date, _WEEKDAY, _WEEKDAYS
+from .date_extraction import _all_deadlines, _date_ranges, _MONTH_NAME, _NAMED_DATE, _safe_parse_date, _WEEKDAY, _WEEKDAYS
 from .edition_links import _usable
 from .models import Page, ProgrammeSession
 from .utils import clean_space
+
+
+_TIME = r"(?:[01]?\d|2[0-3]):[0-5]\d"
+_LOCAL_DATE = rf"\d{{1,2}}\.? {_MONTH_NAME} 20\d{{2}}"
+_CALENDAR = (
+    re.compile(rf"\bStart: (?P<start>{_LOCAL_DATE}), {_TIME} End(?:e)?: (?P<end>{_LOCAL_DATE}), {_TIME} "
+               r"(?:Ort|Location): (?P<place>[^:;]{3,95}?) (?=Organi[sz]|Language:|Sprache:)", re.I),
+    re.compile(rf"\bLocation: (?P<place>[^:;]{{3,95}}?) Date: {_TIME}, (?P<start>{_LOCAL_DATE}),? to "
+               rf"{_TIME}, (?P<end>{_LOCAL_DATE}) Delivery: In-person\b", re.I),
+    re.compile(r"\bWhen (?P<short>(\d{1,2})\. [–—-] (\d{1,2})\.(\d{1,2})\.(20\d\d)) "
+               r"Where (?P<place>[^:;]{3,95}?) Registration fee\b", re.I),
+)
+
+
+def _calendar_period(entry: re.Match, soup: BeautifulSoup) -> tuple[date, date] | None:
+    if short := entry.groupdict().get("short"):
+        # The first day omits its month. Only corroborating machine-readable
+        # endpoints can resolve ambiguous local notation or a month boundary.
+        first, last, month, year = map(int, re.findall(r"\d+", short))
+        try:
+            start, end = date(year, month, first), date(year, month, last)
+        except ValueError:
+            return None
+        pairs = {tuple(node["datetime"][:10] for node in tag.parent.select("time[datetime]"))
+                 for tag in soup.select("time[datetime]")
+                 if clean_space(tag.parent.get_text(" ")) == short}
+        if pairs != {(start.isoformat(), end.isoformat())}:
+            return None
+    else:
+        start, end = (_safe_parse_date(entry[n].replace(".", "")) for n in ("start", "end"))
+        if not start or not end:
+            return None
+        for tag in soup.select("time[datetime]"):
+            label = clean_space(tag.get_text(" "))
+            if label and label in entry[0]:
+                expected = start if label.startswith(entry["start"]) else end
+                if not tag["datetime"].startswith(expected.isoformat()):
+                    return None
+    return start, end
+
+
+def _school_admissions(page: Page, text: str, start: date) -> dict:
+    calls = list(re.finditer(rf"\bApplications? deadline: ({_NAMED_DATE})", text, re.I))
+    cutoff = _safe_parse_date(calls[0][1]) if len(calls) == 1 else None
+    deadlines = _all_deadlines(text, start)
+    result = {}
+    if not calls:
+        if len(deadlines) != 1:
+            return {}
+        cutoff, proof = deadlines[0]
+    else:
+        if not cutoff:
+            return {}
+        proof = calls[0][0]
+        if any(d != cutoff for d, _ in deadlines):
+            # Applicants and admitted participants use different forms.
+            timeline = re.search(
+                rf"\b(Application opens: ({_NAMED_DATE})) {re.escape(proof)} "
+                rf"Notification of acceptance: by ({_NAMED_DATE}) Registration opens: ({_NAMED_DATE}) "
+                rf"Registration deadline: ({_NAMED_DATE})", text, re.I,
+            )
+            if (not timeline or timeline[0] not in page.text
+                    or len(re.findall(r"\bApplications? opens?:", text, re.I)) != 1):
+                return {}
+            opens, decision, register, pay = map(_safe_parse_date, timeline.groups()[1:])
+            if (not all((opens, decision, register, pay)) or not opens < cutoff < decision <= register <= pay < start
+                    or {d for d, _ in deadlines} != {cutoff, pay}):
+                return {}
+            result.update(application_opens=opens, opening_evidence=timeline[1])
+    if cutoff >= start or proof not in page.text:
+        return {}
+    return dict(result, deadline=cutoff, deadline_evidence=proof)
+
+
+def school_calendar(page: Page, soup: BeautifulSoup, text: str) -> dict:
+    """Bind local event dates to one school heading, place and participant call."""
+    if (not page.source.enabled or page.source.follow_links or not page.source.health_id or page.source.evidence_urls
+            or page.source.layer != "1" or page.source.source_type != "research_training_provider"
+            or page.url != page.source.url or len(headings := soup.select("h1")) != 1):
+        return {}
+    title = clean_space(headings[0].get_text(" "))
+    if (not re.search(r"\b(?:summer|winter|spring|autumn) school\b", title, re.I)
+            or title not in page.text or re.search(r"\b(?:online|hybrid|virtual|remote)\b", text, re.I)
+            or re.search(r"\b(?:postponed|cancell?ed|tentative|waiting list|fully booked|waitlist|sold out|"
+                         r"applications? (?:are |have |been |now )*closed)\b", page.text, re.I)):
+        return {}
+    entries = [m for pattern in _CALENDAR for m in pattern.finditer(text)]
+    if len(entries) != 1 or entries[0][0] not in page.text:
+        return {}
+    entry = entries[0]
+    if not (period := _calendar_period(entry, soup)):
+        return {}
+    start, end = period
+    if (not 3 <= (end - start).days < 90 or start.year != end.year
+            or any(int(y) != start.year for y in re.findall(r"\b20\d\d\b", title + " " + page.title))
+            or re.search(r"\b(?:TBC|TBA)\b", entry["place"], re.I)):
+        return {}
+    if not (result := _school_admissions(page, text, start)):
+        return {}
+    result.update(title=title, start_date=start, end_date=end, duration_evidence=entry[0],
+                  labelled_period=True, location=entry["place"].rstrip("."), mode_evidence=entry[0],
+                  mode="in-person")
+    if host := re.fullmatch(re.escape(title) + r" \| ([\w &-]+ University)", page.title):
+        result["organizer"] = host[1]
+    if host := re.search(r"Organisiert von: ([\w ,&-]{3,100}) Vortrag:", text):
+        result["organizer"] = host[1]
+    # Accordion pages often put payment instructions before the teaching description.
+    info = [h for h in soup.select("h2, h3") if clean_space(h.get_text(" ")).casefold() == "school information"]
+    if len(info) == 1 and (block := info[0].find_next_sibling()) and block.name == "div":
+        intro = block.find("p")
+        summary = clean_space(intro.get_text(" ")) if intro else ""
+        if (70 <= len(summary) <= 650 and summary.endswith(".") and summary in page.text
+                and not block.select_one("h1, h2, h3, form, nav")
+                and not re.search(r"\b(?:deadline|fees?|registration|payment|apply)\b", summary, re.I)):
+            result.update(summary=summary, topic_text=title + " " + summary)
+    prices = set(re.findall(r"\bRegistration fee €\d+(?:[.,]\d{2})?\b(?![.,]\d)|"
+                            r"\bFees: \d+ Swiss Francs(?: \(exclusive of VAT\))?\.(?: This includes [^.]+\.)?", text))
+    if len(prices) > 1 or any(price not in page.text for price in prices):
+        return {}
+    if prices:
+        cost = prices.pop()
+        result.update(fee=cost.replace("Swiss Francs", "CHF"), fee_evidence=cost)
+    grant = re.search(r"\bwe offer up to \w+ competitive travel grants for participants [^.]{3,250}\s*\.", text)
+    if grant and grant[0] in page.text:
+        result.update(funding_type=["travel grant"], funding_available=True,
+                      funding_evidence=grant[0], funding_scope=grant[0])
+    return result
 
 
 _AMBIGUOUS = re.compile(

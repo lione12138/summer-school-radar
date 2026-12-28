@@ -4,10 +4,11 @@ from __future__ import annotations
 import re
 
 from .evidence_snippets import sentence_ends
+from .run_date import current_date
 
 
 _LEVEL = re.compile(
-    r"\b(?:ph\.?d\.?|doctoral|postdocs?|postdoctoral|graduate|undergraduate|postgraduate|"
+    r"\b(?:ph\.?d\.?|doctoral|postdocs?|postdoctoral|graduate|undergraduates?|postgraduate|"
     r"master(?:['’]s|s)?|msc|bachelor(?:['’]s|s)?|early[- ]career|researchers?|students?|"
     r"scientists?|practitioners?|professionals?|academic staff|applicants?|participants?|candidates?|"
     r"anyone|anybody|everyone)\b", re.I,
@@ -15,13 +16,14 @@ _LEVEL = re.compile(
 _LABEL = re.compile(
     r"\b(?:eligibility(?: (?:criteria|requirements))?|eligible participants|target audience|"
     r"who (?:can apply|may apply|should apply|can participate|is eligible(?: to apply)?))"
-    r"(?:\s*[:?–—-]\s*|\s+)(?!and |for |to )", re.I,
+    r"(?:\s*[:?–—-]\s*|\s+)(?:¶ )?(?!and |for |to )", re.I,
 )
 _INVITE = re.compile(
     r"\binvites? (?:applications from\s+|(?=(?:PhD|doctoral|undergraduate|master) students\b"
     r"[^.!?]{0,150}\bto (?:apply for|participate in|attend)\b))", re.I,
 )
 _AUDIENCE = re.compile(
+    r"\bwelcomes undergraduates studying [^.!?]{3,95} to apply to [^.!?]{1,65} program(?:me)?\b|"
     r"\bTo be eligible for (?:the )?[^.!?;,]{1,85}\bprogram(?:me)?, you must (?:be|have)\b|"
     r"\bthe (?:(?:summer|winter|spring|autumn|doctoral|training) )?school welcomes "
     r"(?=(?:master|ph\.?d|doctoral|undergraduate|graduate|postgraduate|early[- ]career)\b)|"
@@ -43,6 +45,7 @@ _CONTINUATION = re.compile(
     r"^(?:only|except|however|priority|preference|(?:admission requirements:? )?applicants? "
     r"(?:must|should|need|are required)|professionals with equivalent qualifications\b|"
     r"international (?:applicants|students) (?:must|need to|(?:are|will be) required to)|"
+    r"prior research experience is|we encourage applicants to apply that have\b|"
     r"applicants from underrepresented groups are (?:particularly )?(?:welcome|encouraged)|"
     r"\*students who .{1,100}?\bare eligible (?:to|if)|"
     r"the call is open for (?:all )?applications from\b|"
@@ -51,6 +54,24 @@ _CONTINUATION = re.compile(
     r"(?:a |current )?(?:nomination|enrolment|enrollment|membership) (?:is|in)|"
     r"(?:[\w'-]+ ){1,5}(?:are not eligible|cannot apply|may not apply))\b", re.I,
 )
+
+# Flattened lists can run straight into a benefits section or language-test
+# table. Require the boundary at both ends of an enrolment rule.
+_ENROLMENT = re.compile(
+    r"\bEligibility:? (Applicants must be currently enrolled [^!?]{10,228}?\. "
+    r"Only applicants who will remain enrolled [^!?]{10,225}? are eligible to apply\.)|"
+    r"\b(The applicants must be undergraduate students who: Enrolled in [^.!?]{25,485}?) "
+    r"(?=The applicants must also have:)|"
+    r"\bQualifications:? (Full-time registered undergraduates? or graduates? [^.!?]{20,410}?"
+    r"knowledge of English) (?=Benefits\b)", re.I,
+)
+
+
+def _archived(text: str) -> bool:
+    # Application windows can cross New Year.
+    years = re.findall(r"\b20\d\d\b", text)
+    return bool(re.search(r"\b(?:archived?|previously|past editions?)\b", text, re.I)
+                or (years and int(max(years)) < current_date().year))
 
 
 def _membership_quota(text: str) -> str:
@@ -131,14 +152,23 @@ def programme_audience(text: str) -> str:
     ends = [0, *sentence_ends(text), len(text)]
     sentences = [text[a:b].strip() for a, b in zip(ends, ends[1:]) if a < b]
     matches = []
+    for match in _ENROLMENT.finditer(text):
+        answer = match[match.lastindex]
+        context = text[max(0, match.start() - 110):match.start()] + " " + answer
+        if _UNRELATED.search(context) or _LABEL.search(answer) or _archived(context):
+            return ""
+        matches.append((2, answer))
     for i, sentence in enumerate(sentences):
-        question = i and _LABEL.fullmatch(sentences[i - 1])
+        question = i and (_LABEL.fullmatch(sentences[i - 1])
+                          or re.search(r"\bApplication Who (?:can|may) apply\?$", sentences[i - 1], re.I))
         if question:
             sentence = sentences[i - 1] + " " + sentence
         label = _LABEL.search(sentence)
         invite = _INVITE.search(sentence)
         cue = _AUDIENCE.search(sentence)
         if not (label or invite or cue):
+            continue
+        if (question or "welcomes undergraduates" in sentence.lower() or "¶" in sentence) and _archived(sentence):
             continue
         if _UNRELATED.search(sentence) or not _LEVEL.search(sentence):
             continue
@@ -149,6 +179,8 @@ def programme_audience(text: str) -> str:
         # Preserve "only" and negations before an open-to clause.
         first = label or invite
         answer = sentence[first.end():].strip() if first else sentence
+        if label and (answer.startswith("& Requirements") or _LABEL.search(answer)):
+            continue
         if not first and cue and cue[0].lower().startswith(("applications ", "the ", "open ")):
             answer = sentence[cue.start():]
         if not first and cue and cue[0].lower() == "applicants must be" and sentence[cue.end():].startswith(": "):

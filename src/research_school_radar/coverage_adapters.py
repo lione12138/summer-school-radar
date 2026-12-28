@@ -2,22 +2,87 @@
 import re
 from urllib.parse import urlsplit
 
-from bs4 import BeautifulSoup
-
-from .date_extraction import _safe_parse_date, _date_ranges
+from .date_extraction import _all_deadlines, _date_ranges, _safe_parse_date
+from .edition_links import visible_programme_html
+from .run_date import current_date
 from .utils import clean_space
+
+
+def _school_call(page, soup, text):
+    """Match one Indico meeting number, visible teaching period and application portal."""
+    closed = re.search(r"\b(?:call for )?applications? (?:(?:is|are) )?(?:now )?closed\b", page.text, re.I)
+    if (not page.source.programme_key or page.source.layer != "1" or page.source.follow_links
+            or not page.source.health_id or page.source.evidence_urls
+            or page.url != page.source.url or page.stale_if_error
+            or re.search(r"\b(?:cancelled|canceled|postponed|fully booked|waiting list|waitlist|"
+                         r"applications? (?:have |has )?(?:been )?closed|no longer accepting)\b", page.text, re.I)):
+        return {}
+    remote = re.search(r"\b(?:online|hybrid|virtual|remote)\b", text, re.I)
+    if remote and not closed:
+        return {}
+
+    def one(selector):
+        nodes = soup.select(selector)
+        return clean_space(nodes[0].get_text(" ")) if len(nodes) == 1 else ""
+
+    title = one(".conferencetitlelink")
+    heading = re.fullmatch(r"(.+\bSchool (?:on|in|of) .+?) \| \(smr (\d+)\)", title)
+    dates = one(".info_line.date")
+    period = re.match(r"Starts (\d{1,2} [A-Za-z]+ 20\d\d) Ends (\d{1,2} [A-Za-z]+ 20\d\d)\b", dates)
+    venue = one(".info_line.location")
+    if (not heading or not page.title.startswith(title) or not period or not venue
+            or not all(q in page.text for q in (title, dates, venue, text))
+            or not re.search(r"\b(?:lectures|tutorials|students)\b", text, re.I)
+            or re.search(r"\b(?:conference|workshop|online|virtual|hybrid|TBC)\b", title + " " + venue, re.I)):
+        return {}
+    start, end = map(_safe_parse_date, period.groups())
+    ranges = _date_ranges(page.text)
+    portal = f"https://e-applications.ictp.it/applicant/login/{heading[2]}"
+    links = [a["href"] for a in soup.select("a[href]") if clean_space(a.get_text(" ")).lower() == "apply here"]
+    if (links != [portal] or len(ranges) != 1 or ranges[0][:2] != (start, end) or ranges[0][2] not in page.title
+            or not start or not end or start >= end or start.year != end.year):
+        return {}
+    summary = text.removeprefix("An ICTP Meeting ").partition(" Topics:")[0]
+    result = dict(title=heading[1], programme_confirmed=True, application_link=portal,
+                  mode="in-person", mode_evidence=venue, location=venue, attendance_unconfirmed=bool(remote),
+                  topic_text=text, summary=summary[:600].rsplit(". ", 1)[0].rstrip(".") + ".")
+    if text.startswith("An ICTP Meeting"):
+        result["organizer"] = "ICTP"
+    if closed:
+        result["deadline_status"] = "closed"
+    # Keep both literal dates. A later general cutoff must not extend the grant window.
+    remarks = one("#remarks")
+    if soup.select("#remarks") or re.search(r"\bFor (?:all other )?applicants requesting\b", page.text, re.I):
+        pair = re.fullmatch(r"(For applicants requesting financial and/or visa support (\d+ \w+ 20\d\d))\s*"
+                            r"(For all other applicants (\d+ \w+ 20\d\d))", remarks)
+        deadlines = _all_deadlines(page.text, event_start=start)
+        if not pair or len(deadlines) != 1 or remarks not in page.text:
+            return {}
+        early, general = _safe_parse_date(pair[2]), _safe_parse_date(pair[4])
+        if not early or not general or not early < general == deadlines[0][0] <= start:
+            return {}
+        if current_date() <= early:
+            result.update(deadline=early, deadline_evidence=pair[1])
+        else:
+            result.update(deadline=general, deadline_evidence=pair[3], funding_type=[],
+                          funding_available=None, funding_evidence="", funding_scope="")
+    return result
 
 
 def ictp_college(page):
     """Read the official Indico description, excluding platform navigation."""
-    soup = BeautifulSoup(page.html, "html.parser")
+    soup = visible_programme_html(page, keep_navigation=True)
     description = soup.select_one('.description[itemprop="description"]')
     if not description:
         return {}
     text = clean_space(description.get_text(" "))
-    if not re.search(r"\bSpring College\b", text):
-        return {}
     result = {}
+    if not re.search(r"\bSpring College\b", text):
+        if len(soup.select('.description[itemprop="description"]')) != 1:
+            return {}
+        result = _school_call(page, soup, text)
+        if not result:
+            return {}
     if re.search(r"ICTP and SISSA,.+?are organizing the Spring College", text):
         result["organizer"] = "ICTP and SISSA"
     venue = soup.select_one(".info_line.location")
@@ -30,11 +95,12 @@ def ictp_college(page):
     if eligibility:
         result["eligibility"] = eligibility[0]
     grant = re.search(r"A limited number of grants are available.+?developing countries\.", text)
-    if grant:
+    if grant and "funding_available" not in result:
         result.update(funding_available=True, funding_type=["competitive grant"],
                       funding_scope=grant[0], funding_evidence=grant[0])
     if "There is no registration fee." in text:
-        result.update(fee="Free registration; competitive grants for selected participants",
+        result.update(fee="Free registration; competitive grants for selected participants"
+                      if result.get("funding_available") else "Free registration",
                       fee_eur=0, fee_evidence="There is no registration fee.")
     for anchor in soup.find_all("a", href=True):
         if clean_space(anchor.get_text(" ")).casefold() != "apply here":

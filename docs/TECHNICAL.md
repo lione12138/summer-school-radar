@@ -1596,6 +1596,16 @@ cohort. A separate award cannot turn housing into a cash grant. The provider
 parser checks labelled calls individually and rejects combined cards.
 Every record still passes the normal hard filters and publication audit.
 
+If normal extraction fails on a registered single programme, `research_intake.py`
+checks for supervised work, one teaching period and a student application
+deadline. For a registered application page, `paired_intake.py` requires
+matching official documents on the same host and records field-level URLs.
+Separate course options retain their own dates. Neither path follows new links.
+`registered_schedule.py` checks abbreviated local dates against visible
+calendar endpoints and keeps post-admission registration separate from applications.
+The ICTP parser uses the earlier aid cutoff while it is open. A fresh scan
+after that date can retain regular registration without advertising expired grants.
+
 Scheduled discovery logs aggregate provider counts for a scan and, when
 available, four consecutive scans. A missing baseline leaves the incremental
 count unknown. Nine reference sets track 84 editions in total. Use

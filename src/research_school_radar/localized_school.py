@@ -22,7 +22,7 @@ _MONTH = "(?:" + "|".join(_MONTHS) + ")"
 _DAY = r"\d{1,2}[º°]?"
 _YEAR = r"20\d{2}"
 _SCHOOL = re.compile(
-    r"\b(?:(?:escola|escuela|curso)(?: internacional)? de (?:verão|verano|inverno|invierno|férias)"
+    r"\b(?:(?:escola|escuela|curso)(?: internacional| latinoamericana)? de (?:verão|verano|inverno|invierno|férias)"
     r"|becas de verano)\b", re.I,
 )
 _RESEARCH = re.compile(
@@ -36,8 +36,8 @@ _MULTIPLE = re.compile(
     re.I,
 )
 _WINDOW = re.compile(
-    rf"\b({_DAY})(?: de ({_MONTH})(?: de ({_YEAR}))?)? (?:a|al|até|[-–]) "
-    rf"({_DAY}) (?:de )?({_MONTH}) (?:de )?({_YEAR})\b", re.I,
+    rf"\b({_DAY})(?: de ({_MONTH})(?: de ({_YEAR}))?)? (?:a|al|até|[-–]|y el) "
+    rf"({_DAY}) (?:de )?({_MONTH}),? (?:de )?({_YEAR})\b", re.I,
 )
 _SHORT_RANGE = re.compile(r"\b(\d{1,2})/(\d{1,2}) (?:a|al|[-–]) (\d{1,2})/(\d{1,2})\b")
 _ENROLMENT = re.compile(
@@ -48,6 +48,16 @@ _TEACHING = re.compile(
     r"\b(?:fecha de realización|fechas del curso|datas do curso|período (?:do curso|de la pasantía)|"
     r"se realizará|será realizad[ao]|realiza|ocorrerá|acontecerá)[:,]? (?:del? )?$", re.I,
 )
+_ANNOUNCED = re.compile(
+    r"\b(?:tem data para acontecer:|se dictar[áa] del|se desarrolla desde el|datos clave fechas:) $", re.I,
+)
+_HOSTED = re.compile(
+    r"^ ?, la (?:Universidad [^.!?]{1,90} será sede de la Escuela de (?:Verano|Invierno)"
+    r"|Escuela [^.!?]{1,135} realizará la Summer School)\b", re.I,
+)
+_CALL_TITLE = re.compile(
+    r"^(?:Inscrições para [oa]|La .{1,60} abre la convocatoria a la) (?=(?:[IVXL]+ )?(?:Escuela|Curso) )", re.I,
+)
 _NON_TEACHING = re.compile(
     r"\b(?:inscriç\w*|inscripci\w*|registro|avaliação|selección|seleção|becas?|bolsas?|"
     r"entrevistas?|congreso|congresso|reunión|reunião|no|não)\b[^.!?]{0,55}$", re.I,
@@ -57,11 +67,21 @@ _CUTOFF = re.compile(
     r"inscripciones (?:abiertas )?hasta(?: el)?|cierre de inscripciones:|fecha límite de inscripción:) "
     rf"(?:({_DAY}) de ({_MONTH}) de ({_YEAR})|(\d{{1,2}})/(\d{{1,2}})/({_YEAR}))\b", re.I,
 )
+_DATED_CUTOFF = re.compile(
+    rf"\b({_DAY}) de ({_MONTH}) de ({_YEAR}): Fecha límite para presentar las postulaciones"
+    r"(?=$|[.!]| \d{1,2} de )", re.I,
+)
+_ATTENDANCE = re.compile(
+    r"\b(?:(?:O curso de (?:verão|inverno) ocorrerá presencialmente|Se desarrollará de manera presencial) "
+    r"(?:na |no |en el |en la )|Lugar: dependencias de la )"
+    r"(?P<place>[^.!?]{3,112}?)(?=[.!?]| y contará| Costo:|$)", re.I,
+)
 _ONSITE = re.compile(r"\b(?:modalidade?:?|curso é|evento) presencial\b", re.I)
 _OTHER_MODE = re.compile(r"\b(?:online|en línea|virtual|remot[ao]|h[íi]brid[ao]|a dist[aâ]ncia)\b", re.I)
 _COST = re.compile(
     r"(?:^|(?<=[.!] ))(?:Taxa de participação|Valor do curso|Costo del curso|Cuota de participación): "
     r"(?P<price>(?:R\$|BRL|EUR|USD|€) \d+(?:[.,]\d{2})?)(?=\s*[.!](?: |$)|$)|"
+    r"(?:^|(?<=[.!] ))Costo de la formación: (?P<tuition>USD \$\d{1,3}(?:\.\d{3})+)(?= \(enlace de pago|\.(?: |$)|$)|"
     r"\bpagamento da taxa de (?P<required>R\$ \d+,\d{2})(?: \([^()]{1,65}\))?, "
     r"necessária para garantir a vaga\b", re.I,
 )
@@ -76,7 +96,7 @@ def _date(day: str, month: str, year: str) -> date:
     return date(int(year), number, int(day.rstrip("º°")))
 
 
-def _schedule(text: str) -> dict:
+def _schedule(text: str, heading: str = "") -> dict:
     periods, deadlines = {}, {}
     for match in _WINDOW.finditer(text):
         d1, m1, y1, d2, m2, y2 = match.groups()
@@ -84,14 +104,28 @@ def _schedule(text: str) -> dict:
         if start > end:
             return {}
         before = text[max(0, match.start() - 90):match.start()]
-        if label := _ENROLMENT.search(before):
+        if " y el " in match[0].lower():
+            # Two named days need not be a continuous period. Require both
+            # "entre" and an explicit hosting statement for the school.
+            intro = re.search(r"\bentre el $", before, re.I)
+            if not (heading and intro and _HOSTED.match(text[match.end():])):
+                return {}
+            periods[start, end] = intro[0] + match[0]
+        elif label := _ENROLMENT.search(before):
             deadlines[end] = label[0] + match[0]
         elif re.search(r"Evaluaciones de admisión: $", before, re.I):
             continue
-        elif label := _TEACHING.search(before):
+        elif label := _TEACHING.search(before) or (heading and _ANNOUNCED.search(before)):
             if _NON_TEACHING.search(before[:label.start()]):
                 return {}
             periods[start, end] = label[0] + match[0]
+        elif heading and text.endswith(heading + " ", 0, match.start()):
+            if _NON_TEACHING.search(text[:match.start() - len(heading) - 1]):
+                return {}
+            periods[start, end] = match[0]
+        elif heading and (start, end) in periods and text[match.end():].startswith(": "):
+            # A timeline can repeat the exact already established teaching window.
+            continue
         elif re.search(r"\bDe $", before) and re.match(r" ?, .{1,135} sediará o evento\b", text[match.end():]):
             periods[start, end] = match[0]
         else:
@@ -100,14 +134,22 @@ def _schedule(text: str) -> dict:
     for match in _CUTOFF.finditer(text):
         parts = match.groups()
         deadlines[_date(*(parts[:3] if parts[0] else parts[3:]))] = match[0]
+    if heading:
+        for match in _DATED_CUTOFF.finditer(text):
+            deadlines[_date(*match.groups())] = match[0]
     if len(periods) != 1 or len(deadlines) > 1:
         return {}
     (start, end), proof = next(iter(periods.items()))
     if any((first, last) != (start, end) for first, last, _ in _date_ranges(text)):
         return {}
-    if any(tuple(map(int, m.groups())) != (start.day, start.month, end.day, end.month)
-           for m in _SHORT_RANGE.finditer(text)):
-        return {}
+    for m in _SHORT_RANGE.finditer(text):
+        if heading and re.search(r"\bperíodo de inscrição: $", text[:m.start()], re.I):
+            # A yearless signup window is not a second teaching period.
+            # Its closing year cannot be inferred from the course dates.
+            if deadlines:
+                return {}
+        elif tuple(map(int, m.groups())) != (start.day, start.month, end.day, end.month):
+            return {}
     result = dict(start_date=start, end_date=end, duration_evidence=proof, labelled_period=True)
     if deadlines:
         cutoff, evidence = next(iter(deadlines.items()))
@@ -130,8 +172,14 @@ def localized_school(page: Page) -> dict:
     text = clean_space(body.get_text(" "))
     if not _SCHOOL.search(text) or not _RESEARCH.search(text) or _MULTIPLE.search(text):
         return {}
-    titles = {clean_space(node.get_text(" ")) for node in body.select("h1, h2")}
-    titles = {title for title in titles if _SCHOOL.match(re.sub(r"^[IVXL]+ ", "", title))}
+    direct = bool(page.source.health_id and not page.source.follow_links)
+    headings = {clean_space(node.get_text(" ")) for node in body.select("h1, h2")}
+    if direct:
+        headings = {_CALL_TITLE.sub("", heading) for heading in headings}
+    titles = {title for title in headings if _SCHOOL.match(re.sub(r"^[IVXL]+ ", "", title))}
+    if direct:
+        # Some Spanish calls give the formal school name in English.
+        titles.update(m[1] for h in headings if (m := re.search(r'realizará la (Summer School "[^"]{4,100}")', h)))
     if not titles:
         title = re.split(r" [|–] ", page.title)[0]
         if not _SCHOOL.search(title) or title not in text:
@@ -141,7 +189,7 @@ def localized_school(page: Page) -> dict:
         return {}
     title = titles.pop()
     try:
-        result = _schedule(text)
+        result = _schedule(text, title if direct else "")
     except ValueError:
         return {}
     if not result or any(int(y) != result["start_date"].year for y in re.findall(_YEAR, title + " " + page.title)):
@@ -151,6 +199,14 @@ def localized_school(page: Page) -> dict:
                               or event["end_date"] != result["end_date"] for event in events):
         return {}
     result.update(programme_confirmed=True, title=title)
+    if direct:
+        # Do not let a generic date elsewhere (e.g. financial aid) become the cutoff.
+        result.setdefault("deadline", None)
+        # A virtual poster gallery alone does not make the teaching remote.
+        teaching = re.sub(r"pôsteres física e virtual\b", "", text, flags=re.I)
+        venues = list(_ATTENDANCE.finditer(text))
+        if len(venues) == 1 and not _OTHER_MODE.search(teaching):
+            result.update(mode="in-person", mode_evidence=venues[0][0], location=venues[0]["place"])
     if (mode := _ONSITE.search(text)) and not _OTHER_MODE.search(text):
         result.update(mode="in-person", mode_evidence=mode[0])
     amounts = list(_COST.finditer(text))
@@ -158,7 +214,7 @@ def localized_school(page: Page) -> dict:
     if len(amounts) > 1 or (amounts and free):
         return {}
     if amounts:
-        price = amounts[0]["price"] or amounts[0]["required"]
+        price = amounts[0]["price"] or amounts[0]["required"] or amounts[0]["tuition"]
         result.update(fee=price, fee_evidence=amounts[0][0])
         if price.upper().startswith("R$"):
             # The dollar sign here is not evidence of USD.
