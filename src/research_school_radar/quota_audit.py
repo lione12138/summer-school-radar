@@ -19,7 +19,7 @@ from .audit_report import build_audit_report, write_audit_report
 from .cli import run_scan
 from .discovery_history import private_rotation
 from .run_date import evaluation_date
-from .search import _api_key
+from .search import serper_configured
 from .search_usage import search_session
 from .site_integrity import require_valid_site
 from .snapshot_validation import validate_candidate_snapshot
@@ -72,7 +72,7 @@ def _collect(root: Path, work: Path, site: Path, day: date) -> dict:
     ai_path.write_text(yaml.safe_dump(config, allow_unicode=True), encoding="utf-8")
     # Use the same per-scan search policy as Auto without modifying credentials.
     with search_session(brave_quota=True), evaluation_date(day):
-        discovery = bool(_api_key("SERPER_API_KEY") or _api_key("SERPER_SEARCH_API_KEY"))
+        discovery = serper_configured()
         rotation = private_rotation(work, root / "data/latest_scan_manifest.json", today=day) if discovery else None
         run_scan(config_dir=root / "config", data_dir=work / "data", reports_dir=work / "reports",
                  site_dir=site, ai_config=ai_path, update_readme_latest=False,
