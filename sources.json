@@ -30142,6 +30142,9 @@
     "source_type": "research_training_provider",
     "programme_key": "iseo-economics-summer-school",
     "follow_links": false,
+    "evidence_urls": {
+      "programme": "https://www.istiseo.org/summerschool/summer-school-2027/"
+    },
     "keywords": [
       "economics",
       "public policy"
@@ -32154,12 +32157,16 @@
   {
     "name": "Woods Hole Oceanographic Institution Summer Student Fellowship",
     "health_id": "whoi-summer-student-fellowship",
-    "url": "https://www.whoi.edu/what-we-do/educate/undergraduate-programs/summer-student-fellowship/?pid=36375",
+    "url": "https://www.whoi.edu/what-we-do/educate/undergraduate-programs/summer-student-fellowship/",
     "layer": 1,
     "region": "North America",
     "source_type": "research_training_provider",
     "programme_key": "whoi-summer-student-fellowship",
     "follow_links": false,
+    "evidence_urls": {
+      "application": "https://www.whoi.edu/what-we-do/educate/undergraduate-programs/summer-student-fellowship/ssf-admissions/",
+      "programme": "https://www.whoi.edu/what-we-do/educate/undergraduate-programs/summer-student-fellowship/ssf-faqs/"
+    },
     "keywords": [
       "oceanography",
       "marine science"
