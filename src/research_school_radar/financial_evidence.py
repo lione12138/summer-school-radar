@@ -25,6 +25,24 @@ _PAYMENT = (
     r'(?:cover|pay for|fund) (?:(?:all|their|the|own|any) ){0,3}(?:costs? (?:of |for their ))?)'
 )
 _TRAVEL = r'(?:travel(?: costs?| expenses?)?|airfare|flights?)\b'
+STUDENT_RATES = re.compile(
+    r"\bTuition f ?ees: ([1-9]\d{1,4}€) (?:IMPORTANT NOTICE: )?"
+    r"Bachelor[’']s \(last year\), Master[’']s and PhD students benefit from a special ([1-9]\d?)% discount\. "
+    r"For them the tuition fees amount to ([1-9]\d{1,4})€\. "
+    r"(PhD students enrolled in doctoral programs?) of the Department of [\w ()&-]{3,135} "
+    r"and supervised by tutors of (?:of )?the Department of [\w &-]{3,110} "
+    r"are exempt from the payment of the tuition fees\."
+)
+
+
+def verified_student_rates(quote: str) -> re.Match | None:
+    """Require the published regular price, discount and reduced price to agree."""
+    rates = STUDENT_RATES.fullmatch(quote)
+    if rates and int(rates[1][:-1]) * (100 - int(rates[2])) == int(rates[3]) * 100:
+        return rates
+    return None
+
+
 SELF_PAID_TRAVEL = re.compile(_PAYMENT + _TRAVEL, re.I)
 FREE_PARTICIPATION = re.compile(
     r"\bParticipation in the (?:(?:summer|winter|spring|autumn) school|school|conference|course) is free of charge\s*\.",

@@ -55,6 +55,73 @@ def school_submission(soup, text: str, period) -> dict:
     return result
 
 
+def teaching_days(page: Page, soup: BeautifulSoup, text: str) -> dict:
+    """Confirm a labelled course window against every numbered day, excluding hotel nights."""
+    from datetime import timedelta
+
+    from .date_extraction import _NAMED_DATE, _WEEKDAY, _WEEKDAYS
+    from .edition_links import registered_single_page
+    from .fee_extraction import _PRICE
+    from .urls import safe_external_url
+
+    if (not registered_single_page(page) or _jsonld_events(page.html) or len(soup.select("h1")) != 1
+            or re.search(r"\b(?:cancelled|postponed|closed|virtual|online.only|remote|sold out)\b", text, re.I)):
+        return {}
+    info = re.search(r"\bDate: ([^:]{6,50}) Location: ([^:]{4,65}) Venue: ([^:]{4,80}) "
+                     rf"(Deadline\(s\): Application: ({_NAMED_DATE})) Apply now\b", text)
+    if not info or info[0] not in page.text or len(periods := _date_ranges(info[1])) != 1:
+        return {}
+    start, end, span = periods[0]
+    cutoff = _safe_parse_date(info[5])
+    if not cutoff or not cutoff < start < end or not 4 <= (end - start).days + 1 <= 28:
+        return {}
+    days = [n for n in soup.select("details > summary") if re.match(r"Day \d", _text(n))]
+    if len(days) != (end - start).days + 2 or "Day 0 (Onboarding)" not in _text(days[0]):
+        return {}
+    onboarding = _text(days[0].parent)
+    orientation = re.fullmatch(rf"Day 0 \(Onboarding\) [–—-]?\s*({_WEEKDAY}), ({_NAMED_DATE})",
+                               re.sub(r", (?=20\d\d$)", " ", _text(days[0])))
+    if (not orientation or not (opening := _safe_parse_date(orientation[2]))
+            or _WEEKDAYS[opening.weekday()] != orientation[1].lower()
+            or not cutoff < opening <= start or "Course onboarding Online" not in onboarding
+            or onboarding not in page.text):
+        return {}
+    remaining = page.text.replace(onboarding, "", 1)
+    for i, day in enumerate(days[1:], 1):
+        stamp = re.fullmatch(rf"Day {i} [–—-] ({_WEEKDAY}), ({_NAMED_DATE})", _text(day))
+        expected = start + timedelta(days=i - 1)
+        if (not stamp or _safe_parse_date(stamp[2]) != expected or _WEEKDAYS[expected.weekday()] != stamp[1].lower()
+                or _text(day) not in remaining or "Time Session Location" not in _text(day.parent)
+                or re.search(r"\b(?:online|remote|optional attendance)\b", _text(day.parent), re.I)):
+            return {}
+        remaining = remaining.replace(_text(day), "", 1)
+    hotel = re.search(r"\brooms have been reserved for \d+ nights from [^.]{12,95} at the [^.]{1,60} hotel\.", remaining)
+    booking = re.search(rf"contact the hotel directly to make a booking [^!?]{{0,120}}?by the deadline of ({_NAMED_DATE})", remaining)
+    if not hotel or not booking:
+        return {}
+    teaching = remaining.replace(hotel[0], "", 1).replace(booking[0], "", 1)
+    if _date_ranges(teaching) != periods or _all_deadlines(teaching) != [(cutoff, info[4])]:
+        return {}
+    heading = _text(soup.h1)
+    host = re.search(r"\b([A-Z]{2,12}) Course " + re.escape(heading), text)
+    fees = [m for table in soup.select("table") if (m := re.fullmatch(
+        rf"Academia ({_PRICE}) PhD Student \1 Industry ({_PRICE})", _text(table)))]
+    award = re.search(r"Limited financial assistance is provided by [^.]{2,150} in the form of "
+                      r"registration fee waivers ?, travel grants and childcare grants ?\.", text)
+    links = [n["href"] for n in soup.select("a[href]") if _text(n) == "Apply now"]
+    if (not host or not page.title.startswith(heading) or not info[2].startswith(host[1] + " ")
+            or len(fees) != 1 or fees[0][0] not in page.text or not award or award[0] not in page.text
+            or re.search(r"\b(?:no financial assistance|(?:assistance|grants|waivers) (?:is |are )?"
+                         r"(?:not available|unavailable|withdrawn|discontinued))\b", text, re.I)
+            or len(links) != 1 or not safe_external_url(links[0]) or not links[0].startswith("https://")):
+        return {}
+    return dict(title=heading, organizer=host[1], start_date=start, end_date=end, duration_evidence=span,
+                labelled_period=True, deadline=cutoff, deadline_evidence=info[4], location=info[2],
+                mode="hybrid", mode_evidence=onboarding, application_link=links[0], fee=fees[0][1],
+                fee_evidence=fees[0][0], funding_type=["fee waiver", "travel grant", "childcare grant"],
+                funding_available=True, funding_evidence=award[0], funding_scope=award[0])
+
+
 def residential_call(page: Page, soup: BeautifulSoup, text: str) -> dict:
     """Only use the visible, registered document, with one unambiguous closing date."""
     if (page.url.rstrip("/") != page.source.url.rstrip("/") or _jsonld_events(page.html)

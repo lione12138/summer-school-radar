@@ -1638,6 +1638,22 @@ Keep the full award statement when travel grants and fee waivers depend
 on abstract quality. Both benefits are competitive and the published
 registration prices still apply. Conflicting award terms block this recovery.
 
+For a listed undergraduate research call, use the visible application
+action, a single period and matching cutoff in the page and main body.
+Match supervised work to that period. Compare any labelled programme
+length against the dates and the stipend duration. A confirmed lab stay
+and campus housing can supply attendance evidence together. Expected pay
+and unconfirmed accommodation cannot establish funding or attendance.
+
+For training courses, cross-check numbered teaching days and weekdays
+against the course header. Separate hotel dates and booking deadlines from
+class dates and the application deadline. In a blended programme, preserve
+the online phases in the quote while counting the compulsory on-site days.
+The ordinary fee remains the reference price for eligibility checks when a
+discount or waiver depends on student status, department or supervision.
+ICTS classification uses the actual visible school heading and programme
+body. A combined school and workshop needs separate teaching dates.
+
 Scheduled discovery logs aggregate provider counts for a scan and, when
 available, four consecutive scans. A missing baseline leaves the incremental
 count unknown. Nine reference sets track 84 editions in total. Use

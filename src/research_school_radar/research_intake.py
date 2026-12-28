@@ -159,6 +159,11 @@ def research_intake(page: Page) -> tuple[Page, dict] | None:
         from .reu_intake import university_call
         if fields := university_call(page, soup):
             return fields
+    if source.region == "North America" and re.search(r"\bsummer (?:research|undergraduate|scholars)\b",
+                                                     source.name, re.I):
+        from .campus_intake import listed_intake
+        if fields := listed_intake(page, soup):
+            return fields
     if not _NAME.search(source.name):
         return None
     # Degree catalogue links and a future degree benefit are not part of the

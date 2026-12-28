@@ -14,7 +14,7 @@ from .stipend_terms import STATION_HOUSING, stipend_terms
 from .financial_evidence import (
     AWARD_RESTRICTION, FREE_PARTICIPATION, FREE_WITH_OWN_COSTS, MIXED_BOARD_OFFER, SELF_PAID_TRAVEL,
     COHORT_STIPEND, COHORT_TRAVEL, PARTNER_WAIVER, RESEARCH_STAY_AWARD, SCHOLAR_HOUSING, SCHOLAR_TRAVEL, STUDENT_EXEMPTION,
-    benefit_facts, benefit_status, dated_stipend,
+    benefit_facts, benefit_status, dated_stipend, verified_student_rates,
 )
 
 if TYPE_CHECKING:
@@ -307,6 +307,19 @@ def residential_summary(candidate: Candidate) -> tuple[str, str] | None:
 def recommendation_funding(candidate: Candidate) -> bool:
     """Conditional awards alone do not qualify a course as funded."""
     return financial_terms(candidate).support_status == 'offered'
+
+
+def student_prices(candidate: Candidate) -> tuple[str, str] | None:
+    """Keep the general tariff when a discount or exemption only applies to specific students."""
+    if not candidate.fee or candidate.funding_available is True or not candidate.fee_eur:
+        return None
+    rates = verified_student_rates(candidate.fee_evidence)
+    if rates and rates[1] == candidate.fee and int(rates[1][:-1]) == candidate.fee_eur:
+        return (f"Standard €{candidate.fee_eur:.0f} · Final-year bachelor’s, master’s and PhD students €{rates[3]} "
+                "· PhD waiver subject to department and supervisor requirements",
+                f"常规学费 €{candidate.fee_eur:.0f} · 本科毕业年级、硕士生和博士生 €{rates[3]} "
+                "· 符合院系和导师条件的博士生免学费")
+    return None
 
 
 def limited_fee_discounts(candidate: Candidate) -> bool:

@@ -170,6 +170,7 @@ FUNDING_TYPE_ZH = {
     "scholarship": "奖学金",
     "stipend": "津贴",
     "travel grant": "差旅资助",
+    "childcare grant": "儿童看护补助",
     "tuition waiver": "学费减免",
 }
 
@@ -287,6 +288,7 @@ def financial_summary_zh(candidate: Candidate) -> str:
     from .financial_normalization import (
         board_and_travel_bursary, cohort_support, includes_lunch_and_excursions, limited_fee_discounts, paid_room_and_board,
         participant_travel_costs, registration_only_free, residential_summary, stipend_and_travel_cap, student_exemption,
+        student_prices,
     )
     if support := residential_summary(candidate):
         return support[1]
@@ -300,6 +302,8 @@ def financial_summary_zh(candidate: Candidate) -> str:
             return f"{value} 合作院校及受邀院校的学生免学费和注册费"
         travel = " · 另有往返差旅资助" if kind == "residential_travel" else ""
         return f"津贴 {value} · 免费校内住宿 · 每周发放餐补{travel}"
+    if rates := student_prices(candidate):
+        return rates[1]
     if limited_fee_discounts(candidate):
         return f"费用 {candidate.fee} · 少数参加者可获费用减免"
     if bursary := board_and_travel_bursary(candidate):
@@ -437,6 +441,9 @@ def _score_reason_zh(reason: str) -> str:
 
 def _tiered_fee_zh(value: str) -> str:
     currency = r"(?:EUR|USD|GBP|CHF|CNY|RMB|JPY|INR|KRW|SGD|AUD|CAD|[€$£])\s?\d[\d,.]*"
+    careers = re.fullmatch(rf"({currency}) for Emerging Participants ({currency}) for Established Participants", value)
+    if careers:
+        return f"学生及职业早期参与者 {careers[1]}，资深参与者 {careers[2]}"
     reduced = re.fullmatch(
         rf"({currency}) for (?:(master['’]?s|doctoral|undergraduate|phd) )?students / "
         rf"({currency}) for all other participants", value, re.I,

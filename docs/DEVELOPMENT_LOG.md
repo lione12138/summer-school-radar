@@ -1917,3 +1917,34 @@ those 12 records. None had a deterministic audit issue. The 204 pages
 without records include 96 with unconfirmed programme type and 31 with
 unconfirmed research cohorts. These are diagnostics for a selected batch.
 The replay made no model calls and changed no production snapshots.
+
+## 2026-12-29 — Reviewing 28 unextracted calls with future date signals
+
+We examined the 28 pages flagged by `future_dates_and_call` in the
+250-source expansion. The offline replay used the same saved HTML and
+evaluation date before and after the changes. A future range can describe
+supervisor matching, room reservations or a window for completing research
+hours. A future deadline can belong to a separate scholarship.
+
+| Measure on the 250 pages | Before | After |
+| --- | ---: | ---: |
+| Extracted records | 46 | 57 |
+| Open deadline status | 19 | 30 |
+| Provisional directory entries | 12 | 19 |
+| No record | 204 | 193 |
+
+Seven new records reached a provisional tier. The two funded placements
+have explicit stipend and housing evidence. Two courses have competitive
+awards, one is self-funded and two have unresolved prices. The other
+four new records stayed out because of a conflicting duration, a high fee
+or missing attendance evidence. Seventeen flagged pages still had no
+record. These results measure recovery on a selected development set.
+They do not estimate recall across all 1,000 sources.
+
+All 46 prior records in this batch and the earlier 150-source replay
+remained unchanged. Across the 19 provisional records, all 78 populated
+deadline, schedule, attendance, fee and funding quotes were present in the
+audit packets. We checked the 14 localized detail pages for the seven new
+records and compared financial terms and tiers on the 507 display and 522
+scanner records from 27 December. This check did not call a model or
+replace snapshots. Only the normal audited full scan can publish new records.

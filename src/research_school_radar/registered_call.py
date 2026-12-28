@@ -352,6 +352,14 @@ def labelled_call(page: Page) -> dict:
             return cohort
     soup = visible_programme_html(page)
     text = _text(soup)
+    if "Day 0 (Onboarding)" in text and "Deadline(s): Application:" in text:
+        from .residential_call import teaching_days
+        if call := teaching_days(page, soup, text):
+            return call
+    if ("Research Institute" in page.title or "field research experience" in text or "Field Course:" in text):
+        from .residential_training import residential_training
+        if call := residential_training(page, soup, text):
+            return call
     if "student research fellowship" in page.title.lower():
         from .fellowship_window import registered_fellowship
         if fellowship := registered_fellowship(page, soup):

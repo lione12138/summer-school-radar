@@ -6,8 +6,9 @@ from urllib.parse import urljoin, urlsplit
 
 from bs4 import BeautifulSoup
 
-from .date_extraction import _all_deadlines, _date_ranges, _safe_parse_date, _WEEKDAYS
+from .date_extraction import _all_deadlines, _date_ranges, _NAMED_DATE, _safe_parse_date, _WEEKDAYS
 from .financial_evidence import FREE_WITH_OWN_COSTS
+from .financial_evidence import STUDENT_RATES, verified_student_rates
 from .models import Page
 from .urls import safe_external_url
 from .utils import clean_space
@@ -24,6 +25,54 @@ _SPONSOR = re.compile(r"\bfinancially supported by [^.!?]{3,80} and by the Docto
                       r"[A-Z][\w ]{3,90} of the University of [A-Z][\w ]{2,55}\s*\.")
 
 
+def _discounted_course(page: Page, visible: str) -> tuple[str, dict]:
+    """Keep the regular price and both student restrictions in one literal quote."""
+    quotes = {m[0] for m in STUDENT_RATES.finditer(visible)}
+    if len(quotes) != 1:
+        return page.text, {}
+    quote = verified_student_rates(quotes.pop())
+    if (not quote or quote[0] not in page.text
+            or re.search(r"[€$£]|\b(?:EUR|USD|GBP)\b", page.text.replace(quote[0], ""))):
+        return page.text, {}
+    venue = re.search(
+        r"\bLessons will be held in ([^\W\d_][\w' -]{1,65}), at [^.]{5,155}\. "
+        r"The program(?:me)? will be activated also in distance learning mode(?: \([^)]+\))?\.", visible,
+    )
+    if not venue or venue[0] not in page.text or visible.count("Lessons will be held") != 1:
+        return page.text, {}
+    scope = page.text.replace(quote[0], quote[0].replace(quote[4], "", 1))
+    return scope, dict(fee=quote[1], fee_evidence=quote[0], location=venue[1],
+                       mode="hybrid", mode_evidence=venue[0])
+
+
+def _course_notice(page: Page, body: BeautifulSoup, span: str) -> tuple[str, dict]:
+    """A course notice can sit beside a separate list of links to other programmes."""
+    headings = [h for h in body.select("h1, h2") if clean_space(h.get_text(" ")) == page.title]
+    if len(headings) != 1 or not (section := headings[0].find_parent(["section", "article"])):
+        return page.text, {}
+    notice = clean_space(section.get_text(" "))
+    schedule = notice[notice.find("Time: "):]
+    if (not schedule.startswith(f"Time: {span} Course Focus:") or schedule not in page.text
+            or not (price := re.search(r"\bFee: ([1-9]\d{1,4} (?:EUR|GBP|USD)) "
+                                      rf"(Application Deadline: ({_NAMED_DATE}))\b", schedule))
+            or page.text.count("Fee:") != 1 or not (deadline := _safe_parse_date(price[3]))
+            or _all_deadlines(page.text.replace(span, "")) != [(deadline, price[2])]):
+        return page.text, {}
+    scope = page.text
+    for menu in body.select("section"):
+        if (menu is section or menu.select_one("p, h1, h2, form, time") or len(menu.select("li > a")) < 4):
+            continue
+        # Verify that this separate section contains only links. Never strip
+        # recruitment text in the article, even when it repeats a menu item.
+        label = clean_space(menu.get_text(" "))
+        if (label and label == clean_space(" ".join(a.get_text(" ") for a in menu.select("li > a")))
+                and label not in notice and scope.count(label) == 1):
+            scope = scope.replace(label, "")
+    return scope, dict(fee=price[1], fee_evidence=price[1], deadline=deadline, deadline_evidence=price[2],
+                       attendance_unconfirmed=True,
+                       summary=schedule[schedule.index("Course Focus:"):schedule.index("Fee:")].strip())
+
+
 def _school_context(page: Page, span: str) -> tuple[str, dict]:
     """Only remove degree mentions with a known non-recruitment role."""
     from .edition_links import visible_programme_html
@@ -36,6 +85,10 @@ def _school_context(page: Page, span: str) -> tuple[str, dict]:
         school.search(name) or (len(name) > 8 and f"Summer School {name}" in visible) for name in names
     )):
         return page.text, {}
+    if "supervised by tutors" in page.text and "discount" in page.text:
+        return _discounted_course(page, visible)
+    if "Course Focus:" in visible:
+        return _course_notice(page, body, span)
     scope = _ENROLMENT.sub("", _SPONSOR.sub("", page.text))
     # A menu item can be the only reference to a doctoral programme.
     if re.search(r"\bdoctoral program(?:me)?\b", scope, re.I):

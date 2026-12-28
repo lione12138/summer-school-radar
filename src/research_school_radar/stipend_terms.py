@@ -33,6 +33,10 @@ HOUSING = re.compile(
     r"(?: and payments will be accepted in three installments)?\."
 )
 WEEKS = dict(zip("three four five six seven eight nine ten eleven twelve".split(), range(3, 13)))
+LAB_HOUSING = re.compile(
+    rf"On-campus housing (?:\(paid by program\) and (?P<summer>{_AMOUNT}) summer stipend"
+    rf"|provided, (?P<total>{_AMOUNT}) stipend for (?P<weeks>[a-z]+|\d+) weeks of REU)"
+)
 
 # Use the same literal offer for collection and display. A food allowance
 # doesn't promise full board, and housing support doesn't promise a room.
@@ -90,6 +94,15 @@ def stipend_terms(c: Candidate) -> StipendTerms | None:
         return None
     quote = c.funding_evidence
     if c.type == "summer_research_programme" and "housing" in c.funding_type:
+        if quote == c.funding_scope and (award := LAB_HOUSING.fullmatch(quote)):
+            weeks = award["weeks"]
+            if weeks:
+                count = int(weeks) if weeks.isdigit() else WEEKS.get(weeks, 0)
+                if not 3 <= count <= 16 or abs(c.duration_days - count * 7) > 2:
+                    return None
+            amount = award["summer"] or award["total"]
+            return StipendTerms(f"{amount} summer stipend · Campus housing provided",
+                                f"暑期津贴 {amount} · 提供校内住宿", "covered")
         if (66 <= c.duration_days <= 70 and (award := REU_APARTMENTS.fullmatch(quote))
                 and REU_EXTRAS.fullmatch(c.funding_scope)):
             return StipendTerms(

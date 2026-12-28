@@ -8,8 +8,9 @@ from urllib.parse import urljoin, urlsplit
 from bs4 import BeautifulSoup
 
 from .date_extraction import _all_deadlines, _date_ranges, _MONTH_NAME, _NAMED_DATE, _safe_parse_date, _WEEKDAY, _WEEKDAYS
-from .edition_links import _usable
+from .edition_links import _usable, registered_single_page, visible_programme_html
 from .models import Page, ProgrammeSession
+from .urls import safe_external_url
 from .utils import clean_space
 
 
@@ -307,9 +308,65 @@ def _field_sessions(text: str, visible: str, headings: list[str]) -> dict:
                 source_conflicts=["The scholarship deadline does not establish a general enrollment deadline."])
 
 
+def _blended_school(page: Page) -> dict:
+    """Online preparation and follow-up flank one mandatory residential period."""
+    if not registered_single_page(page):
+        return {}
+    doc = visible_programme_html(page)
+    visible = clean_space(doc.get_text(" "))
+    periods = _date_ranges(page.text)
+    if (len(periods) != 3 or len(doc.select("h1")) != 1 or "Blended Intensive Programme" not in visible
+            or not periods[0][1] < periods[1][0] <= periods[1][1] < periods[2][0]
+            or periods[0][0].year != periods[2][1].year):
+        return {}
+    start, end, span = periods[1]
+    deadlines = _all_deadlines(page.text, periods[0][0])
+    if len(deadlines) != 1 or deadlines[0][0] >= periods[0][0]:
+        return {}
+    deadline, proof = deadlines[0]
+    heading = clean_space(doc.h1.get_text(" "))
+    title = re.fullmatch(r"CALL FOR APPLICATIONS: ([^|]{2,110}Summer School [^|]{5,120}) "
+                         r"\| [^|]{2,40} \| \d+ ECTS - " + re.escape(proof), heading)
+    timetable = re.search(
+        rf"\bProgramme structure: Online preparation: {re.escape(periods[0][2])} "
+        rf"On-site Summer School in ([^\W\d_][\w' -]{{1,55}}): {re.escape(span)} "
+        rf"Online consultations and project finali[sz]ation: {re.escape(periods[2][2])} "
+        r"Total workload: \d+ hours, including [^.]{4,155}site visits[^.]{1,100}\.", visible,
+    )
+    if (not title or heading not in page.text or not timetable or timetable[0] not in page.text
+            or visible.count("Programme structure:") != 1
+            or _AMBIGUOUS.search(page.text.replace(timetable[0], ""))
+            or _AMBIGUOUS.search(re.sub(r"\bonline\b", "", timetable[0], flags=re.I))):
+        return {}
+    host = re.search(r"\borgani[sz]ed by ([\w -]+? University(?: of [\w -]+)?) \([A-Z]{2,12}\) "
+                     r"in cooperation with ", visible)
+    links = [a["href"] for a in doc.select("a[href]") if clean_space(a.get_text(" ")) == a["href"]
+             and f"Registration form: {a['href']}" in visible and a["href"].startswith("https://")
+             and safe_external_url(a["href"])]
+    if not host or host[0] not in page.text or timetable[1] not in host[1] or len(links) != 1:
+        return {}
+    # A link to other scholarship calls in the site menu cannot establish
+    # funding for this school. Do not infer unpriced participation if the
+    # school itself mentions payment, reimbursement or financial support.
+    terms = page.text
+    for link in doc.select("li a[href]"):
+        label = clean_space(link.get_text(" "))
+        if label == "Scholarship Offers" and terms.count(label) == 1 and terms.index(label) < terms.index(heading):
+            terms = terms.replace(label, "")
+    if re.search(r"\b(?:fees?|grants?|scholarships?|bursar\w+|fund\w+|stipends?|tuition|financial|"
+                 r"support for participants|costs?|pay\w*|free|waiv\w*|reimburse\w*|EUR|USD|GBP)\b|[€£$]", terms, re.I):
+        return {}
+    return dict(title=title[1], organizer=host[1], location=timetable[1], mode="hybrid",
+                start_date=start, end_date=end, labelled_period=True, duration_evidence=timetable[0],
+                mode_evidence=timetable[0], application_link=links[0], deadline=deadline, deadline_evidence=proof,
+                funding_available=None, funding_type=[], funding_scope="", funding_evidence="")
+
+
 def resolved_schedule(page: Page) -> dict:
     """A registered school must prove its whole period independently of the weekly headings."""
     text = page.text
+    if "Programme structure: Online preparation:" in text:
+        return _blended_school(page)
     if (not page.source.programme_key or page.source.layer == "discovery" or page.stale_if_error
             or page.source.url != page.url or not page.html
             or not any(key in text for key in ("Week 1", "optional participation in", "Field Season Dates:"))):

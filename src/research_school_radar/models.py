@@ -195,6 +195,7 @@ class Candidate:
         from .financial_normalization import (
             board_and_travel_bursary, cohort_support, includes_lunch_and_excursions, limited_fee_discounts, paid_room_and_board,
             participant_travel_costs, registration_only_free, residential_summary, stipend_and_travel_cap, student_exemption,
+            student_prices,
         )
         if award := stipend_terms(self):
             return award.en
@@ -208,6 +209,8 @@ class Candidate:
                 return self.funding_scope
             travel = " · Travel support available" if kind == "residential_travel" else ""
             return f"{value} stipend · Free campus housing · Weekly food allowance{travel}"
+        if rates := student_prices(self):
+            return rates[0]
         if limited_fee_discounts(self):
             return f"{self.fee} · A limited number of participants may receive a fee discount"
         if bursary := board_and_travel_bursary(self):
