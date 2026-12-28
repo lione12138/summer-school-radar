@@ -1982,3 +1982,22 @@ receives only a literal prefix from the cited page. After this change all
 69 snippets for the eight new candidates matched their respective captures.
 The fellowship also checks the time zone and submission clock against the
 FAQ and retains the additional subject-interest requirement.
+
+### 2026-12-29 — Supervised placements and course enrolment
+
+Replayed the same 250 registered pages and three companion pages against
+29 December, focusing on the 103 remaining application or calendar signals.
+Extraction went from 65 to 72 records. Open deadlines went from 35 to 42,
+and provisional directory classifications from 22 to 28. Three funded
+placements, one competitive placement, one fee-free course with membership
+restrictions and one course with a required EUR 530 room and board charge
+passed deterministic checks. A seventh record lacked evidence of attendance.
+Application hints are internal and do not change the public gates.
+
+All 61 snippets for the seven recovered records matched their own captures.
+The 28 provisional records had 114 of 114 applicable date, mode and financial
+quotes in their audit packets. Checked 12 localized detail renders. The 65
+prior records, previous 150-source replay and financial and tier projections
+for 507 display and 522 scanner records were unchanged. These are offline
+comparisons on a selected sample. Model audit and publication of candidates
+remain with the full scan. The registry and production snapshots were left intact.

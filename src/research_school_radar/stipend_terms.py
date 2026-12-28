@@ -8,6 +8,14 @@ from .models import Candidate
 from .programme_sessions import FELLOWSHIP_LENGTH
 
 _AMOUNT = r"\$[1-9]\d*(?:,\d{3})*"
+COMPETITIVE_BOARD = re.compile(
+    r"Competitive stipends are provided to participants plus room and board in a University dormitory\."
+)
+CAMPUS_SUPPORT = re.compile(
+    rf"The program(?:me)? provides financial support of (?P<amount>{_AMOUNT}) for the (?P<weeks>\d{{1,2}})-week period\. "
+    r"In addition, it will cover travel expenses and provide a food allowance and free room and board "
+    r"on (?P<host>[A-Z][\w -]{1,50})[’']s campus\."
+)
 RESIDENTIAL_PAY = re.compile(rf"Earn a (?P<pay>{_AMOUNT}) stipend over a (?P<weeks>\d{{1,2}})[- ]week period\.")
 COMPLETION = re.compile(rf"({_AMOUNT}) stipend upon successful completion of the program\b")
 COSTS = re.compile(
@@ -69,6 +77,18 @@ REU_BOARD_ALLOWANCE = re.compile(
     rf"a (?P<stipend>{_AMOUNT}) stipend, a (?P<meals>{_AMOUNT}) meal allowance, on-campus housing, "
     r"and travel to/from the (?P<campus>(?P<host>[A-Z][\w -]{1,48} University) [\w -]{2,48} campus)\."
 )
+INTERNSHIP_ALLOWANCE = re.compile(
+    rf"Internship Stipend: Interns receive a (?P<stipend>{_AMOUNT}) stipend over the (?P<weeks>\d{{1,2}})-week program\. "
+    r"(?:Additionally, )?on-campus housing is provided at no cost and interns receive a daily food allowance\. "
+    rf"Interns also receive a travel grant up to (?:the amount of )?(?P<travel>{_AMOUNT})"
+    r"(?:; [\w ]{2,50} assist in planning travel to and from [\w -]{2,50})?\."
+)
+REU_TRAVEL = re.compile(
+    rf"\bProgram Benefits: (?P<weeks>\d{{1,2}})-week summer research (?P<stipend>{_AMOUNT}) stipend "
+    rf"Travel \(up to (?P<travel>{_AMOUNT}) travel allowance\) and (?P<campus>[A-Z]+) housing provided "
+    r"Accommodation will be provided in (?P=campus) apartments\.$"
+)
+SELF_PAID_MEALS = "Meals will not be provided or covered by the program."
 STATION_STIPEND = re.compile(
     rf"All ([\w -]{{2,64}}) participants receive a paid summer appointment for the full 11-week program\. "
     rf"The ({_AMOUNT}) stipend is designed to [^.]+\."
@@ -124,6 +144,33 @@ def stipend_terms(c: Candidate) -> StipendTerms | None:
             )
         return None
     if c.type == "summer_research_programme" and "housing" in c.funding_type:
+        if quote == c.funding_scope and COMPETITIVE_BOARD.fullmatch(quote):
+            return StipendTerms(
+                "Competitive stipend and campus room and board · Amount not stated",
+                "竞争性津贴及校内食宿支持 · 金额未说明",
+                accommodation="conditional", meals="conditional",
+            )
+        if (quote == c.funding_scope and (award := CAMPUS_SUPPORT.fullmatch(quote))
+                and award["host"] == c.organizer and abs(int(award["weeks"]) * 7 - c.duration_days) <= 3):
+            return StipendTerms(
+                f"{award['amount']} financial support · Travel, campus room and board covered · Food allowance",
+                f"资助总额 {award['amount']} · 另提供交通、校内食宿和餐补",
+                accommodation="covered", meals="covered", travel="offered",
+            )
+        if (not c.funding_scope and (award := INTERNSHIP_ALLOWANCE.fullmatch(quote))
+                and abs(c.duration_days - int(award["weeks"]) * 7) <= 3):
+            return StipendTerms(
+                f"{award['stipend']} stipend · Free campus housing · Daily food allowance · Travel up to {award['travel']}",
+                f"津贴 {award['stipend']} · 免费校内住宿 · 每日餐补 · 差旅补助上限 {award['travel']}",
+                "covered", "unknown", "offered",
+            )
+        if (c.funding_scope == SELF_PAID_MEALS and (award := REU_TRAVEL.search(quote))
+                and award["campus"] in c.duration_evidence and abs(c.duration_days - int(award["weeks"]) * 7) <= 3):
+            return StipendTerms(
+                f"{award['stipend']} stipend · Apartment provided · Travel up to {award['travel']} · Meals at your expense",
+                f"津贴 {award['stipend']} · 提供公寓 · 差旅补助上限 {award['travel']} · 餐食自理",
+                "covered", "not_covered", "offered",
+            )
         if (quote == c.funding_scope and (award := REU_BOARD_ALLOWANCE.fullmatch(quote))
                 and f"({award['tag']})" in c.title and award["campus"] == c.location
                 and award["host"] == c.organizer):

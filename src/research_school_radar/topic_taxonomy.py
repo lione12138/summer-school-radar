@@ -30,6 +30,14 @@ _RELATED_FACETS = {
     'muon science': ('physics',),
 }
 
+# Require the subject in both the programme title and the scoped source
+# evidence. An institutional affiliation or a link in a menu is insufficient.
+_TITLE_ALIASES = {
+    'public health': re.compile(
+        r'\bglobal[ -]health\b(?! (?:cent(?:er|re)|department|institute|hub|office|network)\b)', re.I,
+    ),
+}
+
 
 @dataclass(frozen=True)
 class TopicClassification:
@@ -73,8 +81,14 @@ def topic_match(topic: str, text: str):
 
 def classify_topics(title: str, content: str, vocabulary: list[str]) -> TopicClassification:
     evidence = {}
+    alias_topics = set()
+    heading = re.split(r' (?:\||::|•) ', title, maxsplit=1)[0]
     for topic in vocabulary:
         match = topic_match(topic, content)
+        alias = _TITLE_ALIASES.get(topic.casefold())
+        if alias and alias.search(heading) and (trigger := alias.search(content)):
+            match = trigger
+            alias_topics.add(topic)
         if match:
             # Preserve source text rather than the transformed matching string.
             evidence[topic] = content[max(0, match.start()-65):match.end()+100].strip()
@@ -98,7 +112,8 @@ def classify_topics(title: str, content: str, vocabulary: list[str]) -> TopicCla
             if joint:
                 evidence['AI governance'] = content[max(0, joint.start()-35):joint.end()+35].strip()
                 secondary.append('AI governance')
-    title_topics = [topic for topic in evidence if topic_match(topic, title) and topic not in secondary]
+    title_topics = [topic for topic in evidence if topic not in secondary
+                    and (topic in alias_topics or topic_match(topic, title))]
     # A title is the strongest primary-topic signal. If it names no vocabulary
     # topic, the scoped programme description remains the primary evidence.
     primary = title_topics or [topic for topic in evidence if topic not in secondary]

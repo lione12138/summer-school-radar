@@ -17,6 +17,7 @@ from .atomic_io import write_text_atomic
 from .candidate_io import candidate_to_dict
 from .llm_client import BaseLLMClient, LLMConnectionInterrupted, LLMUnavailableError
 from .models import Candidate, Page
+from .edition_links import registered_single_page
 from .financial_normalization import financial_terms
 from .localization import attendance_label
 from .discovery_input import verified_discovery_claims
@@ -356,9 +357,11 @@ def build_evidence_packet(
         # A language or mandatory attendance requirement often follows a long
         # enrolment list. Split only a literal, single-document quotation.
         if (label == "eligibility_extract" and candidate.source_layer == "1"
-                and candidate.type == "summer_research_programme" and len(quote) > config.max_chars_per_snippet
+                and len(quote) > config.max_chars_per_snippet
                 and (False, document_key(url)) not in shared_docs
                 and any(not p.stale_if_error and p.source.layer == "1" and p.url == url
+                        and (candidate.type == "summer_research_programme"
+                             or (candidate.programme_key == p.source.programme_key and registered_single_page(p)))
                         and quote in clean_space(p.text) for p in pages)):
             parts = _eligibility_parts(quote, config.max_chars_per_snippet)
         snippets.extend((label, url, part) for part in parts)

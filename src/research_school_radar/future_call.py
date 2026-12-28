@@ -37,6 +37,98 @@ _ACTION = re.compile(
     r"(?:apply(?: now| here| for 20\d\d)?|how to apply\b.*|(?:online |student )?application(?: form| portal| info here)?|"
     r"deadlines and application forms|(?:course )?registration|register now)[!. ↗]*", re.I,
 )
+_STUDENT = re.compile(
+    r"\b(?:application deadline|deadline for (?:all )?(?:student )?applications?(?: materials)?|"
+    r"applications? (?:for (?:summer )?20\d\d )?(?:are due|due|closed|(?:will )?closes?|(?:are )?(?:now )?open until)|"
+    r"apply (?:by|before))"
+    rf"\s*:?\s*(?:(?:is|of|by|on) )?{_OPTIONAL_WEEKDAY}({_NAMED_DATE})\b", re.I,
+)
+_OPENING = re.compile(
+    rf"\b(?:open for applications|applications? (?:will )?opens?)\s*:?\s*(?:(?:on|from) )?({_NAMED_DATE})\b", re.I,
+)
+_CLOSED = re.compile(
+    r"\b(?:(?:applications?|registration) (?:are |is |have |has |now |already |been )*"
+    r"(?:closed|ended|no longer accepted)|no longer accepting applications)\b", re.I,
+)
+_SOON = re.compile(r"\b(?:applications?|registration) (?:will open|opens?|opening) soon\b", re.I)
+_LIVE = re.compile(r"\b(?:applications?|registration) (?:are |is )?(?:now open|open now)\b", re.I)
+_UNCLEAR = re.compile(r"\b(?:applications? (?:are )?due|apply by|deadline\s*:?\s*(?:[a-z]{3,10}\.?\s+)?\d+)\b", re.I)
+_SECONDARY = re.compile(
+    r"\b(?:financial (?:aid|support)|funding|scholarships?|grants?|bursar(?:y|ies)|travel|visa|fees?|"
+    r"early[- ]bird|priority|housing|waivers?|referees?|references?|recommendations?|letters?|"
+    r"faculty|mentors?|nominations?|abstracts?|posters?|payments?|proposals?)\b", re.I,
+)
+
+
+def _secondary(text: str, start: int, end: int) -> bool:
+    """A role before the label or a qualification after the date can change its meaning."""
+    prefix = re.split(r"[.!?;]", text[max(0, start - 55):start])[-1]
+    suffix = re.match(r"\s*(?:for\b|to\b|if\b|with\b|[-–(])\s*([^.!?;]{1,42})", text[end:], re.I)
+    return bool(_SECONDARY.search(prefix) or (suffix and _SECONDARY.search(suffix[1])))
+
+
+def _has_route(soup, page: Page, *, student: bool = False) -> bool:
+    for link in soup.select("a[href]:not([aria-disabled=true])"):
+        href = link["href"].strip()
+        label = clean_space(link.get_text(" "))
+        if not href or href.startswith("#") or not _ACTION.fullmatch(label):
+            continue
+        if student:
+            context = clean_space(link.parent.get_text(" "))
+            index = context.find(label)
+            if (_SECONDARY.search(label) or link.has_attr("disabled")
+                    or link.find_parent(attrs={"aria-disabled": "true"})
+                    or (index >= 0 and _secondary(context, index, index + len(label)))):
+                continue
+        try:
+            target = urlsplit(safe_external_url(urljoin(page.url, href)))
+        except ValueError:
+            continue
+        if target.scheme == "https" and not target.username and target.path.strip("/"):
+            return True
+    return False
+
+
+def application_hint(page: Page, today: date) -> str:
+    """Classify a single empty-source page. Never infer a missing year or return site content."""
+    if page.stale_if_error:
+        return "check_call"
+    soup = visible_programme_html(page) if page.html else None
+    if soup:
+        for node in soup.select('head, title, header, aside, [role="navigation"], [role="menu"], '
+                                '.menu, #menu, .navbar, .navigation, .nav, [class*="-nav-"], .breadcrumb'):
+            node.decompose()
+    text = clean_space(soup.get_text(" ") if soup else page.text)
+
+    def general(pattern, source=text):
+        return (m for m in pattern.finditer(source) if not _secondary(source, *m.span()))
+
+    cutoffs = set()
+    for match in general(_STUDENT):
+        # In flattened timelines the date before the label can be its real value.
+        if re.search(rf"{_NAMED_DATE}\s*$", text[max(0, match.start()-36):match.start()], re.I):
+            return "check_call"
+        cutoffs.add(_safe_parse_date(match[1]))
+    openings = {_safe_parse_date(m[1]) for m in general(_OPENING)}
+    if len(cutoffs) > 1 or len(openings) > 1 or None in cutoffs or None in openings:
+        return "check_call"
+    due = next(iter(cutoffs), None)
+    opens = next(iter(openings), None)
+    closed = any(general(_CLOSED))
+    pending = any(general(_PENDING)) or any(general(_SOON)) or bool(opens and opens > today)
+    if ((due and opens and opens >= due) or (closed and (pending or (due and due >= today)))
+            or (pending and due and due < today) or ((closed or pending or (due and due < today)) and any(general(_LIVE)))):
+        return "check_call"
+    if closed or (due and due < today):
+        return "closed_call"
+    if pending:
+        return "pending_call"
+    if due:
+        return "student_deadline"
+    if soup and _has_route(soup, page, student=True):
+        return "application_route"
+    other = _STUDENT.sub("", text)
+    return "check_call" if any(general(_DATE_HINT, other)) or any(general(_UNCLEAR, other)) else "keywords_only"
 
 
 def future_call_signal(page: Page, today: date) -> str:
@@ -64,15 +156,6 @@ def future_call_signal(page: Page, today: date) -> str:
         return "pending_call"
     if _DATE_HINT.search(text):
         return "check_dates"
-    if soup:
-        for link in soup.select("a[href]:not([aria-disabled=true])"):
-            href = link["href"].strip()
-            if not href or href.startswith("#") or not _ACTION.fullmatch(clean_space(link.get_text(" "))):
-                continue
-            try:
-                target = urlsplit(safe_external_url(urljoin(page.url, href)))
-            except ValueError:
-                continue
-            if target.scheme == "https" and not target.username and target.path.strip("/"):
-                return "application_route"
+    if soup and _has_route(soup, page):
+        return "application_route"
     return "no_deadline"

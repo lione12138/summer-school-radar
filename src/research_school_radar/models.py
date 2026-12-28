@@ -195,7 +195,7 @@ class Candidate:
         from .financial_normalization import (
             board_and_travel_bursary, cohort_support, includes_lunch_and_excursions, limited_fee_discounts, paid_room_and_board,
             participant_travel_costs, registration_only_free, residential_summary, stipend_and_travel_cap, student_exemption,
-            student_prices,
+            free_course, student_prices,
         )
         if award := stipend_terms(self):
             return award.en
@@ -223,9 +223,13 @@ class Candidate:
         if participant_travel_costs(self):
             included = " · Lunch and excursions included" if includes_lunch_and_excursions(self) else ""
             return f"No participation fee{included} · Travel and accommodation at your expense"
+        if free_course(self):
+            return "No course fee · Check travel and accommodation separately"
         if registration_only_free(self):
             return 'Registration: free · Accommodation, meals and travel support: not stated'
         package = paid_room_and_board(self)
+        if package == "lodging_charge":
+            return f"{self.fee} for lodging and meals"
         if package == "included_except_weekends":
             rates = self.fee.replace("per participant for one session ", "for one session, ").replace(
                 "per participant for both sessions", "for both sessions per person",

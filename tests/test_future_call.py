@@ -24,7 +24,7 @@ def page(content="", dates=DATES, stale=False):
 
 def summarize(*pages, **fields):
     row = {"name": SOURCE.name, "status": "healthy", "coverage_stage": "no_extraction",
-           "future_call_signal": "stale", **fields}
+           "future_call_signal": "stale", "application_hint": "old", **fields}
     with evaluation_date(DAY):
         assert summarize_yield([row], pages, {}) == {row["yield_signal"]: 1}
     assert "identifier" not in str(row) and "https" not in str(row)
@@ -76,3 +76,66 @@ def test_no_cross_page_inference_or_stale_hint():
 ])
 def test_only_a_single_explicit_elapsed_general_cutoff_can_close(body):
     assert future_call_signal(page(body), DAY) != "closed_deadline"
+
+
+@pytest.mark.parametrize("body,expected", [
+    ("Applications are due December 28, 2026.", "student_deadline"),
+    ("Deadline for student applications: 8 February 2027.", "student_deadline"),
+    ("Applications for 2027 are open until January 15, 2027.", "student_deadline"),
+    ("Application deadline: May 7, 2027. Apply by May 7, 2027.", "student_deadline"),
+    ("Applications open January 3, 2027. Applications close March 9, 2027.", "pending_call"),
+    ("Applications are not yet open. " + ROUTE, "pending_call"),
+    ("Application opens soon.", "pending_call"),
+    ("Applications have now closed.", "closed_call"),
+    ("Applications are no longer accepted. " + ROUTE, "closed_call"),
+    ("Applications of statistics in research.", "keywords_only"),
+    (ROUTE, "application_route"),
+    ("Funding applications closed. " + ROUTE, "application_route"),
+    ("Application deadline: April 8, 2027. Applications closed.", "check_call"),
+    ("Applications now open. Applications are not yet open.", "check_call"),
+    ("March 1, 2027 Application deadline June 3, 2027 First day", "check_call"),
+    ("Application deadline: March 1, 2027. Apply by May 10, 2027.", "check_call"),
+    ("Application deadline: February 30, 2027.", "check_call"),
+    ("Application deadline: January 15.", "check_call"),
+    ("Applications closed on March 2, 2027.", "check_call"),
+    ("Apply by February 1.", "check_call"),
+    ("Deadline: 03/01/2027", "check_call"),
+])
+def test_application_only_source_has_one_private_hint(body, expected):
+    row = summarize(page(body, dates=""))
+    assert row["yield_signal"] == "application_signal"
+    assert row["application_hint"] == expected and "future_call_signal" not in row
+
+
+@pytest.mark.parametrize("body", [
+    "Travel grant application deadline: February 15, 2027.",
+    "Priority application deadline: January 5, 2027.",
+    "Application deadline: January 9, 2027 for financial aid.",
+    "Faculty applications close April 1, 2027.",
+    "Letters of recommendation: Apply by February 1, 2027.",
+    "Grant applications open on April 1, 2027.",
+    "Scholarship applications are closed.",
+    "Deadline for references: February 1, 2027.",
+    "<p>Travel scholarship: " + ROUTE + "</p>",
+    '<a href="javascript:bad()">Apply now</a>',
+    '<a href="https://[invalid">Apply now</a>',
+    '<a href="#apply">Apply now</a>',
+    '<div aria-disabled="true">' + ROUTE + "</div>",
+    '<div role="navigation">Application deadline January 1, 2027.' + ROUTE + "</div>",
+    '<div class="menu">' + ROUTE + "</div><nav>Apply by February 15, 2027.</nav>",
+    '<header>' + ROUTE + '</header><p hidden>Applications are closed.</p>',
+])
+def test_non_student_dates_menus_and_invalid_links_do_not_raise_a_hint(body):
+    assert summarize(page(body, dates=""))["application_hint"] == "keywords_only"
+
+
+def test_application_hints_never_merge_pages_or_survive_ineligible_rows():
+    prompt = page(ROUTE, dates="")
+    later = page("Apply by May 3, 2027.", dates="")
+    assert summarize(prompt, later)["application_hint"] == "check_call"
+    assert summarize(prompt, page("Applications closed.", dates="", stale=True))["application_hint"] == "application_route"
+    for row in (summarize(prompt, status="failed"), summarize(prompt, stale_if_error=True),
+                summarize(prompt, coverage_stage="records_found"), summarize(prompt, public_open_records=1),
+                summarize(prompt, page()), summarize(page(ROUTE, dates="", stale=True)),
+                summarize(page("Application deadline: January 8, 2027."))):
+        assert "application_hint" not in row

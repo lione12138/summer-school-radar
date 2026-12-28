@@ -397,6 +397,10 @@ def labelled_call(page: Page) -> dict:
     periods = _date_ranges(text)
     if len(periods) > 1:
         return {}
+    if periods and re.search(r"\bEvent (?:From|Start) Date\b", text, re.I):
+        from .registered_schedule import course_event
+        if event := course_event(page, soup, text, periods[0]):
+            return event
     if not periods and not _jsonld_events(page.html):
         from .registered_schedule import school_calendar
         if event := school_calendar(page, soup, text):

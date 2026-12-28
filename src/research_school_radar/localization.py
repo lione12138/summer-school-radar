@@ -288,7 +288,7 @@ def financial_summary_zh(candidate: Candidate) -> str:
     from .financial_normalization import (
         board_and_travel_bursary, cohort_support, includes_lunch_and_excursions, limited_fee_discounts, paid_room_and_board,
         participant_travel_costs, registration_only_free, residential_summary, stipend_and_travel_cap, student_exemption,
-        student_prices,
+        free_course, student_prices,
     )
     if support := residential_summary(candidate):
         return support[1]
@@ -314,9 +314,13 @@ def financial_summary_zh(candidate: Candidate) -> str:
     if participant_travel_costs(candidate):
         included = " · 含午餐和参访" if includes_lunch_and_excursions(candidate) else ""
         return f"免参加费{included} · 差旅及住宿自理"
+    if free_course(candidate):
+        return "免课程费 · 差旅和住宿费用需另行确认"
     if registration_only_free(candidate):
         return '注册费：免费 · 住宿、餐饮和差旅支持：官网未说明'
     package = paid_room_and_board(candidate)
+    if package == "lodging_charge":
+        return f"食宿费 {int(candidate.fee_eur)} 欧元"
     if package == "included_except_weekends":
         return f"{_tiered_fee_zh(candidate.fee)} · 含食宿，周末除外"
     if package == "included":

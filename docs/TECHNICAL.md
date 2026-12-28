@@ -2001,3 +2001,19 @@ mode. Online classes with an unknown in-person share remain unresolved.
 Residential research calls require an identified, supervised cohort.
 Numeric dates must be unambiguous. A total package value cannot be used
 as the cash stipend, and housing alone cannot establish the venue.
+
+For supervised summer calls, match a dated cohort to the work, mentor,
+attendance and benefits in its own sections. Check weekday and week-count
+agreement where available. A month/day deadline needs an explicitly open
+call for the same named year. Do not substitute a secondary application
+deadline or overwrite a conflicting date. For a course, distinguish the
+on-site block from online preparation and separate a mandatory lodging
+and meal charge from tuition or aid. A long eligibility quote can use two
+bounded audit snippets when verified on the same fresh registered page.
+
+In internal source health, a healthy, fresh source with no extracted
+record and an `application_signal` gets an `application_hint`. Values are
+`student_deadline`, `application_route`, `pending_call`, `closed_call`,
+`keywords_only` and `check_call`. Multiple matching pages or conflicting
+dates require inspection. These hints prioritize investigation only.
+They provide no deadline, eligibility or funding evidence to publication.

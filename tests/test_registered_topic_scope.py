@@ -5,6 +5,24 @@ from research_school_radar.models import Page, Source
 from research_school_radar.topic_taxonomy import classify_topics
 
 
+def test_global_health_title_is_primary_with_a_verbatim_public_health_alias():
+    title = 'Summer school "New avenues for Global Health"'
+    overview = "Students explore the geopolitical context of global health, migration and economics."
+    topics = classify_topics(title, overview, ["economics", "public health"])
+    assert topics.primary == ["public health"] and topics.secondary == ["economics"]
+    assert topics.evidence["public health"] == overview
+    assert classify_topics("GLOBAL-HEALTH COURSE", overview, ["public health"]).primary == ["public health"]
+    assert not classify_topics(title, overview, ["physics"]).evidence
+
+
+def test_global_health_navigation_or_unverified_title_cannot_supply_a_discipline():
+    menu = "Knowledge Hub on Global Health | Global Health Summer School"
+    for title in ("Methods Course", "Methods Course | Global Health", "Methods Course - Global Health Institute"):
+        assert not classify_topics(title, menu, ["public health"]).evidence
+    assert not classify_topics("Global Health Course", "Field methods", ["public health"]).evidence
+    assert classify_topics("Methods Course", "Applied public health.", ["public health"]).primary == ["public health"]
+
+
 def test_oncology_requires_evidence_of_a_subject_or_research_activity():
     def subjects(text):
         return classify_topics("Summer students", text, ["oncology"]).primary

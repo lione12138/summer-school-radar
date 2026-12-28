@@ -7,7 +7,10 @@ from urllib.parse import urljoin, urlsplit
 
 from bs4 import BeautifulSoup
 
-from .date_extraction import _all_deadlines, _date_ranges, _MONTH_NAME, _NAMED_DATE, _safe_parse_date, _WEEKDAY, _WEEKDAYS
+from .attendance import onsite_evidence
+from .date_extraction import (
+    _all_deadlines, _date_ranges, _jsonld_events, _MONTH_NAME, _NAMED_DATE, _safe_parse_date, _WEEKDAY, _WEEKDAYS,
+)
 from .edition_links import _usable, registered_single_page, visible_programme_html
 from .models import Page, ProgrammeSession
 from .urls import safe_external_url
@@ -154,6 +157,117 @@ _ROUND = re.compile(
     rf"(First|Second) call Application deadline ({_NAMED_DATE}) Decision ({_NAMED_DATE}) "
     rf"Registration and payment deadline ({_NAMED_DATE})\b",
 )
+
+
+def _event_fields(soup: BeautifulSoup) -> dict:
+    """A single group of adjacent label/value pairs, in a table, definition list or CMS fields."""
+    fields = {}
+    group = None
+    for label in soup.select("tr > th, dt, .field__label"):
+        key = clean_space(label.get_text(" ")).casefold().rstrip(":").replace("start date", "from date")
+        if key not in {"event from date", "event end date", "event title", "event details"}:
+            continue
+        value = label.find_next_sibling()
+        parent = label.parent if label.name == "dt" else label.parent.parent
+        if (key in fields or not value or (group is not None and parent is not group)
+                or (label.name == "dt" and value.name != "dd")
+                or (label.name == "th" and value.name != "td")):
+            return {}
+        group = parent
+        fields[key] = value
+    return fields if len(fields) == 4 else {}
+
+
+def _event_application(page: Page, soup: BeautifulSoup, details, visible: str, start: date) -> dict:
+    # A bare URL in the event file list or an independent funding form is
+    # insufficient. Both the instruction and its deadline must be in the same paragraph.
+    links = details.select("a[href]")
+    if len(links) != 1 or not (para := links[0].find_parent("p")):
+        return {}
+    link = links[0]
+    url = link["href"]
+    if (link.has_attr("disabled") or link.get("aria-disabled") == "true" or "disabled" in link.get("class", [])
+            or not _usable(url) or clean_space(link.get_text(" ")) != url
+            or any(a is not link and re.search(r"forms\.gle/|/(?:apply|register)/?$", a["href"])
+                   for a in soup.select("a[href]"))
+            or not (re.fullmatch(r"https://forms\.gle/[A-Za-z0-9_-]{8,80}", url)
+                    or re.fullmatch(re.escape(page.url.rstrip("/")) + r"/(?:apply|register)/?", url))):
+        return {}
+    text = clean_space(para.get_text(" "))
+    proof = re.search(rf"\b(?:application|registration) form\b.{{0,145}}?{re.escape(url)} by ({_NAMED_DATE})\.?$",
+                      text, re.I)
+    if (not proof or proof[0] not in page.text or not (due := _safe_parse_date(proof[1]))
+            or not 0 < (start - due).days <= 365
+            or re.search(r"\b(?:not|withdrawn|housing|accommodation|visas?|recommendations?|references?|"
+                         r"travel|payment|waitlist|feedback|deadline|disabled|expired)\b", text, re.I)):
+        return {}
+    rest = visible.replace(proof[0], "", 1)
+    if (re.search(rf"\b(?:deadline|(?:application|registration) form|(?:by|until|before) {_NAMED_DATE})\b|"
+                  r"forms\.gle/", rest, re.I) or any(d != due for d, _ in _all_deadlines(page.text, start))):
+        return {}
+    return dict(deadline=due, deadline_evidence=proof[0], application_link=url)
+
+
+def course_event(page: Page, soup: BeautifulSoup, visible: str, period: tuple) -> dict:
+    """Reconcile an academic event's machine dates, printed dates and participant notice."""
+    if (not registered_single_page(page) or not _usable(page.url) or _jsonld_events(page.html)
+            or len(soup.select("h1")) != 1 or _date_ranges(page.text) != [period]
+            or _AMBIGUOUS.search(visible) or not (fields := _event_fields(soup))):
+        return {}
+    start, end, span = period
+    days = (end - start).days + 1
+    if start.year != end.year or not 4 <= days <= 90:
+        return {}
+    for key, expected in (("event from date", start), ("event end date", end)):
+        cell = fields[key]
+        printed = clean_space(cell.get_text(" "))
+        if (len(cell.select("time")) != 1 or printed not in page.text
+                or printed not in {expected.isoformat(), expected.strftime("%d/%m/%Y")}
+                or cell.time.get("datetime", "").split("T")[0] != expected.isoformat()):
+            return {}
+    heading = clean_space(fields["event title"].get_text(" "))
+    details = fields["event details"]
+    text = clean_space(details.get_text(" "))
+    course = re.search(r"\bResearch (?:Methodology|Methods|Training) Course for [\w -]{5,105}$", heading, re.I)
+    if (not course or heading != clean_space(soup.h1.get_text(" ")) or heading not in page.title
+            or heading not in page.text or span not in text or text not in page.text
+            or len(re.findall(r"\bCall for Applications?\b", visible, re.I)) != 1
+            or len(re.findall(r"\binvites applications from\b", visible, re.I)) != 1
+            or any(int(y) != start.year for y in re.findall(r"\b20\d\d\b", page.title + " " + page.url))
+            or re.search(r"\b(?:closed|postponed|tentative|cancelled|fees?|tuition|costs?|scholarships?|"
+                         r"funding|grants?|award|stipends?|free|waiver|priority|early bird)\b|[$€£]", visible, re.I)):
+        return {}
+    # A clipped title in the page header must not replace the complete title
+    # in the invitation. Preserve the shared course name verbatim.
+    host = re.match(r"([A-Z][\w -]{2,70} University)\b", page.source.name)
+    if not host:
+        return {}
+    invitation = re.search(
+        rf"\b({re.escape(host[1])}) invites applications from ([^.?!]{{8,300}}?) "
+        rf"to participate in (?:([\w]+)[ -][Dd]ays? )?{re.escape(course[0])}\b", text,
+    )
+    if not invitation or not re.search(r"\b(?:research(?:ers?| scholars?)|graduate students?|doctoral students?)\b",
+                                      invitation[2], re.I):
+        return {}
+    numbers = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen".split()
+    if (invitation[3] and invitation[3].lower() != str(days)
+            and (days >= len(numbers) or invitation[3].lower() != numbers[days])):
+        return {}
+    if not (result := _event_application(page, soup, details, visible, start)):
+        return {}
+    # A sponsoring council does not promise a participant grant. A university
+    # address in the title is likewise not evidence of a residential course.
+    result.update(title=course[0], organizer=invitation[1], eligibility=invitation[2], programme_confirmed=True,
+                  start_date=start, end_date=end, duration_evidence=span, labelled_period=True,
+                  funding_available=None, funding_evidence="", funding_type=[], funding_scope="")
+    venue = onsite_evidence(page, start, end, span, cohort=False)
+    if venue and venue[1] in text:
+        result.update(mode="in-person", location=venue[0], mode_evidence=venue[1])
+    else:
+        result["attendance_unconfirmed"] = True
+    if summary := re.search(r"\bThe (?:aim|objective) of the course is [^.]{20,300}\.", text, re.I):
+        result.update(summary=summary[0], topic_text=course[0] + " " + summary[0])
+    return result
 
 
 def _weeks(headings: list[str], text: str, start: date, end: date) -> bool:

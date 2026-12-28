@@ -163,8 +163,9 @@ def research_intake(page: Page) -> tuple[Page, dict] | None:
         from .reu_intake import university_call
         if fields := university_call(page, soup):
             return fields
-    if source.region == "North America" and re.search(r"\bsummer (?:research|undergraduate|scholars)\b",
-                                                     source.name, re.I):
+    if source.region == "North America" and re.search(
+            r"\b(?:summer (?:research|undergraduate|scholars)|undergraduate research program(?:me)?)\b",
+            source.name, re.I):
         from .campus_intake import listed_intake
         if fields := listed_intake(page, soup):
             return fields
@@ -238,7 +239,7 @@ def recover_intake(page: Page, rejected: list[str], prior: Candidate | None) -> 
     # an existing period, attendance decision, conflicting terms or fee.
     if prior and (prior.type != "summer_research_programme" or prior.start_date or prior.end_date
                   or prior.duration_days or prior.flexible_research_dates or prior.sessions
-                  or prior.duration_evidence or prior.mode != "uncertain" or prior.source_conflicts
+                  or prior.duration_evidence or prior.source_conflicts
                   or not prior.deadline or prior.deadline_status != "open" or prior.funding_available is False
                   or prior.fee or prior.fee_eur is not None):
         return None
@@ -249,6 +250,16 @@ def recover_intake(page: Page, rejected: list[str], prior: Candidate | None) -> 
     }):
         return None
     intake = None
+    if prior and prior.mode != "uncertain":
+        # Only replace a regional placeholder when the dated call independently
+        # confirms attendance. Do not fall back to another parser on failure.
+        if (prior.mode != "in-person" or prior.location != page.source.region
+                or not registered_single_page(page) or _jsonld_events(page.html)):
+            return None
+        from .research_dates import confirmed_research_dates
+        intake = confirmed_research_dates(page, prior)
+        if not intake or intake[1].get("mode") != "in-person" or not intake[1].get("mode_evidence"):
+            return None
     if not prior and rejected == ["excluded_programme_or_mode"] and re.search(
             r"\bundergraduate research experiences?\b", page.source.name, re.I):
         from .residential_research import residential_research

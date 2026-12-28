@@ -5,7 +5,7 @@ from urllib.parse import urljoin
 
 from bs4 import BeautifulSoup
 
-from .course_information import course_information
+from .course_information import course_enrolment, course_information
 from .date_extraction import _all_deadlines, _date_ranges, _jsonld_events
 from .models import Page
 from .urls import safe_external_url
@@ -39,7 +39,7 @@ def _participant_costs(text: str) -> dict:
 
 def labelled_school(page: Page) -> dict:
     """One provider detail with explicit application, teaching and delivery labels."""
-    if details := course_information(page):
+    if details := course_information(page) or course_enrolment(page):
         return details
     if (page.source.source_type != "research_training_provider" or "Location (Format):" not in page.text
             or not re.search(r"\bschool\b", page.title, re.I) or page.stale_if_error

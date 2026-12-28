@@ -145,6 +145,12 @@ def paid_room_and_board(candidate: Candidate) -> str:
     prefix, separator, details = candidate.fee_evidence.partition(candidate.fee)
     if not separator:
         return ""
+    # A mandatory charge specifically for lodging and meals says nothing
+    # about tuition, travel or a grant. Require the quoted price to agree.
+    if (prefix == "A contribution of " and details == " is charged for lodging and meals."
+            and (price := re.fullmatch(r"([1-9]\d{0,5}) (?:Euro|EUR)", candidate.fee))
+            and int(price[1]) == candidate.fee_eur):
+        return "lodging_charge"
     coverage, excluded, remainder = details.lower().partition("weekend accommodation and meals are not included")
     if (not prefix and excluded and remainder.strip() == "."
             and coverage.startswith(" this all-inclusive price covers: accommodation, meals,")
@@ -257,7 +263,7 @@ def financial_terms(candidate: Candidate) -> FinancialTerms:
             meals = 'lunch_included'
     package = paid_room_and_board(candidate)
     if package:
-        accommodation = meals = package
+        accommodation = meals = "included" if package == "lodging_charge" else package
         if package == "included":
             travel = "not_covered"
     if travel == 'covered':
@@ -409,6 +415,14 @@ def participant_travel_costs(candidate: Candidate) -> bool:
 
 def includes_lunch_and_excursions(candidate: Candidate) -> bool:
     return bool(re.search(r"\bLunch(?:es)? and excursions are covered by the host\b", candidate.funding_evidence, re.I))
+
+
+def free_course(candidate: Candidate) -> bool:
+    """A fee statement alone cannot establish a mobility grant or free lodging."""
+    return bool(candidate.fee_eur == 0 and candidate.funding_available is not True
+                and not candidate.funding_evidence and not candidate.funding_scope
+                and re.fullmatch(r"The (?:summer school|winter school|course) is free of charge\.",
+                                 candidate.fee_evidence, re.I))
 
 
 def registration_only_free(candidate: Candidate) -> bool:

@@ -123,3 +123,101 @@ def test_required_campus_stay_checks_both_dates_and_opening():
     assert not row.funding_available
     assert not research_intake(_page(body.replace("through August 5", "through August 9")))
     assert not research_intake(_page(body.replace("October 1, 2026", "February 1, 2027")))
+
+
+_ETAP = "https://etap.nsf.gov/award/123/opportunity/45"
+_COMPONENTS = f"""<h1>Summer Research in Applied Engineering</h1>
+<p>Students conduct interdisciplinary research at Example University for a 10-week period.
+The summer program hosts summer research students in the laboratories of ABC affiliated faculty.</p>
+<h2>Program Components</h2>
+<ul><li>The program for 2027 will run Monday, May 31 - Friday, August 6</li>
+<li>The program provides financial support of $5550 for the 10-week period.
+In addition, it will cover travel expenses and provide a food allowance and free room and board
+on Example University’s campus.</li>
+<li>Students will be matched with ABC affiliated faculty advisors based on research interests.</li></ul>
+<h2>Applications open November 2, 2026 - February 1, 2027</h2>
+<h3>Eligibility</h3><p>You must have health insurance and attend an undergraduate institution.</p>
+<h3>How to Apply</h3><p>Apply via the NSF ETAP portal : <a href="{_ETAP}">{_ETAP}</a></p>"""
+_ENDPOINTS = """<h1>Undergraduate Research Program</h1>
+<a href="/application">Apply Now</a><h2>Summer 2027 Research Program</h2>
+<p>Program Starts: May 24, 2027 | Ends: July 30, 2027</p>
+<p>We are currently accepting applications for Summer 2027 Research Program.</p>
+<h2>Program Overview</h2><ul>
+<li>University of Lakes offers a 10-week summer undergraduate research program.</li>
+<li>Students perform independent research under the supervision of faculty members.</li>
+<li>Participants receive instruction in laboratory safety and first-hand use of specialized laboratory instrumentation.</li>
+</ul><h2>Eligibility</h2><ul>
+<li>Undergraduates currently attending any US university are eligible.</li>
+<li>Competitive stipends are provided to participants plus room and board in a University dormitory.</li>
+</ul><h2>Application</h2><ul><li>Application deadline is Jan. 15.</li></ul>
+<a href="/application">Apply for the undergraduate research program</a>"""
+
+
+def _calendar(html):
+    if "Program Starts" in html:
+        page = _page(html, name="Undergraduate Research Program", title="Undergraduate Research Program")
+        page.source.name = "University of Lakes Undergraduate Research Program"
+        return page
+    return _page(html, name="Summer Research in Applied Engineering", title="Summer Research in Applied Engineering")
+
+
+def test_component_list_separates_application_window_and_supervised_residence():
+    row, tier = _record(_calendar(_COMPONENTS))
+    assert tier == "funded" and row.duration_days == 68
+    assert row.start_date == date(2027, 5, 31) and row.end_date == date(2027, 8, 6)
+    assert row.application_opens == date(2026, 11, 2) and row.deadline == date(2027, 2, 1)
+    assert row.application_link == _ETAP and row.location == "Example University"
+    assert "health insurance" in row.eligibility
+    assert "$5550" in row.financial_summary and "校内食宿" in stipend_terms(row).zh
+    assert not stipend_terms(replace(row, duration_days=60))
+
+
+def test_named_summer_call_can_locate_a_short_deadline_before_both_full_dates():
+    row, tier = _record(_calendar(_ENDPOINTS))
+    assert tier == "competitive" and row.duration_days == 68
+    assert row.application_link == "https://training.example.edu/application"
+    assert row.deadline == date(2027, 1, 15) and row.start_date == date(2027, 5, 24)
+    assert row.eligibility.endswith("are eligible.") and "竞争性" in stipend_terms(row).zh
+    assert financial_terms(row).accommodation == "conditional"
+    with evaluation_date(date(2027, 1, 16)):
+        assert not public_tier(apply_hard_filters(row, PROFILE))
+
+
+@pytest.mark.parametrize("body,old,new", [
+    (_COMPONENTS, "Monday", "Tuesday"), (_COMPONENTS, "Friday", "Wednesday"),
+    (_COMPONENTS, "August 6", "April 6"), (_COMPONENTS, "November 2, 2026", "March 2, 2027"),
+    (_COMPONENTS, "February 1, 2027", "February 1, 2026"),
+    (_COMPONENTS, "Example University’s", "Other University’s"),
+    (_COMPONENTS, "10-week period.", "9-week period."),
+    (_COMPONENTS, "will be matched", "might be matched"),
+    (_COMPONENTS, "hosts summer research", "no longer hosts summer research"),
+    (_COMPONENTS, "<a href", "<a disabled href"), (_COMPONENTS, _ETAP, "https://elsewhere.example.edu/apply"),
+    (_COMPONENTS, "The program provides", "The program may provide"),
+    (_COMPONENTS, "You must", "This program is remote. You must"),
+    (_COMPONENTS, "</ul>", "</ul>Apply by February 25, 2027."),
+    (_COMPONENTS, "Eligibility", "Eligibility and housing fees"),
+    (_ENDPOINTS, "Jan. 15.", "August 2."), (_ENDPOINTS, "Jan. 15.", "early February."),
+    (_ENDPOINTS, "accepting applications", "considering applications"),
+    (_ENDPOINTS, "July 30, 2027", "July 30, 2028"),
+    (_ENDPOINTS, "first-hand use", "remote use"),
+    (_ENDPOINTS, "Students perform", "Students may perform"),
+    (_ENDPOINTS, "Competitive stipends", "Past competitive stipends"),
+    (_ENDPOINTS, "Application deadline", "Priority application deadline"),
+    (_ENDPOINTS, "Application deadline", "Application deadline is Jan. 18. Application deadline"),
+    (_ENDPOINTS, "/application", "https://other.example.edu/application"),
+    (_ENDPOINTS, "Program Overview", "Program Overview. Applications closed."),
+    (_ENDPOINTS, "currently accepting", "not currently accepting"),
+    (_ENDPOINTS, ">Application</h2>", ">Financial Aid Application</h2>"),
+    (_ENDPOINTS, "/application", "/doctoral-application"),
+    (_ENDPOINTS, 'href="/application">Apply Now', 'href="https://other.example.edu/">Apply Now'),
+    (_ENDPOINTS, "a University dormitory", "a Stanford dormitory"),
+    (_COMPONENTS, "Program Components", "Another Program Components"),
+    (_COMPONENTS, "<h2>Applications open", "<h2>Secondary Graduate Program</h2><h2>Applications open"),
+    (_COMPONENTS, "You must", "The application portal closes on January 8, 2027. You must"),
+    (_COMPONENTS, "You must", "Recipients are responsible for all housing and travel costs. You must"),
+    (_COMPONENTS, "You must", "We are not currently accepting applications. You must"),
+])
+def test_course_calendar_cannot_borrow_an_application_or_placement(body, old, new):
+    assert old in body
+    with evaluation_date(TODAY):
+        assert research_intake(_calendar(body.replace(old, new))) is None
