@@ -233,6 +233,13 @@ IN_PERSON_PATTERNS = [
 def extract_candidate(page: Page, profile: dict, *, as_of: date | None = None,
                       allow_undated_discovery: bool = False,
                       skips: dict[str, list[str]] | None = None) -> Candidate | None:
+    return _extract_candidate(page, profile, as_of=as_of, allow_undated_discovery=allow_undated_discovery,
+                              skips=skips, verified_intake=False)
+
+
+def _extract_candidate(page: Page, profile: dict, *, verified_intake: bool, as_of: date | None = None,
+                       allow_undated_discovery: bool = False,
+                       skips: dict[str, list[str]] | None = None) -> Candidate | None:
     from .provider_content import course_body, labelled_school, multiple_training_cards
     from .programme_scope import research_visit
 
@@ -255,6 +262,12 @@ def extract_candidate(page: Page, profile: dict, *, as_of: date | None = None,
     if page.source.programme_key and not overrides:
         from .registered_call import labelled_call
         overrides = labelled_call(page)
+    # A linked student intake has already established the programme type
+    # from its registered documents. All other checks still run on the root.
+    if (verified_intake and page.source.programme_key and page.source.layer == "1"
+            and not page.stale_if_error and page.url == page.source.url
+            and set(page.source.evidence_urls) == {"application", "programme"}):
+        overrides.update(programme_confirmed=True, registered_cohort=True)
     if page.source.layer == "discovery":
         from .discovery_content import discovery_overrides
         overrides = {**discovery_overrides(page), **overrides}

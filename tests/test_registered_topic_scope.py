@@ -5,6 +5,17 @@ from research_school_radar.models import Page, Source
 from research_school_radar.topic_taxonomy import classify_topics
 
 
+def test_oncology_requires_evidence_of_a_subject_or_research_activity():
+    def subjects(text):
+        return classify_topics("Summer students", text, ["oncology"]).primary
+
+    assert subjects("Work with oncology scientists on a project.") == ["oncology"]
+    assert subjects("An interest in oncology and cancer research is required.") == ["oncology"]
+    assert not subjects("Contact the Department of Interdisciplinary Oncology.")
+    assert not subjects("Other opportunities: Radiation Oncology Summer Student Research Program.")
+    assert not subjects("Alumni: I enjoy meaningful oncology endeavors.")
+
+
 def test_programme_archive_and_cookie_banner_do_not_supply_topics():
     html = """
     <h1>Doctoral School</h1><h2>Programme</h2><p>Ethical use of AI tools.</p>

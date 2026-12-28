@@ -28,6 +28,10 @@ def degree_context(page: Page) -> tuple[str, dict]:
             or page.url != page.source.url or len(periods := _date_ranges(text)) != 1):
         return unchanged
     start, _, span = periods[0]
+    if "For full consideration" in text:
+        from .cohort_cutoff import undergraduate_context
+        if facts := undergraduate_context(page, periods[0]):
+            return facts
     deadlines = _all_deadlines(text, start)
     if len(deadlines) != 1 or deadlines[0][0] > start:
         return unchanged

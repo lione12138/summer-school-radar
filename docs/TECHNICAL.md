@@ -1877,3 +1877,23 @@ Keep student exemptions separate from general fees, and partner waivers
 separate from unconditional funding. Extract disciplines before the form
 and retain complete organizer credits in the audit excerpts. A stipend
 alone carries no promise of meals, accommodation or travel.
+
+For healthy sources that yielded no records but show a future schedule,
+the private manifest keeps the original `yield_signal=future_dates` and adds
+`future_call_signal`. The latter distinguishes a date to check, an application
+route, a pending announcement, an explicitly past cutoff and missing deadline
+evidence. It never admits a candidate or changes source health. Conflicting
+or multiple dated documents require inspection. Do not transfer a deadline
+between unrelated pages.
+
+Repeated student application windows must agree. A priority cutoff retains
+its label and any late-application terms. The registered three-document
+intake requires reciprocal links between the official overview, admissions
+and programme instructions. Admission and recommendation timestamps, the
+FAQ, the cohort dates and the residential placement must agree. The
+application button can supply its exact visible label and safe HTTPS
+destination to an audit of a registered single programme.
+
+For research stipends, check weekly amounts against the stated totals.
+Keep completion payments, packages that can include housing or travel,
+separate grant applications and conference travel distinct in both languages.

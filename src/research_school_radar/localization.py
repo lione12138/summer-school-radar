@@ -37,6 +37,7 @@ TOPIC_ZH = {
     "battery research": "电池研究",
     "high pressure research": "高压研究",
     "biomedical research": "生物医学研究",
+    "oncology": "肿瘤学",
     "multiple criteria decision analysis": "多准则决策分析",
     "chemistry": "化学",
     "climate": "气候",
@@ -280,6 +281,9 @@ def duration_zh(candidate: Candidate) -> str:
 def financial_summary_zh(candidate: Candidate) -> str:
     if candidate.financial_note_zh:
         return candidate.financial_note_zh
+    from .stipend_terms import stipend_terms
+    if award := stipend_terms(candidate):
+        return award.zh
     from .financial_normalization import (
         board_and_travel_bursary, cohort_support, includes_lunch_and_excursions, limited_fee_discounts, paid_room_and_board,
         participant_travel_costs, registration_only_free, stipend_and_travel_cap, student_exemption,

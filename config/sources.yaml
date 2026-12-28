@@ -3569,6 +3569,9 @@ sources:
     source_type: research_training_provider
     programme_key: baylor-smart
     follow_links: false
+    evidence_urls:
+      application: https://www.bcm.edu/education/graduate-school-of-biomedical-sciences/degree-programs-and-certificates/smart-program/admissions
+      programme: https://www.bcm.edu/education/graduate-school-of-biomedical-sciences/degree-programs-and-certificates/smart-program/frequently-asked-questions
     keywords: [medical research]
     notes: Separate the research dates from the residential move-in and move-out dates.
     notes_zh: 区分 SMART 研究周期和住宿起止时间。

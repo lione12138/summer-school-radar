@@ -133,6 +133,9 @@ def confirmed_cohort(page: Page, period: tuple[date, date, str], *, as_of: date 
     if (not is_summer_research(text) or _date_ranges(text) != [period] or not 21 <= (end - start).days <= 112
             or start.year != end.year or not re.search(r"\bUniversity\b", text)):
         return {}
+    from .cohort_cutoff import repeated_call
+    if call := repeated_call(page, soup, text, period, as_of):
+        return call
     # Never infer physical attendance from a research topic, a housing
     # allocation or a list of participating campuses.
     if intake := student_intake(page, soup, text, period, _CONFLICT, as_of):

@@ -276,6 +276,28 @@ def _application_windows(title: str, text: str, ranked: list[str], limit: int) -
     return windows
 
 
+def _application_anchor(candidate: Candidate, page: Page) -> str:
+    """Supply the visible label and literal href lost by HTML-to-text conversion."""
+    if (page.stale_if_error or not page.html or not page.source.programme_key
+            or page.source.layer not in {"1", "1.5"} or page.url != candidate.source_url
+            or not candidate.application_link or candidate.application_link == page.url
+            or candidate.application_link not in page.html):
+        return ""
+    from .edition_links import _usable, visible_programme_html
+    if not _usable(candidate.application_link):
+        return ""
+    soup = visible_programme_html(page)
+    targets = set()
+    for link in soup.select("a[href]:not([aria-disabled=true])"):
+        label = clean_space(link.get_text(" "))
+        if APPLICATION_ACTION.fullmatch(label) and label in page.text:
+            targets.add((label, link["href"]))
+    if len(targets) != 1:
+        return ""
+    label, href = targets.pop()
+    return f"{label} (href={href})" if href == candidate.application_link else ""
+
+
 def build_evidence_packet(
     candidate: Candidate,
     pages: Sequence[Page],
@@ -316,6 +338,9 @@ def build_evidence_packet(
         doc = document_key(page.url)
         if (page.source.layer == "discovery") != discovery or doc not in candidate_urls or (discovery and page.stale_if_error):
             continue
+        if not discovery and (action := _application_anchor(candidate, page)):
+            if len(action) <= config.max_chars_per_snippet:
+                snippets.append(("application_anchor", page.url, action))
         # A registered venue can sit behind several high-scoring windows
         # from the call. Cite its own literal statement within the same cap.
         if (location and not discovery and not page.stale_if_error

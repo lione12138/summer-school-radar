@@ -10,6 +10,7 @@ import re
 from typing import TYPE_CHECKING
 
 from .fee_extraction import _fee_currency, _labelled_prices, _parse_amount
+from .stipend_terms import stipend_terms
 from .financial_evidence import (
     AWARD_RESTRICTION, FREE_PARTICIPATION, FREE_WITH_OWN_COSTS, MIXED_BOARD_OFFER, SELF_PAID_TRAVEL,
     COHORT_STIPEND, COHORT_TRAVEL, PARTNER_WAIVER, STUDENT_EXEMPTION, benefit_facts, benefit_status, dated_stipend,
@@ -220,6 +221,17 @@ def financial_terms(candidate: Candidate) -> FinancialTerms:
             travel = "not_covered"
     if travel == 'covered':
         travel = 'conditional' if status == 'conditional' else 'offered'
+    if award := stipend_terms(candidate):
+        # The amount is payable to participants. Only its split between pay
+        # and reimbursements varies. Require the complete, matched quotation.
+        if status == "conditional" and award.variable_composition:
+            status = "offered"
+        if accommodation == "unknown":
+            accommodation = award.accommodation
+        if meals == "unknown":
+            meals = award.meals
+        if travel == "unknown":
+            travel = award.travel
     return FinancialTerms(
         candidate.fee, candidate.fee_eur, fee_status, status, candidate.funding_scope,
         'included' if re.search(r'accommodation', included_text, re.I) else accommodation,

@@ -352,6 +352,10 @@ def labelled_call(page: Page) -> dict:
             return cohort
     soup = visible_programme_html(page)
     text = _text(soup)
+    if "student research fellowship" in page.title.lower():
+        from .fellowship_window import registered_fellowship
+        if fellowship := registered_fellowship(page, soup):
+            return fellowship
     if re.search(r"\b(?:summer lab(?:oratory)?|REU Site)\b", page.title, re.I):
         from .cohort_calendar import checked_calendar
         if calendar := checked_calendar(page, soup, text):

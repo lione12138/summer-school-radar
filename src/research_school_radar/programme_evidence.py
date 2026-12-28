@@ -51,8 +51,25 @@ def extract_with_programme_evidence(pages: list[Page], profile: dict,
                     skips.setdefault(name, []).append("ambiguous_programme_root")
             continue
         root = roots[0]
-        primary = extract_candidate(root, profile, skips=skips)
+        by_url = {p.url: p for p in group}
+        application = by_url.get(root.source.evidence_urls.get("application"))
+        root_skips = {}
+        primary = extract_candidate(root, profile, skips=root_skips)
+        if (primary is None and root_skips.get(root.source.name) == ["programme_type_unconfirmed"]
+                and application and len(by_url) == len(group) == 3
+                and set(root.source.evidence_urls) == {"application", "programme"}
+                and (details := by_url.get(root.source.evidence_urls["programme"]))):
+            from .cohort_documents import linked_intake
+            primary = linked_intake(root, application, details, profile)
+            if primary and primary.start_date:
+                primary.programme_key = key
+                primary.identity_key = f"{key}:{primary.start_date.year}"
+                output.append(primary)
+                continue
         if primary is None:
+            if skips is not None:
+                for name, reasons in root_skips.items():
+                    skips.setdefault(name, []).extend(reasons)
             continue
         if primary.start_date is not None:
             edition = primary.start_date.year
@@ -70,8 +87,6 @@ def extract_with_programme_evidence(pages: list[Page], profile: dict,
         primary.identity_key = f"{key}:{edition}"
         primary.evidence_sources = {field: root.url for fields in ROLE_FIELDS.values() for field in fields
                                     if getattr(primary, field) not in (None, "", "uncertain", [])}
-        by_url = {p.url: p for p in group}
-        application = by_url.get(root.source.evidence_urls.get("application"))
         if (primary.type == "summer_research_programme" and not primary.flexible_research_dates
                 and not primary.deadline and set(root.source.evidence_urls) == {"application", "programme"}):
             details = by_url.get(root.source.evidence_urls["programme"])

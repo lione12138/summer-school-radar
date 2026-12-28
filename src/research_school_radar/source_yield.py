@@ -6,6 +6,7 @@ from datetime import date
 import re
 
 from .date_extraction import _all_deadlines, _date_ranges
+from .future_call import future_call_signal
 from .models import Candidate, Page
 from .run_date import current_date
 
@@ -78,6 +79,7 @@ def summarize_yield(health: list[dict], pages: list[Page], records: dict[str, st
     today = current_date()
     counts = Counter()
     for row in health:
+        row.pop("future_call_signal", None)
         name = row["name"]
         stage = row["coverage_stage"]
         if row["status"] != "healthy" or row.get("stale_if_error"):
@@ -87,8 +89,13 @@ def summarize_yield(health: list[dict], pages: list[Page], records: dict[str, st
         elif stage == "records_found":
             signal = records.get(name, "not_retained")
         elif stage == "no_extraction":
-            observed = {page_signal(page, today) for page in grouped[name]}
+            observed = defaultdict(list)
+            for page in grouped[name]:
+                observed[page_signal(page, today)].append(page)
             signal = next((s for s in _PRIORITY if s in observed), "no_dated_signal")
+            if signal == "future_dates":
+                dated = observed[signal]
+                row["future_call_signal"] = future_call_signal(dated[0], today) if len(dated) == 1 else "check_dates"
         else:
             signal = stage
         row["yield_signal"] = signal

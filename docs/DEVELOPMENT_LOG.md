@@ -1721,3 +1721,22 @@ into the last production manifest and hold it constant through rounds
 13–22. Both plans used 40 distinct hosts. The new rotation reached all ten
 priority hosts, up from two. This measures planned coverage only. The live
 manifest lacked enough separate days for the same priority set.
+
+## 2026-12-28 · Review the 37 sources with future dates
+
+The two empty-source cohorts shared 37 entries with future dates and no
+recognized current deadline. The 42 cached pages suggested 14 date checks,
+ten application routes, nine pending calls, one past cutoff and three
+missing deadlines. Those are routing hints. Individual review found four
+closed cases, including an old call whose navigation advertised another
+course. In ten cases the evidence conflicted or remained insufficient.
+For example, the ISPAD school and registration form differed by 30 days.
+
+Holding 427 registered sources and 461 page captures constant, the four
+new single-page recoveries brought the record count from 266 to 270.
+Baylor needed the two additional official evidence URLs in the registry.
+The graduate school overview alone lacked the dated time and eligibility
+evidence. Use the programme description in the summary and retain the
+composition of compensation in funding evidence. A previous Grenoble fix
+was counted separately. The remaining eight sources were pending and nine
+fell outside scope or affordability limits. No scan snapshot was replaced.

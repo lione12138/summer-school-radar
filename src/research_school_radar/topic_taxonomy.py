@@ -14,6 +14,11 @@ from .models import Candidate
 _ALIASES = {
     'operations management': r'\boperations (?:and supply chain )?management\b',
     'education research': r'\beducation(?:al)? research\b',
+    # A department credit, testimonial or link to another summer programme
+    # can mention oncology. Require a research, training or field context.
+    'oncology': (r'\b(?:(?:molecular|clinical|personalized|precision|experimental|translational) oncology|'
+                 r'oncology (?:research|scientists?|training|and cancer research)|'
+                 r'(?:interest|opportunities|projects?|research) in oncology)\b|^oncology$'),
     'social science methods': r'\bsocial (?:science|research) methods\b',
     'hydrology': r'\bhydrolog(?:y|ical|ists?)\b|水文学',
     'neutron science': r'\bneutrons?\b|中性子',

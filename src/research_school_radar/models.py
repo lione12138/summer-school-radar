@@ -191,10 +191,13 @@ class Candidate:
 
     @property
     def financial_summary(self) -> str:
+        from .stipend_terms import stipend_terms
         from .financial_normalization import (
             board_and_travel_bursary, cohort_support, includes_lunch_and_excursions, limited_fee_discounts, paid_room_and_board,
             participant_travel_costs, registration_only_free, stipend_and_travel_cap, student_exemption,
         )
+        if award := stipend_terms(self):
+            return award.en
         if student_exemption(self):
             return f"{self.fee} · Other rates not stated"
         if support := cohort_support(self):
