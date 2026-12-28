@@ -1,6 +1,7 @@
 """Finalize a built site for publication, without modifying the scan snapshots."""
 
 import argparse
+from datetime import date
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -111,19 +112,41 @@ def _programme_index(catalogue: dict) -> dict:
             "_canonical": SITE_URL + "api/programme-index.json"}
 
 
-def prepare_release(site_dir: Path, previous: Path, previous_commit: str, source_manifest: Path) -> dict:
+def _verified_scan_date(source_manifest: Path, generated: str) -> str:
+    """A fresh deadline rebuild may be newer than both of its source snapshots."""
+    scan = latest_full_scan(json.loads(source_manifest.read_bytes()))
+    if not scan or scan.get("healthy") is not True or scan.get("published", True) is not True:
+        raise ValueError("Expected a healthy production source scan")
+    try:
+        candidates = json.loads(source_manifest.with_name("latest_candidates.json").read_bytes())
+        scanned = date.fromisoformat(scan["generated"])
+        if scanned.isoformat() == candidates["generated"] == scan["generated"] and scanned <= date.fromisoformat(generated):
+            return scanned.isoformat()
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        raise ValueError("Missing or invalid candidate snapshot or source scan date") from exc
+    raise ValueError("Candidate snapshot, source scan and build dates are inconsistent")
+
+
+HOMEPAGES = ("index.html", "en/index.html", "zh/index.html")
+PUBLIC_INDEXES = ("api/opportunities.json", "api/directory.json", "api/search.json")
+
+
+def prepare_release(
+    site_dir: Path, previous: Path, previous_commit: str, source_manifest: Path, *, snapshot_commit: str | None = None,
+) -> dict:
     """Link only this release's data to the last published catalogue and commit."""
     if not re.fullmatch("[0-9a-f]{40}|[0-9a-f]{64}", previous_commit):
         raise ValueError("Expected the full previous Git commit hash")
+    if snapshot_commit is not None and not re.fullmatch("[0-9a-f]{40}|[0-9a-f]{64}", snapshot_commit):
+        raise ValueError("Expected the full snapshot commit hash")
     api = site_dir / "api"
     catalogue_file = api / "programmes.json"
     catalogue = json.loads(catalogue_file.read_bytes())
     prior = _previous_file(previous, "api/programmes.json")
-    scan = latest_full_scan(json.loads(source_manifest.read_bytes()))
-    if not scan or not scan.get("generated"):
-        raise ValueError("Expected a dated full source scan")
+    programme_index = _programme_index(catalogue)
+    scanned = _verified_scan_date(source_manifest, catalogue.get("generated", ""))
     compact = api / "programme-index.json"
-    write_text_atomic(compact, _compact(_programme_index(catalogue)))
+    write_text_atomic(compact, _compact(programme_index))
     assets, retained = _fingerprint_assets(site_dir, previous)
     _rewrite_pages(site_dir, assets)
     indexes = {}
@@ -133,13 +156,15 @@ def prepare_release(site_dir: Path, previous: Path, previous_commit: str, source
             if not path.name.endswith(f"-{digest[:16]}.json"):
                 raise ValueError(f"Index fingerprint mismatch: {path.name}")
             indexes[path.relative_to(site_dir).as_posix()] = digest
-    for name in ("opportunities.json", "directory.json", "search.json"):
-        if (api / name).is_file():
-            indexes["api/" + name] = _digest(api / name)
+    for path in PUBLIC_INDEXES:
+        if (site_dir / path).is_file():
+            indexes[path] = _digest(site_dir / path)
     release = {
         "schema_version": 1,
         "generated": catalogue["generated"],
-        "source_scan_date": scan["generated"],
+        "source_scan_date": scanned,
+        "snapshot_commit": snapshot_commit,
+        "homepages": {name: _digest(site_dir / name) for name in HOMEPAGES},
         "previous_commit": previous_commit,
         "previous_catalogue_sha256": _digest(prior) if prior else None,
         "catalogue_sha256": _digest(catalogue_file),
@@ -158,6 +183,7 @@ def main() -> None:
     parser.add_argument("--previous", type=Path, required=True)
     parser.add_argument("--previous-commit", required=True)
     parser.add_argument("--source-manifest", type=Path, required=True)
+    parser.add_argument("--snapshot-commit", help="Git revision that last updated the source snapshots")
     args = parser.parse_args()
     release = prepare_release(**vars(args))
     print(f"Prepared {len(release['assets'])} static assets and {len(release['indexes'])} data indexes")

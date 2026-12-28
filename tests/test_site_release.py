@@ -27,8 +27,9 @@ def build(tmp_path):
     site, previous = tmp_path / "site", tmp_path / "_pages"
     scan = _write(tmp_path, "latest_scan_manifest.json", {
         "mode": "status-refresh", "generated": "2027-02-10",
-        "source_scan": {"mode": "full", "generated": "2027-02-08", "diagnostics": "private"},
+        "source_scan": {"mode": "full", "healthy": True, "generated": "2027-02-08", "diagnostics": "private"},
     })
+    _write(tmp_path, "latest_candidates.json", {"generated": "2027-02-08"})
     edition = {"id": "edition:2", "title": "Summer school · 研究暑校"}
     _write(site, "api/programmes.json", {
         "schema_version": 1, "_license": "CC BY 4.0", "generated": "2027-02-10",
@@ -36,7 +37,26 @@ def build(tmp_path):
     })
     _write(site, "assets/js/i18n-boot.js", "/* 中文 */\r\n")
     _write(site, "assets/css/base.css", "body { color: red }")
+    for section in ("", "en/", "zh/"):
+        _write(site, section + "index.html", f'<script src="assets/js/i18n-boot.js"></script>{section}')
     return site, previous, COMMIT, scan
+
+
+@pytest.mark.parametrize("change", [
+    {"healthy": False}, {"healthy": "true"}, {"published": False}, {"mode": "quota_audit"},
+    {"generated": "2027-02-09"}, {"generated": "invalid"}, {"generated": "2027-02-11"},
+])
+def test_release_requires_a_matching_healthy_scan_before_writing_assets(build, change):
+    site, _, _, scan = build
+    metadata = json.loads(scan.read_bytes())
+    metadata["source_scan"].update(change)
+    scan.write_text(json.dumps(metadata))
+    if change.get("generated") in {"2027-02-11", "invalid"}:
+        _write(scan.parent, "latest_candidates.json", change)
+    with pytest.raises(ValueError, match="source scan"):
+        prepare_release(*build)
+    assert not (site / "api/release.json").exists()
+    assert not (site / "api/programme-index.json").exists()
 
 
 def test_cli_updates_all_local_asset_links_and_preserves_originals(build, monkeypatch):
@@ -68,6 +88,20 @@ def test_cli_updates_all_local_asset_links_and_preserves_originals(build, monkey
     assert "https://outside.example/assets/css/base.css" in html and "<p>assets/css/base.css</p>" in html
     assert prepare_release(*build) == manifest
     assert old.read_text() == html
+
+
+def test_release_records_snapshot_revision_and_final_homepage_content(build):
+    site = build[0]
+    revision = "a" * 40
+    expected = _digest(site / "en/index.html")
+    release = prepare_release(*build, snapshot_commit=revision)
+    assert release["snapshot_commit"] == revision
+    assert release["homepages"] == {
+        path: _digest(site / path) for path in ("index.html", "en/index.html", "zh/index.html")
+    }
+    assert release["homepages"]["en/index.html"] != expected
+    with pytest.raises(ValueError, match="snapshot commit"):
+        prepare_release(*build, snapshot_commit="HEAD")
 
 
 def test_public_index_references_editions_and_anchors_release_to_previous_catalogue(build):

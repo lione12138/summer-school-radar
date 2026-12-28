@@ -1763,3 +1763,18 @@ The rollback test exposed an equal-size, equal-timestamp copy that Git
 treated as unchanged. Refresh the file timestamps on the generated paths
 before restoring them. Compare the site manifest and production manifest
 directly so the scheduled PowerShell environment needs no extra cmdlet.
+
+## 2026-12-28 · Confirm delivery of the expected Pages build
+
+A successful push to the Pages branch does not tell us when visitors can
+read that release. Dates alone cannot distinguish two builds on the same
+day. Check the candidate and source dates before deployment. Include the
+snapshot revision and the digests of the three finalized homepages in the
+release manifest alongside the existing API digests.
+
+The publisher supplies its digest of the release file to a separate,
+read-only job. Check that file first, then fetch only the known homepages
+and public indexes. A stale marker, mixed files, redirect or transport
+failure causes a bounded retry. No scan credentials are passed to this job.
+The job can be rerun independently after delayed propagation. Neither the
+private audit path nor a skipped build starts a public probe.

@@ -56,6 +56,8 @@ jobs:
     needs: validate
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    outputs:
+      release_sha256: ${{ steps.publish.outputs.release_sha256 }}
     env:
       DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
       SERPER_API_KEY: ${{ secrets.SERPER_API_KEY || secrets.SERPER_SEARCH_API_KEY }}
@@ -282,6 +284,7 @@ jobs:
             site/translation-status.json
 
       - name: Publish generated site to gh-pages
+        id: publish
         if: steps.build.outputs.can_build == 'true' && steps.build.outputs.mode != 'audit'
         shell: bash
         run: |
@@ -295,8 +298,10 @@ jobs:
             site/scan-manifest.json
           python -m research_school_radar.site_release --site-dir site \
             --previous _pages --previous-commit "$(git -C _pages rev-parse HEAD)" \
+            --snapshot-commit "$(git log -1 --format=%H -- data/latest_candidates.json data/latest_sources.json data/latest_scan_manifest.json)" \
             --source-manifest data/latest_scan_manifest.json
           python -m research_school_radar.site_integrity --site-dir site
+          echo "release_sha256=$(sha256sum site/api/release.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
           find _pages -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
           cp -a site/. _pages/
           cd _pages
@@ -309,3 +314,25 @@ jobs:
           fi
           git commit -m "Deploy Summa ${GITHUB_RUN_ID}"
           git push origin HEAD:gh-pages
+
+  verify-pages:
+    needs: build-and-publish
+    if: needs.build-and-publish.outputs.release_sha256 != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: pip install -e .
+      - name: Check the public release, homepages and directory indexes
+        env:
+          RELEASE_SHA256: ${{ needs.build-and-publish.outputs.release_sha256 }}
+        run: python -m research_school_radar.site_verify --release-sha256 "$RELEASE_SHA256"

@@ -740,6 +740,22 @@ The directory uses the same approved rows for HTML, the lightweight `api/directo
 
 The Pages build seeds old detail, programme and subject paths and the previous catalogue. `site_release` versions CSS and JavaScript by content and retains one previous generation of those assets only. The deployment writes `api/programme-index.json` using `latest_edition_id`, while `api/programmes.json` keeps its embedded object. `api/release.json` records the previous Pages commit, the catalogue hashes, scan and build dates, assets and index digests. The previous commit identifies the exact history input for replay. The workflow uses Asia/Shanghai for the daily boundary. `site_integrity` checks IDs and funding tiers against the public API, search keys, file digests, language fragments, page order and next/previous links. The home budget is 75,000 compressed HTML bytes and 2,000 elements per language. Run `python scripts/check_site_ui.py --site-dir site` with a locally installed Playwright Chromium browser for the optional desktop, mobile and offline interaction checks.
 
+The release check reads `latest_candidates.json` beside the source manifest.
+Both must identify the same healthy production scan, dated no later than the
+build. The release records the last Git revision that changed any of the
+three snapshots in `snapshot_commit`. The separate `previous_commit` identifies
+the previous Pages tree. These revisions can differ even on a single day.
+
+After the push, the read-only `verify-pages` job compares the live release
+against the SHA-256 supplied by the publisher. It then compares the final
+root, English and Chinese homepage bytes and the opportunities, directory
+and search JSON files with the digests in that release. It retries a delayed
+rollout up to seven times. Only a complete match in one attempt succeeds.
+A failed check can be rerun alone without scanning or pushing another build.
+For an independent check, run `python -m research_school_radar.site_verify
+--release-sha256 DIGEST` with the digest of the expected build's
+`site/api/release.json`. Use the original build as the reference.
+
 The `x-default` homepage renders English highlights directly. The upper-right language link is available throughout the site.
 The switch is a normal link and preserves queries and fragments when JavaScript
 is available. Both `/en/` and

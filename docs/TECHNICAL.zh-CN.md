@@ -397,6 +397,10 @@ CI 在 Python 3.10、3.12、3.13 上运行测试，同时执行 Ruff。发布前
 
 Pages 发布按上海时间计算日期，构建前恢复上一版的详情、项目、学科网址及历史目录。`site_release` 给 CSS 与 JavaScript 添加内容指纹，仅保留一代旧版通用资源。`api/programme-index.json` 用 `latest_edition_id` 引用最近一届，原有 `api/programmes.json` 保留内嵌对象。`api/release.json` 记录上次 Pages 提交、目录摘要、扫描和生成日期、资源与索引摘要，可按提交重放历史输入。`site_integrity` 对照公开 API 校验项目标识、资助类别、搜索键、索引摘要、双语片段、分页顺序和前后页链接。各语言首页 HTML 压缩后上限为 75,000 字节，元素上限为 2,000。已安装 Playwright Chromium 时可用 `python scripts/check_site_ui.py --site-dir site` 检查桌面、手机和离线交互。
 
+发布前，程序读取来源清单同目录下的 `latest_candidates.json`。清单必须来自健康的正式扫描，候选日期须与扫描日期一致，且不得晚于站点生成日。发布清单里的 `snapshot_commit` 指向最近改动三份正式快照中任意一份的 Git 提交。另一个字段 `previous_commit` 指向上一版 Pages，供历史重放使用。
+
+推送后，只读任务 `verify-pages` 对照构建端提供的 SHA-256 核验线上发布清单，再核对根目录、英文和中文首页，以及项目、目录和搜索三个 JSON 文件。缓存更新延迟时最多重试七次，所有文件须在同一轮匹配。检查失败可单独重试该任务，无需重新扫描或发布。手动复核时运行 `python -m research_school_radar.site_verify --release-sha256 DIGEST`，将 `DIGEST` 换成构建时保存的 `site/api/release.json` 摘要。
+
 已知 deadline 的行会生成 `Add to calendar` `.ics` 下载链接，方便导入 Apple Calendar、Google Calendar、Outlook 等日历。
 
 ## 可选 Headless Rendering
