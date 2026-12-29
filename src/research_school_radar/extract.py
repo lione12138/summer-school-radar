@@ -616,6 +616,10 @@ def _extract_candidate(page: Page, profile: dict, *, verified_intake: bool, as_o
         extraction_confidence=round(resolved / 4, 2),
         fee_evidence=str(overrides.get("fee_evidence") or fee),
     )
+    if (page.source.layer == "1" and (quote := overrides.get("attendance_quote"))
+            and quote == candidate.mode_evidence and quote in page.text and page.url == page.source.url):
+        candidate.evidence_excerpts["mode"] = quote
+        record_origin(candidate, "mode", page.url)
     if (research_fields and funding_scope and funding_scope not in funding_evidence
             and funding_scope == research_fields.get("funding_scope") and funding_scope in page.text):
         candidate.evidence_excerpts["funding_scope"] = funding_scope
@@ -1054,11 +1058,14 @@ def _deadline_status_from_text(
     *,
     as_of: date | None = None,
 ) -> str:
-    if _applications_closed(text):
+    # A dated call may retain its original "applications will open" notice
+    # long after closing. The notice cannot move a past cutoff back to upcoming.
+    status = _deadline_status(deadline, as_of=as_of)
+    if status == "closed" or _applications_closed(text):
         return "closed"
     if _applications_not_open(text):
         return "not_open"
-    return _deadline_status(deadline, as_of=as_of)
+    return status
 
 
 def _duration_days(start: date | None, end: date | None) -> int | None:

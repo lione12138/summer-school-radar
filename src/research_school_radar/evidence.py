@@ -121,6 +121,16 @@ def supplement_sources(candidate: Candidate) -> dict[str, str]:
     return sources
 
 
+def registered_attendance_quote(candidate: Candidate) -> str:
+    """Only expose a registered course's literal quote from its own page."""
+    text = candidate.evidence_excerpts.get("mode", "")
+    if (candidate.source_layer == "1" and candidate.programme_key and text and text == candidate.mode_evidence
+            and safe_external_url(candidate.source_url)
+            and all(candidate.evidence_sources.get(key) == candidate.source_url for key in _SOURCE_KEYS["mode"])):
+        return text
+    return ""
+
+
 def required_page_quotes(candidate: Candidate) -> list[tuple[str, str]]:
     """The packet builder and final verifier must require the same literal evidence."""
     dates = linked_date_sources(candidate)
@@ -129,6 +139,8 @@ def required_page_quotes(candidate: Candidate) -> list[tuple[str, str]]:
         # Either date may be on a third page, or both on the same Dates page.
         dates = {field: evidence_url(candidate, field) for field in ("deadline", "duration")}
     quotes = [(url, getattr(candidate, field + "_evidence")) for field, url in dates.items()]
+    if attendance := registered_attendance_quote(candidate):
+        quotes.append((candidate.source_url, attendance))
     quotes.extend((url, candidate.evidence_excerpts[field]) for field, url in supplements.items())
     if supplements and not is_discovery_track(candidate):
         for field in ("mode", "location", "application_link"):

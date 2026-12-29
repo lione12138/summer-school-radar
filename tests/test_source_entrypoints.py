@@ -9,7 +9,9 @@ from research_school_radar.discovery_filter import discovery_url_key
 from research_school_radar.extract import extract_candidate
 from research_school_radar.filter import apply_hard_filters
 from research_school_radar.models import Page
+from research_school_radar.programme_evidence import extract_with_programme_evidence
 from research_school_radar.publication import public_tier
+from research_school_radar.rank import rank_candidates
 from research_school_radar.run_date import evaluation_date
 from research_school_radar.utils import load_yaml
 
@@ -32,6 +34,34 @@ def test_active_sources_have_distinct_entrypoints_and_unambiguous_programme_root
         for link in source.evidence_urls.values():
             owner = roots.get(discovery_url_key(link))
             assert owner is None or owner == source.name, (link, source.name, owner)
+
+
+def test_parallel_research_calls_keep_department_identities_after_ranking():
+    sources = {s.health_id: s for s in _load_sources(Path("config/sources.yaml"))}
+    profile = load_yaml(Path("config/profile.yaml"))
+    titles = {
+        "uq-shrs-vacation-research": "Summer and Winter research projects",
+        "uq-qaafi-summer": "Summer and Winter research program",
+    }
+    today = date(2026, 12, 29)
+    pages = []
+    for key, title in titles.items():
+        source = sources[key]
+        text = (f"{title}. University of Queensland Summer Research Program. "
+                "Students join a research group for a supervised research project. "
+                "Program details. "
+                "Applications for the Summer 2027 Scholarships will open Monday 21 Sept 2026 "
+                "and close at Sunday 11 Oct 2026. Application deadline: 11 October 2026. "
+                "Research projects will run for 6 weeks between "
+                "11 Jan – 19 Feb 2027. Undergraduate students can apply for a research project.")
+        pages.append(Page(source.url, title, text, f"<main><h1>{title}</h1><p>{text}</p></main>", source, today))
+    with evaluation_date(today):
+        skips = {}
+        rows = extract_with_programme_evidence(pages, profile, skips)
+        assert len(rows) == 2, skips
+        ranked = rank_candidates([apply_hard_filters(c, profile) for c in rows], profile=profile)
+        assert {c.identity_key for c in ranked} == {f"{key}:2027" for key in titles}
+        assert all(c.deadline_status == "closed" and not public_tier(c) for c in ranked)
 
 
 def test_ait_catalogue_follows_detail_links_without_changing_source_identity_or_fee_limits(monkeypatch):

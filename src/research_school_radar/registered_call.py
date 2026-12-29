@@ -352,6 +352,13 @@ def labelled_call(page: Page) -> dict:
             return cohort
     soup = visible_programme_html(page)
     text = _text(soup)
+    if ("will be held on campus" in text and "Program Intensity:" in text
+            and "Who can apply" in text and "Tuition" in text
+            and ("will be activated with at least" in text or "Fees Tuition" in text)):
+        from .course_sheet import campus_course
+        # A city fragment or an isolated "hybrid" label must not re-admit a
+        # sheet where the detailed curriculum or participant costs disagree.
+        return campus_course(page, soup, text) or {"attendance_unconfirmed": True}
     if "Field Season:" in text and "Participants may attend for" in text:
         from .session_options import field_session_options
         if options := field_session_options(page, soup, text):

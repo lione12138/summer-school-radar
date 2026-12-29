@@ -221,6 +221,54 @@ def test_runtime_path_is_shared_with_task_scheduler():
     assert 'Join-Path $env:LOCALAPPDATA' not in source
 
 
+@pytest.mark.skipif(os.name != "nt", reason="Windows scheduler isolation")
+@pytest.mark.parametrize("state", ["other-branch", "local-ahead", "diverged", "offline-ahead"])
+def test_launcher_reports_unsafe_runtime_before_scan(tmp_path, state):
+    """Use local Git remotes and a sentinel in place of all scanner and API work."""
+    development = tmp_path / "development"
+    runtime = tmp_path / "runtime"
+    remote = tmp_path / "origin.git"
+    launcher = SCRIPT.with_name("run_scheduled_scan.ps1")
+    (development / "scripts").mkdir(parents=True)
+    for script in (launcher, SCRIPT):
+        shutil.copy2(script, development / "scripts" / script.name)
+    (development / ".gitignore").write_text("logs/\n")
+    (tmp_path / "python.cmd").write_text(
+        "@echo off\r\necho called >> logs\\python-called.txt\r\nexit /b 9\r\n", encoding="ascii")
+    _run(["git", "init", "--bare", str(remote)], cwd=tmp_path)
+    for command in (["init", "-b", "main"], ["config", "user.name", "Test"],
+                    ["config", "user.email", "test@example.invalid"], ["add", "."],
+                    ["commit", "-m", "Shared baseline"], ["remote", "add", "origin", remote.as_posix()],
+                    ["push", "-u", "origin", "main"]):
+        _run(["git", *command], cwd=development)
+    _run(["git", "clone", "-b", "main", remote.as_posix(), str(runtime)], cwd=tmp_path)
+    if state == "other-branch":
+        _run(["git", "switch", "-c", "local-work"], cwd=runtime)
+    else:
+        _run(["git", "-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+              "commit", "--allow-empty", "-m", "Local work"], cwd=runtime)
+    if state == "diverged":
+        _run(["git", "commit", "--allow-empty", "-m", "Remote work"], cwd=development)
+        _run(["git", "push", "origin", "main"], cwd=development)
+    if state == "offline-ahead":
+        for checkout in (development, runtime):
+            _run(["git", "remote", "set-url", "origin", (tmp_path / "unreachable.git").as_posix()], cwd=checkout)
+    before = _run(["git", "rev-parse", "HEAD"], cwd=runtime).stdout
+    published = _run(["git", "rev-parse", "main"], cwd=remote).stdout
+    env = dict(os.environ, SUMMA_GIT_RETRY_DELAY_SECONDS="0", GIT_ALLOW_PROTOCOL="file")
+    env["PATH"] = str(tmp_path) + os.pathsep + env["PATH"]
+    run = subprocess.run(["powershell.exe", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass",
+                          "-File", str(development / "scripts" / launcher.name), "-RuntimePath", str(runtime),
+                          "-Mode", "Full"], cwd=development, env=env, capture_output=True, timeout=30)
+    assert run.returncode != 0
+    assert b"Isolated scan failed" in run.stderr
+    assert not (runtime / "logs/python-called.txt").exists()
+    assert not (runtime / ".git/summa-pending-publish.json").exists()
+    assert _run(["git", "status", "--porcelain"], cwd=runtime).stdout == ""
+    assert _run(["git", "rev-parse", "HEAD"], cwd=runtime).stdout == before
+    assert _run(["git", "rev-parse", "main"], cwd=remote).stdout == published
+
+
 @pytest.mark.skipif(os.name != "nt", reason="The production automation is a Windows PowerShell script")
 def test_auto_keeps_production_gates_for_confirmed_quota_then_recovers(tmp_path):
     repo = tmp_path / "repo"
@@ -268,7 +316,8 @@ def test_auto_keeps_production_gates_for_confirmed_quota_then_recovers(tmp_path)
     calls = repo / "logs/calls.txt"
 
     def simulate(brave, mode="Auto", fail_at="cli", ai=0):
-        env = dict(os.environ, BRAVE_EXIT=str(brave), FAIL_AT=fail_at, AI_EXIT=str(ai))
+        env = dict(os.environ, BRAVE_EXIT=str(brave), FAIL_AT=fail_at, AI_EXIT=str(ai),
+                   SUMMA_GIT_RETRY_DELAY_SECONDS="0", GIT_ALLOW_PROTOCOL="file")
         env["PATH"] = str(repo / "bin") + os.pathsep + env["PATH"]
         if calls.exists():
             calls.write_text("")
@@ -313,15 +362,20 @@ def test_auto_keeps_production_gates_for_confirmed_quota_then_recovers(tmp_path)
     marker.rename(marker.with_name("brave-quota-2026-12-27.started"))
     code, args = simulate(42, fail_at="site_integrity")
     assert code != 0 and "site_integrity" in args and "snapshot_validation --candidate-json site" not in args
+    assert "source_impact" not in args
     assert json.loads((repo / "data/latest_scan_manifest.json").read_text())["generated"] == "2026-12-27"
     marker.rename(marker.with_name("brave-quota-2026-12-26.started"))
-    code, args = simulate(42, fail_at="")
+    # Local metrics are optional and cannot fail an already synchronized scan.
+    code, args = simulate(42, fail_at="source_impact")
     assert code == 0 and "quota_audit" not in args
     assert "cli scan --include-discovery" in args and "--brave-quota" in args
     assert args.index("ai_healthcheck") < args.index("cli scan") < args.index("ai_output_validation")
     assert args.count("--brave-quota") == 2
     assert "site_integrity --site-dir site --allow-build-artifacts" in args
     assert "snapshot_validation --candidate-json site/candidates.json" in args
+    assert f"source_impact --previous-commit {first.strip()}" in args
+    published_id = _run(["git", "rev-parse", "HEAD"], cwd=repo).stdout.strip()
+    assert f"source-impact-2026-12-28-{published_id[:12]}.json" in args
     for artifact in ("latest_candidates", "latest_sources", "latest_scan_manifest"):
         published = _run(["git", f"--git-dir={remote}", "show", f"main:data/{artifact}.json"], cwd=repo)
         assert json.loads(published.stdout)["generated"] == "2026-12-28"
@@ -329,6 +383,24 @@ def test_auto_keeps_production_gates_for_confirmed_quota_then_recovers(tmp_path)
     # The published collection covers Monday even with Brave suspended.
     code, args = simulate(42)
     assert code != 0 and "cli refresh-status" in args  # fake CLI stops before writes
+    assert "source_impact" not in args
     assert "healthcheck" not in args and "quota_audit" not in args and "cli scan" not in args
     code, args = simulate(0, mode="Full")
     assert code != 0 and "cli scan" in args and "cli refresh-status" not in args and "--brave-quota" not in args
+
+    # An offline rerun on the same day must get its own comparison only
+    # when the queued output is successfully pushed on the next invocation.
+    (repo / "bin/new.json").write_text('{"generated":"2026-12-28","mode":"full","healthy":true,"n":2}\n')
+    _run(["git", "commit", "-am", "Change simulated scan response"], cwd=repo)
+    _run(["git", "push"], cwd=repo)
+    previous = _run(["git", "rev-parse", "HEAD"], cwd=repo).stdout.strip()
+    _run(["git", "remote", "set-url", "origin", str(tmp_path / "offline.git")], cwd=repo)
+    code, args = simulate(0, mode="Full", fail_at="")
+    assert code != 0 and "source_impact" not in args and (repo / ".git/summa-pending-publish.json").exists()
+    _run(["git", "remote", "set-url", "origin", str(remote)], cwd=repo)
+    code, args = simulate(0, mode="Status")
+    recovered = _run(["git", f"--git-dir={remote}", "rev-parse", "main"], cwd=repo).stdout.strip()
+    assert recovered not in {previous, published_id}
+    assert f"source_impact --previous-commit {previous}" in args
+    assert f"source-impact-2026-12-28-{recovered[:12]}.json" in args
+    assert args.index("source_impact") < args.index("cli refresh-status")

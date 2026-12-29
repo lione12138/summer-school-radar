@@ -25,7 +25,7 @@ from .evidence import (
     APPLICATION_ACTION,
     candidate_documents, document_key, document_owners, evidence_url, is_discovery_item, is_discovery_track,
     verified_eligibility_parts,
-    linked_date_sources, required_page_quotes, supplement_sources,
+    linked_date_sources, registered_attendance_quote, required_page_quotes, supplement_sources,
 )
 from .utils import clean_space, content_hash, load_yaml
 
@@ -137,13 +137,14 @@ def reviewed_facts(candidate: Candidate) -> str:
 def record_context(candidate: Candidate) -> dict[str, Any]:
     linked = linked_date_sources(candidate)
     supplements = supplement_sources(candidate)
+    attendance = (candidate.evidence_excerpts.get("mode") if candidate.source_layer == "discovery"
+                  and "application_institution" in candidate.evidence_excerpts else registered_attendance_quote(candidate))
     return {
         **({"date_sources": linked} if linked else {}),
         **({"supplement_sources": supplements} if supplements else {}),
         **{key: candidate.evidence_excerpts[key] for key in ("coordinator", "application_institution")
            if key in candidate.evidence_excerpts},
-        **({"attendance_details": candidate.evidence_excerpts["mode"]}
-           if "application_institution" in candidate.evidence_excerpts and "mode" in candidate.evidence_excerpts else {}),
+        **({"attendance_details": attendance} if attendance else {}),
         **({"application_track": candidate.evidence_excerpts.get("track_heading", "")}
            if is_discovery_track(candidate) else {}),
         "audit_date": current_date(date.today).isoformat(),

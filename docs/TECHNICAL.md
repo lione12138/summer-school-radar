@@ -2037,3 +2037,37 @@ any student discounts. A credited deposit is part of that charge.
 `session_options.py` preserves selectable periods for review when prices
 vary by session or different sites require separate applications. Keep
 unresolved conditions out of the public directory and feeds.
+
+For a registered campus course, `course_sheet.py` checks the period, deadline,
+venue, admission criteria and matching fee statements. The full charge includes
+compulsory materials. A separate distance option needs its own explicit sentence
+next to the campus venue. Preserve both in the audit and localized detail page.
+Conflicting years, conditional seats and unexplained charges require review.
+Independent units sharing dates and generic titles should have distinct
+`programme_key` values. A past application cutoff takes precedence over a
+stale opening notice.
+
+### Measuring the effect of a registry change
+
+```powershell
+python -m research_school_radar.source_impact --previous logs/baseline.json --output logs/impact.json
+```
+
+Use a saved full-scan manifest as the baseline or pass its full Git object ID
+with `--previous-commit`. Omit both for a single-scan report. The command
+reads the latest manifest and active registry by default. A refresh points
+back to its full scan. Records from deferred attempts are excluded and
+`registry.not_in_scan` counts sources still awaiting measurement.
+
+The comparison uses stable source IDs where available. It separates additions,
+continuing and removed sources, search discovery and unattributed changes.
+`public_open_records` counts open records on each scan day, including rechecks.
+`fresh_public_open_records` further requires a healthy source fetch. These
+counts do not confirm deployment or measure recall against an independent list.
+
+The Windows job rejects an unexpected branch or a local revision that differs
+from the last known `origin/main`. After pushing a new full scan it writes
+`logs/source-impact-YYYY-MM-DD-SHA.json` against the preceding commit. The
+12-character commit suffix separates same-day runs, including queued output
+pushed after connectivity returns. A reporting error logs a warning without
+retrying a completed scan.

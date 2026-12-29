@@ -3,7 +3,7 @@ from __future__ import annotations
 from datetime import date
 from typing import Any
 
-from .evidence import document_key, evidence_url, is_discovery_track, supplement_sources
+from .evidence import document_key, evidence_url, is_discovery_track, registered_attendance_quote, supplement_sources
 from .localization import attendance_label, date_zh, financial_summary_zh, mode_zh, status_zh, topics_label_zh
 from .models import Candidate
 from .detail_content import normalize_detail_sections
@@ -47,7 +47,10 @@ def _official_evidence(candidate: Candidate) -> dict[str, dict[str, str]]:
         ("mode", "detail.attendance.evidence", "Attendance details", ""),
         ("application_instructions", "detail.track.application", "How to apply for this track", ""),
     ):
-        if key in {"organizer", "coordinator", "application_link", "mode"}:
+        if key == "mode" and candidate.source_layer != "discovery":
+            if not registered_attendance_quote(candidate):
+                continue
+        elif key in {"organizer", "coordinator", "application_link", "mode"}:
             expected = candidate.application_link if key in {"coordinator", "application_link"} else candidate.source_url
             if (candidate.source_layer != "discovery" or not candidate.discovery_verified
                     or not safe_external_url(expected) or is_discovery_track(candidate)

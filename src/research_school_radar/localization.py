@@ -3,6 +3,7 @@ from __future__ import annotations
 from datetime import date
 import re
 
+from .evidence import registered_attendance_quote
 from .models import Candidate
 
 
@@ -236,6 +237,9 @@ def topic_zh(topic: str) -> str:
 def attendance_label(candidate: Candidate) -> tuple[str, str]:
     """The audit and the detail header must describe the same attendance options."""
     text = candidate.evidence_excerpts.get("mode", "")
+    if (candidate.mode == "hybrid" and registered_attendance_quote(candidate)
+            and "will be held on campus" in text and "also in distance learning mode" in text):
+        return "On campus or online", "可到校或在线参加"
     if (candidate.mode == "in-person" and candidate.source_layer == "discovery"
             and candidate.evidence_sources.get("mode") == candidate.source_url
             and candidate.evidence_excerpts.get("application_institution") and text == candidate.mode_evidence

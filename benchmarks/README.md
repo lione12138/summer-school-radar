@@ -23,10 +23,24 @@ It does **not** simulate a successful LLM audit, use API keys or search the web.
 Discovery evidence/audit/URL rejection is separately exercised in
 `tests/test_discovery_publication.py`.
 
-Initial baseline: 35/38 extractable pages found, 6/9 eligible cases published,
-zero false positives. Three misses are ECMWF pages whose existing structured
-collection/AI path is not reproduced by this single-page deterministic replay.
-Keep these misses visible; do not relabel them as negatives to improve scores.
+The initial baseline found 35 of 38 expected pages and displayed 6 of 9
+expected listings, with zero false positives. The two groups of three
+misses have different causes.
+
+- `extraction_misses` lists pages expected to yield a record. The current
+  misses are 015, 064 and 067. See each case's `extraction_blockers`.
+- `publication_misses` (also available as `misses`) lists expected listings
+  absent from the directory, including any lost during extraction. The
+  three ECMWF records 003, 055 and 058 were extracted. All cite a deadline
+  of 27 September 2026, one day before the fixed scoring date. They appear
+  in `deadline_label_conflicts` so the original labels remain auditable.
+
+For expected public official captures with a timestamp, `capture_day` replays
+the same HTML on its recorded date under current rules. On 23 September
+2026, 003 qualified for the low-fee tier. Cases 055 and 058 had daily fees
+of EUR 235.20 and EUR 234 respectively, above the EUR 150 self-funded limit.
+The daily price comparison alone never decides publication. These diagnostics
+leave the scoring date, gold labels and historical denominators unchanged.
 
 These numbers are **not whole-web search recall**, and 100% precision here does
 not establish production precision. An end-to-end discovery recall estimate

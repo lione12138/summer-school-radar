@@ -330,6 +330,21 @@ function Queue-PendingAutomationCommit(
     Log "Returned main to $baseCommit; generated output remains queued outside the working tree."
 }
 
+function Write-SourceImpactReport([string]$baseRevision, [string]$publishedRevision) {
+    # Local diagnostics cannot invalidate a successful push or trigger a rerun.
+    try {
+        $manifest = Get-Content -LiteralPath (Join-Path $repo "data\latest_scan_manifest.json") -Raw -Encoding UTF8 -ErrorAction Stop |
+            ConvertFrom-Json -ErrorAction Stop
+        if ($manifest.mode -cne "full" -or $manifest.generated -notmatch '^\d{4}-\d{2}-\d{2}$') {
+            throw "Missing full scan date"
+        }
+        $impactPath = Join-Path $logDir "source-impact-$($manifest.generated)-$($publishedRevision.Substring(0,12)).json"
+        Run { python -m research_school_radar.source_impact --previous-commit $baseRevision --output $impactPath }
+    } catch {
+        Log "Warning: source impact comparison unavailable for $publishedRevision."
+    }
+}
+
 function Publish-PendingAutomationCommit {
     if (-not (Test-Path -LiteralPath $pendingPublishPath -PathType Leaf)) {
         return
@@ -404,6 +419,9 @@ function Publish-PendingAutomationCommit {
     }
     Clear-PendingAutomationCommit
     Log "Queued generated output was published successfully."
+    if ($allowed.ContainsKey("data/latest_scan_manifest.json")) {
+        Write-SourceImpactReport $currentHead $recoveredCommit
+    }
 }
 
 $env:PYTHONPATH = "src"
@@ -433,13 +451,12 @@ try {
         exit 1
     }
 
-    $currentBranch = (& git branch --show-current).ToString().Trim()
+    $currentBranch = & git branch --show-current
     if ($LASTEXITCODE -ne 0) {
         throw "could not inspect current git branch"
     }
-    if ($currentBranch -ne "main") {
-        Log "Current branch is '$currentBranch', not 'main'. Skipping to protect branch work."
-        exit 0
+    if ($currentBranch -cne "main") {
+        throw "Current branch is '$currentBranch', not 'main'. Refusing to run on an unexpected branch."
     }
 
     $remoteAvailable = $true
@@ -448,19 +465,20 @@ try {
         Run-WithRetry "git pull --ff-only" { git pull --ff-only }
     } catch {
         $remoteAvailable = $false
-        Log "GitHub is temporarily unavailable; continuing from the clean local main checkout."
     }
 
+    # A non-fast-forward pull may update origin/main before failing. Offline
+    # generation is safe only at the last known synchronized revision.
+    if ((Git-Revision "HEAD") -ne (Git-Revision "refs/remotes/origin/main")) {
+        throw "Local main is not exactly synchronized with origin/main. Refusing to scan or push unrelated commits."
+    }
     if ($remoteAvailable) {
-        $localRevision = Git-Revision "HEAD"
-        if ($localRevision -ne (Git-Revision "origin/main")) {
-            Log "Local main is not exactly synchronized with origin/main. Skipping instead of pushing unrelated commits."
-            exit 0
-        }
         Publish-PendingAutomationCommit
     } elseif (Test-Path -LiteralPath $pendingPublishPath -PathType Leaf) {
         Log "A generated commit is already waiting to be published; retaining it until GitHub is reachable."
         exit 1
+    } else {
+        Log "GitHub is temporarily unavailable; continuing from the clean local main checkout."
     }
     $scanBaseCommit = Git-Revision "HEAD"
 
@@ -641,6 +659,9 @@ try {
 
     if ($remoteAvailable) {
         Log "Snapshot synchronized. GitHub Actions will build and publish gh-pages."
+        if ($runFullScan -and $commitCreated) {
+            Write-SourceImpactReport $scanBaseCommit $automationCommit
+        }
     } else {
         Log "Local generation completed with no changed data to publish."
     }

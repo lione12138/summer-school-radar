@@ -2027,3 +2027,32 @@ projections for 1,029 snapshot rows stayed unchanged. Historical fixtures
 retained 35/38 page detections and 6/9 eligible classifications, with zero
 false positives. The three known ECMWF misses remain. No live model audit
 or production snapshot replacement was performed in this replay.
+
+## 2026-12-29 — Reconcile source growth with directory output
+
+The prior ECMWF interpretation confused extraction with publication. The
+three expected publications were extracted, but their September 27 cutoffs
+had passed on the September 28 evaluation date. Replay at capture time
+finds one low-fee course and two above the daily self-funded ceiling. Keep
+the original labels and scores for comparability. The three missing extractions
+are different cases, all labelled ineligible for publication.
+
+Replayed 400 recently added sources and 27 companion documents together
+at a fixed December 29 date against commit `72e6d89c`. Both versions
+extracted 174 records. An explicit programme identity kept two independent
+UQ departments from merging, raising retained records from 173 to 174.
+The original opening notice could no longer override an expired cutoff.
+
+The preliminary directory count went from 66 to 70. Five additional
+self-funded course sheets passed. One previously included sheet with a
+seat-dependent cutoff went back to review. A separate distance option
+needed both the physical address and an explicit remote attendance offer.
+Verified 16 localized detail renders and the audit evidence for eight
+course sheets. No LLM verdict or live deployment is implied by this replay.
+
+The local comparison tool reconciled 11 consecutive historical manifests.
+Between December 26 and the last December 27 scan, the 51 additional open
+records comprised 39 from new sources, 10 from continuing sources and two
+from discovery. Comparing only the directory totals would overstate the
+contribution of new sources. Preserve reports per synchronized full-scan
+commit, including queued pushes, and keep them outside the published site.
