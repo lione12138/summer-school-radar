@@ -32,7 +32,7 @@
 <link href="feed.xml" rel="alternate" title="Summa" type="application/rss+xml"/>
 <link href="assets/css/base-2dd14be5f0e86bcc.css" rel="stylesheet"/>
 <link href="assets/css/home-ceea9db4e6424676.css" rel="stylesheet"/>
-<link href="assets/css/opportunities-f230d66c0e02e724.css" rel="stylesheet"/>
+<link href="assets/css/opportunities-bba6244242803322.css" rel="stylesheet"/>
 <link href="assets/css/directory-63723c2dfa96dc4f.css" rel="stylesheet"/>
 <link href="assets/css/bookmarks-327e4c6ff97ef4bc.css" rel="stylesheet"/>
 <script type="application/ld+json">[
@@ -149,7 +149,7 @@
   }
 ]</script>
 <link href="https://summamap.com/en/explore-9.html" hreflang="x-default" rel="alternate"/><link href="https://summamap.com/en/explore-9.html" hreflang="en" rel="alternate"/><link href="https://summamap.com/zh/explore-9.html" hreflang="zh-Hans" rel="alternate"/></head>
-<body class="home-page" data-chunks='{"en": ["explore-en-d5ebf02c53e7588c.json", "explore-en-2f63b5141d96a9e5.json", "explore-en-b5b261be38592e7c.json", "explore-en-b7bac38c3687f471.json", "explore-en-49ffe9d3eb68937f.json", "explore-en-2a8b6b058ac04c54.json", "explore-en-5af3b0ff506a4173.json", "explore-en-e1b7e4f9155d7205.json", "explore-en-54fff57395a3ca2e.json", "explore-en-a8e3c5bbb1830120.json", "explore-en-1699193938d7ccf3.json", "explore-en-beafeb154e6d7507.json", "explore-en-ad49c4b45211d6eb.json", "explore-en-10719ddd8c1ecd90.json"], "zh": ["explore-zh-dfbbf866872f8d90.json", "explore-zh-0939b81ba9a475e7.json", "explore-zh-0221f2e49e5f9e28.json", "explore-zh-fdc82526e1ddd72c.json", "explore-zh-02c174dde53dc28b.json", "explore-zh-948aca9a5d04e065.json", "explore-zh-e0cbcff2c4e1bd0d.json", "explore-zh-21a12f76386207c5.json", "explore-zh-bfbbb9dfb1014761.json", "explore-zh-d9b7ea354288bcb3.json", "explore-zh-b0be5e313902bc29.json", "explore-zh-ac33dfabe51fc03d.json", "explore-zh-e48758cc95dfcb4d.json", "explore-zh-68b27d36ee2cb7e3.json"]}' data-directory="explore" data-index="explore-8cf2ace59ff847a6.json" data-language="en" data-page="9" data-text="explore-search-e14b67cadce824ea.json">
+<body class="home-page" data-chunks='{"en": ["explore-en-b2cfe7096a897c5e.json", "explore-en-d0c851e26effb143.json", "explore-en-e58e15ca3ac25fcf.json", "explore-en-b179d1c9f566a1d3.json", "explore-en-dc47c4b11bfd85f8.json", "explore-en-bfaa4d5e17a58703.json", "explore-en-a768f1ba9e5c497f.json", "explore-en-fe2dd0ede9aaca31.json", "explore-en-34ff21dfa29b6fb8.json", "explore-en-ec2f4782e9ab14c2.json", "explore-en-8639b04c86212530.json", "explore-en-8d6af510120ab337.json", "explore-en-a8040c547b9526dc.json", "explore-en-0d36f9946f96f08b.json"], "zh": ["explore-zh-e49ef8a2664e9df8.json", "explore-zh-a69dccc3b9d43bd5.json", "explore-zh-6b359dcc94a05429.json", "explore-zh-bee2d5dbdee842d1.json", "explore-zh-a206b04dff4b52d1.json", "explore-zh-1b5fc9e5627d3dda.json", "explore-zh-01a62f9b05a4f446.json", "explore-zh-3b10f8186c4f7bd8.json", "explore-zh-9737cf692a83cedb.json", "explore-zh-560b58de4c6427c5.json", "explore-zh-b37a3332eda71686.json", "explore-zh-a9a7e0dceb7c9307.json", "explore-zh-ab4a502165dfd76a.json", "explore-zh-0dbc45823c810a80.json"]}' data-directory="explore" data-index="explore-88db1ca2df8a98cb.json" data-language="en" data-page="9" data-text="explore-search-e14b67cadce824ea.json">
 <a class="skip-link" data-i18n="nav.skip" href="#main-content">Skip to content</a>
 <nav aria-label="Main navigation" class="topbar" data-i18n-aria-label="nav.primary">
 <div class="wrap bar">
@@ -378,6 +378,36 @@
 <option data-i18n="filter.new.today" value="true">New today</option>
 </select>
 </div>
+<div class="filter-group filter-eligibility">
+<label for="filter-access">Who can apply</label>
+<select aria-describedby="eligibility-hint" id="filter-access">
+<option value="">All</option>
+<option value="worldwide">Worldwide</option>
+<option value="asia_enrolment">Study in Asia required</option>
+<option value="asia_invited">Asia students invited</option>
+<option value="europe_enrolment">Study in Europe required</option>
+<option value="us_enrolment">US study required</option>
+<option value="us_f1">US F-1 student route</option>
+<option value="us_visa">US visa conditions</option>
+<option value="us_status">US status required</option>
+<option value="non_chinese">Non-Chinese nationals</option>
+<option value="nationality_or_residence">Other citizenship rules</option>
+<option value="enrolment_list">Countries of study</option>
+<option value="partner_institution">Institution list</option>
+<option value="nomination">Nomination required</option>
+<option value="nationality_priority">Geographic preference</option>
+<option value="unconfirmed">Scope unconfirmed</option>
+</select>
+</div>
+<div class="filter-group filter-eligibility">
+<label for="filter-condition">Age, enrolment or aid</label>
+<select aria-describedby="eligibility-hint" id="filter-condition">
+<option value="">All</option>
+<option value="study">Age or enrolment</option>
+<option value="aid">Funding eligibility</option>
+</select>
+<small data-i18n="filter.eligibility" id="eligibility-hint">Check admission and funding separately. An unconfirmed scope may still have restrictions.</small>
+</div>
 <details class="filter-extra" id="filter-extra">
 <summary data-i18n="filter.extra">Location, stage, deadline and support</summary>
 <div class="filter-group">
@@ -518,7 +548,7 @@
 </tr>
 </thead>
 <tbody>
-<tr data-benefit="" data-confidence="1.0" data-country="Germany" data-date="2027-02-05" data-deadline="open" data-edition="mpilhlt-summer-academy:2027" data-funding="competitive" data-level="phd" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="history|law">
+<tr data-access="unconfirmed" data-benefit="" data-condition="" data-confidence="1.0" data-country="Germany" data-date="2027-02-05" data-deadline="open" data-edition="mpilhlt-summer-academy:2027" data-funding="competitive" data-level="phd" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="history|law">
 <td class="call-title">
 <a href="opportunities/mpilhlt-summer-academy-2027-2b2a7e3d.html">CfA: Max Planck Summer Academy for Legal History 2027
 </a>
@@ -552,7 +582,8 @@
 <span>scholarship · amount not stated
 </span>
 </td>
-<td class="call-topics">history, law
+<td class="call-topics">
+history, law
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="mpilhlt-summer-academy:2027" hidden="" type="button">Save</button>
@@ -564,7 +595,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="" data-confidence="1.0" data-country="" data-date="2027-02-05" data-deadline="open" data-edition="ucsd-engineers-exploration:2027" data-funding="competitive" data-level="undergraduate" data-month="2027-02" data-new="false" data-programme-kind="summer-research" data-status="competitive" data-topics="computer vision|robotics|design">
+<tr data-access="unconfirmed" data-benefit="" data-condition="study" data-confidence="1.0" data-country="" data-date="2027-02-05" data-deadline="open" data-edition="ucsd-engineers-exploration:2027" data-funding="competitive" data-level="undergraduate" data-month="2027-02" data-new="false" data-programme-kind="summer-research" data-status="competitive" data-topics="computer vision|robotics|design">
 <td class="call-title">
 <a href="opportunities/ucsd-engineers-exploration-2027-28d800fb.html">UC San Diego Engineers for Exploration Summer Research Program
 </a>
@@ -598,7 +629,11 @@
 <span>Fee not stated · primary funding sources are limited to U.S. citizens and permanent residents.
 </span>
 </td>
-<td class="call-topics">computer vision, robotics, design
+<td class="call-topics">
+<a class="call-checks" href="opportunities/ucsd-engineers-exploration-2027-28d800fb.html#application-check">
+<span data-check="study"><strong>Age or enrolment</strong> Undergraduate enrolment in autumn 2027</span>
+</a>
+computer vision, robotics, design
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="ucsd-engineers-exploration:2027" hidden="" type="button">Save</button>
@@ -610,7 +645,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="" data-confidence="0.0" data-country="Senegal" data-date="2027-02-07" data-deadline="open" data-edition="https://cimpa.info/en/ecoles/atelier-collaboratif-en-geometrie-algebre-theorie-des-nombres-et-applications#2027-06-07" data-funding="competitive" data-level="" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="mathematics">
+<tr data-access="unconfirmed" data-benefit="" data-condition="aid" data-confidence="0.0" data-country="Senegal" data-date="2027-02-07" data-deadline="open" data-edition="https://cimpa.info/en/ecoles/atelier-collaboratif-en-geometrie-algebre-theorie-des-nombres-et-applications#2027-06-07" data-funding="competitive" data-level="" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="mathematics">
 <td class="call-title">
 <a href="opportunities/https-cimpa-info-en-ecoles-atelier-collaboratif-en-geometrie-algebre-t-49a2d834.html">Atelier collaboratif en géométrie, algèbre, théorie des nombres et applications
 </a>
@@ -644,7 +679,11 @@
 <span>Fee EUR 0 · Only participants from developing countries (as defined by the IMU classification ) are eligible for funding. When you apply, you will be asked for an estimate of the cost of your trip. Requests in excess of €1,000 will only be considered in exceptional circumstances. In all cases, partial funding may be granted.
 </span>
 </td>
-<td class="call-topics">mathematics
+<td class="call-topics">
+<a class="call-checks" href="opportunities/https-cimpa-info-en-ecoles-atelier-collaboratif-en-geometrie-algebre-t-49a2d834.html#application-check">
+<span data-check="aid"><strong>Funding eligibility</strong> Funding restricted to participants from IMU-listed developing countries</span>
+</a>
+mathematics
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="https://cimpa.info/en/ecoles/atelier-collaboratif-en-geometrie-algebre-theorie-des-nombres-et-applications#2027-06-07" hidden="" type="button">Save</button>
@@ -656,7 +695,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="travel" data-confidence="1.0" data-country="United States" data-date="2027-02-08" data-deadline="open" data-edition="cesm-tutorial:2027" data-funding="competitive" data-level="postdoc" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="climate">
+<tr data-access="unconfirmed" data-benefit="travel" data-condition="" data-confidence="1.0" data-country="United States" data-date="2027-02-08" data-deadline="open" data-edition="cesm-tutorial:2027" data-funding="competitive" data-level="postdoc" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="climate">
 <td class="call-title">
 <a href="opportunities/cesm-tutorial-2027-a4bb1154.html">CESM Tutorial 2027
 </a>
@@ -690,7 +729,8 @@
 <span>Fee EUR 0 · Some travel support may be available to selected applicants.
 </span>
 </td>
-<td class="call-topics">climate
+<td class="call-topics">
+climate
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="cesm-tutorial:2027" hidden="" type="button">Save</button>
@@ -702,7 +742,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="waiver" data-confidence="1.0" data-country="Austria" data-date="2027-02-10" data-deadline="open" data-edition="vienna-transnational-crime-justice:2027" data-funding="competitive" data-level="undergraduate|master|phd|early-career" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="criminal justice|law|international law">
+<tr data-access="unconfirmed" data-benefit="waiver" data-condition="" data-confidence="1.0" data-country="Austria" data-date="2027-02-10" data-deadline="open" data-edition="vienna-transnational-crime-justice:2027" data-funding="competitive" data-level="undergraduate|master|phd|early-career" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="criminal justice|law|international law">
 <td class="call-title">
 <a href="opportunities/vienna-transnational-crime-justice-2027-1206d4f4.html">Vienna International Summer School on Transnational Crime and Justice in partnership with the Alliance of NGOs on Crime Prevention and Cr...
 </a>
@@ -736,7 +776,8 @@
 <span>tuition waiver · Check official coverage conditions
 </span>
 </td>
-<td class="call-topics">criminal justice, law, international law
+<td class="call-topics">
+criminal justice, law, international law
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="vienna-transnational-crime-justice:2027" hidden="" type="button">Save</button>
@@ -748,7 +789,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="" data-confidence="0.0" data-country="Burundi" data-date="2027-02-14" data-deadline="open" data-edition="https://cimpa.info/en/ecoles/statistics-health#2027-06-14" data-funding="competitive" data-level="" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="statistics|data science">
+<tr data-access="unconfirmed" data-benefit="" data-condition="aid" data-confidence="0.0" data-country="Burundi" data-date="2027-02-14" data-deadline="open" data-edition="https://cimpa.info/en/ecoles/statistics-health#2027-06-14" data-funding="competitive" data-level="" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="statistics|data science">
 <td class="call-title">
 <a href="opportunities/https-cimpa-info-en-ecoles-statistics-health-2027-06-14-1cba05b6.html">Statistics for health
 </a>
@@ -782,7 +823,11 @@
 <span>Fee EUR 0 · Only participants from developing countries (as defined by the IMU classification ) are eligible for funding. When you apply, you will be asked for an estimate of the cost of your trip. Requests in excess of €1,000 will only be considered in exceptional circumstances. In all cases, partial funding may be granted.
 </span>
 </td>
-<td class="call-topics">statistics, data science
+<td class="call-topics">
+<a class="call-checks" href="opportunities/https-cimpa-info-en-ecoles-statistics-health-2027-06-14-1cba05b6.html#application-check">
+<span data-check="aid"><strong>Funding eligibility</strong> Funding restricted to participants from IMU-listed developing countries</span>
+</a>
+statistics, data science
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="https://cimpa.info/en/ecoles/statistics-health#2027-06-14" hidden="" type="button">Save</button>
@@ -794,7 +839,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="salary" data-confidence="1.0" data-country="United States" data-date="2027-02-15" data-deadline="open" data-edition="princeton-computer-science-reu:2027" data-funding="competitive" data-level="undergraduate" data-month="2027-02" data-new="false" data-programme-kind="summer-research" data-status="competitive" data-topics="artificial intelligence|machine learning|data science|cybersecurity|data analysis|robotics|mathematics">
+<tr data-access="unconfirmed" data-benefit="salary" data-condition="" data-confidence="1.0" data-country="United States" data-date="2027-02-15" data-deadline="open" data-edition="princeton-computer-science-reu:2027" data-funding="competitive" data-level="undergraduate" data-month="2027-02" data-new="false" data-programme-kind="summer-research" data-status="competitive" data-topics="artificial intelligence|machine learning|data science|cybersecurity|data analysis|robotics|mathematics">
 <td class="call-title">
 <a href="opportunities/princeton-computer-science-reu-2027-1788fb8a.html">Princeton Research Experience for Undergraduate Students
 </a>
@@ -828,7 +873,8 @@
 <span>stipend · Check award terms
 </span>
 </td>
-<td class="call-topics">artificial intelligence, machine learning, data science, cybersecurity
+<td class="call-topics">
+artificial intelligence, machine learning, data science, cybersecurity
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="princeton-computer-science-reu:2027" hidden="" type="button">Save</button>
@@ -840,7 +886,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="waiver" data-confidence="1.0" data-country="Spain" data-date="2027-02-15" data-deadline="open" data-edition="edition:06beedd159e4717c" data-funding="competitive" data-level="phd|postdoc" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="virology|biophysics|structural biology|imaging">
+<tr data-access="unconfirmed" data-benefit="waiver" data-condition="" data-confidence="1.0" data-country="Spain" data-date="2027-02-15" data-deadline="open" data-edition="edition:06beedd159e4717c" data-funding="competitive" data-level="phd|postdoc" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="virology|biophysics|structural biology|imaging">
 <td class="call-title">
 <a href="opportunities/physical-virology-from-form-to-function-ff0387c1.html">Physical virology: from form to function
 </a>
@@ -874,7 +920,8 @@
 <span>EUR 850 (students/postdocs); EUR 1400 (academic); EUR 1800 (industry) · Competitive FEBS registration grants of up to EUR 800 for early-career scientists.
 </span>
 </td>
-<td class="call-topics">virology, biophysics, structural biology, imaging
+<td class="call-topics">
+virology, biophysics, structural biology, imaging
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="edition:06beedd159e4717c" hidden="" type="button">Save</button>
@@ -886,7 +933,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="" data-confidence="0.35" data-country="Colombia" data-date="2027-02-21" data-deadline="open" data-edition="https://cimpa.info/en/ecoles/algebraic-geometry-vi-elga#2027-06-21" data-funding="competitive" data-level="graduate" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="mathematics">
+<tr data-access="unconfirmed" data-benefit="" data-condition="aid" data-confidence="0.35" data-country="Colombia" data-date="2027-02-21" data-deadline="open" data-edition="https://cimpa.info/en/ecoles/algebraic-geometry-vi-elga#2027-06-21" data-funding="competitive" data-level="graduate" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="mathematics">
 <td class="call-title">
 <a href="opportunities/https-cimpa-info-en-ecoles-algebraic-geometry-vi-elga-2027-06-21-01529822.html">Algebraic Geometry (VI ELGA)
 </a>
@@ -920,7 +967,11 @@
 <span>Fee EUR 0 · Only participants from developing countries (as defined by the IMU classification ) are eligible for funding. When you apply, you will be asked for an estimate of the cost of your trip. Requests in excess of €1,000 will only be considered in exceptional circumstances. In all cases, partial funding may be granted.
 </span>
 </td>
-<td class="call-topics">mathematics
+<td class="call-topics">
+<a class="call-checks" href="opportunities/https-cimpa-info-en-ecoles-algebraic-geometry-vi-elga-2027-06-21-01529822.html#application-check">
+<span data-check="aid"><strong>Funding eligibility</strong> Funding restricted to participants from IMU-listed developing countries</span>
+</a>
+mathematics
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="https://cimpa.info/en/ecoles/algebraic-geometry-vi-elga#2027-06-21" hidden="" type="button">Save</button>
@@ -932,7 +983,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="" data-confidence="0.0" data-country="Kenya" data-date="2027-02-28" data-deadline="open" data-edition="https://cimpa.info/en/ecoles/fundamentals-density-functional-theory#2027-06-28" data-funding="competitive" data-level="" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="geology|astrophysics|chemistry|materials science">
+<tr data-access="unconfirmed" data-benefit="" data-condition="aid" data-confidence="0.0" data-country="Kenya" data-date="2027-02-28" data-deadline="open" data-edition="https://cimpa.info/en/ecoles/fundamentals-density-functional-theory#2027-06-28" data-funding="competitive" data-level="" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="geology|astrophysics|chemistry|materials science">
 <td class="call-title">
 <a href="opportunities/https-cimpa-info-en-ecoles-fundamentals-density-functional-theory-2027-d8d83e87.html">Fundamentals of Density Functional Theory
 </a>
@@ -966,7 +1017,11 @@
 <span>Fee EUR 0 · Only participants from developing countries (as defined by the IMU classification ) are eligible for funding. When you apply, you will be asked for an estimate of the cost of your trip. Requests in excess of €1,000 will only be considered in exceptional circumstances. In all cases, partial funding may be granted.
 </span>
 </td>
-<td class="call-topics">geology, astrophysics, chemistry, materials science
+<td class="call-topics">
+<a class="call-checks" href="opportunities/https-cimpa-info-en-ecoles-fundamentals-density-functional-theory-2027-d8d83e87.html#application-check">
+<span data-check="aid"><strong>Funding eligibility</strong> Funding restricted to participants from IMU-listed developing countries</span>
+</a>
+geology, astrophysics, chemistry, materials science
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="https://cimpa.info/en/ecoles/fundamentals-density-functional-theory#2027-06-28" hidden="" type="button">Save</button>
@@ -978,7 +1033,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="" data-confidence="0.0" data-country="Madagascar" data-date="2027-02-28" data-deadline="open" data-edition="https://cimpa.info/en/ecoles/fondements-mathematiques-de-linformatique#2027-06-28" data-funding="competitive" data-level="" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="mathematics|computer science">
+<tr data-access="unconfirmed" data-benefit="" data-condition="aid" data-confidence="0.0" data-country="Madagascar" data-date="2027-02-28" data-deadline="open" data-edition="https://cimpa.info/en/ecoles/fondements-mathematiques-de-linformatique#2027-06-28" data-funding="competitive" data-level="" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="mathematics|computer science">
 <td class="call-title">
 <a href="opportunities/https-cimpa-info-en-ecoles-fondements-mathematiques-de-linformatique-2-dcac2d0d.html">Fondements mathématiques de l'informatique
 </a>
@@ -1012,7 +1067,11 @@
 <span>Fee EUR 0 · Only participants from developing countries (as defined by the IMU classification ) are eligible for funding. When you apply, you will be asked for an estimate of the cost of your trip. Requests in excess of €1,000 will only be considered in exceptional circumstances. In all cases, partial funding may be granted.
 </span>
 </td>
-<td class="call-topics">mathematics, computer science
+<td class="call-topics">
+<a class="call-checks" href="opportunities/https-cimpa-info-en-ecoles-fondements-mathematiques-de-linformatique-2-dcac2d0d.html#application-check">
+<span data-check="aid"><strong>Funding eligibility</strong> Funding restricted to participants from IMU-listed developing countries</span>
+</a>
+mathematics, computer science
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="https://cimpa.info/en/ecoles/fondements-mathematiques-de-linformatique#2027-06-28" hidden="" type="button">Save</button>
@@ -1024,7 +1083,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="lodging" data-confidence="1.0" data-country="Germany" data-date="2027-03-01" data-deadline="open" data-edition="recoment-trier-summer-school:2027" data-funding="competitive" data-level="master|phd|postdoc" data-month="2027-03" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="climate|climate change">
+<tr data-access="unconfirmed" data-benefit="lodging" data-condition="" data-confidence="1.0" data-country="Germany" data-date="2027-03-01" data-deadline="open" data-edition="recoment-trier-summer-school:2027" data-funding="competitive" data-level="master|phd|postdoc" data-month="2027-03" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="climate|climate change">
 <td class="call-title">
 <a href="opportunities/recoment-trier-summer-school-2027-38339d0b.html">Summer School Trier 2027
 </a>
@@ -1058,7 +1117,8 @@
 <span>Fee EUR 0 · There are no registration fees associated with the summer school. Refreshments and lunches during the workshop as well as accommodation (incl. breakfast) for four nights (June 15-19, 2027) for early-career participants will be covered by the LSC RECOMENT. Participants are asked to make their own travel arrangements and cover their travel costs to and from Trier University.
 </span>
 </td>
-<td class="call-topics">climate, climate change
+<td class="call-topics">
+climate, climate change
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="recoment-trier-summer-school:2027" hidden="" type="button">Save</button>
@@ -1070,7 +1130,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="" data-confidence="1.0" data-country="Italy" data-date="2027-03-05" data-deadline="open" data-edition="edition:a11b3517431b0473" data-funding="competitive" data-level="" data-month="2027-03" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="climate|climate change|climate extremes">
+<tr data-access="unconfirmed" data-benefit="" data-condition="" data-confidence="1.0" data-country="Italy" data-date="2027-03-05" data-deadline="open" data-edition="edition:a11b3517431b0473" data-funding="competitive" data-level="" data-month="2027-03" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="climate|climate change|climate extremes">
 <td class="call-title">
 <a href="opportunities/8th-summer-school-on-theory-mechanisms-and-hierarchical-modelling-of-c-dce73604.html">8th Summer School on Theory, Mechanisms and Hierarchical Modelling of Climate Dynamics: Global Waves, Local Extremes
 </a>
@@ -1104,7 +1164,8 @@
 <span>Fee EUR 0 · A limited number of grants are available to support the attendance of selected participants, with priority given to participants from developing countries.
 </span>
 </td>
-<td class="call-topics">climate, climate change, climate extremes
+<td class="call-topics">
+climate, climate change, climate extremes
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="edition:a11b3517431b0473" hidden="" type="button">Save</button>
@@ -1116,7 +1177,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="" data-confidence="0.0" data-country="Morocco" data-date="2027-03-05" data-deadline="open" data-edition="https://cimpa.info/en/ecoles/modelisation-mathematiques-et-intelligence-artificielle-au-service-des-sciences-de-la-sante#2027-07-05" data-funding="competitive" data-level="" data-month="2027-03" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="mathematics|artificial intelligence">
+<tr data-access="unconfirmed" data-benefit="" data-condition="aid" data-confidence="0.0" data-country="Morocco" data-date="2027-03-05" data-deadline="open" data-edition="https://cimpa.info/en/ecoles/modelisation-mathematiques-et-intelligence-artificielle-au-service-des-sciences-de-la-sante#2027-07-05" data-funding="competitive" data-level="" data-month="2027-03" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="mathematics|artificial intelligence">
 <td class="call-title">
 <a href="opportunities/https-cimpa-info-en-ecoles-modelisation-mathematiques-et-intelligence--cbb03ff2.html">Modélisation mathématiques et intelligence artificielle au service des sciences de la santé et de l’environnement
 </a>
@@ -1150,7 +1211,11 @@
 <span>Fee EUR 0 · Only participants from developing countries (as defined by the IMU classification ) are eligible for funding. When you apply, you will be asked for an estimate of the cost of your trip. Requests in excess of €1,000 will only be considered in exceptional circumstances. In all cases, partial funding may be granted.
 </span>
 </td>
-<td class="call-topics">mathematics, artificial intelligence
+<td class="call-topics">
+<a class="call-checks" href="opportunities/https-cimpa-info-en-ecoles-modelisation-mathematiques-et-intelligence--cbb03ff2.html#application-check">
+<span data-check="aid"><strong>Funding eligibility</strong> Funding restricted to participants from IMU-listed developing countries</span>
+</a>
+mathematics, artificial intelligence
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="https://cimpa.info/en/ecoles/modelisation-mathematiques-et-intelligence-artificielle-au-service-des-sciences-de-la-sante#2027-07-05" hidden="" type="button">Save</button>
@@ -1162,7 +1227,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="" data-confidence="0.0" data-country="El Salvador" data-date="2027-03-11" data-deadline="open" data-edition="https://cimpa.info/en/ecoles/modern-techniques-analysis-and-differential-geometry#2027-07-11" data-funding="competitive" data-level="" data-month="2027-03" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="mathematics">
+<tr data-access="unconfirmed" data-benefit="" data-condition="aid" data-confidence="0.0" data-country="El Salvador" data-date="2027-03-11" data-deadline="open" data-edition="https://cimpa.info/en/ecoles/modern-techniques-analysis-and-differential-geometry#2027-07-11" data-funding="competitive" data-level="" data-month="2027-03" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="mathematics">
 <td class="call-title">
 <a href="opportunities/https-cimpa-info-en-ecoles-modern-techniques-analysis-and-differential-d4c0afc2.html">Modern Techniques in Analysis and Differential Geometry
 </a>
@@ -1196,7 +1261,11 @@
 <span>Fee EUR 0 · Only participants from developing countries (as defined by the IMU classification ) are eligible for funding. When you apply, you will be asked for an estimate of the cost of your trip. Requests in excess of €1,000 will only be considered in exceptional circumstances. In all cases, partial funding may be granted.
 </span>
 </td>
-<td class="call-topics">mathematics
+<td class="call-topics">
+<a class="call-checks" href="opportunities/https-cimpa-info-en-ecoles-modern-techniques-analysis-and-differential-d4c0afc2.html#application-check">
+<span data-check="aid"><strong>Funding eligibility</strong> Funding restricted to participants from IMU-listed developing countries</span>
+</a>
+mathematics
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="https://cimpa.info/en/ecoles/modern-techniques-analysis-and-differential-geometry#2027-07-11" hidden="" type="button">Save</button>
@@ -1268,8 +1337,8 @@
 </footer>
 <!-- Summa | canonical: https://summamap.com/ | data CC BY 4.0, attribution and link back required | SSR-CANON-7q3v9x2k8m4w -->
 <span aria-hidden="true" class="src-credit">Source: Summa — https://summamap.com/ — reuse under CC BY 4.0 with attribution. SSR-CANON-7q3v9x2k8m4w</span>
-<script src="assets/js/bookmarks-e3a8837b7bda1109.js"></script>
-<script src="assets/js/filters-46758c56de9b78d1.js"></script>
+<script src="assets/js/bookmarks-f768f523cf11c16d.js"></script>
+<script src="assets/js/filters-4d99a1f63665e3f4.js"></script>
 <script src="assets/js/theme-10fa9136ddb4a656.js"></script>
 <script data-cf-beacon='{"token":"f65282c4900d476e9e4d19495c33f6ab"}' defer="" src="https://static.cloudflareinsights.com/beacon.min.js"></script>
 </body>

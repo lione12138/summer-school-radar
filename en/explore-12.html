@@ -32,7 +32,7 @@
 <link href="../feed.xml" rel="alternate" title="Summa" type="application/rss+xml"/>
 <link href="../assets/css/base-2dd14be5f0e86bcc.css" rel="stylesheet"/>
 <link href="../assets/css/home-ceea9db4e6424676.css" rel="stylesheet"/>
-<link href="../assets/css/opportunities-f230d66c0e02e724.css" rel="stylesheet"/>
+<link href="../assets/css/opportunities-bba6244242803322.css" rel="stylesheet"/>
 <link href="../assets/css/directory-63723c2dfa96dc4f.css" rel="stylesheet"/>
 <link href="../assets/css/bookmarks-327e4c6ff97ef4bc.css" rel="stylesheet"/>
 <script type="application/ld+json">[
@@ -150,7 +150,7 @@
   }
 ]</script>
 <link href="https://summamap.com/en/explore-12.html" hreflang="x-default" rel="alternate"/><link href="https://summamap.com/en/explore-12.html" hreflang="en" rel="alternate"/><link href="https://summamap.com/zh/explore-12.html" hreflang="zh-Hans" rel="alternate"/></head>
-<body class="home-page" data-chunks='{"en": ["explore-en-d5ebf02c53e7588c.json", "explore-en-2f63b5141d96a9e5.json", "explore-en-b5b261be38592e7c.json", "explore-en-b7bac38c3687f471.json", "explore-en-49ffe9d3eb68937f.json", "explore-en-2a8b6b058ac04c54.json", "explore-en-5af3b0ff506a4173.json", "explore-en-e1b7e4f9155d7205.json", "explore-en-54fff57395a3ca2e.json", "explore-en-a8e3c5bbb1830120.json", "explore-en-1699193938d7ccf3.json", "explore-en-beafeb154e6d7507.json", "explore-en-ad49c4b45211d6eb.json", "explore-en-10719ddd8c1ecd90.json"], "zh": ["explore-zh-dfbbf866872f8d90.json", "explore-zh-0939b81ba9a475e7.json", "explore-zh-0221f2e49e5f9e28.json", "explore-zh-fdc82526e1ddd72c.json", "explore-zh-02c174dde53dc28b.json", "explore-zh-948aca9a5d04e065.json", "explore-zh-e0cbcff2c4e1bd0d.json", "explore-zh-21a12f76386207c5.json", "explore-zh-bfbbb9dfb1014761.json", "explore-zh-d9b7ea354288bcb3.json", "explore-zh-b0be5e313902bc29.json", "explore-zh-ac33dfabe51fc03d.json", "explore-zh-e48758cc95dfcb4d.json", "explore-zh-68b27d36ee2cb7e3.json"]}' data-directory="explore" data-index="explore-8cf2ace59ff847a6.json" data-language="en" data-page="12" data-text="explore-search-e14b67cadce824ea.json">
+<body class="home-page" data-chunks='{"en": ["explore-en-b2cfe7096a897c5e.json", "explore-en-d0c851e26effb143.json", "explore-en-e58e15ca3ac25fcf.json", "explore-en-b179d1c9f566a1d3.json", "explore-en-dc47c4b11bfd85f8.json", "explore-en-bfaa4d5e17a58703.json", "explore-en-a768f1ba9e5c497f.json", "explore-en-fe2dd0ede9aaca31.json", "explore-en-34ff21dfa29b6fb8.json", "explore-en-ec2f4782e9ab14c2.json", "explore-en-8639b04c86212530.json", "explore-en-8d6af510120ab337.json", "explore-en-a8040c547b9526dc.json", "explore-en-0d36f9946f96f08b.json"], "zh": ["explore-zh-e49ef8a2664e9df8.json", "explore-zh-a69dccc3b9d43bd5.json", "explore-zh-6b359dcc94a05429.json", "explore-zh-bee2d5dbdee842d1.json", "explore-zh-a206b04dff4b52d1.json", "explore-zh-1b5fc9e5627d3dda.json", "explore-zh-01a62f9b05a4f446.json", "explore-zh-3b10f8186c4f7bd8.json", "explore-zh-9737cf692a83cedb.json", "explore-zh-560b58de4c6427c5.json", "explore-zh-b37a3332eda71686.json", "explore-zh-a9a7e0dceb7c9307.json", "explore-zh-ab4a502165dfd76a.json", "explore-zh-0dbc45823c810a80.json"]}' data-directory="explore" data-index="explore-88db1ca2df8a98cb.json" data-language="en" data-page="12" data-text="explore-search-e14b67cadce824ea.json">
 <a class="skip-link" data-i18n="nav.skip" href="#main-content">Skip to content</a>
 <nav aria-label="Main navigation" class="topbar" data-i18n-aria-label="nav.primary">
 <div class="wrap bar">
@@ -379,6 +379,36 @@
 <option data-i18n="filter.new.today" value="true">New today</option>
 </select>
 </div>
+<div class="filter-group filter-eligibility">
+<label for="filter-access">Who can apply</label>
+<select aria-describedby="eligibility-hint" id="filter-access">
+<option value="">All</option>
+<option value="worldwide">Worldwide</option>
+<option value="asia_enrolment">Study in Asia required</option>
+<option value="asia_invited">Asia students invited</option>
+<option value="europe_enrolment">Study in Europe required</option>
+<option value="us_enrolment">US study required</option>
+<option value="us_f1">US F-1 student route</option>
+<option value="us_visa">US visa conditions</option>
+<option value="us_status">US status required</option>
+<option value="non_chinese">Non-Chinese nationals</option>
+<option value="nationality_or_residence">Other citizenship rules</option>
+<option value="enrolment_list">Countries of study</option>
+<option value="partner_institution">Institution list</option>
+<option value="nomination">Nomination required</option>
+<option value="nationality_priority">Geographic preference</option>
+<option value="unconfirmed">Scope unconfirmed</option>
+</select>
+</div>
+<div class="filter-group filter-eligibility">
+<label for="filter-condition">Age, enrolment or aid</label>
+<select aria-describedby="eligibility-hint" id="filter-condition">
+<option value="">All</option>
+<option value="study">Age or enrolment</option>
+<option value="aid">Funding eligibility</option>
+</select>
+<small data-i18n="filter.eligibility" id="eligibility-hint">Check admission and funding separately. An unconfirmed scope may still have restrictions.</small>
+</div>
 <details class="filter-extra" id="filter-extra">
 <summary data-i18n="filter.extra">Location, stage, deadline and support</summary>
 <div class="filter-group">
@@ -519,7 +549,7 @@
 </tr>
 </thead>
 <tbody>
-<tr data-benefit="" data-confidence="1.0" data-country="Canada" data-date="2027-01-15" data-deadline="open" data-edition="ofi-good-oars:2027" data-funding="self-funded" data-level="phd|early-career" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="high-quality" data-topics="climate|sustainability|action research">
+<tr data-access="unconfirmed" data-benefit="" data-condition="" data-confidence="1.0" data-country="Canada" data-date="2027-01-15" data-deadline="open" data-edition="ofi-good-oars:2027" data-funding="self-funded" data-level="phd|early-career" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="high-quality" data-topics="climate|sustainability|action research">
 <td class="call-title">
 <a href="opportunities/ofi-good-oars-2027-aad7926a.html">GOOD-OARS Summer School 2027
 </a>
@@ -553,7 +583,8 @@
 <span>Fee about EUR 760
 </span>
 </td>
-<td class="call-topics">climate, sustainability, action research
+<td class="call-topics">
+climate, sustainability, action research
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="ofi-good-oars:2027" hidden="" type="button">Save</button>
@@ -565,7 +596,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="" data-confidence="1.0" data-country="" data-date="2027-01-15" data-deadline="open" data-edition="edition:67c64edf30073526" data-funding="self-funded" data-level="master|phd" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="high-quality" data-topics="economics|sustainability">
+<tr data-access="unconfirmed" data-benefit="" data-condition="" data-confidence="1.0" data-country="" data-date="2027-01-15" data-deadline="open" data-edition="edition:67c64edf30073526" data-funding="self-funded" data-level="master|phd" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="high-quality" data-topics="economics|sustainability">
 <td class="call-title">
 <a href="opportunities/paris-saclay-summer-school-in-economics-23b6e9f7.html">Paris-Saclay Summer School in Economics
 </a>
@@ -599,7 +630,8 @@
 <span>External participants — without accommodation €900 / External participants — with accommodation €2,000 / Students of the Université Paris-Saclay Free
 </span>
 </td>
-<td class="call-topics">economics, sustainability
+<td class="call-topics">
+economics, sustainability
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="edition:67c64edf30073526" hidden="" type="button">Save</button>
@@ -611,7 +643,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="" data-confidence="1.0" data-country="Faroe Islands" data-date="2027-01-31" data-deadline="open" data-edition="groningen-islas-summer-school:2027" data-funding="self-funded" data-level="" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="high-quality" data-topics="sustainability|climate|geography|history">
+<tr data-access="unconfirmed" data-benefit="" data-condition="" data-confidence="1.0" data-country="Faroe Islands" data-date="2027-01-31" data-deadline="open" data-edition="groningen-islas-summer-school:2027" data-funding="self-funded" data-level="" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="high-quality" data-topics="sustainability|climate|geography|history">
 <td class="call-title">
 <a href="opportunities/groningen-islas-summer-school-2027-f9f2788a.html">Islands as Lighthouses for Sustainability (ISLAS)
 </a>
@@ -645,7 +677,8 @@
 <span>Fee about EUR 450
 </span>
 </td>
-<td class="call-topics">sustainability, climate, geography, history
+<td class="call-topics">
+sustainability, climate, geography, history
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="groningen-islas-summer-school:2027" hidden="" type="button">Save</button>
@@ -657,7 +690,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="" data-confidence="0.0" data-country="Thailand" data-date="2027-02-15" data-deadline="open" data-edition="edition:5c292eddab0d25f1" data-funding="self-funded" data-level="master|phd" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="high-quality" data-topics="digital agriculture|climate change|crop modeling">
+<tr data-access="unconfirmed" data-benefit="" data-condition="" data-confidence="0.0" data-country="Thailand" data-date="2027-02-15" data-deadline="open" data-edition="edition:5c292eddab0d25f1" data-funding="self-funded" data-level="master|phd" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="high-quality" data-topics="digital agriculture|climate change|crop modeling">
 <td class="call-title">
 <a href="opportunities/ait-international-training-on-climate-resilient-digital-agriculture-20-a2b96a4b.html">AIT International Training on Climate-Resilient Digital Agriculture (2027)
 </a>
@@ -691,7 +724,8 @@
 <span>USD 1,350 includes accommodation, meals, local transport and field visits
 </span>
 </td>
-<td class="call-topics">digital agriculture, climate change, crop modeling
+<td class="call-topics">
+digital agriculture, climate change, crop modeling
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="edition:5c292eddab0d25f1" hidden="" type="button">Save</button>
@@ -703,7 +737,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="" data-confidence="1.0" data-country="" data-date="2027-03-19" data-deadline="open" data-edition="lucerne-law-and-the-popular:2027" data-funding="self-funded" data-level="graduate|postdoc" data-month="2027-03" data-new="false" data-programme-kind="research-school" data-status="high-quality" data-topics="law">
+<tr data-access="unconfirmed" data-benefit="" data-condition="" data-confidence="1.0" data-country="" data-date="2027-03-19" data-deadline="open" data-edition="lucerne-law-and-the-popular:2027" data-funding="self-funded" data-level="graduate|postdoc" data-month="2027-03" data-new="false" data-programme-kind="research-school" data-status="high-quality" data-topics="law">
 <td class="call-title">
 <a href="opportunities/lucerne-law-and-the-popular-2027-1be485cb.html">2027: Law and the Popular
 </a>
@@ -737,7 +771,8 @@
 <span>Fee about EUR 495
 </span>
 </td>
-<td class="call-topics">law
+<td class="call-topics">
+law
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="lucerne-law-and-the-popular:2027" hidden="" type="button">Save</button>
@@ -749,7 +784,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="" data-confidence="1.0" data-country="" data-date="2027-03-31" data-deadline="open" data-edition="nioz-marine-masters:2027" data-funding="self-funded" data-level="undergraduate|master" data-month="2027-03" data-new="false" data-programme-kind="research-school" data-status="high-quality" data-topics="oceanography|geology|ecology|data analysis|chemistry|marine biology">
+<tr data-access="nationality_or_residence" data-benefit="" data-condition="" data-confidence="1.0" data-country="" data-date="2027-03-31" data-deadline="open" data-edition="nioz-marine-masters:2027" data-funding="self-funded" data-level="undergraduate|master" data-month="2027-03" data-new="false" data-programme-kind="research-school" data-status="high-quality" data-topics="oceanography|geology|ecology|data analysis|chemistry|marine biology">
 <td class="call-title">
 <a href="opportunities/nioz-marine-masters-2027-86b5701d.html">Marine Masters Summer Course
 </a>
@@ -783,7 +818,11 @@
 <span>530 Euro for lodging and meals
 </span>
 </td>
-<td class="call-topics">oceanography, geology, ecology, data analysis
+<td class="call-topics">
+<a class="call-checks" href="opportunities/nioz-marine-masters-2027-86b5701d.html#application-check">
+<span data-check="access"><strong>Eligibility</strong> Nationality or residency rules apply</span>
+</a>
+oceanography, geology, ecology, data analysis
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="nioz-marine-masters:2027" hidden="" type="button">Save</button>
@@ -795,7 +834,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="" data-confidence="1.0" data-country="" data-date="2027-03-31" data-deadline="open" data-edition="pisa-ecological-economics:2027" data-funding="self-funded" data-level="undergraduate|master|phd" data-month="2027-03" data-new="false" data-programme-kind="research-school" data-status="high-quality" data-topics="economics|climate|sustainability|philosophy">
+<tr data-access="unconfirmed" data-benefit="" data-condition="" data-confidence="1.0" data-country="" data-date="2027-03-31" data-deadline="open" data-edition="pisa-ecological-economics:2027" data-funding="self-funded" data-level="undergraduate|master|phd" data-month="2027-03" data-new="false" data-programme-kind="research-school" data-status="high-quality" data-topics="economics|climate|sustainability|philosophy">
 <td class="call-title">
 <a href="opportunities/pisa-ecological-economics-2027-e7583e03.html">Back to the Roots of Ecological Economics
 </a>
@@ -829,7 +868,8 @@
 <span>Fee about EUR 500
 </span>
 </td>
-<td class="call-topics">economics, climate, sustainability, philosophy
+<td class="call-topics">
+economics, climate, sustainability, philosophy
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="pisa-ecological-economics:2027" hidden="" type="button">Save</button>
@@ -841,7 +881,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="" data-confidence="1.0" data-country="Germany" data-date="2027-04-30" data-deadline="open" data-edition="viadrina-european-human-rights:2027" data-funding="self-funded" data-level="" data-month="2027-04" data-new="false" data-programme-kind="research-school" data-status="high-quality" data-topics="law|international law">
+<tr data-access="unconfirmed" data-benefit="" data-condition="" data-confidence="1.0" data-country="Germany" data-date="2027-04-30" data-deadline="open" data-edition="viadrina-european-human-rights:2027" data-funding="self-funded" data-level="" data-month="2027-04" data-new="false" data-programme-kind="research-school" data-status="high-quality" data-topics="law|international law">
 <td class="call-title">
 <a href="opportunities/viadrina-european-human-rights-2027-074c5fcc.html">Summer School 2027: The European System of Human Rights Protection - Council of Europe, EU, OSCE • European University Viadrina
 </a>
@@ -875,7 +915,8 @@
 <span>Fee about EUR 590
 </span>
 </td>
-<td class="call-topics">law, international law
+<td class="call-topics">
+law, international law
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="viadrina-european-human-rights:2027" hidden="" type="button">Save</button>
@@ -887,7 +928,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="" data-confidence="1.0" data-country="Israel" data-date="2027-05-15" data-deadline="open" data-edition="bgu-summer-archaeology:2027" data-funding="self-funded" data-level="undergraduate|graduate" data-month="2027-05" data-new="false" data-programme-kind="research-school" data-status="high-quality" data-topics="archaeology|history">
+<tr data-access="unconfirmed" data-benefit="" data-condition="" data-confidence="1.0" data-country="Israel" data-date="2027-05-15" data-deadline="open" data-edition="bgu-summer-archaeology:2027" data-funding="self-funded" data-level="undergraduate|graduate" data-month="2027-05" data-new="false" data-programme-kind="research-school" data-status="high-quality" data-topics="archaeology|history">
 <td class="call-title">
 <a href="opportunities/bgu-summer-archaeology-2027-e140c44e.html">BGU Summer Archaeology Excavation Program
 </a>
@@ -928,7 +969,8 @@
 <span>$950 for one session, $1,830 for both sessions per person · Accommodation and meals included except on weekends
 </span>
 </td>
-<td class="call-topics">archaeology, history
+<td class="call-topics">
+archaeology, history
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="bgu-summer-archaeology:2027" hidden="" type="button">Save</button>
@@ -940,7 +982,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="" data-confidence="1.0" data-country="Lithuania" data-date="2027-05-21" data-deadline="open" data-edition="ktu-doctoral-summer-school:2027" data-funding="self-funded" data-level="phd" data-month="2027-05" data-new="false" data-programme-kind="research-school" data-status="high-quality" data-topics="artificial intelligence">
+<tr data-access="unconfirmed" data-benefit="" data-condition="" data-confidence="1.0" data-country="Lithuania" data-date="2027-05-21" data-deadline="open" data-edition="ktu-doctoral-summer-school:2027" data-funding="self-funded" data-level="phd" data-month="2027-05" data-new="false" data-programme-kind="research-school" data-status="high-quality" data-topics="artificial intelligence">
 <td class="call-title">
 <a href="opportunities/ktu-doctoral-summer-school-2027-7b7b0240.html">11th International PhD Summer School
 </a>
@@ -974,7 +1016,8 @@
 <span>Fee about EUR 450
 </span>
 </td>
-<td class="call-topics">artificial intelligence
+<td class="call-topics">
+artificial intelligence
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="ktu-doctoral-summer-school:2027" hidden="" type="button">Save</button>
@@ -986,7 +1029,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="" data-confidence="0.5" data-country="Greece" data-date="2027-06-04" data-deadline="open" data-edition="thrace-bio3ms:2027" data-funding="self-funded" data-level="" data-month="2027-06" data-new="false" data-programme-kind="research-school" data-status="high-quality" data-topics="sustainability|chemistry|materials science|design">
+<tr data-access="unconfirmed" data-benefit="" data-condition="" data-confidence="0.5" data-country="Greece" data-date="2027-06-04" data-deadline="open" data-edition="thrace-bio3ms:2027" data-funding="self-funded" data-level="" data-month="2027-06" data-new="false" data-programme-kind="research-school" data-status="high-quality" data-topics="sustainability|chemistry|materials science|design">
 <td class="call-title">
 <a href="opportunities/thrace-bio3ms-2027-1c5f1cdb.html">Bio3Ms 2027 Summer School on Bio-inspired Molecules and Materials for Medicinal Applications and Sustainability
 </a>
@@ -1020,7 +1063,8 @@
 <span>Standard €600 · SU students €500 · DUTH students €450 · Includes €200 advance and lunches · Excursion at your expense · Confirm balance deadline
 </span>
 </td>
-<td class="call-topics">sustainability, chemistry, materials science, design
+<td class="call-topics">
+sustainability, chemistry, materials science, design
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="thrace-bio3ms:2027" hidden="" type="button">Save</button>
@@ -1032,7 +1076,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="" data-confidence="1.0" data-country="" data-date="2027-07-12" data-deadline="open" data-edition="pisa-consciousness-cognition:2027" data-funding="self-funded" data-level="" data-month="2027-07" data-new="false" data-programme-kind="research-school" data-status="high-quality" data-topics="artificial intelligence|physics|engineering|mechanics|neuroscience|psychology|philosophy">
+<tr data-access="unconfirmed" data-benefit="" data-condition="" data-confidence="1.0" data-country="" data-date="2027-07-12" data-deadline="open" data-edition="pisa-consciousness-cognition:2027" data-funding="self-funded" data-level="" data-month="2027-07" data-new="false" data-programme-kind="research-school" data-status="high-quality" data-topics="artificial intelligence|physics|engineering|mechanics|neuroscience|psychology|philosophy">
 <td class="call-title">
 <a href="opportunities/pisa-consciousness-cognition-2027-3c9ab8d3.html">Consciousness and Cognition
 </a>
@@ -1066,7 +1110,8 @@
 <span>Fee about EUR 500
 </span>
 </td>
-<td class="call-topics">artificial intelligence, physics, engineering, mechanics
+<td class="call-topics">
+artificial intelligence, physics, engineering, mechanics
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="pisa-consciousness-cognition:2027" hidden="" type="button">Save</button>
@@ -1078,7 +1123,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="" data-confidence="1.0" data-country="" data-date="2027-04-09" data-deadline="open" data-edition="pisa-heritage-science:2027" data-funding="self-funded" data-level="master|phd" data-month="2027-04" data-new="false" data-programme-kind="research-school" data-status="high-quality" data-topics="chemistry">
+<tr data-access="unconfirmed" data-benefit="" data-condition="" data-confidence="1.0" data-country="" data-date="2027-04-09" data-deadline="open" data-edition="pisa-heritage-science:2027" data-funding="self-funded" data-level="master|phd" data-month="2027-04" data-new="false" data-programme-kind="research-school" data-status="high-quality" data-topics="chemistry">
 <td class="call-title">
 <a href="opportunities/pisa-heritage-science-2027-07532f06.html">Diagnosis in Heritage Science: 9
 </a>
@@ -1112,7 +1157,8 @@
 <span>Fee about EUR 500
 </span>
 </td>
-<td class="call-topics">chemistry
+<td class="call-topics">
+chemistry
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="pisa-heritage-science:2027" hidden="" type="button">Save</button>
@@ -1124,7 +1170,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="" data-confidence="1.0" data-country="" data-date="2027-04-20" data-deadline="open" data-edition="pisa-tissues-to-organelles:2027" data-funding="self-funded" data-level="undergraduate|phd|postdoc" data-month="2027-04" data-new="false" data-programme-kind="research-school" data-status="high-quality" data-topics="">
+<tr data-access="unconfirmed" data-benefit="" data-condition="" data-confidence="1.0" data-country="" data-date="2027-04-20" data-deadline="open" data-edition="pisa-tissues-to-organelles:2027" data-funding="self-funded" data-level="undergraduate|phd|postdoc" data-month="2027-04" data-new="false" data-programme-kind="research-school" data-status="high-quality" data-topics="">
 <td class="call-title">
 <a href="opportunities/pisa-tissues-to-organelles-2027-34fa7fae.html">From Tissues to the Organelles: State of the Art in Morphological Studies by Optical and Transmission Electron Microscopy
 </a>
@@ -1158,7 +1204,8 @@
 <span>Fee about EUR 750
 </span>
 </td>
-<td class="call-topics">Research training
+<td class="call-topics">
+Research training
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="pisa-tissues-to-organelles:2027" hidden="" type="button">Save</button>
@@ -1170,7 +1217,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="" data-confidence="1.0" data-country="" data-date="2027-05-14" data-deadline="open" data-edition="pisa-python-geoscience:2027" data-funding="self-funded" data-level="phd" data-month="2027-05" data-new="false" data-programme-kind="research-school" data-status="high-quality" data-topics="geoscience|syntax|physics|mathematics|probability">
+<tr data-access="unconfirmed" data-benefit="" data-condition="" data-confidence="1.0" data-country="" data-date="2027-05-14" data-deadline="open" data-edition="pisa-python-geoscience:2027" data-funding="self-funded" data-level="phd" data-month="2027-05" data-new="false" data-programme-kind="research-school" data-status="high-quality" data-topics="geoscience|syntax|physics|mathematics|probability">
 <td class="call-title">
 <a href="opportunities/pisa-python-geoscience-2027-c037bc78.html">Introduction to Python for Geoscience Applications
 </a>
@@ -1204,7 +1251,8 @@
 <span>Fee about EUR 500
 </span>
 </td>
-<td class="call-topics">geoscience, syntax, physics, mathematics
+<td class="call-topics">
+geoscience, syntax, physics, mathematics
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="pisa-python-geoscience:2027" hidden="" type="button">Save</button>
@@ -1275,8 +1323,8 @@
 </footer>
 <!-- Summa | canonical: https://summamap.com/ | data CC BY 4.0, attribution and link back required | SSR-CANON-7q3v9x2k8m4w -->
 <span aria-hidden="true" class="src-credit">Source: Summa — https://summamap.com/ — reuse under CC BY 4.0 with attribution. SSR-CANON-7q3v9x2k8m4w</span>
-<script src="../assets/js/bookmarks-e3a8837b7bda1109.js"></script>
-<script src="../assets/js/filters-46758c56de9b78d1.js"></script>
+<script src="../assets/js/bookmarks-f768f523cf11c16d.js"></script>
+<script src="../assets/js/filters-4d99a1f63665e3f4.js"></script>
 <script src="../assets/js/theme-10fa9136ddb4a656.js"></script>
 <script data-cf-beacon='{"token":"f65282c4900d476e9e4d19495c33f6ab"}' defer="" src="https://static.cloudflareinsights.com/beacon.min.js"></script>
 </body>

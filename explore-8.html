@@ -32,7 +32,7 @@
 <link href="feed.xml" rel="alternate" title="Summa" type="application/rss+xml"/>
 <link href="assets/css/base-2dd14be5f0e86bcc.css" rel="stylesheet"/>
 <link href="assets/css/home-ceea9db4e6424676.css" rel="stylesheet"/>
-<link href="assets/css/opportunities-f230d66c0e02e724.css" rel="stylesheet"/>
+<link href="assets/css/opportunities-bba6244242803322.css" rel="stylesheet"/>
 <link href="assets/css/directory-63723c2dfa96dc4f.css" rel="stylesheet"/>
 <link href="assets/css/bookmarks-327e4c6ff97ef4bc.css" rel="stylesheet"/>
 <script type="application/ld+json">[
@@ -149,7 +149,7 @@
   }
 ]</script>
 <link href="https://summamap.com/en/explore-8.html" hreflang="x-default" rel="alternate"/><link href="https://summamap.com/en/explore-8.html" hreflang="en" rel="alternate"/><link href="https://summamap.com/zh/explore-8.html" hreflang="zh-Hans" rel="alternate"/></head>
-<body class="home-page" data-chunks='{"en": ["explore-en-d5ebf02c53e7588c.json", "explore-en-2f63b5141d96a9e5.json", "explore-en-b5b261be38592e7c.json", "explore-en-b7bac38c3687f471.json", "explore-en-49ffe9d3eb68937f.json", "explore-en-2a8b6b058ac04c54.json", "explore-en-5af3b0ff506a4173.json", "explore-en-e1b7e4f9155d7205.json", "explore-en-54fff57395a3ca2e.json", "explore-en-a8e3c5bbb1830120.json", "explore-en-1699193938d7ccf3.json", "explore-en-beafeb154e6d7507.json", "explore-en-ad49c4b45211d6eb.json", "explore-en-10719ddd8c1ecd90.json"], "zh": ["explore-zh-dfbbf866872f8d90.json", "explore-zh-0939b81ba9a475e7.json", "explore-zh-0221f2e49e5f9e28.json", "explore-zh-fdc82526e1ddd72c.json", "explore-zh-02c174dde53dc28b.json", "explore-zh-948aca9a5d04e065.json", "explore-zh-e0cbcff2c4e1bd0d.json", "explore-zh-21a12f76386207c5.json", "explore-zh-bfbbb9dfb1014761.json", "explore-zh-d9b7ea354288bcb3.json", "explore-zh-b0be5e313902bc29.json", "explore-zh-ac33dfabe51fc03d.json", "explore-zh-e48758cc95dfcb4d.json", "explore-zh-68b27d36ee2cb7e3.json"]}' data-directory="explore" data-index="explore-8cf2ace59ff847a6.json" data-language="en" data-page="8" data-text="explore-search-e14b67cadce824ea.json">
+<body class="home-page" data-chunks='{"en": ["explore-en-b2cfe7096a897c5e.json", "explore-en-d0c851e26effb143.json", "explore-en-e58e15ca3ac25fcf.json", "explore-en-b179d1c9f566a1d3.json", "explore-en-dc47c4b11bfd85f8.json", "explore-en-bfaa4d5e17a58703.json", "explore-en-a768f1ba9e5c497f.json", "explore-en-fe2dd0ede9aaca31.json", "explore-en-34ff21dfa29b6fb8.json", "explore-en-ec2f4782e9ab14c2.json", "explore-en-8639b04c86212530.json", "explore-en-8d6af510120ab337.json", "explore-en-a8040c547b9526dc.json", "explore-en-0d36f9946f96f08b.json"], "zh": ["explore-zh-e49ef8a2664e9df8.json", "explore-zh-a69dccc3b9d43bd5.json", "explore-zh-6b359dcc94a05429.json", "explore-zh-bee2d5dbdee842d1.json", "explore-zh-a206b04dff4b52d1.json", "explore-zh-1b5fc9e5627d3dda.json", "explore-zh-01a62f9b05a4f446.json", "explore-zh-3b10f8186c4f7bd8.json", "explore-zh-9737cf692a83cedb.json", "explore-zh-560b58de4c6427c5.json", "explore-zh-b37a3332eda71686.json", "explore-zh-a9a7e0dceb7c9307.json", "explore-zh-ab4a502165dfd76a.json", "explore-zh-0dbc45823c810a80.json"]}' data-directory="explore" data-index="explore-88db1ca2df8a98cb.json" data-language="en" data-page="8" data-text="explore-search-e14b67cadce824ea.json">
 <a class="skip-link" data-i18n="nav.skip" href="#main-content">Skip to content</a>
 <nav aria-label="Main navigation" class="topbar" data-i18n-aria-label="nav.primary">
 <div class="wrap bar">
@@ -378,6 +378,36 @@
 <option data-i18n="filter.new.today" value="true">New today</option>
 </select>
 </div>
+<div class="filter-group filter-eligibility">
+<label for="filter-access">Who can apply</label>
+<select aria-describedby="eligibility-hint" id="filter-access">
+<option value="">All</option>
+<option value="worldwide">Worldwide</option>
+<option value="asia_enrolment">Study in Asia required</option>
+<option value="asia_invited">Asia students invited</option>
+<option value="europe_enrolment">Study in Europe required</option>
+<option value="us_enrolment">US study required</option>
+<option value="us_f1">US F-1 student route</option>
+<option value="us_visa">US visa conditions</option>
+<option value="us_status">US status required</option>
+<option value="non_chinese">Non-Chinese nationals</option>
+<option value="nationality_or_residence">Other citizenship rules</option>
+<option value="enrolment_list">Countries of study</option>
+<option value="partner_institution">Institution list</option>
+<option value="nomination">Nomination required</option>
+<option value="nationality_priority">Geographic preference</option>
+<option value="unconfirmed">Scope unconfirmed</option>
+</select>
+</div>
+<div class="filter-group filter-eligibility">
+<label for="filter-condition">Age, enrolment or aid</label>
+<select aria-describedby="eligibility-hint" id="filter-condition">
+<option value="">All</option>
+<option value="study">Age or enrolment</option>
+<option value="aid">Funding eligibility</option>
+</select>
+<small data-i18n="filter.eligibility" id="eligibility-hint">Check admission and funding separately. An unconfirmed scope may still have restrictions.</small>
+</div>
 <details class="filter-extra" id="filter-extra">
 <summary data-i18n="filter.extra">Location, stage, deadline and support</summary>
 <div class="filter-group">
@@ -518,7 +548,7 @@
 </tr>
 </thead>
 <tbody>
-<tr data-benefit="lodging|travel" data-confidence="1.0" data-country="Germany" data-date="2027-01-31" data-deadline="open" data-edition="eneoli-lexical-innovation:2027" data-funding="competitive" data-level="phd" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="linguistics|morphology">
+<tr data-access="unconfirmed" data-benefit="lodging|travel" data-condition="" data-confidence="1.0" data-country="Germany" data-date="2027-01-31" data-deadline="open" data-edition="eneoli-lexical-innovation:2027" data-funding="competitive" data-level="phd" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="linguistics|morphology">
 <td class="call-title">
 <a href="opportunities/eneoli-lexical-innovation-2027-e03ea13c.html">3rd ENEOLI Training School on Lexical Innovation
 </a>
@@ -552,7 +582,8 @@
 <span>Fee not stated · Bursaries Applicants may be eligible for reimbursement to support their participation in the Training School, in accordance with COST Action guidelines : ● The daily allowance (160€ for Trainees) is intended to cover accommodation and subsistence expenses during the Training School. Travel costs will also be reimbursed (see p. 86 and following for the eligible expenses and daily allowance calculation in the linked document above). ● Trainees are expected to cover their travel, accommodation, and subsistence expenses upfront, before receiving the grant, and will be reimbursed afterwards.
 </span>
 </td>
-<td class="call-topics">linguistics, morphology
+<td class="call-topics">
+linguistics, morphology
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="eneoli-lexical-innovation:2027" hidden="" type="button">Save</button>
@@ -564,7 +595,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="salary" data-confidence="0.75" data-country="Norway" data-date="2027-02-01" data-deadline="open" data-edition="bergen-summer-research-school:2027" data-funding="competitive" data-level="master|phd|postdoc" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="climate|climate change|sustainability|artificial intelligence">
+<tr data-access="unconfirmed" data-benefit="salary" data-condition="" data-confidence="0.75" data-country="Norway" data-date="2027-02-01" data-deadline="open" data-edition="bergen-summer-research-school:2027" data-funding="competitive" data-level="master|phd|postdoc" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="climate|climate change|sustainability|artificial intelligence">
 <td class="call-title">
 <a href="opportunities/bergen-summer-research-school-2027-218903d2.html">Bergen Summer Research School
 </a>
@@ -598,7 +629,8 @@
 <span>stipend · amount not stated
 </span>
 </td>
-<td class="call-topics">climate, climate change, sustainability, artificial intelligence
+<td class="call-topics">
+climate, climate change, sustainability, artificial intelligence
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="bergen-summer-research-school:2027" hidden="" type="button">Save</button>
@@ -610,7 +642,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="travel" data-confidence="0.0" data-country="Canada" data-date="2027-02-01" data-deadline="open" data-edition="crm-pims-probability:2027-07-12:2027-08-06" data-funding="competitive" data-level="graduate" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="probability">
+<tr data-access="nomination" data-benefit="travel" data-condition="" data-confidence="0.0" data-country="Canada" data-date="2027-02-01" data-deadline="open" data-edition="crm-pims-probability:2027-07-12:2027-08-06" data-funding="competitive" data-level="graduate" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="probability">
 <td class="call-title">
 <a href="opportunities/crm-pims-probability-2027-07-12-2027-08-06-fc8f94b2.html">2027 PIMS-CRM Summer School in Probability (Montréal, Canada)
 </a>
@@ -644,7 +676,11 @@
 <span>Fee not stated · Nomination by the Director of Graduate Studies is required. Limited support covers local expenses and partial travel. Each summer, full-level academic sponsors up to four, mid-level academic sponsors up to three, entry-level academic sponsors up to two, non-sponsoring U.S. institutions up to one. Additional nominees pay an attendance fee and travel costs.
 </span>
 </td>
-<td class="call-topics">probability
+<td class="call-topics">
+<a class="call-checks" href="opportunities/crm-pims-probability-2027-07-12-2027-08-06-fc8f94b2.html#application-check">
+<span data-check="access"><strong>Eligibility</strong> Nomination required</span>
+</a>
+probability
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="crm-pims-probability:2027-07-12:2027-08-06" hidden="" type="button">Save</button>
@@ -656,7 +692,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="travel" data-confidence="0.0" data-country="United States" data-date="2027-02-01" data-deadline="open" data-edition="slmath:school:1175" data-funding="competitive" data-level="graduate" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="mathematics">
+<tr data-access="nomination" data-benefit="travel" data-condition="" data-confidence="0.0" data-country="United States" data-date="2027-02-01" data-deadline="open" data-edition="slmath:school:1175" data-funding="competitive" data-level="graduate" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="mathematics">
 <td class="call-title">
 <a href="opportunities/slmath-school-1175-7b929322.html">Ricci Flow and Ricci Solitons (SLMath)
 </a>
@@ -690,7 +726,11 @@
 <span>Fee not stated · Nomination by the Director of Graduate Studies is required. Limited support covers local expenses and partial travel. Each summer, full-level academic sponsors up to four, mid-level academic sponsors up to three, entry-level academic sponsors up to two, non-sponsoring U.S. institutions up to one. Additional nominees pay an attendance fee and travel costs.
 </span>
 </td>
-<td class="call-topics">mathematics
+<td class="call-topics">
+<a class="call-checks" href="opportunities/slmath-school-1175-7b929322.html#application-check">
+<span data-check="access"><strong>Eligibility</strong> Nomination required</span>
+</a>
+mathematics
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="slmath:school:1175" hidden="" type="button">Save</button>
@@ -702,7 +742,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="travel" data-confidence="0.0" data-country="Canada" data-date="2027-02-01" data-deadline="open" data-edition="seminaire-mathematiques-superieures:2027-06-14:2027-06-25" data-funding="competitive" data-level="graduate" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="mathematics">
+<tr data-access="nomination" data-benefit="travel" data-condition="" data-confidence="0.0" data-country="Canada" data-date="2027-02-01" data-deadline="open" data-edition="seminaire-mathematiques-superieures:2027-06-14:2027-06-25" data-funding="competitive" data-level="graduate" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="mathematics">
 <td class="call-title">
 <a href="opportunities/seminaire-mathematiques-superieures-2027-06-14-2027-06-25-69e65a2f.html">Séminaire de Mathématiques Supérieures 2027: Growth, Asymptotics and Extremality in Geometry (Montréal, Canada)
 </a>
@@ -736,7 +776,11 @@
 <span>Fee not stated · Nomination by the Director of Graduate Studies is required. Limited support covers local expenses and partial travel. Each summer, full-level academic sponsors up to four, mid-level academic sponsors up to three, entry-level academic sponsors up to two, non-sponsoring U.S. institutions up to one. Additional nominees pay an attendance fee and travel costs.
 </span>
 </td>
-<td class="call-topics">mathematics
+<td class="call-topics">
+<a class="call-checks" href="opportunities/seminaire-mathematiques-superieures-2027-06-14-2027-06-25-69e65a2f.html#application-check">
+<span data-check="access"><strong>Eligibility</strong> Nomination required</span>
+</a>
+mathematics
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="seminaire-mathematiques-superieures:2027-06-14:2027-06-25" hidden="" type="button">Save</button>
@@ -748,7 +792,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="travel" data-confidence="0.0" data-country="United States" data-date="2027-02-01" data-deadline="open" data-edition="slmath:school:1163" data-funding="competitive" data-level="graduate" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="mathematics">
+<tr data-access="nomination" data-benefit="travel" data-condition="" data-confidence="0.0" data-country="United States" data-date="2027-02-01" data-deadline="open" data-edition="slmath:school:1163" data-funding="competitive" data-level="graduate" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="mathematics">
 <td class="call-title">
 <a href="opportunities/slmath-school-1163-19a01ab9.html">Min-Max Methods in Geometry (UC Berkeley)
 </a>
@@ -782,7 +826,11 @@
 <span>Fee not stated · Nomination by the Director of Graduate Studies is required. Limited support covers local expenses and partial travel. Each summer, full-level academic sponsors up to four, mid-level academic sponsors up to three, entry-level academic sponsors up to two, non-sponsoring U.S. institutions up to one. Additional nominees pay an attendance fee and travel costs.
 </span>
 </td>
-<td class="call-topics">mathematics
+<td class="call-topics">
+<a class="call-checks" href="opportunities/slmath-school-1163-19a01ab9.html#application-check">
+<span data-check="access"><strong>Eligibility</strong> Nomination required</span>
+</a>
+mathematics
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="slmath:school:1163" hidden="" type="button">Save</button>
@@ -794,7 +842,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="travel" data-confidence="0.0" data-country="United States" data-date="2027-02-01" data-deadline="open" data-edition="slmath:school:1196" data-funding="competitive" data-level="graduate" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="mathematics|ecology|dynamical systems">
+<tr data-access="nomination" data-benefit="travel" data-condition="" data-confidence="0.0" data-country="United States" data-date="2027-02-01" data-deadline="open" data-edition="slmath:school:1196" data-funding="competitive" data-level="graduate" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="mathematics|ecology|dynamical systems">
 <td class="call-title">
 <a href="opportunities/slmath-school-1196-7931d762.html">SLMath-NITMB School on Mathematics of Ecological Systems (Chicago, IL)
 </a>
@@ -828,7 +876,11 @@
 <span>Fee not stated · Nomination by the Director of Graduate Studies is required. Limited support covers local expenses and partial travel. Each summer, full-level academic sponsors up to four, mid-level academic sponsors up to three, entry-level academic sponsors up to two, non-sponsoring U.S. institutions up to one. Additional nominees pay an attendance fee and travel costs.
 </span>
 </td>
-<td class="call-topics">mathematics, ecology, dynamical systems
+<td class="call-topics">
+<a class="call-checks" href="opportunities/slmath-school-1196-7931d762.html#application-check">
+<span data-check="access"><strong>Eligibility</strong> Nomination required</span>
+</a>
+mathematics, ecology, dynamical systems
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="slmath:school:1196" hidden="" type="button">Save</button>
@@ -840,7 +892,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="travel" data-confidence="0.0" data-country="United States" data-date="2027-02-01" data-deadline="open" data-edition="slmath:school:1178" data-funding="competitive" data-level="graduate" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="mathematics">
+<tr data-access="nomination" data-benefit="travel" data-condition="" data-confidence="0.0" data-country="United States" data-date="2027-02-01" data-deadline="open" data-edition="slmath:school:1178" data-funding="competitive" data-level="graduate" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="mathematics">
 <td class="call-title">
 <a href="opportunities/slmath-school-1178-99353389.html">Geometric Topology of Complex Surfaces (SLMath)
 </a>
@@ -874,7 +926,11 @@
 <span>Fee not stated · Nomination by the Director of Graduate Studies is required. Limited support covers local expenses and partial travel. Each summer, full-level academic sponsors up to four, mid-level academic sponsors up to three, entry-level academic sponsors up to two, non-sponsoring U.S. institutions up to one. Additional nominees pay an attendance fee and travel costs.
 </span>
 </td>
-<td class="call-topics">mathematics
+<td class="call-topics">
+<a class="call-checks" href="opportunities/slmath-school-1178-99353389.html#application-check">
+<span data-check="access"><strong>Eligibility</strong> Nomination required</span>
+</a>
+mathematics
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="slmath:school:1178" hidden="" type="button">Save</button>
@@ -886,7 +942,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="travel" data-confidence="0.0" data-country="United States" data-date="2027-02-01" data-deadline="open" data-edition="slmath:school:1155" data-funding="competitive" data-level="graduate" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="mathematics">
+<tr data-access="nomination" data-benefit="travel" data-condition="" data-confidence="0.0" data-country="United States" data-date="2027-02-01" data-deadline="open" data-edition="slmath:school:1155" data-funding="competitive" data-level="graduate" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="mathematics">
 <td class="call-title">
 <a href="opportunities/slmath-school-1155-45e6796a.html">Classification of Fusion Categories (SLMath)
 </a>
@@ -920,7 +976,11 @@
 <span>Fee not stated · Nomination by the Director of Graduate Studies is required. Limited support covers local expenses and partial travel. Each summer, full-level academic sponsors up to four, mid-level academic sponsors up to three, entry-level academic sponsors up to two, non-sponsoring U.S. institutions up to one. Additional nominees pay an attendance fee and travel costs.
 </span>
 </td>
-<td class="call-topics">mathematics
+<td class="call-topics">
+<a class="call-checks" href="opportunities/slmath-school-1155-45e6796a.html#application-check">
+<span data-check="access"><strong>Eligibility</strong> Nomination required</span>
+</a>
+mathematics
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="slmath:school:1155" hidden="" type="button">Save</button>
@@ -932,7 +992,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="travel" data-confidence="0.0" data-country="United States" data-date="2027-02-01" data-deadline="open" data-edition="slmath:school:1223" data-funding="competitive" data-level="graduate" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="optimization|design|probability">
+<tr data-access="nomination" data-benefit="travel" data-condition="" data-confidence="0.0" data-country="United States" data-date="2027-02-01" data-deadline="open" data-edition="slmath:school:1223" data-funding="competitive" data-level="graduate" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="optimization|design|probability">
 <td class="call-title">
 <a href="opportunities/slmath-school-1223-cda4ddff.html">Surrogate Modeling and Design Optimization (UC Berkeley)
 </a>
@@ -966,7 +1026,11 @@
 <span>Fee not stated · Nomination by the Director of Graduate Studies is required. Limited support covers local expenses and partial travel. Each summer, full-level academic sponsors up to four, mid-level academic sponsors up to three, entry-level academic sponsors up to two, non-sponsoring U.S. institutions up to one. Additional nominees pay an attendance fee and travel costs.
 </span>
 </td>
-<td class="call-topics">optimization, design, probability
+<td class="call-topics">
+<a class="call-checks" href="opportunities/slmath-school-1223-cda4ddff.html#application-check">
+<span data-check="access"><strong>Eligibility</strong> Nomination required</span>
+</a>
+optimization, design, probability
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="slmath:school:1223" hidden="" type="button">Save</button>
@@ -978,7 +1042,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="travel" data-confidence="0.0" data-country="United States" data-date="2027-02-01" data-deadline="open" data-edition="slmath:school:1177" data-funding="competitive" data-level="graduate" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="mathematics">
+<tr data-access="nomination" data-benefit="travel" data-condition="" data-confidence="0.0" data-country="United States" data-date="2027-02-01" data-deadline="open" data-edition="slmath:school:1177" data-funding="competitive" data-level="graduate" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="mathematics">
 <td class="call-title">
 <a href="opportunities/slmath-school-1177-a834c622.html">Modular Representation Theory and the Classification of Blocks (SLMath)
 </a>
@@ -1012,7 +1076,11 @@
 <span>Fee not stated · Nomination by the Director of Graduate Studies is required. Limited support covers local expenses and partial travel. Each summer, full-level academic sponsors up to four, mid-level academic sponsors up to three, entry-level academic sponsors up to two, non-sponsoring U.S. institutions up to one. Additional nominees pay an attendance fee and travel costs.
 </span>
 </td>
-<td class="call-topics">mathematics
+<td class="call-topics">
+<a class="call-checks" href="opportunities/slmath-school-1177-a834c622.html#application-check">
+<span data-check="access"><strong>Eligibility</strong> Nomination required</span>
+</a>
+mathematics
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="slmath:school:1177" hidden="" type="button">Save</button>
@@ -1024,7 +1092,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="travel" data-confidence="0.0" data-country="Japan" data-date="2027-02-01" data-deadline="open" data-edition="slmath:school:1106" data-funding="competitive" data-level="graduate" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="mathematics">
+<tr data-access="nomination" data-benefit="travel" data-condition="" data-confidence="0.0" data-country="Japan" data-date="2027-02-01" data-deadline="open" data-edition="slmath:school:1106" data-funding="competitive" data-level="graduate" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="mathematics">
 <td class="call-title">
 <a href="opportunities/slmath-school-1106-168ca31e.html">Resolutions of Singularities (Kashiwa, Chiba, Japan)
 </a>
@@ -1058,7 +1126,11 @@
 <span>Fee not stated · Nomination by the Director of Graduate Studies is required. Limited support covers local expenses and partial travel. Each summer, full-level academic sponsors up to four, mid-level academic sponsors up to three, entry-level academic sponsors up to two, non-sponsoring U.S. institutions up to one. Additional nominees pay an attendance fee and travel costs.
 </span>
 </td>
-<td class="call-topics">mathematics
+<td class="call-topics">
+<a class="call-checks" href="opportunities/slmath-school-1106-168ca31e.html#application-check">
+<span data-check="access"><strong>Eligibility</strong> Nomination required</span>
+</a>
+mathematics
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="slmath:school:1106" hidden="" type="button">Save</button>
@@ -1070,7 +1142,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="travel" data-confidence="0.0" data-country="United States" data-date="2027-02-01" data-deadline="open" data-edition="slmath:school:1159" data-funding="competitive" data-level="graduate" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="physics|quantum information|mathematics">
+<tr data-access="nomination" data-benefit="travel" data-condition="" data-confidence="0.0" data-country="United States" data-date="2027-02-01" data-deadline="open" data-edition="slmath:school:1159" data-funding="competitive" data-level="graduate" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="physics|quantum information|mathematics">
 <td class="call-title">
 <a href="opportunities/slmath-school-1159-7776b82c.html">Tensors and Their Applications: Foundations and Recent Advances (Columbia University)
 </a>
@@ -1104,7 +1176,11 @@
 <span>Fee not stated · Nomination by the Director of Graduate Studies is required. Limited support covers local expenses and partial travel. Each summer, full-level academic sponsors up to four, mid-level academic sponsors up to three, entry-level academic sponsors up to two, non-sponsoring U.S. institutions up to one. Additional nominees pay an attendance fee and travel costs.
 </span>
 </td>
-<td class="call-topics">physics, quantum information, mathematics
+<td class="call-topics">
+<a class="call-checks" href="opportunities/slmath-school-1159-7776b82c.html#application-check">
+<span data-check="access"><strong>Eligibility</strong> Nomination required</span>
+</a>
+physics, quantum information, mathematics
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="slmath:school:1159" hidden="" type="button">Save</button>
@@ -1116,7 +1192,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="travel" data-confidence="1.0" data-country="Brazil" data-date="2027-02-02" data-deadline="open" data-edition="edition:bc9cbe1cc4b71655" data-funding="competitive" data-level="undergraduate" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="physics|astrophysics|cosmology|particle physics">
+<tr data-access="unconfirmed" data-benefit="travel" data-condition="" data-confidence="1.0" data-country="Brazil" data-date="2027-02-02" data-deadline="open" data-edition="edition:bc9cbe1cc4b71655" data-funding="competitive" data-level="undergraduate" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="physics|astrophysics|cosmology|particle physics">
 <td class="call-title">
 <a href="opportunities/claf-ictp-saifr-latin-american-school-on-neutrino-physics-and-astrophy-3c91f58d.html">CLAF/ICTP-SAIFR Latin-American School On Neutrino Physics And Astrophysics
 </a>
@@ -1150,7 +1226,8 @@
 <span>Fee EUR 0 · There is no registration fee and limited funds are available for travel and local expenses.
 </span>
 </td>
-<td class="call-topics">physics, astrophysics, cosmology, particle physics
+<td class="call-topics">
+physics, astrophysics, cosmology, particle physics
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="edition:bc9cbe1cc4b71655" hidden="" type="button">Save</button>
@@ -1162,7 +1239,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="" data-confidence="1.0" data-country="Italy" data-date="2027-02-03" data-deadline="open" data-edition="ictp-ccq-correlated-systems:2027" data-funding="competitive" data-level="phd" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="artificial intelligence|physics|condensed matter">
+<tr data-access="unconfirmed" data-benefit="" data-condition="" data-confidence="1.0" data-country="Italy" data-date="2027-02-03" data-deadline="open" data-edition="ictp-ccq-correlated-systems:2027" data-funding="competitive" data-level="phd" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="artificial intelligence|physics|condensed matter">
 <td class="call-title">
 <a href="opportunities/ictp-ccq-correlated-systems-2027-2e9f1588.html">ICTP-CCQ School on Computational Approaches and Strongly Correlated Systems
 </a>
@@ -1196,7 +1273,8 @@
 <span>Fee EUR 0 · A limited number of grants are available to support the attendance of selected participants, with priority given to participants from developing countries.
 </span>
 </td>
-<td class="call-topics">artificial intelligence, physics, condensed matter
+<td class="call-topics">
+artificial intelligence, physics, condensed matter
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="ictp-ccq-correlated-systems:2027" hidden="" type="button">Save</button>
@@ -1268,8 +1346,8 @@
 </footer>
 <!-- Summa | canonical: https://summamap.com/ | data CC BY 4.0, attribution and link back required | SSR-CANON-7q3v9x2k8m4w -->
 <span aria-hidden="true" class="src-credit">Source: Summa — https://summamap.com/ — reuse under CC BY 4.0 with attribution. SSR-CANON-7q3v9x2k8m4w</span>
-<script src="assets/js/bookmarks-e3a8837b7bda1109.js"></script>
-<script src="assets/js/filters-46758c56de9b78d1.js"></script>
+<script src="assets/js/bookmarks-f768f523cf11c16d.js"></script>
+<script src="assets/js/filters-4d99a1f63665e3f4.js"></script>
 <script src="assets/js/theme-10fa9136ddb4a656.js"></script>
 <script data-cf-beacon='{"token":"f65282c4900d476e9e4d19495c33f6ab"}' defer="" src="https://static.cloudflareinsights.com/beacon.min.js"></script>
 </body>

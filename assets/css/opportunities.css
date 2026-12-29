@@ -26,6 +26,11 @@
 .filter-extra a,.filter-extra small { display: block; font-size: .875rem; padding-block: 6px; }
 .filter-extra small,.count,.library-count { font-size: .875rem; color: var(--muted); }
 .filter-extra .filter-group { margin: 12px 0; }
+.filter-eligibility { grid-column: 1 / -1; }
+#eligibility-hint { display: block; margin-top: 6px; font-size: .875rem; line-height: 1.5; color: var(--muted); }
+.call-checks { display: grid; gap: 2px; margin-bottom: 6px; color: var(--body); font-size: .875rem; text-decoration: none; }
+.call-checks strong { margin-inline-end: .35em; color: var(--accent-ink); font-weight: 600; }
+.call-checks:hover strong,.call-checks:focus-visible strong { text-decoration: underline; text-underline-offset: 3px; }
 .count { font-variant-numeric: tabular-nums; }
 .filter-empty { text-align: center; padding: 40px 20px; background: var(--panel-2); color: var(--body); }
 .pagination,.pagination-pages { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }

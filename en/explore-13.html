@@ -32,7 +32,7 @@
 <link href="../feed.xml" rel="alternate" title="Summa" type="application/rss+xml"/>
 <link href="../assets/css/base-2dd14be5f0e86bcc.css" rel="stylesheet"/>
 <link href="../assets/css/home-ceea9db4e6424676.css" rel="stylesheet"/>
-<link href="../assets/css/opportunities-f230d66c0e02e724.css" rel="stylesheet"/>
+<link href="../assets/css/opportunities-bba6244242803322.css" rel="stylesheet"/>
 <link href="../assets/css/directory-63723c2dfa96dc4f.css" rel="stylesheet"/>
 <link href="../assets/css/bookmarks-327e4c6ff97ef4bc.css" rel="stylesheet"/>
 <script type="application/ld+json">[
@@ -150,7 +150,7 @@
   }
 ]</script>
 <link href="https://summamap.com/en/explore-13.html" hreflang="x-default" rel="alternate"/><link href="https://summamap.com/en/explore-13.html" hreflang="en" rel="alternate"/><link href="https://summamap.com/zh/explore-13.html" hreflang="zh-Hans" rel="alternate"/></head>
-<body class="home-page" data-chunks='{"en": ["explore-en-d5ebf02c53e7588c.json", "explore-en-2f63b5141d96a9e5.json", "explore-en-b5b261be38592e7c.json", "explore-en-b7bac38c3687f471.json", "explore-en-49ffe9d3eb68937f.json", "explore-en-2a8b6b058ac04c54.json", "explore-en-5af3b0ff506a4173.json", "explore-en-e1b7e4f9155d7205.json", "explore-en-54fff57395a3ca2e.json", "explore-en-a8e3c5bbb1830120.json", "explore-en-1699193938d7ccf3.json", "explore-en-beafeb154e6d7507.json", "explore-en-ad49c4b45211d6eb.json", "explore-en-10719ddd8c1ecd90.json"], "zh": ["explore-zh-dfbbf866872f8d90.json", "explore-zh-0939b81ba9a475e7.json", "explore-zh-0221f2e49e5f9e28.json", "explore-zh-fdc82526e1ddd72c.json", "explore-zh-02c174dde53dc28b.json", "explore-zh-948aca9a5d04e065.json", "explore-zh-e0cbcff2c4e1bd0d.json", "explore-zh-21a12f76386207c5.json", "explore-zh-bfbbb9dfb1014761.json", "explore-zh-d9b7ea354288bcb3.json", "explore-zh-b0be5e313902bc29.json", "explore-zh-ac33dfabe51fc03d.json", "explore-zh-e48758cc95dfcb4d.json", "explore-zh-68b27d36ee2cb7e3.json"]}' data-directory="explore" data-index="explore-8cf2ace59ff847a6.json" data-language="en" data-page="13" data-text="explore-search-e14b67cadce824ea.json">
+<body class="home-page" data-chunks='{"en": ["explore-en-b2cfe7096a897c5e.json", "explore-en-d0c851e26effb143.json", "explore-en-e58e15ca3ac25fcf.json", "explore-en-b179d1c9f566a1d3.json", "explore-en-dc47c4b11bfd85f8.json", "explore-en-bfaa4d5e17a58703.json", "explore-en-a768f1ba9e5c497f.json", "explore-en-fe2dd0ede9aaca31.json", "explore-en-34ff21dfa29b6fb8.json", "explore-en-ec2f4782e9ab14c2.json", "explore-en-8639b04c86212530.json", "explore-en-8d6af510120ab337.json", "explore-en-a8040c547b9526dc.json", "explore-en-0d36f9946f96f08b.json"], "zh": ["explore-zh-e49ef8a2664e9df8.json", "explore-zh-a69dccc3b9d43bd5.json", "explore-zh-6b359dcc94a05429.json", "explore-zh-bee2d5dbdee842d1.json", "explore-zh-a206b04dff4b52d1.json", "explore-zh-1b5fc9e5627d3dda.json", "explore-zh-01a62f9b05a4f446.json", "explore-zh-3b10f8186c4f7bd8.json", "explore-zh-9737cf692a83cedb.json", "explore-zh-560b58de4c6427c5.json", "explore-zh-b37a3332eda71686.json", "explore-zh-a9a7e0dceb7c9307.json", "explore-zh-ab4a502165dfd76a.json", "explore-zh-0dbc45823c810a80.json"]}' data-directory="explore" data-index="explore-88db1ca2df8a98cb.json" data-language="en" data-page="13" data-text="explore-search-e14b67cadce824ea.json">
 <a class="skip-link" data-i18n="nav.skip" href="#main-content">Skip to content</a>
 <nav aria-label="Main navigation" class="topbar" data-i18n-aria-label="nav.primary">
 <div class="wrap bar">
@@ -379,6 +379,36 @@
 <option data-i18n="filter.new.today" value="true">New today</option>
 </select>
 </div>
+<div class="filter-group filter-eligibility">
+<label for="filter-access">Who can apply</label>
+<select aria-describedby="eligibility-hint" id="filter-access">
+<option value="">All</option>
+<option value="worldwide">Worldwide</option>
+<option value="asia_enrolment">Study in Asia required</option>
+<option value="asia_invited">Asia students invited</option>
+<option value="europe_enrolment">Study in Europe required</option>
+<option value="us_enrolment">US study required</option>
+<option value="us_f1">US F-1 student route</option>
+<option value="us_visa">US visa conditions</option>
+<option value="us_status">US status required</option>
+<option value="non_chinese">Non-Chinese nationals</option>
+<option value="nationality_or_residence">Other citizenship rules</option>
+<option value="enrolment_list">Countries of study</option>
+<option value="partner_institution">Institution list</option>
+<option value="nomination">Nomination required</option>
+<option value="nationality_priority">Geographic preference</option>
+<option value="unconfirmed">Scope unconfirmed</option>
+</select>
+</div>
+<div class="filter-group filter-eligibility">
+<label for="filter-condition">Age, enrolment or aid</label>
+<select aria-describedby="eligibility-hint" id="filter-condition">
+<option value="">All</option>
+<option value="study">Age or enrolment</option>
+<option value="aid">Funding eligibility</option>
+</select>
+<small data-i18n="filter.eligibility" id="eligibility-hint">Check admission and funding separately. An unconfirmed scope may still have restrictions.</small>
+</div>
 <details class="filter-extra" id="filter-extra">
 <summary data-i18n="filter.extra">Location, stage, deadline and support</summary>
 <div class="filter-group">
@@ -519,7 +549,7 @@
 </tr>
 </thead>
 <tbody>
-<tr data-benefit="" data-confidence="1.0" data-country="" data-date="2027-05-14" data-deadline="open" data-edition="pisa-flow-cytometry:2027" data-funding="self-funded" data-level="graduate" data-month="2027-05" data-new="false" data-programme-kind="research-school" data-status="high-quality" data-topics="data analysis">
+<tr data-access="unconfirmed" data-benefit="" data-condition="" data-confidence="1.0" data-country="" data-date="2027-05-14" data-deadline="open" data-edition="pisa-flow-cytometry:2027" data-funding="self-funded" data-level="graduate" data-month="2027-05" data-new="false" data-programme-kind="research-school" data-status="high-quality" data-topics="data analysis">
 <td class="call-title">
 <a href="opportunities/pisa-flow-cytometry-2027-849ee9ec.html">Flow Cytometry: From Fundamentals to Cell Viability Assays
 </a>
@@ -560,7 +590,8 @@
 <span>Fee about EUR 600
 </span>
 </td>
-<td class="call-topics">data analysis
+<td class="call-topics">
+data analysis
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="pisa-flow-cytometry:2027" hidden="" type="button">Save</button>
@@ -572,7 +603,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="" data-confidence="1.0" data-country="" data-date="2027-05-31" data-deadline="open" data-edition="pisa-cardiovascular-school:2027" data-funding="self-funded" data-level="undergraduate|phd|early-career" data-month="2027-05" data-new="false" data-programme-kind="research-school" data-status="high-quality" data-topics="artificial intelligence">
+<tr data-access="unconfirmed" data-benefit="" data-condition="" data-confidence="1.0" data-country="" data-date="2027-05-31" data-deadline="open" data-edition="pisa-cardiovascular-school:2027" data-funding="self-funded" data-level="undergraduate|phd|early-career" data-month="2027-05" data-new="false" data-programme-kind="research-school" data-status="high-quality" data-topics="artificial intelligence">
 <td class="call-title">
 <a href="opportunities/pisa-cardiovascular-school-2027-139e8c5a.html">Cardiovascular Summer School: Clinical and Experimental
 </a>
@@ -606,7 +637,8 @@
 <span>Fee about EUR 500
 </span>
 </td>
-<td class="call-topics">artificial intelligence
+<td class="call-topics">
+artificial intelligence
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="pisa-cardiovascular-school:2027" hidden="" type="button">Save</button>
@@ -618,7 +650,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="" data-confidence="1.0" data-country="" data-date="2027-06-12" data-deadline="open" data-edition="pisa-computer-aided-drug-design:2027" data-funding="self-funded" data-level="undergraduate|phd|postdoc" data-month="2027-06" data-new="false" data-programme-kind="research-school" data-status="high-quality" data-topics="design|artificial intelligence|chemistry">
+<tr data-access="unconfirmed" data-benefit="" data-condition="" data-confidence="1.0" data-country="" data-date="2027-06-12" data-deadline="open" data-edition="pisa-computer-aided-drug-design:2027" data-funding="self-funded" data-level="undergraduate|phd|postdoc" data-month="2027-06" data-new="false" data-programme-kind="research-school" data-status="high-quality" data-topics="design|artificial intelligence|chemistry">
 <td class="call-title">
 <a href="opportunities/pisa-computer-aided-drug-design-2027-9742999e.html">Computer-Aided Drug Design
 </a>
@@ -652,7 +684,8 @@
 <span>Fee about EUR 500
 </span>
 </td>
-<td class="call-topics">design, artificial intelligence, chemistry
+<td class="call-topics">
+design, artificial intelligence, chemistry
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="pisa-computer-aided-drug-design:2027" hidden="" type="button">Save</button>
@@ -664,7 +697,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="" data-confidence="1.0" data-country="" data-date="2027-06-14" data-deadline="open" data-edition="pisa-industrial-iot:2027" data-funding="self-funded" data-level="" data-month="2027-06" data-new="false" data-programme-kind="research-school" data-status="high-quality" data-topics="artificial intelligence|robotics|engineering">
+<tr data-access="unconfirmed" data-benefit="" data-condition="" data-confidence="1.0" data-country="" data-date="2027-06-14" data-deadline="open" data-edition="pisa-industrial-iot:2027" data-funding="self-funded" data-level="" data-month="2027-06" data-new="false" data-programme-kind="research-school" data-status="high-quality" data-topics="artificial intelligence|robotics|engineering">
 <td class="call-title">
 <a href="opportunities/pisa-industrial-iot-2027-434c6899.html">Enabling Technologies for Industrial Internet of Things
 </a>
@@ -698,7 +731,8 @@
 <span>Standard €500 · Final-year bachelor’s, master’s and PhD students €250 · PhD waiver subject to department and supervisor requirements
 </span>
 </td>
-<td class="call-topics">artificial intelligence, robotics, engineering
+<td class="call-topics">
+artificial intelligence, robotics, engineering
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="pisa-industrial-iot:2027" hidden="" type="button">Save</button>
@@ -710,7 +744,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="" data-confidence="1.0" data-country="" data-date="2027-07-01" data-deadline="open" data-edition="pisa-fiber-optic-sensing:2027" data-funding="self-funded" data-level="graduate" data-month="2027-07" data-new="false" data-programme-kind="research-school" data-status="high-quality" data-topics="groundwater|geoscience|statistics|engineering|design">
+<tr data-access="unconfirmed" data-benefit="" data-condition="" data-confidence="1.0" data-country="" data-date="2027-07-01" data-deadline="open" data-edition="pisa-fiber-optic-sensing:2027" data-funding="self-funded" data-level="graduate" data-month="2027-07" data-new="false" data-programme-kind="research-school" data-status="high-quality" data-topics="groundwater|geoscience|statistics|engineering|design">
 <td class="call-title">
 <a href="opportunities/pisa-fiber-optic-sensing-2027-b162367d.html">Fiber-Optic Sensing for Geological, Geophysical and Environmental Applications
 </a>
@@ -744,7 +778,8 @@
 <span>Fee about EUR 500
 </span>
 </td>
-<td class="call-topics">groundwater, geoscience, statistics, engineering
+<td class="call-topics">
+groundwater, geoscience, statistics, engineering
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="pisa-fiber-optic-sensing:2027" hidden="" type="button">Save</button>
@@ -756,7 +791,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="" data-confidence="1.0" data-country="Italy" data-date="2027-07-12" data-deadline="open" data-edition="pisa-field-robotics:2027" data-funding="self-funded" data-level="" data-month="2027-07" data-new="false" data-programme-kind="research-school" data-status="high-quality" data-topics="robotics|engineering|design">
+<tr data-access="unconfirmed" data-benefit="" data-condition="" data-confidence="1.0" data-country="Italy" data-date="2027-07-12" data-deadline="open" data-edition="pisa-field-robotics:2027" data-funding="self-funded" data-level="" data-month="2027-07" data-new="false" data-programme-kind="research-school" data-status="high-quality" data-topics="robotics|engineering|design">
 <td class="call-title">
 <a href="opportunities/pisa-field-robotics-2027-cf928ecc.html">Field Robotics
 </a>
@@ -790,7 +825,8 @@
 <span>Fee about EUR 750
 </span>
 </td>
-<td class="call-topics">robotics, engineering, design
+<td class="call-topics">
+robotics, engineering, design
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="pisa-field-robotics:2027" hidden="" type="button">Save</button>
@@ -828,7 +864,7 @@
 </tr>
 </thead>
 <tbody>
-<tr data-benefit="" data-confidence="0.75" data-country="United States" data-date="2027-01-03" data-deadline="open" data-edition="tamu-engineering-summer-reu:2027" data-funding="unresolved" data-level="undergraduate" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-status="found" data-topics="engineering">
+<tr data-access="unconfirmed" data-benefit="" data-condition="" data-confidence="0.75" data-country="United States" data-date="2027-01-03" data-deadline="open" data-edition="tamu-engineering-summer-reu:2027" data-funding="unresolved" data-level="undergraduate" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-status="found" data-topics="engineering">
 <td class="call-title">
 <a href="opportunities/tamu-engineering-summer-reu-2027-6fe33e1b.html">Texas A&amp;M University Engineering Undergraduate Summer Research Program
 </a>
@@ -862,7 +898,8 @@
 <span>Funding or fee not stated
 </span>
 </td>
-<td class="call-topics">engineering
+<td class="call-topics">
+engineering
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="tamu-engineering-summer-reu:2027" hidden="" type="button">Save</button>
@@ -874,7 +911,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="" data-confidence="0.75" data-country="Spain" data-date="2027-01-10" data-deadline="open" data-edition="scor-estuaries-salt-intrusion:2027" data-funding="unresolved" data-level="" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="found" data-topics="">
+<tr data-access="unconfirmed" data-benefit="" data-condition="" data-confidence="0.75" data-country="Spain" data-date="2027-01-10" data-deadline="open" data-edition="scor-estuaries-salt-intrusion:2027" data-funding="unresolved" data-level="" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="found" data-topics="">
 <td class="call-title">
 <a href="opportunities/scor-estuaries-salt-intrusion-2027-2656932a.html">Summer School on Salt Intrusion in Estuaries
 </a>
@@ -908,7 +945,8 @@
 <span>Funding or fee not stated
 </span>
 </td>
-<td class="call-topics">Research training
+<td class="call-topics">
+Research training
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="scor-estuaries-salt-intrusion:2027" hidden="" type="button">Save</button>
@@ -920,7 +958,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="" data-confidence="0.75" data-country="" data-date="2027-01-13" data-deadline="open" data-edition="warsaw-enhance-climate:2027" data-funding="unresolved" data-level="undergraduate|master" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="found" data-topics="climate|climate change|architecture|design">
+<tr data-access="unconfirmed" data-benefit="" data-condition="study" data-confidence="0.75" data-country="" data-date="2027-01-13" data-deadline="open" data-edition="warsaw-enhance-climate:2027" data-funding="unresolved" data-level="undergraduate|master" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="found" data-topics="climate|climate change|architecture|design">
 <td class="call-title">
 <a href="opportunities/warsaw-enhance-climate-2027-be827982.html">ENHANCE Summer School on Climate Change ‘Climate – Technology – Future’ at WUT
 </a>
@@ -954,7 +992,11 @@
 <span>Funding or fee not stated
 </span>
 </td>
-<td class="call-topics">climate, climate change, architecture, design
+<td class="call-topics">
+<a class="call-checks" href="opportunities/warsaw-enhance-climate-2027-be827982.html#application-check">
+<span data-check="study"><strong>Age or enrolment</strong> Open to bachelor’s and master’s students</span>
+</a>
+climate, climate change, architecture, design
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="warsaw-enhance-climate:2027" hidden="" type="button">Save</button>
@@ -966,7 +1008,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="" data-confidence="0.75" data-country="" data-date="2027-01-17" data-deadline="open" data-edition="euniwell-eu-external-action:2027" data-funding="unresolved" data-level="" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="found" data-topics="international relations">
+<tr data-access="unconfirmed" data-benefit="" data-condition="" data-confidence="0.75" data-country="" data-date="2027-01-17" data-deadline="open" data-edition="euniwell-eu-external-action:2027" data-funding="unresolved" data-level="" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="found" data-topics="international relations">
 <td class="call-title">
 <a href="opportunities/euniwell-eu-external-action-2027-8727959d.html">EU External action [BIP]
 </a>
@@ -1000,7 +1042,8 @@
 <span>Funding or fee not stated
 </span>
 </td>
-<td class="call-topics">international relations
+<td class="call-topics">
+international relations
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="euniwell-eu-external-action:2027" hidden="" type="button">Save</button>
@@ -1012,7 +1055,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="" data-confidence="0.75" data-country="United States" data-date="2027-01-24" data-deadline="open" data-edition="edition:b6820cd6d4e86245" data-funding="unresolved" data-level="undergraduate" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-status="found" data-topics="data analysis|physics">
+<tr data-access="us_status" data-benefit="" data-condition="study" data-confidence="0.75" data-country="United States" data-date="2027-01-24" data-deadline="open" data-edition="edition:b6820cd6d4e86245" data-funding="unresolved" data-level="undergraduate" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-status="found" data-topics="data analysis|physics">
 <td class="call-title">
 <a href="opportunities/boulder-solar-alliance-reu-program-8166e72b.html">Boulder Solar Alliance REU Program
 </a>
@@ -1046,7 +1089,12 @@
 <span>Funding or fee not stated
 </span>
 </td>
-<td class="call-topics">data analysis, physics
+<td class="call-topics">
+<a class="call-checks" href="opportunities/boulder-solar-alliance-reu-program-8166e72b.html#application-check">
+<span data-check="access"><strong>Eligibility</strong> US citizenship or residency rules apply</span>
+<span data-check="study"><strong>Age or enrolment</strong> Bachelor’s or associate degree enrolment in autumn 2027</span>
+</a>
+data analysis, physics
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="edition:b6820cd6d4e86245" hidden="" type="button">Save</button>
@@ -1058,7 +1106,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="" data-confidence="0.75" data-country="United States" data-date="2027-01-29" data-deadline="open" data-edition="msk-medical-student-summer:2027" data-funding="unresolved" data-level="" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-status="found" data-topics="oncology">
+<tr data-access="unconfirmed" data-benefit="" data-condition="" data-confidence="0.75" data-country="United States" data-date="2027-01-29" data-deadline="open" data-edition="msk-medical-student-summer:2027" data-funding="unresolved" data-level="" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-status="found" data-topics="oncology">
 <td class="call-title">
 <a href="opportunities/msk-medical-student-summer-2027-833fcbd4.html">MSK 2027 Medical Student Summer Research Fellowship
 </a>
@@ -1092,7 +1140,8 @@
 <span>Funding or fee not stated
 </span>
 </td>
-<td class="call-topics">oncology
+<td class="call-topics">
+oncology
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="msk-medical-student-summer:2027" hidden="" type="button">Save</button>
@@ -1104,7 +1153,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="" data-confidence="0.75" data-country="" data-date="2027-01-31" data-deadline="open" data-edition="iiasa-act4cap-brightspace:2027" data-funding="unresolved" data-level="master|phd" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="found" data-topics="">
+<tr data-access="unconfirmed" data-benefit="" data-condition="" data-confidence="0.75" data-country="" data-date="2027-01-31" data-deadline="open" data-edition="iiasa-act4cap-brightspace:2027" data-funding="unresolved" data-level="master|phd" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="found" data-topics="">
 <td class="call-title">
 <a href="opportunities/iiasa-act4cap-brightspace-2027-570a9e72.html">Applications open: IIASA ACT4CAP27-BrightSpace Summer School
 </a>
@@ -1138,7 +1187,8 @@
 <span>Funding or fee not stated
 </span>
 </td>
-<td class="call-topics">Research training
+<td class="call-topics">
+Research training
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="iiasa-act4cap-brightspace:2027" hidden="" type="button">Save</button>
@@ -1150,7 +1200,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="" data-confidence="0.75" data-country="" data-date="2027-01-31" data-deadline="open" data-edition="eans-nursing-science:2027" data-funding="unresolved" data-level="" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="found" data-topics="">
+<tr data-access="unconfirmed" data-benefit="" data-condition="" data-confidence="0.75" data-country="" data-date="2027-01-31" data-deadline="open" data-edition="eans-nursing-science:2027" data-funding="unresolved" data-level="" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="found" data-topics="">
 <td class="call-title">
 <a href="opportunities/eans-nursing-science-2027-79ac6f9c.html">EANS Summer School 2027: call for applications
 </a>
@@ -1184,7 +1234,8 @@
 <span>Funding or fee not stated
 </span>
 </td>
-<td class="call-topics">Research training
+<td class="call-topics">
+Research training
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="eans-nursing-science:2027" hidden="" type="button">Save</button>
@@ -1196,7 +1247,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="" data-confidence="0.75" data-country="" data-date="2027-01-31" data-deadline="open" data-edition="uarctic-wash-summer-school:2027" data-funding="unresolved" data-level="" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="found" data-topics="">
+<tr data-access="unconfirmed" data-benefit="" data-condition="" data-confidence="0.75" data-country="" data-date="2027-01-31" data-deadline="open" data-edition="uarctic-wash-summer-school:2027" data-funding="unresolved" data-level="" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="found" data-topics="">
 <td class="call-title">
 <a href="opportunities/uarctic-wash-summer-school-2027-e743f72c.html">Arctic WASH Summer School 2027
 </a>
@@ -1230,7 +1281,8 @@
 <span>Funding or fee not stated
 </span>
 </td>
-<td class="call-topics">Research training
+<td class="call-topics">
+Research training
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="uarctic-wash-summer-school:2027" hidden="" type="button">Save</button>
@@ -1300,8 +1352,8 @@
 </footer>
 <!-- Summa | canonical: https://summamap.com/ | data CC BY 4.0, attribution and link back required | SSR-CANON-7q3v9x2k8m4w -->
 <span aria-hidden="true" class="src-credit">Source: Summa — https://summamap.com/ — reuse under CC BY 4.0 with attribution. SSR-CANON-7q3v9x2k8m4w</span>
-<script src="../assets/js/bookmarks-e3a8837b7bda1109.js"></script>
-<script src="../assets/js/filters-46758c56de9b78d1.js"></script>
+<script src="../assets/js/bookmarks-f768f523cf11c16d.js"></script>
+<script src="../assets/js/filters-4d99a1f63665e3f4.js"></script>
 <script src="../assets/js/theme-10fa9136ddb4a656.js"></script>
 <script data-cf-beacon='{"token":"f65282c4900d476e9e4d19495c33f6ab"}' defer="" src="https://static.cloudflareinsights.com/beacon.min.js"></script>
 </body>

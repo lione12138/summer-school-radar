@@ -32,7 +32,7 @@
 <link href="../feed.xml" rel="alternate" title="Summa" type="application/rss+xml"/>
 <link href="../assets/css/base-2dd14be5f0e86bcc.css" rel="stylesheet"/>
 <link href="../assets/css/home-ceea9db4e6424676.css" rel="stylesheet"/>
-<link href="../assets/css/opportunities-f230d66c0e02e724.css" rel="stylesheet"/>
+<link href="../assets/css/opportunities-bba6244242803322.css" rel="stylesheet"/>
 <link href="../assets/css/directory-63723c2dfa96dc4f.css" rel="stylesheet"/>
 <link href="../assets/css/bookmarks-327e4c6ff97ef4bc.css" rel="stylesheet"/>
 <script type="application/ld+json">[
@@ -150,7 +150,7 @@
   }
 ]</script>
 <link href="https://summamap.com/en/explore-10.html" hreflang="x-default" rel="alternate"/><link href="https://summamap.com/en/explore-10.html" hreflang="en" rel="alternate"/><link href="https://summamap.com/zh/explore-10.html" hreflang="zh-Hans" rel="alternate"/></head>
-<body class="home-page" data-chunks='{"en": ["explore-en-d5ebf02c53e7588c.json", "explore-en-2f63b5141d96a9e5.json", "explore-en-b5b261be38592e7c.json", "explore-en-b7bac38c3687f471.json", "explore-en-49ffe9d3eb68937f.json", "explore-en-2a8b6b058ac04c54.json", "explore-en-5af3b0ff506a4173.json", "explore-en-e1b7e4f9155d7205.json", "explore-en-54fff57395a3ca2e.json", "explore-en-a8e3c5bbb1830120.json", "explore-en-1699193938d7ccf3.json", "explore-en-beafeb154e6d7507.json", "explore-en-ad49c4b45211d6eb.json", "explore-en-10719ddd8c1ecd90.json"], "zh": ["explore-zh-dfbbf866872f8d90.json", "explore-zh-0939b81ba9a475e7.json", "explore-zh-0221f2e49e5f9e28.json", "explore-zh-fdc82526e1ddd72c.json", "explore-zh-02c174dde53dc28b.json", "explore-zh-948aca9a5d04e065.json", "explore-zh-e0cbcff2c4e1bd0d.json", "explore-zh-21a12f76386207c5.json", "explore-zh-bfbbb9dfb1014761.json", "explore-zh-d9b7ea354288bcb3.json", "explore-zh-b0be5e313902bc29.json", "explore-zh-ac33dfabe51fc03d.json", "explore-zh-e48758cc95dfcb4d.json", "explore-zh-68b27d36ee2cb7e3.json"]}' data-directory="explore" data-index="explore-8cf2ace59ff847a6.json" data-language="en" data-page="10" data-text="explore-search-e14b67cadce824ea.json">
+<body class="home-page" data-chunks='{"en": ["explore-en-b2cfe7096a897c5e.json", "explore-en-d0c851e26effb143.json", "explore-en-e58e15ca3ac25fcf.json", "explore-en-b179d1c9f566a1d3.json", "explore-en-dc47c4b11bfd85f8.json", "explore-en-bfaa4d5e17a58703.json", "explore-en-a768f1ba9e5c497f.json", "explore-en-fe2dd0ede9aaca31.json", "explore-en-34ff21dfa29b6fb8.json", "explore-en-ec2f4782e9ab14c2.json", "explore-en-8639b04c86212530.json", "explore-en-8d6af510120ab337.json", "explore-en-a8040c547b9526dc.json", "explore-en-0d36f9946f96f08b.json"], "zh": ["explore-zh-e49ef8a2664e9df8.json", "explore-zh-a69dccc3b9d43bd5.json", "explore-zh-6b359dcc94a05429.json", "explore-zh-bee2d5dbdee842d1.json", "explore-zh-a206b04dff4b52d1.json", "explore-zh-1b5fc9e5627d3dda.json", "explore-zh-01a62f9b05a4f446.json", "explore-zh-3b10f8186c4f7bd8.json", "explore-zh-9737cf692a83cedb.json", "explore-zh-560b58de4c6427c5.json", "explore-zh-b37a3332eda71686.json", "explore-zh-a9a7e0dceb7c9307.json", "explore-zh-ab4a502165dfd76a.json", "explore-zh-0dbc45823c810a80.json"]}' data-directory="explore" data-index="explore-88db1ca2df8a98cb.json" data-language="en" data-page="10" data-text="explore-search-e14b67cadce824ea.json">
 <a class="skip-link" data-i18n="nav.skip" href="#main-content">Skip to content</a>
 <nav aria-label="Main navigation" class="topbar" data-i18n-aria-label="nav.primary">
 <div class="wrap bar">
@@ -379,6 +379,36 @@
 <option data-i18n="filter.new.today" value="true">New today</option>
 </select>
 </div>
+<div class="filter-group filter-eligibility">
+<label for="filter-access">Who can apply</label>
+<select aria-describedby="eligibility-hint" id="filter-access">
+<option value="">All</option>
+<option value="worldwide">Worldwide</option>
+<option value="asia_enrolment">Study in Asia required</option>
+<option value="asia_invited">Asia students invited</option>
+<option value="europe_enrolment">Study in Europe required</option>
+<option value="us_enrolment">US study required</option>
+<option value="us_f1">US F-1 student route</option>
+<option value="us_visa">US visa conditions</option>
+<option value="us_status">US status required</option>
+<option value="non_chinese">Non-Chinese nationals</option>
+<option value="nationality_or_residence">Other citizenship rules</option>
+<option value="enrolment_list">Countries of study</option>
+<option value="partner_institution">Institution list</option>
+<option value="nomination">Nomination required</option>
+<option value="nationality_priority">Geographic preference</option>
+<option value="unconfirmed">Scope unconfirmed</option>
+</select>
+</div>
+<div class="filter-group filter-eligibility">
+<label for="filter-condition">Age, enrolment or aid</label>
+<select aria-describedby="eligibility-hint" id="filter-condition">
+<option value="">All</option>
+<option value="study">Age or enrolment</option>
+<option value="aid">Funding eligibility</option>
+</select>
+<small data-i18n="filter.eligibility" id="eligibility-hint">Check admission and funding separately. An unconfirmed scope may still have restrictions.</small>
+</div>
 <details class="filter-extra" id="filter-extra">
 <summary data-i18n="filter.extra">Location, stage, deadline and support</summary>
 <div class="filter-group">
@@ -519,7 +549,7 @@
 </tr>
 </thead>
 <tbody>
-<tr data-benefit="waiver" data-confidence="1.0" data-country="" data-date="2027-03-12" data-deadline="open" data-edition="tours-iehca-food-studies:2027" data-funding="competitive" data-level="master|phd" data-month="2027-03" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="geography|food science|political science|anthropology|history">
+<tr data-access="unconfirmed" data-benefit="waiver" data-condition="" data-confidence="1.0" data-country="" data-date="2027-03-12" data-deadline="open" data-edition="tours-iehca-food-studies:2027" data-funding="competitive" data-level="master|phd" data-month="2027-03" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="geography|food science|political science|anthropology|history">
 <td class="call-title">
 <a href="opportunities/tours-iehca-food-studies-2027-abae4b48.html">22st Summer school dedicated to Food &amp; Drink Studies
 </a>
@@ -553,7 +583,8 @@
 <span>Registration fee : 550 € The fee covers accommodation and meals during the week, the lectures, the seminars and the cultural activities. Travel costs are the participants' responsibility. · This year again, IEHCA will offer several grants covering all or part of the registration fee. They will be awarded on the basis of scientific quality and the potential of the applications.
 </span>
 </td>
-<td class="call-topics">geography, food science, political science, anthropology
+<td class="call-topics">
+geography, food science, political science, anthropology
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="tours-iehca-food-studies:2027" hidden="" type="button">Save</button>
@@ -565,7 +596,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="salary" data-confidence="1.0" data-country="United States" data-date="2027-03-15" data-deadline="open" data-edition="ku-frost-reu:2027" data-funding="competitive" data-level="undergraduate" data-month="2027-03" data-new="false" data-programme-kind="summer-research" data-status="competitive" data-topics="physics|chemistry|engineering">
+<tr data-access="us_status" data-benefit="salary" data-condition="" data-confidence="1.0" data-country="United States" data-date="2027-03-15" data-deadline="open" data-edition="ku-frost-reu:2027" data-funding="competitive" data-level="undergraduate" data-month="2027-03" data-new="false" data-programme-kind="summer-research" data-status="competitive" data-topics="physics|chemistry|engineering">
 <td class="call-title">
 <a href="opportunities/ku-frost-reu-2027-657b85e5.html">FROST REU: Fostering Research Opportunities in Sustainable Technologies
 </a>
@@ -599,7 +630,11 @@
 <span>Fee not stated · Selected participants receive: A summer research stipend of $6,000. On-campus housing for the duration of the program. Meal support. Travel assistance of up to $600.
 </span>
 </td>
-<td class="call-topics">physics, chemistry, engineering
+<td class="call-topics">
+<a class="call-checks" href="opportunities/ku-frost-reu-2027-657b85e5.html#application-check">
+<span data-check="access"><strong>Eligibility</strong> US citizenship or residency rules apply</span>
+</a>
+physics, chemistry, engineering
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="ku-frost-reu:2027" hidden="" type="button">Save</button>
@@ -611,7 +646,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="travel" data-confidence="1.0" data-country="Brazil" data-date="2027-03-16" data-deadline="open" data-edition="edition:362617236e07d23c" data-funding="competitive" data-level="graduate" data-month="2027-03" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="physics|gravitational waves|general relativity">
+<tr data-access="unconfirmed" data-benefit="travel" data-condition="" data-confidence="1.0" data-country="Brazil" data-date="2027-03-16" data-deadline="open" data-edition="edition:362617236e07d23c" data-funding="competitive" data-level="graduate" data-month="2027-03" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="physics|gravitational waves|general relativity">
 <td class="call-title">
 <a href="opportunities/all-roads-lead-to-waveforms-gsf-pm-pn-and-all-that-ictp-saifr-school-bdec74b7.html">All roads lead to Waveforms: GSF, PM, PN and all that (ICTP-SAIFR School)
 </a>
@@ -645,7 +680,8 @@
 <span>Fee EUR 0 · There is no registration fee and limited funds are available for travel and local expenses.
 </span>
 </td>
-<td class="call-topics">physics, gravitational waves, general relativity
+<td class="call-topics">
+physics, gravitational waves, general relativity
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="edition:362617236e07d23c" hidden="" type="button">Save</button>
@@ -657,7 +693,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="" data-confidence="0.0" data-country="Uganda" data-date="2027-03-19" data-deadline="open" data-edition="https://cimpa.info/en/ecoles/algebraic-and-enumerative-combinatorics#2027-07-19" data-funding="competitive" data-level="graduate|early-career" data-month="2027-03" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="mathematics">
+<tr data-access="unconfirmed" data-benefit="" data-condition="aid" data-confidence="0.0" data-country="Uganda" data-date="2027-03-19" data-deadline="open" data-edition="https://cimpa.info/en/ecoles/algebraic-and-enumerative-combinatorics#2027-07-19" data-funding="competitive" data-level="graduate|early-career" data-month="2027-03" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="mathematics">
 <td class="call-title">
 <a href="opportunities/https-cimpa-info-en-ecoles-algebraic-and-enumerative-combinatorics-202-c2a501a3.html">Algebraic and Enumerative Combinatorics
 </a>
@@ -691,7 +727,11 @@
 <span>Fee EUR 0 · Only participants from developing countries (as defined by the IMU classification ) are eligible for funding. When you apply, you will be asked for an estimate of the cost of your trip. Requests in excess of €1,000 will only be considered in exceptional circumstances. In all cases, partial funding may be granted.
 </span>
 </td>
-<td class="call-topics">mathematics
+<td class="call-topics">
+<a class="call-checks" href="opportunities/https-cimpa-info-en-ecoles-algebraic-and-enumerative-combinatorics-202-c2a501a3.html#application-check">
+<span data-check="aid"><strong>Funding eligibility</strong> Funding restricted to participants from IMU-listed developing countries</span>
+</a>
+mathematics
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="https://cimpa.info/en/ecoles/algebraic-and-enumerative-combinatorics#2027-07-19" hidden="" type="button">Save</button>
@@ -703,7 +743,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="" data-confidence="0.0" data-country="India" data-date="2027-03-19" data-deadline="open" data-edition="https://cimpa.info/en/ecoles/flavors-representation-theory#2027-07-19" data-funding="competitive" data-level="" data-month="2027-03" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="mathematics|mathematical physics">
+<tr data-access="unconfirmed" data-benefit="" data-condition="aid" data-confidence="0.0" data-country="India" data-date="2027-03-19" data-deadline="open" data-edition="https://cimpa.info/en/ecoles/flavors-representation-theory#2027-07-19" data-funding="competitive" data-level="" data-month="2027-03" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="mathematics|mathematical physics">
 <td class="call-title">
 <a href="opportunities/https-cimpa-info-en-ecoles-flavors-representation-theory-2027-07-19-d64e6264.html">Flavors of Representation Theory
 </a>
@@ -737,7 +777,11 @@
 <span>Fee EUR 0 · Only participants from developing countries (as defined by the IMU classification ) are eligible for funding. When you apply, you will be asked for an estimate of the cost of your trip. Requests in excess of €1,000 will only be considered in exceptional circumstances. In all cases, partial funding may be granted.
 </span>
 </td>
-<td class="call-topics">mathematics, mathematical physics
+<td class="call-topics">
+<a class="call-checks" href="opportunities/https-cimpa-info-en-ecoles-flavors-representation-theory-2027-07-19-d64e6264.html#application-check">
+<span data-check="aid"><strong>Funding eligibility</strong> Funding restricted to participants from IMU-listed developing countries</span>
+</a>
+mathematics, mathematical physics
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="https://cimpa.info/en/ecoles/flavors-representation-theory#2027-07-19" hidden="" type="button">Save</button>
@@ -749,7 +793,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="" data-confidence="0.0" data-country="Ethiopia" data-date="2027-03-26" data-deadline="open" data-edition="https://cimpa.info/en/ecoles/modern-perspectives-partial-differential-equations-theory-and-applications#2027-07-26" data-funding="competitive" data-level="" data-month="2027-03" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="mathematics|machine learning|data science">
+<tr data-access="unconfirmed" data-benefit="" data-condition="aid" data-confidence="0.0" data-country="Ethiopia" data-date="2027-03-26" data-deadline="open" data-edition="https://cimpa.info/en/ecoles/modern-perspectives-partial-differential-equations-theory-and-applications#2027-07-26" data-funding="competitive" data-level="" data-month="2027-03" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="mathematics|machine learning|data science">
 <td class="call-title">
 <a href="opportunities/https-cimpa-info-en-ecoles-modern-perspectives-partial-differential-eq-71d7d04d.html">Modern Perspectives on Partial Differential Equations: Theory and Applications
 </a>
@@ -783,7 +827,11 @@
 <span>Fee EUR 0 · Only participants from developing countries (as defined by the IMU classification ) are eligible for funding. When you apply, you will be asked for an estimate of the cost of your trip. Requests in excess of €1,000 will only be considered in exceptional circumstances. In all cases, partial funding may be granted.
 </span>
 </td>
-<td class="call-topics">mathematics, machine learning, data science
+<td class="call-topics">
+<a class="call-checks" href="opportunities/https-cimpa-info-en-ecoles-modern-perspectives-partial-differential-eq-71d7d04d.html#application-check">
+<span data-check="aid"><strong>Funding eligibility</strong> Funding restricted to participants from IMU-listed developing countries</span>
+</a>
+mathematics, machine learning, data science
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="https://cimpa.info/en/ecoles/modern-perspectives-partial-differential-equations-theory-and-applications#2027-07-26" hidden="" type="button">Save</button>
@@ -795,7 +843,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="travel|waiver" data-confidence="1.0" data-country="Germany" data-date="2027-03-31" data-deadline="open" data-edition="embo-light-sheet-microscopy:2027" data-funding="competitive" data-level="" data-month="2027-03" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="artificial intelligence|chemistry">
+<tr data-access="unconfirmed" data-benefit="travel|waiver" data-condition="" data-confidence="1.0" data-country="Germany" data-date="2027-03-31" data-deadline="open" data-edition="embo-light-sheet-microscopy:2027" data-funding="competitive" data-level="" data-month="2027-03" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="artificial intelligence|chemistry">
 <td class="call-title">
 <a href="opportunities/embo-light-sheet-microscopy-2027-d8d0079f.html">EMBO Practical Course: Light sheet microscopy
 </a>
@@ -829,7 +877,8 @@
 <span>STUDENTS/POSTDOCS EUR 550 ACADEMIC EUR 550 INDUSTRY EUR 1100 · travel grant, fee waiver (conditional; not guaranteed)
 </span>
 </td>
-<td class="call-topics">artificial intelligence, chemistry
+<td class="call-topics">
+artificial intelligence, chemistry
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="embo-light-sheet-microscopy:2027" hidden="" type="button">Save</button>
@@ -841,7 +890,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="" data-confidence="1.0" data-country="Poland" data-date="2027-03-31" data-deadline="open" data-edition="edition:9cd817320e4c617f" data-funding="competitive" data-level="master|phd|early-career" data-month="2027-03" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="multiple criteria decision analysis">
+<tr data-access="unconfirmed" data-benefit="" data-condition="" data-confidence="1.0" data-country="Poland" data-date="2027-03-31" data-deadline="open" data-edition="edition:9cd817320e4c617f" data-funding="competitive" data-level="master|phd|early-career" data-month="2027-03" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="multiple criteria decision analysis">
 <td class="call-title">
 <a href="opportunities/mcdm-summer-school-2027-91166546.html">MCDM Summer School 2027
 </a>
@@ -875,7 +924,8 @@
 <span>EUR 900 early registration / EUR 1200 late registration · Subject to available resources, additional support may be offered to selected applicants with limited institutional funding, with particular consideration given to participants from countries where access to international academic mobility is more constrained.
 </span>
 </td>
-<td class="call-topics">multiple criteria decision analysis
+<td class="call-topics">
+multiple criteria decision analysis
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="edition:9cd817320e4c617f" hidden="" type="button">Save</button>
@@ -887,7 +937,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="waiver" data-confidence="1.0" data-country="" data-date="2027-04-01" data-deadline="open" data-edition="shanghaitech-summer-lab:2027" data-funding="competitive" data-level="undergraduate" data-month="2027-04" data-new="false" data-programme-kind="summer-research" data-status="competitive" data-topics="robotics|bioinformatics|physics|chemistry|materials science|neuroscience">
+<tr data-access="non_chinese|partner_institution" data-benefit="waiver" data-condition="study|aid" data-confidence="1.0" data-country="" data-date="2027-04-01" data-deadline="open" data-edition="shanghaitech-summer-lab:2027" data-funding="competitive" data-level="undergraduate" data-month="2027-04" data-new="false" data-programme-kind="summer-research" data-status="competitive" data-topics="robotics|bioinformatics|physics|chemistry|materials science|neuroscience">
 <td class="call-title">
 <a href="opportunities/shanghaitech-summer-lab-2027-8802bc20.html">2027 ShanghaiTech Summer Lab for International Students
 </a>
@@ -921,7 +971,13 @@
 <span>Tuition and registration fees are waived for students from ShanghaiTech partner institutions and institutions by invitation.
 </span>
 </td>
-<td class="call-topics">robotics, bioinformatics, physics, chemistry
+<td class="call-topics">
+<a class="call-checks" href="opportunities/shanghaitech-summer-lab-2027-8802bc20.html#application-check">
+<span data-check="access"><strong>Eligibility</strong> Non-Chinese nationals · Check the list of participating institutions</span>
+<span data-check="study"><strong>Age or enrolment</strong> At least 1 academic year completed at your home university</span>
+<span data-check="aid"><strong>Funding eligibility</strong> Tuition and registration fee waiver for students at ShanghaiTech partner or invited institutions</span>
+</a>
+robotics, bioinformatics, physics, chemistry
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="shanghaitech-summer-lab:2027" hidden="" type="button">Save</button>
@@ -933,7 +989,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="travel|waiver" data-confidence="1.0" data-country="Portugal" data-date="2027-04-01" data-deadline="open" data-edition="embo-spinal-cord-injury:2027" data-funding="competitive" data-level="" data-month="2027-04" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="sustainability">
+<tr data-access="unconfirmed" data-benefit="travel|waiver" data-condition="" data-confidence="1.0" data-country="Portugal" data-date="2027-04-01" data-deadline="open" data-edition="embo-spinal-cord-injury:2027" data-funding="competitive" data-level="" data-month="2027-04" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="sustainability">
 <td class="call-title">
 <a href="opportunities/embo-spinal-cord-injury-2027-586a07a3.html">EMBO Practical Course: Spinal cord injury models
 </a>
@@ -967,7 +1023,8 @@
 <span>STUDENTS/POSTDOCS EUR 550 ACADEMIC EUR 550 INDUSTRY EUR 1100 · travel grant, fee waiver (conditional; not guaranteed)
 </span>
 </td>
-<td class="call-topics">sustainability
+<td class="call-topics">
+sustainability
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="embo-spinal-cord-injury:2027" hidden="" type="button">Save</button>
@@ -979,7 +1036,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="travel|waiver" data-confidence="1.0" data-country="" data-date="2027-04-05" data-deadline="open" data-edition="embl-fluorescence-imaging:2027" data-funding="competitive" data-level="" data-month="2027-04" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="">
+<tr data-access="unconfirmed" data-benefit="travel|waiver" data-condition="" data-confidence="1.0" data-country="" data-date="2027-04-05" data-deadline="open" data-edition="embl-fluorescence-imaging:2027" data-funding="competitive" data-level="" data-month="2027-04" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="">
 <td class="call-title">
 <a href="opportunities/embl-fluorescence-imaging-2027-d7261cd3.html">Fluorescence imaging beyond intensity
 </a>
@@ -1013,7 +1070,8 @@
 <span>€550 · Limited financial assistance is provided by the EMBL Advanced Training Centre Corporate Partnership Programme and EMBO in the form of registration fee waivers , travel grants and childcare grants .
 </span>
 </td>
-<td class="call-topics">Research training
+<td class="call-topics">
+Research training
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="embl-fluorescence-imaging:2027" hidden="" type="button">Save</button>
@@ -1025,7 +1083,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="travel|waiver" data-confidence="1.0" data-country="Germany" data-date="2027-04-09" data-deadline="open" data-edition="embo-cancer-neuroscience:2027" data-funding="competitive" data-level="" data-month="2027-04" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="neuroscience|sustainability|biomedical research">
+<tr data-access="unconfirmed" data-benefit="travel|waiver" data-condition="" data-confidence="1.0" data-country="Germany" data-date="2027-04-09" data-deadline="open" data-edition="embo-cancer-neuroscience:2027" data-funding="competitive" data-level="" data-month="2027-04" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="neuroscience|sustainability|biomedical research">
 <td class="call-title">
 <a href="opportunities/embo-cancer-neuroscience-2027-915a6033.html">EMBO Practical Course: Cancer neuroscience: imaging across scales
 </a>
@@ -1059,7 +1117,8 @@
 <span>STUDENTS/POSTDOCS EUR 550 ACADEMIC EUR 550 INDUSTRY EUR 1100 · travel grant, fee waiver (conditional; not guaranteed)
 </span>
 </td>
-<td class="call-topics">neuroscience, sustainability, biomedical research
+<td class="call-topics">
+neuroscience, sustainability, biomedical research
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="embo-cancer-neuroscience:2027" hidden="" type="button">Save</button>
@@ -1071,7 +1130,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="" data-confidence="1.0" data-country="Netherlands" data-date="2027-04-18" data-deadline="open" data-edition="groningen-arts-in-health:2027" data-funding="competitive" data-level="" data-month="2027-04" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="public health|psychology">
+<tr data-access="unconfirmed" data-benefit="" data-condition="" data-confidence="1.0" data-country="Netherlands" data-date="2027-04-18" data-deadline="open" data-edition="groningen-arts-in-health:2027" data-funding="competitive" data-level="" data-month="2027-04" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="public health|psychology">
 <td class="call-title">
 <a href="opportunities/groningen-arts-in-health-2027-3d7165c6.html">Arts in Health
 </a>
@@ -1105,7 +1164,8 @@
 <span>€ 650 · scholarship (conditional; not guaranteed)
 </span>
 </td>
-<td class="call-topics">public health, psychology
+<td class="call-topics">
+public health, psychology
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="groningen-arts-in-health:2027" hidden="" type="button">Save</button>
@@ -1117,7 +1177,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="lodging" data-confidence="1.0" data-country="Germany" data-date="2027-06-30" data-deadline="open" data-edition="munster-calculus-variations:2027" data-funding="competitive" data-level="phd|postdoc" data-month="2027-06" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="physics|mathematics|applied mathematics|probability">
+<tr data-access="unconfirmed" data-benefit="lodging" data-condition="" data-confidence="1.0" data-country="Germany" data-date="2027-06-30" data-deadline="open" data-edition="munster-calculus-variations:2027" data-funding="competitive" data-level="phd|postdoc" data-month="2027-06" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="physics|mathematics|applied mathematics|probability">
 <td class="call-title">
 <a href="opportunities/munster-calculus-variations-2027-033b433b.html">Summer School on Calculus of Variations
 </a>
@@ -1151,7 +1211,8 @@
 <span>accommodation support · Check official coverage conditions
 </span>
 </td>
-<td class="call-topics">physics, mathematics, applied mathematics, probability
+<td class="call-topics">
+physics, mathematics, applied mathematics, probability
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="munster-calculus-variations:2027" hidden="" type="button">Save</button>
@@ -1163,7 +1224,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="" data-confidence="0.0" data-country="Tunisia" data-date="2027-07-08" data-deadline="open" data-edition="https://cimpa.info/en/ecoles/statistical-analysis-functional-data-modeling-and-applications-environment-and-health#2027-11-08" data-funding="competitive" data-level="" data-month="2027-07" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="climate|data analysis|statistics|engineering|neuroscience">
+<tr data-access="unconfirmed" data-benefit="" data-condition="aid" data-confidence="0.0" data-country="Tunisia" data-date="2027-07-08" data-deadline="open" data-edition="https://cimpa.info/en/ecoles/statistical-analysis-functional-data-modeling-and-applications-environment-and-health#2027-11-08" data-funding="competitive" data-level="" data-month="2027-07" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="climate|data analysis|statistics|engineering|neuroscience">
 <td class="call-title">
 <a href="opportunities/https-cimpa-info-en-ecoles-statistical-analysis-functional-data-modeli-81ea2b2d.html">Statistical Analysis of Functional Data: modeling and applications to environment and health
 </a>
@@ -1197,7 +1258,11 @@
 <span>Fee EUR 0 · Only participants from developing countries (as defined by the IMU classification ) are eligible for funding. When you apply, you will be asked for an estimate of the cost of your trip. Requests in excess of €1,000 will only be considered in exceptional circumstances. In all cases, partial funding may be granted.
 </span>
 </td>
-<td class="call-topics">climate, data analysis, statistics, engineering
+<td class="call-topics">
+<a class="call-checks" href="opportunities/https-cimpa-info-en-ecoles-statistical-analysis-functional-data-modeli-81ea2b2d.html#application-check">
+<span data-check="aid"><strong>Funding eligibility</strong> Funding restricted to participants from IMU-listed developing countries</span>
+</a>
+climate, data analysis, statistics, engineering
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="https://cimpa.info/en/ecoles/statistical-analysis-functional-data-modeling-and-applications-environment-and-health#2027-11-08" hidden="" type="button">Save</button>
@@ -1269,8 +1334,8 @@
 </footer>
 <!-- Summa | canonical: https://summamap.com/ | data CC BY 4.0, attribution and link back required | SSR-CANON-7q3v9x2k8m4w -->
 <span aria-hidden="true" class="src-credit">Source: Summa — https://summamap.com/ — reuse under CC BY 4.0 with attribution. SSR-CANON-7q3v9x2k8m4w</span>
-<script src="../assets/js/bookmarks-e3a8837b7bda1109.js"></script>
-<script src="../assets/js/filters-46758c56de9b78d1.js"></script>
+<script src="../assets/js/bookmarks-f768f523cf11c16d.js"></script>
+<script src="../assets/js/filters-4d99a1f63665e3f4.js"></script>
 <script src="../assets/js/theme-10fa9136ddb4a656.js"></script>
 <script data-cf-beacon='{"token":"f65282c4900d476e9e4d19495c33f6ab"}' defer="" src="https://static.cloudflareinsights.com/beacon.min.js"></script>
 </body>

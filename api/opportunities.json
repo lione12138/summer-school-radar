@@ -372,6 +372,11 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-31",
       "application_status": "open",
+      "access_flags": [
+        "nationality_priority",
+        "worldwide"
+      ],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "access",
@@ -506,6 +511,10 @@
       "flexible_research_dates": true,
       "application_deadline": "2027-01-20",
       "application_status": "open",
+      "access_flags": [
+        "nationality_or_residence"
+      ],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "access",
@@ -627,6 +636,10 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "access_flags": [
+        "europe_enrolment"
+      ],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "access",
@@ -754,6 +767,10 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-31",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [
+        "study"
+      ],
       "application_brief": [
         {
           "key": "study",
@@ -910,6 +927,10 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "access_flags": [
+        "europe_enrolment"
+      ],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "access",
@@ -1046,6 +1067,10 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "access_flags": [
+        "us_enrolment"
+      ],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "access",
@@ -1174,6 +1199,12 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "access_flags": [
+        "asia_enrolment"
+      ],
+      "application_checks": [
+        "study"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -1303,6 +1334,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-20",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "english",
@@ -1403,7 +1436,19 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "access_flags": [
+        "asia_invited"
+      ],
+      "application_checks": [],
       "application_brief": [
+        {
+          "key": "access",
+          "en": "Students at Asian universities are encouraged to apply",
+          "zh": "欢迎在亚洲院校就读的学生申请",
+          "url": "https://amgenscholars.com/university/national-university-of-singapore/",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
         {
           "key": "travel",
           "en": "Travel support, check eligible routes and limits",
@@ -1503,6 +1548,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-31",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "meals",
@@ -1610,6 +1657,10 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-22",
       "application_status": "open",
+      "access_flags": [
+        "us_enrolment"
+      ],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "access",
@@ -1745,6 +1796,10 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "access_flags": [
+        "us_status"
+      ],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "access",
@@ -1873,6 +1928,10 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-05",
       "application_status": "open",
+      "access_flags": [
+        "us_status"
+      ],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "access",
@@ -1993,6 +2052,10 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-25",
       "application_status": "open",
+      "access_flags": [
+        "us_status"
+      ],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "access",
@@ -2121,6 +2184,10 @@
       "flexible_research_dates": true,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [
+        "study"
+      ],
       "application_brief": [
         {
           "key": "study",
@@ -2256,6 +2323,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "pay",
@@ -2371,6 +2440,10 @@
       "flexible_research_dates": true,
       "application_deadline": "2027-01-24",
       "application_status": "open",
+      "access_flags": [
+        "worldwide"
+      ],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "access",
@@ -2475,6 +2548,10 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-15",
       "application_status": "open",
+      "access_flags": [
+        "partner_institution"
+      ],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "access",
@@ -2589,6 +2666,12 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "access_flags": [
+        "asia_enrolment"
+      ],
+      "application_checks": [
+        "study"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -2711,6 +2794,10 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-08",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [
+        "study"
+      ],
       "application_brief": [
         {
           "key": "study",
@@ -2820,6 +2907,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "travel",
@@ -2909,6 +2998,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "travel",
@@ -3008,6 +3099,10 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-24",
       "application_status": "open",
+      "access_flags": [
+        "us_status"
+      ],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "access",
@@ -3138,6 +3233,10 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-15",
       "application_status": "open",
+      "access_flags": [
+        "us_status"
+      ],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "access",
@@ -3264,6 +3363,10 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-12",
       "application_status": "open",
+      "access_flags": [
+        "us_status"
+      ],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "access",
@@ -3392,6 +3495,10 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-10",
       "application_status": "open",
+      "access_flags": [
+        "us_status"
+      ],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "access",
@@ -3524,6 +3631,10 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-02",
       "application_status": "open",
+      "access_flags": [
+        "us_status"
+      ],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "access",
@@ -3678,6 +3789,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-04",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "travel",
@@ -3817,6 +3930,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-15",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "pay",
@@ -3944,6 +4059,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-08",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "travel",
@@ -4053,6 +4170,10 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-13",
       "application_status": "open",
+      "access_flags": [
+        "us_status"
+      ],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "access",
@@ -4177,6 +4298,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-12",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "travel",
@@ -4298,6 +4421,12 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-06",
       "application_status": "open",
+      "access_flags": [
+        "us_status"
+      ],
+      "application_checks": [
+        "study"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -4443,6 +4572,10 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-04-23",
       "application_status": "open",
+      "access_flags": [
+        "us_status"
+      ],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "access",
@@ -4562,6 +4695,10 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-15",
       "application_status": "open",
+      "access_flags": [
+        "us_status"
+      ],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "access",
@@ -4690,6 +4827,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-04-01",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "pay",
@@ -4801,6 +4940,12 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-29",
       "application_status": "open",
+      "access_flags": [
+        "us_enrolment"
+      ],
+      "application_checks": [
+        "study"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -4905,6 +5050,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "pay",
@@ -5020,6 +5167,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-29",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "pay",
@@ -5131,6 +5280,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "pay",
@@ -5234,6 +5385,12 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-10",
       "application_status": "open",
+      "access_flags": [
+        "us_status"
+      ],
+      "application_checks": [
+        "study"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -5369,7 +5526,19 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-31",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [
+        "aid"
+      ],
       "application_brief": [
+        {
+          "key": "aid",
+          "en": "NSF funding restricted to US citizens or permanent residents",
+          "zh": "NSF 资助仅限美国公民或永久居民",
+          "url": "https://artsandsciences.fsu.edu/event/reu-2027-applied-mathematics-real-world-applications",
+          "label": "Funding eligibility",
+          "label_zh": "资助资格"
+        },
         {
           "key": "pay",
           "en": "Stipend of $675 per week · $5,400 for 8 weeks",
@@ -5485,6 +5654,10 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-29",
       "application_status": "open",
+      "access_flags": [
+        "us_status"
+      ],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "access",
@@ -5591,6 +5764,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-12",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "pay",
@@ -5703,6 +5878,10 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-14",
       "application_status": "open",
+      "access_flags": [
+        "us_status"
+      ],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "access",
@@ -5822,6 +6001,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-10",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "pay",
@@ -5947,6 +6128,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-28",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "pay",
@@ -6087,6 +6270,12 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-16",
       "application_status": "open",
+      "access_flags": [
+        "us_status"
+      ],
+      "application_checks": [
+        "study"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -6219,6 +6408,10 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "access_flags": [
+        "us_status"
+      ],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "access",
@@ -6320,6 +6513,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-13",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "pay",
@@ -6420,6 +6615,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "pay",
@@ -6513,6 +6710,12 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-01",
       "application_status": "open",
+      "access_flags": [
+        "us_enrolment"
+      ],
+      "application_checks": [
+        "study"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -6623,6 +6826,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-14",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "pay",
@@ -6713,6 +6918,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-28",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "pay",
@@ -6807,7 +7014,19 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "access_flags": [
+        "us_f1"
+      ],
+      "application_checks": [],
       "application_brief": [
+        {
+          "key": "access",
+          "en": "International students studying in the US on an F-1 visa may apply",
+          "zh": "在美国院校就读的 F-1 国际学生可申请",
+          "url": "https://www.mcw.edu/education/graduate-school/prospective-students/summer-program-for-undergraduate-research",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
         {
           "key": "pay",
           "en": "$4,500 in two equal payments",
@@ -6895,7 +7114,21 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "access_flags": [
+        "us_visa"
+      ],
+      "application_checks": [
+        "study"
+      ],
       "application_brief": [
+        {
+          "key": "access",
+          "en": "Foreign nationals should check the visa and OPT or CPT requirements",
+          "zh": "外籍申请人请核对签证类型及到岗前的 OPT 或 CPT 批准要求",
+          "url": "https://www.mcw.edu/departments/cardiovascular-research-center/education/supporting-undergraduate-research-experiences-sure-program",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
         {
           "key": "study",
           "en": "At least 18 by the start · Full-time, entering years 2–4 of undergraduate study",
@@ -6994,6 +7227,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-24",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "pay",
@@ -7102,6 +7337,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-08",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "pay",
@@ -7194,6 +7431,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-08",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "pay",
@@ -7298,6 +7537,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-15",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "pay",
@@ -7405,6 +7646,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-11",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "pay",
@@ -7524,6 +7767,10 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-22",
       "application_status": "open",
+      "access_flags": [
+        "us_status"
+      ],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "access",
@@ -7660,6 +7907,12 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-22",
       "application_status": "open",
+      "access_flags": [
+        "us_status"
+      ],
+      "application_checks": [
+        "study"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -7786,6 +8039,10 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "access_flags": [
+        "us_status"
+      ],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "access",
@@ -7918,6 +8175,10 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-15",
       "application_status": "open",
+      "access_flags": [
+        "us_enrolment"
+      ],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "access",
@@ -8054,6 +8315,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "accommodation",
@@ -8168,6 +8431,13 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-28",
       "application_status": "open",
+      "access_flags": [
+        "us_enrolment",
+        "us_status"
+      ],
+      "application_checks": [
+        "study"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -8312,6 +8582,12 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-12",
       "application_status": "open",
+      "access_flags": [
+        "us_status"
+      ],
+      "application_checks": [
+        "study"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -8448,6 +8724,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-01",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "pay",
@@ -8553,6 +8831,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-01",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "pay",
@@ -8659,6 +8939,10 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-15",
       "application_status": "open",
+      "access_flags": [
+        "us_status"
+      ],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "access",
@@ -8760,6 +9044,10 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "access_flags": [
+        "us_status"
+      ],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "access",
@@ -8901,6 +9189,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-04",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "pay",
@@ -9004,6 +9294,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-05",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "fee",
@@ -9116,6 +9408,12 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-31",
       "application_status": "open",
+      "access_flags": [
+        "worldwide"
+      ],
+      "application_checks": [
+        "aid"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -9124,6 +9422,14 @@
           "url": "https://hi-cs.eu/summer/",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "aid",
+          "en": "DAAD travel and accommodation aid restricted to students at project partner universities · Award not guaranteed",
+          "zh": "DAAD 差旅及住宿资助仅限项目合作院校学生，符合条件也不保证获资助",
+          "url": "https://hi-cs.eu/summer/",
+          "label": "Funding eligibility",
+          "label_zh": "资助资格"
         },
         {
           "key": "english",
@@ -9256,6 +9562,10 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "access_flags": [
+        "worldwide"
+      ],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "access",
@@ -9373,6 +9683,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "english",
@@ -9484,6 +9796,10 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-11",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [
+        "study"
+      ],
       "application_brief": [
         {
           "key": "study",
@@ -9613,7 +9929,21 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-11",
       "application_status": "open",
+      "access_flags": [
+        "enrolment_list"
+      ],
+      "application_checks": [
+        "study"
+      ],
       "application_brief": [
+        {
+          "key": "access",
+          "en": "Check the list of eligible countries of study",
+          "zh": "请核对就读国家名单",
+          "url": "https://training.vbc.ac.at/how-to-apply/",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
         {
           "key": "study",
           "en": "Complete at least 2 years at university by 31 May 2027 · Still enrolled at the start",
@@ -9745,6 +10075,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-08",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "fee",
@@ -9874,6 +10206,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-22",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "fee",
@@ -9983,6 +10317,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-01",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "fee",
@@ -10089,6 +10425,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-24",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "accommodation",
@@ -10208,6 +10546,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-29",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "fee",
@@ -10311,6 +10651,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-06-26",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "low-fee",
@@ -10396,7 +10738,19 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-15",
       "application_status": "open",
+      "access_flags": [
+        "partner_institution"
+      ],
+      "application_checks": [],
       "application_brief": [
+        {
+          "key": "access",
+          "en": "Check the list of participating institutions",
+          "zh": "请核对参与院校名单",
+          "url": "https://www.circle-u.eu/open-campus/summer-school-new-avenues-global-health",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
         {
           "key": "fee",
           "en": "No participation fee",
@@ -10493,6 +10847,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-10",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "fee",
@@ -10588,6 +10944,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-05",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "fee",
@@ -10689,6 +11047,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-12",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "fee",
@@ -10816,6 +11176,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-01",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "fee",
@@ -10931,6 +11293,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-22",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "english",
@@ -11059,6 +11423,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-03",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "fee",
@@ -11160,6 +11526,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-07-01",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "english",
@@ -11269,6 +11637,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-08",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "fee",
@@ -11376,6 +11746,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-05",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "accommodation",
@@ -11490,6 +11862,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-15",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "fee",
@@ -11619,6 +11993,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-11-01",
       "application_status": "closed",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
@@ -11711,6 +12087,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-15",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "fee",
@@ -11805,6 +12183,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-20",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "fee",
@@ -11901,6 +12281,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-06-06",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "fee",
@@ -12002,6 +12384,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-12",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "fee",
@@ -12114,6 +12498,10 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-29",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [
+        "study"
+      ],
       "application_brief": [
         {
           "key": "study",
@@ -12212,6 +12600,10 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-31",
       "application_status": "open",
+      "access_flags": [
+        "nationality_or_residence"
+      ],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "access",
@@ -12349,6 +12741,10 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "access_flags": [
+        "nomination"
+      ],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "access",
@@ -12442,7 +12838,19 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-11",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [
+        "aid"
+      ],
       "application_brief": [
+        {
+          "key": "aid",
+          "en": "Funding restricted to participants from IMU-listed developing countries",
+          "zh": "资助仅限来自 IMU 所列发展中国家的参与者",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Funding eligibility",
+          "label_zh": "资助资格"
+        },
         {
           "key": "fee",
           "en": "Free registration",
@@ -12453,8 +12861,8 @@
         },
         {
           "key": "travel",
-          "en": "IMU developing countries only · Submit a travel estimate · Partial aid possible · Requests over €1,000 considered only in exceptional cases",
-          "zh": "仅限来自 IMU 所列发展中国家的参与者 · 申请时需估算旅费 · 可能仅获部分资助 · 超过 €1,000 仅在特殊情况下考虑",
+          "en": "Submit a travel estimate · Partial aid possible · Requests over €1,000 considered only in exceptional cases",
+          "zh": "申请时需估算旅费 · 可能仅获部分资助 · 超过 €1,000 仅在特殊情况下考虑",
           "url": "https://cimpa.info/en/node/63",
           "label": "Travel",
           "label_zh": "差旅"
@@ -12546,7 +12954,19 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-07-08",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [
+        "aid"
+      ],
       "application_brief": [
+        {
+          "key": "aid",
+          "en": "Funding restricted to participants from IMU-listed developing countries",
+          "zh": "资助仅限来自 IMU 所列发展中国家的参与者",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Funding eligibility",
+          "label_zh": "资助资格"
+        },
         {
           "key": "fee",
           "en": "Free registration",
@@ -12557,8 +12977,8 @@
         },
         {
           "key": "travel",
-          "en": "IMU developing countries only · Submit a travel estimate · Partial aid possible · Requests over €1,000 considered only in exceptional cases",
-          "zh": "仅限来自 IMU 所列发展中国家的参与者 · 申请时需估算旅费 · 可能仅获部分资助 · 超过 €1,000 仅在特殊情况下考虑",
+          "en": "Submit a travel estimate · Partial aid possible · Requests over €1,000 considered only in exceptional cases",
+          "zh": "申请时需估算旅费 · 可能仅获部分资助 · 超过 €1,000 仅在特殊情况下考虑",
           "url": "https://cimpa.info/en/node/63",
           "label": "Travel",
           "label_zh": "差旅"
@@ -12661,6 +13081,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-02",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "fee",
@@ -12766,6 +13188,11 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-15",
       "application_status": "open",
+      "access_flags": [
+        "nationality_priority",
+        "worldwide"
+      ],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "access",
@@ -12871,6 +13298,14 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-04-01",
       "application_status": "open",
+      "access_flags": [
+        "non_chinese",
+        "partner_institution"
+      ],
+      "application_checks": [
+        "study",
+        "aid"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -12887,6 +13322,14 @@
           "url": "https://www.shanghaitech.edu.cn/en/2026/1127/c5242a1130278/page.htm",
           "label": "Age and enrolment",
           "label_zh": "年龄与学籍"
+        },
+        {
+          "key": "aid",
+          "en": "Tuition and registration fee waiver for students at ShanghaiTech partner or invited institutions",
+          "zh": "学费和注册费减免适用于 ShanghaiTech 合作院校或受邀院校的学生",
+          "url": "https://www.shanghaitech.edu.cn/en/2026/1127/c5242a1130278/page.htm",
+          "label": "Funding eligibility",
+          "label_zh": "资助资格"
         },
         {
           "key": "english",
@@ -12992,6 +13435,10 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-01",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [
+        "study"
+      ],
       "application_brief": [
         {
           "key": "study",
@@ -13103,6 +13550,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-08",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "accommodation",
@@ -13220,6 +13669,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-15",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [],
       "directory_tier": "official-listing",
       "funding_tier": "unresolved",
@@ -13303,6 +13754,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-05-20",
       "application_status": "closed",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
@@ -13382,7 +13835,19 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-17",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [
+        "aid"
+      ],
       "application_brief": [
+        {
+          "key": "aid",
+          "en": "Funding restricted to participants from IMU-listed developing countries",
+          "zh": "资助仅限来自 IMU 所列发展中国家的参与者",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Funding eligibility",
+          "label_zh": "资助资格"
+        },
         {
           "key": "fee",
           "en": "Free registration",
@@ -13393,8 +13858,8 @@
         },
         {
           "key": "travel",
-          "en": "IMU developing countries only · Submit a travel estimate · Partial aid possible · Requests over €1,000 considered only in exceptional cases",
-          "zh": "仅限来自 IMU 所列发展中国家的参与者 · 申请时需估算旅费 · 可能仅获部分资助 · 超过 €1,000 仅在特殊情况下考虑",
+          "en": "Submit a travel estimate · Partial aid possible · Requests over €1,000 considered only in exceptional cases",
+          "zh": "申请时需估算旅费 · 可能仅获部分资助 · 超过 €1,000 仅在特殊情况下考虑",
           "url": "https://cimpa.info/en/node/63",
           "label": "Travel",
           "label_zh": "差旅"
@@ -13482,7 +13947,19 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-17",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [
+        "aid"
+      ],
       "application_brief": [
+        {
+          "key": "aid",
+          "en": "Funding restricted to participants from IMU-listed developing countries",
+          "zh": "资助仅限来自 IMU 所列发展中国家的参与者",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Funding eligibility",
+          "label_zh": "资助资格"
+        },
         {
           "key": "fee",
           "en": "Free registration",
@@ -13493,8 +13970,8 @@
         },
         {
           "key": "travel",
-          "en": "IMU developing countries only · Submit a travel estimate · Partial aid possible · Requests over €1,000 considered only in exceptional cases",
-          "zh": "仅限来自 IMU 所列发展中国家的参与者 · 申请时需估算旅费 · 可能仅获部分资助 · 超过 €1,000 仅在特殊情况下考虑",
+          "en": "Submit a travel estimate · Partial aid possible · Requests over €1,000 considered only in exceptional cases",
+          "zh": "申请时需估算旅费 · 可能仅获部分资助 · 超过 €1,000 仅在特殊情况下考虑",
           "url": "https://cimpa.info/en/node/63",
           "label": "Travel",
           "label_zh": "差旅"
@@ -13582,7 +14059,19 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-23",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [
+        "aid"
+      ],
       "application_brief": [
+        {
+          "key": "aid",
+          "en": "Funding restricted to participants from IMU-listed developing countries",
+          "zh": "资助仅限来自 IMU 所列发展中国家的参与者",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Funding eligibility",
+          "label_zh": "资助资格"
+        },
         {
           "key": "fee",
           "en": "Free registration",
@@ -13593,8 +14082,8 @@
         },
         {
           "key": "travel",
-          "en": "IMU developing countries only · Submit a travel estimate · Partial aid possible · Requests over €1,000 considered only in exceptional cases",
-          "zh": "仅限来自 IMU 所列发展中国家的参与者 · 申请时需估算旅费 · 可能仅获部分资助 · 超过 €1,000 仅在特殊情况下考虑",
+          "en": "Submit a travel estimate · Partial aid possible · Requests over €1,000 considered only in exceptional cases",
+          "zh": "申请时需估算旅费 · 可能仅获部分资助 · 超过 €1,000 仅在特殊情况下考虑",
           "url": "https://cimpa.info/en/node/63",
           "label": "Travel",
           "label_zh": "差旅"
@@ -13682,7 +14171,19 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-07",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [
+        "aid"
+      ],
       "application_brief": [
+        {
+          "key": "aid",
+          "en": "Funding restricted to participants from IMU-listed developing countries",
+          "zh": "资助仅限来自 IMU 所列发展中国家的参与者",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Funding eligibility",
+          "label_zh": "资助资格"
+        },
         {
           "key": "fee",
           "en": "Free registration",
@@ -13693,8 +14194,8 @@
         },
         {
           "key": "travel",
-          "en": "IMU developing countries only · Submit a travel estimate · Partial aid possible · Requests over €1,000 considered only in exceptional cases",
-          "zh": "仅限来自 IMU 所列发展中国家的参与者 · 申请时需估算旅费 · 可能仅获部分资助 · 超过 €1,000 仅在特殊情况下考虑",
+          "en": "Submit a travel estimate · Partial aid possible · Requests over €1,000 considered only in exceptional cases",
+          "zh": "申请时需估算旅费 · 可能仅获部分资助 · 超过 €1,000 仅在特殊情况下考虑",
           "url": "https://cimpa.info/en/node/63",
           "label": "Travel",
           "label_zh": "差旅"
@@ -13783,7 +14284,19 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-14",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [
+        "aid"
+      ],
       "application_brief": [
+        {
+          "key": "aid",
+          "en": "Funding restricted to participants from IMU-listed developing countries",
+          "zh": "资助仅限来自 IMU 所列发展中国家的参与者",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Funding eligibility",
+          "label_zh": "资助资格"
+        },
         {
           "key": "fee",
           "en": "Free registration",
@@ -13794,8 +14307,8 @@
         },
         {
           "key": "travel",
-          "en": "IMU developing countries only · Submit a travel estimate · Partial aid possible · Requests over €1,000 considered only in exceptional cases",
-          "zh": "仅限来自 IMU 所列发展中国家的参与者 · 申请时需估算旅费 · 可能仅获部分资助 · 超过 €1,000 仅在特殊情况下考虑",
+          "en": "Submit a travel estimate · Partial aid possible · Requests over €1,000 considered only in exceptional cases",
+          "zh": "申请时需估算旅费 · 可能仅获部分资助 · 超过 €1,000 仅在特殊情况下考虑",
           "url": "https://cimpa.info/en/node/63",
           "label": "Travel",
           "label_zh": "差旅"
@@ -13888,7 +14401,19 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-21",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [
+        "aid"
+      ],
       "application_brief": [
+        {
+          "key": "aid",
+          "en": "Funding restricted to participants from IMU-listed developing countries",
+          "zh": "资助仅限来自 IMU 所列发展中国家的参与者",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Funding eligibility",
+          "label_zh": "资助资格"
+        },
         {
           "key": "fee",
           "en": "Free registration",
@@ -13899,8 +14424,8 @@
         },
         {
           "key": "travel",
-          "en": "IMU developing countries only · Submit a travel estimate · Partial aid possible · Requests over €1,000 considered only in exceptional cases",
-          "zh": "仅限来自 IMU 所列发展中国家的参与者 · 申请时需估算旅费 · 可能仅获部分资助 · 超过 €1,000 仅在特殊情况下考虑",
+          "en": "Submit a travel estimate · Partial aid possible · Requests over €1,000 considered only in exceptional cases",
+          "zh": "申请时需估算旅费 · 可能仅获部分资助 · 超过 €1,000 仅在特殊情况下考虑",
           "url": "https://cimpa.info/en/node/63",
           "label": "Travel",
           "label_zh": "差旅"
@@ -13991,7 +14516,19 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-28",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [
+        "aid"
+      ],
       "application_brief": [
+        {
+          "key": "aid",
+          "en": "Funding restricted to participants from IMU-listed developing countries",
+          "zh": "资助仅限来自 IMU 所列发展中国家的参与者",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Funding eligibility",
+          "label_zh": "资助资格"
+        },
         {
           "key": "fee",
           "en": "Free registration",
@@ -14002,8 +14539,8 @@
         },
         {
           "key": "travel",
-          "en": "IMU developing countries only · Submit a travel estimate · Partial aid possible · Requests over €1,000 considered only in exceptional cases",
-          "zh": "仅限来自 IMU 所列发展中国家的参与者 · 申请时需估算旅费 · 可能仅获部分资助 · 超过 €1,000 仅在特殊情况下考虑",
+          "en": "Submit a travel estimate · Partial aid possible · Requests over €1,000 considered only in exceptional cases",
+          "zh": "申请时需估算旅费 · 可能仅获部分资助 · 超过 €1,000 仅在特殊情况下考虑",
           "url": "https://cimpa.info/en/node/63",
           "label": "Travel",
           "label_zh": "差旅"
@@ -14098,7 +14635,19 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-28",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [
+        "aid"
+      ],
       "application_brief": [
+        {
+          "key": "aid",
+          "en": "Funding restricted to participants from IMU-listed developing countries",
+          "zh": "资助仅限来自 IMU 所列发展中国家的参与者",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Funding eligibility",
+          "label_zh": "资助资格"
+        },
         {
           "key": "fee",
           "en": "Free registration",
@@ -14109,8 +14658,8 @@
         },
         {
           "key": "travel",
-          "en": "IMU developing countries only · Submit a travel estimate · Partial aid possible · Requests over €1,000 considered only in exceptional cases",
-          "zh": "仅限来自 IMU 所列发展中国家的参与者 · 申请时需估算旅费 · 可能仅获部分资助 · 超过 €1,000 仅在特殊情况下考虑",
+          "en": "Submit a travel estimate · Partial aid possible · Requests over €1,000 considered only in exceptional cases",
+          "zh": "申请时需估算旅费 · 可能仅获部分资助 · 超过 €1,000 仅在特殊情况下考虑",
           "url": "https://cimpa.info/en/node/63",
           "label": "Travel",
           "label_zh": "差旅"
@@ -14201,7 +14750,19 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-05",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [
+        "aid"
+      ],
       "application_brief": [
+        {
+          "key": "aid",
+          "en": "Funding restricted to participants from IMU-listed developing countries",
+          "zh": "资助仅限来自 IMU 所列发展中国家的参与者",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Funding eligibility",
+          "label_zh": "资助资格"
+        },
         {
           "key": "fee",
           "en": "Free registration",
@@ -14212,8 +14773,8 @@
         },
         {
           "key": "travel",
-          "en": "IMU developing countries only · Submit a travel estimate · Partial aid possible · Requests over €1,000 considered only in exceptional cases",
-          "zh": "仅限来自 IMU 所列发展中国家的参与者 · 申请时需估算旅费 · 可能仅获部分资助 · 超过 €1,000 仅在特殊情况下考虑",
+          "en": "Submit a travel estimate · Partial aid possible · Requests over €1,000 considered only in exceptional cases",
+          "zh": "申请时需估算旅费 · 可能仅获部分资助 · 超过 €1,000 仅在特殊情况下考虑",
           "url": "https://cimpa.info/en/node/63",
           "label": "Travel",
           "label_zh": "差旅"
@@ -14306,7 +14867,19 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-19",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [
+        "aid"
+      ],
       "application_brief": [
+        {
+          "key": "aid",
+          "en": "Funding restricted to participants from IMU-listed developing countries",
+          "zh": "资助仅限来自 IMU 所列发展中国家的参与者",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Funding eligibility",
+          "label_zh": "资助资格"
+        },
         {
           "key": "fee",
           "en": "Free registration",
@@ -14317,8 +14890,8 @@
         },
         {
           "key": "travel",
-          "en": "IMU developing countries only · Submit a travel estimate · Partial aid possible · Requests over €1,000 considered only in exceptional cases",
-          "zh": "仅限来自 IMU 所列发展中国家的参与者 · 申请时需估算旅费 · 可能仅获部分资助 · 超过 €1,000 仅在特殊情况下考虑",
+          "en": "Submit a travel estimate · Partial aid possible · Requests over €1,000 considered only in exceptional cases",
+          "zh": "申请时需估算旅费 · 可能仅获部分资助 · 超过 €1,000 仅在特殊情况下考虑",
           "url": "https://cimpa.info/en/node/63",
           "label": "Travel",
           "label_zh": "差旅"
@@ -14407,7 +14980,19 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-19",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [
+        "aid"
+      ],
       "application_brief": [
+        {
+          "key": "aid",
+          "en": "Funding restricted to participants from IMU-listed developing countries",
+          "zh": "资助仅限来自 IMU 所列发展中国家的参与者",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Funding eligibility",
+          "label_zh": "资助资格"
+        },
         {
           "key": "fee",
           "en": "Free registration",
@@ -14418,8 +15003,8 @@
         },
         {
           "key": "travel",
-          "en": "IMU developing countries only · Submit a travel estimate · Partial aid possible · Requests over €1,000 considered only in exceptional cases",
-          "zh": "仅限来自 IMU 所列发展中国家的参与者 · 申请时需估算旅费 · 可能仅获部分资助 · 超过 €1,000 仅在特殊情况下考虑",
+          "en": "Submit a travel estimate · Partial aid possible · Requests over €1,000 considered only in exceptional cases",
+          "zh": "申请时需估算旅费 · 可能仅获部分资助 · 超过 €1,000 仅在特殊情况下考虑",
           "url": "https://cimpa.info/en/node/63",
           "label": "Travel",
           "label_zh": "差旅"
@@ -14512,7 +15097,19 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-26",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [
+        "aid"
+      ],
       "application_brief": [
+        {
+          "key": "aid",
+          "en": "Funding restricted to participants from IMU-listed developing countries",
+          "zh": "资助仅限来自 IMU 所列发展中国家的参与者",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Funding eligibility",
+          "label_zh": "资助资格"
+        },
         {
           "key": "fee",
           "en": "Free registration",
@@ -14523,8 +15120,8 @@
         },
         {
           "key": "travel",
-          "en": "IMU developing countries only · Submit a travel estimate · Partial aid possible · Requests over €1,000 considered only in exceptional cases",
-          "zh": "仅限来自 IMU 所列发展中国家的参与者 · 申请时需估算旅费 · 可能仅获部分资助 · 超过 €1,000 仅在特殊情况下考虑",
+          "en": "Submit a travel estimate · Partial aid possible · Requests over €1,000 considered only in exceptional cases",
+          "zh": "申请时需估算旅费 · 可能仅获部分资助 · 超过 €1,000 仅在特殊情况下考虑",
           "url": "https://cimpa.info/en/node/63",
           "label": "Travel",
           "label_zh": "差旅"
@@ -14624,6 +15221,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-10",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "english",
@@ -14722,7 +15321,19 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-31",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [
+        "aid"
+      ],
       "application_brief": [
+        {
+          "key": "aid",
+          "en": "Funding restricted to participants from IMU-listed developing countries",
+          "zh": "资助仅限来自 IMU 所列发展中国家的参与者",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Funding eligibility",
+          "label_zh": "资助资格"
+        },
         {
           "key": "fee",
           "en": "Free registration",
@@ -14733,8 +15344,8 @@
         },
         {
           "key": "travel",
-          "en": "IMU developing countries only · Submit a travel estimate · Partial aid possible · Requests over €1,000 considered only in exceptional cases",
-          "zh": "仅限来自 IMU 所列发展中国家的参与者 · 申请时需估算旅费 · 可能仅获部分资助 · 超过 €1,000 仅在特殊情况下考虑",
+          "en": "Submit a travel estimate · Partial aid possible · Requests over €1,000 considered only in exceptional cases",
+          "zh": "申请时需估算旅费 · 可能仅获部分资助 · 超过 €1,000 仅在特殊情况下考虑",
           "url": "https://cimpa.info/en/node/63",
           "label": "Travel",
           "label_zh": "差旅"
@@ -14827,6 +15438,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-11-30",
       "application_status": "closed",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
@@ -14908,6 +15521,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-04-20",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "fee",
@@ -14997,6 +15612,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-31",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "english",
@@ -15119,6 +15736,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-08-14",
       "application_status": "closed",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
@@ -15218,6 +15837,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-12",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "english",
@@ -15353,6 +15974,12 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-24",
       "application_status": "open",
+      "access_flags": [
+        "us_status"
+      ],
+      "application_checks": [
+        "study"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -15461,6 +16088,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-16",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "fee",
@@ -15570,6 +16199,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-05-07",
       "application_status": "closed",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
@@ -15669,6 +16300,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-15",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
@@ -15764,6 +16397,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-29",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [],
       "directory_tier": "official-listing",
       "funding_tier": "unresolved",
@@ -15844,6 +16479,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [],
       "directory_tier": "official-listing",
       "funding_tier": "unresolved",
@@ -15934,6 +16571,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-22",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "pay",
@@ -16044,6 +16683,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-05-21",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "fee",
@@ -16156,6 +16797,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-19",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "fee",
@@ -16258,6 +16901,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-12",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "fee",
@@ -16353,6 +16998,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-15",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "accommodation",
@@ -16455,6 +17102,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-31",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "travel",
@@ -16543,6 +17192,10 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-05",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [
+        "study"
+      ],
       "application_brief": [
         {
           "key": "study",
@@ -16647,6 +17300,10 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-15",
       "application_status": "open",
+      "access_flags": [
+        "us_status"
+      ],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "access",
@@ -16769,6 +17426,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-06-12",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "fee",
@@ -16865,6 +17524,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-15",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "fee",
@@ -16955,6 +17616,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-05-31",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "fee",
@@ -17047,6 +17710,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-05-14",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "fee",
@@ -17152,7 +17817,19 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-31",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [
+        "aid"
+      ],
       "application_brief": [
+        {
+          "key": "aid",
+          "en": "NSF funding requires US citizen, permanent resident or US national status",
+          "zh": "NSF 资助要求美国公民、永久居民或美国国民身份",
+          "url": "https://udayton.edu/engineering/research/reu-semiconductor.php",
+          "label": "Funding eligibility",
+          "label_zh": "资助资格"
+        },
         {
           "key": "pay",
           "en": "$7,000 on completion · NSF funding requires US citizenship, national or permanent resident status",
@@ -17267,6 +17944,10 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-31",
       "application_status": "open",
+      "access_flags": [
+        "us_status"
+      ],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "access",
@@ -17372,6 +18053,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-03",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [],
       "directory_tier": "official-listing",
       "funding_tier": "unresolved",
@@ -17454,6 +18137,10 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-15",
       "application_status": "open",
+      "access_flags": [
+        "us_enrolment"
+      ],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "access",
@@ -17565,6 +18252,10 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-13",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [
+        "study"
+      ],
       "application_brief": [
         {
           "key": "study",
@@ -17661,6 +18352,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-04-09",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "fee",
@@ -17757,6 +18450,10 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "access_flags": [
+        "nomination"
+      ],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "access",
@@ -17854,6 +18551,10 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "access_flags": [
+        "nomination"
+      ],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "access",
@@ -17951,6 +18652,10 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "access_flags": [
+        "nomination"
+      ],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "access",
@@ -18050,6 +18755,10 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "access_flags": [
+        "nomination"
+      ],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "access",
@@ -18154,6 +18863,10 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "access_flags": [
+        "nomination"
+      ],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "access",
@@ -18253,6 +18966,10 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "access_flags": [
+        "nomination"
+      ],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "access",
@@ -18352,6 +19069,10 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "access_flags": [
+        "nomination"
+      ],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "access",
@@ -18456,6 +19177,10 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "access_flags": [
+        "nomination"
+      ],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "access",
@@ -18553,6 +19278,10 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "access_flags": [
+        "nomination"
+      ],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "access",
@@ -18652,6 +19381,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-04",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [],
       "directory_tier": "verified-self-funded",
       "funding_tier": "self-funded",
@@ -18754,6 +19485,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-28",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [],
       "directory_tier": "official-listing",
       "funding_tier": "unresolved",
@@ -18844,6 +19577,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-04-30",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "fee",
@@ -18936,6 +19671,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-04-30",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [],
       "directory_tier": "official-listing",
       "funding_tier": "unresolved",
@@ -19017,6 +19754,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-28",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [],
       "directory_tier": "official-listing",
       "funding_tier": "unresolved",
@@ -19092,6 +19831,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-31",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [],
       "directory_tier": "official-listing",
       "funding_tier": "unresolved",
@@ -19173,6 +19914,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-31",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "fee",
@@ -19298,6 +20041,10 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "access_flags": [
+        "nomination"
+      ],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "access",
@@ -19398,6 +20145,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-31",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "fee",
@@ -19522,6 +20271,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-15",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "fee",
@@ -19632,6 +20383,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-10",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "accommodation",
@@ -19742,6 +20495,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-10",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [],
       "directory_tier": "official-listing",
       "funding_tier": "unresolved",
@@ -19821,6 +20576,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-15",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "fee",
@@ -19933,6 +20690,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "fee",
@@ -20052,6 +20811,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-04-01",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "fee",
@@ -20172,6 +20933,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-06-04",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "fee",
@@ -20283,6 +21046,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-12-31",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "fee",
@@ -20409,6 +21174,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-09-06",
       "application_status": "closed",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
@@ -20508,6 +21275,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-10-12",
       "application_status": "closed",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
@@ -20606,6 +21375,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-07-12",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "fee",
@@ -20714,6 +21485,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-29",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "fee",
@@ -20835,6 +21608,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-06-14",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "fee",
@@ -20928,6 +21703,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-25",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "fee",
@@ -21032,6 +21809,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-04-09",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "fee",
@@ -21156,6 +21935,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-04-19",
       "application_status": "closed",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
@@ -21253,6 +22034,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-15",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "documents",
@@ -21380,6 +22163,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-10-30",
       "application_status": "closed",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
@@ -21465,6 +22250,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-14",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [],
       "directory_tier": "official-listing",
       "funding_tier": "unresolved",
@@ -21548,6 +22335,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-11",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "documents",
@@ -21642,6 +22431,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-31",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [],
       "directory_tier": "official-listing",
       "funding_tier": "unresolved",
@@ -21721,6 +22512,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-05-01",
       "application_status": "closed",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
@@ -21825,6 +22618,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-06-30",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "accommodation",
@@ -21919,6 +22714,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-17",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [],
       "directory_tier": "official-listing",
       "funding_tier": "unresolved",
@@ -22002,6 +22799,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-07-12",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "fee",
@@ -22099,6 +22898,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-04-30",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [],
       "directory_tier": "official-listing",
       "funding_tier": "unresolved",
@@ -22183,6 +22984,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-31",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "travel",
@@ -22280,6 +23083,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-04-18",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "fee",
@@ -22376,6 +23181,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-07-01",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "fee",
@@ -22471,6 +23278,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-04-05",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "fee",
@@ -22575,6 +23384,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-15",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "fee",
@@ -22705,6 +23516,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-03",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [],
       "directory_tier": "official-listing",
       "funding_tier": "unresolved",
@@ -22805,6 +23618,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-31",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "accommodation",
@@ -22913,6 +23728,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-31",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "fee",
@@ -23008,6 +23825,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-05-14",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "fee",
@@ -23113,6 +23932,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-12-11",
       "application_status": "closed",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
@@ -23202,6 +24023,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-12-11",
       "application_status": "closed",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
@@ -23295,6 +24118,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-05-17",
       "application_status": "closed",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
@@ -23395,6 +24220,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-10-11",
       "application_status": "closed",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
@@ -23483,6 +24310,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-09-04",
       "application_status": "closed",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
@@ -23577,6 +24406,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-09-30",
       "application_status": "closed",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
@@ -23677,6 +24508,8 @@
       "flexible_research_dates": false,
       "application_deadline": null,
       "application_status": "closed",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
@@ -23781,6 +24614,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-15",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
@@ -23868,6 +24703,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-05-15",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "english",
@@ -24010,6 +24847,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-11-23",
       "application_status": "closed",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
@@ -24097,6 +24936,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-31",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "fee",
@@ -24206,6 +25047,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-04-08",
       "application_status": "closed",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
@@ -24304,6 +25147,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-12-11",
       "application_status": "closed",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
@@ -24391,6 +25236,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-12-11",
       "application_status": "closed",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
@@ -24481,6 +25328,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-12-11",
       "application_status": "closed",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
@@ -24575,6 +25424,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-12-11",
       "application_status": "closed",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
@@ -24666,6 +25517,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-12-11",
       "application_status": "closed",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
@@ -24757,6 +25610,8 @@
       "flexible_research_dates": false,
       "application_deadline": null,
       "application_status": "closed",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
@@ -24848,6 +25703,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-04-15",
       "application_status": "closed",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
@@ -24940,6 +25797,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-15",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "fee",
@@ -25053,6 +25912,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-11-15",
       "application_status": "closed",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
@@ -25166,6 +26027,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-08-31",
       "application_status": "closed",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
@@ -25270,6 +26133,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-08-16",
       "application_status": "closed",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
@@ -25360,6 +26225,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-10-11",
       "application_status": "closed",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
@@ -25462,6 +26329,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-07-13",
       "application_status": "closed",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
@@ -25582,6 +26451,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-09-27",
       "application_status": "closed",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
@@ -25675,6 +26546,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-05-25",
       "application_status": "closed",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
@@ -25771,6 +26644,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-09-27",
       "application_status": "closed",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
@@ -25859,6 +26734,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-15",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "fee",
@@ -25987,6 +26864,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-12-15",
       "application_status": "closed",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
@@ -26084,6 +26963,10 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-05",
       "application_status": "open",
+      "access_flags": [
+        "worldwide"
+      ],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "access",
@@ -26223,6 +27106,8 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-14",
       "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
       "application_brief": [
         {
           "key": "documents",

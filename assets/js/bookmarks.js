@@ -2,7 +2,7 @@
   "use strict";
   const key = "summa:planner:v1";
   const seenKey = query => "summa:planner:seen:" + query;
-  const params = ["q","topic","kind","funding","fresh","country","level","month","benefit"];
+  const params = ["q","topic","kind","funding","fresh","country","level","month","benefit","access","condition"];
   const t = (en, zh) => document.documentElement.lang.startsWith("zh") ? zh : en;
   const blank = () => ({version: 1, editions: [], searches: []});
   const valid = (s, limit) => typeof s === "string" && !!s.trim() && s.length <= limit &&

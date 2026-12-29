@@ -119,6 +119,7 @@
       "filter.topic": {en:"Topic", zh:"主题"},
       "filter.funding": {en:"Financial Access", zh:"费用/资助"},
       "filter.deadline": {en:"Deadline", zh:"截止日期"},
+      "filter.eligibility": {en:"Check admission and funding separately. An unconfirmed scope may still have restrictions.", zh:"申请与资助条件请分别核对。范围待核实的项目仍可能有限制。"},
       "filter.extra": {en:"Location, stage, deadline and support", zh:"地点、申请阶段、截止月份与资助范围"},
       "filter.scope": {en:"Only explicitly listed stages and support types are matched. Check the conditions for each award.", zh:"仅匹配已明确标注的阶段和支持类型。资助名额及条件详见项目说明。"},
       "filter.rss": {en:"RSS subscriptions", zh:"按资助类型订阅 RSS"},

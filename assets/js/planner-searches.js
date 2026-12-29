@@ -5,7 +5,8 @@
   const facets = {
     q: ["Keyword", "关键词"], kind: ["Type", "类型"], topic: ["Topic", "学科"], funding: ["Funding", "资助"],
     country: ["Country", "国家"], level: ["Level", "学段"], month: ["Deadline", "截止月份"],
-    benefit: ["Support", "支持"], fresh: ["New", "新增"]
+    benefit: ["Support", "支持"], fresh: ["New", "新增"],
+    access: ["Applicants", "申请范围"], condition: ["Conditions", "附加条件"]
   };
   function valueLabel(key, value) {
     if (value === "unknown" && ["country","level","topic"].includes(key)) return t("Unconfirmed", "暂未核实");

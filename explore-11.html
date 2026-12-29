@@ -32,7 +32,7 @@
 <link href="feed.xml" rel="alternate" title="Summa" type="application/rss+xml"/>
 <link href="assets/css/base-2dd14be5f0e86bcc.css" rel="stylesheet"/>
 <link href="assets/css/home-ceea9db4e6424676.css" rel="stylesheet"/>
-<link href="assets/css/opportunities-f230d66c0e02e724.css" rel="stylesheet"/>
+<link href="assets/css/opportunities-bba6244242803322.css" rel="stylesheet"/>
 <link href="assets/css/directory-63723c2dfa96dc4f.css" rel="stylesheet"/>
 <link href="assets/css/bookmarks-327e4c6ff97ef4bc.css" rel="stylesheet"/>
 <script type="application/ld+json">[
@@ -148,7 +148,7 @@
   }
 ]</script>
 <link href="https://summamap.com/en/explore-11.html" hreflang="x-default" rel="alternate"/><link href="https://summamap.com/en/explore-11.html" hreflang="en" rel="alternate"/><link href="https://summamap.com/zh/explore-11.html" hreflang="zh-Hans" rel="alternate"/></head>
-<body class="home-page" data-chunks='{"en": ["explore-en-d5ebf02c53e7588c.json", "explore-en-2f63b5141d96a9e5.json", "explore-en-b5b261be38592e7c.json", "explore-en-b7bac38c3687f471.json", "explore-en-49ffe9d3eb68937f.json", "explore-en-2a8b6b058ac04c54.json", "explore-en-5af3b0ff506a4173.json", "explore-en-e1b7e4f9155d7205.json", "explore-en-54fff57395a3ca2e.json", "explore-en-a8e3c5bbb1830120.json", "explore-en-1699193938d7ccf3.json", "explore-en-beafeb154e6d7507.json", "explore-en-ad49c4b45211d6eb.json", "explore-en-10719ddd8c1ecd90.json"], "zh": ["explore-zh-dfbbf866872f8d90.json", "explore-zh-0939b81ba9a475e7.json", "explore-zh-0221f2e49e5f9e28.json", "explore-zh-fdc82526e1ddd72c.json", "explore-zh-02c174dde53dc28b.json", "explore-zh-948aca9a5d04e065.json", "explore-zh-e0cbcff2c4e1bd0d.json", "explore-zh-21a12f76386207c5.json", "explore-zh-bfbbb9dfb1014761.json", "explore-zh-d9b7ea354288bcb3.json", "explore-zh-b0be5e313902bc29.json", "explore-zh-ac33dfabe51fc03d.json", "explore-zh-e48758cc95dfcb4d.json", "explore-zh-68b27d36ee2cb7e3.json"]}' data-directory="explore" data-index="explore-8cf2ace59ff847a6.json" data-language="en" data-page="11" data-text="explore-search-e14b67cadce824ea.json">
+<body class="home-page" data-chunks='{"en": ["explore-en-b2cfe7096a897c5e.json", "explore-en-d0c851e26effb143.json", "explore-en-e58e15ca3ac25fcf.json", "explore-en-b179d1c9f566a1d3.json", "explore-en-dc47c4b11bfd85f8.json", "explore-en-bfaa4d5e17a58703.json", "explore-en-a768f1ba9e5c497f.json", "explore-en-fe2dd0ede9aaca31.json", "explore-en-34ff21dfa29b6fb8.json", "explore-en-ec2f4782e9ab14c2.json", "explore-en-8639b04c86212530.json", "explore-en-8d6af510120ab337.json", "explore-en-a8040c547b9526dc.json", "explore-en-0d36f9946f96f08b.json"], "zh": ["explore-zh-e49ef8a2664e9df8.json", "explore-zh-a69dccc3b9d43bd5.json", "explore-zh-6b359dcc94a05429.json", "explore-zh-bee2d5dbdee842d1.json", "explore-zh-a206b04dff4b52d1.json", "explore-zh-1b5fc9e5627d3dda.json", "explore-zh-01a62f9b05a4f446.json", "explore-zh-3b10f8186c4f7bd8.json", "explore-zh-9737cf692a83cedb.json", "explore-zh-560b58de4c6427c5.json", "explore-zh-b37a3332eda71686.json", "explore-zh-a9a7e0dceb7c9307.json", "explore-zh-ab4a502165dfd76a.json", "explore-zh-0dbc45823c810a80.json"]}' data-directory="explore" data-index="explore-88db1ca2df8a98cb.json" data-language="en" data-page="11" data-text="explore-search-e14b67cadce824ea.json">
 <a class="skip-link" data-i18n="nav.skip" href="#main-content">Skip to content</a>
 <nav aria-label="Main navigation" class="topbar" data-i18n-aria-label="nav.primary">
 <div class="wrap bar">
@@ -377,6 +377,36 @@
 <option data-i18n="filter.new.today" value="true">New today</option>
 </select>
 </div>
+<div class="filter-group filter-eligibility">
+<label for="filter-access">Who can apply</label>
+<select aria-describedby="eligibility-hint" id="filter-access">
+<option value="">All</option>
+<option value="worldwide">Worldwide</option>
+<option value="asia_enrolment">Study in Asia required</option>
+<option value="asia_invited">Asia students invited</option>
+<option value="europe_enrolment">Study in Europe required</option>
+<option value="us_enrolment">US study required</option>
+<option value="us_f1">US F-1 student route</option>
+<option value="us_visa">US visa conditions</option>
+<option value="us_status">US status required</option>
+<option value="non_chinese">Non-Chinese nationals</option>
+<option value="nationality_or_residence">Other citizenship rules</option>
+<option value="enrolment_list">Countries of study</option>
+<option value="partner_institution">Institution list</option>
+<option value="nomination">Nomination required</option>
+<option value="nationality_priority">Geographic preference</option>
+<option value="unconfirmed">Scope unconfirmed</option>
+</select>
+</div>
+<div class="filter-group filter-eligibility">
+<label for="filter-condition">Age, enrolment or aid</label>
+<select aria-describedby="eligibility-hint" id="filter-condition">
+<option value="">All</option>
+<option value="study">Age or enrolment</option>
+<option value="aid">Funding eligibility</option>
+</select>
+<small data-i18n="filter.eligibility" id="eligibility-hint">Check admission and funding separately. An unconfirmed scope may still have restrictions.</small>
+</div>
 <details class="filter-extra" id="filter-extra">
 <summary data-i18n="filter.extra">Location, stage, deadline and support</summary>
 <div class="filter-group">
@@ -517,7 +547,7 @@
 </tr>
 </thead>
 <tbody>
-<tr data-benefit="" data-confidence="0.75" data-country="Germany" data-date="2027-01-10" data-deadline="open" data-edition="berlin-critical-theory-summer-school:2027" data-funding="low-fee" data-level="master|phd|postdoc" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="qualified" data-topics="critical theory|artificial intelligence">
+<tr data-access="unconfirmed" data-benefit="" data-condition="" data-confidence="0.75" data-country="Germany" data-date="2027-01-10" data-deadline="open" data-edition="berlin-critical-theory-summer-school:2027" data-funding="low-fee" data-level="master|phd|postdoc" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="qualified" data-topics="critical theory|artificial intelligence">
 <td class="row-number">1</td>
 <td class="call-title">
 <a href="opportunities/berlin-critical-theory-summer-school-2027-effdcbce.html">International Summer School in Critical Theory 2027. Expropriation and Socialization - KTB
@@ -552,7 +582,8 @@
 <span>Fee EUR 0
 </span>
 </td>
-<td class="call-topics">critical theory, artificial intelligence
+<td class="call-topics">
+critical theory, artificial intelligence
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="berlin-critical-theory-summer-school:2027" hidden="" type="button">Save</button>
@@ -564,7 +595,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="" data-confidence="1.0" data-country="Lithuania" data-date="2027-01-15" data-deadline="open" data-edition="edition:05e2b7ec8201a391" data-funding="low-fee" data-level="phd" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="qualified" data-topics="education research">
+<tr data-access="unconfirmed" data-benefit="" data-condition="" data-confidence="1.0" data-country="Lithuania" data-date="2027-01-15" data-deadline="open" data-edition="edition:05e2b7ec8201a391" data-funding="low-fee" data-level="phd" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="qualified" data-topics="education research">
 <td class="row-number">2</td>
 <td class="call-title">
 <a href="opportunities/eera-summer-school-2027-aaf0a8e8.html">EERA Summer School 2027
@@ -599,7 +630,8 @@
 <span>Participation fee (without accommodation) is EUR 60 for participants who are currently living in Low GDP Countries* / EUR 155 for participants from High GDP countries · Participants pay for travel
 </span>
 </td>
-<td class="call-topics">education research
+<td class="call-topics">
+education research
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="edition:05e2b7ec8201a391" hidden="" type="button">Save</button>
@@ -611,7 +643,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="" data-confidence="1.0" data-country="United States" data-date="2027-01-20" data-deadline="open" data-edition="stonybrook-cfns-eic:2027" data-funding="low-fee" data-level="" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="qualified" data-topics="physics|neutron science|particle physics">
+<tr data-access="unconfirmed" data-benefit="" data-condition="" data-confidence="1.0" data-country="United States" data-date="2027-01-20" data-deadline="open" data-edition="stonybrook-cfns-eic:2027" data-funding="low-fee" data-level="" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="qualified" data-topics="physics|neutron science|particle physics">
 <td class="row-number">3</td>
 <td class="call-title">
 <a href="opportunities/stonybrook-cfns-eic-2027-accbe0c6.html">The 2027 CFNS Summer School on the Physics of the Electron-Ion Collider
@@ -646,7 +678,8 @@
 <span>Fee EUR 0
 </span>
 </td>
-<td class="call-topics">physics, neutron science, particle physics
+<td class="call-topics">
+physics, neutron science, particle physics
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="stonybrook-cfns-eic:2027" hidden="" type="button">Save</button>
@@ -658,7 +691,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="" data-confidence="1.0" data-country="Croatia" data-date="2027-01-29" data-deadline="open" data-edition="ecadoc-career-guidance:2027" data-funding="low-fee" data-level="phd" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="qualified" data-topics="">
+<tr data-access="unconfirmed" data-benefit="" data-condition="" data-confidence="1.0" data-country="Croatia" data-date="2027-01-29" data-deadline="open" data-edition="ecadoc-career-guidance:2027" data-funding="low-fee" data-level="phd" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="qualified" data-topics="">
 <td class="row-number">4</td>
 <td class="call-title">
 <a href="opportunities/ecadoc-career-guidance-2027-be5e4f6d.html">14th ECADOC Summer School
@@ -693,7 +726,8 @@
 <span>No participation fee · Travel and accommodation at your expense
 </span>
 </td>
-<td class="call-topics">Research training
+<td class="call-topics">
+Research training
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="ecadoc-career-guidance:2027" hidden="" type="button">Save</button>
@@ -705,7 +739,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="" data-confidence="0.75" data-country="" data-date="2027-02-01" data-deadline="open" data-edition="mcqst-summer-bachelor:2027" data-funding="low-fee" data-level="undergraduate" data-month="2027-02" data-new="false" data-programme-kind="summer-research" data-status="qualified" data-topics="physics|quantum information|mathematics|chemistry|materials science|engineering">
+<tr data-access="worldwide" data-benefit="" data-condition="" data-confidence="0.75" data-country="" data-date="2027-02-01" data-deadline="open" data-edition="mcqst-summer-bachelor:2027" data-funding="low-fee" data-level="undergraduate" data-month="2027-02" data-new="false" data-programme-kind="summer-research" data-status="qualified" data-topics="physics|quantum information|mathematics|chemistry|materials science|engineering">
 <td class="row-number">5</td>
 <td class="call-title">
 <a href="opportunities/mcqst-summer-bachelor-2027-d1892d07.html">Munich Center for Quantum Science and Technology Summer Bachelor Program
@@ -740,7 +774,11 @@
 <span>Fee about EUR 220
 </span>
 </td>
-<td class="call-topics">physics, quantum information, mathematics, chemistry
+<td class="call-topics">
+<a class="call-checks" href="opportunities/mcqst-summer-bachelor-2027-d1892d07.html#application-check">
+<span data-check="access"><strong>Eligibility</strong> Applications welcome worldwide</span>
+</a>
+physics, quantum information, mathematics, chemistry
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="mcqst-summer-bachelor:2027" hidden="" type="button">Save</button>
@@ -752,7 +790,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="" data-confidence="1.0" data-country="Estonia" data-date="2027-02-01" data-deadline="open" data-edition="edition:a30668caef802833" data-funding="low-fee" data-level="phd" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="qualified" data-topics="climate|sustainability">
+<tr data-access="unconfirmed" data-benefit="" data-condition="" data-confidence="1.0" data-country="Estonia" data-date="2027-02-01" data-deadline="open" data-edition="edition:a30668caef802833" data-funding="low-fee" data-level="phd" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="qualified" data-topics="climate|sustainability">
 <td class="row-number">6</td>
 <td class="call-title">
 <a href="opportunities/applications-open-sustainera-summer-school-2027-52f929a5.html">Applications Open: SustainERA Summer School 2027
@@ -787,7 +825,8 @@
 <span>No participation fee · Lunch and excursions included · Travel and accommodation at your expense
 </span>
 </td>
-<td class="call-topics">climate, sustainability
+<td class="call-topics">
+climate, sustainability
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="edition:a30668caef802833" hidden="" type="button">Save</button>
@@ -799,7 +838,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="" data-confidence="1.0" data-country="" data-date="2027-02-15" data-deadline="open" data-edition="circleu-global-health:2027" data-funding="low-fee" data-level="master|phd" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="qualified" data-topics="public health">
+<tr data-access="partner_institution" data-benefit="" data-condition="" data-confidence="1.0" data-country="" data-date="2027-02-15" data-deadline="open" data-edition="circleu-global-health:2027" data-funding="low-fee" data-level="master|phd" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="qualified" data-topics="public health">
 <td class="row-number">7</td>
 <td class="call-title">
 <a href="opportunities/circleu-global-health-2027-ceb8d19c.html">Summer school "New avenues for Global Health"
@@ -834,7 +873,11 @@
 <span>No course fee · Check travel and accommodation separately
 </span>
 </td>
-<td class="call-topics">public health
+<td class="call-topics">
+<a class="call-checks" href="opportunities/circleu-global-health-2027-ceb8d19c.html#application-check">
+<span data-check="access"><strong>Eligibility</strong> Check the list of participating institutions</span>
+</a>
+public health
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="circleu-global-health:2027" hidden="" type="button">Save</button>
@@ -846,7 +889,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="" data-confidence="1.0" data-country="Italy" data-date="2027-02-15" data-deadline="open" data-edition="edition:7b9e693dd982aa85" data-funding="low-fee" data-level="" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="qualified" data-topics="physics">
+<tr data-access="unconfirmed" data-benefit="" data-condition="" data-confidence="1.0" data-country="Italy" data-date="2027-02-15" data-deadline="open" data-edition="edition:7b9e693dd982aa85" data-funding="low-fee" data-level="" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="qualified" data-topics="physics">
 <td class="row-number">8</td>
 <td class="call-title">
 <a href="opportunities/spring-school-on-superstring-theory-and-related-topics-c4b17e46.html">Spring School on Superstring Theory and Related Topics
@@ -881,7 +924,8 @@
 <span>Fee EUR 0
 </span>
 </td>
-<td class="call-topics">physics
+<td class="call-topics">
+physics
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="edition:7b9e693dd982aa85" hidden="" type="button">Save</button>
@@ -893,7 +937,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="" data-confidence="1.0" data-country="Greece" data-date="2027-02-22" data-deadline="open" data-edition="ntua-euro-sustainable-supply-chains:2027" data-funding="low-fee" data-level="phd|early-career" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="qualified" data-topics="sustainability|supply chain management|circular economy">
+<tr data-access="unconfirmed" data-benefit="" data-condition="" data-confidence="1.0" data-country="Greece" data-date="2027-02-22" data-deadline="open" data-edition="ntua-euro-sustainable-supply-chains:2027" data-funding="low-fee" data-level="phd|early-career" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="qualified" data-topics="sustainability|supply chain management|circular economy">
 <td class="row-number">9</td>
 <td class="call-title">
 <a href="opportunities/ntua-euro-sustainable-supply-chains-2027-beceb691.html">EURO PhD School on Sustainable Supply Chains 2027
@@ -928,7 +972,8 @@
 <span>€75 per participant · Accommodation and meals included · Travel to the school at your expense
 </span>
 </td>
-<td class="call-topics">sustainability, supply chain management, circular economy
+<td class="call-topics">
+sustainability, supply chain management, circular economy
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="ntua-euro-sustainable-supply-chains:2027" hidden="" type="button">Save</button>
@@ -940,7 +985,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="" data-confidence="1.0" data-country="Sweden" data-date="2027-03-01" data-deadline="open" data-edition="uppsala-glad-research-design:2027" data-funding="low-fee" data-level="master|phd" data-month="2027-03" data-new="false" data-programme-kind="research-school" data-status="qualified" data-topics="design|linguistics|archaeology">
+<tr data-access="unconfirmed" data-benefit="" data-condition="" data-confidence="1.0" data-country="Sweden" data-date="2027-03-01" data-deadline="open" data-edition="uppsala-glad-research-design:2027" data-funding="low-fee" data-level="master|phd" data-month="2027-03" data-new="false" data-programme-kind="research-school" data-status="qualified" data-topics="design|linguistics|archaeology">
 <td class="row-number">10</td>
 <td class="call-title">
 <a href="opportunities/uppsala-glad-research-design-2027-fb88193d.html">GLAD Summer School – Interdisciplinary Research Design
@@ -975,7 +1020,8 @@
 <span>Fee EUR 0
 </span>
 </td>
-<td class="call-topics">design, linguistics, archaeology
+<td class="call-topics">
+design, linguistics, archaeology
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="uppsala-glad-research-design:2027" hidden="" type="button">Save</button>
@@ -987,7 +1033,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="" data-confidence="1.0" data-country="Spain" data-date="2027-06-06" data-deadline="open" data-edition="crm-stochastic-finance:2027" data-funding="low-fee" data-level="" data-month="2027-06" data-new="false" data-programme-kind="research-school" data-status="qualified" data-topics="mathematics|artificial intelligence">
+<tr data-access="unconfirmed" data-benefit="" data-condition="" data-confidence="1.0" data-country="Spain" data-date="2027-06-06" data-deadline="open" data-edition="crm-stochastic-finance:2027" data-funding="low-fee" data-level="" data-month="2027-06" data-new="false" data-programme-kind="research-school" data-status="qualified" data-topics="mathematics|artificial intelligence">
 <td class="row-number">11</td>
 <td class="call-title">
 <a href="opportunities/crm-stochastic-finance-2027-ee28c639.html">6th Barcelona Summer School of Stochastic Analysis and Quantitative Finance
@@ -1022,7 +1068,8 @@
 <span>300€ (Includes morning coffee breaks, a social dinner and a guided tour) 6th Barcelona Summer School
 </span>
 </td>
-<td class="call-topics">mathematics, artificial intelligence
+<td class="call-topics">
+mathematics, artificial intelligence
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="crm-stochastic-finance:2027" hidden="" type="button">Save</button>
@@ -1034,7 +1081,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="" data-confidence="1.0" data-country="" data-date="2027-06-26" data-deadline="open" data-edition="pisa-human-centered-ai:2027" data-funding="low-fee" data-level="phd|postdoc" data-month="2027-06" data-new="false" data-programme-kind="research-school" data-status="qualified" data-topics="artificial intelligence|engineering|design">
+<tr data-access="unconfirmed" data-benefit="" data-condition="" data-confidence="1.0" data-country="" data-date="2027-06-26" data-deadline="open" data-edition="pisa-human-centered-ai:2027" data-funding="low-fee" data-level="phd|postdoc" data-month="2027-06" data-new="false" data-programme-kind="research-school" data-status="qualified" data-topics="artificial intelligence|engineering|design">
 <td class="row-number">12</td>
 <td class="call-title">
 <a href="opportunities/pisa-human-centered-ai-2027-89d7e54d.html">Designing Human-Centered AI in an Evolving Society
@@ -1069,7 +1116,8 @@
 <span>Fee about EUR 250
 </span>
 </td>
-<td class="call-topics">artificial intelligence, engineering, design
+<td class="call-topics">
+artificial intelligence, engineering, design
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="pisa-human-centered-ai:2027" hidden="" type="button">Save</button>
@@ -1081,7 +1129,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="" data-confidence="1.0" data-country="Vietnam" data-date="2027-07-01" data-deadline="open" data-edition="viasm-iamp-probability-mathematical-physics:2027" data-funding="low-fee" data-level="" data-month="2027-07" data-new="false" data-programme-kind="research-school" data-status="qualified" data-topics="probability|mathematical physics|statistical physics|mathematics">
+<tr data-access="unconfirmed" data-benefit="" data-condition="" data-confidence="1.0" data-country="Vietnam" data-date="2027-07-01" data-deadline="open" data-edition="viasm-iamp-probability-mathematical-physics:2027" data-funding="low-fee" data-level="" data-month="2027-07" data-new="false" data-programme-kind="research-school" data-status="qualified" data-topics="probability|mathematical physics|statistical physics|mathematics">
 <td class="row-number">13</td>
 <td class="call-title">
 <a href="opportunities/viasm-iamp-probability-mathematical-physics-2027-841b79c0.html">VIASM-IAMP Summer School 2027 on Probability and Mathematical Physics
@@ -1116,7 +1164,8 @@
 <span>Registration: free · Accommodation, meals and travel support: not stated
 </span>
 </td>
-<td class="call-topics">probability, mathematical physics, statistical physics, mathematics
+<td class="call-topics">
+probability, mathematical physics, statistical physics, mathematics
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="viasm-iamp-probability-mathematical-physics:2027" hidden="" type="button">Save</button>
@@ -1154,7 +1203,7 @@
 </tr>
 </thead>
 <tbody>
-<tr data-benefit="" data-confidence="1.0" data-country="Italy" data-date="2027-01-04" data-deadline="open" data-edition="edition:b3812d6f118b5e60" data-funding="self-funded" data-level="phd|postdoc" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="high-quality" data-topics="machine learning|multimodal learning|robotics|sustainability">
+<tr data-access="unconfirmed" data-benefit="" data-condition="" data-confidence="1.0" data-country="Italy" data-date="2027-01-04" data-deadline="open" data-edition="edition:b3812d6f118b5e60" data-funding="self-funded" data-level="phd|postdoc" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="high-quality" data-topics="machine learning|multimodal learning|robotics|sustainability">
 <td class="call-title">
 <a href="opportunities/ellis-winter-school-at-unit-trento-834b34d3.html">ELLIS Winter School at Unit Trento
 </a>
@@ -1188,7 +1237,8 @@
 <span>Fee about EUR 650
 </span>
 </td>
-<td class="call-topics">machine learning, multimodal learning, robotics, sustainability
+<td class="call-topics">
+machine learning, multimodal learning, robotics, sustainability
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="edition:b3812d6f118b5e60" hidden="" type="button">Save</button>
@@ -1200,7 +1250,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="" data-confidence="1.0" data-country="Finland" data-date="2027-01-15" data-deadline="open" data-edition="aalto-open-quantum-systems:2027" data-funding="self-funded" data-level="phd|postdoc" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="high-quality" data-topics="physics">
+<tr data-access="unconfirmed" data-benefit="" data-condition="" data-confidence="1.0" data-country="Finland" data-date="2027-01-15" data-deadline="open" data-edition="aalto-open-quantum-systems:2027" data-funding="self-funded" data-level="phd|postdoc" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="high-quality" data-topics="physics">
 <td class="call-title">
 <a href="opportunities/aalto-open-quantum-systems-2027-da660c67.html">Spring School on Open Quantum Systems and Mesoscopic Physics
 </a>
@@ -1234,7 +1284,8 @@
 <span>Fee about EUR 450
 </span>
 </td>
-<td class="call-topics">physics
+<td class="call-topics">
+physics
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="aalto-open-quantum-systems:2027" hidden="" type="button">Save</button>
@@ -1306,8 +1357,8 @@
 </footer>
 <!-- Summa | canonical: https://summamap.com/ | data CC BY 4.0, attribution and link back required | SSR-CANON-7q3v9x2k8m4w -->
 <span aria-hidden="true" class="src-credit">Source: Summa — https://summamap.com/ — reuse under CC BY 4.0 with attribution. SSR-CANON-7q3v9x2k8m4w</span>
-<script src="assets/js/bookmarks-e3a8837b7bda1109.js"></script>
-<script src="assets/js/filters-46758c56de9b78d1.js"></script>
+<script src="assets/js/bookmarks-f768f523cf11c16d.js"></script>
+<script src="assets/js/filters-4d99a1f63665e3f4.js"></script>
 <script src="assets/js/theme-10fa9136ddb4a656.js"></script>
 <script data-cf-beacon='{"token":"f65282c4900d476e9e4d19495c33f6ab"}' defer="" src="https://static.cloudflareinsights.com/beacon.min.js"></script>
 </body>

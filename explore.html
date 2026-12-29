@@ -32,7 +32,7 @@
 <link href="feed.xml" rel="alternate" title="Summa" type="application/rss+xml"/>
 <link href="assets/css/base-2dd14be5f0e86bcc.css" rel="stylesheet"/>
 <link href="assets/css/home-ceea9db4e6424676.css" rel="stylesheet"/>
-<link href="assets/css/opportunities-f230d66c0e02e724.css" rel="stylesheet"/>
+<link href="assets/css/opportunities-bba6244242803322.css" rel="stylesheet"/>
 <link href="assets/css/directory-63723c2dfa96dc4f.css" rel="stylesheet"/>
 <link href="assets/css/bookmarks-327e4c6ff97ef4bc.css" rel="stylesheet"/>
 <script type="application/ld+json">[
@@ -150,7 +150,7 @@
   }
 ]</script>
 <link href="https://summamap.com/en/explore.html" hreflang="x-default" rel="alternate"/><link href="https://summamap.com/en/explore.html" hreflang="en" rel="alternate"/><link href="https://summamap.com/zh/explore.html" hreflang="zh-Hans" rel="alternate"/></head>
-<body class="home-page" data-chunks='{"en": ["explore-en-d5ebf02c53e7588c.json", "explore-en-2f63b5141d96a9e5.json", "explore-en-b5b261be38592e7c.json", "explore-en-b7bac38c3687f471.json", "explore-en-49ffe9d3eb68937f.json", "explore-en-2a8b6b058ac04c54.json", "explore-en-5af3b0ff506a4173.json", "explore-en-e1b7e4f9155d7205.json", "explore-en-54fff57395a3ca2e.json", "explore-en-a8e3c5bbb1830120.json", "explore-en-1699193938d7ccf3.json", "explore-en-beafeb154e6d7507.json", "explore-en-ad49c4b45211d6eb.json", "explore-en-10719ddd8c1ecd90.json"], "zh": ["explore-zh-dfbbf866872f8d90.json", "explore-zh-0939b81ba9a475e7.json", "explore-zh-0221f2e49e5f9e28.json", "explore-zh-fdc82526e1ddd72c.json", "explore-zh-02c174dde53dc28b.json", "explore-zh-948aca9a5d04e065.json", "explore-zh-e0cbcff2c4e1bd0d.json", "explore-zh-21a12f76386207c5.json", "explore-zh-bfbbb9dfb1014761.json", "explore-zh-d9b7ea354288bcb3.json", "explore-zh-b0be5e313902bc29.json", "explore-zh-ac33dfabe51fc03d.json", "explore-zh-e48758cc95dfcb4d.json", "explore-zh-68b27d36ee2cb7e3.json"]}' data-directory="explore" data-index="explore-8cf2ace59ff847a6.json" data-language="en" data-page="1" data-text="explore-search-e14b67cadce824ea.json">
+<body class="home-page" data-chunks='{"en": ["explore-en-b2cfe7096a897c5e.json", "explore-en-d0c851e26effb143.json", "explore-en-e58e15ca3ac25fcf.json", "explore-en-b179d1c9f566a1d3.json", "explore-en-dc47c4b11bfd85f8.json", "explore-en-bfaa4d5e17a58703.json", "explore-en-a768f1ba9e5c497f.json", "explore-en-fe2dd0ede9aaca31.json", "explore-en-34ff21dfa29b6fb8.json", "explore-en-ec2f4782e9ab14c2.json", "explore-en-8639b04c86212530.json", "explore-en-8d6af510120ab337.json", "explore-en-a8040c547b9526dc.json", "explore-en-0d36f9946f96f08b.json"], "zh": ["explore-zh-e49ef8a2664e9df8.json", "explore-zh-a69dccc3b9d43bd5.json", "explore-zh-6b359dcc94a05429.json", "explore-zh-bee2d5dbdee842d1.json", "explore-zh-a206b04dff4b52d1.json", "explore-zh-1b5fc9e5627d3dda.json", "explore-zh-01a62f9b05a4f446.json", "explore-zh-3b10f8186c4f7bd8.json", "explore-zh-9737cf692a83cedb.json", "explore-zh-560b58de4c6427c5.json", "explore-zh-b37a3332eda71686.json", "explore-zh-a9a7e0dceb7c9307.json", "explore-zh-ab4a502165dfd76a.json", "explore-zh-0dbc45823c810a80.json"]}' data-directory="explore" data-index="explore-88db1ca2df8a98cb.json" data-language="en" data-page="1" data-text="explore-search-e14b67cadce824ea.json">
 <a class="skip-link" data-i18n="nav.skip" href="#main-content">Skip to content</a>
 <nav aria-label="Main navigation" class="topbar" data-i18n-aria-label="nav.primary">
 <div class="wrap bar">
@@ -379,6 +379,36 @@
 <option data-i18n="filter.new.today" value="true">New today</option>
 </select>
 </div>
+<div class="filter-group filter-eligibility">
+<label for="filter-access">Who can apply</label>
+<select aria-describedby="eligibility-hint" id="filter-access">
+<option value="">All</option>
+<option value="worldwide">Worldwide</option>
+<option value="asia_enrolment">Study in Asia required</option>
+<option value="asia_invited">Asia students invited</option>
+<option value="europe_enrolment">Study in Europe required</option>
+<option value="us_enrolment">US study required</option>
+<option value="us_f1">US F-1 student route</option>
+<option value="us_visa">US visa conditions</option>
+<option value="us_status">US status required</option>
+<option value="non_chinese">Non-Chinese nationals</option>
+<option value="nationality_or_residence">Other citizenship rules</option>
+<option value="enrolment_list">Countries of study</option>
+<option value="partner_institution">Institution list</option>
+<option value="nomination">Nomination required</option>
+<option value="nationality_priority">Geographic preference</option>
+<option value="unconfirmed">Scope unconfirmed</option>
+</select>
+</div>
+<div class="filter-group filter-eligibility">
+<label for="filter-condition">Age, enrolment or aid</label>
+<select aria-describedby="eligibility-hint" id="filter-condition">
+<option value="">All</option>
+<option value="study">Age or enrolment</option>
+<option value="aid">Funding eligibility</option>
+</select>
+<small data-i18n="filter.eligibility" id="eligibility-hint">Check admission and funding separately. An unconfirmed scope may still have restrictions.</small>
+</div>
 <details class="filter-extra" id="filter-extra">
 <summary data-i18n="filter.extra">Location, stage, deadline and support</summary>
 <div class="filter-group">
@@ -520,7 +550,7 @@
 </tr>
 </thead>
 <tbody>
-<tr data-benefit="lodging|meals" data-confidence="1.0" data-country="Spain" data-date="2026-12-31" data-deadline="open" data-edition="edition:6942dd4dce397163" data-funding="funded" data-level="graduate" data-month="2026-12" data-new="false" data-programme-kind="research-school" data-status="funded" data-topics="history">
+<tr data-access="unconfirmed" data-benefit="lodging|meals" data-condition="" data-confidence="1.0" data-country="Spain" data-date="2026-12-31" data-deadline="open" data-edition="edition:6942dd4dce397163" data-funding="funded" data-level="graduate" data-month="2026-12" data-new="false" data-programme-kind="research-school" data-status="funded" data-topics="history">
 <td class="row-number">1</td>
 <td class="call-title">
 <a href="opportunities/17th-history-of-education-doctoral-summer-school-hedss-72dd4b08.html">17th HISTORY OF EDUCATION DOCTORAL SUMMER SCHOOL (HEDSS)
@@ -555,7 +585,8 @@
 <span>No participation fee · Accommodation and meals provided · Participants pay for travel · Students from low-GDP countries may qualify for ISCHE travel bursaries
 </span>
 </td>
-<td class="call-topics">history
+<td class="call-topics">
+history
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="edition:6942dd4dce397163" hidden="" type="button">Save</button>
@@ -567,7 +598,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="travel" data-confidence="1.0" data-country="" data-date="2027-01-04" data-deadline="open" data-edition="fields-fusrp:2027" data-funding="funded" data-level="undergraduate" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="mathematics|climate|artificial intelligence|machine learning|deep learning|semantics|morphology|computer vision|data analysis|physics|applied mathematics|statistics|probability|optimization|dynamical systems|engineering|fluid dynamics|epidemiology|public health|design|history">
+<tr data-access="unconfirmed" data-benefit="travel" data-condition="" data-confidence="1.0" data-country="" data-date="2027-01-04" data-deadline="open" data-edition="fields-fusrp:2027" data-funding="funded" data-level="undergraduate" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="mathematics|climate|artificial intelligence|machine learning|deep learning|semantics|morphology|computer vision|data analysis|physics|applied mathematics|statistics|probability|optimization|dynamical systems|engineering|fluid dynamics|epidemiology|public health|design|history">
 <td class="row-number">2</td>
 <td class="call-title">
 <a href="opportunities/fields-fusrp-2027-0b8d3da8.html">2027 Fields Undergraduate Summer Research Program
@@ -602,7 +633,8 @@
 <span>travel grant · amount not stated
 </span>
 </td>
-<td class="call-topics">mathematics, climate, artificial intelligence, machine learning
+<td class="call-topics">
+mathematics, climate, artificial intelligence, machine learning
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="fields-fusrp:2027" hidden="" type="button">Save</button>
@@ -614,7 +646,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="salary|lodging|travel" data-confidence="1.0" data-country="United States" data-date="2027-01-06" data-deadline="open" data-edition="vermont-socks-summer:2027" data-funding="funded" data-level="undergraduate" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="linguistics|computational linguistics|natural language processing|social science|digital humanities">
+<tr data-access="us_status" data-benefit="salary|lodging|travel" data-condition="study" data-confidence="1.0" data-country="United States" data-date="2027-01-06" data-deadline="open" data-edition="vermont-socks-summer:2027" data-funding="funded" data-level="undergraduate" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="linguistics|computational linguistics|natural language processing|social science|digital humanities">
 <td class="row-number">3</td>
 <td class="call-title">
 <a href="opportunities/vermont-socks-summer-2027-d3541297.html">Vermont EPSCoR SOCKS Undergraduate Research Internships
@@ -649,7 +681,12 @@
 <span>$5,200 stipend · Free campus housing · Daily food allowance · Travel up to $1500
 </span>
 </td>
-<td class="call-topics">linguistics, computational linguistics, natural language processing, social science
+<td class="call-topics">
+<a class="call-checks" href="opportunities/vermont-socks-summer-2027-d3541297.html#application-check">
+<span data-check="access"><strong>Eligibility</strong> US citizenship or residency rules apply</span>
+<span data-check="study"><strong>Age or enrolment</strong> Students graduating before the internship starts cannot apply</span>
+</a>
+linguistics, computational linguistics, natural language processing, social science
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="vermont-socks-summer:2027" hidden="" type="button">Save</button>
@@ -661,7 +698,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="salary|travel" data-confidence="1.0" data-country="" data-date="2027-01-08" data-deadline="open" data-edition="maglab-undergraduate-reu:2027" data-funding="funded" data-level="undergraduate" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="machine learning|physics|astronomy|condensed matter|mathematics|optimization|chemistry|materials science|engineering">
+<tr data-access="unconfirmed" data-benefit="salary|travel" data-condition="" data-confidence="1.0" data-country="" data-date="2027-01-08" data-deadline="open" data-edition="maglab-undergraduate-reu:2027" data-funding="funded" data-level="undergraduate" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="machine learning|physics|astronomy|condensed matter|mathematics|optimization|chemistry|materials science|engineering">
 <td class="row-number">4</td>
 <td class="call-title">
 <a href="opportunities/maglab-undergraduate-reu-2027-7fc76e03.html">Research Experiences for Undergraduates (REU)
@@ -696,7 +733,8 @@
 <span>travel grant, stipend · Check award terms
 </span>
 </td>
-<td class="call-topics">machine learning, physics, astronomy, condensed matter
+<td class="call-topics">
+machine learning, physics, astronomy, condensed matter
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="maglab-undergraduate-reu:2027" hidden="" type="button">Save</button>
@@ -708,7 +746,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="salary" data-confidence="1.0" data-country="United States" data-date="2027-01-08" data-deadline="open" data-edition="vcu-massey-popp:2027" data-funding="funded" data-level="" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="oncology">
+<tr data-access="unconfirmed" data-benefit="salary" data-condition="" data-confidence="1.0" data-country="United States" data-date="2027-01-08" data-deadline="open" data-edition="vcu-massey-popp:2027" data-funding="funded" data-level="" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="oncology">
 <td class="row-number">5</td>
 <td class="call-title">
 <a href="opportunities/vcu-massey-popp-2027-08918e56.html">James D. Popp Student Research Fellowship
@@ -743,7 +781,8 @@
 <span>$4,000 summer living stipend
 </span>
 </td>
-<td class="call-topics">oncology
+<td class="call-topics">
+oncology
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="vcu-massey-popp:2027" hidden="" type="button">Save</button>
@@ -755,7 +794,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="salary" data-confidence="1.0" data-country="" data-date="2027-01-08" data-deadline="open" data-edition="seattle-childrens-sparq:2027" data-funding="funded" data-level="undergraduate" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="epidemiology">
+<tr data-access="unconfirmed" data-benefit="salary" data-condition="" data-confidence="1.0" data-country="" data-date="2027-01-08" data-deadline="open" data-edition="seattle-childrens-sparq:2027" data-funding="funded" data-level="undergraduate" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="epidemiology">
 <td class="row-number">6</td>
 <td class="call-title">
 <a href="opportunities/seattle-childrens-sparq-2027-e1be9c3f.html">SPARQ Program
@@ -790,7 +829,8 @@
 <span>$7,500 stipend
 </span>
 </td>
-<td class="call-topics">epidemiology
+<td class="call-topics">
+epidemiology
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="seattle-childrens-sparq:2027" hidden="" type="button">Save</button>
@@ -802,7 +842,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="salary|lodging|travel" data-confidence="1.0" data-country="United States" data-date="2027-01-10" data-deadline="open" data-edition="ohio-heritage-surf:2027" data-funding="funded" data-level="undergraduate" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="data analysis|physics|chemistry|engineering|public health">
+<tr data-access="us_status" data-benefit="salary|lodging|travel" data-condition="" data-confidence="1.0" data-country="United States" data-date="2027-01-10" data-deadline="open" data-edition="ohio-heritage-surf:2027" data-funding="funded" data-level="undergraduate" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="data analysis|physics|chemistry|engineering|public health">
 <td class="row-number">7</td>
 <td class="call-title">
 <a href="opportunities/ohio-heritage-surf-2027-c5d28f18.html">Summer Undergraduate Research Fellowship
@@ -837,7 +877,11 @@
 <span>Living allowance of $2,240 in two payments
 </span>
 </td>
-<td class="call-topics">data analysis, physics, chemistry, engineering
+<td class="call-topics">
+<a class="call-checks" href="opportunities/ohio-heritage-surf-2027-c5d28f18.html#application-check">
+<span data-check="access"><strong>Eligibility</strong> US citizenship or residency rules apply</span>
+</a>
+data analysis, physics, chemistry, engineering
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="ohio-heritage-surf:2027" hidden="" type="button">Save</button>
@@ -849,7 +893,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="salary" data-confidence="1.0" data-country="" data-date="2027-01-11" data-deadline="open" data-edition="lanl-computational-materials-school:2027" data-funding="funded" data-level="" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="funded" data-topics="materials science|artificial intelligence|high performance computing|physics|condensed matter|chemistry|engineering|mechanics|design">
+<tr data-access="unconfirmed" data-benefit="salary" data-condition="" data-confidence="1.0" data-country="" data-date="2027-01-11" data-deadline="open" data-edition="lanl-computational-materials-school:2027" data-funding="funded" data-level="" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="funded" data-topics="materials science|artificial intelligence|high performance computing|physics|condensed matter|chemistry|engineering|mechanics|design">
 <td class="row-number">8</td>
 <td class="call-title">
 <a href="opportunities/lanl-computational-materials-school-2027-223a7bf1.html">Los Alamos Computational Materials Science Summer School 2027
@@ -884,7 +928,8 @@
 <span>$15,000–$20,000 for living expenses and travel
 </span>
 </td>
-<td class="call-topics">materials science, artificial intelligence, high performance computing, physics
+<td class="call-topics">
+materials science, artificial intelligence, high performance computing, physics
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="lanl-computational-materials-school:2027" hidden="" type="button">Save</button>
@@ -896,7 +941,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="salary|travel" data-confidence="1.0" data-country="" data-date="2027-01-11" data-deadline="open" data-edition="discovery-track:c1f0c180f5182702dc0a2288d97d41af01392dcb6f3131eb44f078a5d8989f71:2027" data-funding="funded" data-level="undergraduate|master" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="funded" data-topics="artificial intelligence|bioinformatics|structural biology|neuroscience">
+<tr data-access="unconfirmed" data-benefit="salary|travel" data-condition="study" data-confidence="1.0" data-country="" data-date="2027-01-11" data-deadline="open" data-edition="discovery-track:c1f0c180f5182702dc0a2288d97d41af01392dcb6f3131eb44f078a5d8989f71:2027" data-funding="funded" data-level="undergraduate|master" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="funded" data-topics="artificial intelligence|bioinformatics|structural biology|neuroscience">
 <td class="row-number">9</td>
 <td class="call-title">
 <a href="opportunities/discovery-track-c1f0c180f5182702dc0a2288d97d41af01392dcb6f3131eb44f078-43339e4d.html">Vienna BioCenter Summer School 2027 – Open Program
@@ -931,7 +976,11 @@
 <span>Net stipend of about €820 per month
 </span>
 </td>
-<td class="call-topics">artificial intelligence, bioinformatics, structural biology, neuroscience
+<td class="call-topics">
+<a class="call-checks" href="opportunities/discovery-track-c1f0c180f5182702dc0a2288d97d41af01392dcb6f3131eb44f078-43339e4d.html#application-check">
+<span data-check="study"><strong>Age or enrolment</strong> Complete at least 2 years at university before 30 June 2027 · Still enrolled at the start</span>
+</a>
+artificial intelligence, bioinformatics, structural biology, neuroscience
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="discovery-track:c1f0c180f5182702dc0a2288d97d41af01392dcb6f3131eb44f078a5d8989f71:2027" hidden="" type="button">Save</button>
@@ -943,7 +992,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="salary|travel" data-confidence="1.0" data-country="" data-date="2027-01-11" data-deadline="open" data-edition="discovery-track:026b304e438f16ba3cf5d1d4e3bd8cb3341950609b8ed3634e0ee1928f387de3:2027" data-funding="funded" data-level="undergraduate|master" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="funded" data-topics="artificial intelligence|bioinformatics|structural biology|neuroscience">
+<tr data-access="enrolment_list" data-benefit="salary|travel" data-condition="study" data-confidence="1.0" data-country="" data-date="2027-01-11" data-deadline="open" data-edition="discovery-track:026b304e438f16ba3cf5d1d4e3bd8cb3341950609b8ed3634e0ee1928f387de3:2027" data-funding="funded" data-level="undergraduate|master" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="funded" data-topics="artificial intelligence|bioinformatics|structural biology|neuroscience">
 <td class="row-number">10</td>
 <td class="call-title">
 <a href="opportunities/discovery-track-026b304e438f16ba3cf5d1d4e3bd8cb3341950609b8ed3634e0ee1-520f4746.html">Vienna BioCenter Summer School 2027 – Talents for Future
@@ -978,7 +1027,12 @@
 <span>Net stipend of about €820 per month
 </span>
 </td>
-<td class="call-topics">artificial intelligence, bioinformatics, structural biology, neuroscience
+<td class="call-topics">
+<a class="call-checks" href="opportunities/discovery-track-026b304e438f16ba3cf5d1d4e3bd8cb3341950609b8ed3634e0ee1-520f4746.html#application-check">
+<span data-check="access"><strong>Eligibility</strong> Check the list of eligible countries of study</span>
+<span data-check="study"><strong>Age or enrolment</strong> Complete at least 2 years at university by 31 May 2027 · Still enrolled at the start</span>
+</a>
+artificial intelligence, bioinformatics, structural biology, neuroscience
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="discovery-track:026b304e438f16ba3cf5d1d4e3bd8cb3341950609b8ed3634e0ee1928f387de3:2027" hidden="" type="button">Save</button>
@@ -990,7 +1044,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="travel" data-confidence="1.0" data-country="United States" data-date="2027-01-12" data-deadline="open" data-edition="cuahsi-water-prediction-institute:2027" data-funding="funded" data-level="" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="funded" data-topics="hydrology|groundwater|flood|geospatial|gis|artificial intelligence|machine learning|water resources|geoscience">
+<tr data-access="unconfirmed" data-benefit="travel" data-condition="" data-confidence="1.0" data-country="United States" data-date="2027-01-12" data-deadline="open" data-edition="cuahsi-water-prediction-institute:2027" data-funding="funded" data-level="" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="funded" data-topics="hydrology|groundwater|flood|geospatial|gis|artificial intelligence|machine learning|water resources|geoscience">
 <td class="row-number">11</td>
 <td class="call-title">
 <a href="opportunities/cuahsi-water-prediction-institute-2027-95c2ea93.html">Water Prediction Innovators Summer Institute
@@ -1025,7 +1079,8 @@
 <span>travel grant · amount not stated
 </span>
 </td>
-<td class="call-topics">hydrology, groundwater, flood, geospatial
+<td class="call-topics">
+hydrology, groundwater, flood, geospatial
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="cuahsi-water-prediction-institute:2027" hidden="" type="button">Save</button>
@@ -1037,7 +1092,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="salary" data-confidence="1.0" data-country="" data-date="2027-01-13" data-deadline="open" data-edition="sfi-undergraduate-complexity-research:2027" data-funding="funded" data-level="undergraduate" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="mathematics">
+<tr data-access="unconfirmed" data-benefit="salary" data-condition="" data-confidence="1.0" data-country="" data-date="2027-01-13" data-deadline="open" data-edition="sfi-undergraduate-complexity-research:2027" data-funding="funded" data-level="undergraduate" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="mathematics">
 <td class="row-number">12</td>
 <td class="call-title">
 <a href="opportunities/sfi-undergraduate-complexity-research-2027-08714c73.html">A Research Experience for Undergraduate Students
@@ -1072,7 +1127,8 @@
 <span>$7,000 stipend
 </span>
 </td>
-<td class="call-topics">mathematics
+<td class="call-topics">
+mathematics
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="sfi-undergraduate-complexity-research:2027" hidden="" type="button">Save</button>
@@ -1084,7 +1140,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="lodging" data-confidence="0.0" data-country="Japan" data-date="2027-01-14" data-deadline="open" data-edition="edition:029f090aea9d2551" data-funding="funded" data-level="undergraduate|master|phd|postdoc" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="funded" data-topics="neuroscience|psychology|philosophy|mathematics">
+<tr data-access="unconfirmed" data-benefit="lodging" data-condition="" data-confidence="0.0" data-country="Japan" data-date="2027-01-14" data-deadline="open" data-edition="edition:029f090aea9d2551" data-funding="funded" data-level="undergraduate|master|phd|postdoc" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="funded" data-topics="neuroscience|psychology|philosophy|mathematics">
 <td class="row-number">13</td>
 <td class="call-title">
 <a href="opportunities/qualia-structure-summer-school-2027-bcc73d1b.html">Qualia Structure Summer School 2027
@@ -1119,7 +1175,8 @@
 <span>Fee not stated · OIST provides accommodation. Travel support depends on remaining funds and is announced with admissions decisions.
 </span>
 </td>
-<td class="call-topics">neuroscience, psychology, philosophy, mathematics
+<td class="call-topics">
+neuroscience, psychology, philosophy, mathematics
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="edition:029f090aea9d2551" hidden="" type="button">Save</button>
@@ -1131,7 +1188,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="lodging" data-confidence="1.0" data-country="Japan" data-date="2027-01-15" data-deadline="open" data-edition="utokyo-esep-g:2027" data-funding="funded" data-level="undergraduate|graduate" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="engineering|architecture">
+<tr data-access="partner_institution" data-benefit="lodging" data-condition="" data-confidence="1.0" data-country="Japan" data-date="2027-01-15" data-deadline="open" data-edition="utokyo-esep-g:2027" data-funding="funded" data-level="undergraduate|graduate" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="engineering|architecture">
 <td class="row-number">14</td>
 <td class="call-title">
 <a href="opportunities/utokyo-esep-g-2027-c4597152.html">ESEP-G Engineering Summer Education Program — School of Engineering, the University of Tokyo
@@ -1166,7 +1223,11 @@
 <span>Fee EUR 0 · All other expenses must be covered by the participant, including round-trip airfare, insurance, visa fees, domestic transportation, commuting expenses and living expenses.
 </span>
 </td>
-<td class="call-topics">engineering, architecture
+<td class="call-topics">
+<a class="call-checks" href="opportunities/utokyo-esep-g-2027-c4597152.html#application-check">
+<span data-check="access"><strong>Eligibility</strong> Check the list of participating institutions</span>
+</a>
+engineering, architecture
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="utokyo-esep-g:2027" hidden="" type="button">Save</button>
@@ -1178,7 +1239,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-benefit="lodging|travel" data-confidence="0.9" data-country="" data-date="2027-01-20" data-deadline="open" data-edition="fribourg-bioinspired-uri:2027" data-funding="funded" data-level="undergraduate|master" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="">
+<tr data-access="nationality_or_residence" data-benefit="lodging|travel" data-condition="" data-confidence="0.9" data-country="" data-date="2027-01-20" data-deadline="open" data-edition="fribourg-bioinspired-uri:2027" data-funding="funded" data-level="undergraduate|master" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="">
 <td class="row-number">15</td>
 <td class="call-title">
 <a href="opportunities/fribourg-bioinspired-uri-2027-b4cbe8c2.html">University of Fribourg Bio-Inspired Materials Undergraduate Summer Research Internship 2027
@@ -1213,7 +1274,11 @@
 <span>Housing covered · Travel to Switzerland reimbursed · Meals, local transport and insurance at your expense
 </span>
 </td>
-<td class="call-topics">Research training
+<td class="call-topics">
+<a class="call-checks" href="opportunities/fribourg-bioinspired-uri-2027-b4cbe8c2.html#application-check">
+<span data-check="access"><strong>Eligibility</strong> Nationality or residency rules apply</span>
+</a>
+Research training
 </td>
 <td class="card-actions">
 <button data-i18n="save.action" data-save-edition="fribourg-bioinspired-uri:2027" hidden="" type="button">Save</button>
@@ -1281,8 +1346,8 @@
 </footer>
 <!-- Summa | canonical: https://summamap.com/ | data CC BY 4.0, attribution and link back required | SSR-CANON-7q3v9x2k8m4w -->
 <span aria-hidden="true" class="src-credit">Source: Summa — https://summamap.com/ — reuse under CC BY 4.0 with attribution. SSR-CANON-7q3v9x2k8m4w</span>
-<script src="assets/js/bookmarks-e3a8837b7bda1109.js"></script>
-<script src="assets/js/filters-46758c56de9b78d1.js"></script>
+<script src="assets/js/bookmarks-f768f523cf11c16d.js"></script>
+<script src="assets/js/filters-4d99a1f63665e3f4.js"></script>
 <script src="assets/js/theme-10fa9136ddb4a656.js"></script>
 <script data-cf-beacon='{"token":"f65282c4900d476e9e4d19495c33f6ab"}' defer="" src="https://static.cloudflareinsights.com/beacon.min.js"></script>
 </body>
