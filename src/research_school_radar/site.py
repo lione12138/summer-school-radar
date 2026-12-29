@@ -32,6 +32,7 @@ from .site_components import (
 from .site_detail import render_opportunity_detail
 from .site_feed import render_feed
 from .site_funding_guide import write_funding_guide
+from .site_guides import guide_markdown, write_guides
 from .browse_topics import browse_candidate
 from .topic_taxonomy import overview_browse_topics
 from .site_history import archive_display_copy, refresh_retained_editions
@@ -286,7 +287,7 @@ def write_site(
                         public_location=_public_location, topics_label=topics_label),
         )
     write_text_atomic(output_dir / "robots.txt", robots_txt())
-    write_text_atomic(output_dir / "llms.txt", llms_txt())
+    guide_links = write_guides(output_dir, public_api, detail_candidates, i18n_source=i18n_source)
     write_text_atomic(output_dir / "favicon.svg", favicon_svg())
     _copy_og_image(output_dir)
     _copy_verification_files(output_dir)
@@ -300,6 +301,7 @@ def write_site(
         programme_hrefs=programme_hrefs,
         retained_archive_rows=retained_archive_rows,
         topic_links_html=render_topic_links(topic_pages),
+        guide_links_html=guide_links,
         scan_manifest=scan_manifest,
     )
     warn_localization_issues(index_html, "index.html", i18n_source)
@@ -313,9 +315,11 @@ def write_site(
         i18n_source=i18n_source,
     )
     write_saved_pages(output_dir, i18n_source=i18n_source)
-    write_funding_guide(output_dir, public_api, i18n_source=i18n_source)
+    write_funding_guide(output_dir, public_api, i18n_source=i18n_source, guide_links=guide_links)
     write_text_atomic(output_dir / "404.html", render_template("not_found.html", root=_SITE_URL))
-    write_text_atomic(output_dir / "sitemap.xml", sitemap_xml(sitemap_pages(output_dir)))
+    paths = sitemap_pages(output_dir)
+    write_text_atomic(output_dir / "sitemap.xml", sitemap_xml(paths))
+    write_text_atomic(output_dir / "llms.txt", llms_txt(guide_markdown(set(paths))))
     # Preserve the path returned to existing Python callers.
     return output_dir / "en" / "index.html"
 

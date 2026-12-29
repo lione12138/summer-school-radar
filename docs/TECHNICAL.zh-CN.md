@@ -395,6 +395,8 @@ secret 不会写入生成文件或提交。
 
 `robots.txt` 允许 OpenAI、Perplexity 和 Claude 的搜索及用户请求访问，继续限制 `GPTBot`、`ClaudeBot`、`Google-Extended` 等抓取。可选的 `llms.txt` 只提供公开入口和字段说明，避免复制会过期的项目清单。中英文 `funding.html` 按 `funding_tier` 统计开放项目，每档至多展示三个例子，提供主办方原文和当届详情的 `#official-source` 链接。发布前检查分组、例子、原文链接与证据锚点。
 
+中英文 `guides/` 申请专题随截止状态刷新重建。`guide_selection.py` 仅从开放的公开记录中按举办地和证据筛选。欧洲暑校区分项目提供的支持与竞争性资助。亚洲专题要求唯一明确的费用为零，且官网原文无条件免注册费。本科生专题要求暑期科研项目的资格说明明确接受在读本科生。`site_guides.py` 按资助档位和截止日期排列。少于两个不同项目的专题保留原网址并标记 `noindex`，从导航、站点地图和 `llms.txt` 移除。发布前对照公开 API 和对应语言的当届详情，核对记录、截止日期、原文链接和结构化列表。
+
 `api/opportunities.json` 中的 `_citation` 说明如何引用 `language_urls.en`、`language_urls.zh-Hans`、项目来源 `source_url` 与申请入口 `application_url`。全站扫描日期 `source_scan_date` 可为空，`deadline_refresh_date` 是状态重算日。RSS 保留原始链接和 GUID，增加对应届次已生成的中英文详情链接。详情页提供 `#application-status` 和按实际证据生成的 `#evidence-fee` 等链接，旧编号仍然有效。浏览器回归测试包含关闭 JavaScript 后的引用跳转。
 
 CI 在 Python 3.10、3.12、3.13 上运行测试，同时执行 Ruff。发布前还会校验 sitemap URL、canonical、三方 reciprocal hreflang、站内链接、公开 API schema、programme 引用，以及内部审计文件没有进入 Pages。

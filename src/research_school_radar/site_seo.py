@@ -53,7 +53,7 @@ def robots_txt() -> str:
     return f"{search}{blocked}User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n"
 
 
-def llms_txt() -> str:
+def llms_txt(guide_links: str = "") -> str:
     """A small public navigation aid. Time-sensitive facts live in the directory."""
     return f"""# Summa
 
@@ -66,7 +66,7 @@ def llms_txt() -> str:
 - [中文项目目录]({SITE_URL}zh/explore.html): 当前开放的暑校、冬校和短期科研项目。
 - [Funding and fees]({SITE_URL}en/funding.html): Support offered, competitive awards and participant costs.
 - [资助与费用指南]({SITE_URL}zh/funding.html): 资助条件、费用和官方证据。
-
+{guide_links}
 ## Sources and dates
 
 - [Public opportunity data]({SITE_URL}api/opportunities.json): Edition records in English and Chinese.

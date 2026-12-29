@@ -791,6 +791,18 @@ edition's `#official-source`. Fee waivers, competitive support, paid places
 and unknown fees have distinct explanations. The build checks these counts,
 links and quotation targets against the published records.
 
+The bilingual `guides/` pages are rebuilt on every deadline refresh.
+`guide_selection.py` narrows open public editions by venue and evidence.
+The Europe guide separates supported summer schools from competitive awards.
+The Asia guide requires an explicit, unconditional registration waiver and
+a single zero fee. The undergraduate guide requires a summer research
+programme with an explicit undergraduate applicant group in its eligibility
+text. `site_guides.py` orders entries by funding tier and deadline. A guide
+with fewer than two distinct programmes stays available at its stable URL
+with `noindex` and drops out of navigation, the sitemap and `llms.txt`.
+Release checks compare entries, deadlines, source links and structured lists
+with the public API and the evidence in the localized edition pages.
+
 In `api/opportunities.json`, `_citation` documents the edition URLs under
 `language_urls.en` and `language_urls.zh-Hans`, the organizer's `source_url`
 and the separate `application_url`. The site-wide `source_scan_date` may be

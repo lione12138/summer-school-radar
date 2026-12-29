@@ -10,8 +10,9 @@ from xml.etree import ElementTree
 from bs4 import BeautifulSoup
 
 from .site_directory_checks import DirectoryChecks
+from .site_guides import guide_markdown
 from .site_localized_build import excludes_indexing, generated_pages
-from .site_search_checks import validate_evidence_links, validate_funding_guide
+from .site_search_checks import GuideChecks, validate_evidence_links, validate_funding_guide
 from .site_seo import PAGES_DOMAIN, SITE_URL, canonical_path, llms_txt, robots_txt
 
 
@@ -33,16 +34,17 @@ class SiteIntegrityError(RuntimeError):
 
 def validate_site(site_dir: Path, *, require_publish_clean: bool = True) -> list[str]:
     errors: list[str] = []
-    for filename, expected_text in (("llms.txt", llms_txt()), ("robots.txt", robots_txt())):
+    sitemap_paths = set(_sitemap_paths(site_dir, errors))
+    for filename, expected_text in (("llms.txt", llms_txt(guide_markdown(sitemap_paths))), ("robots.txt", robots_txt())):
         path = site_dir / filename
         if not path.is_file() or path.read_text(encoding="utf-8") != expected_text:
             errors.append(f"missing or outdated {filename}")
-    sitemap_paths = set(_sitemap_paths(site_dir, errors))
     html_paths = generated_pages(site_dir)
     for relative in sorted(sitemap_paths.difference(html_paths)):
         errors.append(f"unexpected sitemap URL: {relative}")
     alternates_by_path: dict[str, dict[str, str]] = {}
     directories = DirectoryChecks(site_dir)
+    guides = GuideChecks()
     for relative in html_paths:
         target = _target(site_dir, relative)
         if not target.is_file():
@@ -50,6 +52,7 @@ def validate_site(site_dir: Path, *, require_publish_clean: bool = True) -> list
             continue
         soup = BeautifulSoup(target.read_text(encoding="utf-8"), "html.parser")
         directories.observe(relative, soup)
+        guides.observe(relative, soup)
         errors.extend(validate_evidence_links(relative, soup))
         canonical_relative = canonical_path(relative)
         expected = SITE_URL + canonical_relative
@@ -92,7 +95,7 @@ def validate_site(site_dir: Path, *, require_publish_clean: bool = True) -> list
             if reciprocal is not None and _normalized_urls(reciprocal) != _normalized_urls(alternates):
                 errors.append(f"hreflang is not reciprocal: {relative or '/'} -> {target_relative or '/'}")
 
-    errors.extend(_validate_public_api(site_dir, directories))
+    errors.extend(_validate_public_api(site_dir, directories, guides))
     if require_publish_clean:
         cname = site_dir / "CNAME"
         if not cname.is_file() or cname.read_bytes().splitlines() != [PAGES_DOMAIN.encode("ascii")]:
@@ -169,7 +172,7 @@ def _broken_internal_references(site_dir: Path, page: str, soup: BeautifulSoup) 
     return errors
 
 
-def _validate_public_api(site_dir: Path, directories: DirectoryChecks) -> list[str]:
+def _validate_public_api(site_dir: Path, directories: DirectoryChecks, guides: GuideChecks) -> list[str]:
     errors: list[str] = []
     opportunities = _read_json(site_dir / "api" / "opportunities.json", errors)
     programmes = _read_json(site_dir / "api" / "programmes.json", errors)
@@ -189,6 +192,7 @@ def _validate_public_api(site_dir: Path, directories: DirectoryChecks) -> list[s
         if isinstance(item, dict) and item.get("programme_id") not in known_programmes:
             errors.append(f"opportunity references unknown programme: {item.get('programme_id')}")
     if opportunities and programmes:
+        errors.extend(guides.validate(opportunities))
         errors.extend(_validate_open_calls(site_dir, opportunities, programmes, directories))
     return errors
 

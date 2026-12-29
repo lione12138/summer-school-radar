@@ -48,13 +48,14 @@ def _groups(api: dict) -> list[dict]:
     return groups
 
 
-def write_funding_guide(output_dir: Path, api: dict, *, i18n_source: str) -> None:
+def write_funding_guide(output_dir: Path, api: dict, *, i18n_source: str, guide_links: str = "") -> None:
     i18n = read_i18n_contract(i18n_source)
     title, description = METADATA["en"]
     html = render_template(
         "funding.html",
         title=title,
         groups=_groups(api),
+        guide_links=guide_links,
         refreshed=api["deadline_refresh_date"],
         scanned=api["source_scan_date"],
         nav=site_nav(home="index.html"),

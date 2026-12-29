@@ -1,0 +1,15 @@
+{% if pages %}
+{% from "components/icons.html" import icon %}
+<nav class="research-guides" aria-labelledby="guide-links-heading">
+  <h2 id="guide-links-heading"><span class="lang-en">Application guides</span><span class="lang-zh">申请专题</span></h2>
+  <div>
+  {% for page in pages %}
+    <a href="{{ page.guide.path }}">
+      <span><strong><span class="lang-en">{{ page.guide.en }}</span><span class="lang-zh">{{ page.guide.zh }}</span></strong>
+        <small><span class="lang-en">{{ page.entries|length }} open</span><span class="lang-zh">{{ page.entries|length }} 个项目开放申请</span></small>
+      </span>{{ icon("arrow") }}
+    </a>
+  {% endfor %}
+  </div>
+</nav>
+{% endif %}

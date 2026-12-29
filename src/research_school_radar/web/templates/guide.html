@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  {{ seo_head|safe }}
+  {{ jsonld|safe }}
+  <script src="../assets/js/i18n-boot.js"></script>
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/programme.css">
+</head>
+<body class="topic-page research-guide">
+  {% from "components/icons.html" import icon %}
+  {% macro say(en, cn) -%}{{ cn if zh and cn else en }}{%- endmacro %}
+  {% macro tier_label(key) -%}<span data-i18n="dir.{{ key }}">{{ key }}</span>{%- endmacro %}
+  {% set europe = guide.key == "europe-summer-schools" %}
+  {% set asia = guide.key == "asia-free-registration" %}
+  {{ nav|safe }}
+  <header class="programme-hero" id="top">
+    <div class="wrap">
+      <div class="programme-path">
+        <a class="detail-back" href="../explore.html">{{ icon("arrow") }}{{ say("All opportunities", "全部项目") }}</a>
+        <span>{{ say("Application guides", "申请专题") }}</span>
+      </div>
+      <h1>{{ heading }}</h1>
+      <p class="lead">
+        {% if europe %}{{ say("Looking for a fully funded summer school? Check the fee, lodging, meals and return travel separately. A travel grant can cover only part of the trip.",
+          "怎样判断欧洲暑校是否提供全奖？先逐项核对参加费、住宿、餐食和往返差旅。即使项目提供差旅补助，也可能只报销部分费用。") }}
+        {% elif asia %}{{ say("Each school or short course below explicitly waives registration fees. You still need to register. Travel and accommodation may require a separate grant application.",
+          "以下暑校和短期科研课程的官方材料均明确免注册费。参加者仍需办理报名手续，差旅和住宿补助可能要另行申请。") }}
+        {% else %}{{ say("These summer research programmes explicitly invite undergraduate applicants. Check your year of study, university location and citizenship or residency against each programme’s requirements.",
+          "以下暑期科研项目的申请条件明确提及在读本科生。请逐项核对年级、就读院校所在地以及国籍或居住身份限制。") }}{% endif %}
+      </p>
+      <div class="programme-meta">
+        <span>{{ say(count ~ " open", count ~ " 个项目开放申请") }}</span>
+        <span>{{ say("Application status as of", "申请状态更新于") }} <time datetime="{{ api.deadline_refresh_date }}">{{ api.deadline_refresh_date }}</time></span>
+        {% if api.source_scan_date %}<span>{{ say("Last full source scan", "最近一次全站来源扫描") }} <time datetime="{{ api.source_scan_date }}">{{ api.source_scan_date }}</time></span>{% endif %}
+      </div>
+    </div>
+  </header>
+  <main class="wrap programme-main" id="main-content" tabindex="-1">
+    <div class="subject-columns">
+      <nav class="subject-index" aria-labelledby="guide-contents">
+        <h2 id="guide-contents">{{ say("By funding", "按资助类型浏览") }}</h2>
+        {% for key, entries in groups %}<a href="#{{ key }}">{{ tier_label(key) }}<span>{{ entries|length }}</span></a>{% endfor %}
+        <a class="return-link" href="../funding.html"><span data-i18n="guide.funding">Funding and fees</span>{{ icon("arrow") }}</a>
+      </nav>
+      <div>
+        {% for key, entries in groups %}
+        <section class="topic-group anchor" id="{{ key }}" aria-labelledby="title-{{ key }}">
+          <div class="section-head">{{ icon("bookmark") }}<h2 id="title-{{ key }}">{{ tier_label(key) }}</h2></div>
+          <p class="history-note">
+          {% if key == "competitive" %}{{ say("An award is not guaranteed. Check funding eligibility and grant deadlines before applying.", "录取不保证获得资助。请核对资助对象和奖学金的单独截止日期。") }}
+          {% elif key == "funded" %}{{ say("Support varies by programme. Check which costs you still need to pay.", "每个项目提供的支持不同，请核对仍需自付的项目。") }}
+          {% elif key == "unresolved" %}{{ say("Costs are unconfirmed. Ask the organizer before budgeting.", "费用尚未核实，做预算前请先询问主办方。") }}
+          {% else %}{{ say("Check which costs the listed fee includes.", "请核对官网列出的费用包含哪些项目。") }}{% endif %}
+          </p>
+          <div class="edition-list">
+          {% for entry in entries %}
+            {% set item = entry.item %}
+            <article class="edition-card" data-edition="{{ item.edition_id }}">
+              <div>
+                <h3><a href="{{ entry.href }}">{{ say(item.title, item.title_zh) }}</a></h3>
+                <p class="muted">{{ say(item.organizer, item.organizer_zh) }}{% if item.countries %} · {{ say(item.countries|join(", "), entry.countries_zh) }}{% endif %}</p>
+                <div class="subject-facts">
+                  {% if asia %}<span class="guide-format">{{ say("Summer school", "暑校") if item.type == "summer school" else say("Research training", "科研训练") }}</span>{% endif %}
+                  {% if item.sessions|length > 1 %}{{ say("Multiple sessions", "多个可选时段") }}
+                  {% elif item.flexible_research_dates %}{{ say("Flexible research dates", "科研时间可协商") }}
+                  {% elif item.start_date %}<span>{{ say("Starts", "开始") }} <time datetime="{{ item.start_date }}">{{ item.start_date }}</time></span>{% endif %}
+                </div>
+                {% if asia %}
+                  <p class="subject-finance"><strong>{{ say("Free registration", "免注册费") }}</strong> ·
+                  {% if key == "competitive" %}{{ say("Additional support is conditional", "额外资助需满足条件，不保证获得") }}
+                  {% else %}{{ say("Check travel and lodging separately", "差旅和住宿需单独核实") }}{% endif %}</p>
+                {% else %}
+                  <p class="subject-finance">{{ say(item.financial_summary, item.financial_summary_zh) }}</p>
+                {% endif %}
+                {% if guide.anchor == "eligibility" %}
+                  <details class="guide-requirements">
+                    <summary>{{ say("Who can apply?", "查看资格限制") }}</summary>
+                    <p>{{ say(item.eligibility, item.eligibility_zh) }}</p>
+                  </details>
+                {% endif %}
+              </div>
+              <div class="card-actions">
+                <span class="edition-deadline">{% if entry.session_deadlines %}{{ say("Latest session deadline", "最晚时段截止") }}
+                {% else %}{{ say("Apply by", "申请截止") }}{% endif %} <time datetime="{{ item.application_deadline }}">{{ item.application_deadline }}</time></span>
+                <a class="return-link" href="{{ entry.href }}#{{ guide.anchor }}">
+                  {% if europe %}{{ say("Funding evidence", "资助依据") }}{% elif asia %}{{ say("Fee evidence", "费用依据") }}{% else %}{{ say("Eligibility", "申请条件") }}{% endif %}{{ icon("arrow") }}
+                </a>
+                <a class="return-link" href="{{ entry.proof }}" rel="noopener">{{ say("Official source", "官方原文") }} ↗</a>
+              </div>
+            </article>
+          {% endfor %}
+          </div>
+        </section>
+        {% else %}
+        <p>{{ say("No open calls match these criteria today. The directory updates daily.", "暂时没有符合这些条件的开放项目，目录每天更新。") }}</p>
+        {% endfor %}
+        <section class="guide-next">
+          <h2>{{ say("Before you apply", "申请前再核对一步") }}</h2>
+          {% if europe %}<p>{{ say("If the announcement mentions a waiver, check whether it applies to all admitted students or only to a few award holders. For travel, look for a reimbursement cap and when the money is paid.",
+          "官网提到费用减免时，先看是面向所有录取者，还是只有少数奖学金名额。差旅按实报销时，还要确认报销上限和到账时间。") }}</p>
+          {% elif asia %}<p>{{ say("A free application form alone does not qualify a course for this list. The fee evidence link opens the specific registration policy, which may cover several schools.",
+          "仅免申请费的课程不会列入本页。点击「费用依据」可查阅具体的注册政策，部分系列课程共用一份政策。") }}</p>
+          {% else %}<p>{{ say("If you graduate before the programme starts, check when student status is required. Some schools require enrolment through the end of the research period.",
+          "如果你将在项目开始前毕业，请特别核对学籍要求的时间点。有些项目要求在整个科研期间保持在读身份。") }}</p>{% endif %}
+          {% for other in others %}<a class="return-link" href="{{ other.guide.key }}.html">{{ say(other.guide.en, other.guide.zh) }}{{ icon("arrow") }}</a>{% endfor %}
+          <a class="return-link" href="#top">{{ say("Back to top", "返回顶部") }}{{ icon("arrow") }}</a>
+        </section>
+      </div>
+    </div>
+  </main>
+  {{ footer|safe }}
+  <script src="../assets/js/i18n.js"></script>
+</body>
+</html>

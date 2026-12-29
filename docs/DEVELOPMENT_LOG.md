@@ -2114,3 +2114,13 @@ extraction. Named fragments survive changes to the order of the fields.
 Keep legacy URLs, RSS identifiers and the restrictions on training crawlers.
 The bilingual funding guide reuses public edition data so expired examples
 drop out during status refreshes. No new scan or model call is required.
+
+## 2026-12-29 · Application guides
+
+Replaying the public snapshot yielded 10 supported European summer schools,
+41 undergraduate summer research opportunities with explicit eligibility
+and five Asian programmes with free registration. Only one of those five
+was a summer school. We label the other four as research training.
+The European listings did not establish universal coverage of fees, meals,
+lodging and return travel. Keep award conditions visible and link directly
+to the relevant evidence. The selection rules affect these guides alone.

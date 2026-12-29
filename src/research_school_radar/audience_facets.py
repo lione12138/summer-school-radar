@@ -49,6 +49,64 @@ _INVITATION = re.compile(
 _STUDYING = re.compile(r"\b(?:enrolled (?:in|as)|students pursuing) (?:an? )?$", re.I)
 _PLURAL = {"undergraduates", "postdocs", "post-docs"}
 
+# A guide promises more than a browsing facet. Require the student's role
+# in the eligibility text itself, independently of the title and target_level.
+_UG_STAGE = r"(?:undergrad(?:uate)?|bachelor(?:['’]?s)?|b\.?sc)"
+_UG_PERSON = re.compile(
+    rf"\b(?:undergrad(?:uate)?s|{_UG_STAGE}(?:(?: (?:and|or) |/){_NEXT_STAGE})?"
+    r"(?: college)? (?:students?|applicants?|candidates?)|undergraduate(?= (?:currently )?enrolled))\b", re.I,
+)
+_UG_STUDY = re.compile(
+    rf"\b(?:enrolled(?:/continuing)? (?:in|at) (?:an? |STEM )?{_UG_STAGE} (?:degree|programmes?|programs?|institution)"
+    rf"|pursuing (?:an? )?{_UG_STAGE} degree|(?:registered|enrolled) as an undergraduate"
+    r"|enrollment in [^.;]{1,55} as an undergraduate"
+    r"|semester of undergraduate study remaining|returning to [^.;]{1,40}to complete their undergraduate degree)\b", re.I,
+)
+_UG_MODIFIERS = (
+    r"(?:(?:an?|current|currently-enrolled|upper-level|full-time|registered|advanced|final-year|"
+    r"eligible|non-\w+|well-qualified|mature|sophomore|and|junior|senior|outstanding|all),? ){0,6}"
+)
+_UG_INVITATION = re.compile(
+    r"\b(?:open to|intended for|welcomes?|applications? from|(?:sought|invited) from|be|"
+    rf"awarded to|provides?|eligible applicants? (?:are|include)|enrolled as) {_UG_MODIFIERS}$", re.I,
+)
+_UG_BLOCK = re.compile(
+    r"\b(?:not|no|never|cannot|without|except|excluding|former|previously|previous cohorts?|last year|"
+    r"past participants?|mentors?|mentoring|teaching|taught by|courses?|classes|workshops?|lectures?|"
+    r"scholarships?|travel grants?|funding|supervis(?:e|ing)|experience(?=\s*$)|"
+    r"considering|interested in|planning to|formerly|previous participants?)\b", re.I,
+)
+_UG_INELIGIBLE = re.compile(
+    r"\b(?:ineligible|excluded|cannot|may not|not (?:be )?(?:eligible|accepted|admitted|allowed|invited|permitted)|"
+    r"mentors?|instructors?|teach|taught|participated|attended|took part|last year|"
+    r"lectures?|courses?|classes|workshops?|scholarships?|travel grants?)\b", re.I,
+)
+_UG_LIST = re.compile(rf"(?:^|: |\bonly ){_UG_MODIFIERS}$", re.I)
+
+
+def undergraduate_eligible_audience(eligibility: str) -> bool:
+    """Does a current applicant group explicitly include undergraduates?
+
+    This says nothing about nationality, academic year or individual eligibility.
+    """
+    for clause in re.split(r"(?<=[.!?])\s+|[;\n•]", eligibility or ""):
+        clause = " ".join(clause.split())
+        for pattern in (_UG_STUDY, _UG_PERSON):
+            for match in pattern.finditer(clause):
+                before, after = clause[:match.start()], clause[match.end():]
+                if _UG_BLOCK.search(before) or _UG_INELIGIBLE.search(after[:100]):
+                    continue
+                if pattern is _UG_STUDY or _UG_INVITATION.search(before):
+                    return True
+                if re.search(r"\b(?:may apply|can apply|eligible|encouraged to apply|welcome|must be)\b", after[:100], re.I):
+                    return True
+                if _UG_LIST.search(before) and re.match(
+                    r"^(?:[.,:]?$|, from | (?:currently )?(?:in|at|enrolled|attending|studying|from|or|and)\b)",
+                    after, re.I,
+                ):
+                    return True
+    return False
+
 
 def _excluded(match: re.Match) -> bool:
     left = match.string[max(0, match.start() - 75):match.start()]
@@ -88,6 +146,8 @@ def audience_levels(candidate: Candidate) -> list[str]:
         occurrences = list(pattern.finditer(candidate.eligibility))
         explicit = bool(pattern.search(candidate.target_level))
         stated = any(_role(key, m, summary=False) for m in occurrences)
+        if key == "undergraduate" and not stated:
+            stated = undergraduate_eligible_audience(candidate.eligibility)
         if occurrences and not stated:
             # A stated exception is stronger than a title or a loose keyword.
             if any(_excluded(m) for m in occurrences):

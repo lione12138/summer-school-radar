@@ -158,6 +158,7 @@ def render_site(
     scan_manifest: dict[str, Any] | None = None,
     retained_archive_rows: list[str] | None = None,
     output_dir: Path | None = None,
+    guide_links_html: str = "",
 ) -> str:
     if curated:
         candidates = [*candidates, *reviewed_candidates(curated)]
@@ -259,6 +260,7 @@ def render_site(
         filters=filters,
         empty_html=_empty_opportunities_block(tracked_total, tracked_sources),
         topic_links=topic_links_html,
+        guide_links=guide_links_html,
         upcoming_section=render_template("home/upcoming.html", candidates=upcoming),
         pagination=render_pagination(),
         notes_section=_notes_section(public_notes) if public_notes else "",

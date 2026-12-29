@@ -275,6 +275,7 @@ def check_funding_guide(page, root: str) -> None:
     page.goto(root + "funding.html")
     check_width(page)
     expect(page.locator("main [data-open-count]")).to_have_count(5)
+    guides = page.locator(".research-guides a").evaluate_all("links => links.map(a => a.href)")
     link = page.locator('article a[href$="#official-source"]').first
     if link.count():
         link.click()
@@ -287,6 +288,19 @@ def check_funding_guide(page, root: str) -> None:
             jump.click()
             expect(page.locator(target + " blockquote")).to_be_visible()
             check_width(page)
+    for url in guides:
+        page.goto(url)
+        check_width(page)
+        expect(page.locator("h1")).to_be_visible()
+        eligibility = page.locator(".guide-requirements summary").first
+        if eligibility.count():
+            eligibility.click()
+            check_width(page)
+        citation = page.locator('article a[href*=".html#"]').first
+        fragment = citation.get_attribute("href").split("#")[1]
+        citation.click()
+        expect(page.locator("#" + fragment)).to_be_visible()
+        check_width(page)
 
 
 def check_detail(page, url: str, output: Path | None, label: str) -> None:
