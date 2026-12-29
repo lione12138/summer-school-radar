@@ -84,20 +84,35 @@
       first.append(heading);
     }
     head.append(first);
+    const checks = (keys) => keys.flatMap(key => {
+      const lookup = item => isOpen(item) && item.application_brief?.find(note => note.key === key);
+      const sample = items.map(lookup).find(Boolean);
+      return sample ? [[translated(sample, "label"), lookup, key]] : [];
+    });
     const columns = [
       [t("Deadline", "截止日"), deadlines],
       [t("Dates", "项目日期"), timing],
       [t("Location", "地点"), item => translated(item, "location")],
       [t("Organiser", "主办方"), item => translated(item, "organizer")],
       [t("Fees and funding", "费用与资助"), funding],
+      ...checks(["fee", "accommodation", "meals", "travel"]),
+      ...checks(["access", "english", "documents", "references"]),
       [t("Eligibility", "申请资格"), item => translated(item, "eligibility")],
       [t("Topics", "学科"), item => (item.topics || []).map(topic =>
         t(topic, window.SummaSearches.valueLabel("topic", topic.toLowerCase()))).join(" · ")]
     ];
-    for (const [label, field] of columns) {
+    for (const [label, field, key] of columns) {
       const row = node("tr"), heading = node("th", label);
       heading.scope = "row";
-      row.append(heading, ...items.map(item => node("td", field(item) || unknown())));
+      if (key) row.dataset.check = key;
+      row.append(heading, ...items.map(item => {
+        const value = field(item);
+        if (!key || !value) return node("td", value || unknown());
+        const cell = node("td"), link = node("a", t(value.en, value.zh));
+        link.href = url(item) + "#application-check";
+        cell.append(link);
+        return cell;
+      }));
       body.append(row);
     }
     table.append(head, body);

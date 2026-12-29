@@ -3,9 +3,9 @@
   "_license_url": "https://creativecommons.org/licenses/by/4.0/",
   "_attribution": "Summa",
   "_canonical": "https://summamap.com/",
-  "generated": "2026-12-29",
+  "generated": "2026-12-30",
   "source_scan_date": "2026-12-29",
-  "deadline_refresh_date": "2026-12-29",
+  "deadline_refresh_date": "2026-12-30",
   "_citation": {
     "detail": {
       "en": "language_urls.en",
@@ -372,6 +372,40 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-31",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "Applications welcome worldwide · Preference by nationality or region",
+          "zh": "面向全球申请 · 部分国籍或地区的申请者优先",
+          "url": "https://www.eso.org/sci/meetings/2027/SummerResearch2027/eligibilitydates.html",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
+        {
+          "key": "english",
+          "en": "English proficiency expected",
+          "zh": "需具备英语沟通能力",
+          "url": "https://www.eso.org/sci/meetings/2027/SummerResearch2027/eligibilitydates.html",
+          "label": "English",
+          "label_zh": "英语说明"
+        },
+        {
+          "key": "accommodation",
+          "en": "Support provided, check what is covered",
+          "zh": "提供支持，需核对覆盖范围",
+          "url": "https://www.eso.org/sci/meetings/2027/SummerResearch2027.html",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "travel",
+          "en": "Travel support, check eligible routes and limits",
+          "zh": "有差旅支持，需核对适用路线及上限",
+          "url": "https://www.eso.org/sci/meetings/2027/SummerResearch2027.html",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "travel grant, stipend · amount not stated",
@@ -472,6 +506,48 @@
       "flexible_research_dates": true,
       "application_deadline": "2027-01-20",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "Nationality or residency rules apply",
+          "zh": "有国籍或居留身份要求",
+          "url": "https://www.bioinspired-materials.ch/en/education/summerschool/",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
+        {
+          "key": "english",
+          "en": "English level B2/C1",
+          "zh": "英语水平 B2/C1",
+          "url": "https://www.bioinspired-materials.ch/en/education/summerschool/",
+          "label": "English",
+          "label_zh": "英语说明"
+        },
+        {
+          "key": "accommodation",
+          "en": "Support provided, check what is covered",
+          "zh": "提供支持，需核对覆盖范围",
+          "url": "https://www.bioinspired-materials.ch/en/education/summerschool/",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "meals",
+          "en": "At your own expense",
+          "zh": "自理",
+          "url": "https://www.bioinspired-materials.ch/en/education/summerschool/",
+          "label": "Meals",
+          "label_zh": "餐食"
+        },
+        {
+          "key": "travel",
+          "en": "Travel support, check eligible routes and limits",
+          "zh": "有差旅支持，需核对适用路线及上限",
+          "url": "https://www.bioinspired-materials.ch/en/education/summerschool/",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "Housing covered · Travel to Switzerland reimbursed · Meals, local transport and insurance at your expense",
@@ -551,6 +627,40 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "Enrolment at a European institution",
+          "zh": "要求在欧洲院校就读",
+          "url": "https://amgenscholars.bio.cam.ac.uk/cambridge-programme/eligibility",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
+        {
+          "key": "english",
+          "en": "English proficiency expected",
+          "zh": "需具备英语沟通能力",
+          "url": "https://amgenscholars.bio.cam.ac.uk/cambridge-programme/eligibility",
+          "label": "English",
+          "label_zh": "英语说明"
+        },
+        {
+          "key": "accommodation",
+          "en": "Support provided, check what is covered",
+          "zh": "提供支持，需核对覆盖范围",
+          "url": "https://amgenscholars.bio.cam.ac.uk/cambridge-programme/whats-included",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "travel",
+          "en": "Subject to conditions, check eligibility",
+          "zh": "有条件支持，需核对资格",
+          "url": "https://amgenscholars.bio.cam.ac.uk/cambridge-programme/whats-included",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "Stipend and free college housing · Scholars normally living outside Cambridge can claim up to £300 for travel from home to Cambridge with receipts",
@@ -644,6 +754,48 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-31",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "english",
+          "en": "English proficiency expected",
+          "zh": "需具备英语沟通能力",
+          "url": "https://summerstudents.desy.de/conditions/",
+          "label": "English",
+          "label_zh": "英语说明"
+        },
+        {
+          "key": "documents",
+          "en": "Motivation statement (up to 1,000 characters) · CV + Academic records in one PDF",
+          "zh": "动机陈述（不超过 1,000 字符） · 简历和学业成绩记录合并为一个 PDF",
+          "url": "https://summerstudents.desy.de/application/",
+          "label": "Documents",
+          "label_zh": "申请材料"
+        },
+        {
+          "key": "references",
+          "en": "Get referee consent before sharing contact details",
+          "zh": "提交推荐人联系方式前需先征得同意",
+          "url": "https://summerstudents.desy.de/application/",
+          "label": "References",
+          "label_zh": "推荐要求"
+        },
+        {
+          "key": "accommodation",
+          "en": "Free accommodation provided",
+          "zh": "提供免费住宿",
+          "url": "https://summerstudents.desy.de/",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "travel",
+          "en": "At least partial reimbursement",
+          "zh": "至少报销部分差旅费",
+          "url": "https://summerstudents.desy.de/",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "Fee not stated · EUR 28.50 per day in salary, free DESY hostel accommodation and at least partial travel reimbursement.",
@@ -742,6 +894,32 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "Enrolment at a European institution",
+          "zh": "要求在欧洲院校就读",
+          "url": "https://www.pasteur.fr/en/about-us/our-missions/education/training-programs/internships-and-research-immersion/amgen-scholars-program",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
+        {
+          "key": "english",
+          "en": "English may be assessed by phone",
+          "zh": "可能通过电话面试评估英语能力",
+          "url": "https://www.pasteur.fr/en/about-us/our-missions/education/training-programs/internships-and-research-immersion/amgen-scholars-program",
+          "label": "English",
+          "label_zh": "英语说明"
+        },
+        {
+          "key": "travel",
+          "en": "Subject to conditions, check eligibility",
+          "zh": "有条件支持，需核对资格",
+          "url": "https://www.pasteur.fr/en/about-us/our-missions/education/training-programs/internships-and-research-immersion/amgen-scholars-program",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "Fee not stated · Non-local Scholars may claim up to € 450 as travel expenses for their travel to Paris. To receive the reimbursement of travel expenses, students will need to provide original receipts and validated boarding passes.",
@@ -844,6 +1022,40 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "Enrolment at a US institution",
+          "zh": "要求在美国院校就读",
+          "url": "https://engineering.stanford.edu/SURF",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
+        {
+          "key": "accommodation",
+          "en": "Support provided, check what is covered",
+          "zh": "提供支持，需核对覆盖范围",
+          "url": "https://engineering.stanford.edu/SURF",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "meals",
+          "en": "Support provided, check what is covered",
+          "zh": "提供支持，需核对覆盖范围",
+          "url": "https://engineering.stanford.edu/SURF",
+          "label": "Meals",
+          "label_zh": "餐食"
+        },
+        {
+          "key": "travel",
+          "en": "Travel support, check eligible routes and limits",
+          "zh": "有差旅支持，需核对适用路线及上限",
+          "url": "https://engineering.stanford.edu/SURF",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "Travel, housing and meals covered · $6,000 stipend on successful completion",
@@ -930,6 +1142,32 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "Enrolment at an Asian institution",
+          "zh": "要求在亚洲院校就读",
+          "url": "https://www.u-tokyo.ac.jp/en/prospective-students/amgen_program.html",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
+        {
+          "key": "accommodation",
+          "en": "Support provided, check what is covered",
+          "zh": "提供支持，需核对覆盖范围",
+          "url": "https://www.u-tokyo.ac.jp/en/prospective-students/amgen_program.html",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "travel",
+          "en": "Travel support, check eligible routes and limits",
+          "zh": "有差旅支持，需核对适用路线及上限",
+          "url": "https://www.u-tokyo.ac.jp/en/prospective-students/amgen_program.html",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "Fee not stated · All participants must arrange their own private health and travel insurance.",
@@ -1017,6 +1255,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-20",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "english",
+          "en": "English proficiency expected",
+          "zh": "需具备英语沟通能力",
+          "url": "https://fusep.ustc.edu.cn/fusep/",
+          "label": "English",
+          "label_zh": "英语说明"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "Fee not stated · Waived fees of tuition, registration and on-campus housing",
@@ -1099,6 +1347,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "travel",
+          "en": "Travel support, check eligible routes and limits",
+          "zh": "有差旅支持，需核对适用路线及上限",
+          "url": "https://amgenscholars.com/university/national-university-of-singapore/",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "travel grant, stipend · amount not stated",
@@ -1189,6 +1447,24 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-31",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "meals",
+          "en": "Support provided, check what is covered",
+          "zh": "提供支持，需核对覆盖范围",
+          "url": "https://trendinafrica.org/trend-camina/the-course/",
+          "label": "Meals",
+          "label_zh": "餐食"
+        },
+        {
+          "key": "travel",
+          "en": "Travel support, check eligible routes and limits",
+          "zh": "有差旅支持，需核对适用路线及上限",
+          "url": "https://trendinafrica.org/trend-camina/the-course/",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "travel grant, financial support · amount not stated",
@@ -1278,6 +1554,48 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-22",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "Enrolment at a US institution",
+          "zh": "要求在美国院校就读",
+          "url": "https://www.bcm.edu/education/graduate-school-of-biomedical-sciences/degree-programs-and-certificates/smart-program/frequently-asked-questions",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
+        {
+          "key": "documents",
+          "en": "Unofficial transcript",
+          "zh": "非正式成绩单",
+          "url": "https://www.bcm.edu/education/graduate-school-of-biomedical-sciences/degree-programs-and-certificates/smart-program/admissions",
+          "label": "Documents",
+          "label_zh": "申请材料"
+        },
+        {
+          "key": "references",
+          "en": "Recommendation letters",
+          "zh": "推荐信",
+          "url": "https://www.bcm.edu/education/graduate-school-of-biomedical-sciences/degree-programs-and-certificates/smart-program/admissions",
+          "label": "References",
+          "label_zh": "推荐要求"
+        },
+        {
+          "key": "accommodation",
+          "en": "Subject to conditions, check eligibility",
+          "zh": "有条件支持，需核对资格",
+          "url": "https://www.bcm.edu/education/graduate-school-of-biomedical-sciences/degree-programs-and-certificates/smart-program/frequently-asked-questions",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "travel",
+          "en": "Subject to conditions, check eligibility",
+          "zh": "有条件支持，需核对资格",
+          "url": "https://www.bcm.edu/education/graduate-school-of-biomedical-sciences/degree-programs-and-certificates/smart-program/frequently-asked-questions",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "Total pay about $6,000 before tax, possibly including housing or travel · Housing costs about $2,600",
@@ -1363,6 +1681,32 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "US citizenship or residency rules apply",
+          "zh": "须符合美国公民或居留身份要求",
+          "url": "https://www.bmb.colostate.edu/reu-how-to-apply/",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
+        {
+          "key": "accommodation",
+          "en": "Support provided, check what is covered",
+          "zh": "提供支持，需核对覆盖范围",
+          "url": "https://www.bmb.colostate.edu/reu-what-participants-receive/",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "travel",
+          "en": "Subject to conditions, check eligibility",
+          "zh": "有条件支持，需核对资格",
+          "url": "https://www.bmb.colostate.edu/reu-what-participants-receive/",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "$7000 stipend · Nearby apartment provided · $2,000 food allowance · Documented direct travel up to $1000 · Some optional activities at your expense",
@@ -1449,6 +1793,32 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-05",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "US citizenship or residency rules apply",
+          "zh": "须符合美国公民或居留身份要求",
+          "url": "https://web.uri.edu/bbb-reu/eligibility-dates/",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
+        {
+          "key": "accommodation",
+          "en": "Support provided, check what is covered",
+          "zh": "提供支持，需核对覆盖范围",
+          "url": "https://web.uri.edu/bbb-reu/eligibility-dates/",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "travel",
+          "en": "Up to $500",
+          "zh": "最高 $500",
+          "url": "https://web.uri.edu/bbb-reu/eligibility-dates/",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "$7,000 stipend · Campus housing provided · Round-trip travel support up to $500",
@@ -1535,6 +1905,32 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-25",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "US citizenship or residency rules apply",
+          "zh": "须符合美国公民或居留身份要求",
+          "url": "https://surf.pharmacy.uic.edu/apply/",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
+        {
+          "key": "documents",
+          "en": "Personal statement · Transcript",
+          "zh": "个人陈述 · 成绩单",
+          "url": "https://surf.pharmacy.uic.edu/apply/",
+          "label": "Documents",
+          "label_zh": "申请材料"
+        },
+        {
+          "key": "travel",
+          "en": "Support provided, check what is covered",
+          "zh": "提供支持，需核对覆盖范围",
+          "url": "https://surf.pharmacy.uic.edu/",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "$7,000 compensation · Round-trip travel covered",
@@ -1629,6 +2025,24 @@
       "flexible_research_dates": true,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "accommodation",
+          "en": "Support provided, check what is covered",
+          "zh": "提供支持，需核对覆盖范围",
+          "url": "https://www.whoi.edu/what-we-do/educate/undergraduate-programs/summer-student-fellowship/ssf-faqs/",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "travel",
+          "en": "Up to $740",
+          "zh": "最高 $740",
+          "url": "https://www.whoi.edu/what-we-do/educate/undergraduate-programs/summer-student-fellowship/ssf-faqs/",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "$743 weekly stipend · Housing provided · Travel allowance up to $740",
@@ -1730,6 +2144,24 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "accommodation",
+          "en": "Free accommodation provided",
+          "zh": "提供免费住宿",
+          "url": "https://med.virginia.edu/education/biomedical-sciences/summer-research-internship-program/frequently-asked-questions",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "travel",
+          "en": "Travel support, check eligible routes and limits",
+          "zh": "有差旅支持，需核对适用路线及上限",
+          "url": "https://med.virginia.edu/education/biomedical-sciences/summer-research-internship-program/frequently-asked-questions",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "$6,000 before tax · Housing covered · Round-trip travel arranged",
@@ -1819,6 +2251,16 @@
       "flexible_research_dates": true,
       "application_deadline": "2027-01-24",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "Applications welcome worldwide",
+          "zh": "面向全球申请",
+          "url": "https://www.hzdr.de/db/Cms?pNid=2519",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "Fee not stated · A monthly salary, which is enough to cover your daily expenses in Dresden",
@@ -1913,6 +2355,32 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-15",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "Check the list of participating institutions",
+          "zh": "请核对参与院校名单",
+          "url": "https://dia.t.u-tokyo.ac.jp/esep-g/",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
+        {
+          "key": "fee",
+          "en": "No participation fee",
+          "zh": "免参与费",
+          "url": "https://dia.t.u-tokyo.ac.jp/esep-g/",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        },
+        {
+          "key": "accommodation",
+          "en": "Free accommodation provided",
+          "zh": "提供免费住宿",
+          "url": "https://dia.t.u-tokyo.ac.jp/esep-g/",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "Fee EUR 0 · All other expenses must be covered by the participant, including round-trip airfare, insurance, visa fees, domestic transportation, commuting expenses and living expenses.",
@@ -2001,6 +2469,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "Enrolment at an Asian institution",
+          "zh": "要求在亚洲院校就读",
+          "url": "https://www.kugd.k.kyoto-u.ac.jp/en/amgenscholars",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "scholarship · amount not stated",
@@ -2097,6 +2575,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-08",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "57,600 JPY",
+          "zh": "57,600 JPY",
+          "url": "https://www.sci.osaka-u.ac.jp/en/international-summer-program-isp/",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "57,600 JPY · scholarship, stipend (conditional; not guaranteed)",
@@ -2188,6 +2676,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "stipend · amount not stated",
@@ -2267,6 +2756,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "travel",
+          "en": "Travel support, check eligible routes and limits",
+          "zh": "有差旅支持，需核对适用路线及上限",
+          "url": "https://math.indiana.edu/undergraduate/reu-summer-research-program/index.html",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "travel grant, stipend · amount not stated",
@@ -2356,6 +2855,32 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-24",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "US citizenship or residency rules apply",
+          "zh": "须符合美国公民或居留身份要求",
+          "url": "https://force.asu.edu/high-pressure-summer-school/",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
+        {
+          "key": "accommodation",
+          "en": "Support provided, check what is covered",
+          "zh": "提供支持，需核对覆盖范围",
+          "url": "https://force.asu.edu/high-pressure-summer-school/",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "travel",
+          "en": "Travel support, check eligible routes and limits",
+          "zh": "有差旅支持，需核对适用路线及上限",
+          "url": "https://force.asu.edu/high-pressure-summer-school/",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "travel grant, accommodation support, stipend · $4000",
@@ -2452,6 +2977,24 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-15",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "US citizenship or residency rules apply",
+          "zh": "须符合美国公民或居留身份要求",
+          "url": "https://physics.washu.edu/reu",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
+        {
+          "key": "travel",
+          "en": "Travel support, check eligible routes and limits",
+          "zh": "有差旅支持，需核对适用路线及上限",
+          "url": "https://physics.washu.edu/reu",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "stipend, travel grant · $700",
@@ -2552,6 +3095,24 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-12",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "US citizenship or residency rules apply",
+          "zh": "须符合美国公民或居留身份要求",
+          "url": "https://www.union.edu/me/engineering-reu-site",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
+        {
+          "key": "travel",
+          "en": "Travel support, check eligible routes and limits",
+          "zh": "有差旅支持，需核对适用路线及上限",
+          "url": "https://www.union.edu/me/engineering-reu-site",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "$5,600 stipend · Free campus housing · Weekly food allowance · Travel support available",
@@ -2588,127 +3149,6 @@
       "summary_zh": "学生将由Union College教授直接指导，并参加旨在将实验室研究置于博雅教育背景中的额外项目，同时接受创业培训。学生将在Union College教职人员的直接指导下开展上述项目之一。截止日期后的申请也将被考虑，直至名额满员。",
       "eligibility": "To be eligible, students must be U.S. citizens, U.S. nationals, or U.S. permanent residents enrolled/continuing in STEM undergraduate programs.",
       "eligibility_zh": "申请者须为美国公民、美国国民或美国永久居民，且正在就读或继续就读STEM本科项目。",
-      "sessions": []
-    },
-    {
-      "id": "uaa-cold-climate-reu:2027",
-      "edition_id": "uaa-cold-climate-reu:2027",
-      "programme_id": "uaa-cold-climate-reu",
-      "source_url": "https://www.uaa.alaska.edu/academics/college-of-engineering/departments/mechanical-engineering/reu.cshtml",
-      "application_url": "https://etap.nsf.gov/award/7370/opportunity/12117",
-      "countries": [],
-      "cities": [],
-      "venues": [],
-      "location_basis": "unknown",
-      "levels": [
-        "undergraduate"
-      ],
-      "benefits": [
-        "salary",
-        "travel"
-      ],
-      "filter_topics": [
-        "climate",
-        "engineering",
-        "climate change",
-        "geology",
-        "geophysics",
-        "seismology",
-        "satellite",
-        "geospatial",
-        "sustainability",
-        "ecology",
-        "physics",
-        "mathematics",
-        "chemistry"
-      ],
-      "programme_url": "https://summamap.com/programmes/reu-site-research-experience-in-cold-climate-engineering-a-97462eaf.html",
-      "programme_language_urls": {
-        "x-default": "https://summamap.com/programmes/reu-site-research-experience-in-cold-climate-engineering-a-97462eaf.html",
-        "en": "https://summamap.com/en/programmes/reu-site-research-experience-in-cold-climate-engineering-a-97462eaf.html",
-        "zh-Hans": "https://summamap.com/zh/programmes/reu-site-research-experience-in-cold-climate-engineering-a-97462eaf.html"
-      },
-      "url": "https://summamap.com/opportunities/uaa-cold-climate-reu-2027-b816a67a.html",
-      "language_urls": {
-        "x-default": "https://summamap.com/opportunities/uaa-cold-climate-reu-2027-b816a67a.html",
-        "en": "https://summamap.com/en/opportunities/uaa-cold-climate-reu-2027-b816a67a.html",
-        "zh-Hans": "https://summamap.com/zh/opportunities/uaa-cold-climate-reu-2027-b816a67a.html"
-      },
-      "official_url": "https://etap.nsf.gov/award/7370/opportunity/12117",
-      "title": "REU Site: Research Experience in Cold Climate Engineering and Science",
-      "title_zh": "REU Site：寒冷气候工程与科学研究体验",
-      "type": "summer_research_programme",
-      "organizer": "University of Alaska Anchorage",
-      "organizer_zh": "University of Alaska Anchorage",
-      "location": "North America",
-      "location_zh": "北美",
-      "mode": "in-person",
-      "start_date": "2027-05-24",
-      "end_date": "2027-07-30",
-      "duration_days": 68,
-      "flexible_research_dates": false,
-      "application_deadline": "2027-02-18",
-      "application_status": "open",
-      "directory_tier": "funded-or-low-fee",
-      "funding_tier": "funded",
-      "financial_summary": "travel grant, stipend · $650",
-      "financial_summary_zh": "差旅资助、津贴 · 金额未说明",
-      "fee": "",
-      "fee_eur": null,
-      "funding_available": true,
-      "funding_type": [
-        "travel grant",
-        "stipend"
-      ],
-      "funding_scope": "",
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "offered",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "topics": [
-        "climate",
-        "engineering",
-        "climate change",
-        "geology",
-        "geophysics",
-        "seismology",
-        "satellite",
-        "geospatial",
-        "sustainability",
-        "ecology",
-        "physics",
-        "mathematics",
-        "chemistry"
-      ],
-      "primary_topics": [
-        "climate",
-        "engineering"
-      ],
-      "secondary_topics": [
-        "climate change",
-        "geology",
-        "geophysics",
-        "seismology",
-        "satellite",
-        "geospatial",
-        "sustainability",
-        "ecology",
-        "physics",
-        "mathematics",
-        "chemistry"
-      ],
-      "summary": "This REU SITE aims to provide science and engineering undergraduate students with opportunities to participate in unique research available most likely only in Alaska. The University of Alaska Anchorage (UAA) is the largest university in Alaska, with roughly 15,000 students from all over the US and about 90 countries. UAA is in the heart of Alaska’s largest city, Anchorage, where culture, innovation, and adventure converge. Faculty at UAA conduct research in specialized fields, including environmental and natural science, cold climate engineering, renewable energy, biological field research to permafrost thawing and seismic hazards.",
-      "summary_zh": "该REU SITE旨在为理工科本科生提供参与独特研究的机会，这类研究很可能仅在阿拉斯加才能开展。University of Alaska Anchorage (UAA)是阿拉斯加最大的大学，约有15,000名学生，来自美国各地及约90个国家。UAA位于阿拉斯加最大城市Anchorage的中心地带，文化、创新与冒险在此交汇。UAA的教师开展多个专业领域的研究，包括环境与自然科学、寒冷气候工程、可再生能源、从生物野外研究到多年冻土融化及地震灾害等。",
-      "eligibility": "While there are no set course requirements, candidates must have at least one year of college under their belt.",
-      "eligibility_zh": "虽然没有固定的课程要求，但申请人必须至少完成一年大学学习。",
       "sessions": []
     },
     {
@@ -2767,6 +3207,32 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-10",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "US citizenship or residency rules apply",
+          "zh": "须符合美国公民或居留身份要求",
+          "url": "https://www.ohio.edu/medicine/med-education/pre-med-education/summer-programs/surf",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
+        {
+          "key": "accommodation",
+          "en": "Support provided, check what is covered",
+          "zh": "提供支持，需核对覆盖范围",
+          "url": "https://www.ohio.edu/medicine/med-education/pre-med-education/summer-programs/surf",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "travel",
+          "en": "Travel support, check eligible routes and limits",
+          "zh": "有差旅支持，需核对适用路线及上限",
+          "url": "https://www.ohio.edu/medicine/med-education/pre-med-education/summer-programs/surf",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "Fee not stated · Participants are given a university residence hall room (single occupancy) and a modest living allowance of $2,240 for the eight-week program (paid in two disbursements). Travel reimbursements up to $350 for flights and $250 for those driving personal vehicles to Athens are provided.",
@@ -2865,6 +3331,32 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-02",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "US citizenship or residency rules apply",
+          "zh": "须符合美国公民或居留身份要求",
+          "url": "https://med.nyu.edu/research/vilcek-institute-graduate-biomedical-sciences/summer-undergraduate-research-program",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
+        {
+          "key": "accommodation",
+          "en": "Free accommodation provided",
+          "zh": "提供免费住宿",
+          "url": "https://med.nyu.edu/research/vilcek-institute-graduate-biomedical-sciences/summer-undergraduate-research-program",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "travel",
+          "en": "Travel support, check eligible routes and limits",
+          "zh": "有差旅支持，需核对适用路线及上限",
+          "url": "https://med.nyu.edu/research/vilcek-institute-graduate-biomedical-sciences/summer-undergraduate-research-program",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "Fee not stated · Accepted students receive a $5,000 payment, free housing, and reimbursement for round-trip travel expenses. You arrange for your own food and other living expenses.",
@@ -2977,6 +3469,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-04",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "travel",
+          "en": "Travel support, check eligible routes and limits",
+          "zh": "有差旅支持，需核对适用路线及上限",
+          "url": "https://www.fields.utoronto.ca/activities/26-27/FUSRP",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "travel grant · amount not stated",
@@ -3106,6 +3608,24 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-15",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "accommodation",
+          "en": "Support provided, check what is covered",
+          "zh": "提供支持，需核对覆盖范围",
+          "url": "https://kineticplasma.wvu.edu/events/reu",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "travel",
+          "en": "Travel support, check eligible routes and limits",
+          "zh": "有差旅支持，需核对适用路线及上限",
+          "url": "https://kineticplasma.wvu.edu/events/reu",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "$5,150 stipend · $1,620 food allowance · Campus housing · Travel up to $400",
@@ -3199,6 +3719,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-08",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "travel",
+          "en": "Up to $800",
+          "zh": "最高 $800",
+          "url": "https://maglabweb.magnet.fsu.edu/education/college-students/reu/",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "travel grant, stipend · $800.",
@@ -3298,6 +3828,24 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-13",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "US citizenship or residency rules apply",
+          "zh": "须符合美国公民或居留身份要求",
+          "url": "https://atmos.utah.edu/get_involved/reu/how-to-apply.php",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
+        {
+          "key": "travel",
+          "en": "Up to $1000",
+          "zh": "最高 $1000",
+          "url": "https://atmos.utah.edu/get_involved/reu/how-to-apply.php",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "$6000 stipend · Travel up to $1000 · Campus housing provided",
@@ -3388,6 +3936,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-12",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "travel",
+          "en": "Travel support, check eligible routes and limits",
+          "zh": "有差旅支持，需核对适用路线及上限",
+          "url": "https://www.cuahsi.org/summer-institute/student-fellow-applications",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "travel grant · amount not stated",
@@ -3499,6 +4057,32 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-06",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "US citizenship or residency rules apply",
+          "zh": "须符合美国公民或居留身份要求",
+          "url": "https://socks.w3.uvm.edu/socks/undergrad",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
+        {
+          "key": "accommodation",
+          "en": "Free accommodation provided",
+          "zh": "提供免费住宿",
+          "url": "https://socks.w3.uvm.edu/socks/undergrad",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "travel",
+          "en": "Up to $1500",
+          "zh": "最高 $1500",
+          "url": "https://socks.w3.uvm.edu/socks/undergrad",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "$5,200 stipend · Free campus housing · Daily food allowance · Travel up to $1500",
@@ -3594,6 +4178,32 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-04-23",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "US citizenship or residency rules apply",
+          "zh": "须符合美国公民或居留身份要求",
+          "url": "https://steppcenter.northwestern.edu/education-training/research-training-institute-on-cluster-randomized-trials.html",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
+        {
+          "key": "accommodation",
+          "en": "Support provided, check what is covered",
+          "zh": "提供支持，需核对覆盖范围",
+          "url": "https://steppcenter.northwestern.edu/education-training/research-training-institute-on-cluster-randomized-trials.html",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "travel",
+          "en": "Subject to conditions, check eligibility",
+          "zh": "有条件支持，需核对资格",
+          "url": "https://steppcenter.northwestern.edu/education-training/research-training-institute-on-cluster-randomized-trials.html",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "Fee not stated · Northwestern University will pay for lodging, instruction, and course materials. A limited amount of travel support is available for special situations where a participant is accepted but lacks funding or for participants from school districts and state government.",
@@ -3687,6 +4297,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-15",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "US citizenship or residency rules apply",
+          "zh": "须符合美国公民或居留身份要求",
+          "url": "https://easreu.eas.gatech.edu/",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "stipend · $7,000,",
@@ -3781,6 +4401,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-04-01",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "accommodation",
+          "en": "Support provided, check what is covered",
+          "zh": "提供支持，需核对覆盖范围",
+          "url": "https://tacc.utexas.edu/education/undergraduates-graduates/reu/",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "stipend, accommodation support · $6,300",
@@ -3866,6 +4496,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-29",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "Enrolment at a US institution",
+          "zh": "要求在美国院校就读",
+          "url": "https://www.cnup.pitt.edu/training-programs/summer-undergraduate-research-program",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "stipend · $4,000",
@@ -3944,6 +4584,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "stipend · $4,800",
@@ -4025,6 +4666,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-29",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "stipend · $7,000",
@@ -4118,6 +4760,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "stipend · $18.00",
@@ -4211,6 +4854,24 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-10",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "US citizenship or residency rules apply",
+          "zh": "须符合美国公民或居留身份要求",
+          "url": "https://engineering.oregonstate.edu/research/CoRIS/reu-robots-real-world",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
+        {
+          "key": "accommodation",
+          "en": "Subject to conditions, check eligibility",
+          "zh": "有条件支持，需核对资格",
+          "url": "https://engineering.oregonstate.edu/research/CoRIS/reu-robots-real-world",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "$7,000 stipend plus travel, housing and meal allowances · The program covers the cost of the housing; however, participants whose home permanent address are within a 30-mile radius of the Corvallis campus may not qualify for on-campus housing.",
@@ -4312,6 +4973,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-31",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "stipend, accommodation support · $5,400",
@@ -4418,6 +5080,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-29",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "US citizenship or residency rules apply",
+          "zh": "须符合美国公民或居留身份要求",
+          "url": "https://www.ou.edu/ags/reu",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "scholarship, stipend · $7,000",
@@ -4506,6 +5178,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-12",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "stipend · $6,000,",
@@ -4600,6 +5273,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-14",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "US citizenship or residency rules apply",
+          "zh": "须符合美国公民或居留身份要求",
+          "url": "https://digitalag.illinois.edu/education/reu-program/",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "stipend · $7,000",
@@ -4709,6 +5392,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-10",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "stipend · $7,800,",
@@ -4808,6 +5492,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-28",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "stipend · $7,000",
@@ -4914,6 +5599,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-16",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "US citizenship or residency rules apply",
+          "zh": "须符合美国公民或居留身份要求",
+          "url": "https://ece.montana.edu/research/ece_reu/",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "stipend · $7,000",
@@ -5020,6 +5715,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "US citizenship or residency rules apply",
+          "zh": "须符合美国公民或居留身份要求",
+          "url": "https://www.khoury.northeastern.edu/undergraduate-research/home-embodied-ai-and-robot-technology-heart-reu-site/",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "stipend, accommodation support · $7,000",
@@ -5103,6 +5808,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-13",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "meals",
+          "en": "Support provided, check what is covered",
+          "zh": "提供支持，需核对覆盖范围",
+          "url": "https://santafe.edu/engage/learn/programs/undergraduate-complexity-research",
+          "label": "Meals",
+          "label_zh": "餐食"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "stipend · $7,000",
@@ -5185,6 +5900,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "stipend · $7000",
@@ -5268,6 +5984,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-01",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "Enrolment at a US institution",
+          "zh": "要求在美国院校就读",
+          "url": "https://hsc.wvu.edu/research-and-graduate-education/research/health-sciences-undergraduate-research/undergraduate-research-opportunities/wvu-cancer-institute-summer-undergraduate-research-program/",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "stipend · $5,200",
@@ -5352,6 +6078,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-14",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "stipend · $6000.",
@@ -5432,6 +6159,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-28",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "Fee not stated · Compensation Successful candidates will receive $12.50 per hour (based on 37.5 hour work week) for the duration of the program",
@@ -5516,6 +6244,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "$4,500 stipend · Participants living outside of the greater Milwaukee area are provided with housing at no additional cost and is in addition to the stipend they receive. Participants are not provided with reimbursement for travel nor do they typically receive a meal plan.",
@@ -5594,6 +6323,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "Fee not stated · Compensation of $6,000 Free housing provided for those outside of the metro Milwaukee area Free one-time roundtrip airfare to/from Milwaukee airport to allow students who are located more than four hours from Milwaukee (and coming from a location in the United States or its territories) to relocate for the summer to attend the program",
@@ -5675,6 +6405,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-24",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "stipend · $5,000",
@@ -5765,6 +6496,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-08",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "$4,000 summer living stipend",
@@ -5847,6 +6579,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-08",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "stipend · $7,500",
@@ -5933,6 +6666,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-15",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "stipend · $ 7",
@@ -6030,6 +6764,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-11",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "travel",
+          "en": "Travel support, check eligible routes and limits",
+          "zh": "有差旅支持，需核对适用路线及上限",
+          "url": "https://laccmss.github.io/2027/",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "stipend · $15",
@@ -6131,6 +6875,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-22",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "US citizenship or residency rules apply",
+          "zh": "须符合美国公民或居留身份要求",
+          "url": "https://pge.utexas.edu/research/internship/",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "Fee not stated · SURI is a rewarding 10-week in-person program, offering a $6,500 stipend for visiting students as well a travel, on-campus housing and meal card. For UT Austin students, the program offers an additional $7,500 stipend that does not include housing and meals.",
@@ -6225,6 +6979,24 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-22",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "US citizenship or residency rules apply",
+          "zh": "须符合美国公民或居留身份要求",
+          "url": "https://mrsec.illinois.edu/reu-program",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
+        {
+          "key": "accommodation",
+          "en": "Free accommodation provided",
+          "zh": "提供免费住宿",
+          "url": "https://mrsec.illinois.edu/reu-program",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "Fee not stated · Students receive a stipend of $7,000 for the summer. Additionally, students receive free housing, travel to/from the REU site, and other benefits.",
@@ -6317,6 +7089,32 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "US citizenship or residency rules apply",
+          "zh": "须符合美国公民或居留身份要求",
+          "url": "https://www.physics.utah.edu/reu-opportunities/",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
+        {
+          "key": "accommodation",
+          "en": "Support provided, check what is covered",
+          "zh": "提供支持，需核对覆盖范围",
+          "url": "https://www.physics.utah.edu/reu-opportunities/",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "travel",
+          "en": "Travel support, check eligible routes and limits",
+          "zh": "有差旅支持，需核对适用路线及上限",
+          "url": "https://www.physics.utah.edu/reu-opportunities/",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "Fee not stated · Stipends, Lodging, and Travel Expenses: Participants will receive a $7,000 stipend and University housing is provided. Travel costs to and from Salt Lake City are also covered. $1,000 for post-REU conference travel is also available to every participating student.",
@@ -6411,6 +7209,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-13",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "scholarship, stipend · amount not stated",
@@ -6501,6 +7300,40 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-15",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "Enrolment at a US institution",
+          "zh": "要求在美国院校就读",
+          "url": "https://agsci.colostate.edu/agbio/ipm/reeu-information/",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
+        {
+          "key": "accommodation",
+          "en": "Support provided, check what is covered",
+          "zh": "提供支持，需核对覆盖范围",
+          "url": "https://agsci.colostate.edu/agbio/ipm/reeu-information/",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "meals",
+          "en": "Support provided, check what is covered",
+          "zh": "提供支持，需核对覆盖范围",
+          "url": "https://agsci.colostate.edu/agbio/ipm/reeu-information/",
+          "label": "Meals",
+          "label_zh": "餐食"
+        },
+        {
+          "key": "travel",
+          "en": "Travel support, check eligible routes and limits",
+          "zh": "有差旅支持，需核对适用路线及上限",
+          "url": "https://agsci.colostate.edu/agbio/ipm/reeu-information/",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "Fee not stated · Participants receive: A $5,800 stipend Lodging and meals Reimbursement for travel to and from Colorado State University",
@@ -6595,6 +7428,24 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "accommodation",
+          "en": "Support provided, check what is covered",
+          "zh": "提供支持，需核对覆盖范围",
+          "url": "https://astroai.cfa.harvard.edu/summer/index.html",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "travel",
+          "en": "Travel support, check eligible routes and limits",
+          "zh": "有差旅支持，需核对适用路线及上限",
+          "url": "https://astroai.cfa.harvard.edu/summer/index.html",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "Fee not stated · Interns will be given a stipend for the summer. Housing and travel expenses will be covered.",
@@ -6691,6 +7542,32 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-28",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "Enrolment at a US institution · US citizenship or residency rules apply",
+          "zh": "要求在美国院校就读 · 须符合美国公民或居留身份要求",
+          "url": "https://ag.purdue.edu/cpb/intern-applications.html",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
+        {
+          "key": "accommodation",
+          "en": "Support provided, check what is covered",
+          "zh": "提供支持，需核对覆盖范围",
+          "url": "https://ag.purdue.edu/cpb/intern-applications.html",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "travel",
+          "en": "Travel support, check eligible routes and limits",
+          "zh": "有差旅支持，需核对适用路线及上限",
+          "url": "https://ag.purdue.edu/cpb/intern-applications.html",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "$7,000 stipend · $1,250 meal allowance · Campus housing and round-trip travel provided",
@@ -6785,6 +7662,40 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-12",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "US citizenship or residency rules apply",
+          "zh": "须符合美国公民或居留身份要求",
+          "url": "https://explore.umbc.edu/",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
+        {
+          "key": "accommodation",
+          "en": "Support provided, check what is covered",
+          "zh": "提供支持，需核对覆盖范围",
+          "url": "https://explore.umbc.edu/",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "meals",
+          "en": "At your own expense",
+          "zh": "自理",
+          "url": "https://explore.umbc.edu/",
+          "label": "Meals",
+          "label_zh": "餐食"
+        },
+        {
+          "key": "travel",
+          "en": "Travel support, check eligible routes and limits",
+          "zh": "有差旅支持，需核对适用路线及上限",
+          "url": "https://explore.umbc.edu/",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "$7,000 stipend · Apartment provided · Travel up to $400 · Meals at your expense",
@@ -6871,6 +7782,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-01",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "accommodation",
+          "en": "Support provided, check what is covered",
+          "zh": "提供支持，需核对覆盖范围",
+          "url": "https://undergradresearch.washu.edu/stars-summer-scholars",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "$3200 summer stipend · Campus housing provided",
@@ -6958,6 +7879,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-01",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "accommodation",
+          "en": "Support provided, check what is covered",
+          "zh": "提供支持，需核对覆盖范围",
+          "url": "https://reu.rice.edu/engmed",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "$7,000 summer stipend · Campus housing provided",
@@ -7046,6 +7977,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-15",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "US citizenship or residency rules apply",
+          "zh": "须符合美国公民或居留身份要求",
+          "url": "https://mote.org/internships/research-experiences/mote/",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "$6000 total stipend",
@@ -7129,6 +8070,40 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "US citizenship or residency rules apply",
+          "zh": "须符合美国公民或居留身份要求",
+          "url": "https://physics-engineering-biology.yale.edu/summer-research-in-physical-engineering-biology",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
+        {
+          "key": "accommodation",
+          "en": "Support provided, check what is covered",
+          "zh": "提供支持，需核对覆盖范围",
+          "url": "https://physics-engineering-biology.yale.edu/summer-research-in-physical-engineering-biology",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "meals",
+          "en": "Support provided, check what is covered",
+          "zh": "提供支持，需核对覆盖范围",
+          "url": "https://physics-engineering-biology.yale.edu/summer-research-in-physical-engineering-biology",
+          "label": "Meals",
+          "label_zh": "餐食"
+        },
+        {
+          "key": "travel",
+          "en": "Travel support, check eligible routes and limits",
+          "zh": "有差旅支持，需核对适用路线及上限",
+          "url": "https://physics-engineering-biology.yale.edu/summer-research-in-physical-engineering-biology",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "$7000 financial support · Travel, campus room and board covered · Food allowance",
@@ -7228,6 +8203,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-04",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "stipend · $7,000",
@@ -7321,6 +8297,24 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-05",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "No participation fee",
+          "zh": "免参与费",
+          "url": "https://www.lhlt.mpg.de/4831986/summer-academy-2027",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        },
+        {
+          "key": "travel",
+          "en": "Subject to conditions, check eligibility",
+          "zh": "有条件支持，需核对资格",
+          "url": "https://www.lhlt.mpg.de/4831986/summer-academy-2027",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "scholarship · amount not stated",
@@ -7415,6 +8409,48 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-31",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "Applications welcome worldwide",
+          "zh": "面向全球申请",
+          "url": "https://hi-cs.eu/summer/",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
+        {
+          "key": "english",
+          "en": "Taught in English",
+          "zh": "英语授课",
+          "url": "https://hi-cs.eu/summer/",
+          "label": "English",
+          "label_zh": "英语说明"
+        },
+        {
+          "key": "accommodation",
+          "en": "Subject to conditions, check eligibility",
+          "zh": "有条件支持，需核对资格",
+          "url": "https://hi-cs.eu/summer/",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "meals",
+          "en": "At your own expense",
+          "zh": "自理",
+          "url": "https://hi-cs.eu/summer/",
+          "label": "Meals",
+          "label_zh": "餐食"
+        },
+        {
+          "key": "travel",
+          "en": "Subject to conditions, check eligibility",
+          "zh": "有条件支持，需核对资格",
+          "url": "https://hi-cs.eu/summer/",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee EUR 0 · Tuition is covered by the project for all participants, and there is no application fee. In addition, the DAAD funds travel and stay (accommodation) for ~20–25 students ; meals are not covered. This funding is only available to students from the project's partner universities in Latin America and Eastern Europe (the Balkans / South-East Europe), listed below — and not every student accepted from a partner university receives it: places are offered with funding or without funding . Students from other universities are welcome to apply for the unfunded places; partner-university students have priority. Details in the FAQ . Funded by the DAAD and the Federal Ministry of Research, Technology and Space.",
@@ -7505,6 +8541,24 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "Applications welcome worldwide",
+          "zh": "面向全球申请",
+          "url": "https://www.mcqst.de/support/summer-bachelor-program/index.html",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
+        {
+          "key": "fee",
+          "en": "€220",
+          "zh": "€220",
+          "url": "https://www.mcqst.de/support/summer-bachelor-program/index.html",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "low-fee",
       "financial_summary": "Fee about EUR 220",
@@ -7604,6 +8658,24 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "english",
+          "en": "English proficiency expected",
+          "zh": "需具备英语沟通能力",
+          "url": "https://www.uib.no/en/research/research-schools/bergen-summer-research-school/apply-to-participate",
+          "label": "English",
+          "label_zh": "英语说明"
+        },
+        {
+          "key": "fee",
+          "en": "Free registration",
+          "zh": "免注册费",
+          "url": "https://www.uib.no/en/research/research-schools/bergen-summer-research-school/apply-to-participate",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "stipend · amount not stated",
@@ -7697,6 +8769,24 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-11",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "accommodation",
+          "en": "Support provided, check what is covered",
+          "zh": "提供支持，需核对覆盖范围",
+          "url": "https://training.vbc.ac.at/summer-school/",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "travel",
+          "en": "Travel support, check eligible routes and limits",
+          "zh": "有差旅支持，需核对适用路线及上限",
+          "url": "https://training.vbc.ac.at/summer-school/",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "travel grant, stipend, financial support · €820",
@@ -7792,6 +8882,24 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-11",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "accommodation",
+          "en": "Support provided, check what is covered",
+          "zh": "提供支持，需核对覆盖范围",
+          "url": "https://training.vbc.ac.at/summer-school/",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "travel",
+          "en": "Travel support, check eligible routes and limits",
+          "zh": "有差旅支持，需核对适用路线及上限",
+          "url": "https://training.vbc.ac.at/summer-school/",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "travel grant, stipend, financial support · €820",
@@ -7890,6 +8998,32 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-08",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "Free registration",
+          "zh": "免注册费",
+          "url": "https://iaifi.org/phd-summer-school",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        },
+        {
+          "key": "accommodation",
+          "en": "Reimbursement requires attendance",
+          "zh": "实际出席后方可报销住宿费",
+          "url": "https://iaifi.org/phd-summer-school",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "travel",
+          "en": "At your own expense",
+          "zh": "自理",
+          "url": "https://iaifi.org/phd-summer-school",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "Fee EUR 0 · Costs of dorm accommodations will be reimbursed by IAIFI, contingent upon attendance. Students for the Summer School are expected to cover the cost of travel.",
@@ -7985,6 +9119,24 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-22",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "No participation fee",
+          "zh": "免参与费",
+          "url": "https://joint-research-centre.ec.europa.eu/events/jrc-summer-school-non-animal-approaches-science-2027-05-24_en",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        },
+        {
+          "key": "travel",
+          "en": "Subject to conditions, check eligibility",
+          "zh": "有条件支持，需核对资格",
+          "url": "https://joint-research-centre.ec.europa.eu/events/jrc-summer-school-non-animal-approaches-science-2027-05-24_en",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "travel grant · amount not stated",
@@ -8076,6 +9228,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-01",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "No participation fee",
+          "zh": "免参与费",
+          "url": "https://centerforthehumanpast.se/index.php/education/glad2026-27/glad-summer-school-2027/",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "low-fee",
       "financial_summary": "Fee EUR 0",
@@ -8172,6 +9334,24 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-24",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "accommodation",
+          "en": "Support provided, check what is covered",
+          "zh": "提供支持，需核对覆盖范围",
+          "url": "https://education.esa.int/apply-for-the-first-edition-of-the-climate-action-training-course/",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "meals",
+          "en": "Support provided, check what is covered",
+          "zh": "提供支持，需核对覆盖范围",
+          "url": "https://education.esa.int/apply-for-the-first-edition-of-the-climate-action-training-course/",
+          "label": "Meals",
+          "label_zh": "餐食"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "accommodation support · €350",
@@ -8273,6 +9453,32 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-29",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "No participation fee",
+          "zh": "免参与费",
+          "url": "https://projects.au.dk/ecadoc",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        },
+        {
+          "key": "accommodation",
+          "en": "At your own expense",
+          "zh": "自理",
+          "url": "https://projects.au.dk/ecadoc",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "travel",
+          "en": "At your own expense",
+          "zh": "自理",
+          "url": "https://projects.au.dk/ecadoc",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "low-fee",
       "financial_summary": "No participation fee · Travel and accommodation at your expense",
@@ -8350,6 +9556,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-06-26",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "low-fee",
       "financial_summary": "Fee about EUR 250",
@@ -8434,6 +9641,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-15",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "No participation fee",
+          "zh": "免参与费",
+          "url": "https://www.circle-u.eu/open-campus/summer-school-new-avenues-global-health",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "low-fee",
       "financial_summary": "No course fee · Check travel and accommodation separately",
@@ -8521,6 +9738,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-10",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "No participation fee",
+          "zh": "免参与费",
+          "url": "https://criticaltheoryinberlin.de/en/summer_school/international-summer-school-in-critical-theory-2027-expropriation-and-socialization/",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "low-fee",
       "financial_summary": "Fee EUR 0",
@@ -8606,6 +9833,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-05",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "Free registration",
+          "zh": "免注册费",
+          "url": "https://indico.ictp.it/event/11444",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee EUR 0 · A limited number of grants are available to support the attendance of selected participants, with priority given to participants from developing countries.",
@@ -8697,6 +9934,32 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-12",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "No participation fee",
+          "zh": "免参与费",
+          "url": "https://www.nasp.eu/training/other-training-activities/spring-summer-schools/2027-ecsr-cca-nasp-spring-school-cfa.html",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        },
+        {
+          "key": "accommodation",
+          "en": "Support provided, check what is covered",
+          "zh": "提供支持，需核对覆盖范围",
+          "url": "https://www.nasp.eu/training/other-training-activities/spring-summer-schools/2027-ecsr-cca-nasp-spring-school-cfa.html",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "travel",
+          "en": "At your own expense",
+          "zh": "自理",
+          "url": "https://www.nasp.eu/training/other-training-activities/spring-summer-schools/2027-ecsr-cca-nasp-spring-school-cfa.html",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "accommodation support · Check official coverage conditions",
@@ -8790,6 +10053,32 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-01",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "Free registration",
+          "zh": "免注册费",
+          "url": "https://www.lwc-recoment.de/en/events/international-summer-school-programme/summer-school-trier-2027",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        },
+        {
+          "key": "accommodation",
+          "en": "Subject to conditions, check eligibility",
+          "zh": "有条件支持，需核对资格",
+          "url": "https://www.lwc-recoment.de/en/events/international-summer-school-programme/summer-school-trier-2027",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "travel",
+          "en": "At your own expense",
+          "zh": "自理",
+          "url": "https://www.lwc-recoment.de/en/events/international-summer-school-programme/summer-school-trier-2027",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee EUR 0 · There are no registration fees associated with the summer school. Refreshments and lunches during the workshop as well as accommodation (incl. breakfast) for four nights (June 15-19, 2027) for early-career participants will be covered by the LSC RECOMENT. Participants are asked to make their own travel arrangements and cover their travel costs to and from Trier University.",
@@ -8879,6 +10168,40 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-22",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "english",
+          "en": "English proficiency expected",
+          "zh": "需具备英语沟通能力",
+          "url": "https://orlog.simor.ntua.gr/index.php/phd-school-2027",
+          "label": "English",
+          "label_zh": "英语说明"
+        },
+        {
+          "key": "accommodation",
+          "en": "Included in the fee",
+          "zh": "费用已含",
+          "url": "https://orlog.simor.ntua.gr/index.php/phd-school-2027",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "meals",
+          "en": "Included in the fee",
+          "zh": "费用已含",
+          "url": "https://orlog.simor.ntua.gr/index.php/phd-school-2027",
+          "label": "Meals",
+          "label_zh": "餐食"
+        },
+        {
+          "key": "travel",
+          "en": "At your own expense",
+          "zh": "自理",
+          "url": "https://orlog.simor.ntua.gr/index.php/phd-school-2027",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "low-fee",
       "financial_summary": "€75 per participant · Accommodation and meals included · Travel to the school at your expense",
@@ -8965,6 +10288,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-03",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "Free registration",
+          "zh": "免注册费",
+          "url": "https://indico.ictp.it/event/11424/",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee EUR 0 · A limited number of grants are available to support the attendance of selected participants, with priority given to participants from developing countries.",
@@ -9056,6 +10389,24 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-07-01",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "english",
+          "en": "Taught in English",
+          "zh": "英语授课",
+          "url": "https://www.viasm.edu.vn/en/hdkh/VIASM-IAMP-PMP-27",
+          "label": "English",
+          "label_zh": "英语说明"
+        },
+        {
+          "key": "fee",
+          "en": "Free registration",
+          "zh": "免注册费",
+          "url": "https://www.viasm.edu.vn/en/hdkh/VIASM-IAMP-PMP-27",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "low-fee",
       "financial_summary": "Registration: free · Accommodation, meals and travel support: not stated",
@@ -9147,6 +10498,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-08",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "travel",
+          "en": "Subject to conditions, check eligibility",
+          "zh": "有条件支持，需核对资格",
+          "url": "https://www.cesm.ucar.edu/events/tutorials/cesm",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee EUR 0 · Some travel support may be available to selected applicants.",
@@ -9236,6 +10597,24 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-05",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "accommodation",
+          "en": "Subject to conditions, check eligibility",
+          "zh": "有条件支持，需核对资格",
+          "url": "https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/announcing-2027-astrotech-summer-school/",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "travel",
+          "en": "Subject to conditions, check eligibility",
+          "zh": "有条件支持，需核对资格",
+          "url": "https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/announcing-2027-astrotech-summer-school/",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "fee waiver · Check official coverage conditions",
@@ -9332,6 +10711,24 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-15",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "Multiple rates, check which applies",
+          "zh": "有多档收费，需核对适用档位",
+          "url": "https://meetings.embo.org/event/27-biomacromolecules",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        },
+        {
+          "key": "travel",
+          "en": "Subject to conditions, check eligibility",
+          "zh": "有条件支持，需核对资格",
+          "url": "https://meetings.embo.org/event/27-biomacromolecules",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "STUDENTS/POSTDOCS EUR 200 ACADEMIC EUR 300 INDUSTRY EUR 1500 · travel grant, fee waiver (conditional; not guaranteed)",
@@ -9443,6 +10840,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-11-01",
       "application_status": "closed",
+      "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
       "financial_summary": "Fee EUR 0 · A limited number of grants are available to support the attendance of selected participants, with priority given to participants from developing countries.",
@@ -9534,6 +10932,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-15",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "Free registration",
+          "zh": "免注册费",
+          "url": "https://indico.ictp.it/event/11419",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "low-fee",
       "financial_summary": "Fee EUR 0",
@@ -9618,6 +11026,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-20",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "Free registration",
+          "zh": "免注册费",
+          "url": "https://indico.cfnssbu.physics.sunysb.edu/event/736/",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "low-fee",
       "financial_summary": "Fee EUR 0",
@@ -9704,6 +11122,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-06-06",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "low-fee",
       "financial_summary": "300€ (Includes morning coffee breaks, a social dinner and a guided tour) 6th Barcelona Summer School",
@@ -9795,6 +11214,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-12",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "Free registration",
+          "zh": "免注册费",
+          "url": "https://www.ictp-saifr.org/smcmis2027/",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee EUR 0 · There is no registration fee and limited funds are available for travel and local expenses.",
@@ -9889,6 +11318,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-29",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "stipend · $6,000",
@@ -9977,6 +11407,48 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-31",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "Nationality or residency rules apply",
+          "zh": "有国籍或居留身份要求",
+          "url": "https://www.nioz.nl/en/about-nioz/education/marine-masters-summer-course",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
+        {
+          "key": "english",
+          "en": "English proficiency expected",
+          "zh": "需具备英语沟通能力",
+          "url": "https://www.nioz.nl/en/about-nioz/education/marine-masters-summer-course",
+          "label": "English",
+          "label_zh": "英语说明"
+        },
+        {
+          "key": "fee",
+          "en": "530 Euro",
+          "zh": "530 Euro",
+          "url": "https://www.nioz.nl/en/about-nioz/education/marine-masters-summer-course",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        },
+        {
+          "key": "accommodation",
+          "en": "Included in the fee",
+          "zh": "费用已含",
+          "url": "https://www.nioz.nl/en/about-nioz/education/marine-masters-summer-course",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "meals",
+          "en": "Included in the fee",
+          "zh": "费用已含",
+          "url": "https://www.nioz.nl/en/about-nioz/education/marine-masters-summer-course",
+          "label": "Meals",
+          "label_zh": "餐食"
+        }
+      ],
       "directory_tier": "verified-self-funded",
       "funding_tier": "self-funded",
       "financial_summary": "530 Euro for lodging and meals",
@@ -10072,6 +11544,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee not stated · Nomination by the Director of Graduate Studies is required. Limited support covers local expenses and partial travel. Each summer, full-level academic sponsors up to four, mid-level academic sponsors up to three, entry-level academic sponsors up to two, non-sponsoring U.S. institutions up to one. Additional nominees pay an attendance fee and travel costs.",
@@ -10155,6 +11628,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-11",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "Free registration",
+          "zh": "免注册费",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee EUR 0 · Only participants from developing countries (as defined by the IMU classification ) are eligible for funding. When you apply, you will be asked for an estimate of the cost of your trip. Requests in excess of €1,000 will only be considered in exceptional circumstances. In all cases, partial funding may be granted.",
@@ -10241,6 +11724,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-07-08",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "Free registration",
+          "zh": "免注册费",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee EUR 0 · Only participants from developing countries (as defined by the IMU classification ) are eligible for funding. When you apply, you will be asked for an estimate of the cost of your trip. Requests in excess of €1,000 will only be considered in exceptional circumstances. In all cases, partial funding may be granted.",
@@ -10338,6 +11831,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-02",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "Free registration",
+          "zh": "免注册费",
+          "url": "https://www.ictp-saifr.org/claf-saifr-lasnpa2027/",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee EUR 0 · There is no registration fee and limited funds are available for travel and local expenses.",
@@ -10425,6 +11928,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-15",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "Applications welcome worldwide · Preference by nationality or region",
+          "zh": "面向全球申请 · 部分国籍或地区的申请者优先",
+          "url": "https://www.comp.nus.edu.sg/programmes/pg/events/res-internship/",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "scholarship · SGD 500",
@@ -10512,6 +12025,24 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-04-01",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "Non-Chinese nationals · Check the list of participating institutions",
+          "zh": "面向非中国籍申请者 · 请核对参与院校名单",
+          "url": "https://www.shanghaitech.edu.cn/en/2026/1127/c5242a1130278/page.htm",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
+        {
+          "key": "english",
+          "en": "English proficiency expected",
+          "zh": "需具备英语沟通能力",
+          "url": "https://www.shanghaitech.edu.cn/en/2026/1127/c5242a1130278/page.htm",
+          "label": "English",
+          "label_zh": "英语说明"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Tuition and registration fees are waived for students from ShanghaiTech partner institutions and institutions by invitation.",
@@ -10607,6 +12138,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-01",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "official-listing",
       "funding_tier": "unresolved",
       "financial_summary": "Funding or fee not stated",
@@ -10708,6 +12240,24 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-08",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "accommodation",
+          "en": "Subject to conditions, check eligibility",
+          "zh": "有条件支持，需核对资格",
+          "url": "https://cbs.riken.jp/en/summer/apply.html",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "travel",
+          "en": "Subject to conditions, check eligibility",
+          "zh": "有条件支持，需核对资格",
+          "url": "https://cbs.riken.jp/en/summer/apply.html",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee not stated · Financial support for travel and accommodation may be considered for applicants without external funding or salary. Applicants who wish to request financial support must do so at the time of application submission.",
@@ -10807,6 +12357,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-15",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "official-listing",
       "funding_tier": "unresolved",
       "financial_summary": "Funding or fee not stated",
@@ -10889,6 +12440,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-05-20",
       "application_status": "closed",
+      "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
       "financial_summary": "Fee EUR 0 · Free campus dormitory registration; third-year and younger undergraduate auditors are excluded.",
@@ -10967,6 +12519,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-17",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "Free registration",
+          "zh": "免注册费",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee EUR 0 · Only participants from developing countries (as defined by the IMU classification ) are eligible for funding. When you apply, you will be asked for an estimate of the cost of your trip. Requests in excess of €1,000 will only be considered in exceptional circumstances. In all cases, partial funding may be granted.",
@@ -11049,6 +12611,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-17",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "Free registration",
+          "zh": "免注册费",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee EUR 0 · Only participants from developing countries (as defined by the IMU classification ) are eligible for funding. When you apply, you will be asked for an estimate of the cost of your trip. Requests in excess of €1,000 will only be considered in exceptional circumstances. In all cases, partial funding may be granted.",
@@ -11131,6 +12703,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-23",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "Free registration",
+          "zh": "免注册费",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee EUR 0 · Only participants from developing countries (as defined by the IMU classification ) are eligible for funding. When you apply, you will be asked for an estimate of the cost of your trip. Requests in excess of €1,000 will only be considered in exceptional circumstances. In all cases, partial funding may be granted.",
@@ -11213,6 +12795,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-07",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "Free registration",
+          "zh": "免注册费",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee EUR 0 · Only participants from developing countries (as defined by the IMU classification ) are eligible for funding. When you apply, you will be asked for an estimate of the cost of your trip. Requests in excess of €1,000 will only be considered in exceptional circumstances. In all cases, partial funding may be granted.",
@@ -11296,6 +12888,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-14",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "Free registration",
+          "zh": "免注册费",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee EUR 0 · Only participants from developing countries (as defined by the IMU classification ) are eligible for funding. When you apply, you will be asked for an estimate of the cost of your trip. Requests in excess of €1,000 will only be considered in exceptional circumstances. In all cases, partial funding may be granted.",
@@ -11383,6 +12985,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-21",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "Free registration",
+          "zh": "免注册费",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee EUR 0 · Only participants from developing countries (as defined by the IMU classification ) are eligible for funding. When you apply, you will be asked for an estimate of the cost of your trip. Requests in excess of €1,000 will only be considered in exceptional circumstances. In all cases, partial funding may be granted.",
@@ -11468,6 +13080,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-28",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "Free registration",
+          "zh": "免注册费",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee EUR 0 · Only participants from developing countries (as defined by the IMU classification ) are eligible for funding. When you apply, you will be asked for an estimate of the cost of your trip. Requests in excess of €1,000 will only be considered in exceptional circumstances. In all cases, partial funding may be granted.",
@@ -11557,6 +13179,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-28",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "Free registration",
+          "zh": "免注册费",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee EUR 0 · Only participants from developing countries (as defined by the IMU classification ) are eligible for funding. When you apply, you will be asked for an estimate of the cost of your trip. Requests in excess of €1,000 will only be considered in exceptional circumstances. In all cases, partial funding may be granted.",
@@ -11642,6 +13274,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-05",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "Free registration",
+          "zh": "免注册费",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee EUR 0 · Only participants from developing countries (as defined by the IMU classification ) are eligible for funding. When you apply, you will be asked for an estimate of the cost of your trip. Requests in excess of €1,000 will only be considered in exceptional circumstances. In all cases, partial funding may be granted.",
@@ -11729,6 +13371,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-19",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "Free registration",
+          "zh": "免注册费",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee EUR 0 · Only participants from developing countries (as defined by the IMU classification ) are eligible for funding. When you apply, you will be asked for an estimate of the cost of your trip. Requests in excess of €1,000 will only be considered in exceptional circumstances. In all cases, partial funding may be granted.",
@@ -11812,6 +13464,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-19",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "Free registration",
+          "zh": "免注册费",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee EUR 0 · Only participants from developing countries (as defined by the IMU classification ) are eligible for funding. When you apply, you will be asked for an estimate of the cost of your trip. Requests in excess of €1,000 will only be considered in exceptional circumstances. In all cases, partial funding may be granted.",
@@ -11899,6 +13561,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-26",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "Free registration",
+          "zh": "免注册费",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee EUR 0 · Only participants from developing countries (as defined by the IMU classification ) are eligible for funding. When you apply, you will be asked for an estimate of the cost of your trip. Requests in excess of €1,000 will only be considered in exceptional circumstances. In all cases, partial funding may be granted.",
@@ -11993,6 +13665,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-10",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "english",
+          "en": "English proficiency expected",
+          "zh": "需具备英语沟通能力",
+          "url": "https://crimealliance.org/events/507",
+          "label": "English",
+          "label_zh": "英语说明"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "tuition waiver · Check official coverage conditions",
@@ -12081,6 +13763,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-31",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "Free registration",
+          "zh": "免注册费",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee EUR 0 · Only participants from developing countries (as defined by the IMU classification ) are eligible for funding. When you apply, you will be asked for an estimate of the cost of your trip. Requests in excess of €1,000 will only be considered in exceptional circumstances. In all cases, partial funding may be granted.",
@@ -12168,6 +13860,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-11-30",
       "application_status": "closed",
+      "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
       "financial_summary": "The €150 fee includes lectures, laboratories, teaching materials, listed lunches and technical visit",
@@ -12248,6 +13941,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-04-20",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "€750",
+          "zh": "€750",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/from-tissues-to-organelles/",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
       "directory_tier": "verified-self-funded",
       "funding_tier": "self-funded",
       "financial_summary": "Fee about EUR 750",
@@ -12327,6 +14030,32 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-31",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "english",
+          "en": "Evidence of English at B2 or higher recommended",
+          "zh": "建议提供英语水平证明（B2 或以上）",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/back-to-roots-of-ecological-economics/",
+          "label": "English",
+          "label_zh": "英语说明"
+        },
+        {
+          "key": "documents",
+          "en": "Statement of purpose",
+          "zh": "申请目的陈述",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/back-to-roots-of-ecological-economics/",
+          "label": "Documents",
+          "label_zh": "申请材料"
+        },
+        {
+          "key": "fee",
+          "en": "€500",
+          "zh": "€500",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/back-to-roots-of-ecological-economics/",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
       "directory_tier": "verified-self-funded",
       "funding_tier": "self-funded",
       "financial_summary": "Fee about EUR 500",
@@ -12423,6 +14152,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-08-14",
       "application_status": "closed",
+      "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
       "financial_summary": "Fee GBP 0 for STFC studentship holders and self-funded postgraduates; travel + subsistence reimbursable · otherwise GBP 700 for non-STFC-funded PhD students, postdocs, and university/organization employees; includes registration, 5 nights accommodation, meals, and social events",
@@ -12521,6 +14251,40 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-12",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "english",
+          "en": "Discussions in English",
+          "zh": "讨论使用英语",
+          "url": "https://summerschool.iehca.univ-tours.fr/english/2027-edition",
+          "label": "English",
+          "label_zh": "英语说明"
+        },
+        {
+          "key": "accommodation",
+          "en": "Included in the fee",
+          "zh": "费用已含",
+          "url": "https://summerschool.iehca.univ-tours.fr/english/2027-edition",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "meals",
+          "en": "Included in the fee",
+          "zh": "费用已含",
+          "url": "https://summerschool.iehca.univ-tours.fr/english/2027-edition",
+          "label": "Meals",
+          "label_zh": "餐食"
+        },
+        {
+          "key": "travel",
+          "en": "At your own expense",
+          "zh": "自理",
+          "url": "https://summerschool.iehca.univ-tours.fr/english/2027-edition",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Registration fee : 550 € The fee covers accommodation and meals during the week, the lectures, the seminars and the cultural activities. Travel costs are the participants' responsibility. · This year again, IEHCA will offer several grants covering all or part of the registration fee. They will be awarded on the basis of scientific quality and the potential of the applications.",
@@ -12614,6 +14378,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-24",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "US citizenship or residency rules apply",
+          "zh": "须符合美国公民或居留身份要求",
+          "url": "https://lasp.colorado.edu/reu/",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        }
+      ],
       "directory_tier": "official-listing",
       "funding_tier": "unresolved",
       "financial_summary": "Funding or fee not stated",
@@ -12704,6 +14478,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-16",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "Free registration",
+          "zh": "免注册费",
+          "url": "https://www.ictp-saifr.org/sarlw2027/",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee EUR 0 · There is no registration fee and limited funds are available for travel and local expenses.",
@@ -12795,6 +14579,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-05-07",
       "application_status": "closed",
+      "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
       "financial_summary": "Fee not stated · Accommodation and meals covered; travel support is not stated.",
@@ -12893,6 +14678,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-15",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "stipend · $750",
@@ -12987,6 +14773,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-29",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "official-listing",
       "funding_tier": "unresolved",
       "financial_summary": "Funding or fee not stated",
@@ -13066,6 +14853,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "official-listing",
       "funding_tier": "unresolved",
       "financial_summary": "Funding or fee not stated",
@@ -13155,6 +14943,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-22",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "accommodation",
+          "en": "Subject to conditions, check eligibility",
+          "zh": "有条件支持，需核对资格",
+          "url": "https://eg.bucknell.edu/physics/reu/",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "$6500 stipend and campus housing · Some applicants must apply separately for funding",
@@ -13247,6 +15045,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-05-21",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "Multiple rates, check which applies",
+          "zh": "有多档收费，需核对适用档位",
+          "url": "https://summerschool.ktu.edu/",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
       "directory_tier": "verified-self-funded",
       "funding_tier": "self-funded",
       "financial_summary": "Fee about EUR 450",
@@ -13349,6 +15157,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-19",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "CHF 450",
+          "zh": "CHF 450",
+          "url": "https://www.unilu.ch/en/faculties/faculty-of-law/institutes-academies-research-centres/institute-for-interdisciplinary-legal-studies-lucernaiuris/critical-times/2027-law-and-the-popular/",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
       "directory_tier": "verified-self-funded",
       "funding_tier": "self-funded",
       "financial_summary": "Fee about EUR 495",
@@ -13441,6 +15259,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-12",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "official-listing",
       "funding_tier": "unresolved",
       "financial_summary": "Participation is free of charge for UGA students. · Other rates not stated",
@@ -13526,6 +15345,24 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-15",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "accommodation",
+          "en": "Subject to conditions, check eligibility",
+          "zh": "有条件支持，需核对资格",
+          "url": "https://www.eurojewishstudies.org/homepage-announcements/call-for-applications-10-bursaries-for-the-eajs-summer-school-materiality-in-jewish-studies-university-of-hamburg-26-30-july-2027-deadline-15-january-2027/",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "travel",
+          "en": "Subject to conditions, check eligibility",
+          "zh": "有条件支持，需核对资格",
+          "url": "https://www.eurojewishstudies.org/homepage-announcements/call-for-applications-10-bursaries-for-the-eajs-summer-school-materiality-in-jewish-studies-university-of-hamburg-26-30-july-2027-deadline-15-january-2027/",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "scholarship, financial support · amount not stated",
@@ -13610,6 +15447,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-31",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "official-listing",
       "funding_tier": "unresolved",
       "financial_summary": "Funding or fee not stated",
@@ -13688,6 +15526,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-05",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee not stated · primary funding sources are limited to U.S. citizens and permanent residents.",
@@ -13782,6 +15621,24 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-15",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "US citizenship or residency rules apply",
+          "zh": "须符合美国公民或居留身份要求",
+          "url": "https://erc-earth.ku.edu/frost-reu-fostering-research-opportunities-sustainable-technologies",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
+        {
+          "key": "travel",
+          "en": "Subject to conditions, check eligibility",
+          "zh": "有条件支持，需核对资格",
+          "url": "https://erc-earth.ku.edu/frost-reu-fostering-research-opportunities-sustainable-technologies",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee not stated · Selected participants receive: A summer research stipend of $6,000. On-campus housing for the duration of the program. Meal support. Travel assistance of up to $600.",
@@ -13870,6 +15727,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-06-12",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "€500",
+          "zh": "€500",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/computer-aided-drug-design/",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
       "directory_tier": "verified-self-funded",
       "funding_tier": "self-funded",
       "financial_summary": "Fee about EUR 500",
@@ -13956,6 +15823,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-15",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "verified-self-funded",
       "funding_tier": "self-funded",
       "financial_summary": "Fee about EUR 450",
@@ -14036,6 +15904,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-05-31",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "€500",
+          "zh": "€500",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/cardiovascular-summer-school-clinical-and-experimental/",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
       "directory_tier": "verified-self-funded",
       "funding_tier": "self-funded",
       "financial_summary": "Fee about EUR 500",
@@ -14118,6 +15996,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-05-14",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "€500",
+          "zh": "€500",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/introduction-to-python-for-geoscience-applications/",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
       "directory_tier": "verified-self-funded",
       "funding_tier": "self-funded",
       "financial_summary": "Fee about EUR 500",
@@ -14213,6 +16101,24 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-31",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "accommodation",
+          "en": "Support provided, check what is covered",
+          "zh": "提供支持，需核对覆盖范围",
+          "url": "https://udayton.edu/engineering/research/reu-semiconductor.php",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "travel",
+          "en": "Subject to conditions, check eligibility",
+          "zh": "有条件支持，需核对资格",
+          "url": "https://udayton.edu/engineering/research/reu-semiconductor.php",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "$7,000 stipend on completion · US citizenship, national or permanent resident status required for NSF funding · Dorm housing · Partial meal allowance · Travel up to $1,000",
@@ -14302,6 +16208,24 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-31",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "US citizenship or residency rules apply",
+          "zh": "须符合美国公民或居留身份要求",
+          "url": "https://www.bumc.bu.edu/gms/students/summer-training-as-research-scholars-program/",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
+        {
+          "key": "travel",
+          "en": "Subject to conditions, check eligibility",
+          "zh": "有条件支持，需核对资格",
+          "url": "https://www.bumc.bu.edu/gms/students/summer-training-as-research-scholars-program/",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "travel grant, stipend · amount not stated",
@@ -14389,6 +16313,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-03",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "official-listing",
       "funding_tier": "unresolved",
       "financial_summary": "Funding or fee not stated",
@@ -14470,6 +16395,32 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-15",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "Enrolment at a US institution",
+          "zh": "要求在美国院校就读",
+          "url": "https://pharmchem.ku.edu/undergraduate-research-program",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
+        {
+          "key": "accommodation",
+          "en": "Subject to conditions, check eligibility",
+          "zh": "有条件支持，需核对资格",
+          "url": "https://pharmchem.ku.edu/undergraduate-research-program",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "meals",
+          "en": "Subject to conditions, check eligibility",
+          "zh": "有条件支持，需核对资格",
+          "url": "https://pharmchem.ku.edu/undergraduate-research-program",
+          "label": "Meals",
+          "label_zh": "餐食"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Competitive stipend and campus room and board · Amount not stated",
@@ -14555,6 +16506,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-13",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "official-listing",
       "funding_tier": "unresolved",
       "financial_summary": "Funding or fee not stated",
@@ -14641,6 +16593,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-04-09",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "€500",
+          "zh": "€500",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/diagnosis-in-heritage-science/",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
       "directory_tier": "verified-self-funded",
       "funding_tier": "self-funded",
       "financial_summary": "Fee about EUR 500",
@@ -14727,6 +16689,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee not stated · Nomination by the Director of Graduate Studies is required. Limited support covers local expenses and partial travel. Each summer, full-level academic sponsors up to four, mid-level academic sponsors up to three, entry-level academic sponsors up to two, non-sponsoring U.S. institutions up to one. Additional nominees pay an attendance fee and travel costs.",
@@ -14814,6 +16777,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee not stated · Nomination by the Director of Graduate Studies is required. Limited support covers local expenses and partial travel. Each summer, full-level academic sponsors up to four, mid-level academic sponsors up to three, entry-level academic sponsors up to two, non-sponsoring U.S. institutions up to one. Additional nominees pay an attendance fee and travel costs.",
@@ -14901,6 +16865,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee not stated · Nomination by the Director of Graduate Studies is required. Limited support covers local expenses and partial travel. Each summer, full-level academic sponsors up to four, mid-level academic sponsors up to three, entry-level academic sponsors up to two, non-sponsoring U.S. institutions up to one. Additional nominees pay an attendance fee and travel costs.",
@@ -14990,6 +16955,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee not stated · Nomination by the Director of Graduate Studies is required. Limited support covers local expenses and partial travel. Each summer, full-level academic sponsors up to four, mid-level academic sponsors up to three, entry-level academic sponsors up to two, non-sponsoring U.S. institutions up to one. Additional nominees pay an attendance fee and travel costs.",
@@ -15084,6 +17050,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee not stated · Nomination by the Director of Graduate Studies is required. Limited support covers local expenses and partial travel. Each summer, full-level academic sponsors up to four, mid-level academic sponsors up to three, entry-level academic sponsors up to two, non-sponsoring U.S. institutions up to one. Additional nominees pay an attendance fee and travel costs.",
@@ -15173,6 +17140,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee not stated · Nomination by the Director of Graduate Studies is required. Limited support covers local expenses and partial travel. Each summer, full-level academic sponsors up to four, mid-level academic sponsors up to three, entry-level academic sponsors up to two, non-sponsoring U.S. institutions up to one. Additional nominees pay an attendance fee and travel costs.",
@@ -15262,6 +17230,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee not stated · Nomination by the Director of Graduate Studies is required. Limited support covers local expenses and partial travel. Each summer, full-level academic sponsors up to four, mid-level academic sponsors up to three, entry-level academic sponsors up to two, non-sponsoring U.S. institutions up to one. Additional nominees pay an attendance fee and travel costs.",
@@ -15356,6 +17325,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee not stated · Nomination by the Director of Graduate Studies is required. Limited support covers local expenses and partial travel. Each summer, full-level academic sponsors up to four, mid-level academic sponsors up to three, entry-level academic sponsors up to two, non-sponsoring U.S. institutions up to one. Additional nominees pay an attendance fee and travel costs.",
@@ -15443,6 +17413,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee not stated · Nomination by the Director of Graduate Studies is required. Limited support covers local expenses and partial travel. Each summer, full-level academic sponsors up to four, mid-level academic sponsors up to three, entry-level academic sponsors up to two, non-sponsoring U.S. institutions up to one. Additional nominees pay an attendance fee and travel costs.",
@@ -15532,6 +17503,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-04",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "verified-self-funded",
       "funding_tier": "self-funded",
       "financial_summary": "Fee about EUR 650",
@@ -15633,6 +17605,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-28",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "official-listing",
       "funding_tier": "unresolved",
       "financial_summary": "Funding or fee not stated",
@@ -15722,6 +17695,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-04-30",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "verified-self-funded",
       "funding_tier": "self-funded",
       "financial_summary": "Fee about EUR 590",
@@ -15804,6 +17778,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-04-30",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "official-listing",
       "funding_tier": "unresolved",
       "financial_summary": "Funding or fee not stated",
@@ -15884,6 +17859,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-28",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "official-listing",
       "funding_tier": "unresolved",
       "financial_summary": "Funding or fee not stated",
@@ -15958,6 +17934,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-31",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "official-listing",
       "funding_tier": "unresolved",
       "financial_summary": "Funding or fee not stated",
@@ -16038,6 +18015,24 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-31",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "Multiple rates, check which applies",
+          "zh": "有多档收费，需核对适用档位",
+          "url": "https://meetings.embo.org/event/27-lsm",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        },
+        {
+          "key": "travel",
+          "en": "Subject to conditions, check eligibility",
+          "zh": "有条件支持，需核对资格",
+          "url": "https://meetings.embo.org/event/27-lsm",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "STUDENTS/POSTDOCS EUR 550 ACADEMIC EUR 550 INDUSTRY EUR 1100 · travel grant, fee waiver (conditional; not guaranteed)",
@@ -16145,6 +18140,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee not stated · Nomination by the Director of Graduate Studies is required. Limited support covers local expenses and partial travel. Each summer, full-level academic sponsors up to four, mid-level academic sponsors up to three, entry-level academic sponsors up to two, non-sponsoring U.S. institutions up to one. Additional nominees pay an attendance fee and travel costs.",
@@ -16235,6 +18231,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-31",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "The registration fee is 500 Kč and is non-refundable · accommodation, meals, and transportation from Prague are provided at no additional cost.",
@@ -16325,6 +18322,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-15",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "USD $800",
+          "zh": "USD $800",
+          "url": "https://www.ofi.ca/training/good-oars-summer-school-2027",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
       "directory_tier": "verified-self-funded",
       "funding_tier": "self-funded",
       "financial_summary": "Fee about EUR 760",
@@ -16425,6 +18432,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-10",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "travel",
+          "en": "Subject to conditions, check eligibility",
+          "zh": "有条件支持，需核对资格",
+          "url": "https://www.lmpb.ufscar.br/ESCA/",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "travel grant, accommodation support, meal support · amount not stated",
@@ -16509,6 +18526,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-10",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "official-listing",
       "funding_tier": "unresolved",
       "financial_summary": "Funding or fee not stated",
@@ -16587,6 +18605,24 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-15",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "Multiple rates, check which applies",
+          "zh": "有多档收费，需核对适用档位",
+          "url": "https://eera-ecer.de/seasonschools/eera-summer-school-2027/application-/-cost-/-terms-of-registration",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        },
+        {
+          "key": "travel",
+          "en": "At your own expense",
+          "zh": "自理",
+          "url": "https://eera-ecer.de/seasonschools/eera-summer-school-2027/application-/-cost-/-terms-of-registration",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "low-fee",
       "financial_summary": "Participation fee (without accommodation) is EUR 60 for participants who are currently living in Low GDP Countries* / EUR 155 for participants from High GDP countries · Participants pay for travel",
@@ -16681,6 +18717,40 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "No participation fee",
+          "zh": "免参与费",
+          "url": "https://sustainera.tlu.ee/applications-open-sustainera-summer-school-2027/",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        },
+        {
+          "key": "accommodation",
+          "en": "At your own expense",
+          "zh": "自理",
+          "url": "https://sustainera.tlu.ee/applications-open-sustainera-summer-school-2027/",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "meals",
+          "en": "Lunch included",
+          "zh": "含午餐",
+          "url": "https://sustainera.tlu.ee/applications-open-sustainera-summer-school-2027/",
+          "label": "Meals",
+          "label_zh": "餐食"
+        },
+        {
+          "key": "travel",
+          "en": "At your own expense",
+          "zh": "自理",
+          "url": "https://sustainera.tlu.ee/applications-open-sustainera-summer-school-2027/",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "low-fee",
       "financial_summary": "No participation fee · Lunch and excursions included · Travel and accommodation at your expense",
@@ -16766,6 +18836,24 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-04-01",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "Multiple rates, check which applies",
+          "zh": "有多档收费，需核对适用档位",
+          "url": "https://meetings.embo.org/event/27-spinal-cord",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        },
+        {
+          "key": "travel",
+          "en": "Subject to conditions, check eligibility",
+          "zh": "有条件支持，需核对资格",
+          "url": "https://meetings.embo.org/event/27-spinal-cord",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "STUDENTS/POSTDOCS EUR 550 ACADEMIC EUR 550 INDUSTRY EUR 1100 · travel grant, fee waiver (conditional; not guaranteed)",
@@ -16868,6 +18956,24 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-06-04",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "Standard €600 · SU students €500 · DUTH students €450 · Includes €200 advance and lunches · Excursion at your expense · Confirm balance deadline",
+          "zh": "常规费用 €600 · SU 学生 €500 · DUTH 学生 €450 · 含 €200 预付款及午餐 · 校外考察自费 · 尾款截止日需向主办方确认",
+          "url": "https://bio3ms.kedivim.duth.gr/registration/",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        },
+        {
+          "key": "meals",
+          "en": "Lunch included",
+          "zh": "含午餐",
+          "url": "https://bio3ms.kedivim.duth.gr/registration/",
+          "label": "Meals",
+          "label_zh": "餐食"
+        }
+      ],
       "directory_tier": "verified-self-funded",
       "funding_tier": "self-funded",
       "financial_summary": "Standard €600 · SU students €500 · DUTH students €450 · Includes €200 advance and lunches · Excursion at your expense · Confirm balance deadline",
@@ -16961,6 +19067,40 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-12-31",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "No participation fee",
+          "zh": "免参与费",
+          "url": "https://eera-ecer.de/seasonschools/2027-histories-of-education-doctoral-summer-school",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        },
+        {
+          "key": "accommodation",
+          "en": "Support provided, check what is covered",
+          "zh": "提供支持，需核对覆盖范围",
+          "url": "https://eera-ecer.de/seasonschools/2027-histories-of-education-doctoral-summer-school",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "meals",
+          "en": "Support provided, check what is covered",
+          "zh": "提供支持，需核对覆盖范围",
+          "url": "https://eera-ecer.de/seasonschools/2027-histories-of-education-doctoral-summer-school",
+          "label": "Meals",
+          "label_zh": "餐食"
+        },
+        {
+          "key": "travel",
+          "en": "Subject to conditions, check eligibility",
+          "zh": "有条件支持，需核对资格",
+          "url": "https://eera-ecer.de/seasonschools/2027-histories-of-education-doctoral-summer-school",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "No participation fee · Accommodation and meals provided · Participants pay for travel · Students from low-GDP countries may qualify for ISCHE travel bursaries",
@@ -17053,6 +19193,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-09-06",
       "application_status": "closed",
+      "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
       "financial_summary": "Registration-fee scholarship for selected participants · otherwise EUR 150 students / EUR 200 non-students",
@@ -17151,6 +19292,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-10-12",
       "application_status": "closed",
+      "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
       "financial_summary": "EUR 300 participation fee, excluding accommodation · Limited scholarships: 2 full and 3 partial; recipients still pay EUR 150. Full: accommodation, breakfast and a small travel contribution; partial: accommodation and breakfast.",
@@ -17248,6 +19390,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-07-12",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "verified-self-funded",
       "funding_tier": "self-funded",
       "financial_summary": "Fee about EUR 500",
@@ -17346,6 +19489,24 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-29",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "Multiple rates, check which applies",
+          "zh": "有多档收费，需核对适用档位",
+          "url": "https://meetings.embo.org/event/27-pop-gen",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        },
+        {
+          "key": "travel",
+          "en": "Subject to conditions, check eligibility",
+          "zh": "有条件支持，需核对资格",
+          "url": "https://meetings.embo.org/event/27-pop-gen",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "STUDENTS/POSTDOCS EUR 550 ACADEMIC EUR 550 INDUSTRY EUR 1100 · travel grant, fee waiver (conditional; not guaranteed)",
@@ -17449,6 +19610,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-06-14",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "Standard €500 · Final-year bachelor’s, master’s and PhD students €250 · PhD waiver subject to department and supervisor requirements",
+          "zh": "常规学费 €500 · 本科毕业年级、硕士生和博士生 €250 · 符合院系和导师条件的博士生免学费",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/enabling-technologies-for-industrial-internet-of-things/",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
       "directory_tier": "verified-self-funded",
       "funding_tier": "self-funded",
       "financial_summary": "Standard €500 · Final-year bachelor’s, master’s and PhD students €250 · PhD waiver subject to department and supervisor requirements",
@@ -17532,6 +19703,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-25",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "Multiple rates, check which applies",
+          "zh": "有多档收费，需核对适用档位",
+          "url": "https://www.mindandlife.org/event/2027-summer-research-institute/",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "USD 585 for Emerging Participants USD 815 for Established Participants · scholarship funding is available to people who might otherwise be unable to attend the SRI. Scholarship awards will be made available to help with registration and travel costs. Applicants may apply to be considered for one or both.",
@@ -17626,6 +19807,24 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-04-09",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "Multiple rates, check which applies",
+          "zh": "有多档收费，需核对适用档位",
+          "url": "https://meetings.embo.org/event/27-cancer-neuroscience",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        },
+        {
+          "key": "travel",
+          "en": "Subject to conditions, check eligibility",
+          "zh": "有条件支持，需核对资格",
+          "url": "https://meetings.embo.org/event/27-cancer-neuroscience",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "STUDENTS/POSTDOCS EUR 550 ACADEMIC EUR 550 INDUSTRY EUR 1100 · travel grant, fee waiver (conditional; not guaranteed)",
@@ -17732,6 +19931,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-04-19",
       "application_status": "closed",
+      "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
       "financial_summary": "Fee EUR 0",
@@ -17828,6 +20028,24 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-15",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "documents",
+          "en": "Research abstract · Motivation statement (up to 350 words)",
+          "zh": "研究摘要 · 动机陈述（不超过 350 词）",
+          "url": "https://meetings.embo.org/event/27-physical-virology",
+          "label": "Documents",
+          "label_zh": "申请材料"
+        },
+        {
+          "key": "fee",
+          "en": "Multiple rates, check which applies",
+          "zh": "有多档收费，需核对适用档位",
+          "url": "https://meetings.embo.org/event/27-physical-virology",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "EUR 850 (students/postdocs); EUR 1400 (academic); EUR 1800 (industry) · Competitive FEBS registration grants of up to EUR 800 for early-career scientists.",
@@ -17937,6 +20155,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-10-30",
       "application_status": "closed",
+      "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
       "financial_summary": "Fee EUR 0 · Funding will also be considered for participants who live outside of Chiang Mai for travel and accommodation depending on financial need.",
@@ -18021,6 +20240,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-14",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "official-listing",
       "funding_tier": "unresolved",
       "financial_summary": "Funding or fee not stated",
@@ -18103,6 +20323,24 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-11",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "documents",
+          "en": "CV · Motivation letter",
+          "zh": "简历 · 动机信",
+          "url": "https://lyon-est.univ-lyon1.fr/participez-a-la-6%E1%B5%89-edition-de-lecole-dete-muskle-musculo-skeletal-system-locomotion-exercise?RF=LYONEST",
+          "label": "Documents",
+          "label_zh": "申请材料"
+        },
+        {
+          "key": "travel",
+          "en": "Subject to conditions, check eligibility",
+          "zh": "有条件支持，需核对资格",
+          "url": "https://lyon-est.univ-lyon1.fr/participez-a-la-6%E1%B5%89-edition-de-lecole-dete-muskle-musculo-skeletal-system-locomotion-exercise?RF=LYONEST",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "travel grant · amount not stated",
@@ -18179,6 +20417,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-31",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "official-listing",
       "funding_tier": "unresolved",
       "financial_summary": "Funding or fee not stated",
@@ -18257,6 +20496,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-05-01",
       "application_status": "closed",
+      "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
       "financial_summary": "EUR 90 mandatory dinner contribution; EUR 250 registration fee for other participants",
@@ -18360,6 +20600,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-06-30",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "accommodation",
+          "en": "Subject to conditions, check eligibility",
+          "zh": "有条件支持，需核对资格",
+          "url": "https://www.uni-muenster.de/MathematicsMuenster/events/2027/su_sc_calculus_variations.shtml",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "accommodation support · Check official coverage conditions",
@@ -18444,6 +20694,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-17",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "official-listing",
       "funding_tier": "unresolved",
       "financial_summary": "Funding or fee not stated",
@@ -18526,6 +20777,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-07-12",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "verified-self-funded",
       "funding_tier": "self-funded",
       "financial_summary": "Fee about EUR 750",
@@ -18613,6 +20865,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-04-30",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "official-listing",
       "funding_tier": "unresolved",
       "financial_summary": "Funding or fee not stated",
@@ -18696,6 +20949,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-31",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "travel",
+          "en": "At your own expense",
+          "zh": "自理",
+          "url": "https://indico.nbi.ku.dk/event/2335/",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "official-listing",
       "funding_tier": "unresolved",
       "financial_summary": "Funding or fee not stated",
@@ -18783,6 +21046,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-04-18",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "€ 650",
+          "zh": "€ 650",
+          "url": "https://www.rug.nl/education/summer-winter-schools/arts-in-health/?lang=en",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "€ 650 · scholarship (conditional; not guaranteed)",
@@ -18869,6 +21142,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-07-01",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "€500",
+          "zh": "€500",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/fiber-optic-sensing-for-geological-geophysical-environmental-applications/",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
       "directory_tier": "verified-self-funded",
       "funding_tier": "self-funded",
       "financial_summary": "Fee about EUR 500",
@@ -18954,6 +21237,24 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-04-05",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "€550",
+          "zh": "€550",
+          "url": "https://www.embl.org/about/info/course-and-conference-office/events/lef27-01/",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        },
+        {
+          "key": "travel",
+          "en": "Subject to conditions, check eligibility",
+          "zh": "有条件支持，需核对资格",
+          "url": "https://www.embl.org/about/info/course-and-conference-office/events/lef27-01/",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "€550 · Limited financial assistance is provided by the EMBL Advanced Training Centre Corporate Partnership Programme and EMBO in the form of registration fee waivers , travel grants and childcare grants .",
@@ -19040,6 +21341,24 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-15",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "Multiple rates, check which applies",
+          "zh": "有多档收费，需核对适用档位",
+          "url": "https://meetings.embo.org/event/27-flow-cytometry",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        },
+        {
+          "key": "travel",
+          "en": "Subject to conditions, check eligibility",
+          "zh": "有条件支持，需核对资格",
+          "url": "https://meetings.embo.org/event/27-flow-cytometry",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "STUDENTS/POSTDOCS EUR 500 ACADEMIC EUR 500 INDUSTRY EUR 1200 · travel grant, fee waiver (conditional; not guaranteed)",
@@ -19152,6 +21471,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-03",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "official-listing",
       "funding_tier": "unresolved",
       "financial_summary": "Funding or fee not stated",
@@ -19251,6 +21571,24 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-31",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "accommodation",
+          "en": "Subject to conditions, check eligibility",
+          "zh": "有条件支持，需核对资格",
+          "url": "https://eneoli.eu/event/3rd-eneoli-training-school-on-lexical-innovation/",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "travel",
+          "en": "Subject to conditions, check eligibility",
+          "zh": "有条件支持，需核对资格",
+          "url": "https://eneoli.eu/event/3rd-eneoli-training-school-on-lexical-innovation/",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee not stated · Bursaries Applicants may be eligible for reimbursement to support their participation in the Training School, in accordance with COST Action guidelines : ● The daily allowance (160€ for Trainees) is intended to cover accommodation and subsistence expenses during the Training School. Travel costs will also be reimbursed (see p. 86 and following for the eligible expenses and daily allowance calculation in the linked document above). ● Trainees are expected to cover their travel, accommodation, and subsistence expenses upfront, before receiving the grant, and will be reimbursed afterwards.",
@@ -19341,6 +21679,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-31",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "€ 450",
+          "zh": "€ 450",
+          "url": "https://www.rug.nl/education/summer-winter-schools/islands-and-sustainability/",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
       "directory_tier": "verified-self-funded",
       "funding_tier": "self-funded",
       "financial_summary": "Fee about EUR 450",
@@ -19426,6 +21774,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-05-14",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "€600",
+          "zh": "€600",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/flow-cytometry-fundamentals-cell-viability-assays/",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
       "directory_tier": "verified-self-funded",
       "funding_tier": "self-funded",
       "financial_summary": "Fee about EUR 600",
@@ -19521,6 +21879,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-12-11",
       "application_status": "closed",
+      "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
       "financial_summary": "Fee EUR 2600 excl. VAT",
@@ -19609,6 +21968,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-12-11",
       "application_status": "closed",
+      "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
       "financial_summary": "Fee EUR 2600 excl. VAT",
@@ -19701,6 +22061,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-05-17",
       "application_status": "closed",
+      "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
       "financial_summary": "travel grant · amount not stated",
@@ -19800,6 +22161,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-10-11",
       "application_status": "closed",
+      "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
       "financial_summary": "Fee EUR 0",
@@ -19887,6 +22249,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-09-04",
       "application_status": "closed",
+      "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
       "financial_summary": "Fee EUR 0",
@@ -19980,6 +22343,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-09-30",
       "application_status": "closed",
+      "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
       "financial_summary": "JPY 40,000 (meals and accommodation require no additional payment) · Possible domestic travel assistance for students, postdocs and academic early-career researchers; not guaranteed.",
@@ -20079,6 +22443,7 @@
       "flexible_research_dates": false,
       "application_deadline": null,
       "application_status": "closed",
+      "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
       "financial_summary": "Fee EUR 0 · limited Access Fund for eligible UK-based participants",
@@ -20182,6 +22547,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-15",
       "application_status": "open",
+      "application_brief": [],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee not stated · Some benefits are conditional. What costs are covered for participants? Travel Meals School fees Accommodation (for international students) Local Transportation (for international students)",
@@ -20268,6 +22634,40 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-05-15",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "english",
+          "en": "English proficiency expected",
+          "zh": "需具备英语沟通能力",
+          "url": "https://www.bgu.ac.il/en/study/short-term-programs/summer-programs/dig",
+          "label": "English",
+          "label_zh": "英语说明"
+        },
+        {
+          "key": "fee",
+          "en": "Multiple rates, check which applies",
+          "zh": "有多档收费，需核对适用档位",
+          "url": "https://www.bgu.ac.il/en/study/short-term-programs/summer-programs/dig",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        },
+        {
+          "key": "accommodation",
+          "en": "Included on weekdays only",
+          "zh": "费用仅含工作日，周末自理",
+          "url": "https://www.bgu.ac.il/en/study/short-term-programs/summer-programs/dig",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "meals",
+          "en": "Included on weekdays only",
+          "zh": "费用仅含工作日，周末自理",
+          "url": "https://www.bgu.ac.il/en/study/short-term-programs/summer-programs/dig",
+          "label": "Meals",
+          "label_zh": "餐食"
+        }
+      ],
       "directory_tier": "verified-self-funded",
       "funding_tier": "self-funded",
       "financial_summary": "$950 for one session, $1,830 for both sessions per person · Accommodation and meals included except on weekends",
@@ -20376,6 +22776,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-11-23",
       "application_status": "closed",
+      "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
       "financial_summary": "Fee EUR 0",
@@ -20462,6 +22863,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-31",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "Multiple rates, check which applies",
+          "zh": "有多档收费，需核对适用档位",
+          "url": "https://mcdmsummerschool.agh.edu.pl/",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "EUR 900 early registration / EUR 1200 late registration · Subject to available resources, additional support may be offered to selected applicants with limited institutional funding, with particular consideration given to participants from countries where access to international academic mobility is more constrained.",
@@ -20561,6 +22972,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-04-08",
       "application_status": "closed",
+      "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
       "financial_summary": "USD 1950 (including tuition, board and lodging; official page also offers CNY pricing) · Financial support may be requested with the application; amount and award are not guaranteed.",
@@ -20658,6 +23070,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-12-11",
       "application_status": "closed",
+      "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
       "financial_summary": "Fee EUR 2600 excl. VAT",
@@ -20744,6 +23157,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-12-11",
       "application_status": "closed",
+      "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
       "financial_summary": "Fee EUR 2600 excl. VAT",
@@ -20833,6 +23247,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-12-11",
       "application_status": "closed",
+      "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
       "financial_summary": "Fee EUR 2600 excl. VAT",
@@ -20926,6 +23341,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-12-11",
       "application_status": "closed",
+      "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
       "financial_summary": "Fee EUR 2600 excl. VAT",
@@ -21016,6 +23432,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-12-11",
       "application_status": "closed",
+      "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
       "financial_summary": "Fee EUR 2600 excl. VAT",
@@ -21106,6 +23523,7 @@
       "flexible_research_dates": false,
       "application_deadline": null,
       "application_status": "closed",
+      "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
       "financial_summary": "and Financial Support The registration fee for the school will not exceed $250 · Limited registration waivers for selected enrolled students",
@@ -21196,6 +23614,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-04-15",
       "application_status": "closed",
+      "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
       "financial_summary": "USD 1650 (including tuition, board, lodging & symposium fee; official page also offers CNY pricing) · Financial support may be requested with the application; amount and award are not guaranteed.",
@@ -21287,6 +23706,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-15",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "Multiple rates, check which applies",
+          "zh": "有多档收费，需核对适用档位",
+          "url": "https://ps-econ-summerschool.fr/applications/",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
       "directory_tier": "verified-self-funded",
       "funding_tier": "self-funded",
       "financial_summary": "External participants — without accommodation €900 / External participants — with accommodation €2,000 / Students of the Université Paris-Saclay Free",
@@ -21390,6 +23819,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-11-15",
       "application_status": "closed",
+      "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
       "financial_summary": "IMISCOE member institutes: EUR 400 (EU/OECD), EUR 200 (non-EU/non-OECD); non-member institutes: EUR 600 (EU/OECD), EUR 300 (non-EU/non-OECD) · Competitive awards; not guaranteed. Two (2) full scholarships , covering the registration fee, plus travel and accommodation expenses up to a combined maximum of €800 per scholarship. Two (2) registration fee waivers , covering the registration fee only.",
@@ -21502,6 +23932,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-08-31",
       "application_status": "closed",
+      "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
       "financial_summary": "Fee not stated · There may be limited travel support for participants from India.",
@@ -21605,6 +24036,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-08-16",
       "application_status": "closed",
+      "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
       "financial_summary": "AUD 750 including GST (accepted applicants; accommodation and specified meals included) · AINSE is providing flight assistance to attend the ANSTO-HZB-AONSA Neutron School 2026 for students of AINSE affiliated universities who attend a campus outside of Greater Sydney. Note that support is capped based on location of University Campus.",
@@ -21694,6 +24126,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-10-11",
       "application_status": "closed",
+      "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
       "financial_summary": "EUR 700 students; EUR 900 academic non-students; EUR 1300 industry and independents (to be confirmed; includes accommodation and full board)",
@@ -21795,6 +24228,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-07-13",
       "application_status": "closed",
+      "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
       "financial_summary": "Student USD 670 RAS / USD 710 IEEE / USD 750 non-IEEE; non-student USD 770 RAS / USD 820 IEEE / USD 870 non-IEEE (VAT included)",
@@ -21914,6 +24348,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-09-27",
       "application_status": "closed",
+      "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
       "financial_summary": "Fee about EUR 1176",
@@ -22006,6 +24441,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-05-25",
       "application_status": "closed",
+      "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
       "financial_summary": "AUD 1200.00 (non-member general rate; conditional student/member discounts available) · Conditional travel and accommodation grants; eligibility restrictions apply",
@@ -22101,6 +24537,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-09-27",
       "application_status": "closed",
+      "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
       "financial_summary": "Fee about EUR 936",
@@ -22188,6 +24625,24 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-15",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "accommodation",
+          "en": "Included in the fee",
+          "zh": "费用已含",
+          "url": "https://ait.ac.th/event/3rd-international-training-on-climate-resilient-digital-agriculture-with-emerging-technologies/",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "meals",
+          "en": "Included in the fee",
+          "zh": "费用已含",
+          "url": "https://ait.ac.th/event/3rd-international-training-on-climate-resilient-digital-agriculture-with-emerging-technologies/",
+          "label": "Meals",
+          "label_zh": "餐食"
+        }
+      ],
       "directory_tier": "verified-self-funded",
       "funding_tier": "self-funded",
       "financial_summary": "USD 1,350 includes accommodation, meals, local transport and field visits",
@@ -22290,6 +24745,7 @@
       "flexible_research_dates": false,
       "application_deadline": "2026-12-15",
       "application_status": "closed",
+      "application_brief": [],
       "directory_tier": "programme-library",
       "funding_tier": null,
       "financial_summary": "travel support, accommodation, meals · amount not stated",
@@ -22386,6 +24842,40 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-05",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "Applications welcome worldwide",
+          "zh": "面向全球申请",
+          "url": "https://gfd.whoi.edu/gfd-fellowships/",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
+        {
+          "key": "documents",
+          "en": "CV · 2 statements (1 page each)",
+          "zh": "简历 · 2 份陈述（每份 1 页）",
+          "url": "https://gfd.whoi.edu/gfd-fellowships/application-materials/",
+          "label": "Documents",
+          "label_zh": "申请材料"
+        },
+        {
+          "key": "references",
+          "en": "At least 3 recommendations",
+          "zh": "至少 3 份推荐意见",
+          "url": "https://gfd.whoi.edu/gfd-fellowships/application-materials/",
+          "label": "References",
+          "label_zh": "推荐要求"
+        },
+        {
+          "key": "travel",
+          "en": "Travel support, check eligible routes and limits",
+          "zh": "有差旅支持，需核对适用路线及上限",
+          "url": "https://gfd.whoi.edu/wp-content/uploads/sites/18/2026/11/flyer_gfd_27.pdf",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "Fee not stated · Each GFD Fellow receives a USD 9,500 stipend and an allowance for US domestic travel.",
@@ -22483,6 +24973,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-14",
       "application_status": "open",
+      "application_brief": [
+        {
+          "key": "documents",
+          "en": "Statement (up to 300 words) · CV (up to 2 pages) · Tutorial preferences · 3–5 minute video",
+          "zh": "陈述（不超过 300 词） · 简历（不超过 2 页） · 辅导课志愿 · 3–5 分钟视频",
+          "url": "https://qstr2027.qstr.workers.dev/",
+          "label": "Documents",
+          "label_zh": "申请材料"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "Fee not stated · OIST provides accommodation. Travel support depends on remaining funds and is announced with admissions decisions.",
