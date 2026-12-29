@@ -16,6 +16,7 @@ from research_school_radar.rank import rank_candidates
 from research_school_radar.report import render_report
 from research_school_radar.site import write_site
 from research_school_radar.site_home_page import _interleave_by_organizer, render_site
+from research_school_radar.site_seo import SITE_URL
 
 
 PROFILE = {
@@ -336,9 +337,9 @@ def test_site_generation_writes_seo_artifacts(tmp_path) -> None:
     write_site(ranked, [], tmp_path)
     # Crawl directives and sitemap.
     robots = (tmp_path / "robots.txt").read_text(encoding="utf-8")
-    assert "Sitemap: https://lione12138.github.io/summer-school-radar/sitemap.xml" in robots
+    assert f"Sitemap: {SITE_URL}sitemap.xml" in robots
     sitemap = (tmp_path / "sitemap.xml").read_text(encoding="utf-8")
-    assert "summer-school-radar/</loc>" in sitemap
+    assert f"<loc>{SITE_URL}</loc>" in sitemap
     assert "sources.html</loc>" in sitemap
     assert "<lastmod>" not in sitemap
     # Head-level discovery tags.
@@ -354,7 +355,7 @@ def test_site_generation_writes_seo_artifacts(tmp_path) -> None:
     assert any(node.get("@type") == "WebSite" for node in graph)
     item_list = next(node for node in graph if node.get("@type") == "ItemList")
     item = item_list["itemListElement"][0]
-    assert item["url"].startswith("https://lione12138.github.io/summer-school-radar/en/opportunities/")
+    assert item["url"].startswith(SITE_URL + "en/opportunities/")
     assert "item" not in item
 
 
@@ -916,7 +917,7 @@ def test_site_renders_figma_card_layout_and_detail_pages(tmp_path) -> None:
     assert jsonld_match is not None
     event = json.loads(jsonld_match.group(1))
     assert event["@type"] == "EducationEvent"
-    assert event["url"].startswith("https://lione12138.github.io/summer-school-radar/opportunities/")
+    assert event["url"] == f"{SITE_URL}opportunities/{detail_files[0].name}"
     assert event["sameAs"] == candidate.application_link
 
 
@@ -940,7 +941,7 @@ def test_public_api_contains_only_clean_public_records(tmp_path) -> None:
     payload = json.loads((tmp_path / "api" / "opportunities.json").read_text(encoding="utf-8"))
     assert len(payload["opportunities"]) == 1
     record = payload["opportunities"][0]
-    assert record["url"].startswith("https://lione12138.github.io/summer-school-radar/opportunities/")
+    assert record["url"].startswith(SITE_URL + "opportunities/")
     assert record["directory_tier"] == "funded-or-low-fee"
     assert "failed_hard_conditions" not in record
     assert "risk_points" not in record

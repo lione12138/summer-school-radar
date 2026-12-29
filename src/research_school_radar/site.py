@@ -45,6 +45,7 @@ from .site_seo import (
     CANARY as _CANARY,
     DATA_LICENSE as _DATA_LICENSE,
     DATA_LICENSE_URL as _DATA_LICENSE_URL,
+    PAGES_DOMAIN,
     SITE_URL as _SITE_URL,
     data_license_text,
     favicon_svg,
@@ -89,6 +90,8 @@ def write_site(
         )
         sources = source_translation_result.records
     write_text_atomic(output_dir / ".nojekyll", "")
+    # The publisher replaces the entire gh-pages tree, including its branch-level domain.
+    write_text_atomic(output_dir / "CNAME", PAGES_DOMAIN + "\n")
     write_text_atomic(output_dir / "DATA-LICENSE.txt", data_license_text())
     write_text_atomic(output_dir / "curated.json", json.dumps(curated, indent=2, default=str))
     if review_queue_payload is None:
@@ -345,8 +348,7 @@ def _copy_og_image(output_dir: Path) -> None:
 
 
 def _copy_verification_files(output_dir: Path) -> None:
-    """Copy search-engine ownership files (e.g. Google's googleXXXX.html) into
-    the site root so file-based verification works on the GitHub Pages subpath."""
+    """Copy search-engine ownership files to the public site root."""
     assets = ROOT / "assets"
     if not assets.exists():
         return

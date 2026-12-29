@@ -120,9 +120,9 @@ def test_x_default_root_opens_the_english_directory_without_a_redirect(tmp_path)
     website = next(item for item in schema if item["@type"] == "WebSite")
     assert website["url"] == SITE_URL and website["inLanguage"] == "en"
     assert SITE_URL + "en/opportunities/" in json.dumps(schema)
-    assert alternates["x-default"].endswith("/summer-school-radar/")
-    assert alternates["en"].endswith("/en/")
-    assert alternates["zh-Hans"].endswith("/zh/")
+    assert alternates["x-default"] == SITE_URL
+    assert alternates["en"] == SITE_URL + "en/"
+    assert alternates["zh-Hans"] == SITE_URL + "zh/"
 
 
 def test_programme_catalog_persists_editions_across_builds(tmp_path) -> None:

@@ -732,6 +732,7 @@ The scanner generates:
 - `site/review_queue.json` (internal build artifact; not deployed)
 - `site/curated.json`
 - `site/.nojekyll`
+- `site/CNAME`
 
 ### Browsing and release checks
 
@@ -818,11 +819,18 @@ workflow manually in `ai` mode only when a cloud-side advisory scan is
 specifically needed; routine full collection remains local on
 Monday/Wednesday/Friday.
 
-The public site will be available at:
+### Custom domain and saved lists
 
-```text
-https://<username>.github.io/<repository>/
-```
+Use `https://summamap.com/` as the public base URL. The root opens in English.
+Keep [English](https://summamap.com/en/) and [简体中文](https://summamap.com/zh/)
+at their existing language paths. Every build writes `summamap.com` to
+`site/CNAME` so replacing the contents of `gh-pages` preserves the domain.
+Use your own hostname for a fork.
+
+1. Before enabling redirects, ask readers to export a backup from **Saved → Transfer → Download backup** on the old site. [Browser storage is scoped to the origin](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage). Readers can [import the JSON backup](https://summamap.com/en/saved.html#transfer) and review the merge on the new domain.
+2. [Verify the domain on GitHub](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages) and keep the verification TXT record in Cloudflare. Set `summamap.com` as the repository’s Pages custom domain before directing web traffic there.
+3. In Cloudflare, set the apex A and AAAA records to the [GitHub Pages addresses](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site) and point the `www` CNAME to `lione12138.github.io`. Use [DNS only](https://developers.cloudflare.com/dns/proxy-status/) for both. GitHub Pages handles the redirect from `www` to the apex.
+4. Enable **Enforce HTTPS** once the certificate is ready. Check both homepages, a legacy project link and the `www` redirect. Confirm the new hostname in Cloudflare Web Analytics and Google Search Console, then submit [the sitemap](https://summamap.com/sitemap.xml).
 
 ## Curator Workflow
 
@@ -1043,8 +1051,7 @@ High-impact next steps:
 5. Add weekly email, Telegram, or newsletter digest support.
 6. Improve date extraction with richer patterns and page-specific adapters.
 7. Add an archive page so historical daily reports are browsable from the website.
-8. Add custom domain support and optional Cloudflare Web Analytics setup notes.
-9. Add screenshots or an example report section for the README.
+8. Add screenshots or an example report section for the README.
 
 Medium-term direction:
 

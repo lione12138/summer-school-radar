@@ -10,9 +10,9 @@ It is a fixed trusted-source scanner with rule-based extraction and transparent 
 
 Announced calls with verified future opening dates appear separately under **Opening soon**. Research-school and summer-research filters keep the two formats distinct; ordinary internships and semester programmes are excluded.
 
-**Live site:** <https://lione12138.github.io/summer-school-radar/>
+[**Summa**](https://summamap.com/) · [English](https://summamap.com/en/) · [简体中文](https://summamap.com/zh/)
 
-**Public APIs:** [editions/opportunities](https://lione12138.github.io/summer-school-radar/api/opportunities.json) · [programme catalogue](https://lione12138.github.io/summer-school-radar/api/programmes.json)
+**Public APIs** · [editions/opportunities](https://summamap.com/api/opportunities.json) · [programme catalogue](https://summamap.com/api/programmes.json)
 
 `opportunities.json` contains both current public opportunities and archived
 public editions. Filter on `application_status` and `directory_tier`; do not
@@ -48,14 +48,14 @@ specific `funding_tier` alongside its broader `directory_tier`.
 
 ## Latest Scan Results
 
-Date-sensitive results belong on the [live Summa site](https://lione12138.github.io/summer-school-radar/), which is rebuilt daily. The repository README deliberately does not duplicate a snapshot that can become stale between scans.
+Date-sensitive results belong on the [live Summa site](https://summamap.com/), which is rebuilt daily. The repository README deliberately does not duplicate a snapshot that can become stale between scans.
 
 ## Upcoming Research Training Opportunities
 
-The website combines scanner results with records verified by maintainers. The homepage highlights funded calls first, followed by opportunities with competitive awards. [Explore all opportunities](https://lione12138.github.io/summer-school-radar/en/explore.html) to compare all five categories or sort by deadline. Check the conditions on each official page before applying.
+The website combines scanner results with records verified by maintainers. The homepage highlights funded calls first, followed by opportunities with competitive awards. [Explore all opportunities](https://summamap.com/en/explore.html) to compare all five categories or sort by deadline. Check the conditions on each official page before applying.
 
-- **[Funded recommendations](https://lione12138.github.io/summer-school-radar/feed-funded.xml)** cover programmes with specific support for admitted participants. A salary or accommodation benefit may leave other costs to the applicant.
-- **[Competitive funding](https://lione12138.github.io/summer-school-radar/feed-competitive.xml)** covers support subject to selection or further eligibility. The published price is the cost before the award.
+- **[Funded recommendations](https://summamap.com/feed-funded.xml)** cover programmes with specific support for admitted participants. A salary or accommodation benefit may leave other costs to the applicant.
+- **[Competitive funding](https://summamap.com/feed-competitive.xml)** covers support subject to selection or further eligibility. The published price is the cost before the award.
 - **Low-fee and free programmes** have a confirmed fee up to about EUR 400. Free registration alone says nothing about travel or accommodation.
 - **Officially verified self-funded schools**: open programmes whose official dates, location and fee are clear, shown separately and never described as funded recommendations. The directory excludes very high total or daily fees.
 - **More official programmes**: open official programmes that pass every hard safety and format rule but have no confirmed fee or funding evidence. They are ordinary directory entries, not affordability recommendations, and known expensive courses cannot enter through this tier.
@@ -63,15 +63,20 @@ The website combines scanner results with records verified by maintainers. The h
 - **Internal review records**: records with an uncertain deadline or mode, unsafe title/link, excessive known fee, or another failed public condition. They remain in build/repository audit artifacts but are not deployed to GitHub Pages.
 - **Sources & Coverage**: the configured trusted source registry, including disabled sources and notes.
 
-Use the filters to narrow results by country, study stage, deadline month, support type and subject. Only explicitly tagged options are matched. Bookmark the filtered URL or subscribe to the [main RSS channel](https://lione12138.github.io/summer-school-radar/feed.xml) or one of the two funding channels above. Known deadlines include Google Calendar, Outlook and downloadable calendar links. History search covers retained closed editions and displays 15 results at a time.
+Use the filters to narrow results by country, study stage, deadline month, support type and subject. Only explicitly tagged options are matched. Bookmark the filtered URL or subscribe to the [main RSS channel](https://summamap.com/feed.xml) or one of the two funding channels above. Known deadlines include Google Calendar, Outlook and downloadable calendar links. History search covers retained closed editions and displays 15 results at a time.
 
-[Saved](https://lione12138.github.io/summer-school-radar/en/saved.html) keeps your shortlist and searches in this browser. Compare two to four programmes, check new matches on your next visit, or export application dates and optional alarms to your calendar. To move your list, export a backup or create a transfer link. Keep it private because it includes your selected items and searches. No account or email is needed.
+[Saved](https://summamap.com/en/saved.html) keeps your shortlist and searches in this browser. Compare two to four programmes, check new matches on your next visit, or export application dates and optional alarms to your calendar. To move your list, export a backup or create a transfer link. Keep it private because it includes your selected items and searches. No account or email is needed.
 
-Browse [past editions](https://lione12138.github.io/summer-school-radar/en/library.html) separately. Directory, archive and source pages support normal page links without JavaScript. Interactive search and saving require JavaScript.
+**Moving your saved list to summamap.com**
+
+Each domain has separate browser storage. Before the old site starts redirecting, open **Saved → Transfer → Download backup** there. On the new site, [import the JSON backup](https://summamap.com/en/saved.html#transfer), review your items and select **Merge into this browser**. Keep the backup private.
+
+Browse [past editions](https://summamap.com/en/library.html) separately. Directory, archive and source pages support normal page links without JavaScript. Interactive search and saving require JavaScript.
 
 English and Simplified Chinese have crawlable, single-language URL trees under `/en/` and `/zh/`, with reciprocal `hreflang` links. The root `/` opens the English highlights page. Use the upper-right 中文 or EN link to switch languages on the current page. Topic landing pages are generated only when at least two distinct programmes match a maintained theme, avoiding empty or one-record SEO pages.
 
 ```text
+site/CNAME
 site/index.html
 site/en/index.html
 site/zh/index.html
@@ -522,7 +527,7 @@ See [docs/TECHNICAL.md](docs/TECHNICAL.md) for implementation details, current l
 This project uses two licenses:
 
 - **Code** — [GNU AGPL-3.0-or-later](LICENSE). You may use, modify, and redistribute the code, but any modified version you run as a network service must also offer its complete source under the AGPL. This keeps derivatives open.
-- **Data & compiled listings** (the generated `candidates.json`, the site tables, and the RSS feed) — [Creative Commons Attribution 4.0 (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). You may reuse the data, including commercially, **as long as you give credit and link back** to <https://lione12138.github.io/summer-school-radar/>.
+- **Data & compiled listings** (the generated `candidates.json`, the site tables, and the RSS feed) — [Creative Commons Attribution 4.0 (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). You may reuse the data, including commercially, **as long as you give credit and link back** to <https://summamap.com/>.
 
 The underlying opportunity details are public facts gathered from the organisers' own pages; always confirm dates, deadlines, and funding on the official page before applying. If you republish the listings, attribution and a link back are required under CC BY 4.0, and a visible canonical-source marker is embedded in the generated output.
 

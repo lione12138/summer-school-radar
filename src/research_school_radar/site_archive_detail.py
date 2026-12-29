@@ -19,9 +19,12 @@ from .site_components import bilingual
 from .site_layout import footer_section, site_nav
 from .site_localization import language_urls
 from .site_programme import _edition_dates, _edition_deadline, _edition_status
-from .site_seo import SITE_URL, seo_description, seo_head
+from .site_seo import OG_IMAGE, SITE_URL, seo_description, seo_head
 from .urls import safe_external_url
 from .utils import topics_label
+
+
+_LEGACY_SITE_URL = "https://lione12138.github.io/summer-school-radar/"
 
 
 def _pair(tag: Tag | None, fallback: tuple[str, str] = ("", "")) -> tuple[str, str]:
@@ -78,7 +81,7 @@ def _sections(doc: BeautifulSoup, official: str) -> list[dict[str, Any]]:
     return sections
 
 
-def _event(doc: BeautifulSoup) -> str:
+def _event(doc: BeautifulSoup, relative: str) -> str:
     script = doc.select_one('script[type="application/ld+json"]')
     if not script:
         return ""
@@ -91,6 +94,12 @@ def _event(doc: BeautifulSoup) -> str:
     # Retain event metadata, never a previous call to apply or buy a ticket.
     for key in ("offers", "potentialAction"):
         event.pop(key, None)
+    # Only migrate links emitted by Summa. Keep official sources and third-party images intact.
+    for key in ("url", "mainEntityOfPage"):
+        if event.get(key) == _LEGACY_SITE_URL + relative:
+            event[key] = SITE_URL + relative
+    if isinstance(event.get("image"), list):
+        event["image"] = [OG_IMAGE if url == _LEGACY_SITE_URL + "og-image.png" else url for url in event["image"]]
     payload = json.dumps(event, ensure_ascii=False).replace("<", "\\u003c")
     return render_template("components/jsonld.html", payload=payload)
 
@@ -137,7 +146,7 @@ def refresh_archive_detail(
         seo_head=seo_head(SITE_URL + relative, seo_description(f"{title}. {en}. {summary[0]}"),
                           site_config or {}, title=title, asset_prefix="../", og_type="article",
                           alternates=language_urls(relative)),
-        jsonld=_event(doc), nav=site_nav(home="../index.html", root="../"),
+        jsonld=_event(doc, relative), nav=site_nav(home="../index.html", root="../"),
         programme_href="../" + programme_path(programme), status_class="found", status=bilingual(en, zh),
         bilingual_title=bilingual(title, title_zh),
         organization=bilingual(f"{programme['organizer']} · {location}",

@@ -11,7 +11,8 @@ from .site_assets import read_static_asset, render_template
 from .urls import safe_external_url
 
 
-SITE_URL = "https://lione12138.github.io/summer-school-radar/"
+PAGES_DOMAIN = "summamap.com"
+SITE_URL = f"https://{PAGES_DOMAIN}/"
 OG_IMAGE = SITE_URL + "og-image.png"
 SITE_TITLE = "Funded Summer Schools, Winter Schools & Research Training | Summa"
 DATA_LICENSE = "CC BY 4.0"

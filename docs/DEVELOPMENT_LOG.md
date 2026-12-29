@@ -2082,3 +2082,13 @@ the venue. Check the repeated city, admission notice and totals independently.
 Keep staff contact details out of the attendance quote. The follow-up replay
 used 16 current University of Pisa pages. Both records passed deterministic
 checks and still require the normal live audit before returning to the site.
+
+## 2026-12-29 · Moving Summa to summamap.com
+
+The publisher replaces the entire Pages branch tree. Generate its CNAME on
+every build and reject a missing or different hostname before publishing.
+Keep the English root and both language paths. An isolated rebuild with
+626 previous pages exposed 93 HTML files with old event metadata. Retarget
+the site-owned event and image URLs during archive rendering while preserving
+official sources and identifiers. The second rebuild kept all 208 open
+editions, passed site integrity and had no old base URL in HTML, XML or JSON.

@@ -10,8 +10,8 @@ analytics:
 
   # Cloudflare Web Analytics setup (one time, ~2 minutes):
   #   1. Go to https://dash.cloudflare.com/ -> Analytics & Logs -> Web Analytics.
-  #   2. "Add a site" and enter hostname: lione12138.github.io
-  #      (no DNS / nameserver change is needed for a GitHub Pages site).
+  #   2. Select or add summamap.com and check that its beacon token matches
+  #      this site. Web Analytics works with a DNS-only record.
   #   3. Cloudflare shows a <script> snippet containing data-cf-beacon
   #      '{"token":"XXXX...."}'. Copy that token string into cloudflare_token.
   #   4. The next daily scan (or a manual scan) bakes it into the site.
@@ -35,7 +35,7 @@ subscribe:
   # Buttondown (recommended — free tier, privacy-friendly):
   #   1. Sign up at https://buttondown.email and set your username below.
   #   2. In Buttondown, add an RSS automation / "RSS-to-email" pointing at
-  #      https://lione12138.github.io/summer-school-radar/feed.xml
+  #      https://summamap.com/feed.xml
   #      so new items are emailed to subscribers automatically.
   buttondown_username: ""
 
@@ -46,7 +46,7 @@ subscribe:
 seo:
   # Google Search Console verification (optional but recommended for indexing):
   #   1. Go to https://search.google.com/search-console and add a property of
-  #      type "URL prefix": https://lione12138.github.io/summer-school-radar/
+  #      type "URL prefix": https://summamap.com/
   #   2. Choose the "HTML tag" verification method. Google shows a meta tag like
   #      <meta name="google-site-verification" content="ABC123..."> — paste only
   #      the content value below.

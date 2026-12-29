@@ -383,6 +383,7 @@ secret 不会写入生成文件或提交。
 - `site/sitemap.xml`
 - `site/robots.txt`
 - `site/.nojekyll`
+- `site/CNAME`
 
 周期性项目库中的已关闭 edition 会生成带状态的永久详情页并进入 sitemap，同时关联到可跨年份保留历史的 programme 页面。根首页 `x-default` 直接静态渲染英文精选页，链接指向英文子页。右上角的中文和 EN 链接可直接切换当前页面的语言。`/en/` 与 `/zh/` 保留各自语言的完整目录，并为首页、来源、机会、programme 和主题页输出语言专属 canonical 与互相对应的 `hreflang`。首页 JSON-LD 只使用 `WebSite` 与指向 Summa 详情页的 `ItemList`；每个具备可靠日期和地点的详情页单独输出 `EducationEvent`，其 `name` 只保存活动名，SEO 后缀只进入 `<title>`。sitemap 暂不写 `lastmod`，避免每日构建伪造全部页面的实质更新时间。`robots.txt` 允许用于 ChatGPT Search 的 `OAI-SearchBot`，同时继续禁止用于模型训练的 `GPTBot`。
 
@@ -405,6 +406,15 @@ Pages 发布按上海时间计算日期，构建前恢复上一版的详情、�
 推送后，只读任务 `verify-pages` 对照构建端提供的 SHA-256 核验线上发布清单，再核对根目录、英文和中文首页，以及项目、目录和搜索三个 JSON 文件。缓存更新延迟时最多重试七次，所有文件须在同一轮匹配。检查失败可单独重试该任务，无需重新扫描或发布。手动复核时运行 `python -m research_school_radar.site_verify --release-sha256 DIGEST`，将 `DIGEST` 换成构建时保存的 `site/api/release.json` 摘要。
 
 已知 deadline 的行会生成 `Add to calendar` `.ics` 下载链接，方便导入 Apple Calendar、Google Calendar、Outlook 等日历。
+
+### 自定义域名与收藏迁移
+
+站点根网址为 `https://summamap.com/`，默认显示英文首页，保留[英文](https://summamap.com/en/)和[简体中文](https://summamap.com/zh/)入口。每次构建都会把 `summamap.com` 写入 `site/CNAME`，确保整站替换 `gh-pages` 文件后仍保留域名配置。独立部署的分支应使用自己的域名。
+
+1. 在旧站开启跳转前，提醒用户在旧站选择「我的收藏 → 转移 → 下载备份」。[浏览器按来源隔离本地存储](https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage)，用户可在新站[导入 JSON 备份](https://summamap.com/zh/saved.html#transfer)，确认内容后选择「合并到本机」。
+2. 在 GitHub [验证域名所有权](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages)，并在 Cloudflare 保留验证用的 TXT 记录。先在仓库的 Pages 设置中添加自定义域名 `summamap.com`，再配置网站解析。
+3. 在 Cloudflare 将根域名的 A 和 AAAA 记录指向 [GitHub Pages 官方地址](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)，将 `www` 的 CNAME 指向 `lione12138.github.io`。全部选用 [DNS only](https://developers.cloudflare.com/dns/proxy-status/)，由 GitHub Pages 把 `www` 跳转到根域名。
+4. 证书签发后开启 **Enforce HTTPS**，检查中英文首页、旧站项目链接及 `www` 跳转。在 Cloudflare Web Analytics 和 Google Search Console 核对新域名，再提交[站点地图](https://summamap.com/sitemap.xml)。
 
 ## 可选 Headless Rendering
 
@@ -445,8 +455,7 @@ python -m playwright install chromium
 4. 对高分新候选自动开 GitHub issue 或 PR，标签为 `needs-review`
 5. 增加 weekly digest、Telegram 或 email 订阅
 6. 增加历史 report archive 页面
-7. 增加自定义域名和 Cloudflare Analytics 配置说明
-8. 给 README 增加截图或示例报告段落
+7. 给 README 增加截图或示例报告段落
 
 ## 设计原则
 

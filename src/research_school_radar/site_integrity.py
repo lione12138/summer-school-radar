@@ -10,7 +10,7 @@ from xml.etree import ElementTree
 from bs4 import BeautifulSoup
 
 from .site_directory_checks import DirectoryChecks
-from .site_seo import SITE_URL
+from .site_seo import PAGES_DOMAIN, SITE_URL
 
 
 INTERNAL_ARTIFACTS = {
@@ -71,6 +71,9 @@ def validate_site(site_dir: Path, *, require_publish_clean: bool = True) -> list
 
     errors.extend(_validate_public_api(site_dir, directories))
     if require_publish_clean:
+        cname = site_dir / "CNAME"
+        if not cname.is_file() or cname.read_bytes().splitlines() != [PAGES_DOMAIN.encode("ascii")]:
+            errors.append(f"CNAME must contain only {PAGES_DOMAIN}")
         for name in sorted(INTERNAL_ARTIFACTS):
             if (site_dir / name).exists():
                 errors.append(f"internal build artifact is public: {name}")
