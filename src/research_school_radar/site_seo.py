@@ -26,18 +26,15 @@ SITE_DESCRIPTION = (
 # web for it surfaces sites that have copied this content wholesale.
 CANARY = "SSR-CANON-7q3v9x2k8m4w"
 
-# AI training / scraping crawlers blocked in robots.txt. Search crawlers are
-# intentionally allowed. OAI-SearchBot is handled separately because it powers
-# ChatGPT Search and is independent from the training crawler GPTBot.
+# Search indexing and user-requested retrieval are separate from training.
+SEARCH_BOTS = ("OAI-SearchBot", "ChatGPT-User", "PerplexityBot", "Perplexity-User", "Claude-SearchBot", "Claude-User")
 BLOCKED_BOTS = (
     "GPTBot",
-    "ChatGPT-User",
     "CCBot",
     "Google-Extended",
     "anthropic-ai",
     "ClaudeBot",
     "Claude-Web",
-    "PerplexityBot",
     "Bytespider",
     "Amazonbot",
     "Applebot-Extended",
@@ -51,8 +48,40 @@ BLOCKED_BOTS = (
 
 
 def robots_txt() -> str:
+    search = "".join(f"User-agent: {bot}\nAllow: /\n\n" for bot in SEARCH_BOTS)
     blocked = "".join(f"User-agent: {bot}\nDisallow: /\n\n" for bot in BLOCKED_BOTS)
-    return f"User-agent: OAI-SearchBot\nAllow: /\n\n{blocked}User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n"
+    return f"{search}{blocked}User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.xml\n"
+
+
+def llms_txt() -> str:
+    """A small public navigation aid. Time-sensitive facts live in the directory."""
+    return f"""# Summa
+
+> Research schools and short research programmes. Summa is an independent directory.
+> Each edition links to its organizer's original announcement and application information.
+
+## Current opportunities
+
+- [English directory]({SITE_URL}en/explore.html): Open applications across disciplines.
+- [中文项目目录]({SITE_URL}zh/explore.html): 当前开放的暑校、冬校和短期科研项目。
+- [Funding and fees]({SITE_URL}en/funding.html): Support offered, competitive awards and participant costs.
+- [资助与费用指南]({SITE_URL}zh/funding.html): 资助条件、费用和官方证据。
+
+## Sources and dates
+
+- [Public opportunity data]({SITE_URL}api/opportunities.json): Edition records in English and Chinese.
+- [Coverage]({SITE_URL}en/sources.html): Monitored institutions and collection limits.
+- [Methodology]({SITE_URL}#how): How Summa selects programmes.
+- [Previous editions]({SITE_URL}en/library.html): Historical information for closed applications.
+- [Canonical URLs]({SITE_URL}sitemap.xml): English and simplified Chinese pages.
+- [Data attribution]({SITE_URL}DATA-LICENSE.txt): {DATA_LICENSE}.
+
+The API separates the source_scan_date from the deadline_refresh_date. Only application_status
+open denotes an open call. Sessions can have different deadlines and eligibility rules.
+The edition links in language_urls (en and zh-Hans) include an #official-source section.
+The organizer's source_url documents the offer. The application_url may point to a separate form.
+Competitive support is conditional. Free registration alone says nothing about travel or lodging.
+"""
 
 
 def data_license_text() -> str:

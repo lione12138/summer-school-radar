@@ -11,7 +11,8 @@ from bs4 import BeautifulSoup
 
 from .site_directory_checks import DirectoryChecks
 from .site_localized_build import excludes_indexing, generated_pages
-from .site_seo import PAGES_DOMAIN, SITE_URL, canonical_path
+from .site_search_checks import validate_evidence_links, validate_funding_guide
+from .site_seo import PAGES_DOMAIN, SITE_URL, canonical_path, llms_txt, robots_txt
 
 
 INTERNAL_ARTIFACTS = {
@@ -32,6 +33,10 @@ class SiteIntegrityError(RuntimeError):
 
 def validate_site(site_dir: Path, *, require_publish_clean: bool = True) -> list[str]:
     errors: list[str] = []
+    for filename, expected_text in (("llms.txt", llms_txt()), ("robots.txt", robots_txt())):
+        path = site_dir / filename
+        if not path.is_file() or path.read_text(encoding="utf-8") != expected_text:
+            errors.append(f"missing or outdated {filename}")
     sitemap_paths = set(_sitemap_paths(site_dir, errors))
     html_paths = generated_pages(site_dir)
     for relative in sorted(sitemap_paths.difference(html_paths)):
@@ -45,6 +50,7 @@ def validate_site(site_dir: Path, *, require_publish_clean: bool = True) -> list
             continue
         soup = BeautifulSoup(target.read_text(encoding="utf-8"), "html.parser")
         directories.observe(relative, soup)
+        errors.extend(validate_evidence_links(relative, soup))
         canonical_relative = canonical_path(relative)
         expected = SITE_URL + canonical_relative
         if excludes_indexing(soup):
@@ -209,6 +215,7 @@ def _validate_open_calls(site_dir: Path, api: dict, catalogue: dict, directories
             if edition.get("id") not in current or (edition.get("deadline") or as_of) < as_of:
                 errors.append(f"stale programme status: {edition.get('id')}")
     errors.extend(directories.validate(current))
+    errors.extend(validate_funding_guide(site_dir, api, current))
     homepage_ids = {}
     for lang in ("", "en", "zh"):
         path = site_dir / lang / "index.html"

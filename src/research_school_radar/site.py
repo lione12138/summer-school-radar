@@ -31,12 +31,13 @@ from .site_components import (
 )
 from .site_detail import render_opportunity_detail
 from .site_feed import render_feed
+from .site_funding_guide import write_funding_guide
 from .browse_topics import browse_candidate
 from .topic_taxonomy import overview_browse_topics
 from .site_history import archive_display_copy, refresh_retained_editions
 from .site_home_page import render_site
 from .site_localized_build import sitemap_pages, write_localized_site
-from .site_paths import candidate_detail_filename
+from .site_paths import candidate_detail_filename, candidate_detail_href
 from .site_programme import render_programme_page
 from .site_public_api import public_api_payload
 from .site_sources_page import write_source_directory
@@ -49,6 +50,7 @@ from .site_seo import (
     SITE_URL as _SITE_URL,
     data_license_text,
     favicon_svg,
+    llms_txt,
     robots_txt,
     sitemap_xml,
 )
@@ -264,26 +266,27 @@ def write_site(
         )
         warn_localization_issues(detail_html, candidate_detail_filename(candidate), i18n_source)
         write_text_atomic(detail_dir / candidate_detail_filename(candidate), detail_html)
+    public_api = public_api_payload(
+        detail_candidates, programme_by_edition, upcoming_candidates=homepage_candidates, scan_manifest=scan_manifest,
+    )
     write_text_atomic(
         public_api_dir / "opportunities.json",
-        json.dumps(
-            public_api_payload(detail_candidates, programme_by_edition, upcoming_candidates=homepage_candidates),
-            indent=2,
-            ensure_ascii=False,
-        ),
+        json.dumps(public_api, indent=2, ensure_ascii=False),
     )
     write_text_atomic(
         public_api_dir / "programmes.json",
         json.dumps(catalogue, indent=2, ensure_ascii=False),
     )
+    detail_paths = {edition_identity(c): candidate_detail_href(c) for c in detail_candidates}
     for tier in ("", "funded", "competitive"):
         filename = f"feed-{tier}.xml" if tier else "feed.xml"
         write_text_atomic(
             output_dir / filename,
-            render_feed(feed_records, site_config or {}, tier=tier, duration=_duration,
+            render_feed(feed_records, site_config or {}, tier=tier, duration=_duration, detail_paths=detail_paths,
                         public_location=_public_location, topics_label=topics_label),
         )
     write_text_atomic(output_dir / "robots.txt", robots_txt())
+    write_text_atomic(output_dir / "llms.txt", llms_txt())
     write_text_atomic(output_dir / "favicon.svg", favicon_svg())
     _copy_og_image(output_dir)
     _copy_verification_files(output_dir)
@@ -310,6 +313,7 @@ def write_site(
         i18n_source=i18n_source,
     )
     write_saved_pages(output_dir, i18n_source=i18n_source)
+    write_funding_guide(output_dir, public_api, i18n_source=i18n_source)
     write_text_atomic(output_dir / "404.html", render_template("not_found.html", root=_SITE_URL))
     write_text_atomic(output_dir / "sitemap.xml", sitemap_xml(sitemap_pages(output_dir)))
     # Preserve the path returned to existing Python callers.

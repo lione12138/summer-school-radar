@@ -15,7 +15,12 @@
   {% from "components/icons.html" import icon %}
   {% macro text(en, zh) -%}{% include "components/bilingual.html" %}{%- endmacro %}
   {% macro action_links() -%}
-    {% if official_url %}<a class="button primary" href="{{ official_url }}" target="_blank" rel="noopener"><span data-i18n="action.official.open">Open official page</span>{{ icon("external") }}</a>{% endif %}
+    {% if official_url %}
+    <a class="button primary" href="{{ official_url }}" target="_blank" rel="noopener">
+      {% if official_url != source_url %}<span data-i18n="action.application.details">Application details</span>
+      {% else %}<span data-i18n="action.official.open">Open official page</span>{% endif %}{{ icon("external") }}
+    </a>
+    {% endif %}
     {{ calendar|safe }}
   {%- endmacro %}
   {{ nav|safe }}
@@ -56,8 +61,17 @@
         <h2 id="snapshot-title" data-i18n="detail.snapshot">Application snapshot</h2>
         {% endif %}
         <dl class="decision-facts">
-          <dt data-i18n="detail.deadline">Application deadline</dt>
-          <dd class="deadline-value">{{ deadline|safe }}</dd>
+          <dt data-i18n="detail.application.status">Application status</dt>
+          <dd class="application-status" id="application-status">
+            {% if unconfirmed %}{{ text("Unconfirmed", "待核实") }}
+            {% elif archived %}{{ text("Applications closed", "申请已结束") }}
+            {% elif has_session_deadlines %}{{ text("Applications open for at least one session", "至少一个时段开放申请") }}
+            {% else %}{{ text("Applications open", "开放申请") }}{% endif %}
+            <span class="status-date">{{ text("Status refreshed", "状态刷新于") }} <time datetime="{{ status_as_of }}">{{ status_as_of }}</time></span>
+          </dd>
+          {% if has_session_deadlines %}<dt data-i18n="detail.session.deadline">Latest session deadline</dt>
+          {% else %}<dt data-i18n="detail.deadline">Application deadline</dt>{% endif %}
+          <dd class="deadline-value">{% if deadline_iso %}<time datetime="{{ deadline_iso }}">{{ deadline|safe }}</time>{% else %}{{ deadline|safe }}{% endif %}</dd>
           <dt data-i18n="detail.funding">Funding / fee</dt>
           <dd class="decision-value">{{ financial_summary|safe }}</dd>
           <dt data-i18n="table.location">Location</dt>
@@ -66,6 +80,15 @@
           <dd>{{ topics|safe }}</dd>
         </dl>
         {{ session_schedule|safe }}
+        {% set fields = evidence_items|map(attribute="key")|list %}
+        {% if "deadline" in fields or "fee" in fields or "funding" in fields %}
+        <div class="evidence-links">
+          <span>{{ text("Official evidence", "官方依据") }}</span>
+          {% if "deadline" in fields %}<a href="#evidence-deadline">{{ text("Deadline", "截止日期") }}</a>{% endif %}
+          {% if "fee" in fields %}<a href="#evidence-fee">{{ text("Fees", "费用") }}</a>{% endif %}
+          {% if "funding" in fields %}<a href="#evidence-funding">{{ text("Funding", "资助") }}</a>{% endif %}
+        </div>
+        {% endif %}
         {% if unconfirmed %}
         <span class="note">{{ text("The application status is unconfirmed. Check the original announcement for updates.", "申请状态尚未核实，请查阅官网的最新公告。") }}</span>
         {% elif archived %}
@@ -95,12 +118,11 @@
         <section class="detail-panel source-evidence" id="official-source" tabindex="-1">
           <h2 data-i18n="detail.source">Official source</h2>
           {% if evidence_items %}<p class="muted" data-i18n="detail.source.original">Original source evidence is retained below for verification.</p>{% endif %}
-          {% set multiple_sources = evidence_items|selectattr("url")|rejectattr("url", "equalto", source_url)|list %}
           {% for item in evidence_items %}
-          <details class="evidence-item" id="evidence-{{ loop.index }}" open>
-            <summary data-i18n="{{ item.label }}">{{ item.title }}</summary>
+          <details class="evidence-item"{% if item.key %} id="evidence-{{ item.key|replace('_', '-') }}"{% endif %} open>
+            <summary id="evidence-{{ loop.index }}" data-i18n="{{ item.label }}">{{ item.title }}</summary>
             <blockquote{% if item.url %} cite="{{ item.url }}"{% endif %}>{{ item.text }}</blockquote>
-            {% if item.url and multiple_sources %}<a class="source-link" href="{{ item.url }}" target="_blank" rel="noopener" data-i18n="detail.content.source">Read the official details ↗</a>{% endif %}
+            {% if item.url %}<a class="source-link" href="{{ item.url }}" target="_blank" rel="noopener" aria-describedby="evidence-{{ loop.index }}" data-i18n="detail.quote.source">View source ↗</a>{% endif %}
           </details>
           {% endfor %}
           {% if source_url %}

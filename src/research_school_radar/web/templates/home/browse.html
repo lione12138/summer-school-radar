@@ -32,6 +32,7 @@
 {% for key, n in tier_counts.items() %}
   <a href="explore.html?funding={{ key }}" data-tier="{{ key }}"><span data-i18n="dir.{{ key }}">{{ key }}</span> <strong>{{ n }}</strong></a>
 {% endfor %}
+  <a href="funding.html"><span data-i18n="guide.funding">Funding and fees</span> {{ icon("arrow") }}</a>
 </nav>
 {% if view == "home" %}
   <div class="feature-layout">

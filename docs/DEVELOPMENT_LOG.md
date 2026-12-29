@@ -2104,3 +2104,13 @@ from indexing until their status resolves. Replaying the previous deployment
 also revealed English summaries on some Chinese archive pages and ticket
 offers based on converted fees. Use localized archive facts and keep the
 official source distinct from an application form.
+
+## 2026-12-29 · Search citations and funding comparisons
+
+The public release had 208 open editions. Of those, 72 linked to a different
+application destination from the organizer's source page. Label the actions
+separately and pair each quoted passage with a link that survives plain-text
+extraction. Named fragments survive changes to the order of the fields.
+Keep legacy URLs, RSS identifiers and the restrictions on training crawlers.
+The bilingual funding guide reuses public edition data so expired examples
+drop out during status refreshes. No new scan or model call is required.

@@ -391,6 +391,12 @@ secret 不会写入生成文件或提交。
 
 首页分别公开“来源最近扫描日期”和“截止状态刷新日期”。最近一次成功 full scan 超过 4 天时会显示延迟警告，避免把每日日期重算误解成每日重新抓取。来源页通过固定的 `health_id` 关联历史，来源更名或更换网址时应保留此标识。旧快照可用唯一名称或完全一致的网址关联，无法区分时重新累计。更换网址后重新尝试抓取。采集器标识、项目主键及审核缓存键保持独立。来源页展示最近成功日期和连续失败次数。
 
+**生成式搜索引用与资助指南**
+
+`robots.txt` 允许 OpenAI、Perplexity 和 Claude 的搜索及用户请求访问，继续限制 `GPTBot`、`ClaudeBot`、`Google-Extended` 等抓取。可选的 `llms.txt` 只提供公开入口和字段说明，避免复制会过期的项目清单。中英文 `funding.html` 按 `funding_tier` 统计开放项目，每档至多展示三个例子，提供主办方原文和当届详情的 `#official-source` 链接。发布前检查分组、例子、原文链接与证据锚点。
+
+`api/opportunities.json` 中的 `_citation` 说明如何引用 `language_urls.en`、`language_urls.zh-Hans`、项目来源 `source_url` 与申请入口 `application_url`。全站扫描日期 `source_scan_date` 可为空，`deadline_refresh_date` 是状态重算日。RSS 保留原始链接和 GUID，增加对应届次已生成的中英文详情链接。详情页提供 `#application-status` 和按实际证据生成的 `#evidence-fee` 等链接，旧编号仍然有效。浏览器回归测试包含关闭 JavaScript 后的引用跳转。
+
 CI 在 Python 3.10、3.12、3.13 上运行测试，同时执行 Ruff。发布前还会校验 sitemap URL、canonical、三方 reciprocal hreflang、站内链接、公开 API schema、programme 引用，以及内部审计文件没有进入 Pages。
 
 ### 浏览与发布校验

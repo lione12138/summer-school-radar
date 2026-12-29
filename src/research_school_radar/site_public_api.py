@@ -18,6 +18,7 @@ from .publication import (
 )
 from .site_components import financial_summary_short, public_location
 from .site_filters import support_types
+from .site_freshness import site_freshness
 from .site_paths import candidate_detail_href
 from .site_localization import language_urls
 from .site_seo import DATA_LICENSE, DATA_LICENSE_URL, SITE_URL
@@ -28,19 +29,39 @@ from .venue_facets import venue_facets
 def public_api_payload(
     candidates: list[Candidate],
     programme_by_edition: dict[str, dict[str, Any]] | None = None,
-    *, upcoming_candidates: list[Candidate] | None = None,
+    *,
+    upcoming_candidates: list[Candidate] | None = None,
+    scan_manifest: object = None,
 ) -> dict[str, Any]:
     """Return the stable, presentation-safe subset published as Summa's API.
 
     Scanner evidence, failed rules, review notes, and advisory model fields stay
     in build artifacts rather than being mixed into the public product API.
     """
+    today = current_date(date.today)
+    freshness = site_freshness(scan_manifest, today=today)
     return {
         "_license": DATA_LICENSE,
         "_license_url": DATA_LICENSE_URL,
         "_attribution": "Summa",
         "_canonical": SITE_URL,
-        "generated": current_date(date.today).isoformat(),
+        "generated": today.isoformat(),
+        "source_scan_date": _iso(freshness.source_scan_date),
+        "deadline_refresh_date": freshness.deadline_refresh_date.isoformat(),
+        "_citation": {
+            "detail": {"en": "language_urls.en", "zh-Hans": "language_urls.zh-Hans"},
+            "source": "source_url",
+            "apply": "application_url",
+            "guidance": (
+                "Cite the localized Summa edition and the official source. Upcoming calls have no edition page. "
+                "Check application_status, session deadlines, eligibility and funding conditions on the source "
+                "before applying. Competitive funding is not guaranteed."
+            ),
+            "dates": (
+                "source_scan_date is the last full site-wide scan, not verification of each listing. "
+                "deadline_refresh_date is the date application status was recalculated."
+            ),
+        },
         "upcoming_calls": [
             {**_browse_fields(c, (programme_by_edition or {}).get(edition_identity(c))),
              "title": c.title, "title_zh": c.title_zh, "type": c.type, "application_status": "not_open",

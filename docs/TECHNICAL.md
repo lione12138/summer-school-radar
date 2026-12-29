@@ -777,9 +777,29 @@ and the official source as `sameAs` when available. The application data has
 no verified public ticket purchase link, so the event markup omits `Offer`.
 Localized search snippets use verified edition dates, funding conditions and
 organizers to distinguish similarly named schools. The sitemap intentionally omits `lastmod` until per-page material
-change dates can be tracked accurately. `robots.txt` allows `OAI-SearchBot` for
-ChatGPT Search while continuing to disallow the separate training crawler
-`GPTBot`.
+change dates can be tracked accurately. `robots.txt` allows search and user
+retrieval by OpenAI, Perplexity and Claude. The existing restrictions on
+`GPTBot`, `ClaudeBot`, `Google-Extended` and other training agents still apply.
+
+### Search citations and funding answers
+
+The optional `llms.txt` links to public, canonical resources without copying
+time-sensitive listings. Both language trees contain a static `funding.html`.
+It counts only open public editions by `funding_tier` and illustrates each
+category with up to three examples linking to the original source and the
+edition's `#official-source`. Fee waivers, competitive support, paid places
+and unknown fees have distinct explanations. The build checks these counts,
+links and quotation targets against the published records.
+
+In `api/opportunities.json`, `_citation` documents the edition URLs under
+`language_urls.en` and `language_urls.zh-Hans`, the organizer's `source_url`
+and the separate `application_url`. The site-wide `source_scan_date` may be
+unknown. The `deadline_refresh_date` records when statuses were calculated.
+RSS items retain their original links and GUIDs. Alternate links use the
+actual rendered detail paths for the same edition. A detail page exposes
+`#application-status` and named evidence targets such as `#evidence-fee`
+only where the corresponding field is available. Numbered legacy fragments
+still work. The optional browser check follows citations with scripts disabled.
 
 Rows with a known application deadline include an `Add to calendar` link in the deadline column. The link downloads a standard `.ics` all-day calendar event for the application deadline, so users can import it into Apple Calendar, Google Calendar, Outlook, or another calendar client.
 

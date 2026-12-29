@@ -270,6 +270,25 @@ def check_library(page, output: Path | None, label: str) -> None:
     expect(page.locator("#opportunities")).to_be_visible()
 
 
+def check_funding_guide(page, root: str) -> None:
+    """The answers and their supporting quotations must work without JavaScript."""
+    page.goto(root + "funding.html")
+    check_width(page)
+    expect(page.locator("main [data-open-count]")).to_have_count(5)
+    link = page.locator('article a[href$="#official-source"]').first
+    if link.count():
+        link.click()
+        expect(page.locator("#official-source")).to_be_visible()
+        expect(page.locator("#application-status time[datetime]")).to_be_visible()
+        check_width(page)
+        jump = page.locator(".evidence-links a").first
+        if jump.count():
+            target = jump.get_attribute("href")
+            jump.click()
+            expect(page.locator(target + " blockquote")).to_be_visible()
+            check_width(page)
+
+
 def check_detail(page, url: str, output: Path | None, label: str) -> None:
     page.goto(url)
     check_width(page)
@@ -415,6 +434,9 @@ def check_fallback(browser, base: str) -> None:
 
 def check_site(browser, base: str, output: Path | None, label: str) -> None:
     for language in ("en", "zh"):
+        context = browser.new_context(java_script_enabled=False, viewport={"width": 360, "height": 900})
+        check_funding_guide(context.new_page(), base + language + "/")
+        context.close()
         for width in (360, 390, 768, 1440):
             context = browser.new_context(viewport={"width": width, "height": 900})
             page = context.new_page()
@@ -433,6 +455,7 @@ def check_site(browser, base: str, output: Path | None, label: str) -> None:
                 check_detail(page, root + detail, output, name)
                 check_planner(page, root, count, output, name)
             check_sources(page, root, output, name)
+            check_funding_guide(page, root)
             assert not errors, errors
             context.close()
     check_fallback(browser, base)

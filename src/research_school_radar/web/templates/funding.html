@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  {{ seo_head|safe }}
+  <script src="assets/js/i18n-boot.js"></script>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/programme.css">
+</head>
+<body class="topic-page">
+  {% from "components/icons.html" import icon %}
+  {% macro text(en, zh) -%}{% include "components/bilingual.html" %}{%- endmacro %}
+  {% macro label(key) -%}<span data-i18n="dir.{{ key }}">{{ key }}</span>{%- endmacro %}
+  {{ nav|safe }}
+  <header class="programme-hero" id="top">
+    <div class="wrap">
+      <div class="programme-path">
+        <a class="detail-back" href="explore.html">{{ icon("arrow") }}{{ text("All opportunities", "全部项目") }}</a>
+        <span data-i18n="guide.funding">Funding and fees</span>
+      </div>
+      <h1>{{ text("Which research schools offer funding?", "哪些暑校和短期科研项目提供资助？") }}</h1>
+      <p class="lead">{{ text(
+        "Start with the costs you would have to pay if you received no additional award. Check the course fee, accommodation, meals and travel separately.",
+        "先按没有拿到额外奖学金的情况做预算，再逐项核对课程费、住宿、餐食和往返交通。") }}</p>
+      <div class="programme-meta">
+        <span>{{ text("Application status as of", "申请状态更新于") }} <time datetime="{{ refreshed }}">{{ refreshed }}</time></span>
+        {% if scanned %}<span>{{ text("Last full source scan", "最近一次全站来源扫描") }} <time datetime="{{ scanned }}">{{ scanned }}</time></span>{% endif %}
+      </div>
+    </div>
+  </header>
+  <main id="main-content" tabindex="-1" class="wrap programme-main">
+    <div class="subject-columns">
+      <nav class="subject-index" aria-labelledby="open-label">
+        <h2 id="open-label">{{ text("Open applications", "开放申请的项目") }}</h2>
+        {% for group in groups %}
+        <a href="#{{ group.key }}">{{ label(group.key) }}<span>{{ group.count }}</span></a>
+        {% endfor %}
+        <a class="return-link" href="sources.html">{{ text("Sources and coverage", "来源与覆盖范围") }}{{ icon("arrow") }}</a>
+      </nav>
+      <div>
+        {% for group in groups %}
+        <section class="topic-group" id="{{ group.key }}" data-open-count="{{ group.count }}">
+          <div class="section-head">{{ icon("bookmark") }}<h2>
+            {% if group.key == "funded" %}{{ text("What does the organizer cover?", "主办方承担哪些费用？") }}
+            {% elif group.key == "competitive" %}{{ text("Does admission include a scholarship?", "录取就能拿到奖学金吗？") }}
+            {% elif group.key == "low-fee" %}{{ text("What does free registration cover?", "免注册费还要付哪些钱？") }}
+            {% elif group.key == "self-funded" %}{{ text("How much should I budget for a self-funded school?", "自费项目怎样估算总开支？") }}
+            {% else %}{{ text("What if the organizer does not list a fee?", "官网没有列出费用怎么办？") }}{% endif %}
+          </h2></div>
+          <p>
+            {% if group.key == "funded" %}{{ text(
+              "These schools offer support such as a stipend, a fee waiver or accommodation. Coverage varies. A school that provides meals and lodging may still ask you to pay for flights.",
+              "这类项目明确提供津贴、费用减免或食宿等支持。即使主办方提供住宿和餐食，往返机票也可能需要自理。") }}
+            {% elif group.key == "competitive" %}{{ text(
+              "Funding is not guaranteed. Check who qualifies, whether there is a separate grant deadline and what you would pay without an award.",
+              "录取不保证获得资助。请核对资助对象、是否需要单独申请、奖学金截止日期，以及未获资助时的费用。") }}
+            {% elif group.key == "low-fee" %}{{ text(
+              "Free registration removes the registration charge only. For free and low-fee schools, check whether the price includes accommodation, meals, materials or field trips.",
+              "免注册费只说明注册这一项免费。选择免费或低费用项目时，还要核实住宿、餐食、材料和实地考察是否另收费。") }}
+            {% elif group.key == "self-funded" %}{{ text(
+              "Use the fee for your applicant category and add any uncovered travel, lodging, meals and insurance. Check the original currency and the refund policy before paying.",
+              "从适用于你身份的收费档位开始，加上未含的交通、住宿、餐食和保险。付款前核实官网原币种价格和退款条件。") }}
+            {% else %}{{ text(
+              "An unspecified fee does not mean participation is free. Ask the organizer for the total charge, what it covers and when payment is due.",
+              "官网未说明费用，不能据此认定免费。请向主办方确认总价、包含的项目和付款期限。") }}{% endif %}
+          </p>
+          {% if group.examples %}
+          <p class="history-note">{{ text("Examples currently accepting applications", "当前开放申请的项目示例") }}</p>
+          <div class="edition-list">
+            {% for example in group.examples %}
+            {% set item = example.item %}
+            <article class="edition-card" data-edition="{{ item.edition_id }}">
+              <div>
+                <h3><a href="{{ example.href }}">{{ text(item.title, item.title_zh) }}</a></h3>
+                <p class="muted">{{ text(item.organizer, item.organizer_zh) }}</p>
+                <div class="subject-facts">
+                  {% if example.session_deadlines %}{{ text("Deadlines vary by session", "各时段分别截止") }}
+                  {% elif item.application_deadline %}<span>{{ text("Apply by", "申请截止") }} <time datetime="{{ item.application_deadline }}">{{ item.application_deadline }}</time></span>{% endif %}
+                </div>
+                <p class="subject-finance">
+                  <strong>{{ label(group.key) }}</strong> ·
+                  {% if group.key == "unresolved" %}{{ text("Costs need confirmation", "费用待核实") }}
+                  {% elif item.financial_summary == "Fee EUR 0" %}{{ text("No participation fee. Check other costs separately.", "免参加费，其他开支需单独核实。") }}
+                  {% else %}{{ text(item.financial_summary, item.financial_summary_zh) }}{% endif %}
+                </p>
+              </div>
+              <div class="card-actions">
+                <a class="return-link" href="{{ example.href }}#official-source">{{ text("View evidence", "查看证据") }}{{ icon("arrow") }}</a>
+                <a class="return-link" href="{{ item.source_url }}" rel="noopener">{{ text("Official source", "主办方原文") }} ↗</a>
+              </div>
+            </article>
+            {% endfor %}
+          </div>
+          {% endif %}
+          {% if group.count %}
+          <a class="return-link" href="explore.html?funding={{ group.key }}">{{ text("View all", "查看全部") }} {{ label(group.key) }} ({{ group.count }}) {{ icon("arrow") }}</a>
+          {% else %}<p class="history-note">{{ text("No open calls in this category today.", "这一类暂无开放项目。") }}</p>{% endif %}
+        </section>
+        {% endfor %}
+        <a class="return-link" href="#top">{{ text("Back to top", "返回顶部") }}{{ icon("arrow") }}</a>
+      </div>
+    </div>
+  </main>
+  {{ footer|safe }}
+  <script src="assets/js/i18n.js"></script>
+</body>
+</html>

@@ -30,23 +30,30 @@ from .urls import safe_external_url
 from .utils import topics_label
 
 
+EVIDENCE_FIELDS = (
+    ("deadline", "detail.deadline", "Application deadline"),
+    ("duration", "table.duration", "Duration"),
+    ("fee", "detail.fee.evidence", "Fee evidence"),
+    ("funding", "detail.funding.evidence", "Funding evidence"),
+    ("eligibility", "detail.eligibility.evidence", "Eligibility evidence"),
+    ("organizer", "detail.organizer.evidence", "Organizing team"),
+    ("coordinator", "detail.coordinator.evidence", "Course coordinator"),
+    ("application_link", "detail.application.evidence", "How to apply"),
+    ("mode", "detail.attendance.evidence", "Attendance details"),
+    ("application_instructions", "detail.track.application", "How to apply for this track"),
+)
+
+
 def _official_evidence(candidate: Candidate) -> dict[str, dict[str, str]]:
     """Prefer field-specific quotations, keeping older editions' evidence intact."""
     items = {}
     supplements = supplement_sources(candidate)
-    for key, label, title, legacy in (
-        ("deadline", "detail.deadline", "Application deadline", candidate.deadline_evidence),
-        ("duration", "table.duration", "Duration", candidate.duration_evidence),
-        ("fee", "detail.fee.evidence", "Fee evidence", candidate.fee_evidence),
-        ("funding", "detail.funding.evidence", "Funding evidence", candidate.funding_evidence),
-        # The eligibility summary may be editorial or translated, never quote it.
-        ("eligibility", "detail.eligibility.evidence", "Eligibility evidence", ""),
-        ("organizer", "detail.organizer.evidence", "Organizing team", ""),
-        ("coordinator", "detail.coordinator.evidence", "Course coordinator", ""),
-        ("application_link", "detail.application.evidence", "How to apply", ""),
-        ("mode", "detail.attendance.evidence", "Attendance details", ""),
-        ("application_instructions", "detail.track.application", "How to apply for this track", ""),
-    ):
+    # The eligibility summary may be editorial or translated, never quote it.
+    legacy_quotes = {
+        "deadline": candidate.deadline_evidence, "duration": candidate.duration_evidence,
+        "fee": candidate.fee_evidence, "funding": candidate.funding_evidence,
+    }
+    for key, label, title in EVIDENCE_FIELDS:
         if key == "mode" and candidate.source_layer != "discovery":
             if not registered_attendance_quote(candidate):
                 continue
@@ -64,7 +71,7 @@ def _official_evidence(candidate: Candidate) -> dict[str, dict[str, str]]:
         ):
             continue
         excerpt = candidate.evidence_excerpts.get(key, "").strip()
-        text = excerpt or legacy.strip()
+        text = excerpt or legacy_quotes.get(key, "").strip()
         if not text:
             continue
         if excerpt and key in supplements:
@@ -74,7 +81,7 @@ def _official_evidence(candidate: Candidate) -> dict[str, dict[str, str]]:
                 continue
         else:
             url = safe_external_url(evidence_url(candidate, key))
-        items[key] = {"label": label, "title": title, "text": text, "url": url}
+        items[key] = {"key": key, "label": label, "title": title, "text": text, "url": url}
     return items
 
 
@@ -86,12 +93,12 @@ def render_opportunity_detail(
 ) -> str:
     official = safe_external_url(candidate.application_link) or safe_external_url(candidate.source_url)
     status_label, status_class = candidate_status(candidate)
+    badge = bilingual(status_label, status_zh(status_label))
+    if status_class == "competitive":
+        badge = bilingual("Competitive funding · not guaranteed", "竞争性资助 · 不保证获得")
     has_session_deadlines = any(session.application_deadline for session in candidate.sessions)
     deadline = candidate.deadline.strftime("%d %b %Y") if candidate.deadline else "Deadline uncertain"
     deadline_cn = date_zh(candidate.deadline, uncertain="截止日期待确认")
-    if has_session_deadlines and candidate.deadline is not None:
-        deadline = f"Latest session deadline: {deadline}"
-        deadline_cn = f"最晚时段截止：{deadline_cn}"
     duration = duration_label(candidate)
     duration_cn = duration_label_zh(candidate)
     session_schedule = session_details(candidate) if candidate.sessions else ""
@@ -148,7 +155,10 @@ def render_opportunity_detail(
         archived=archived,
         unconfirmed=unconfirmed,
         status_class=status_class,
-        status=bilingual(status_label, status_zh(status_label)),
+        status=badge,
+        status_as_of=updated,
+        has_session_deadlines=has_session_deadlines,
+        deadline_iso=candidate.deadline.isoformat() if candidate.deadline else "",
         bilingual_title=bilingual(candidate.title, candidate.title_zh),
         organization=bilingual(
             " · ".join(filter(None, (credit, location))),

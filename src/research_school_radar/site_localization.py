@@ -136,7 +136,7 @@ def _rewrite_local_paths(soup: BeautifulSoup, root_prefix: str, *, directory: st
             while normalized.startswith("../"):
                 normalized = normalized[3:]
             if directory and normalized.startswith(("sources.html", "opportunities/", "programmes/", "topics/",
-                                                      "explore", "library", "saved.html")):
+                                                      "explore", "library", "saved.html", "funding.html")):
                 element[attr] = directory + normalized
                 continue
             if (

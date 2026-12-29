@@ -134,7 +134,7 @@ def generated_pages(output_dir: Path) -> list[str]:
     pages = ["", "sources.html", "en/", "en/sources.html", "zh/", "zh/sources.html"]
     for directory in (output_dir, *(output_dir / lang for lang in LANGUAGES)):
         for pattern in ("explore.html", "explore-[0-9]*.html", "library.html", "library-[0-9]*.html",
-                        "saved.html", "sources-[0-9]*.html"):
+                        "saved.html", "funding.html", "sources-[0-9]*.html"):
             pages.extend(p.relative_to(output_dir).as_posix() for p in sorted(directory.glob(pattern)))
     for prefix in ("opportunities", "programmes", "topics"):
         pages.extend(path.relative_to(output_dir).as_posix() for path in sorted((output_dir / prefix).glob("*.html")))

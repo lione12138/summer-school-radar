@@ -3,12 +3,15 @@ from __future__ import annotations
 from datetime import date, datetime, timezone
 from email.utils import format_datetime
 from html import escape
+import re
 from typing import Any, Callable
+from urllib.parse import unquote
 
 from .run_date import current_date
 from .models import Candidate
 from .programme_catalog import edition_identity
 from .publication import public_tier
+from .site_localization import language_urls
 from .site_seo import CANARY, SITE_URL
 from .urls import safe_external_url
 
@@ -21,6 +24,7 @@ def render_feed(
     duration: Callable[[Candidate], str],
     public_location: Callable[[str], str],
     topics_label: Callable[[list[str]], str],
+    detail_paths: dict[str, str] | None = None,
 ) -> str:
     """An RSS 2.0 feed so people can subscribe instead of visiting the page."""
     configured_site_url = safe_external_url((site_config or {}).get("site_url"))
@@ -32,7 +36,8 @@ def render_feed(
         _candidate_feed_item(item, duration, public_location, topics_label)
         for item in candidates if public_tier(item) in included
     ])[:40]
-    item_xml = "".join(_feed_item_xml(item, site_url) for item in items)
+    published = detail_paths or {}
+    item_xml = "".join(_feed_item_xml(item, site_url, published.get(item["edition"])) for item in items)
     built = format_datetime(datetime.now(timezone.utc))
     return (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -98,7 +103,19 @@ def _dedupe_feed_items(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return deduped
 
 
-def _feed_item_xml(item: dict[str, Any], site_url: str) -> str:
+def _detail_links(path: str | None) -> str:
+    # Scanner titles can differ from published titles. Only the display build
+    # knows which edition pages exist and which filename each one uses.
+    if not path or not re.fullmatch(r"opportunities/[\w-]+\.html", unquote(path)):
+        return ""
+    urls = language_urls(path)
+    return "".join(
+        f'      <atom:link rel="alternate" hreflang="{lang}" type="text/html" href="{escape(urls[lang])}"/>\n'
+        for lang in ("en", "zh-Hans")
+    )
+
+
+def _feed_item_xml(item: dict[str, Any], site_url: str, detail_path: str | None) -> str:
     published = item["date"]
     pub_date = format_datetime(
         datetime(published.year, published.month, published.day, tzinfo=timezone.utc)
@@ -109,6 +126,7 @@ def _feed_item_xml(item: dict[str, Any], site_url: str) -> str:
         "    <item>\n"
         f"      <title>{escape(item['title'])}</title>\n"
         f"      <link>{escape(link)}</link>\n"
+        f"{_detail_links(detail_path)}"
         f'      <guid isPermaLink="false">{escape(guid)}</guid>\n'
         f"      <summa:id>{escape(item['edition'])}</summa:id>\n"
         f"      <category>{escape(item['tag'])}</category>\n"

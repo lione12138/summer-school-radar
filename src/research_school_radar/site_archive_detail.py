@@ -16,6 +16,7 @@ from .localization import mode_zh, topics_label_zh
 from .programme_catalog import programme_path
 from .site_assets import render_template
 from .site_components import bilingual
+from .site_detail import EVIDENCE_FIELDS
 from .site_layout import footer_section, site_nav
 from .site_localization import language_urls
 from .site_programme import _edition_dates, _edition_deadline, _edition_status
@@ -45,28 +46,27 @@ def _url(tag: Tag | None, key: str = "href") -> str:
 
 def _evidence(doc: BeautifulSoup) -> list[dict[str, str]]:
     items = []
-    labels = {
-        "detail.fee.evidence", "detail.funding.evidence", "detail.eligibility.evidence",
-        "detail.deadline", "table.duration", "detail.source", "detail.track.application",
-        "detail.organizer.evidence", "detail.coordinator.evidence", "detail.application.evidence",
-        "detail.attendance.evidence",
-    }
+    # Reconstruct named fragments from the original field, never its old position.
+    keys = {label: key for key, label, _ in EVIDENCE_FIELDS}
+    assigned = set()
     for item in doc.select(".evidence-item"):
         heading, quote_tag = item.select_one("summary"), item.select_one("blockquote")
         if not quote_tag or not quote_tag.get_text(strip=True):
             continue
         label = str(heading.get("data-i18n")) if heading else ""
         items.append({
-            "label": label if label in labels else "detail.source",
+            "key": keys.get(label, "") if label not in assigned else "",
+            "label": label if label in keys else "detail.source",
             "title": heading.get_text(strip=True) if heading else "Official source",
             "text": quote_tag.get_text().strip(),
             "url": _url(item.select_one("a")) or _url(quote_tag, "cite"),
         })
+        assigned.add(label)
     # The earliest editions stored original quotations in bilingual paragraphs.
     for paragraph in doc.select('h2[data-i18n="detail.source"] ~ p:not([data-i18n])'):
         text, _ = _pair(paragraph)
         if text:
-            items.append({"label": "detail.source", "title": "Official source", "text": text, "url": ""})
+            items.append({"key": "", "label": "detail.source", "title": "Official source", "text": text, "url": ""})
     return items
 
 
@@ -158,6 +158,10 @@ def refresh_archive_detail(
     eligibility = _pair(doc.select_one('[data-i18n="detail.eligibility"] + p'),
                         ("Eligibility was not recorded for this edition.", "本届没有已核实的资格说明。"))
     deadline = _edition_deadline(edition, label=False)
+    deadline_iso = edition.get("deadline") if deadline[0] else ""
+    if not deadline_iso:
+        deadline = _pair(doc.select_one(".deadline-value"), ("Deadline uncertain", "截止日期待确认"))
+    updated = current_date(date.today).isoformat()
     duration = doc.select_one(".attendance-dates") or doc.select_one(".detail-facts > span:first-child:not(.status-badge)")
     dates = _pair(duration, _edition_dates(edition))
     if len(edition.get("sessions") or []) > 1 and not duration:
@@ -174,15 +178,15 @@ def refresh_archive_detail(
         organization=bilingual(f"{programme['organizer']} · {location}",
                                f"{programme.get('organizer_zh') or programme['organizer']} · {location_zh}"),
         duration=bilingual(*dates), mode=bilingual(mode or "Mode uncertain", mode_zh(mode)),
-        deadline=bilingual(*_pair(doc.select_one(".deadline-value"), deadline if deadline[0] else (
-            "Deadline uncertain", "截止日期待确认"))),
+        status_as_of=updated, deadline=bilingual(*deadline), deadline_iso=deadline_iso,
+        has_session_deadlines=any(s.get("application_deadline") for s in edition.get("sessions") or [] if isinstance(s, dict)),
         summary=bilingual(*summary), eligibility=bilingual(*eligibility),
         evidence_items=_evidence(doc), detail_sections=_sections(doc, source), source_url=source,
         financial_summary=bilingual(*_pair(doc.select_one(".decision-value"), (
             edition.get("financial_summary") or "Fee not stated", edition.get("financial_summary_zh") or ""))),
         session_schedule=_schedule(doc), location=bilingual(location, location_zh),
         topics=bilingual(topics_label(topics) or "Research training", topics_label_zh(topics) or "科研训练"),
-        footer=footer_section(current_date(date.today).isoformat(), root="../"),
+        footer=footer_section(updated, root="../"),
     )
     write_text_atomic(target, html)
     return True
