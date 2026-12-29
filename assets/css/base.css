@@ -218,3 +218,15 @@ footer.site .col { overflow-wrap: anywhere; }
   footer.site .col:last-child { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0 20px; }
   footer.site .col:last-child h4 { width: 100%; }
 }
+
+.research-guides { margin: 0 0 40px; }
+.research-guides h2 { font: 700 1.5rem/1.4 var(--heading); margin: 0; padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
+.research-guides > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 0 32px; }
+.research-guides a {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 16px 0; border-bottom: 1px solid var(--line); color: var(--ink);
+  text-decoration: none; overflow-wrap: anywhere;
+}
+.research-guides a:hover strong, .research-guides a:focus-visible strong { text-decoration: underline; }
+.research-guides small { display: block; margin-top: 4px; font-size: .875rem; color: var(--muted); }
+.research-guides .icon { color: var(--signal); }

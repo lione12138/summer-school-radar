@@ -2503,7 +2503,9 @@
       "cities": [],
       "venues": [],
       "location_basis": "unknown",
-      "levels": [],
+      "levels": [
+        "undergraduate"
+      ],
       "benefits": [
         "salary",
         "lodging",
@@ -4439,7 +4441,9 @@
       "cities": [],
       "venues": [],
       "location_basis": "unknown",
-      "levels": [],
+      "levels": [
+        "undergraduate"
+      ],
       "benefits": [
         "salary"
       ],
@@ -6232,7 +6236,9 @@
         "University of Illinois Urbana-Champaign, Urbana, IL"
       ],
       "location_basis": "unknown",
-      "levels": [],
+      "levels": [
+        "undergraduate"
+      ],
       "benefits": [
         "salary"
       ],
@@ -7119,7 +7125,9 @@
       "cities": [],
       "venues": [],
       "location_basis": "unknown",
-      "levels": [],
+      "levels": [
+        "undergraduate"
+      ],
       "benefits": [
         "salary",
         "lodging",
