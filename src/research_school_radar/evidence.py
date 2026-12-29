@@ -6,7 +6,7 @@ import re
 from typing import Any, Iterable
 from urllib.parse import urlsplit, urlunsplit
 
-from .models import Candidate
+from .models import Candidate, Page
 from .urls import safe_external_url
 
 
@@ -73,6 +73,20 @@ def evidence_url(candidate: Candidate, field: str) -> str:
         if url := candidate.evidence_sources.get(key):
             return url
     return candidate.source_url
+
+
+def verified_eligibility_parts(row: Candidate, page: Page) -> tuple[str, ...]:
+    """A set of independent FAQ quotations remains separate at audit time."""
+    parts = tuple(row.eligibility.split("\n\n"))
+    if (not 2 <= len(parts) <= 4 or page.stale_if_error or not row.programme_key
+            or page.source.programme_key != row.programme_key or row.source_layer != "1"
+            or page.source.layer != "1" or row.type != "summer_research_programme"
+            or page.url != evidence_url(row, "eligibility") or page.url != page.source.url
+            or page.source.source_id != row.registry_id
+            or parts[0] != row.evidence_excerpts.get("eligibility")
+            or not all(0 < len(part) <= 1000 and part in page.text for part in parts)):
+        return ()
+    return parts
 
 
 def linked_date_sources(candidate: Candidate) -> dict[str, str]:

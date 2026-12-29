@@ -9,6 +9,7 @@ from dataclasses import asdict, dataclass
 import re
 from typing import TYPE_CHECKING
 
+from .affiliate_fees import affiliate_prices
 from .fee_extraction import _fee_currency, _labelled_prices, _parse_amount
 from .stipend_terms import STATION_HOUSING, stipend_terms
 from .financial_evidence import (
@@ -261,6 +262,8 @@ def financial_terms(candidate: Candidate) -> FinancialTerms:
         accommodation = travel = 'not_covered'
         if includes_lunch_and_excursions(candidate):
             meals = 'lunch_included'
+    if affiliate_prices(candidate):
+        meals = 'lunch_included'
     package = paid_room_and_board(candidate)
     if package:
         accommodation = meals = "included" if package == "lodging_charge" else package
@@ -322,6 +325,8 @@ def student_prices(candidate: Candidate) -> tuple[str, str] | None:
     """Keep the general tariff when a discount or exemption only applies to specific students."""
     if not candidate.fee or candidate.funding_available is True or not candidate.fee_eur:
         return None
+    if affiliation := affiliate_prices(candidate):
+        return affiliation
     rates = verified_student_rates(candidate.fee_evidence)
     if rates and rates[1] == candidate.fee and int(rates[1][:-1]) == candidate.fee_eur:
         return (f"Standard €{candidate.fee_eur:.0f} · Final-year bachelor’s, master’s and PhD students €{rates[3]} "

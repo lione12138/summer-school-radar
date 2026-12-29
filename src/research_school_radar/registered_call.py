@@ -352,6 +352,10 @@ def labelled_call(page: Page) -> dict:
             return cohort
     soup = visible_programme_html(page)
     text = _text(soup)
+    if "Field Season:" in text and "Participants may attend for" in text:
+        from .session_options import field_session_options
+        if options := field_session_options(page, soup, text):
+            return options
     if "Day 0 (Onboarding)" in text and "Deadline(s): Application:" in text:
         from .residential_call import teaching_days
         if call := teaching_days(page, soup, text):

@@ -13,7 +13,7 @@ from urllib.parse import urlsplit
 
 from .date_extraction import _all_deadlines, _date_ranges, _safe_parse_date
 from .edition_links import _links, _usable, visible_programme_html
-from .evidence import evidence_url
+from .evidence import evidence_url, verified_eligibility_parts
 from .extract import _deadline_status_from_text, extract_candidate
 from .models import Candidate, Page
 from .partner_award import partner_award
@@ -52,7 +52,10 @@ def _documented_intake(root: Page, pages: dict[str, Page], primary: Candidate | 
     details = pages.get(roles.get("programme"))
     application = pages.get(roles.get("application"))
     support = pages.get(roles.get("support"))
-    if primary is not None:
+    if primary and primary.type == "summer school" and set(roles) == {"application", "programme"}:
+        from .school_timetable import school_timetable
+        row = school_timetable(root, application, details, primary)
+    elif primary is not None:
         if (set(roles) != {"programme"} or primary.type != "summer_research_programme"
                 or primary.start_date or primary.end_date or primary.duration_days or not primary.deadline):
             return None
@@ -65,6 +68,12 @@ def _documented_intake(root: Page, pages: dict[str, Page], primary: Candidate | 
           and set(roles) == {"application", "programme"} and root.source.name.endswith(" Fellowship")):
         from .fellowship_documents import fellowship_documents
         row = fellowship_documents(root, application, details, profile)
+    elif reasons == ["missing_schedule_and_deadline"] and set(roles) == {"application"}:
+        from .linked_placement import fellowship_application
+        row = fellowship_application(root, application, profile)
+    elif reasons == ["research_cohort_unconfirmed"] and set(roles) == {"application", "programme", "support"}:
+        from .placement_faq import placement_faq
+        row = placement_faq(root, application, details, support, profile)
     elif reasons not in (["programme_type_unconfirmed"], ["missing_schedule_and_deadline"]):
         return None
     elif set(roles) == {"application", "programme", "support"}:
@@ -81,7 +90,10 @@ def _documented_intake(root: Page, pages: dict[str, Page], primary: Candidate | 
                   "fee_evidence", "funding_evidence", "funding_scope", "eligibility"):
         quote = getattr(row, field)
         page = pages.get(evidence_url(row, field))
-        if quote and (not page or quote not in page.text):
+        if field == "eligibility" and "\n\n" in quote and row.evidence_excerpts.get("eligibility"):
+            if not page or not verified_eligibility_parts(row, page):
+                return None
+        elif quote and (not page or quote not in page.text):
             return None
     if row.start_date:
         edition = row.start_date.year

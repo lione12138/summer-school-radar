@@ -9543,6 +9543,8 @@ sources:
     source_type: research_training_provider
     programme_key: uic-pharmacy-surf
     follow_links: false
+    evidence_urls:
+      application: https://surf.pharmacy.uic.edu/apply/
     keywords: [pharmacy, pharmaceutical sciences]
     notes: Check the dates and faculty research assignments for the pharmacy summer fellowship.
     notes_zh: 核对药学院暑期研究日期及导师课题分配。
@@ -9997,6 +9999,10 @@ sources:
     source_type: research_training_provider
     programme_key: virginia-biomedical-srip
     follow_links: false
+    evidence_urls:
+      application: https://med.virginia.edu/education/biomedical-sciences/summer-research-internship-program/how-to-apply
+      programme: https://med.virginia.edu/education/biomedical-sciences/summer-research-internship-program/about
+      support: https://med.virginia.edu/education/biomedical-sciences/summer-research-internship-program/frequently-asked-questions
     keywords: [biomedical sciences, laboratory research]
     notes: Verify the SRIP application and distinguish it from the separate cancer centre internship.
     notes_zh: 核对生物医学 SRIP 独立申请要求，与癌症中心另设的科研项目区分。
@@ -10096,6 +10102,9 @@ sources:
     source_type: research_training_provider
     programme_key: thrace-bio3ms
     follow_links: false
+    evidence_urls:
+      application: https://bio3ms.kedivim.duth.gr/registration/
+      programme: https://bio3ms.kedivim.duth.gr/course-schedule/
     keywords: [biomaterials, molecular science]
     notes: Bio-inspired molecules and materials course in Kavala. Verify the registration window for this course.
     notes_zh: 色雷斯德谟克利特大学卡瓦拉仿生分子与材料课程，核对本课的报名期限。

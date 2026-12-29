@@ -24,6 +24,7 @@ from .discovery_input import verified_discovery_claims
 from .evidence import (
     APPLICATION_ACTION,
     candidate_documents, document_key, document_owners, evidence_url, is_discovery_item, is_discovery_track,
+    verified_eligibility_parts,
     linked_date_sources, required_page_quotes, supplement_sources,
 )
 from .utils import clean_space, content_hash, load_yaml
@@ -354,6 +355,13 @@ def build_evidence_packet(
             if not quote:
                 continue
         parts = (quote,)
+        if label == "eligibility_extract" and "\n\n" in value and candidate.evidence_excerpts.get("eligibility"):
+            matches = [p for p in pages if p.url == url]
+            if len(matches) != 1 or (False, document_key(url)) in shared_docs:
+                continue
+            parts = verified_eligibility_parts(candidate, matches[0])
+            snippets.extend((label, url, part) for part in parts)
+            continue
         # A language or mandatory attendance requirement often follows a long
         # enrolment list. Split only a literal, single-document quotation.
         if (label == "eligibility_extract" and candidate.source_layer == "1"
@@ -388,10 +396,12 @@ def build_evidence_packet(
             if len(action) <= config.max_chars_per_snippet:
                 snippets.append(("application_anchor", page.url, action))
         # A registered venue can sit behind several high-scoring windows
-        # from the call. Cite its own literal statement within the same cap.
+        # from the call. A sentence that already proves attendance and venue
+        # on this page needs only one slot in the bounded evidence packet.
         if (location and not discovery and not page.stale_if_error
                 and doc == document_key(evidence_url(candidate, "location"))
                 and candidate.location and candidate.location in location
+                and ("mode_evidence", page.url, location) not in snippets
                 and len(location) <= config.max_chars_per_snippet and location in clean_space(page.text)):
             snippets.insert(0, ("location_evidence", page.url, location))
         windows = _relevant_page_windows(page.text, candidate.title, config)

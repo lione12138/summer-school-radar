@@ -2001,3 +2001,29 @@ prior records, previous 150-source replay and financial and tier projections
 for 507 display and 522 scanner records were unchanged. These are offline
 comparisons on a selected sample. Model audit and publication of candidates
 remain with the full scan. The registry and production snapshots were left intact.
+
+### 2026-12-29 — Following 29 student deadline and application signals
+
+Replayed the same 250 source pages with nine registered supporting pages.
+Added six official companions across three existing sources, keeping the
+registry at 1,000 entries. The 29 selected signals yielded eight additional
+records. UIC and Virginia qualified provisionally as funded, Dayton as
+competitive and Bio3Ms as self-funded. UC Scholars lacked attendance and
+confirmed opening evidence. Fox Chase had conflicting matriculation years.
+The NIST site options and Santa Susana tuition options remain private.
+Another three leads had dated closure or pending-opening evidence.
+
+On the 250-source replay, extraction rose from 72 to 80 and open deadline
+status from 42 to 49. Provisional classifications rose from 28 to 32.
+All 130 applicable cutoff, duration, mode and financial quotes reached
+the audit packets. A duplicate attendance and location quote had displaced
+the Virginia summary. Deduplication now preserves the summary alongside
+four eligibility excerpts, including exceptions for international students
+and recent graduates. Checked 70 literal snippets and one HTML application
+anchor for the new records and rendered eight localized detail pages.
+
+The earlier 150-source replay, the original 72 records and financial
+projections for 1,029 snapshot rows stayed unchanged. Historical fixtures
+retained 35/38 page detections and 6/9 eligible classifications, with zero
+false positives. The three known ECMWF misses remain. No live model audit
+or production snapshot replacement was performed in this replay.

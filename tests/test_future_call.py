@@ -139,3 +139,21 @@ def test_application_hints_never_merge_pages_or_survive_ineligible_rows():
                 summarize(prompt, page()), summarize(page(ROUTE, dates="", stale=True)),
                 summarize(page("Application deadline: January 8, 2027."))):
         assert "application_hint" not in row
+
+
+def test_remaining_registration_link_does_not_override_an_elapsed_registration_window():
+    closed = "Registration is open until 15. November 2026, 23:00 CET. "
+    assert summarize(page(closed + ROUTE + closed))["future_call_signal"] == "closed_deadline"
+    for text in ("Grant " + closed, "Early bird " + closed, closed + "Deadline: 15 January 2027.",
+                 closed + "Registration is open until January 1, 2027.", closed + "New applications are now open.",
+                 closed + "Another course March 1–5, 2027."):
+        assert future_call_signal(page(text + ROUTE), DAY) != "closed_deadline"
+
+
+def test_expected_opening_does_not_imply_applications_are_already_accepted():
+    notice = ("The application portal for summer 2027 is scheduled to be opened by January 10, 2027 "
+              "with an application deadline of February 1, 2027. ")
+    assert summarize(page(notice + ROUTE, dates=""))["application_hint"] == "pending_call"
+    assert summarize(page("Applications for the next cycle will open soon. " + ROUTE, dates=""))["application_hint"] == "pending_call"
+    assert summarize(page(notice + "Applications are now open.", dates=""))["application_hint"] == "check_call"
+    assert summarize(page("Scholarship " + notice[4:] + ROUTE, dates=""))["application_hint"] != "pending_call"

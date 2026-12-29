@@ -2017,3 +2017,23 @@ record and an `application_signal` gets an `application_hint`. Values are
 `keywords_only` and `check_call`. Multiple matching pages or conflicting
 dates require inspection. These hints prioritize investigation only.
 They provide no deadline, eligibility or funding evidence to publication.
+
+When an application button survives the deadline, the private hint checks
+the dated general registration window. A scheduled portal opening is only
+a follow-up signal. Confirm the actual cutoff using a student submission
+instruction or a named application period. Exclude reference submissions,
+selection rounds, tuition balances and decisions from that cutoff.
+
+For registered placements, `placement_calendar.py` reconciles a programme
+calendar with the applicant window. `linked_placement.py` and
+`placement_faq.py` use only the configured guide, programme and support
+pages. A collapsed FAQ answer must belong to a unique, visible control.
+Keep up to four verified eligibility quotes separate in the audit packet.
+When one sentence supports both location and attendance, cite it once.
+
+The course timetable can corroborate the on-site dates and fee schedule.
+Compare the standard charge against the directory limits before applying
+any student discounts. A credited deposit is part of that charge.
+`session_options.py` preserves selectable periods for review when prices
+vary by session or different sites require separate applications. Keep
+unresolved conditions out of the public directory and feeds.

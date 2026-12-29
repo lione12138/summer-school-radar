@@ -3,7 +3,7 @@ from datetime import date
 import re
 from urllib.parse import urljoin, urlsplit
 
-from .date_extraction import _NAMED_DATE, _OPTIONAL_WEEKDAY, _date_ranges, _safe_parse_date
+from .date_extraction import _MONTH_NAME, _NAMED_DATE, _OPTIONAL_WEEKDAY, _date_ranges, _safe_parse_date
 from .edition_links import visible_programme_html
 from .models import Page
 from .urls import safe_external_url
@@ -50,8 +50,15 @@ _CLOSED = re.compile(
     r"\b(?:(?:applications?|registration) (?:are |is |have |has |now |already |been )*"
     r"(?:closed|ended|no longer accepted)|no longer accepting applications)\b", re.I,
 )
-_SOON = re.compile(r"\b(?:applications?|registration) (?:will open|opens?|opening) soon\b", re.I)
+_SOON = re.compile(r"\b(?:applications?|registration) (?:for the next cycle )?(?:will open|opens?|opening) soon\b", re.I)
+_PLANNED = re.compile(
+    rf"\bapplication portal (?:for (?:summer )?20\d\d )?is scheduled to (?:be opened|open) "
+    rf"(?:by|on) ({_NAMED_DATE})\b", re.I,
+)
 _LIVE = re.compile(r"\b(?:applications?|registration) (?:are |is )?(?:now open|open now)\b", re.I)
+_CUTOFF_DATE = rf"(?:{_NAMED_DATE}|\d{{1,2}}\. {_MONTH_NAME} 20\d{{2}})"
+_REGISTRATION = re.compile(rf"\bregistration (?:is )?open until ({_CUTOFF_DATE})\b", re.I)
+_OTHER_CUTOFF = re.compile(rf"\bdeadline\s*:\s*({_CUTOFF_DATE})\b", re.I)
 _UNCLEAR = re.compile(r"\b(?:applications? (?:are )?due|apply by|deadline\s*:?\s*(?:[a-z]{3,10}\.?\s+)?\d+)\b", re.I)
 _SECONDARY = re.compile(
     r"\b(?:financial (?:aid|support)|funding|scholarships?|grants?|bursar(?:y|ies)|travel|visa|fees?|"
@@ -114,8 +121,14 @@ def application_hint(page: Page, today: date) -> str:
         return "check_call"
     due = next(iter(cutoffs), None)
     opens = next(iter(openings), None)
+    planned = {_safe_parse_date(m[1]) for m in general(_PLANNED)}
+    if planned:
+        # "By" is an estimate, not a confirmed first day of application.
+        if (len(planned) != 1 or None in planned or opens or min(planned) <= today
+                or (due and min(planned) >= due)):
+            return "check_call"
     closed = any(general(_CLOSED))
-    pending = any(general(_PENDING)) or any(general(_SOON)) or bool(opens and opens > today)
+    pending = any(general(_PENDING)) or any(general(_SOON)) or bool(planned or (opens and opens > today))
     if ((due and opens and opens >= due) or (closed and (pending or (due and due >= today)))
             or (pending and due and due < today) or ((closed or pending or (due and due < today)) and any(general(_LIVE)))):
         return "check_call"
@@ -154,6 +167,17 @@ def future_call_signal(page: Page, today: date) -> str:
         return "check_dates"
     if pending:
         return "pending_call"
+    # A retained button does not reopen a dated registration window. A price
+    # deadline or a different round on the same page cannot close it either.
+    windows = [m for m in _REGISTRATION.finditer(text) if not _secondary(text, *m.span())]
+    if windows:
+        cutoffs = {_safe_parse_date(re.sub(r"^(\d{1,2})\. ", r"\1 ", m[1]))
+                   for m in [*windows, *_OTHER_CUTOFF.finditer(text)]}
+        if (len(periods) == 1 and len(cutoffs) == 1 and None not in cutoffs and cutoffs.pop() < today
+                and not _DATE_HINT.search(text) and not _LIVE.search(text)
+                and not re.search(r"\b(?:extended|reopened|another round|late registrations?)\b", text, re.I)):
+            return "closed_deadline"
+        return "check_dates"
     if _DATE_HINT.search(text):
         return "check_dates"
     if soup and _has_route(soup, page):

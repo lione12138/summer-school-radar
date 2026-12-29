@@ -8,6 +8,17 @@ from .models import Candidate
 from .programme_sessions import FELLOWSHIP_LENGTH
 
 _AMOUNT = r"\$[1-9]\d*(?:,\d{3})*"
+RESIDENT_PAY = re.compile(
+    rf"Financial support is provided to participants as a stipend or wage in the amount of (?P<pay>{_AMOUNT}) "
+    r"\(pre-tax dollars\) for research work during the (?P<weeks>\d{1,2})-week experience\. "
+    r"In addition, housing is provided at no cost to the participant\. "
+    r"We also arrange the most economical roundtrip travel to the program\."
+)
+CAMPUS_PAY = re.compile(
+    r"(?P<name>[A-Z]{2,10}) participants will receive compensation of (?P<pay>\$[1-9]\d*(?:,\d{3})*) "
+    r"for the (?P<weeks>\d{1,2})[- ]week period\. T ?he (?P=name) program(?:me)? will pay for travel "
+    r"to/from (?P<campus>[A-Z]{2,10}) at the beginning/end of the summer ?\."
+)
 COMPETITIVE_BOARD = re.compile(
     r"Competitive stipends are provided to participants plus room and board in a University dormitory\."
 )
@@ -18,6 +29,17 @@ CAMPUS_SUPPORT = re.compile(
 )
 RESIDENTIAL_PAY = re.compile(rf"Earn a (?P<pay>{_AMOUNT}) stipend over a (?P<weeks>\d{{1,2}})[- ]week period\.")
 COMPLETION = re.compile(rf"({_AMOUNT}) stipend upon successful completion of the program\b")
+COMPLETION_ALLOWANCE = re.compile(
+    rf"An? (?P<stipend>{_AMOUNT}) stipend upon successful completion of the REU\. "
+    r"Housing in (?P<campus>[A-Z]{2,10}) student dorms\. Participants will be housed in "
+    r"single or double rooms in the same building\. Partial meal allowance\. "
+    r"Dining options on campus are limited during the summer, but participants will receive "
+    rf"a small allowance for meals on campus\. Allowance for travel funds up to (?P<travel>{_AMOUNT}) "
+    r"roundtrip \(either by land or air\) to attend the REU\."
+)
+NSF_AUDIENCE = "NSF funding is for U.S. citizens, permanent residents or U.S. nationals."
+HOUSING_SUPPORT = re.compile(rf"Scholarship/stipend: ({_AMOUNT}) Housing: Housing support included ?\.")
+STIPEND_MINIMUM = re.compile(rf"Stipend of at least ({_AMOUNT})")
 COSTS = re.compile(
     r"\bAll costs associated with participation in the (20\d{2}) ([A-Z]+) Cohort "
     r"will be fully covered by ([\w -]{2,70}), including transportation, housing, and meals\."
@@ -143,7 +165,35 @@ def stipend_terms(c: Candidate) -> StipendTerms | None:
                 accommodation="covered", travel="offered",
             )
         return None
+    if (c.type == "summer_research_programme" and "travel support" in c.funding_type
+            and quote == c.funding_scope and (award := CAMPUS_PAY.fullmatch(quote))
+            and abs(int(award["weeks"]) * 7 - c.duration_days) <= 3):
+        return StipendTerms(
+            f"{award['pay']} compensation · Round-trip travel covered",
+            f"报酬 {award['pay']} · 提供往返交通", travel="covered",
+        )
     if c.type == "summer_research_programme" and "housing" in c.funding_type:
+        if (quote == c.funding_scope and (award := RESIDENT_PAY.fullmatch(quote))
+                and abs(int(award["weeks"]) * 7 - c.duration_days) <= 3):
+            return StipendTerms(
+                f"{award['pay']} before tax · Housing covered · Round-trip travel arranged",
+                f"税前报酬 {award['pay']} · 免费住宿 · 安排往返交通",
+                accommodation="covered", travel="offered",
+            )
+        if (c.funding_scope == NSF_AUDIENCE and NSF_AUDIENCE in c.eligibility
+                and (award := COMPLETION_ALLOWANCE.fullmatch(quote))
+                and "travel support" in c.funding_type and c.organizer == c.location
+                and c.organizer in c.duration_evidence):
+            return StipendTerms(
+                f"{award['stipend']} stipend on completion · US citizenship, national or permanent resident status "
+                f"required for NSF funding · Dorm housing · Partial meal allowance · Travel up to {award['travel']}",
+                f"完成项目后发放 {award['stipend']} 津贴 · NSF 资助仅限美国公民、美国国民或永久居民"
+                f" · 提供宿舍和部分餐补 · 差旅补助上限 {award['travel']}",
+                "covered", "unknown", "offered",
+            )
+        if quote == c.funding_scope and (award := HOUSING_SUPPORT.fullmatch(quote)):
+            return StipendTerms(f"{award[1]} stipend · Housing support included",
+                                f"津贴 {award[1]} · 含住宿支持", "conditional")
         if quote == c.funding_scope and COMPETITIVE_BOARD.fullmatch(quote):
             return StipendTerms(
                 "Competitive stipend and campus room and board · Amount not stated",
@@ -215,6 +265,9 @@ def stipend_terms(c: Candidate) -> StipendTerms | None:
                 + (" · 提供项目相关交通补助" if travel else ""),
                 "conditional", travel="offered" if travel else "unknown",
             )
+    if (c.type == "summer_research_programme" and c.funding_scope == quote
+            and (award := STIPEND_MINIMUM.fullmatch(quote))):
+        return StipendTerms(f"Stipend of at least {award[1]}", f"津贴至少 {award[1]}")
     if not c.funding_scope and (award := LIVING.fullmatch(quote)) and award[1] in c.title:
         return StipendTerms(f"{award[2]} summer living stipend", f"暑期生活津贴 {award[2]}")
     if not quote or quote.replace(" … ", " ") != c.funding_scope.replace(" … ", " "):

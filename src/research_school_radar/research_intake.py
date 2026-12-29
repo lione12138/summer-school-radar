@@ -237,10 +237,15 @@ def recover_intake(page: Page, rejected: list[str], prior: Candidate | None) -> 
     # Without a date or duration the edition join would discard this call.
     # Only try to complete an unambiguous student deadline, never supersede
     # an existing period, attendance decision, conflicting terms or fee.
+    undated = bool(prior and not prior.deadline and not prior.application_opens and not prior.deadline_evidence
+                   and not prior.opening_evidence and prior.mode == "uncertain"
+                   and prior.location == page.source.region and not prior.funding_scope
+                   and prior.deadline_status in ("not_open", "closed"))
     if prior and (prior.type != "summer_research_programme" or prior.start_date or prior.end_date
                   or prior.duration_days or prior.flexible_research_dates or prior.sessions
                   or prior.duration_evidence or prior.source_conflicts
-                  or not prior.deadline or prior.deadline_status != "open" or prior.funding_available is False
+                  or (not undated and (not prior.deadline or prior.deadline_status != "open"))
+                  or prior.funding_available is False
                   or prior.fee or prior.fee_eur is not None):
         return None
 
@@ -250,6 +255,14 @@ def recover_intake(page: Page, rejected: list[str], prior: Candidate | None) -> 
     }):
         return None
     intake = None
+    if not prior and rejected == ["missing_schedule_and_deadline"] and "-week program:" in page.text:
+        from .session_options import fellowship_sessions
+        intake = fellowship_sessions(page)
+    if undated or (not prior and rejected == ["programme_type_unconfirmed"]):
+        from .placement_calendar import placement_calendar
+        intake = placement_calendar(page, prior)
+        if undated and not intake:
+            return None
     if prior and prior.mode != "uncertain":
         # Only replace a regional placeholder when the dated call independently
         # confirms attendance. Do not fall back to another parser on failure.
@@ -283,7 +296,7 @@ def recover_intake(page: Page, rejected: list[str], prior: Candidate | None) -> 
                    if k.endswith("_evidence") and v)
             or not fields["deadline"] < fields["start_date"] <= fields["end_date"]):
         return None
-    if prior:
+    if prior and not undated:
         if (prior.deadline != fields["deadline"] or (prior.application_opens
                 and prior.application_opens != fields.get("application_opens"))
                 or prior.application_link not in (page.url, fields.get("application_link"))):
