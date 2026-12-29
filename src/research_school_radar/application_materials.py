@@ -26,7 +26,7 @@ _DIRECT = re.compile(
     r"(?:your )?application must include) ", re.I,
 )
 _UNRELATED = re.compile(
-    r"\b(?:optional|grants?|funding|bursar\w+|scholarships?|financial aid|previous|last year|not|if|"
+    r"\b(?:optional|grants?|funding|bursar\w+|scholarships?|financial aid|previous|last year|not|if|unless|"
     r"archive\w*|cancell?ed|withdrawn|past (?:calls?|years?)|only|conditional|admitted|accepted|"
     r"after (?:selection|admission)|track [A-Z0-9])\b", re.I,
 )
@@ -41,7 +41,9 @@ _WORDS = frozenset("""
     purpose motivation letter letters cover reference recommendation recommenders confidential research proposal
     abstract cv curriculum vitae transcript transcripts academic unofficial official records grades school
     high diploma equivalent home university enrolment enrollment identity pdf max page pages up words
-    characters short combined into file
+    characters short combined into file complete includes consists applications require
+    recent describing motivation participating areas interests copy as through online
+    before deadline electronically all which need will this
 """.split())
 
 
@@ -49,6 +51,8 @@ def _material_list(text: str) -> bool:
     # Preserve the complete qualification in the quote. It applies only to the
     # identity document and must not turn into a general passport requirement.
     words = re.sub(r"Identity Document \(\*?PASSPORT in case you are a foreign student\*?\)", "", text, flags=re.I)
+    words = re.sub(r"transcript\(s\)", "transcripts", words, flags=re.I)
+    words = words.replace("by or before the deadline", "by the deadline")
     return bool(10 <= len(text) <= 300 and _ITEM.search(text)
                 and re.fullmatch(r"[A-Za-z0-9 ,:;.*()\-]+", text)
                 and not re.search(r"\d{5}|\d+[ -]\d+|20\d\d", text)
@@ -101,7 +105,25 @@ def application_materials(page: Page, candidate: Candidate, ranges: list[tuple[d
             text = f"{lead[1]} {text}"
         elif not _DIRECT.match(text) or _UNRELATED.search(label):
             continue
+        # An earlier FAQ answer can end with "enrolled students only". The
+        # following question and complete answer start a separate requirement.
+        intro = visible.partition(text)[0][-90:]
+        if re.search(r"\bwhat are the application requirements\?\s*$", intro, re.I):
+            intro = ""
         if (_material_list(text) and text in page.text and visible.count(text) == 1
-                and not _UNRELATED.search(visible.partition(text)[0][-90:])):
+                and not _UNRELATED.search(intro)):
             quotes.add(text)
+    # A paragraph can also contain portal instructions or contact details.
+    # Keep only the complete, declarative statement and its qualifiers.
+    for node in soup.select("p"):
+        if node.find_parent(["aside", "header", "form", "address"]):
+            continue
+        heading = node.find_previous(["h1", "h2", "h3", "h4", "h5", "h6"])
+        if heading and _UNRELATED.search(heading.get_text(" ")):
+            continue
+        for sentence in re.split(r"(?<=[.!?]) ", clean_space(node.get_text(" "))):
+            if (re.match(r"^(?:A complete application (?:consists of|includes)|Applications will require) ", sentence, re.I)
+                    and sentence.endswith(".") and sentence in page.text and visible.count(sentence) == 1
+                    and not _UNRELATED.search(visible.partition(sentence)[0][-90:]) and _material_list(sentence)):
+                quotes.add(sentence)
     return next(iter(quotes)) if len(quotes) == 1 else ""

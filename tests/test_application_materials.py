@@ -8,6 +8,7 @@ from research_school_radar.application_requirements import requirements
 from research_school_radar.candidate_io import candidate_from_mapping, candidate_to_dict
 from research_school_radar.extract import extract_candidate
 from research_school_radar.models import Page, Source
+from research_school_radar.programme_evidence import extract_with_programme_evidence
 from research_school_radar.run_date import evaluation_date
 from research_school_radar.site_evidence import _official_evidence
 from research_school_radar.utils import clean_space
@@ -38,13 +39,14 @@ def extract(record):
 
 def test_literal_quote_round_trip_and_distinct_letter_count():
     record = page(CHECKLIST)
-    row = extract(record)
+    with evaluation_date(DAY):
+        row, = extract_with_programme_evidence([record], {})
     quote = row.evidence_excerpts["application_materials"]
     assert quote == "Required documents CV (max 2 pages) Two letters of recommendation"
     assert quote in record.text
     assert row.evidence_sources["application_materials"] == URL
-    # The registered root acquires the programme key after page extraction.
-    restored = candidate_from_mapping(candidate_to_dict(replace(row, programme_key="summer")))
+    assert row.programme_key == "summer"
+    restored = candidate_from_mapping(candidate_to_dict(row))
     result = requirements(restored, _official_evidence(restored), URL)
     assert [x["zh"] for x in result] == ["简历（不超过 2 页）", "2 封推荐信"]
     assert all(x["url"] == URL for x in result)
@@ -70,6 +72,15 @@ def test_identity_document_condition_remains_in_original_only():
     assert "PASSPORT in case you are a foreign student" in row.evidence_excerpts["application_materials"]
     note, = requirements(row, _official_evidence(row), URL)
     assert note["zh"] == "报名表 · 简历"
+
+
+def test_required_list_retains_every_clause_across_semicolons():
+    body = ("<p>Applications will require a personal statement; a research statement; a copy of your transcript; "
+            "a recent CV; and two letters of recommendation.</p>")
+    with evaluation_date(DAY):
+        school, = extract_with_programme_evidence([page(body)], {})
+    notes = requirements(school, _official_evidence(school), URL)
+    assert [x["zh"] for x in notes] == ["个人陈述 · 研究陈述 · 成绩单 · 简历", "2 封推荐信"]
 
 
 @pytest.mark.parametrize("body", [

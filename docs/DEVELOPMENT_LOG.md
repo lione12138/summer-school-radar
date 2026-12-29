@@ -2157,3 +2157,20 @@ No stored approval or published snapshot was edited by hand.
 Mobile checks with scripting disabled exposed an expanded navigation menu
 covering page anchors. The native menu now starts closed and can be opened
 without scripting. Desktop navigation expands when the layout script loads.
+
+## 2026-12-30 · Recovering application evidence across pages
+
+The single-page extractor retained the required documents but programme
+assembly replaced their URL map. The detail page correctly suppressed the
+unattributed excerpt. Preserve the original map and test a round trip through
+assembly, serialization, audit evidence and rendering. A materials FAQ must
+leave the original edition intact even if fetching the FAQ fails.
+
+On the 29 December snapshot, 170 of 207 open editions had at least one
+checklist entry, up from 147. The 45 additional entries covered enrolment or
+age (22), fees (12) and nomination (11). All funding tiers stayed unchanged.
+Separately, a replay of 154 registered editions recovered additional document
+or reference details for 21 of them, 14 from the main page and seven from
+linked pages. These included the UW–Madison application instructions and the
+Carnegie Mellon REUSE FAQ. Replayed facts still need a regular scan and audit
+before publication. No snapshot was rewritten.

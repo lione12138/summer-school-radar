@@ -92,6 +92,20 @@ def test_matching_plans_keep_their_dates_and_share_one_conditional_award():
         assert public_tier(row) == "competitive"
 
 
+def test_optional_materials_cannot_change_a_registered_application_pair():
+    root, call = _pages()
+    expected, = _extract([root, call])
+    faq = ENTRY.rstrip("/") + "/materials/"
+    roles = {"application": GUIDE, "materials": faq}
+    root = replace(root, source=replace(root.source, evidence_urls=roles))
+    call = replace(call, source=replace(call.source, evidence_urls=roles))
+    unrelated = replace(call, url=faq, source=replace(call.source, url=faq),
+                        text="Application deadline: January 1, 2027.", html="<main>Old instructions</main>")
+    for pages in ([root, call], [root, call, unrelated]):
+        actual, = _extract(pages)
+        assert actual == expected
+
+
 def test_named_residential_internship_keeps_caps_costs_and_application_guide():
     root, call = _pages(LAB_TITLE, LAB, LAB_CALL)
     row, = _extract([root, call])

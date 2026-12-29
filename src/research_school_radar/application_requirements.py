@@ -4,6 +4,7 @@ from __future__ import annotations
 import re
 from urllib.parse import urlsplit
 
+from .application_documents import document_notes
 from .detail_content import has_navigation, normalize_detail_sections
 from .evidence import document_key
 from .models import Candidate
@@ -15,7 +16,8 @@ def _sources(candidate: Candidate, evidence: dict, eligibility_url: str):
     primary = safe_external_url(candidate.source_url)
     if not primary:
         return
-    for key in ("application_materials", "application_instructions", "eligibility", "deadline", "funding"):
+    for key in ("application_materials", "application_references", "application_instructions",
+                "eligibility", "deadline", "funding"):
         item = evidence.get(key) or {}
         yield item.get("text", ""), item.get("url", "")
     if candidate.source_layer != "discovery":
@@ -76,6 +78,7 @@ def _english(clauses: list[str]) -> tuple[str, str] | None:
 _ACTION = re.compile(
     r"\b(?:submit|upload(?:ing)?|include|provide|prepare|attach|enter|are due|required|mandatory|"
     r"apply\b.{0,65}\bwith|application (?:materials|requirements|documents)|selection criteria|"
+    r"a complete application (?:consists of|includes)|applications will require|"
     r"obtain your referee['’]s consent)\b", re.I,
 )
 _EXCLUDE = re.compile(
@@ -131,6 +134,7 @@ _DOCUMENTS = {
     "personal history statement": ("Personal history statement", "个人经历陈述"),
     "statement of interest": ("Statement of interest", "兴趣陈述"),
     "research proposal": ("Research proposal", "研究计划"),
+    "research statement": ("Research statement", "研究陈述"),
     "cover letter": ("Cover letter", "申请信"),
     "statement of purpose": ("Statement of purpose", "申请目的陈述"),
     "motivation statement": ("Motivation statement", "动机陈述"),
@@ -185,12 +189,22 @@ def requirements(candidate: Candidate, evidence: dict, eligibility_url: str) -> 
                 or (parts.hostname != urlsplit(candidate.source_url).hostname
                     and document_key(url) != document_key(candidate.application_link))):
             continue
-        clauses = [" ".join(c.split()) for c in re.split(
-            r"(?<=[.!?;])\s+|\n\n|,\s+but\s+|\s+(?=(?:Support|Selection criteria|Funding|Financial aid):)", text
-        )]
+        if linked := document_notes(text):
+            for key, en, zh in linked:
+                notes.setdefault(key, {"key": key, "en": en, "zh": zh, "url": url})
+            continue
+        # A semicolon in a single required list does not reset its verb.
+        # Keep the entire statement so an exception also scopes every item.
+        if text.startswith("Applications will require ") and text.count(".") == 1 and text.endswith("."):
+            clauses = [text]
+        else:
+            clauses = [" ".join(c.split()) for c in re.split(
+                r"(?<=[.!?;])\s+|\n\n|,\s+but\s+|\s+(?=(?:Support|Selection criteria|Funding|Financial aid):)", text
+            )]
         documents, references = [], None
         for clause in clauses:
-            if not _ACTION.search(clause) or _EXCLUDE.search(clause):
+            check = clause.replace("by or before the deadline", "by the deadline")
+            if not _ACTION.search(clause) or _EXCLUDE.search(check):
                 continue
             documents.extend(_documents(clause))
             references = references or _references(clause)

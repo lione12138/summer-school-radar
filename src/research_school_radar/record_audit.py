@@ -14,6 +14,7 @@ from typing import Any, Sequence
 from .run_date import current_date
 from .ai_cache import AICache
 from .atomic_io import write_text_atomic
+from .application_documents import MATERIALS, REFERENCES, material_origin
 from .candidate_io import candidate_to_dict
 from .llm_client import BaseLLMClient, LLMConnectionInterrupted, LLMUnavailableError
 from .models import Candidate, Page
@@ -379,6 +380,15 @@ def build_evidence_packet(
     # Free-form page windows and page-level AI snippets have no row identity.
     discovery = candidate.source_layer == "discovery"
     candidate_urls = {doc for doc in candidate_documents(candidate) if (discovery, doc) not in shared_docs}
+    for key in (MATERIALS, REFERENCES):
+        origin = material_origin(candidate, key)
+        if not origin or document_key(origin) not in candidate_urls:
+            continue
+        quote = candidate.evidence_excerpts[key]
+        matches = [p for p in pages if p.url == origin and not p.stale_if_error and p.source.layer == "1"
+                   and p.source.source_id == candidate.registry_id and p.source.programme_key == candidate.programme_key]
+        if len(matches) == 1 and quote in matches[0].text and len(quote) <= config.max_chars_per_snippet:
+            snippets.append((key, origin, quote))
     if is_discovery_track(candidate):
         # A named track may own literal spans on a shared document. It never
         # owns arbitrary page windows, even when its sibling was filtered out.

@@ -1,0 +1,124 @@
+from dataclasses import replace
+from datetime import date
+
+import pytest
+
+from research_school_radar.application_fees import fee_note
+from research_school_radar.extract import sample_candidate
+from research_school_radar.financial_normalization import financial_terms
+from research_school_radar.run_date import evaluation_date
+
+
+@pytest.fixture(scope="module")
+def school():
+    with evaluation_date(date(2026, 12, 29)):
+        return replace(sample_candidate({}), funding_available=None, funding_type=[], funding_evidence="",
+                       funding_scope="", title="6th Example Summer School of Quantitative Finance")
+
+
+def note(school, fee, eur, evidence=None):
+    quote = fee if evidence is None else evidence
+    candidate = replace(school, fee=fee, fee_eur=eur, fee_evidence=quote)
+    return fee_note(candidate, financial_terms(candidate), quote)
+
+
+@pytest.mark.parametrize("fee,eur,evidence,expected", [
+    ("Registration fee €450", 450, None, ("Registration €450", "注册费 €450")),
+    ("The total fee for the programme is €590", 590, None, ("Programme fee €590", "项目费 €590")),
+    ("The registration fee is 500 Kč and is non-refundable", None, None,
+     ("Registration 500 Kč · Non-refundable", "注册费 500 Kč · 不可退款")),
+    ("57,600 JPY", 345.60, "Tuition Fee 57,600 JPY", ("Tuition 57,600 JPY", "学费 57,600 JPY")),
+    ("CHF 450", 495, "registration fee for the full week is CHF 450.-.", ("Registration CHF 450", "注册费 CHF 450")),
+    ("USD 1,350 includes accommodation, meals, local transport and field visits", 1282.50,
+     "USD 1,350 including accommodation, meals, local transport and field visits.", ("USD 1,350", "USD 1,350")),
+    ("300€ (Includes morning coffee breaks, a social dinner and a guided tour) 6th Example Summer School",
+     300, None, ("300€", "300€")),
+    ("Tuition f ees: 750€ Pay fees by Debit/Credit Card or PayPal online using the dedicated Payment Form",
+     750, None, ("Tuition 750€", "学费 750€")),
+    ("530 Euro", 530, "A contribution of 530 Euro is charged for lodging and meals.",
+     ("Lodging and meals 530 Euro", "食宿费 530 Euro")),
+    ("€600", 600, "Tuition f ees: 500€ Other costs: 100€ for didactic materials",
+     ("Tuition €500 + materials €100", "学费 €500 + 材料费 €100")),
+    ("500€ for on campus attendance", 500, "Tuition fees: 500€ for on campus attendance 250€ for online attendance",
+     ("On campus €500 · Online €250", "线下 €500 · 线上 €250")),
+])
+def test_verified_local_rate_and_scope(school, fee, eur, evidence, expected):
+    assert note(school, fee, eur, evidence) == expected
+
+
+def test_free_for_a_specific_group_is_not_free_for_everyone(school):
+    audience = "Participation is free of charge for UGA students."
+    assert note(school, audience, None) == (
+        "Free participation for UGA students · Other rates not stated", "UGA 学生免参与费 · 其他费率未说明",
+    )
+    assert note(school, "Free registration", 0, "Free registration for partner students only.") is None
+    assert note(school, audience, 0) is None
+    all_students = "Tuition is covered by the project for all participants, and there is no application fee."
+    assert note(school, all_students, 0)[1] == "所有参与者免学费和申请费"
+    assert note(school, all_students.replace("all", "some"), 0) is None
+    assert note(school, "There is no cost to apply or to attend the tutorial.", 0)[1] == "免申请费和参与费"
+
+
+def test_all_academic_tariffs_must_match_the_quote(school):
+    quote = "STUDENTS/POSTDOCS EUR 850, ACADEMIC EUR 1400, INDUSTRY EUR 1800"
+    fee = "EUR 850 (students/postdocs); EUR 1400 (academic); EUR 1800 (industry)"
+    assert note(school, fee, 850, quote)[1] == "学生及博士后 €850 · 其他学术人员 €1400 · 企业人员 €1800"
+    for changed in (quote.replace("1400", "1500"), quote + " for members only", quote.replace("EUR", "USD")):
+        assert "多档" in note(school, fee, 850, changed)[1]
+    extra = "Academia €550 PhD Student €550 Industry €1050"
+    assert note(school, "€550", 550, extra)[1] == "学术人员 €550 · 博士生 €550 · 企业人员 €1050"
+    assert note(school, "€550", 550, extra + " excluding VAT") is None
+
+
+def test_external_housing_options_never_become_free_for_the_named_group(school):
+    fee = ("External participants — without accommodation €900 / External participants — with accommodation €2,000 / "
+           "Students of the Example University Free")
+    quote = ("Participant Participation fee Students of the Example University Free "
+             "External participants — without accommodation €900 External participants — with accommodation* €2,000 "
+             "*The accommodation package additionally includes housing, from July 4 to July 11, 2027 . "
+             "Fee eligibility is subject to proof of status, such as a certificate of enrolment or valid student card.")
+    en, zh = note(school, fee, 900, quote)
+    assert "with proof of status" in en
+    assert zh == "校外人员不含住宿 €900，含住宿 €2,000 · Example University 学生凭在读证明免参与费"
+    assert "多档" in note(school, fee, 900, quote.replace("Example", "Other"))[1]
+    assert "多档" in note(school, fee, 900, quote.replace("€2,000", "€2,500"))[1]
+
+
+def test_group_session_and_date_conditions_are_preserved(school):
+    fee = "$950 per participant for one session $1,830 per participant for both sessions"
+    assert note(school, fee, 902.50)[1] == "每人单期 $950，两期合计 $1,830"
+    quote = ("Participation fee (without accommodation) is 60 € for participants who are currently living in "
+             "Low GDP Countries* and 155 € for participants from High GDP countries.")
+    groups = ("Participation fee (without accommodation) is EUR 60 for participants who are currently living in "
+              "Low GDP Countries* / EUR 155 for participants from High GDP countries")
+    zh = note(school, groups, 155, quote)[1]
+    assert all(text in zh for text in ("现居低 GDP", "来自高 GDP", "不含住宿", "EUR 60", "EUR 155"))
+    early = "EUR 900 early registration / EUR 1200 late registration"
+    rates = "Early Registration: 900 Euro (Deadline: 1 May 2027) Late Registration: 1200 Euro (Deadline: 21 May 2027)"
+    event = replace(school, start_date=date(2027, 7, 1))
+    assert note(event, early, 1200, rates)[1] == "早鸟注册 €900 · 晚期注册 €1200"
+    assert "多档" in note(event, early, 1200, rates.replace("1 May", "1 August"))[1]
+
+
+@pytest.mark.parametrize("fee,eur,evidence", [
+    ("€450", 450, "Registration fee €450 for students only"),
+    ("€450", 450, "A grant of €450"),
+    ("€450", 450, "Registration fee USD 450"),
+    ("€450", 450, "Registration fee €550"),
+    ("€450", 400, "Registration fee €450"),
+    ("€450", 450, "Registration fee €450 subject to change"),
+    ("€450", 450, "Application fee €450"),
+    ("€450", 450, ""),
+    ("€450", 450, "Tuition fees: 450€ Other costs: 100€ for didactic materials"),
+    ("Tuition f ees: 250€ IMPORTANT NOTICE: PhD students and postdoctoral researchers from the universitie", 250, None),
+    ("The course fee is fully covered by the projects", None, None),
+    ("USD 500", 0, "Registration fee USD 500"),
+    ("Registration fee €450 (provisional)", 450, None),
+])
+def test_do_not_imply_an_unverified_price(school, fee, eur, evidence):
+    assert note(school, fee, eur, evidence) is None
+
+
+def test_conflicting_excerpt_cannot_inherit_the_fee(school):
+    candidate = replace(school, fee="€450", fee_eur=450, fee_evidence="Registration fee €450 for students only")
+    assert fee_note(candidate, financial_terms(candidate), "Registration fee €450") is None

@@ -98,6 +98,23 @@ def _support_note_zh(conditions):
             "超额提名须另付参加费和差旅费。")
 
 
+def nomination_window(text):
+    """Parse the one nomination window, excluding organiser proposal deadlines."""
+    period = r"([A-Za-z]+\s*\d{1,2},\s*20\d{2})"
+    windows = list(re.finditer(
+        rf"Graduate students must be nominated by their Director of Graduate Studies "
+        rf"during the enrollment period of {period} through {period}\.", text, re.I,
+    ))
+    if len(windows) != 1:
+        return None
+    window = windows[0]
+    try:
+        opens, deadline = (parse_date(re.sub(r"([a-z])(\d)", r"\1 \2", raw)).date() for raw in window.groups())
+    except (ValueError, OverflowError):
+        return None
+    return opens, deadline, window[0]
+
+
 def _cohort_call(flyer, terms):
     if not flyer or len(flyer[1]) < 2:
         return None
@@ -105,20 +122,12 @@ def _cohort_call(flyer, terms):
     text = " ".join(pages[0].split())
     venue = re.search(r"SLMath Summer Graduate Schools are residential programs\b[^.]*\.", text, re.I)
     eligibility = re.search(r"Graduate students from .{1,300}? are eligible to be nominated\.", text, re.I)
-    period = r"([A-Za-z]+\s*\d{1,2},\s*20\d{2})"
-    windows = list(re.finditer(
-        rf"Graduate students must be nominated by their Director of Graduate Studies "
-        rf"during the enrollment period of {period} through {period}\.", text, re.I,
-    ))
-    if not venue or not eligibility or len(windows) != 1 or re.search(
+    period = nomination_window(text)
+    if not venue or not eligibility or not period or re.search(
         r"\bonline[- ]only\b|\bvirtual\b|\bnominations (?:are )?closed\b", text, re.I
     ):
         return None
-    window = windows[0]
-    try:
-        opens, deadline = (parse_date(re.sub(r"([a-z])(\d)", r"\1 \2", raw)).date() for raw in window.groups())
-    except (ValueError, OverflowError):
-        return None
+    opens, deadline, window = period
     if not re.search(rf"\bSUMMER\s+{deadline.year}\b", text, re.I):
         return None
     support = re.search(r"SLMath covers local expenses as well as partial travel expenses for accepted students\.",
@@ -131,8 +140,8 @@ def _cohort_call(flyer, terms):
     limits = ", ".join(f"{q['tier']} up to {q['count']}" for q in _QUOTA.finditer(conditions) if q["tier"])
     quota_text = f"Each summer, {limits}. " if limits else ""
     return CohortCall(
-        url + "#page=1", " ".join(pages[1:]), opens, deadline, window[0],
-        eligibility[0] + " " + window[0], venue[0],
+        url + "#page=1", " ".join(pages[1:]), opens, deadline, window,
+        eligibility[0] + " " + window, venue[0],
         funding=support[0] if supported else "",
         funding_scope=("Nomination by the Director of Graduate Studies is required. "
                        f"Limited support covers local expenses and partial travel. {quota_text}"
@@ -196,7 +205,18 @@ def slmath(profile, http_cache=None, *, source=None, pages=None):
         except ValueError as exc:
             errors.append(f"SLMath nomination notice: {exc}")
             flyer = None
-    return slmath_candidates(payload, content, profile, source=source, pages=pages, flyer=flyer), errors
+    rows = slmath_candidates(payload, content, profile, source=source, pages=pages, flyer=flyer)
+    if flyer:
+        # Preserve the official menu → checked PDF → matching event chain.
+        # Only CohortCall.apply can have attached this notice to a dated row.
+        for row in rows:
+            sources = row.evidence_sources
+            if sources.get("eligibility") == flyer[0] + "#page=1":
+                sources["nomination_menu"] = SLMATH_CONTENT
+                sources["nomination_notice"] = sources["eligibility"]
+                sources["nomination_listing"] = sources["title"]
+                row.evidence_excerpts["nomination_listing"] = row.title
+    return rows, errors
 
 
 def crm_links(html):

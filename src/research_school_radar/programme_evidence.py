@@ -14,6 +14,7 @@ from urllib.parse import urlsplit
 from .date_extraction import _all_deadlines, _date_ranges, _safe_parse_date
 from .edition_links import _links, _usable, visible_programme_html
 from .evidence import evidence_url, verified_eligibility_parts
+from .application_documents import attach_document_requirements
 from .extract import _deadline_status_from_text, extract_candidate
 from .models import Candidate, Page
 from .partner_award import partner_award
@@ -125,7 +126,16 @@ def extract_with_programme_evidence(pages: list[Page], profile: dict,
                     skips.setdefault(name, []).append("ambiguous_programme_root")
             continue
         root = roots[0]
+        # Keep optional material pages out of the document sets used to prove
+        # an intake. The original group remains available for the checklist.
+        if "materials" in root.source.evidence_urls:
+            roles = dict(root.source.evidence_urls)
+            supplement = roles.pop("materials")
+            root = replace(root, source=replace(root.source, evidence_urls=roles))
+            if supplement != root.url and supplement not in roles.values():
+                group = [p for p in group if p.url != supplement]
         by_url = {p.url: p for p in group}
+        by_url[root.url] = root
         application = by_url.get(root.source.evidence_urls.get("application"))
         root_skips = {}
         primary = extract_candidate(root, profile, skips=root_skips)
@@ -168,8 +178,12 @@ def extract_with_programme_evidence(pages: list[Page], profile: dict,
             edition = int(next(iter(years)))
         primary.programme_key = key
         primary.identity_key = f"{key}:{edition}"
-        primary.evidence_sources = {field: root.url for fields in ROLE_FIELDS.values() for field in fields
-                                    if getattr(primary, field) not in (None, "", "uncertain", [])}
+        # Root excerpts (including the materials list) are not model attributes.
+        # Preserve their verified origins when attributing the regular fields.
+        primary.evidence_sources.update({
+            field: root.url for fields in ROLE_FIELDS.values() for field in fields
+            if getattr(primary, field) not in (None, "", "uncertain", [])
+        })
         if (primary.type == "summer_research_programme" and not primary.flexible_research_dates
                 and not primary.deadline and set(root.source.evidence_urls) == {"application", "programme"}):
             details = by_url.get(root.source.evidence_urls["programme"])
@@ -238,6 +252,9 @@ def extract_with_programme_evidence(pages: list[Page], profile: dict,
                 primary.topic_evidence = classification.evidence
                 primary.topic_keywords = classification.primary + classification.secondary
         output.append(primary)
+    for row in output:
+        if row.programme_key in grouped and row.source_layer == "1":
+            attach_document_requirements(row, grouped[row.programme_key])
     return output
 
 

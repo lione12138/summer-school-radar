@@ -3,8 +3,10 @@ from __future__ import annotations
 
 from urllib.parse import urlsplit
 
+from .application_documents import MATERIALS, REFERENCES, material_origin
 from .evidence import document_key, evidence_url, is_discovery_track, registered_attendance_quote, supplement_sources
 from .models import Candidate
+from .nomination_evidence import verified_nomination_source
 from .urls import safe_external_url
 
 
@@ -18,7 +20,8 @@ EVIDENCE_FIELDS = (
     ("coordinator", "detail.coordinator.evidence", "Course coordinator"),
     ("application_link", "detail.application.evidence", "How to apply"),
     ("mode", "detail.attendance.evidence", "Attendance details"),
-    ("application_materials", "detail.materials.evidence", "Application materials"),
+    (MATERIALS, "detail.materials.evidence", "Application materials"),
+    (REFERENCES, "detail.references.evidence", "Reference requirements"),
     ("application_instructions", "detail.track.application", "How to apply for this track"),
 )
 
@@ -46,7 +49,10 @@ def eligibility_source_url(candidate: Candidate) -> str:
         if candidate.discovery_verified and quote:
             return supplement_sources(candidate).get("eligibility") or primary
         return primary
-    return eligibility_reference(primary, evidence_url(candidate, "eligibility"))
+    origin = evidence_url(candidate, "eligibility")
+    if verified_nomination_source(candidate, origin):
+        return origin
+    return eligibility_reference(primary, origin)
 
 
 def _official_evidence(candidate: Candidate) -> dict[str, dict[str, str]]:
@@ -70,11 +76,7 @@ def _official_evidence(candidate: Candidate) -> dict[str, dict[str, str]]:
                     or key == "organizer" and candidate.evidence_excerpts.get(key) != candidate.organizer
                     or key != "organizer" and "application_institution" not in candidate.evidence_excerpts):
                 continue
-        if key == "application_materials" and (
-            candidate.source_layer != "1" or not candidate.programme_key
-            or not safe_external_url(candidate.source_url)
-            or candidate.evidence_sources.get(key) != candidate.source_url
-        ):
+        if key in (MATERIALS, REFERENCES) and not material_origin(candidate, key):
             continue
         if key == "application_instructions" and (
             not is_discovery_track(candidate) or not candidate.discovery_verified

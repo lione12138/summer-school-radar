@@ -822,10 +822,26 @@ unconfirmed. The comparison table omits rows without evidence in any column.
 `application_access.py` separates enrolment, nationality and admission
 preferences from award conditions. `application_requirements.py` distinguishes
 teaching language, proficiency, supporting documents and referee instructions.
-`application_materials.py` can preserve a short literal list from a fresh,
-registered single-edition page with an unambiguous schedule. No additional
-fetches or model calls are needed. `application_brief.py` uses normalized
-benefits to distinguish fees, lodging, meals and travel without estimating a total.
+`application_study.py` keeps age and enrolment conditions tied to the relevant
+date, term or attendance period. `application_fees.py` checks prices and
+their qualifiers against the fee evidence before showing distinct rates.
+Lodging, meals and travel remain separate from the listed fee.
+
+`application_materials.py` captures literal lists on registered single-edition
+pages. Programme assembly preserves each quote's source. After extraction,
+`application_documents.py` can supplement a record from one registered,
+directly linked page on the same host with a matching application deadline.
+An optional `evidence_urls.materials` page also needs a link back to the
+programme. It stays outside the documents used to establish the edition,
+dates or funding. The audit receives the original excerpts from fresh,
+unshared pages. The checklist distinguishes contacts, letters, online
+recommendation forms and optional submissions. A status refresh uses the
+existing snapshot without fetching pages or approving new evidence.
+
+`nomination_evidence.py` checks SLMath's listing, menu, PDF, edition identity
+and nomination dates before citing a separately hosted notice for eligibility.
+The previous snapshot can cite only its specific verified 2027 attachment.
+
 `funding_edition.py` blocks a conflicting award year. A fresh scan may replace
 the old quote only when the current schedule and support section match on the
 same registered page. The normal review and publication checks still apply.

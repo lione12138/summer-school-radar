@@ -5,16 +5,19 @@ import re
 from urllib.parse import urlsplit
 
 from .application_access import access_flags
+from .application_fees import fee_note
 from .application_requirements import requirements
+from .application_study import study_requirements
 from .evidence import document_key
-from .financial_normalization import FinancialTerms, financial_terms, stipend_and_travel_cap, student_prices
+from .financial_normalization import financial_terms, stipend_and_travel_cap
 from .models import Candidate
-from .site_evidence import _official_evidence, eligibility_source_url
+from .site_evidence import _official_evidence, eligibility_source_url, verified_nomination_source
 from .urls import safe_external_url
 
 
 _LABELS = {
     "access": ("Who can apply", "申请范围"),
+    "study": ("Age and enrolment", "年龄与学籍"),
     "english": ("English", "英语说明"),
     "documents": ("Documents", "申请材料"),
     "references": ("References", "推荐要求"),
@@ -68,39 +71,6 @@ def _travel(candidate: Candidate, quote: str) -> tuple[str, str]:
     return _BENEFITS["offered"]
 
 
-def _fee(candidate: Candidate, terms: FinancialTerms, quote: str) -> tuple[str, str] | None:
-    """Keep local currency and price tiers. A zero registration fee says nothing about board."""
-    if terms.fee_status != "stated":
-        return None
-    fee = " ".join(terms.participation_fee.split())
-    if terms.fee_eur == 0 and not terms.fee_options:
-        if (re.fullmatch(r"no registration fees?|free registration(?:; competitive grants for selected participants)?",
-                         fee, re.I)
-                and re.fullmatch(r"(?:in all cases,? )?(?:there (?:is|are) )?(?:no registration fees?|"
-                                 r"free registration|registration is free)(?: but (?:compulsory|mandatory)|"
-                                 r" for the summer school| and limited funds are available for travel and local expenses)?"
-                                 r"[.!]?", " ".join(quote.split()), re.I)):
-            return "Free registration", "免注册费"
-        if (re.fullmatch(r"no participation fee", fee, re.I)
-                and re.fullmatch(r"(?:there is )?no participation fee(?: for the summer school)?"
-                                 r"(?:; applicants cover their own accommodation and travel[^.]*)?\.?", quote, re.I)):
-            return "No participation fee", "免参与费"
-        if fee.casefold() == "free of charge":
-            if re.fullmatch(r"(?:the (?:summer school|course) is |program fee 参加費 |"
-                            r"participation in the conference is )?free of charge(?: 無料)?\s*\.?", quote, re.I):
-                return "No participation fee", "免参与费"
-        return None
-    if rates := student_prices(candidate):
-        return rates
-    if len(terms.fee_options) > 1:
-        return "Multiple rates, check which applies", "有多档收费，需核对适用档位"
-    if terms.fee_eur != 0 and re.fullmatch(
-        r"(?:€\s*|USD \$?|CHF |EUR )[\d,]+(?:\.\d+)?|[\d,]+\s*(?:€|Euro|EUR|JPY)", fee, re.I,
-    ):
-        return fee, fee
-    return None
-
-
 def _same_host_source(candidate: Candidate, url: str) -> bool:
     if not safe_external_url(url):
         return False
@@ -123,19 +93,22 @@ def application_brief(candidate: Candidate, evidence: dict | None = None) -> lis
         rows.append({"key": key, "en": text[0], "zh": text[1], "url": url})
 
     origin = candidate.evidence_sources.get("eligibility") or candidate.source_url
-    if (_same_host_source(candidate, eligibility) and document_key(origin) == document_key(eligibility)
+    if ((_same_host_source(candidate, eligibility) or verified_nomination_source(candidate, eligibility))
+            and document_key(origin) == document_key(eligibility)
             and (candidate.source_layer != "discovery" or evidence.get("eligibility"))):
         flags = access_flags(candidate.eligibility)
         if flags:
             priority = sorted(flags, key=lambda key: key == "nationality_priority")
             add("access", (" · ".join(_ACCESS[k][0] for k in priority),
                            " · ".join(_ACCESS[k][1] for k in priority)), eligibility)
+        if _same_host_source(candidate, eligibility) and (study := study_requirements(candidate.eligibility)):
+            add("study", study, eligibility)
     rows.extend(requirements(candidate, evidence, eligibility))
 
     terms = financial_terms(candidate)
     fee = evidence.get("fee", {}).get("url", "")
     funding = evidence.get("funding", {}).get("url", "")
-    if _same_host_source(candidate, fee) and (amount := _fee(candidate, terms, evidence["fee"]["text"])):
+    if _same_host_source(candidate, fee) and (amount := fee_note(candidate, terms, evidence["fee"]["text"])):
         add("fee", amount, fee)
     for key, value in (("accommodation", terms.accommodation), ("meals", terms.meals),
                        ("travel", terms.travel_support)):

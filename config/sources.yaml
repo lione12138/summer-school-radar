@@ -2471,6 +2471,8 @@ sources:
     source_type: research_training_provider
     programme_key: wisconsin-astronomy-reu
     follow_links: false
+    evidence_urls:
+      materials: https://www.astro.wisc.edu/reu-application-information/
     keywords: [astronomy, astrophysics]
     notes: Madison astronomy research. The listed amount combines the stipend and food allowance. Travel is separate.
     notes_zh: 麦迪逊天文暑研。公布的金额包含津贴和餐补，差旅支持另计。
@@ -2493,6 +2495,8 @@ sources:
     source_type: research_training_provider
     programme_key: cmu-software-engineering-reuse
     follow_links: false
+    evidence_urls:
+      materials: https://www.cmu.edu/scs/s3d/reuse/faq.html
     keywords: [software engineering, computer science]
     notes: Pittsburgh research programme with housing, a stipend, a meal allowance and travel support. Check age and expected graduation date.
     notes_zh: 匹兹堡软件工程暑研，含住宿、津贴、餐补和交通支持。核对年龄与预计毕业时间。
