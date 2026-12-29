@@ -48,13 +48,20 @@
     const dates = [item.start_date, item.end_date].filter(Boolean).join(" – ");
     return dates || (item.flexible_research_dates ? t("Flexible dates", "弹性安排") : unknown());
   }
-  function funding(item) {
+  function funding(item, comparing = false) {
     const names = {
       funded: t("Funding offered", "提供资助"), competitive: t("Competitive funding", "竞争性资助"),
       "self-funded": t("Self-funded", "自费"), "low-fee": t("Low fee", "低费用"),
       unresolved: t("Official listing", "一般目录")
     };
-    return [names[item.funding_tier], translated(item, "financial_summary")].filter(Boolean).join(" · ");
+    const summary = translated(item, "financial_summary");
+    // Keep the full summary on cards. In a comparison the linked row already
+    // shows an identical fee or payment, but any extra conditions must stay.
+    if (comparing && isOpen(item) && item.application_brief?.some(note =>
+        ["fee", "pay"].includes(note.key) && t(note.en, note.zh) === summary)) {
+      return names[item.funding_tier] || summary;
+    }
+    return [names[item.funding_tier], summary].filter(Boolean).join(" · ");
   }
   function deadlines(item) {
     const sessions = item.sessions?.filter(s => s.application_deadline) || [];
@@ -94,9 +101,9 @@
       [t("Dates", "项目日期"), timing],
       [t("Location", "地点"), item => translated(item, "location")],
       [t("Organiser", "主办方"), item => translated(item, "organizer")],
-      [t("Fees and funding", "费用与资助"), funding],
-      ...checks(["fee", "accommodation", "meals", "travel"]),
-      ...checks(["access", "english", "documents", "references"]),
+      [t("Fees and funding", "费用与资助"), item => funding(item, true)],
+      ...checks(["fee", "pay", "accommodation", "meals", "travel"]),
+      ...checks(["access", "study", "english", "documents", "references"]),
       [t("Eligibility", "申请资格"), item => translated(item, "eligibility")],
       [t("Topics", "学科"), item => (item.topics || []).map(topic =>
         t(topic, window.SummaSearches.valueLabel("topic", topic.toLowerCase()))).join(" · ")]

@@ -788,6 +788,14 @@
           "label_zh": "推荐要求"
         },
         {
+          "key": "pay",
+          "en": "Salary of €28.50 per day",
+          "zh": "日薪 €28.50",
+          "url": "https://summerstudents.desy.de/",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
+        },
+        {
           "key": "accommodation",
           "en": "Free accommodation provided",
           "zh": "提供免费住宿",
@@ -920,6 +928,14 @@
           "label_zh": "英语说明"
         },
         {
+          "key": "pay",
+          "en": "€ 1400 living stipend",
+          "zh": "生活津贴共 € 1400",
+          "url": "https://www.pasteur.fr/en/about-us/our-missions/education/training-programs/internships-and-research-immersion/amgen-scholars-program",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
+        },
+        {
           "key": "travel",
           "en": "Subject to conditions, check eligibility",
           "zh": "有条件支持，需核对资格",
@@ -931,7 +947,7 @@
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "Fee not stated · Non-local Scholars may claim up to € 450 as travel expenses for their travel to Paris. To receive the reimbursement of travel expenses, students will need to provide original receipts and validated boarding passes.",
-      "financial_summary_zh": "津贴、住宿资助 · 金额未说明",
+      "financial_summary_zh": "生活津贴共 € 1400",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -1040,17 +1056,25 @@
           "label_zh": "申请范围"
         },
         {
+          "key": "pay",
+          "en": "$6,000 on successful completion",
+          "zh": "顺利完成项目后发放 $6,000",
+          "url": "https://engineering.stanford.edu/SURF",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
+        },
+        {
           "key": "accommodation",
-          "en": "Support provided, check what is covered",
-          "zh": "提供支持，需核对覆盖范围",
+          "en": "Housing costs covered",
+          "zh": "承担住宿费",
           "url": "https://engineering.stanford.edu/SURF",
           "label": "Accommodation",
           "label_zh": "住宿"
         },
         {
           "key": "meals",
-          "en": "Support provided, check what is covered",
-          "zh": "提供支持，需核对覆盖范围",
+          "en": "Meals covered",
+          "zh": "承担餐费",
           "url": "https://engineering.stanford.edu/SURF",
           "label": "Meals",
           "label_zh": "餐食"
@@ -1168,6 +1192,14 @@
           "label_zh": "年龄与学籍"
         },
         {
+          "key": "pay",
+          "en": "JPY 280,000 · Can be used for meals and personal expenses",
+          "zh": "津贴 JPY 280,000 · 可用于餐食及个人开支",
+          "url": "https://www.u-tokyo.ac.jp/en/prospective-students/amgen_program.html",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
+        },
+        {
           "key": "accommodation",
           "en": "Support provided, check what is covered",
           "zh": "提供支持，需核对覆盖范围",
@@ -1187,7 +1219,7 @@
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "Fee not stated · All participants must arrange their own private health and travel insurance.",
-      "financial_summary_zh": "津贴、住宿资助、差旅资助 · 金额未说明",
+      "financial_summary_zh": "津贴 JPY 280,000 · 可用于餐食及个人开支",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -1279,6 +1311,14 @@
           "url": "https://fusep.ustc.edu.cn/fusep/",
           "label": "English",
           "label_zh": "英语说明"
+        },
+        {
+          "key": "accommodation",
+          "en": "Campus housing fee waived",
+          "zh": "免校内住宿费",
+          "url": "https://fusep.ustc.edu.cn/fusep/",
+          "label": "Accommodation",
+          "label_zh": "住宿"
         }
       ],
       "directory_tier": "funded-or-low-fee",
@@ -1596,9 +1636,17 @@
           "label_zh": "推荐要求"
         },
         {
+          "key": "pay",
+          "en": "About $6,000 before tax, possibly including housing or travel",
+          "zh": "税前总报酬约 $6,000，可能包含住宿或差旅补贴",
+          "url": "https://www.bcm.edu/education/graduate-school-of-biomedical-sciences/degree-programs-and-certificates/smart-program/frequently-asked-questions",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
+        },
+        {
           "key": "accommodation",
-          "en": "Subject to conditions, check eligibility",
-          "zh": "有条件支持，需核对资格",
+          "en": "About $2,600 total · Reimbursement depends on the grant",
+          "zh": "住宿总费约 $2,600，能否报销及额度取决于资助来源",
           "url": "https://www.bcm.edu/education/graduate-school-of-biomedical-sciences/degree-programs-and-certificates/smart-program/frequently-asked-questions",
           "label": "Accommodation",
           "label_zh": "住宿"
@@ -1707,17 +1755,33 @@
           "label_zh": "申请范围"
         },
         {
+          "key": "pay",
+          "en": "$7000 stipend",
+          "zh": "津贴 $7000",
+          "url": "https://www.bmb.colostate.edu/reu-what-participants-receive/",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
+        },
+        {
           "key": "accommodation",
-          "en": "Support provided, check what is covered",
-          "zh": "提供支持，需核对覆盖范围",
+          "en": "Nearby apartment provided",
+          "zh": "提供附近公寓",
           "url": "https://www.bmb.colostate.edu/reu-what-participants-receive/",
           "label": "Accommodation",
           "label_zh": "住宿"
         },
         {
+          "key": "meals",
+          "en": "Food allowance $2,000",
+          "zh": "餐补 $2,000",
+          "url": "https://www.bmb.colostate.edu/reu-what-participants-receive/",
+          "label": "Meals",
+          "label_zh": "餐食"
+        },
+        {
           "key": "travel",
-          "en": "Subject to conditions, check eligibility",
-          "zh": "有条件支持，需核对资格",
+          "en": "Up to $1000 with documentation · Direct routes to and from home or school at the start and end",
+          "zh": "凭证明最高报销 $1000 · 限项目开始和结束时往返住所或学校的直接路线",
           "url": "https://www.bmb.colostate.edu/reu-what-participants-receive/",
           "label": "Travel",
           "label_zh": "差旅"
@@ -1819,9 +1883,17 @@
           "label_zh": "申请范围"
         },
         {
+          "key": "pay",
+          "en": "$7,000 stipend",
+          "zh": "津贴 $7,000",
+          "url": "https://web.uri.edu/bbb-reu/eligibility-dates/",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
+        },
+        {
           "key": "accommodation",
-          "en": "Support provided, check what is covered",
-          "zh": "提供支持，需核对覆盖范围",
+          "en": "Campus housing provided",
+          "zh": "提供校内住宿",
           "url": "https://web.uri.edu/bbb-reu/eligibility-dates/",
           "label": "Accommodation",
           "label_zh": "住宿"
@@ -1939,6 +2011,14 @@
           "label_zh": "申请材料"
         },
         {
+          "key": "pay",
+          "en": "$7,000 for 10 weeks",
+          "zh": "10 周共 $7,000",
+          "url": "https://surf.pharmacy.uic.edu/",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
+        },
+        {
           "key": "travel",
           "en": "Support provided, check what is covered",
           "zh": "提供支持，需核对覆盖范围",
@@ -2049,6 +2129,14 @@
           "url": "https://www.whoi.edu/what-we-do/educate/undergraduate-programs/summer-student-fellowship/ssf-admissions/",
           "label": "Age and enrolment",
           "label_zh": "年龄与学籍"
+        },
+        {
+          "key": "pay",
+          "en": "$743 per week · 14% withheld for international students",
+          "zh": "每周 $743 · 国际学生预扣 14% 美国联邦所得税",
+          "url": "https://www.whoi.edu/what-we-do/educate/undergraduate-programs/summer-student-fellowship/ssf-faqs/",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
         },
         {
           "key": "accommodation",
@@ -2169,6 +2257,14 @@
       "application_deadline": "2027-02-01",
       "application_status": "open",
       "application_brief": [
+        {
+          "key": "pay",
+          "en": "$6,000 before tax for 10 weeks",
+          "zh": "10 周税前共 $6,000",
+          "url": "https://med.virginia.edu/education/biomedical-sciences/summer-research-internship-program/frequently-asked-questions",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
+        },
         {
           "key": "accommodation",
           "en": "Free accommodation provided",
@@ -2509,12 +2605,20 @@
           "url": "https://www.kugd.k.kyoto-u.ac.jp/en/amgenscholars",
           "label": "Age and enrolment",
           "label_zh": "年龄与学籍"
+        },
+        {
+          "key": "pay",
+          "en": "Scholarship of JPY 180,000",
+          "zh": "奖学金 180,000 日元",
+          "url": "https://www.kugd.k.kyoto-u.ac.jp/en/amgenscholars",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
         }
       ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "scholarship · amount not stated",
-      "financial_summary_zh": "奖学金 · 金额未说明",
+      "financial_summary": "Scholarship of JPY 180,000",
+      "financial_summary_zh": "奖学金 180,000 日元",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -2716,7 +2820,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
-      "application_brief": [],
+      "application_brief": [
+        {
+          "key": "travel",
+          "en": "Amgen Scholars · Round-trip flights to Beijing",
+          "zh": "Amgen Scholars 可获往返 Beijing 的机票",
+          "url": "https://amgenscholars.com/university/tsinghua-university/",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "stipend · amount not stated",
@@ -2905,6 +3018,14 @@
           "label_zh": "申请范围"
         },
         {
+          "key": "pay",
+          "en": "$4000 for 6 weeks",
+          "zh": "6 周共 $4000",
+          "url": "https://force.asu.edu/high-pressure-summer-school/",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
+        },
+        {
           "key": "accommodation",
           "en": "Support provided, check what is covered",
           "zh": "提供支持，需核对覆盖范围",
@@ -2923,8 +3044,8 @@
       ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "travel grant, accommodation support, stipend · $4000",
-      "financial_summary_zh": "差旅资助、住宿资助、津贴 · 金额未说明",
+      "financial_summary": "$4000 for 6 weeks",
+      "financial_summary_zh": "6 周共 $4000",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -3027,6 +3148,14 @@
           "label_zh": "申请范围"
         },
         {
+          "key": "pay",
+          "en": "$700 per week for 10 weeks",
+          "zh": "每周 $700，共 10 周",
+          "url": "https://physics.washu.edu/reu",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
+        },
+        {
           "key": "travel",
           "en": "Travel support, check eligible routes and limits",
           "zh": "有差旅支持，需核对适用路线及上限",
@@ -3037,8 +3166,8 @@
       ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "stipend, travel grant · $700",
-      "financial_summary_zh": "津贴、差旅资助 · 金额未说明",
+      "financial_summary": "$700 per week for 10 weeks",
+      "financial_summary_zh": "每周 $700，共 10 周",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -3143,6 +3272,22 @@
           "url": "https://www.union.edu/me/engineering-reu-site",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "accommodation",
+          "en": "Free campus housing",
+          "zh": "免费校内住宿",
+          "url": "https://www.union.edu/me/engineering-reu-site",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "meals",
+          "en": "Weekly food allowance",
+          "zh": "提供每周餐补",
+          "url": "https://www.union.edu/me/engineering-reu-site",
+          "label": "Meals",
+          "label_zh": "餐食"
         },
         {
           "key": "travel",
@@ -3257,17 +3402,25 @@
           "label_zh": "申请范围"
         },
         {
+          "key": "pay",
+          "en": "Living allowance of $2,240 in two payments",
+          "zh": "生活津贴共 $2,240，分两次发放",
+          "url": "https://www.ohio.edu/medicine/med-education/pre-med-education/summer-programs/surf",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
+        },
+        {
           "key": "accommodation",
-          "en": "Support provided, check what is covered",
-          "zh": "提供支持，需核对覆盖范围",
+          "en": "Single room in university housing",
+          "zh": "提供学校宿舍单人间",
           "url": "https://www.ohio.edu/medicine/med-education/pre-med-education/summer-programs/surf",
           "label": "Accommodation",
           "label_zh": "住宿"
         },
         {
           "key": "travel",
-          "en": "Travel support, check eligible routes and limits",
-          "zh": "有差旅支持，需核对适用路线及上限",
+          "en": "Reimbursement up to $350 for flights or $250 for driving a personal vehicle to Athens",
+          "zh": "乘机报销上限 $350 · 驾驶私家车前往 Athens 的报销上限 $250",
           "url": "https://www.ohio.edu/medicine/med-education/pre-med-education/summer-programs/surf",
           "label": "Travel",
           "label_zh": "差旅"
@@ -3275,8 +3428,8 @@
       ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "Fee not stated · Participants are given a university residence hall room (single occupancy) and a modest living allowance of $2,240 for the eight-week program (paid in two disbursements). Travel reimbursements up to $350 for flights and $250 for those driving personal vehicles to Athens are provided.",
-      "financial_summary_zh": "津贴、住宿资助、差旅资助 · 金额未说明",
+      "financial_summary": "Living allowance of $2,240 in two payments",
+      "financial_summary_zh": "生活津贴共 $2,240，分两次发放",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -3381,12 +3534,28 @@
           "label_zh": "申请范围"
         },
         {
+          "key": "pay",
+          "en": "$5,000 payment · Food and living expenses at your expense",
+          "zh": "补助 $5,000 · 餐食及其他生活开支自理",
+          "url": "https://med.nyu.edu/research/vilcek-institute-graduate-biomedical-sciences/summer-undergraduate-research-program",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
+        },
+        {
           "key": "accommodation",
           "en": "Free accommodation provided",
           "zh": "提供免费住宿",
           "url": "https://med.nyu.edu/research/vilcek-institute-graduate-biomedical-sciences/summer-undergraduate-research-program",
           "label": "Accommodation",
           "label_zh": "住宿"
+        },
+        {
+          "key": "meals",
+          "en": "Arrange your own meals",
+          "zh": "餐食须自行安排",
+          "url": "https://med.nyu.edu/research/vilcek-institute-graduate-biomedical-sciences/summer-undergraduate-research-program",
+          "label": "Meals",
+          "label_zh": "餐食"
         },
         {
           "key": "travel",
@@ -3399,8 +3568,8 @@
       ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "Fee not stated · Accepted students receive a $5,000 payment, free housing, and reimbursement for round-trip travel expenses. You arrange for your own food and other living expenses.",
-      "financial_summary_zh": "津贴、住宿资助、差旅资助 · 金额未说明",
+      "financial_summary": "$5,000 payment · Food and living expenses at your expense",
+      "financial_summary_zh": "补助 $5,000 · 餐食及其他生活开支自理",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -3650,12 +3819,28 @@
       "application_status": "open",
       "application_brief": [
         {
+          "key": "pay",
+          "en": "$515 per week · $5,150 total for 10 weeks",
+          "zh": "每周 $515 · 10 周共 $5,150",
+          "url": "https://kineticplasma.wvu.edu/events/reu",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
+        },
+        {
           "key": "accommodation",
-          "en": "Support provided, check what is covered",
-          "zh": "提供支持，需核对覆盖范围",
+          "en": "Dormitory room provided",
+          "zh": "提供宿舍",
           "url": "https://kineticplasma.wvu.edu/events/reu",
           "label": "Accommodation",
           "label_zh": "住宿"
+        },
+        {
+          "key": "meals",
+          "en": "Food allowance $162 a week · $1,620 total",
+          "zh": "每周餐补 $162，共 $1,620",
+          "url": "https://kineticplasma.wvu.edu/events/reu",
+          "label": "Meals",
+          "label_zh": "餐食"
         },
         {
           "key": "travel",
@@ -3771,8 +3956,8 @@
       ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "travel grant, stipend · $800.",
-      "financial_summary_zh": "差旅资助、津贴 · 金额未说明",
+      "financial_summary": "travel grant, stipend · Check award terms",
+      "financial_summary_zh": "差旅资助、津贴 · 金额及条件请核对官网",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -3878,6 +4063,22 @@
           "label_zh": "申请范围"
         },
         {
+          "key": "pay",
+          "en": "$6000 in 3 payments",
+          "zh": "津贴共 $6000，分 3 次发放",
+          "url": "https://atmos.utah.edu/get_involved/reu/how-to-apply.php",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
+        },
+        {
+          "key": "accommodation",
+          "en": "Furnished campus apartment provided",
+          "zh": "提供带家具的校内公寓",
+          "url": "https://atmos.utah.edu/get_involved/reu/how-to-apply.php",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
           "key": "travel",
           "en": "Up to $1000",
           "zh": "最高 $1000",
@@ -3979,8 +4180,8 @@
       "application_brief": [
         {
           "key": "travel",
-          "en": "Travel support, check eligible routes and limits",
-          "zh": "有差旅支持，需核对适用路线及上限",
+          "en": "Approved round-trip expenses reimbursed",
+          "zh": "报销经批准的往返差旅费",
           "url": "https://www.cuahsi.org/summer-institute/student-fellow-applications",
           "label": "Travel",
           "label_zh": "差旅"
@@ -4115,12 +4316,28 @@
           "label_zh": "年龄与学籍"
         },
         {
+          "key": "pay",
+          "en": "$5,200 stipend",
+          "zh": "津贴 $5,200",
+          "url": "https://socks.w3.uvm.edu/socks/undergrad",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
+        },
+        {
           "key": "accommodation",
-          "en": "Free accommodation provided",
-          "zh": "提供免费住宿",
+          "en": "Free campus housing",
+          "zh": "免费校内住宿",
           "url": "https://socks.w3.uvm.edu/socks/undergrad",
           "label": "Accommodation",
           "label_zh": "住宿"
+        },
+        {
+          "key": "meals",
+          "en": "Daily food allowance",
+          "zh": "提供每日餐补",
+          "url": "https://socks.w3.uvm.edu/socks/undergrad",
+          "label": "Meals",
+          "label_zh": "餐食"
         },
         {
           "key": "travel",
@@ -4353,12 +4570,36 @@
           "url": "https://easreu.eas.gatech.edu/",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "pay",
+          "en": "$7,000 stipend",
+          "zh": "津贴 $7,000",
+          "url": "https://easreu.eas.gatech.edu/",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
+        },
+        {
+          "key": "accommodation",
+          "en": "Campus apartment provided",
+          "zh": "提供校内公寓",
+          "url": "https://easreu.eas.gatech.edu/",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "travel",
+          "en": "Travel allowance provided",
+          "zh": "提供差旅补贴",
+          "url": "https://easreu.eas.gatech.edu/",
+          "label": "Travel",
+          "label_zh": "差旅"
         }
       ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "stipend · $7,000,",
-      "financial_summary_zh": "津贴 · 金额未说明",
+      "financial_summary": "$7,000 stipend",
+      "financial_summary_zh": "津贴 $7,000",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -4451,18 +4692,34 @@
       "application_status": "open",
       "application_brief": [
         {
+          "key": "pay",
+          "en": "$6,300 stipend",
+          "zh": "津贴 $6,300",
+          "url": "https://tacc.utexas.edu/education/undergraduates-graduates/reu/",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
+        },
+        {
           "key": "accommodation",
-          "en": "Support provided, check what is covered",
-          "zh": "提供支持，需核对覆盖范围",
+          "en": "Housing provided",
+          "zh": "提供住宿",
           "url": "https://tacc.utexas.edu/education/undergraduates-graduates/reu/",
           "label": "Accommodation",
           "label_zh": "住宿"
+        },
+        {
+          "key": "meals",
+          "en": "$700 meal card",
+          "zh": "餐卡 $700",
+          "url": "https://tacc.utexas.edu/education/undergraduates-graduates/reu/",
+          "label": "Meals",
+          "label_zh": "餐食"
         }
       ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "stipend, accommodation support · $6,300",
-      "financial_summary_zh": "津贴、住宿资助 · 金额未说明",
+      "financial_summary": "$6,300 stipend",
+      "financial_summary_zh": "津贴 $6,300",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -4560,12 +4817,20 @@
           "url": "https://www.cnup.pitt.edu/training-programs/summer-undergraduate-research-program",
           "label": "Age and enrolment",
           "label_zh": "年龄与学籍"
+        },
+        {
+          "key": "pay",
+          "en": "$4,000 in two equal payments on June 30 and July 30",
+          "zh": "津贴共 $4,000，6 月 30 日和 7 月 30 日各发一半",
+          "url": "https://www.cnup.pitt.edu/training-programs/summer-undergraduate-research-program",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
         }
       ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "stipend · $4,000",
-      "financial_summary_zh": "津贴 · 金额未说明",
+      "financial_summary": "$4,000 in two equal payments on June 30 and July 30",
+      "financial_summary_zh": "津贴共 $4,000，6 月 30 日和 7 月 30 日各发一半",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -4640,11 +4905,44 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
-      "application_brief": [],
+      "application_brief": [
+        {
+          "key": "pay",
+          "en": "$4,800 stipend and a flex card",
+          "zh": "津贴 $4,800，另提供 Flex 卡",
+          "url": "https://biosciences.stanford.edu/pathways/ssrp-amgen-scholars-program/",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
+        },
+        {
+          "key": "accommodation",
+          "en": "Summer housing provided",
+          "zh": "提供暑期住宿",
+          "url": "https://biosciences.stanford.edu/pathways/ssrp-amgen-scholars-program/",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "meals",
+          "en": "Meals provided",
+          "zh": "提供餐食",
+          "url": "https://biosciences.stanford.edu/pathways/ssrp-amgen-scholars-program/",
+          "label": "Meals",
+          "label_zh": "餐食"
+        },
+        {
+          "key": "travel",
+          "en": "Travel to and from Stanford",
+          "zh": "提供往返 Stanford 的交通",
+          "url": "https://biosciences.stanford.edu/pathways/ssrp-amgen-scholars-program/",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "stipend · $4,800",
-      "financial_summary_zh": "津贴 · 金额未说明",
+      "financial_summary": "$4,800 stipend and a flex card",
+      "financial_summary_zh": "津贴 $4,800，另提供 Flex 卡",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -4722,11 +5020,28 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-29",
       "application_status": "open",
-      "application_brief": [],
+      "application_brief": [
+        {
+          "key": "pay",
+          "en": "$7,000 for 10 weeks, plus housing allowance",
+          "zh": "10 周共 $7,000，住宿补贴另计",
+          "url": "https://ccas.nd.edu/outreach/surf-program/",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
+        },
+        {
+          "key": "accommodation",
+          "en": "Housing allowance $3,000",
+          "zh": "住宿补贴 $3,000",
+          "url": "https://ccas.nd.edu/outreach/surf-program/",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "stipend · $7,000",
-      "financial_summary_zh": "津贴 · 金额未说明",
+      "financial_summary": "$7,000 for 10 weeks, plus housing allowance",
+      "financial_summary_zh": "10 周共 $7,000，住宿补贴另计",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -4816,11 +5131,20 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
-      "application_brief": [],
+      "application_brief": [
+        {
+          "key": "pay",
+          "en": "Current rate $18.00 per hour",
+          "zh": "当前时薪 $18.00",
+          "url": "https://www.mainehealth.org/education-research-and-innovation/mainehealth-institute-research/education-training/summer-undergraduate-research-program",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "stipend · $18.00",
-      "financial_summary_zh": "津贴 · 金额未说明",
+      "financial_summary": "Current rate $18.00 per hour",
+      "financial_summary_zh": "当前时薪 $18.00",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -4926,6 +5250,14 @@
           "url": "https://engineering.oregonstate.edu/research/CoRIS/reu-robots-real-world",
           "label": "Age and enrolment",
           "label_zh": "年龄与学籍"
+        },
+        {
+          "key": "pay",
+          "en": "$7,000 stipend",
+          "zh": "津贴 $7,000",
+          "url": "https://engineering.oregonstate.edu/research/CoRIS/reu-robots-real-world",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
         },
         {
           "key": "accommodation",
@@ -5037,11 +5369,20 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-31",
       "application_status": "open",
-      "application_brief": [],
+      "application_brief": [
+        {
+          "key": "pay",
+          "en": "Stipend of $675 per week · $5,400 for 8 weeks",
+          "zh": "每周 $675 · 8 周共 $5,400",
+          "url": "https://artsandsciences.fsu.edu/event/reu-2027-applied-mathematics-real-world-applications",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "stipend, accommodation support · $5,400",
-      "financial_summary_zh": "津贴、住宿资助 · 金额未说明",
+      "financial_summary": "Stipend of $675 per week · $5,400 for 8 weeks",
+      "financial_summary_zh": "每周 $675 · 8 周共 $5,400",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -5152,12 +5493,20 @@
           "url": "https://www.ou.edu/ags/reu",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "pay",
+          "en": "$7,000 stipend · Programme asks recipients to report it for tax purposes",
+          "zh": "津贴 $7,000 · 项目方提示需自行报税",
+          "url": "https://www.ou.edu/ags/reu",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
         }
       ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "scholarship, stipend · $7,000",
-      "financial_summary_zh": "奖学金、津贴 · 金额未说明",
+      "financial_summary": "$7,000 stipend · Programme asks recipients to report it for tax purposes",
+      "financial_summary_zh": "津贴 $7,000 · 项目方提示需自行报税",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -5242,11 +5591,28 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-12",
       "application_status": "open",
-      "application_brief": [],
+      "application_brief": [
+        {
+          "key": "pay",
+          "en": "$6,000 stipend",
+          "zh": "津贴 $6,000",
+          "url": "https://mrsec.northwestern.edu/education/undergraduate-opportunities.html",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
+        },
+        {
+          "key": "travel",
+          "en": "Travel allowance provided",
+          "zh": "提供差旅补贴",
+          "url": "https://mrsec.northwestern.edu/education/undergraduate-opportunities.html",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "stipend · $6,000,",
-      "financial_summary_zh": "津贴 · 金额未说明",
+      "financial_summary": "$6,000 stipend",
+      "financial_summary_zh": "津贴 $6,000",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -5349,8 +5715,8 @@
       ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "stipend · $7,000",
-      "financial_summary_zh": "津贴 · 金额未说明",
+      "financial_summary": "stipend · Check award terms",
+      "financial_summary_zh": "津贴 · 金额及条件请核对官网",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -5456,11 +5822,36 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-10",
       "application_status": "open",
-      "application_brief": [],
+      "application_brief": [
+        {
+          "key": "pay",
+          "en": "Stipend and food allowance combined $7,800",
+          "zh": "津贴与餐补合计 $7,800",
+          "url": "https://www.astro.wisc.edu/undergraduate-program/uw-madison-reu-program/",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
+        },
+        {
+          "key": "meals",
+          "en": "Food allowance listed with stipend · No separate amount",
+          "zh": "列有津贴和餐补，餐补未单列金额",
+          "url": "https://www.astro.wisc.edu/undergraduate-program/uw-madison-reu-program/",
+          "label": "Meals",
+          "label_zh": "餐食"
+        },
+        {
+          "key": "travel",
+          "en": "Reasonable travel expenses to and from Madison",
+          "zh": "支持往返 Madison 的合理差旅开支",
+          "url": "https://www.astro.wisc.edu/undergraduate-program/uw-madison-reu-program/",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "stipend · $7,800,",
-      "financial_summary_zh": "津贴 · 金额未说明",
+      "financial_summary": "Stipend and food allowance combined $7,800",
+      "financial_summary_zh": "津贴与餐补合计 $7,800",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -5556,11 +5947,44 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-28",
       "application_status": "open",
-      "application_brief": [],
+      "application_brief": [
+        {
+          "key": "pay",
+          "en": "$7,000 stipend plus $1,400 meal allowance",
+          "zh": "津贴 $7,000，另有餐补 $1,400",
+          "url": "https://www.cmu.edu/scs/s3d/reuse/index.html",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
+        },
+        {
+          "key": "accommodation",
+          "en": "Air-conditioned campus housing",
+          "zh": "提供带空调的校内住宿",
+          "url": "https://www.cmu.edu/scs/s3d/reuse/index.html",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "meals",
+          "en": "$1,400 meal allowance",
+          "zh": "餐补 $1,400",
+          "url": "https://www.cmu.edu/scs/s3d/reuse/index.html",
+          "label": "Meals",
+          "label_zh": "餐食"
+        },
+        {
+          "key": "travel",
+          "en": "Travel to Pittsburgh at the start and back at the end",
+          "zh": "承担项目开始和结束时往返 Pittsburgh 的交通费",
+          "url": "https://www.cmu.edu/scs/s3d/reuse/index.html",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "stipend · $7,000",
-      "financial_summary_zh": "津贴 · 金额未说明",
+      "financial_summary": "$7,000 stipend plus $1,400 meal allowance",
+      "financial_summary_zh": "津贴 $7,000，另有餐补 $1,400",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -5679,12 +6103,20 @@
           "url": "https://ece.montana.edu/research/ece_reu/",
           "label": "Age and enrolment",
           "label_zh": "年龄与学籍"
+        },
+        {
+          "key": "pay",
+          "en": "$7,000 stipend",
+          "zh": "津贴 $7,000",
+          "url": "https://ece.montana.edu/research/ece_reu/",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
         }
       ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "stipend · $7,000",
-      "financial_summary_zh": "津贴 · 金额未说明",
+      "financial_summary": "$7,000 stipend",
+      "financial_summary_zh": "津贴 $7,000",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -5795,12 +6227,20 @@
           "url": "https://www.khoury.northeastern.edu/undergraduate-research/home-embodied-ai-and-robot-technology-heart-reu-site/",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "pay",
+          "en": "$7,000 stipend",
+          "zh": "津贴 $7,000",
+          "url": "https://www.khoury.northeastern.edu/undergraduate-research/home-embodied-ai-and-robot-technology-heart-reu-site/",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
         }
       ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "stipend, accommodation support · $7,000",
-      "financial_summary_zh": "津贴、住宿资助 · 金额未说明",
+      "financial_summary": "$7,000 stipend",
+      "financial_summary_zh": "津贴 $7,000",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -5882,6 +6322,14 @@
       "application_status": "open",
       "application_brief": [
         {
+          "key": "pay",
+          "en": "$7,000 stipend",
+          "zh": "津贴 $7,000",
+          "url": "https://santafe.edu/engage/learn/programs/undergraduate-complexity-research",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
+        },
+        {
           "key": "meals",
           "en": "Support provided, check what is covered",
           "zh": "提供支持，需核对覆盖范围",
@@ -5892,8 +6340,8 @@
       ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "stipend · $7,000",
-      "financial_summary_zh": "津贴 · 金额未说明",
+      "financial_summary": "$7,000 stipend",
+      "financial_summary_zh": "津贴 $7,000",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -5972,11 +6420,20 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
-      "application_brief": [],
+      "application_brief": [
+        {
+          "key": "pay",
+          "en": "$7000 stipend",
+          "zh": "津贴 $7000",
+          "url": "https://chemistry.montana.edu/reu/index.html",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "stipend · $7000",
-      "financial_summary_zh": "津贴 · 金额未说明",
+      "financial_summary": "$7000 stipend",
+      "financial_summary_zh": "津贴 $7000",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -6072,12 +6529,20 @@
           "url": "https://hsc.wvu.edu/research-and-graduate-education/research/health-sciences-undergraduate-research/undergraduate-research-opportunities/wvu-cancer-institute-summer-undergraduate-research-program/",
           "label": "Age and enrolment",
           "label_zh": "年龄与学籍"
+        },
+        {
+          "key": "pay",
+          "en": "$5,200 stipend",
+          "zh": "津贴 $5,200",
+          "url": "https://hsc.wvu.edu/research-and-graduate-education/research/health-sciences-undergraduate-research/undergraduate-research-opportunities/wvu-cancer-institute-summer-undergraduate-research-program/",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
         }
       ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "stipend · $5,200",
-      "financial_summary_zh": "津贴 · 金额未说明",
+      "financial_summary": "$5,200 stipend",
+      "financial_summary_zh": "津贴 $5,200",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -6158,11 +6623,20 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-14",
       "application_status": "open",
-      "application_brief": [],
+      "application_brief": [
+        {
+          "key": "pay",
+          "en": "Taxable stipend of $6000 on completion",
+          "zh": "完成项目后发放 $6000，须纳税",
+          "url": "https://www.cancer.northwestern.edu/research/education-training/summer-research/lyric.html",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "stipend · $6000.",
-      "financial_summary_zh": "津贴 · 金额未说明",
+      "financial_summary": "Taxable stipend of $6000 on completion",
+      "financial_summary_zh": "完成项目后发放 $6000，须纳税",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -6239,11 +6713,20 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-28",
       "application_status": "open",
-      "application_brief": [],
+      "application_brief": [
+        {
+          "key": "pay",
+          "en": "$12.50 per hour · Based on 37.5 hours a week",
+          "zh": "时薪 $12.50 · 按每周 37.5 小时计",
+          "url": "https://tnbrc.tulane.edu/summer-research-program",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "Fee not stated · Compensation Successful candidates will receive $12.50 per hour (based on 37.5 hour work week) for the duration of the program",
-      "financial_summary_zh": "薪资 · 金额未说明",
+      "financial_summary": "$12.50 per hour · Based on 37.5 hours a week",
+      "financial_summary_zh": "时薪 $12.50 · 按每周 37.5 小时计",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -6324,7 +6807,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
-      "application_brief": [],
+      "application_brief": [
+        {
+          "key": "pay",
+          "en": "$4,500 in two equal payments",
+          "zh": "津贴共 $4,500，分两次等额发放",
+          "url": "https://www.mcw.edu/education/graduate-school/prospective-students/summer-program-for-undergraduate-research",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "$4,500 stipend · Participants living outside of the greater Milwaukee area are provided with housing at no additional cost and is in addition to the stipend they receive. Participants are not provided with reimbursement for travel nor do they typically receive a meal plan.",
@@ -6411,12 +6903,20 @@
           "url": "https://www.mcw.edu/departments/cardiovascular-research-center/education/supporting-undergraduate-research-experiences-sure-program",
           "label": "Age and enrolment",
           "label_zh": "年龄与学籍"
+        },
+        {
+          "key": "travel",
+          "en": "One round-trip airfare to Milwaukee airport for students over four hours away travelling from the US or its territories",
+          "zh": "从美国或其属地出发、距 Milwaukee 超过 4 小时路程的学生可获一次往返当地机场的机票",
+          "url": "https://www.mcw.edu/departments/cardiovascular-research-center/education/supporting-undergraduate-research-experiences-sure-program",
+          "label": "Travel",
+          "label_zh": "差旅"
         }
       ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "Fee not stated · Compensation of $6,000 Free housing provided for those outside of the metro Milwaukee area Free one-time roundtrip airfare to/from Milwaukee airport to allow students who are located more than four hours from Milwaukee (and coming from a location in the United States or its territories) to relocate for the summer to attend the program",
-      "financial_summary_zh": "津贴 · 金额未说明",
+      "financial_summary_zh": "津贴 · 金额及条件请核对官网",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -6494,11 +6994,28 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-24",
       "application_status": "open",
-      "application_brief": [],
+      "application_brief": [
+        {
+          "key": "pay",
+          "en": "After completion · Bay Area colleges (ACS) $5,000 · Other colleges (NCI R25) $6,000",
+          "zh": "完成后发放 · 湾区院校学生（ACS）$5,000 · 湾区以外院校学生（NCI R25）$6,000",
+          "url": "https://med.stanford.edu/cancer/education/high-school-undergrad/stanford-acs-scrc.html",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
+        },
+        {
+          "key": "accommodation",
+          "en": "No housing assistance for ACS · $1,000 available for NCI R25",
+          "zh": "ACS 不含住宿补助 · NCI R25 可获 $1,000 住宿补助",
+          "url": "https://med.stanford.edu/cancer/education/high-school-undergrad/stanford-acs-scrc.html",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "stipend · $5,000",
-      "financial_summary_zh": "津贴 · 金额未说明",
+      "financial_summary": "After completion · Bay Area colleges (ACS) $5,000 · Other colleges (NCI R25) $6,000",
+      "financial_summary_zh": "完成后发放 · 湾区院校学生（ACS）$5,000 · 湾区以外院校学生（NCI R25）$6,000",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -6585,7 +7102,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-08",
       "application_status": "open",
-      "application_brief": [],
+      "application_brief": [
+        {
+          "key": "pay",
+          "en": "$4,000 summer living stipend",
+          "zh": "暑期生活津贴 $4,000",
+          "url": "https://www.masseycancercenter.org/education-and-training/graduate-and-md-programs/popp/",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "$4,000 summer living stipend",
@@ -6668,11 +7194,28 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-08",
       "application_status": "open",
-      "application_brief": [],
+      "application_brief": [
+        {
+          "key": "pay",
+          "en": "$7,500 stipend",
+          "zh": "津贴 $7,500",
+          "url": "https://www.seattlechildrens.org/research/centers-programs/child-health-behavior-and-development/sparq/",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
+        },
+        {
+          "key": "travel",
+          "en": "ORCA card for local transit in Seattle during the programme",
+          "zh": "项目期间提供 Seattle 地区公交卡（ORCA）",
+          "url": "https://www.seattlechildrens.org/research/centers-programs/child-health-behavior-and-development/sparq/",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "stipend · $7,500",
-      "financial_summary_zh": "津贴 · 金额未说明",
+      "financial_summary": "$7,500 stipend",
+      "financial_summary_zh": "津贴 $7,500",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -6755,11 +7298,20 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-15",
       "application_status": "open",
-      "application_brief": [],
+      "application_brief": [
+        {
+          "key": "pay",
+          "en": "$7,000 stipend",
+          "zh": "津贴 $7,000",
+          "url": "https://nairs.mufaculty.umsystem.edu/research/nsf-neural-reu-project",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "stipend · $ 7",
-      "financial_summary_zh": "津贴 · 金额未说明",
+      "financial_summary": "$7,000 stipend",
+      "financial_summary_zh": "津贴 $7,000",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -6855,9 +7407,17 @@
       "application_status": "open",
       "application_brief": [
         {
+          "key": "pay",
+          "en": "$15,000–$20,000 for living expenses and travel",
+          "zh": "津贴 $15,000–$20,000，用于生活和差旅",
+          "url": "https://laccmss.github.io/2027/",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
+        },
+        {
           "key": "travel",
-          "en": "Travel support, check eligible routes and limits",
-          "zh": "有差旅支持，需核对适用路线及上限",
+          "en": "Paid from the fellowship stipend",
+          "zh": "差旅费从上述津贴中支出",
           "url": "https://laccmss.github.io/2027/",
           "label": "Travel",
           "label_zh": "差旅"
@@ -6865,8 +7425,8 @@
       ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "stipend · $15",
-      "financial_summary_zh": "津贴 · 金额未说明",
+      "financial_summary": "$15,000–$20,000 for living expenses and travel",
+      "financial_summary_zh": "津贴 $15,000–$20,000，用于生活和差旅",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -6972,12 +7532,44 @@
           "url": "https://pge.utexas.edu/research/internship/",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "pay",
+          "en": "Visiting students $6,500 · UT Austin students $7,500",
+          "zh": "外校学生 $6,500 · UT Austin 学生 $7,500",
+          "url": "https://pge.utexas.edu/research/internship/",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
+        },
+        {
+          "key": "accommodation",
+          "en": "Visiting students only · Campus housing",
+          "zh": "仅外校学生享有校内住宿",
+          "url": "https://pge.utexas.edu/research/internship/",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "meals",
+          "en": "Visiting students only · Meal card",
+          "zh": "仅外校学生享有餐卡",
+          "url": "https://pge.utexas.edu/research/internship/",
+          "label": "Meals",
+          "label_zh": "餐食"
+        },
+        {
+          "key": "travel",
+          "en": "Travel support listed for visiting students",
+          "zh": "官网列明外校学生可获差旅支持",
+          "url": "https://pge.utexas.edu/research/internship/",
+          "label": "Travel",
+          "label_zh": "差旅"
         }
       ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "Fee not stated · SURI is a rewarding 10-week in-person program, offering a $6,500 stipend for visiting students as well a travel, on-campus housing and meal card. For UT Austin students, the program offers an additional $7,500 stipend that does not include housing and meals.",
-      "financial_summary_zh": "津贴 · 金额未说明",
+      "financial_summary": "Visiting students $6,500 · UT Austin students $7,500",
+      "financial_summary_zh": "外校学生 $6,500 · UT Austin 学生 $7,500",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -7086,6 +7678,14 @@
           "label_zh": "年龄与学籍"
         },
         {
+          "key": "pay",
+          "en": "$7,000 stipend",
+          "zh": "津贴 $7,000",
+          "url": "https://mrsec.illinois.edu/reu-program",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
+        },
+        {
           "key": "accommodation",
           "en": "Free accommodation provided",
           "zh": "提供免费住宿",
@@ -7096,8 +7696,8 @@
       ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "Fee not stated · Students receive a stipend of $7,000 for the summer. Additionally, students receive free housing, travel to/from the REU site, and other benefits.",
-      "financial_summary_zh": "津贴 · 金额未说明",
+      "financial_summary": "$7,000 stipend",
+      "financial_summary_zh": "津贴 $7,000",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -7196,6 +7796,14 @@
           "label_zh": "申请范围"
         },
         {
+          "key": "pay",
+          "en": "$7,000 stipend",
+          "zh": "津贴 $7,000",
+          "url": "https://www.physics.utah.edu/reu-opportunities/",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
+        },
+        {
           "key": "accommodation",
           "en": "Support provided, check what is covered",
           "zh": "提供支持，需核对覆盖范围",
@@ -7214,8 +7822,8 @@
       ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "Fee not stated · Stipends, Lodging, and Travel Expenses: Participants will receive a $7,000 stipend and University housing is provided. Travel costs to and from Salt Lake City are also covered. $1,000 for post-REU conference travel is also available to every participating student.",
-      "financial_summary_zh": "津贴 · 金额未说明",
+      "financial_summary": "$7,000 stipend",
+      "financial_summary_zh": "津贴 $7,000",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -7257,93 +7865,6 @@
       "summary_zh": "University of Utah 物理与天文学系提供一项科研体验项目，本科生将在教师导师及其研究组的指导下完成个人课题。欢迎所有感兴趣的学生在线申请这一为期10周的暑期项目。",
       "eligibility": "Applications for the REU program are sought from current undergraduate students who may be interested in graduate studies in physics and astronomy, and who are either U.S. citizens, U.S. Nationals, or permanent residents. Applicants should not have earned a B.A. or B.S. degree as of the start of the REU program.",
       "eligibility_zh": "REU 项目面向在读本科生，申请者可能对物理与天文学研究生学习感兴趣，且须为美国公民、美国国民或永久居民。申请者在 REU 项目开始时不应已获得 B.A. 或 B.S. 学位。",
-      "sessions": []
-    },
-    {
-      "id": "kent-mathematical-sciences-reu:2027",
-      "edition_id": "kent-mathematical-sciences-reu:2027",
-      "programme_id": "kent-mathematical-sciences-reu",
-      "source_url": "https://www.kent.edu/math/research-experiences-undergraduates",
-      "application_url": "https://www.kent.edu/math/research-experiences-undergraduates",
-      "countries": [],
-      "cities": [],
-      "venues": [],
-      "location_basis": "unknown",
-      "levels": [
-        "undergraduate"
-      ],
-      "benefits": [
-        "salary"
-      ],
-      "filter_topics": [
-        "physics",
-        "mathematics"
-      ],
-      "programme_url": "https://summamap.com/programmes/research-experiences-for-undergraduates-95e08465.html",
-      "programme_language_urls": {
-        "x-default": "https://summamap.com/programmes/research-experiences-for-undergraduates-95e08465.html",
-        "en": "https://summamap.com/en/programmes/research-experiences-for-undergraduates-95e08465.html",
-        "zh-Hans": "https://summamap.com/zh/programmes/research-experiences-for-undergraduates-95e08465.html"
-      },
-      "url": "https://summamap.com/opportunities/kent-mathematical-sciences-reu-2027-7be133f9.html",
-      "language_urls": {
-        "x-default": "https://summamap.com/opportunities/kent-mathematical-sciences-reu-2027-7be133f9.html",
-        "en": "https://summamap.com/en/opportunities/kent-mathematical-sciences-reu-2027-7be133f9.html",
-        "zh-Hans": "https://summamap.com/zh/opportunities/kent-mathematical-sciences-reu-2027-7be133f9.html"
-      },
-      "official_url": "https://www.kent.edu/math/research-experiences-undergraduates",
-      "title": "Research Experiences for Undergraduates",
-      "title_zh": "本科生研究体验项目",
-      "type": "summer_research_programme",
-      "organizer": "Kent State University",
-      "organizer_zh": "Kent State University",
-      "location": "North America",
-      "location_zh": "北美",
-      "mode": "hybrid",
-      "start_date": "2027-06-01",
-      "end_date": "2027-07-23",
-      "duration_days": 53,
-      "flexible_research_dates": false,
-      "application_deadline": "2027-02-13",
-      "application_status": "open",
-      "application_brief": [],
-      "directory_tier": "funded-or-low-fee",
-      "funding_tier": "funded",
-      "financial_summary": "scholarship, stipend · amount not stated",
-      "financial_summary_zh": "奖学金、津贴 · 金额未说明",
-      "fee": "",
-      "fee_eur": null,
-      "funding_available": true,
-      "funding_type": [
-        "scholarship",
-        "stipend"
-      ],
-      "funding_scope": "",
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "offered",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "topics": [
-        "physics",
-        "mathematics"
-      ],
-      "primary_topics": [
-        "physics",
-        "mathematics"
-      ],
-      "secondary_topics": [],
-      "summary": "The Department of Mathematical Sciences at Kent State University will run an NSF -funded REU program from June 1 through July 23, 2027. Students will work on projects arising naturally in our faculty's research. The emphasis of the program is on independent work under close supervision of the project advisor. The students will receive $5,600 toward stipend and expenses. We will provide free on-campus housing and will pay up to $400 for travel expenses.",
-      "summary_zh": "Kent State University 数学科学系将于2027年6月1日至7月23日开展由 NSF 资助的 REU 项目。学生将参与源自本系教师研究的课题。项目重点是在项目导师的密切指导下开展独立工作。学生将获得5600美元用于津贴和开支。我们将提供免费校内住宿，并支付最高400美元的差旅费用。",
-      "eligibility": "",
-      "eligibility_zh": "",
       "sessions": []
     },
     {
@@ -7407,6 +7928,14 @@
           "label_zh": "申请范围"
         },
         {
+          "key": "pay",
+          "en": "$5,800 stipend",
+          "zh": "津贴 $5,800",
+          "url": "https://agsci.colostate.edu/agbio/ipm/reeu-information/",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
+        },
+        {
           "key": "accommodation",
           "en": "Support provided, check what is covered",
           "zh": "提供支持，需核对覆盖范围",
@@ -7433,8 +7962,8 @@
       ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "Fee not stated · Participants receive: A $5,800 stipend Lodging and meals Reimbursement for travel to and from Colorado State University",
-      "financial_summary_zh": "津贴 · 金额未说明",
+      "financial_summary": "$5,800 stipend",
+      "financial_summary_zh": "津贴 $5,800",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -7657,12 +8186,28 @@
           "label_zh": "年龄与学籍"
         },
         {
+          "key": "pay",
+          "en": "$7,000 stipend",
+          "zh": "津贴 $7,000",
+          "url": "https://ag.purdue.edu/cpb/intern-applications.html",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
+        },
+        {
           "key": "accommodation",
-          "en": "Support provided, check what is covered",
-          "zh": "提供支持，需核对覆盖范围",
+          "en": "Campus housing provided",
+          "zh": "提供校内住宿",
           "url": "https://ag.purdue.edu/cpb/intern-applications.html",
           "label": "Accommodation",
           "label_zh": "住宿"
+        },
+        {
+          "key": "meals",
+          "en": "Meal allowance $1,250",
+          "zh": "餐补 $1,250",
+          "url": "https://ag.purdue.edu/cpb/intern-applications.html",
+          "label": "Meals",
+          "label_zh": "餐食"
         },
         {
           "key": "travel",
@@ -7785,6 +8330,14 @@
           "label_zh": "年龄与学籍"
         },
         {
+          "key": "pay",
+          "en": "$7,000 stipend",
+          "zh": "津贴 $7,000",
+          "url": "https://explore.umbc.edu/",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
+        },
+        {
           "key": "accommodation",
           "en": "Support provided, check what is covered",
           "zh": "提供支持，需核对覆盖范围",
@@ -7897,9 +8450,17 @@
       "application_status": "open",
       "application_brief": [
         {
+          "key": "pay",
+          "en": "$3200 stipend",
+          "zh": "津贴 $3200",
+          "url": "https://undergradresearch.washu.edu/stars-summer-scholars",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
+        },
+        {
           "key": "accommodation",
-          "en": "Support provided, check what is covered",
-          "zh": "提供支持，需核对覆盖范围",
+          "en": "Campus housing provided",
+          "zh": "提供校内住宿",
           "url": "https://undergradresearch.washu.edu/stars-summer-scholars",
           "label": "Accommodation",
           "label_zh": "住宿"
@@ -7994,9 +8555,17 @@
       "application_status": "open",
       "application_brief": [
         {
+          "key": "pay",
+          "en": "$7,000 stipend",
+          "zh": "津贴 $7,000",
+          "url": "https://reu.rice.edu/engmed",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
+        },
+        {
           "key": "accommodation",
-          "en": "Support provided, check what is covered",
-          "zh": "提供支持，需核对覆盖范围",
+          "en": "Campus housing provided",
+          "zh": "提供校内住宿",
           "url": "https://reu.rice.edu/engmed",
           "label": "Accommodation",
           "label_zh": "住宿"
@@ -8098,6 +8667,14 @@
           "url": "https://mote.org/internships/research-experiences/mote/",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "pay",
+          "en": "$6000 total stipend",
+          "zh": "津贴共计 $6000",
+          "url": "https://mote.org/internships/research-experiences/mote/",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
         }
       ],
       "directory_tier": "funded-or-low-fee",
@@ -8193,17 +8770,25 @@
           "label_zh": "申请范围"
         },
         {
+          "key": "pay",
+          "en": "$7000 for 10 weeks",
+          "zh": "10 周共 $7000",
+          "url": "https://physics-engineering-biology.yale.edu/summer-research-in-physical-engineering-biology",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
+        },
+        {
           "key": "accommodation",
-          "en": "Support provided, check what is covered",
-          "zh": "提供支持，需核对覆盖范围",
+          "en": "Free campus housing",
+          "zh": "免费校内住宿",
           "url": "https://physics-engineering-biology.yale.edu/summer-research-in-physical-engineering-biology",
           "label": "Accommodation",
           "label_zh": "住宿"
         },
         {
           "key": "meals",
-          "en": "Support provided, check what is covered",
-          "zh": "提供支持，需核对覆盖范围",
+          "en": "Campus meals and a food allowance",
+          "zh": "提供校内餐食及餐补",
           "url": "https://physics-engineering-biology.yale.edu/summer-research-in-physical-engineering-biology",
           "label": "Meals",
           "label_zh": "餐食"
@@ -8316,11 +8901,20 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-04",
       "application_status": "open",
-      "application_brief": [],
+      "application_brief": [
+        {
+          "key": "pay",
+          "en": "$7,000 for 10 weeks",
+          "zh": "10 周共 $7,000",
+          "url": "https://web.uri.edu/plastics-reu/apply/",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "stipend · $7,000",
-      "financial_summary_zh": "津贴 · 金额未说明",
+      "financial_summary": "$7,000 for 10 weeks",
+      "financial_summary_zh": "10 周共 $7,000",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -8421,8 +9015,8 @@
         },
         {
           "key": "travel",
-          "en": "Subject to conditions, check eligibility",
-          "zh": "有条件支持，需核对资格",
+          "en": "Self-paid · Limited hardship scholarships may cover travel",
+          "zh": "差旅自理 · 经济困难者可争取有限的奖学金支持",
           "url": "https://www.lhlt.mpg.de/4831986/summer-academy-2027",
           "label": "Travel",
           "label_zh": "差旅"
@@ -8900,6 +9494,14 @@
           "label_zh": "年龄与学籍"
         },
         {
+          "key": "pay",
+          "en": "Net stipend of about €820 per month",
+          "zh": "每月税后津贴约 €820",
+          "url": "https://training.vbc.ac.at/summer-school/",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
+        },
+        {
           "key": "accommodation",
           "en": "Support provided, check what is covered",
           "zh": "提供支持，需核对覆盖范围",
@@ -8909,8 +9511,8 @@
         },
         {
           "key": "travel",
-          "en": "Travel support, check eligible routes and limits",
-          "zh": "有差旅支持，需核对适用路线及上限",
+          "en": "Selected fellows · Round-trip reimbursement and a Vienna public transport card",
+          "zh": "入选者可报销往返 Vienna 的差旅费，并获当地公交卡",
           "url": "https://training.vbc.ac.at/summer-school/",
           "label": "Travel",
           "label_zh": "差旅"
@@ -8918,8 +9520,8 @@
       ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "travel grant, stipend, financial support · €820",
-      "financial_summary_zh": "差旅资助、津贴、经济资助 · 金额未说明",
+      "financial_summary": "Net stipend of about €820 per month",
+      "financial_summary_zh": "每月税后津贴约 €820",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -9021,6 +9623,14 @@
           "label_zh": "年龄与学籍"
         },
         {
+          "key": "pay",
+          "en": "Net stipend of about €820 per month",
+          "zh": "每月税后津贴约 €820",
+          "url": "https://training.vbc.ac.at/summer-school/",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
+        },
+        {
           "key": "accommodation",
           "en": "Support provided, check what is covered",
           "zh": "提供支持，需核对覆盖范围",
@@ -9030,8 +9640,8 @@
         },
         {
           "key": "travel",
-          "en": "Travel support, check eligible routes and limits",
-          "zh": "有差旅支持，需核对适用路线及上限",
+          "en": "Selected fellows · Round-trip reimbursement and a Vienna public transport card",
+          "zh": "入选者可报销往返 Vienna 的差旅费，并获当地公交卡",
           "url": "https://training.vbc.ac.at/summer-school/",
           "label": "Travel",
           "label_zh": "差旅"
@@ -9039,8 +9649,8 @@
       ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "travel grant, stipend, financial support · €820",
-      "financial_summary_zh": "差旅资助、津贴、经济资助 · 金额未说明",
+      "financial_summary": "Net stipend of about €820 per month",
+      "financial_summary_zh": "每月税后津贴约 €820",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -9146,11 +9756,19 @@
         },
         {
           "key": "accommodation",
-          "en": "Reimbursement requires attendance",
-          "zh": "实际出席后方可报销住宿费",
+          "en": "Dorm costs reimbursed only with attendance",
+          "zh": "实际出席后方可报销宿舍费",
           "url": "https://iaifi.org/phd-summer-school",
           "label": "Accommodation",
           "label_zh": "住宿"
+        },
+        {
+          "key": "meals",
+          "en": "Daily lunch, refreshments and at least one dinner",
+          "zh": "每日午餐、茶歇及至少一次晚餐",
+          "url": "https://iaifi.org/phd-summer-school",
+          "label": "Meals",
+          "label_zh": "餐食"
         },
         {
           "key": "travel",
@@ -9277,7 +9895,7 @@
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "travel grant · amount not stated",
-      "financial_summary_zh": "差旅资助 · 金额未说明",
+      "financial_summary_zh": "差旅资助 · 金额及条件请核对官网",
       "fee": "free of charge",
       "fee_eur": 0.0,
       "funding_available": true,
@@ -9491,7 +10109,7 @@
       ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "accommodation support · €350",
+      "financial_summary": "accommodation support · Check award terms",
       "financial_summary_zh": "住宿资助 · 覆盖条件以官网为准",
       "fee": "",
       "fee_eur": null,
@@ -10082,11 +10700,19 @@
         },
         {
           "key": "accommodation",
-          "en": "Support provided, check what is covered",
-          "zh": "提供支持，需核对覆盖范围",
+          "en": "Hotel accommodation provided",
+          "zh": "提供酒店住宿",
           "url": "https://www.nasp.eu/training/other-training-activities/spring-summer-schools/2027-ecsr-cca-nasp-spring-school-cfa.html",
           "label": "Accommodation",
           "label_zh": "住宿"
+        },
+        {
+          "key": "meals",
+          "en": "All lunches and one social dinner · Other dinners at your expense",
+          "zh": "提供全部午餐及一次聚餐，其余晚餐自理",
+          "url": "https://www.nasp.eu/training/other-training-activities/spring-summer-schools/2027-ecsr-cca-nasp-spring-school-cfa.html",
+          "label": "Meals",
+          "label_zh": "餐食"
         },
         {
           "key": "travel",
@@ -10875,8 +11501,8 @@
         },
         {
           "key": "travel",
-          "en": "Subject to conditions, check eligibility",
-          "zh": "有条件支持，需核对资格",
+          "en": "Travel grants awarded on abstract quality · Indicate interest on the registration form",
+          "zh": "差旅补助按摘要质量评选 · 请在注册表中注明申请意向",
           "url": "https://meetings.embo.org/event/27-biomacromolecules",
           "label": "Travel",
           "label_zh": "差旅"
@@ -11384,6 +12010,14 @@
           "url": "https://www.ictp-saifr.org/smcmis2027/",
           "label": "Listed fee",
           "label_zh": "项目收费"
+        },
+        {
+          "key": "travel",
+          "en": "Limited funds for travel and local expenses",
+          "zh": "差旅及当地开支的资助有限，不保证获得",
+          "url": "https://www.ictp-saifr.org/smcmis2027/",
+          "label": "Travel",
+          "label_zh": "差旅"
         }
       ],
       "directory_tier": "competitive-funding",
@@ -11492,8 +12126,8 @@
       ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
-      "financial_summary": "stipend · $6,000",
-      "financial_summary_zh": "津贴 · 金额未说明",
+      "financial_summary": "stipend · Check award terms",
+      "financial_summary_zh": "津贴 · 金额及条件请核对官网",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -11816,12 +12450,20 @@
           "url": "https://cimpa.info/en/node/63",
           "label": "Listed fee",
           "label_zh": "项目收费"
+        },
+        {
+          "key": "travel",
+          "en": "IMU developing countries only · Submit a travel estimate · Partial aid possible · Requests over €1,000 considered only in exceptional cases",
+          "zh": "仅限来自 IMU 所列发展中国家的参与者 · 申请时需估算旅费 · 可能仅获部分资助 · 超过 €1,000 仅在特殊情况下考虑",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Travel",
+          "label_zh": "差旅"
         }
       ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee EUR 0 · Only participants from developing countries (as defined by the IMU classification ) are eligible for funding. When you apply, you will be asked for an estimate of the cost of your trip. Requests in excess of €1,000 will only be considered in exceptional circumstances. In all cases, partial funding may be granted.",
-      "financial_summary_zh": "经济资助 · 金额未说明",
+      "financial_summary_zh": "经济资助 · 金额及条件请核对官网",
       "fee": "No registration fee",
       "fee_eur": 0.0,
       "funding_available": true,
@@ -11912,12 +12554,20 @@
           "url": "https://cimpa.info/en/node/63",
           "label": "Listed fee",
           "label_zh": "项目收费"
+        },
+        {
+          "key": "travel",
+          "en": "IMU developing countries only · Submit a travel estimate · Partial aid possible · Requests over €1,000 considered only in exceptional cases",
+          "zh": "仅限来自 IMU 所列发展中国家的参与者 · 申请时需估算旅费 · 可能仅获部分资助 · 超过 €1,000 仅在特殊情况下考虑",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Travel",
+          "label_zh": "差旅"
         }
       ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee EUR 0 · Only participants from developing countries (as defined by the IMU classification ) are eligible for funding. When you apply, you will be asked for an estimate of the cost of your trip. Requests in excess of €1,000 will only be considered in exceptional circumstances. In all cases, partial funding may be granted.",
-      "financial_summary_zh": "经济资助 · 金额未说明",
+      "financial_summary_zh": "经济资助 · 金额及条件请核对官网",
       "fee": "No registration fee",
       "fee_eur": 0.0,
       "funding_available": true,
@@ -12019,6 +12669,14 @@
           "url": "https://www.ictp-saifr.org/claf-saifr-lasnpa2027/",
           "label": "Listed fee",
           "label_zh": "项目收费"
+        },
+        {
+          "key": "travel",
+          "en": "Limited funds for travel and local expenses",
+          "zh": "差旅及当地开支的资助有限，不保证获得",
+          "url": "https://www.ictp-saifr.org/claf-saifr-lasnpa2027/",
+          "label": "Travel",
+          "label_zh": "差旅"
         }
       ],
       "directory_tier": "competitive-funding",
@@ -12116,12 +12774,20 @@
           "url": "https://www.comp.nus.edu.sg/programmes/pg/events/res-internship/",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "pay",
+          "en": "SGD 500 per week · SGD 5,000 total if programme requirements are met",
+          "zh": "须满足项目要求 · 奖学金每周 SGD 500，全程共 SGD 5,000",
+          "url": "https://www.comp.nus.edu.sg/programmes/pg/events/res-internship/",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
         }
       ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
-      "financial_summary": "scholarship · SGD 500",
-      "financial_summary_zh": "奖学金 · 金额未说明",
+      "financial_summary": "SGD 500 per week · SGD 5,000 total if programme requirements are met",
+      "financial_summary_zh": "须满足项目要求 · 奖学金每周 SGD 500，全程共 SGD 5,000",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -12448,8 +13114,8 @@
         },
         {
           "key": "travel",
-          "en": "Subject to conditions, check eligibility",
-          "zh": "有条件支持，需核对资格",
+          "en": "Applicants without external funding or salary may request support when applying",
+          "zh": "无外部资助或薪酬者可申请差旅支持，须随项目申请一并提出",
           "url": "https://cbs.riken.jp/en/summer/apply.html",
           "label": "Travel",
           "label_zh": "差旅"
@@ -12724,12 +13390,20 @@
           "url": "https://cimpa.info/en/node/63",
           "label": "Listed fee",
           "label_zh": "项目收费"
+        },
+        {
+          "key": "travel",
+          "en": "IMU developing countries only · Submit a travel estimate · Partial aid possible · Requests over €1,000 considered only in exceptional cases",
+          "zh": "仅限来自 IMU 所列发展中国家的参与者 · 申请时需估算旅费 · 可能仅获部分资助 · 超过 €1,000 仅在特殊情况下考虑",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Travel",
+          "label_zh": "差旅"
         }
       ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee EUR 0 · Only participants from developing countries (as defined by the IMU classification ) are eligible for funding. When you apply, you will be asked for an estimate of the cost of your trip. Requests in excess of €1,000 will only be considered in exceptional circumstances. In all cases, partial funding may be granted.",
-      "financial_summary_zh": "经济资助 · 金额未说明",
+      "financial_summary_zh": "经济资助 · 金额及条件请核对官网",
       "fee": "No registration fee",
       "fee_eur": 0.0,
       "funding_available": true,
@@ -12816,12 +13490,20 @@
           "url": "https://cimpa.info/en/node/63",
           "label": "Listed fee",
           "label_zh": "项目收费"
+        },
+        {
+          "key": "travel",
+          "en": "IMU developing countries only · Submit a travel estimate · Partial aid possible · Requests over €1,000 considered only in exceptional cases",
+          "zh": "仅限来自 IMU 所列发展中国家的参与者 · 申请时需估算旅费 · 可能仅获部分资助 · 超过 €1,000 仅在特殊情况下考虑",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Travel",
+          "label_zh": "差旅"
         }
       ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee EUR 0 · Only participants from developing countries (as defined by the IMU classification ) are eligible for funding. When you apply, you will be asked for an estimate of the cost of your trip. Requests in excess of €1,000 will only be considered in exceptional circumstances. In all cases, partial funding may be granted.",
-      "financial_summary_zh": "经济资助 · 金额未说明",
+      "financial_summary_zh": "经济资助 · 金额及条件请核对官网",
       "fee": "No registration fee",
       "fee_eur": 0.0,
       "funding_available": true,
@@ -12908,12 +13590,20 @@
           "url": "https://cimpa.info/en/node/63",
           "label": "Listed fee",
           "label_zh": "项目收费"
+        },
+        {
+          "key": "travel",
+          "en": "IMU developing countries only · Submit a travel estimate · Partial aid possible · Requests over €1,000 considered only in exceptional cases",
+          "zh": "仅限来自 IMU 所列发展中国家的参与者 · 申请时需估算旅费 · 可能仅获部分资助 · 超过 €1,000 仅在特殊情况下考虑",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Travel",
+          "label_zh": "差旅"
         }
       ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee EUR 0 · Only participants from developing countries (as defined by the IMU classification ) are eligible for funding. When you apply, you will be asked for an estimate of the cost of your trip. Requests in excess of €1,000 will only be considered in exceptional circumstances. In all cases, partial funding may be granted.",
-      "financial_summary_zh": "经济资助 · 金额未说明",
+      "financial_summary_zh": "经济资助 · 金额及条件请核对官网",
       "fee": "No registration fee",
       "fee_eur": 0.0,
       "funding_available": true,
@@ -13000,12 +13690,20 @@
           "url": "https://cimpa.info/en/node/63",
           "label": "Listed fee",
           "label_zh": "项目收费"
+        },
+        {
+          "key": "travel",
+          "en": "IMU developing countries only · Submit a travel estimate · Partial aid possible · Requests over €1,000 considered only in exceptional cases",
+          "zh": "仅限来自 IMU 所列发展中国家的参与者 · 申请时需估算旅费 · 可能仅获部分资助 · 超过 €1,000 仅在特殊情况下考虑",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Travel",
+          "label_zh": "差旅"
         }
       ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee EUR 0 · Only participants from developing countries (as defined by the IMU classification ) are eligible for funding. When you apply, you will be asked for an estimate of the cost of your trip. Requests in excess of €1,000 will only be considered in exceptional circumstances. In all cases, partial funding may be granted.",
-      "financial_summary_zh": "经济资助 · 金额未说明",
+      "financial_summary_zh": "经济资助 · 金额及条件请核对官网",
       "fee": "No registration fee",
       "fee_eur": 0.0,
       "funding_available": true,
@@ -13093,12 +13791,20 @@
           "url": "https://cimpa.info/en/node/63",
           "label": "Listed fee",
           "label_zh": "项目收费"
+        },
+        {
+          "key": "travel",
+          "en": "IMU developing countries only · Submit a travel estimate · Partial aid possible · Requests over €1,000 considered only in exceptional cases",
+          "zh": "仅限来自 IMU 所列发展中国家的参与者 · 申请时需估算旅费 · 可能仅获部分资助 · 超过 €1,000 仅在特殊情况下考虑",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Travel",
+          "label_zh": "差旅"
         }
       ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee EUR 0 · Only participants from developing countries (as defined by the IMU classification ) are eligible for funding. When you apply, you will be asked for an estimate of the cost of your trip. Requests in excess of €1,000 will only be considered in exceptional circumstances. In all cases, partial funding may be granted.",
-      "financial_summary_zh": "经济资助 · 金额未说明",
+      "financial_summary_zh": "经济资助 · 金额及条件请核对官网",
       "fee": "No registration fee",
       "fee_eur": 0.0,
       "funding_available": true,
@@ -13190,12 +13896,20 @@
           "url": "https://cimpa.info/en/node/63",
           "label": "Listed fee",
           "label_zh": "项目收费"
+        },
+        {
+          "key": "travel",
+          "en": "IMU developing countries only · Submit a travel estimate · Partial aid possible · Requests over €1,000 considered only in exceptional cases",
+          "zh": "仅限来自 IMU 所列发展中国家的参与者 · 申请时需估算旅费 · 可能仅获部分资助 · 超过 €1,000 仅在特殊情况下考虑",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Travel",
+          "label_zh": "差旅"
         }
       ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee EUR 0 · Only participants from developing countries (as defined by the IMU classification ) are eligible for funding. When you apply, you will be asked for an estimate of the cost of your trip. Requests in excess of €1,000 will only be considered in exceptional circumstances. In all cases, partial funding may be granted.",
-      "financial_summary_zh": "经济资助 · 金额未说明",
+      "financial_summary_zh": "经济资助 · 金额及条件请核对官网",
       "fee": "No registration fee",
       "fee_eur": 0.0,
       "funding_available": true,
@@ -13285,12 +13999,20 @@
           "url": "https://cimpa.info/en/node/63",
           "label": "Listed fee",
           "label_zh": "项目收费"
+        },
+        {
+          "key": "travel",
+          "en": "IMU developing countries only · Submit a travel estimate · Partial aid possible · Requests over €1,000 considered only in exceptional cases",
+          "zh": "仅限来自 IMU 所列发展中国家的参与者 · 申请时需估算旅费 · 可能仅获部分资助 · 超过 €1,000 仅在特殊情况下考虑",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Travel",
+          "label_zh": "差旅"
         }
       ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee EUR 0 · Only participants from developing countries (as defined by the IMU classification ) are eligible for funding. When you apply, you will be asked for an estimate of the cost of your trip. Requests in excess of €1,000 will only be considered in exceptional circumstances. In all cases, partial funding may be granted.",
-      "financial_summary_zh": "经济资助 · 金额未说明",
+      "financial_summary_zh": "经济资助 · 金额及条件请核对官网",
       "fee": "No registration fee",
       "fee_eur": 0.0,
       "funding_available": true,
@@ -13384,12 +14106,20 @@
           "url": "https://cimpa.info/en/node/63",
           "label": "Listed fee",
           "label_zh": "项目收费"
+        },
+        {
+          "key": "travel",
+          "en": "IMU developing countries only · Submit a travel estimate · Partial aid possible · Requests over €1,000 considered only in exceptional cases",
+          "zh": "仅限来自 IMU 所列发展中国家的参与者 · 申请时需估算旅费 · 可能仅获部分资助 · 超过 €1,000 仅在特殊情况下考虑",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Travel",
+          "label_zh": "差旅"
         }
       ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee EUR 0 · Only participants from developing countries (as defined by the IMU classification ) are eligible for funding. When you apply, you will be asked for an estimate of the cost of your trip. Requests in excess of €1,000 will only be considered in exceptional circumstances. In all cases, partial funding may be granted.",
-      "financial_summary_zh": "经济资助 · 金额未说明",
+      "financial_summary_zh": "经济资助 · 金额及条件请核对官网",
       "fee": "No registration fee",
       "fee_eur": 0.0,
       "funding_available": true,
@@ -13479,12 +14209,20 @@
           "url": "https://cimpa.info/en/node/63",
           "label": "Listed fee",
           "label_zh": "项目收费"
+        },
+        {
+          "key": "travel",
+          "en": "IMU developing countries only · Submit a travel estimate · Partial aid possible · Requests over €1,000 considered only in exceptional cases",
+          "zh": "仅限来自 IMU 所列发展中国家的参与者 · 申请时需估算旅费 · 可能仅获部分资助 · 超过 €1,000 仅在特殊情况下考虑",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Travel",
+          "label_zh": "差旅"
         }
       ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee EUR 0 · Only participants from developing countries (as defined by the IMU classification ) are eligible for funding. When you apply, you will be asked for an estimate of the cost of your trip. Requests in excess of €1,000 will only be considered in exceptional circumstances. In all cases, partial funding may be granted.",
-      "financial_summary_zh": "经济资助 · 金额未说明",
+      "financial_summary_zh": "经济资助 · 金额及条件请核对官网",
       "fee": "No registration fee",
       "fee_eur": 0.0,
       "funding_available": true,
@@ -13576,12 +14314,20 @@
           "url": "https://cimpa.info/en/node/63",
           "label": "Listed fee",
           "label_zh": "项目收费"
+        },
+        {
+          "key": "travel",
+          "en": "IMU developing countries only · Submit a travel estimate · Partial aid possible · Requests over €1,000 considered only in exceptional cases",
+          "zh": "仅限来自 IMU 所列发展中国家的参与者 · 申请时需估算旅费 · 可能仅获部分资助 · 超过 €1,000 仅在特殊情况下考虑",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Travel",
+          "label_zh": "差旅"
         }
       ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee EUR 0 · Only participants from developing countries (as defined by the IMU classification ) are eligible for funding. When you apply, you will be asked for an estimate of the cost of your trip. Requests in excess of €1,000 will only be considered in exceptional circumstances. In all cases, partial funding may be granted.",
-      "financial_summary_zh": "经济资助 · 金额未说明",
+      "financial_summary_zh": "经济资助 · 金额及条件请核对官网",
       "fee": "No registration fee",
       "fee_eur": 0.0,
       "funding_available": true,
@@ -13669,12 +14415,20 @@
           "url": "https://cimpa.info/en/node/63",
           "label": "Listed fee",
           "label_zh": "项目收费"
+        },
+        {
+          "key": "travel",
+          "en": "IMU developing countries only · Submit a travel estimate · Partial aid possible · Requests over €1,000 considered only in exceptional cases",
+          "zh": "仅限来自 IMU 所列发展中国家的参与者 · 申请时需估算旅费 · 可能仅获部分资助 · 超过 €1,000 仅在特殊情况下考虑",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Travel",
+          "label_zh": "差旅"
         }
       ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee EUR 0 · Only participants from developing countries (as defined by the IMU classification ) are eligible for funding. When you apply, you will be asked for an estimate of the cost of your trip. Requests in excess of €1,000 will only be considered in exceptional circumstances. In all cases, partial funding may be granted.",
-      "financial_summary_zh": "经济资助 · 金额未说明",
+      "financial_summary_zh": "经济资助 · 金额及条件请核对官网",
       "fee": "No registration fee",
       "fee_eur": 0.0,
       "funding_available": true,
@@ -13766,12 +14520,20 @@
           "url": "https://cimpa.info/en/node/63",
           "label": "Listed fee",
           "label_zh": "项目收费"
+        },
+        {
+          "key": "travel",
+          "en": "IMU developing countries only · Submit a travel estimate · Partial aid possible · Requests over €1,000 considered only in exceptional cases",
+          "zh": "仅限来自 IMU 所列发展中国家的参与者 · 申请时需估算旅费 · 可能仅获部分资助 · 超过 €1,000 仅在特殊情况下考虑",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Travel",
+          "label_zh": "差旅"
         }
       ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee EUR 0 · Only participants from developing countries (as defined by the IMU classification ) are eligible for funding. When you apply, you will be asked for an estimate of the cost of your trip. Requests in excess of €1,000 will only be considered in exceptional circumstances. In all cases, partial funding may be granted.",
-      "financial_summary_zh": "经济资助 · 金额未说明",
+      "financial_summary_zh": "经济资助 · 金额及条件请核对官网",
       "fee": "No registration fee",
       "fee_eur": 0.0,
       "funding_available": true,
@@ -13968,12 +14730,20 @@
           "url": "https://cimpa.info/en/node/63",
           "label": "Listed fee",
           "label_zh": "项目收费"
+        },
+        {
+          "key": "travel",
+          "en": "IMU developing countries only · Submit a travel estimate · Partial aid possible · Requests over €1,000 considered only in exceptional cases",
+          "zh": "仅限来自 IMU 所列发展中国家的参与者 · 申请时需估算旅费 · 可能仅获部分资助 · 超过 €1,000 仅在特殊情况下考虑",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Travel",
+          "label_zh": "差旅"
         }
       ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee EUR 0 · Only participants from developing countries (as defined by the IMU classification ) are eligible for funding. When you apply, you will be asked for an estimate of the cost of your trip. Requests in excess of €1,000 will only be considered in exceptional circumstances. In all cases, partial funding may be granted.",
-      "financial_summary_zh": "经济资助 · 金额未说明",
+      "financial_summary_zh": "经济资助 · 金额及条件请核对官网",
       "fee": "No registration fee",
       "fee_eur": 0.0,
       "funding_available": true,
@@ -14699,6 +15469,14 @@
           "url": "https://www.ictp-saifr.org/sarlw2027/",
           "label": "Listed fee",
           "label_zh": "项目收费"
+        },
+        {
+          "key": "travel",
+          "en": "Limited funds for travel and local expenses",
+          "zh": "差旅及当地开支的资助有限，不保证获得",
+          "url": "https://www.ictp-saifr.org/sarlw2027/",
+          "label": "Travel",
+          "label_zh": "差旅"
         }
       ],
       "directory_tier": "competitive-funding",
@@ -14894,8 +15672,8 @@
       "application_brief": [],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
-      "financial_summary": "stipend · $750",
-      "financial_summary_zh": "津贴 · 金额未说明",
+      "financial_summary": "stipend · Check award terms",
+      "financial_summary_zh": "津贴 · 金额及条件请核对官网",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -15157,6 +15935,14 @@
       "application_deadline": "2027-01-22",
       "application_status": "open",
       "application_brief": [
+        {
+          "key": "pay",
+          "en": "$6500 for 10 weeks · Some applicants must apply separately for funding",
+          "zh": "10 周共 $6500 · 部分申请者须另行申请资助",
+          "url": "https://eg.bucknell.edu/physics/reu/",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
+        },
         {
           "key": "accommodation",
           "en": "Subject to conditions, check eligibility",
@@ -15570,16 +16356,16 @@
       "application_brief": [
         {
           "key": "accommodation",
-          "en": "Subject to conditions, check eligibility",
-          "zh": "有条件支持，需核对资格",
+          "en": "Covered for up to 10 scholarship recipients",
+          "zh": "获奖学金者可获住宿资助，最多 10 人",
           "url": "https://www.eurojewishstudies.org/homepage-announcements/call-for-applications-10-bursaries-for-the-eajs-summer-school-materiality-in-jewish-studies-university-of-hamburg-26-30-july-2027-deadline-15-january-2027/",
           "label": "Accommodation",
           "label_zh": "住宿"
         },
         {
           "key": "travel",
-          "en": "Subject to conditions, check eligibility",
-          "zh": "有条件支持，需核对资格",
+          "en": "Up to 10 scholarships include travel and accommodation",
+          "zh": "最多 10 个奖学金名额，获奖者可获差旅及住宿支持",
           "url": "https://www.eurojewishstudies.org/homepage-announcements/call-for-applications-10-bursaries-for-the-eajs-summer-school-materiality-in-jewish-studies-university-of-hamburg-26-30-july-2027-deadline-15-january-2027/",
           "label": "Travel",
           "label_zh": "差旅"
@@ -15669,7 +16455,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-31",
       "application_status": "open",
-      "application_brief": [],
+      "application_brief": [
+        {
+          "key": "travel",
+          "en": "Travel and transport at your own expense",
+          "zh": "差旅及交通费自理",
+          "url": "https://act4cap27.eu/iiasa-summer-school-2027/",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "official-listing",
       "funding_tier": "unresolved",
       "financial_summary": "Funding or fee not stated",
@@ -15862,9 +16657,25 @@
           "label_zh": "申请范围"
         },
         {
+          "key": "accommodation",
+          "en": "Campus housing for selected participants throughout",
+          "zh": "获选者全程享有校内住宿",
+          "url": "https://erc-earth.ku.edu/frost-reu-fostering-research-opportunities-sustainable-technologies",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "meals",
+          "en": "Meal support for selected participants",
+          "zh": "为获选者提供餐食支持",
+          "url": "https://erc-earth.ku.edu/frost-reu-fostering-research-opportunities-sustainable-technologies",
+          "label": "Meals",
+          "label_zh": "餐食"
+        },
+        {
           "key": "travel",
-          "en": "Subject to conditions, check eligibility",
-          "zh": "有条件支持，需核对资格",
+          "en": "Selected participants · Up to $600 for travel",
+          "zh": "入选者差旅支持最高 $600",
           "url": "https://erc-earth.ku.edu/frost-reu-fostering-research-opportunities-sustainable-technologies",
           "label": "Travel",
           "label_zh": "差旅"
@@ -15873,7 +16684,7 @@
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee not stated · Selected participants receive: A summer research stipend of $6,000. On-campus housing for the duration of the program. Meal support. Travel assistance of up to $600.",
-      "financial_summary_zh": "津贴 · 金额未说明",
+      "financial_summary_zh": "津贴 · 金额及条件请核对官网",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -16342,6 +17153,14 @@
       "application_deadline": "2027-01-31",
       "application_status": "open",
       "application_brief": [
+        {
+          "key": "pay",
+          "en": "$7,000 on completion · NSF funding requires US citizenship, national or permanent resident status",
+          "zh": "完成后发放 $7,000 · NSF 资助限美国公民、美国国民或永久居民",
+          "url": "https://udayton.edu/engineering/research/reu-semiconductor.php",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
+        },
         {
           "key": "accommodation",
           "en": "Support provided, check what is covered",
@@ -18365,8 +19184,8 @@
         },
         {
           "key": "travel",
-          "en": "Subject to conditions, check eligibility",
-          "zh": "有条件支持，需核对资格",
+          "en": "Travel grants awarded on abstract quality · Indicate interest on the registration form",
+          "zh": "差旅补助按摘要质量评选 · 请在注册表中注明申请意向",
           "url": "https://meetings.embo.org/event/27-lsm",
           "label": "Travel",
           "label_zh": "差旅"
@@ -18587,6 +19406,30 @@
           "url": "https://springai.ktiml.mff.cuni.cz/",
           "label": "Listed fee",
           "label_zh": "项目收费"
+        },
+        {
+          "key": "accommodation",
+          "en": "No extra charge for housing",
+          "zh": "住宿无需另付费",
+          "url": "https://springai.ktiml.mff.cuni.cz/",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "meals",
+          "en": "No extra charge for meals",
+          "zh": "餐食无需另付费",
+          "url": "https://springai.ktiml.mff.cuni.cz/",
+          "label": "Meals",
+          "label_zh": "餐食"
+        },
+        {
+          "key": "travel",
+          "en": "Transport from Prague at no extra cost",
+          "zh": "从 Prague 出发的交通无需另付费",
+          "url": "https://springai.ktiml.mff.cuni.cz/",
+          "label": "Travel",
+          "label_zh": "差旅"
         }
       ],
       "directory_tier": "funded-or-low-fee",
@@ -18790,6 +19633,22 @@
       "application_deadline": "2027-01-10",
       "application_status": "open",
       "application_brief": [
+        {
+          "key": "accommodation",
+          "en": "Housing covered for selected participants",
+          "zh": "获选者免住宿费",
+          "url": "https://www.lmpb.ufscar.br/ESCA/",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "meals",
+          "en": "Meals covered for selected participants",
+          "zh": "获选者免餐费",
+          "url": "https://www.lmpb.ufscar.br/ESCA/",
+          "label": "Meals",
+          "label_zh": "餐食"
+        },
         {
           "key": "travel",
           "en": "Subject to conditions, check eligibility",
@@ -19204,8 +20063,8 @@
         },
         {
           "key": "travel",
-          "en": "Subject to conditions, check eligibility",
-          "zh": "有条件支持，需核对资格",
+          "en": "Travel grants awarded on abstract quality · Indicate interest on the registration form",
+          "zh": "差旅补助按摘要质量评选 · 请在注册表中注明申请意向",
           "url": "https://meetings.embo.org/event/27-spinal-cord",
           "label": "Travel",
           "label_zh": "差旅"
@@ -19866,8 +20725,8 @@
         },
         {
           "key": "travel",
-          "en": "Subject to conditions, check eligibility",
-          "zh": "有条件支持，需核对资格",
+          "en": "Travel grants awarded on abstract quality · Indicate interest on the registration form",
+          "zh": "差旅补助按摘要质量评选 · 请在注册表中注明申请意向",
           "url": "https://meetings.embo.org/event/27-pop-gen",
           "label": "Travel",
           "label_zh": "差旅"
@@ -20184,8 +21043,8 @@
         },
         {
           "key": "travel",
-          "en": "Subject to conditions, check eligibility",
-          "zh": "有条件支持，需核对资格",
+          "en": "Travel grants awarded on abstract quality · Indicate interest on the registration form",
+          "zh": "差旅补助按摘要质量评选 · 请在注册表中注明申请意向",
           "url": "https://meetings.embo.org/event/27-cancer-neuroscience",
           "label": "Travel",
           "label_zh": "差旅"
@@ -21727,8 +22586,8 @@
         },
         {
           "key": "travel",
-          "en": "Subject to conditions, check eligibility",
-          "zh": "有条件支持，需核对资格",
+          "en": "Travel grants awarded on abstract quality · Indicate interest on the registration form",
+          "zh": "差旅补助按摘要质量评选 · 请在注册表中注明申请意向",
           "url": "https://meetings.embo.org/event/27-flow-cytometry",
           "label": "Travel",
           "label_zh": "差旅"
@@ -21967,7 +22826,7 @@
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee not stated · Bursaries Applicants may be eligible for reimbursement to support their participation in the Training School, in accordance with COST Action guidelines : ● The daily allowance (160€ for Trainees) is intended to cover accommodation and subsistence expenses during the Training School. Travel costs will also be reimbursed (see p. 86 and following for the eligible expenses and daily allowance calculation in the linked document above). ● Trainees are expected to cover their travel, accommodation, and subsistence expenses upfront, before receiving the grant, and will be reimbursed afterwards.",
-      "financial_summary_zh": "差旅资助、助学金、住宿资助 · 金额未说明",
+      "financial_summary_zh": "差旅资助、助学金、住宿资助 · 金额及条件请核对官网",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -25251,9 +26110,17 @@
           "label_zh": "推荐要求"
         },
         {
+          "key": "pay",
+          "en": "USD 9,500 stipend",
+          "zh": "津贴 9,500 美元",
+          "url": "https://gfd.whoi.edu/wp-content/uploads/sites/18/2026/11/flyer_gfd_27.pdf",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
+        },
+        {
           "key": "travel",
-          "en": "Travel support, check eligible routes and limits",
-          "zh": "有差旅支持，需核对适用路线及上限",
+          "en": "US domestic travel allowance",
+          "zh": "提供美国境内差旅补贴",
           "url": "https://gfd.whoi.edu/wp-content/uploads/sites/18/2026/11/flyer_gfd_27.pdf",
           "label": "Travel",
           "label_zh": "差旅"
