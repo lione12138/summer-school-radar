@@ -58,6 +58,8 @@
       "detail.fee.evidence": {en:"Fee evidence", zh:"费用依据"},
       "detail.funding.evidence": {en:"Funding evidence", zh:"资助依据"},
       "detail.eligibility.evidence": {en:"Eligibility evidence", zh:"申请资格依据"},
+      "detail.materials.evidence": {en:"Application materials", zh:"申请材料依据"},
+      "detail.references.evidence": {en:"Reference requirements", zh:"推荐要求依据"},
       "detail.track.application": {en:"How to apply for this track", zh:"该方向的申请步骤"},
       "detail.organizer.evidence": {en:"Organizing team", zh:"组织团队"},
       "detail.coordinator.evidence": {en:"Course coordinator", zh:"课程协调人"},

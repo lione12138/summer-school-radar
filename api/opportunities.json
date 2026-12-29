@@ -756,6 +756,14 @@
       "application_status": "open",
       "application_brief": [
         {
+          "key": "study",
+          "en": "Stay enrolled throughout · Ineligible if you hold a master’s by that summer",
+          "zh": "项目全程须在读，参加当年夏季已取得硕士学位者不可申请",
+          "url": "https://summerstudents.desy.de/",
+          "label": "Age and enrolment",
+          "label_zh": "年龄与学籍"
+        },
+        {
           "key": "english",
           "en": "English proficiency expected",
           "zh": "需具备英语沟通能力",
@@ -1150,6 +1158,14 @@
           "url": "https://www.u-tokyo.ac.jp/en/prospective-students/amgen_program.html",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "study",
+          "en": "Finish undergraduate year 1 by the start · Return for at least 1 semester or quarter afterwards",
+          "zh": "开始时须已读完本科一年级，结束后须继续读本科至少 1 个学期或学季",
+          "url": "https://www.u-tokyo.ac.jp/en/prospective-students/amgen_program.html",
+          "label": "Age and enrolment",
+          "label_zh": "年龄与学籍"
         },
         {
           "key": "accommodation",
@@ -2027,6 +2043,14 @@
       "application_status": "open",
       "application_brief": [
         {
+          "key": "study",
+          "en": "Finish undergraduate year 3 by the start · No graduation before then",
+          "zh": "开始时须已读完本科三年级，且此前尚未毕业",
+          "url": "https://www.whoi.edu/what-we-do/educate/undergraduate-programs/summer-student-fellowship/ssf-admissions/",
+          "label": "Age and enrolment",
+          "label_zh": "年龄与学籍"
+        },
+        {
           "key": "accommodation",
           "en": "Support provided, check what is covered",
           "zh": "提供支持，需核对覆盖范围",
@@ -2477,6 +2501,14 @@
           "url": "https://www.kugd.k.kyoto-u.ac.jp/en/amgenscholars",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "study",
+          "en": "Finish undergraduate year 1 by the start · Return for at least 1 semester or quarter afterwards",
+          "zh": "开始时须已读完本科一年级，结束后须继续读本科至少 1 个学期或学季",
+          "url": "https://www.kugd.k.kyoto-u.ac.jp/en/amgenscholars",
+          "label": "Age and enrolment",
+          "label_zh": "年龄与学籍"
         }
       ],
       "directory_tier": "funded-or-low-fee",
@@ -2577,9 +2609,17 @@
       "application_status": "open",
       "application_brief": [
         {
+          "key": "study",
+          "en": "Stay enrolled at the same institution and in the same programme throughout",
+          "zh": "项目全程须在原院校及原专业项目保持在读状态",
+          "url": "https://www.sci.osaka-u.ac.jp/en/international-summer-program-isp/",
+          "label": "Age and enrolment",
+          "label_zh": "年龄与学籍"
+        },
+        {
           "key": "fee",
-          "en": "57,600 JPY",
-          "zh": "57,600 JPY",
+          "en": "Tuition 57,600 JPY",
+          "zh": "学费 57,600 JPY",
           "url": "https://www.sci.osaka-u.ac.jp/en/international-summer-program-isp/",
           "label": "Listed fee",
           "label_zh": "项目收费"
@@ -4067,6 +4107,14 @@
           "label_zh": "申请范围"
         },
         {
+          "key": "study",
+          "en": "Students graduating before the internship starts cannot apply",
+          "zh": "实习开始前已毕业者不可申请",
+          "url": "https://socks.w3.uvm.edu/socks/undergrad",
+          "label": "Age and enrolment",
+          "label_zh": "年龄与学籍"
+        },
+        {
           "key": "accommodation",
           "en": "Free accommodation provided",
           "zh": "提供免费住宿",
@@ -4504,6 +4552,14 @@
           "url": "https://www.cnup.pitt.edu/training-programs/summer-undergraduate-research-program",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "study",
+          "en": "Complete undergraduate year 2 or 3 before the start",
+          "zh": "项目开始前须已读完本科二年级或三年级",
+          "url": "https://www.cnup.pitt.edu/training-programs/summer-undergraduate-research-program",
+          "label": "Age and enrolment",
+          "label_zh": "年龄与学籍"
         }
       ],
       "directory_tier": "funded-or-low-fee",
@@ -4862,6 +4918,14 @@
           "url": "https://engineering.oregonstate.edu/research/CoRIS/reu-robots-real-world",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "study",
+          "en": "Undergraduate enrolment in autumn 2027",
+          "zh": "2027 年秋季须有本科生学籍",
+          "url": "https://engineering.oregonstate.edu/research/CoRIS/reu-robots-real-world",
+          "label": "Age and enrolment",
+          "label_zh": "年龄与学籍"
         },
         {
           "key": "accommodation",
@@ -5607,6 +5671,14 @@
           "url": "https://ece.montana.edu/research/ece_reu/",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "study",
+          "en": "Full-time undergraduates with at least 1 term left after the programme",
+          "zh": "全日制本科生，项目结束后须至少还剩 1 个学期",
+          "url": "https://ece.montana.edu/research/ece_reu/",
+          "label": "Age and enrolment",
+          "label_zh": "年龄与学籍"
         }
       ],
       "directory_tier": "funded-or-low-fee",
@@ -5992,6 +6064,14 @@
           "url": "https://hsc.wvu.edu/research-and-graduate-education/research/health-sciences-undergraduate-research/undergraduate-research-opportunities/wvu-cancer-institute-summer-undergraduate-research-program/",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "study",
+          "en": "Full-time undergraduate in year 2 or 3 during the programme",
+          "zh": "项目期间须为全日制本科二或三年级学生",
+          "url": "https://hsc.wvu.edu/research-and-graduate-education/research/health-sciences-undergraduate-research/undergraduate-research-opportunities/wvu-cancer-institute-summer-undergraduate-research-program/",
+          "label": "Age and enrolment",
+          "label_zh": "年龄与学籍"
         }
       ],
       "directory_tier": "funded-or-low-fee",
@@ -6323,7 +6403,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
-      "application_brief": [],
+      "application_brief": [
+        {
+          "key": "study",
+          "en": "At least 18 by the start · Full-time, entering years 2–4 of undergraduate study",
+          "zh": "项目开始时须年满 18 岁 · 全日制本科，即将升入二至四年级",
+          "url": "https://www.mcw.edu/departments/cardiovascular-research-center/education/supporting-undergraduate-research-experiences-sure-program",
+          "label": "Age and enrolment",
+          "label_zh": "年龄与学籍"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "Fee not stated · Compensation of $6,000 Free housing provided for those outside of the metro Milwaukee area Free one-time roundtrip airfare to/from Milwaukee airport to allow students who are located more than four hours from Milwaukee (and coming from a location in the United States or its territories) to relocate for the summer to attend the program",
@@ -6989,6 +7078,14 @@
           "label_zh": "申请范围"
         },
         {
+          "key": "study",
+          "en": "At least 18 · Complete your bachelor’s degree only after the programme ends",
+          "zh": "年满 18 岁 · 本科毕业时间须晚于项目结束日",
+          "url": "https://mrsec.illinois.edu/reu-program",
+          "label": "Age and enrolment",
+          "label_zh": "年龄与学籍"
+        },
+        {
           "key": "accommodation",
           "en": "Free accommodation provided",
           "zh": "提供免费住宿",
@@ -7552,6 +7649,14 @@
           "label_zh": "申请范围"
         },
         {
+          "key": "study",
+          "en": "At least 1 undergraduate semester left after the programme · Graduation in December 2027 or later",
+          "zh": "项目结束后本科须至少还剩 1 个学期 · 最早于 2027 年 12 月毕业",
+          "url": "https://ag.purdue.edu/cpb/intern-applications.html",
+          "label": "Age and enrolment",
+          "label_zh": "年龄与学籍"
+        },
+        {
           "key": "accommodation",
           "en": "Support provided, check what is covered",
           "zh": "提供支持，需核对覆盖范围",
@@ -7670,6 +7775,14 @@
           "url": "https://explore.umbc.edu/",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "study",
+          "en": "At least 2 undergraduate years by summer · No bachelor’s yet · Plan to continue that autumn",
+          "zh": "参加当年夏季须已读完至少两年本科，尚未取得学士学位，且计划秋季继续读本科",
+          "url": "https://explore.umbc.edu/",
+          "label": "Age and enrolment",
+          "label_zh": "年龄与学籍"
         },
         {
           "key": "accommodation",
@@ -8427,6 +8540,14 @@
           "label_zh": "英语说明"
         },
         {
+          "key": "fee",
+          "en": "Tuition covered for all participants · No application fee",
+          "zh": "所有参与者免学费和申请费",
+          "url": "https://hi-cs.eu/summer/",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        },
+        {
           "key": "accommodation",
           "en": "Subject to conditions, check eligibility",
           "zh": "有条件支持，需核对资格",
@@ -8552,8 +8673,8 @@
         },
         {
           "key": "fee",
-          "en": "€220",
-          "zh": "€220",
+          "en": "Participation €220",
+          "zh": "参与费 €220",
           "url": "https://www.mcqst.de/support/summer-bachelor-program/index.html",
           "label": "Listed fee",
           "label_zh": "项目收费"
@@ -8771,6 +8892,14 @@
       "application_status": "open",
       "application_brief": [
         {
+          "key": "study",
+          "en": "Complete at least 2 years at university before 30 June 2027 · Still enrolled at the start",
+          "zh": "2027 年 6 月 30 日前（不含当日）须已完成至少 2 年大学学业，项目开始时仍须在读",
+          "url": "https://training.vbc.ac.at/how-to-apply/",
+          "label": "Age and enrolment",
+          "label_zh": "年龄与学籍"
+        },
+        {
           "key": "accommodation",
           "en": "Support provided, check what is covered",
           "zh": "提供支持，需核对覆盖范围",
@@ -8883,6 +9012,14 @@
       "application_deadline": "2027-01-11",
       "application_status": "open",
       "application_brief": [
+        {
+          "key": "study",
+          "en": "Complete at least 2 years at university by 31 May 2027 · Still enrolled at the start",
+          "zh": "截至 2027 年 5 月 31 日须已完成至少 2 年大学学业，项目开始时仍须在读",
+          "url": "https://training.vbc.ac.at/how-to-apply/",
+          "label": "Age and enrolment",
+          "label_zh": "年龄与学籍"
+        },
         {
           "key": "accommodation",
           "en": "Support provided, check what is covered",
@@ -10178,6 +10315,14 @@
           "label_zh": "英语说明"
         },
         {
+          "key": "fee",
+          "en": "€75 per participant",
+          "zh": "每人 €75",
+          "url": "https://orlog.simor.ntua.gr/index.php/phd-school-2027",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        },
+        {
           "key": "accommodation",
           "en": "Included in the fee",
           "zh": "费用已含",
@@ -10500,6 +10645,14 @@
       "application_status": "open",
       "application_brief": [
         {
+          "key": "fee",
+          "en": "No application or participation fee",
+          "zh": "免申请费和参与费",
+          "url": "https://www.cesm.ucar.edu/events/tutorials/cesm",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        },
+        {
           "key": "travel",
           "en": "Subject to conditions, check eligibility",
           "zh": "有条件支持，需核对资格",
@@ -10714,8 +10867,8 @@
       "application_brief": [
         {
           "key": "fee",
-          "en": "Multiple rates, check which applies",
-          "zh": "有多档收费，需核对适用档位",
+          "en": "Students and postdocs €200 · Academic €300 · Industry €1500",
+          "zh": "学生及博士后 €200 · 其他学术人员 €300 · 企业人员 €1500",
           "url": "https://meetings.embo.org/event/27-biomacromolecules",
           "label": "Listed fee",
           "label_zh": "项目收费"
@@ -11122,7 +11275,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-06-06",
       "application_status": "open",
-      "application_brief": [],
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "300€",
+          "zh": "300€",
+          "url": "https://www.crm.cat/6th-barcelona-summer-school-of-stochastic-analysis-and-quantitative-finance/",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "low-fee",
       "financial_summary": "300€ (Includes morning coffee breaks, a social dinner and a guided tour) 6th Barcelona Summer School",
@@ -11318,7 +11480,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-29",
       "application_status": "open",
-      "application_brief": [],
+      "application_brief": [
+        {
+          "key": "study",
+          "en": "At least 18 · Juniors, seniors or master’s students",
+          "zh": "年满 18 岁 · 本科三、四年级或硕士生",
+          "url": "https://grad.uci.edu/prospective-students/graduate-preparation-programs/summer-undergraduate-research-fellowship/",
+          "label": "Age and enrolment",
+          "label_zh": "年龄与学籍"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "stipend · $6,000",
@@ -11426,8 +11597,8 @@
         },
         {
           "key": "fee",
-          "en": "530 Euro",
-          "zh": "530 Euro",
+          "en": "Lodging and meals 530 Euro",
+          "zh": "食宿费 530 Euro",
           "url": "https://www.nioz.nl/en/about-nioz/education/marine-masters-summer-course",
           "label": "Listed fee",
           "label_zh": "项目收费"
@@ -11544,7 +11715,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
-      "application_brief": [],
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "Nomination required",
+          "zh": "须获得提名",
+          "url": "https://slmath-production-assets.sfo3.digitaloceanspaces.com/ckeditor_assets/attachments/3315/SLMath_Flyer_-_Summer_Graduate_Schools_2027_-_Nov_30_Update.pdf#page=1",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee not stated · Nomination by the Director of Graduate Studies is required. Limited support covers local expenses and partial travel. Each summer, full-level academic sponsors up to four, mid-level academic sponsors up to three, entry-level academic sponsors up to two, non-sponsoring U.S. institutions up to one. Additional nominees pay an attendance fee and travel costs.",
@@ -12035,6 +12215,14 @@
           "label_zh": "申请范围"
         },
         {
+          "key": "study",
+          "en": "At least 1 academic year completed at your home university",
+          "zh": "须在本校读满至少 1 学年",
+          "url": "https://www.shanghaitech.edu.cn/en/2026/1127/c5242a1130278/page.htm",
+          "label": "Age and enrolment",
+          "label_zh": "年龄与学籍"
+        },
+        {
           "key": "english",
           "en": "English proficiency expected",
           "zh": "需具备英语沟通能力",
@@ -12138,7 +12326,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-01",
       "application_status": "open",
-      "application_brief": [],
+      "application_brief": [
+        {
+          "key": "study",
+          "en": "Bachelor’s students or proof of course approval for your current programme",
+          "zh": "本科在读，或提供本课程获现就读项目认可的证明",
+          "url": "https://www.unis.no/courses/ag-218-international-bachelor-permafrost-summer-field-school/",
+          "label": "Age and enrolment",
+          "label_zh": "年龄与学籍"
+        }
+      ],
       "directory_tier": "official-listing",
       "funding_tier": "unresolved",
       "financial_summary": "Funding or fee not stated",
@@ -13944,8 +14141,8 @@
       "application_brief": [
         {
           "key": "fee",
-          "en": "€750",
-          "zh": "€750",
+          "en": "Tuition 750€",
+          "zh": "学费 750€",
           "url": "https://www.unipi.it/en/education/courses/summer-schools/from-tissues-to-organelles/",
           "label": "Listed fee",
           "label_zh": "项目收费"
@@ -14049,8 +14246,8 @@
         },
         {
           "key": "fee",
-          "en": "€500",
-          "zh": "€500",
+          "en": "Tuition 500€",
+          "zh": "学费 500€",
           "url": "https://www.unipi.it/en/education/courses/summer-schools/back-to-roots-of-ecological-economics/",
           "label": "Listed fee",
           "label_zh": "项目收费"
@@ -14261,6 +14458,14 @@
           "label_zh": "英语说明"
         },
         {
+          "key": "fee",
+          "en": "Registration 550 €",
+          "zh": "注册费 550 €",
+          "url": "https://summerschool.iehca.univ-tours.fr/english/2027-edition",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        },
+        {
           "key": "accommodation",
           "en": "Included in the fee",
           "zh": "费用已含",
@@ -14386,6 +14591,14 @@
           "url": "https://lasp.colorado.edu/reu/",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "study",
+          "en": "Bachelor’s or associate degree enrolment in autumn 2027",
+          "zh": "2027 年秋季须在读本科或副学士课程",
+          "url": "https://lasp.colorado.edu/reu/",
+          "label": "Age and enrolment",
+          "label_zh": "年龄与学籍"
         }
       ],
       "directory_tier": "official-listing",
@@ -15160,8 +15373,8 @@
       "application_brief": [
         {
           "key": "fee",
-          "en": "CHF 450",
-          "zh": "CHF 450",
+          "en": "Registration CHF 450",
+          "zh": "注册费 CHF 450",
           "url": "https://www.unilu.ch/en/faculties/faculty-of-law/institutes-academies-research-centres/institute-for-interdisciplinary-legal-studies-lucernaiuris/critical-times/2027-law-and-the-popular/",
           "label": "Listed fee",
           "label_zh": "项目收费"
@@ -15259,7 +15472,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-12",
       "application_status": "open",
-      "application_brief": [],
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "Free participation for UGA students · Other rates not stated",
+          "zh": "UGA 学生免参与费 · 其他费率未说明",
+          "url": "https://grad-chembiohealth.univ-grenoble-alpes.fr/cbh-graduate-school/news-and-events/news/spring-school-2027-ai-meets-biology-and-chemistry-1856765.kjsp",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
       "directory_tier": "official-listing",
       "funding_tier": "unresolved",
       "financial_summary": "Participation is free of charge for UGA students. · Other rates not stated",
@@ -15526,7 +15748,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-05",
       "application_status": "open",
-      "application_brief": [],
+      "application_brief": [
+        {
+          "key": "study",
+          "en": "Undergraduate enrolment in autumn 2027",
+          "zh": "2027 年秋季须有本科生学籍",
+          "url": "https://e4e.ucsd.edu/news-and-updates/2027-summer-reu",
+          "label": "Age and enrolment",
+          "label_zh": "年龄与学籍"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee not stated · primary funding sources are limited to U.S. citizens and permanent residents.",
@@ -15730,8 +15961,8 @@
       "application_brief": [
         {
           "key": "fee",
-          "en": "€500",
-          "zh": "€500",
+          "en": "Tuition 500€",
+          "zh": "学费 500€",
           "url": "https://www.unipi.it/en/education/courses/summer-schools/computer-aided-drug-design/",
           "label": "Listed fee",
           "label_zh": "项目收费"
@@ -15823,7 +16054,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-15",
       "application_status": "open",
-      "application_brief": [],
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "Registration €450",
+          "zh": "注册费 €450",
+          "url": "https://www.aalto.fi/en/events/oqs2027",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
       "directory_tier": "verified-self-funded",
       "funding_tier": "self-funded",
       "financial_summary": "Fee about EUR 450",
@@ -15907,8 +16147,8 @@
       "application_brief": [
         {
           "key": "fee",
-          "en": "€500",
-          "zh": "€500",
+          "en": "Tuition 500€",
+          "zh": "学费 500€",
           "url": "https://www.unipi.it/en/education/courses/summer-schools/cardiovascular-summer-school-clinical-and-experimental/",
           "label": "Listed fee",
           "label_zh": "项目收费"
@@ -15999,8 +16239,8 @@
       "application_brief": [
         {
           "key": "fee",
-          "en": "€500",
-          "zh": "€500",
+          "en": "Tuition 500€",
+          "zh": "学费 500€",
           "url": "https://www.unipi.it/en/education/courses/summer-schools/introduction-to-python-for-geoscience-applications/",
           "label": "Listed fee",
           "label_zh": "项目收费"
@@ -16506,7 +16746,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-13",
       "application_status": "open",
-      "application_brief": [],
+      "application_brief": [
+        {
+          "key": "study",
+          "en": "Open to bachelor’s and master’s students",
+          "zh": "面向本科生及硕士生",
+          "url": "https://www.cwm.pw.edu.pl/index.php/en/News/Important-information/CALL-FOR-APPLICATIONS-ENHANCE-Summer-School-on-Climate-Change-Climate-Technology-Future-at-WUT-Erasmus-BlP-4-ECTS-DEADLINE-13.01.2027",
+          "label": "Age and enrolment",
+          "label_zh": "年龄与学籍"
+        }
+      ],
       "directory_tier": "official-listing",
       "funding_tier": "unresolved",
       "financial_summary": "Funding or fee not stated",
@@ -16596,8 +16845,8 @@
       "application_brief": [
         {
           "key": "fee",
-          "en": "€500",
-          "zh": "€500",
+          "en": "Tuition 500€",
+          "zh": "学费 500€",
           "url": "https://www.unipi.it/en/education/courses/summer-schools/diagnosis-in-heritage-science/",
           "label": "Listed fee",
           "label_zh": "项目收费"
@@ -16689,7 +16938,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
-      "application_brief": [],
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "Nomination required",
+          "zh": "须获得提名",
+          "url": "https://slmath-production-assets.sfo3.digitaloceanspaces.com/ckeditor_assets/attachments/3315/SLMath_Flyer_-_Summer_Graduate_Schools_2027_-_Nov_30_Update.pdf#page=1",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee not stated · Nomination by the Director of Graduate Studies is required. Limited support covers local expenses and partial travel. Each summer, full-level academic sponsors up to four, mid-level academic sponsors up to three, entry-level academic sponsors up to two, non-sponsoring U.S. institutions up to one. Additional nominees pay an attendance fee and travel costs.",
@@ -16777,7 +17035,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
-      "application_brief": [],
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "Nomination required",
+          "zh": "须获得提名",
+          "url": "https://slmath-production-assets.sfo3.digitaloceanspaces.com/ckeditor_assets/attachments/3315/SLMath_Flyer_-_Summer_Graduate_Schools_2027_-_Nov_30_Update.pdf#page=1",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee not stated · Nomination by the Director of Graduate Studies is required. Limited support covers local expenses and partial travel. Each summer, full-level academic sponsors up to four, mid-level academic sponsors up to three, entry-level academic sponsors up to two, non-sponsoring U.S. institutions up to one. Additional nominees pay an attendance fee and travel costs.",
@@ -16865,7 +17132,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
-      "application_brief": [],
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "Nomination required",
+          "zh": "须获得提名",
+          "url": "https://slmath-production-assets.sfo3.digitaloceanspaces.com/ckeditor_assets/attachments/3315/SLMath_Flyer_-_Summer_Graduate_Schools_2027_-_Nov_30_Update.pdf#page=1",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee not stated · Nomination by the Director of Graduate Studies is required. Limited support covers local expenses and partial travel. Each summer, full-level academic sponsors up to four, mid-level academic sponsors up to three, entry-level academic sponsors up to two, non-sponsoring U.S. institutions up to one. Additional nominees pay an attendance fee and travel costs.",
@@ -16955,7 +17231,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
-      "application_brief": [],
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "Nomination required",
+          "zh": "须获得提名",
+          "url": "https://slmath-production-assets.sfo3.digitaloceanspaces.com/ckeditor_assets/attachments/3315/SLMath_Flyer_-_Summer_Graduate_Schools_2027_-_Nov_30_Update.pdf#page=1",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee not stated · Nomination by the Director of Graduate Studies is required. Limited support covers local expenses and partial travel. Each summer, full-level academic sponsors up to four, mid-level academic sponsors up to three, entry-level academic sponsors up to two, non-sponsoring U.S. institutions up to one. Additional nominees pay an attendance fee and travel costs.",
@@ -17050,7 +17335,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
-      "application_brief": [],
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "Nomination required",
+          "zh": "须获得提名",
+          "url": "https://slmath-production-assets.sfo3.digitaloceanspaces.com/ckeditor_assets/attachments/3315/SLMath_Flyer_-_Summer_Graduate_Schools_2027_-_Nov_30_Update.pdf#page=1",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee not stated · Nomination by the Director of Graduate Studies is required. Limited support covers local expenses and partial travel. Each summer, full-level academic sponsors up to four, mid-level academic sponsors up to three, entry-level academic sponsors up to two, non-sponsoring U.S. institutions up to one. Additional nominees pay an attendance fee and travel costs.",
@@ -17140,7 +17434,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
-      "application_brief": [],
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "Nomination required",
+          "zh": "须获得提名",
+          "url": "https://slmath-production-assets.sfo3.digitaloceanspaces.com/ckeditor_assets/attachments/3315/SLMath_Flyer_-_Summer_Graduate_Schools_2027_-_Nov_30_Update.pdf#page=1",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee not stated · Nomination by the Director of Graduate Studies is required. Limited support covers local expenses and partial travel. Each summer, full-level academic sponsors up to four, mid-level academic sponsors up to three, entry-level academic sponsors up to two, non-sponsoring U.S. institutions up to one. Additional nominees pay an attendance fee and travel costs.",
@@ -17230,7 +17533,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
-      "application_brief": [],
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "Nomination required",
+          "zh": "须获得提名",
+          "url": "https://slmath-production-assets.sfo3.digitaloceanspaces.com/ckeditor_assets/attachments/3315/SLMath_Flyer_-_Summer_Graduate_Schools_2027_-_Nov_30_Update.pdf#page=1",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee not stated · Nomination by the Director of Graduate Studies is required. Limited support covers local expenses and partial travel. Each summer, full-level academic sponsors up to four, mid-level academic sponsors up to three, entry-level academic sponsors up to two, non-sponsoring U.S. institutions up to one. Additional nominees pay an attendance fee and travel costs.",
@@ -17325,7 +17637,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
-      "application_brief": [],
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "Nomination required",
+          "zh": "须获得提名",
+          "url": "https://slmath-production-assets.sfo3.digitaloceanspaces.com/ckeditor_assets/attachments/3315/SLMath_Flyer_-_Summer_Graduate_Schools_2027_-_Nov_30_Update.pdf#page=1",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee not stated · Nomination by the Director of Graduate Studies is required. Limited support covers local expenses and partial travel. Each summer, full-level academic sponsors up to four, mid-level academic sponsors up to three, entry-level academic sponsors up to two, non-sponsoring U.S. institutions up to one. Additional nominees pay an attendance fee and travel costs.",
@@ -17413,7 +17734,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
-      "application_brief": [],
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "Nomination required",
+          "zh": "须获得提名",
+          "url": "https://slmath-production-assets.sfo3.digitaloceanspaces.com/ckeditor_assets/attachments/3315/SLMath_Flyer_-_Summer_Graduate_Schools_2027_-_Nov_30_Update.pdf#page=1",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee not stated · Nomination by the Director of Graduate Studies is required. Limited support covers local expenses and partial travel. Each summer, full-level academic sponsors up to four, mid-level academic sponsors up to three, entry-level academic sponsors up to two, non-sponsoring U.S. institutions up to one. Additional nominees pay an attendance fee and travel costs.",
@@ -17695,7 +18025,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-04-30",
       "application_status": "open",
-      "application_brief": [],
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "Programme fee €590",
+          "zh": "项目费 €590",
+          "url": "https://www.rewi.europa-uni.de/en/studium/summer-school/index.html",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
       "directory_tier": "verified-self-funded",
       "funding_tier": "self-funded",
       "financial_summary": "Fee about EUR 590",
@@ -18018,8 +18357,8 @@
       "application_brief": [
         {
           "key": "fee",
-          "en": "Multiple rates, check which applies",
-          "zh": "有多档收费，需核对适用档位",
+          "en": "Students and postdocs €550 · Academic €550 · Industry €1100",
+          "zh": "学生及博士后 €550 · 其他学术人员 €550 · 企业人员 €1100",
           "url": "https://meetings.embo.org/event/27-lsm",
           "label": "Listed fee",
           "label_zh": "项目收费"
@@ -18140,7 +18479,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
-      "application_brief": [],
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "Nomination required",
+          "zh": "须获得提名",
+          "url": "https://slmath-production-assets.sfo3.digitaloceanspaces.com/ckeditor_assets/attachments/3315/SLMath_Flyer_-_Summer_Graduate_Schools_2027_-_Nov_30_Update.pdf#page=1",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee not stated · Nomination by the Director of Graduate Studies is required. Limited support covers local expenses and partial travel. Each summer, full-level academic sponsors up to four, mid-level academic sponsors up to three, entry-level academic sponsors up to two, non-sponsoring U.S. institutions up to one. Additional nominees pay an attendance fee and travel costs.",
@@ -18231,7 +18579,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-31",
       "application_status": "open",
-      "application_brief": [],
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "Registration 500 Kč · Non-refundable",
+          "zh": "注册费 500 Kč · 不可退款",
+          "url": "https://springai.ktiml.mff.cuni.cz/",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
       "financial_summary": "The registration fee is 500 Kč and is non-refundable · accommodation, meals, and transportation from Prague are provided at no additional cost.",
@@ -18325,8 +18682,8 @@
       "application_brief": [
         {
           "key": "fee",
-          "en": "USD $800",
-          "zh": "USD $800",
+          "en": "Registration USD $800",
+          "zh": "注册费 USD $800",
           "url": "https://www.ofi.ca/training/good-oars-summer-school-2027",
           "label": "Listed fee",
           "label_zh": "项目收费"
@@ -18608,8 +18965,8 @@
       "application_brief": [
         {
           "key": "fee",
-          "en": "Multiple rates, check which applies",
-          "zh": "有多档收费，需核对适用档位",
+          "en": "Participation fee (without accommodation) is EUR 60 for participants who are currently living in Low GDP Countries* / EUR 155 for participants from High GDP countries",
+          "zh": "按官网分组，现居低 GDP 国家的参与者 EUR 60，来自高 GDP 国家的参与者 EUR 155 · 不含住宿",
           "url": "https://eera-ecer.de/seasonschools/eera-summer-school-2027/application-/-cost-/-terms-of-registration",
           "label": "Listed fee",
           "label_zh": "项目收费"
@@ -18839,8 +19196,8 @@
       "application_brief": [
         {
           "key": "fee",
-          "en": "Multiple rates, check which applies",
-          "zh": "有多档收费，需核对适用档位",
+          "en": "Students and postdocs €550 · Academic €550 · Industry €1100",
+          "zh": "学生及博士后 €550 · 其他学术人员 €550 · 企业人员 €1100",
           "url": "https://meetings.embo.org/event/27-spinal-cord",
           "label": "Listed fee",
           "label_zh": "项目收费"
@@ -19390,7 +19747,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-07-12",
       "application_status": "open",
-      "application_brief": [],
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "On campus €500 · Online €250",
+          "zh": "线下 €500 · 线上 €250",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/consciousness-and-cognition/",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
       "directory_tier": "verified-self-funded",
       "funding_tier": "self-funded",
       "financial_summary": "Fee about EUR 500",
@@ -19492,8 +19858,8 @@
       "application_brief": [
         {
           "key": "fee",
-          "en": "Multiple rates, check which applies",
-          "zh": "有多档收费，需核对适用档位",
+          "en": "Students and postdocs €550 · Academic €550 · Industry €1100",
+          "zh": "学生及博士后 €550 · 其他学术人员 €550 · 企业人员 €1100",
           "url": "https://meetings.embo.org/event/27-pop-gen",
           "label": "Listed fee",
           "label_zh": "项目收费"
@@ -19810,8 +20176,8 @@
       "application_brief": [
         {
           "key": "fee",
-          "en": "Multiple rates, check which applies",
-          "zh": "有多档收费，需核对适用档位",
+          "en": "Students and postdocs €550 · Academic €550 · Industry €1100",
+          "zh": "学生及博士后 €550 · 其他学术人员 €550 · 企业人员 €1100",
           "url": "https://meetings.embo.org/event/27-cancer-neuroscience",
           "label": "Listed fee",
           "label_zh": "项目收费"
@@ -20039,8 +20405,8 @@
         },
         {
           "key": "fee",
-          "en": "Multiple rates, check which applies",
-          "zh": "有多档收费，需核对适用档位",
+          "en": "Students and postdocs €850 · Academic €1400 · Industry €1800",
+          "zh": "学生及博士后 €850 · 其他学术人员 €1400 · 企业人员 €1800",
           "url": "https://meetings.embo.org/event/27-physical-virology",
           "label": "Listed fee",
           "label_zh": "项目收费"
@@ -20777,7 +21143,16 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-07-12",
       "application_status": "open",
-      "application_brief": [],
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "Tuition 750€",
+          "zh": "学费 750€",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/field-robotics/",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
       "directory_tier": "verified-self-funded",
       "funding_tier": "self-funded",
       "financial_summary": "Fee about EUR 750",
@@ -21145,8 +21520,8 @@
       "application_brief": [
         {
           "key": "fee",
-          "en": "€500",
-          "zh": "€500",
+          "en": "Tuition 500€",
+          "zh": "学费 500€",
           "url": "https://www.unipi.it/en/education/courses/summer-schools/fiber-optic-sensing-for-geological-geophysical-environmental-applications/",
           "label": "Listed fee",
           "label_zh": "项目收费"
@@ -21240,8 +21615,8 @@
       "application_brief": [
         {
           "key": "fee",
-          "en": "€550",
-          "zh": "€550",
+          "en": "Academia €550 · PhD students €550 · Industry €1050",
+          "zh": "学术人员 €550 · 博士生 €550 · 企业人员 €1050",
           "url": "https://www.embl.org/about/info/course-and-conference-office/events/lef27-01/",
           "label": "Listed fee",
           "label_zh": "项目收费"
@@ -21344,8 +21719,8 @@
       "application_brief": [
         {
           "key": "fee",
-          "en": "Multiple rates, check which applies",
-          "zh": "有多档收费，需核对适用档位",
+          "en": "Students and postdocs €500 · Academic €500 · Industry €1200",
+          "zh": "学生及博士后 €500 · 其他学术人员 €500 · 企业人员 €1200",
           "url": "https://meetings.embo.org/event/27-flow-cytometry",
           "label": "Listed fee",
           "label_zh": "项目收费"
@@ -21777,8 +22152,8 @@
       "application_brief": [
         {
           "key": "fee",
-          "en": "€600",
-          "zh": "€600",
+          "en": "Tuition €500 + materials €100",
+          "zh": "学费 €500 + 材料费 €100",
           "url": "https://www.unipi.it/en/education/courses/summer-schools/flow-cytometry-fundamentals-cell-viability-assays/",
           "label": "Listed fee",
           "label_zh": "项目收费"
@@ -22645,8 +23020,8 @@
         },
         {
           "key": "fee",
-          "en": "Multiple rates, check which applies",
-          "zh": "有多档收费，需核对适用档位",
+          "en": "$950 per participant for one session $1,830 per participant for both sessions",
+          "zh": "每人单期 $950，两期合计 $1,830",
           "url": "https://www.bgu.ac.il/en/study/short-term-programs/summer-programs/dig",
           "label": "Listed fee",
           "label_zh": "项目收费"
@@ -22866,8 +23241,8 @@
       "application_brief": [
         {
           "key": "fee",
-          "en": "Multiple rates, check which applies",
-          "zh": "有多档收费，需核对适用档位",
+          "en": "EUR 900 early registration / EUR 1200 late registration",
+          "zh": "早鸟注册 €900 · 晚期注册 €1200",
           "url": "https://mcdmsummerschool.agh.edu.pl/",
           "label": "Listed fee",
           "label_zh": "项目收费"
@@ -23709,8 +24084,8 @@
       "application_brief": [
         {
           "key": "fee",
-          "en": "Multiple rates, check which applies",
-          "zh": "有多档收费，需核对适用档位",
+          "en": "External participants €900 without housing or €2,000 with housing · Students of the Université Paris-Saclay pay no participation fee with proof of status",
+          "zh": "校外人员不含住宿 €900，含住宿 €2,000 · Université Paris-Saclay 学生凭在读证明免参与费",
           "url": "https://ps-econ-summerschool.fr/applications/",
           "label": "Listed fee",
           "label_zh": "项目收费"
@@ -24626,6 +25001,14 @@
       "application_deadline": "2027-02-15",
       "application_status": "open",
       "application_brief": [
+        {
+          "key": "fee",
+          "en": "USD 1,350",
+          "zh": "USD 1,350",
+          "url": "https://ait.ac.th/event/3rd-international-training-on-climate-resilient-digital-agriculture-with-emerging-technologies/",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        },
         {
           "key": "accommodation",
           "en": "Included in the fee",

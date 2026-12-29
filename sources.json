@@ -11883,6 +11883,9 @@
     "source_type": "research_training_provider",
     "programme_key": "wisconsin-astronomy-reu",
     "follow_links": false,
+    "evidence_urls": {
+      "materials": "https://www.astro.wisc.edu/reu-application-information/"
+    },
     "keywords": [
       "astronomy",
       "astrophysics"
@@ -11978,6 +11981,9 @@
     "source_type": "research_training_provider",
     "programme_key": "cmu-software-engineering-reuse",
     "follow_links": false,
+    "evidence_urls": {
+      "materials": "https://www.cmu.edu/scs/s3d/reuse/faq.html"
+    },
     "keywords": [
       "software engineering",
       "computer science"
