@@ -9173,6 +9173,9 @@
     "region": "North America",
     "source_type": "research_training_provider",
     "programme_key": "indiana-math-reu",
+    "evidence_urls": {
+      "eligibility": "https://math.indiana.edu/undergraduate/reu-summer-research-program/faqs.html"
+    },
     "follow_links": false,
     "keywords": [
       "mathematics",
@@ -12627,6 +12630,9 @@
     "region": "North America",
     "source_type": "research_training_provider",
     "programme_key": "sfi-undergraduate-complexity-research",
+    "evidence_urls": {
+      "eligibility": "https://santafe.edu/engage/learn/programs/undergraduate-complexity-research/applying"
+    },
     "follow_links": false,
     "keywords": [
       "complex systems",
@@ -17040,6 +17046,9 @@
     "region": "North America",
     "source_type": "research_training_provider",
     "programme_key": "seattle-childrens-sparq",
+    "evidence_urls": {
+      "eligibility": "https://www.seattlechildrens.org/research/centers-programs/child-health-behavior-and-development/sparq/application-guidelines/"
+    },
     "follow_links": false,
     "keywords": [
       "child development",
@@ -30727,6 +30736,9 @@
     "region": "East Asia",
     "source_type": "research_training_provider",
     "programme_key": "tsinghua-amgen-scholars",
+    "evidence_urls": {
+      "eligibility": "https://amgenscholars.com/asia-program/"
+    },
     "follow_links": false,
     "keywords": [
       "biomedical science",

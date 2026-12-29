@@ -1216,8 +1216,8 @@
         },
         {
           "key": "study",
-          "en": "Finish undergraduate year 1 by the start · Return for at least 1 semester or quarter afterwards",
-          "zh": "开始时须已读完本科一年级，结束后须继续读本科至少 1 个学期或学季",
+          "en": "Finish undergraduate year 1 by the start without graduating · Return for at least 1 semester or quarter afterwards",
+          "zh": "开始时须已读完本科一年级且尚未毕业，结束后须继续读本科至少 1 个学期或学季",
           "url": "https://www.u-tokyo.ac.jp/en/prospective-students/amgen_program.html",
           "label": "Age and enrolment",
           "label_zh": "年龄与学籍"
@@ -1335,8 +1335,18 @@
       "application_deadline": "2027-03-20",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "study"
+      ],
       "application_brief": [
+        {
+          "key": "study",
+          "en": "Full-time undergraduate or graduate student at your home university throughout · Complete at least 2 undergraduate years in the relevant major by the start",
+          "zh": "项目期间须在原校全日制就读本科或研究生，开始时已完成至少两年相关专业本科学习",
+          "url": "https://fusep.ustc.edu.cn/fusep/",
+          "label": "Age and enrolment",
+          "label_zh": "年龄与学籍"
+        },
         {
           "key": "english",
           "en": "English proficiency expected",
@@ -1548,9 +1558,19 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-31",
       "application_status": "open",
-      "access_flags": [],
+      "access_flags": [
+        "africa_audience"
+      ],
       "application_checks": [],
       "application_brief": [
+        {
+          "key": "access",
+          "en": "For early-career African researchers",
+          "zh": "面向非洲青年科研人员",
+          "url": "https://trendinafrica.org/trend-camina/the-course/",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
         {
           "key": "meals",
           "en": "Support provided, check what is covered",
@@ -2323,9 +2343,19 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
-      "access_flags": [],
+      "access_flags": [
+        "us_limited"
+      ],
       "application_checks": [],
       "application_brief": [
+        {
+          "key": "access",
+          "en": "Most places require US citizenship or permanent residence · A few may consider international students",
+          "zh": "多数名额要求美国公民或永久居民身份，少量名额可考虑国际学生",
+          "url": "https://med.virginia.edu/education/biomedical-sciences/summer-research-internship-program/frequently-asked-questions",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
         {
           "key": "pay",
           "en": "$6,000 before tax for 10 weeks",
@@ -2683,8 +2713,8 @@
         },
         {
           "key": "study",
-          "en": "Finish undergraduate year 1 by the start · Return for at least 1 semester or quarter afterwards",
-          "zh": "开始时须已读完本科一年级，结束后须继续读本科至少 1 个学期或学季",
+          "en": "Finish undergraduate year 1 by the start without graduating · Return for at least 1 semester or quarter afterwards",
+          "zh": "开始时须已读完本科一年级且尚未毕业，结束后须继续读本科至少 1 个学期或学季",
           "url": "https://www.kugd.k.kyoto-u.ac.jp/en/amgenscholars",
           "label": "Age and enrolment",
           "label_zh": "年龄与学籍"
@@ -3930,9 +3960,19 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-15",
       "application_status": "open",
-      "access_flags": [],
+      "access_flags": [
+        "us_accreditation"
+      ],
       "application_checks": [],
       "application_brief": [
+        {
+          "key": "access",
+          "en": "No citizenship requirement · Enrolment at a US-accredited institution required",
+          "zh": "不限国籍，须在获美国认证的院校就读",
+          "url": "https://kineticplasma.wvu.edu/events/reu",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
         {
           "key": "pay",
           "en": "$515 per week · $5,150 total for 10 weeks",
@@ -4827,9 +4867,29 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-04-01",
       "application_status": "open",
-      "access_flags": [],
-      "application_checks": [],
+      "access_flags": [
+        "us_exception"
+      ],
+      "application_checks": [
+        "study"
+      ],
       "application_brief": [
+        {
+          "key": "access",
+          "en": "US citizenship or permanent residence normally required · One possible exception depends on funding",
+          "zh": "通常要求美国公民或永久居民身份，视经费可能另设 1 个例外名额",
+          "url": "https://tacc.utexas.edu/education/undergraduates-graduates/reu/",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
+        {
+          "key": "study",
+          "en": "Normally an undergraduate in good standing planning to graduate in the US, 18+ at the start · One extra non-REU place possible if funded",
+          "zh": "常规要求为本科在读、学业良好、计划在美国院校完成学位，项目开始时年满 18 岁。视经费可能另设 1 个非 REU 名额",
+          "url": "https://tacc.utexas.edu/education/undergraduates-graduates/reu/",
+          "label": "Age and enrolment",
+          "label_zh": "年龄与学籍"
+        },
         {
           "key": "pay",
           "en": "$6,300 stipend",
@@ -6919,8 +6979,18 @@
       "application_deadline": "2027-01-28",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "study"
+      ],
       "application_brief": [
+        {
+          "key": "study",
+          "en": "Current student in good standing with 1 year of undergraduate biology or biomedical coursework",
+          "zh": "在读且学业状况良好，已完成一年生物学或生物医学相关本科课程",
+          "url": "https://tnbrc.tulane.edu/summer-research-program",
+          "label": "Age and enrolment",
+          "label_zh": "年龄与学籍"
+        },
         {
           "key": "pay",
           "en": "$12.50 per hour · Based on 37.5 hours a week",
@@ -7338,8 +7408,18 @@
       "application_deadline": "2027-01-08",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "study"
+      ],
       "application_brief": [
+        {
+          "key": "study",
+          "en": "VCU medical students entering year 2 with an oncology research interest, a mentor and a lab are encouraged to apply",
+          "zh": "鼓励 VCU 医学院即将升入二年级、有志从事肿瘤研究且已确定主导师和实验室的学生申请",
+          "url": "https://www.masseycancercenter.org/education-and-training/graduate-and-md-programs/popp/",
+          "label": "Age and enrolment",
+          "label_zh": "年龄与学籍"
+        },
         {
           "key": "pay",
           "en": "$4,000 summer living stipend",
@@ -8724,9 +8804,29 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-01",
       "application_status": "open",
-      "access_flags": [],
-      "application_checks": [],
+      "access_flags": [
+        "institution_audience"
+      ],
+      "application_checks": [
+        "study"
+      ],
       "application_brief": [
+        {
+          "key": "access",
+          "en": "For first-year students at the named institution · Check the university",
+          "zh": "面向指定院校的一年级学生，请核对院校名称",
+          "url": "https://undergradresearch.washu.edu/stars-summer-scholars",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
+        {
+          "key": "study",
+          "en": "Open to current first-year WashU students interested in research",
+          "zh": "面向对科研感兴趣的 WashU 一年级在读学生",
+          "url": "https://undergradresearch.washu.edu/stars-summer-scholars",
+          "label": "Age and enrolment",
+          "label_zh": "年龄与学籍"
+        },
         {
           "key": "pay",
           "en": "$3200 stipend",
@@ -10076,8 +10176,18 @@
       "application_deadline": "2027-02-08",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "study"
+      ],
       "application_brief": [
+        {
+          "key": "study",
+          "en": "PhD students or early-career researchers working on physics and AI",
+          "zh": "从事物理与人工智能交叉研究的博士生或早期研究人员可申请",
+          "url": "https://iaifi.org/phd-summer-school",
+          "label": "Age and enrolment",
+          "label_zh": "年龄与学籍"
+        },
         {
           "key": "fee",
           "en": "Free registration",
