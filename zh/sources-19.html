@@ -72,7 +72,7 @@
 <path d="M3 12h17m-6-6 6 6-6 6"></path>
 </svg><span data-i18n="sources.back">返回项目列表</span></a>
 <h1 data-i18n="sources.title">来源与覆盖范围</h1>
-<p class="source-meta">来源最近扫描：2026-12-27
+<p class="source-meta">来源最近扫描：2026-12-29
 </p>
 </div>
 <div class="source-overview">
@@ -83,32 +83,31 @@
 </span>
 </div>
 <div aria-hidden="true" class="coverage-bar">
-<span class="coverage-records" style="flex-grow: 347"></span>
-<span class="coverage-empty" style="flex-grow: 227"></span>
-<span class="coverage-failed" style="flex-grow: 13"></span>
-<span class="coverage-unknown" style="flex-grow: 400"></span>
+<span class="coverage-records" style="flex-grow: 515"></span>
+<span class="coverage-empty" style="flex-grow: 440"></span>
+<span class="coverage-failed" style="flex-grow: 32"></span>
 <span class="coverage-deferred" style="flex-grow: 13"></span>
 </div>
 <dl class="source-key">
 <div>
 <dt><span aria-hidden="true" class="coverage-records"></span>已提取候选
 </dt>
-<dd>347</dd>
+<dd>515</dd>
 </div>
 <div>
 <dt><span aria-hidden="true" class="coverage-empty"></span>未提取到候选
 </dt>
-<dd>227</dd>
+<dd>440</dd>
 </div>
 <div>
 <dt><span aria-hidden="true" class="coverage-failed"></span>抓取失败
 </dt>
-<dd>13</dd>
+<dd>32</dd>
 </div>
 <div>
 <dt><span aria-hidden="true" class="coverage-unknown"></span>尚未测量
 </dt>
-<dd>400</dd>
+<dd>0</dd>
 </div>
 <div>
 <dt><span aria-hidden="true" class="coverage-deferred"></span>等待复查
@@ -131,7 +130,7 @@
 
 候选数是上次扫描从页面提取的项目数量。即使没有提取到候选，官网仍可能有可申请项目。
 </p>
-<div aria-labelledby="source-title" class="source-filters" data-index="sources-337b24d7815af5d5.json" data-page="19" data-size="50" data-total="1007" hidden="" role="search">
+<div aria-labelledby="source-title" class="source-filters" data-index="sources-9ec0cfe89dbd2a5a.json" data-page="19" data-size="50" data-total="1007" hidden="" role="search">
 <div class="source-search-field">
 <label data-i18n="sources.search" for="source-search">搜索来源</label>
 <svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
@@ -143,15 +142,15 @@
 <label for="source-state">扫描结果</label>
 <select id="source-state">
 <option value="">全部来源（1007）</option>
-<option value="healthy">抓取成功（574）</option>
-<option value="records">已提取候选（347）</option>
-<option value="empty">未提取到候选（227）</option>
-<option value="failed">抓取失败（13）</option>
-<option value="unknown">尚未测量（400）</option>
+<option value="healthy">抓取成功（955）</option>
+<option value="records">已提取候选（515）</option>
+<option value="empty">未提取到候选（440）</option>
+<option value="failed">抓取失败（32）</option>
+<option value="unknown">尚未测量（0）</option>
 <option value="deferred">等待复查（13）</option>
-<option value="repeated-empty">连续至少 3 次无候选（225）</option>
+<option value="repeated-empty">连续至少 3 次无候选（212）</option>
 <option value="persistent">连续至少 5 次抓取失败（19）</option>
-<option value="attention">异常或尚未确认（426）</option>
+<option value="attention">异常或尚未确认（45）</option>
 <option value="disabled">已停用（7）</option>
 </select>
 </div>
@@ -190,34 +189,35 @@
 </tr>
 </thead>
 <tbody>
-<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<tr class="source-row" data-outcome="empty" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://mrsec.ucsd.edu/rimse/" rel="noopener" target="_blank">UC San Diego RIMSE Summer Schools</a></th>
 <td><span class="mobile-label">状态
 </span><span class="source-status status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label">抓取健康状态
-</span>尚未扫描
+</span>抓取成功
 </td>
 <td class="source-success"><span class="mobile-label">上次成功
-</span>从未
-</td>
+</span>2026-12-29</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数
 </span>
-<span class="source-unknown"><span aria-hidden="true">—</span><span class="sr-only">尚未测量
-</span></span>
-</td>
+    0
+    
+  </td>
 <td><details class="source-details"><summary>覆盖详情
 </summary><dl>
 <dt>连续失败
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>抽取覆盖情况
-</dt><dd>此快照未测量
+</dt><dd>已检查 1 个页面，未提取到候选。
 </dd>
+<dt>连续未提取到候选的次数
+</dt><dd>1</dd>
 <dt>扫描记录
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>开放条目（上次扫描）
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>层级
 </dt><dd>1</dd>
 <dt>地区
@@ -234,34 +234,35 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<tr class="source-row" data-outcome="empty" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://eng.auburn.edu/bsen/academics/undergrad/reu" rel="noopener" target="_blank">Auburn University Biosystems Engineering REU</a></th>
 <td><span class="mobile-label">状态
 </span><span class="source-status status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label">抓取健康状态
-</span>尚未扫描
+</span>抓取成功
 </td>
 <td class="source-success"><span class="mobile-label">上次成功
-</span>从未
-</td>
+</span>2026-12-29</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数
 </span>
-<span class="source-unknown"><span aria-hidden="true">—</span><span class="sr-only">尚未测量
-</span></span>
-</td>
+    0
+    
+  </td>
 <td><details class="source-details"><summary>覆盖详情
 </summary><dl>
 <dt>连续失败
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>抽取覆盖情况
-</dt><dd>此快照未测量
+</dt><dd>已检查 1 个页面，未提取到候选。
 </dd>
+<dt>连续未提取到候选的次数
+</dt><dd>1</dd>
 <dt>扫描记录
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>开放条目（上次扫描）
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>层级
 </dt><dd>1</dd>
 <dt>地区
@@ -278,34 +279,35 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<tr class="source-row" data-outcome="empty" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.ou.edu/cas/physics-astronomy/students/undergraduate/research/reu" rel="noopener" target="_blank">University of Oklahoma Physics and Astronomy REU</a></th>
 <td><span class="mobile-label">状态
 </span><span class="source-status status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label">抓取健康状态
-</span>尚未扫描
+</span>抓取成功
 </td>
 <td class="source-success"><span class="mobile-label">上次成功
-</span>从未
-</td>
+</span>2026-12-29</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数
 </span>
-<span class="source-unknown"><span aria-hidden="true">—</span><span class="sr-only">尚未测量
-</span></span>
-</td>
+    0
+    
+  </td>
 <td><details class="source-details"><summary>覆盖详情
 </summary><dl>
 <dt>连续失败
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>抽取覆盖情况
-</dt><dd>此快照未测量
+</dt><dd>已检查 1 个页面，未提取到候选。
 </dd>
+<dt>连续未提取到候选的次数
+</dt><dd>1</dd>
 <dt>扫描记录
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>开放条目（上次扫描）
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>层级
 </dt><dd>1</dd>
 <dt>地区
@@ -322,34 +324,33 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<tr class="source-row" data-outcome="records" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://reu.rice.edu/engmed" rel="noopener" target="_blank">Rice University Engineering and Medicine Summer Research Program</a></th>
 <td><span class="mobile-label">状态
 </span><span class="source-status status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label">抓取健康状态
-</span>尚未扫描
+</span>抓取成功
 </td>
 <td class="source-success"><span class="mobile-label">上次成功
-</span>从未
-</td>
+</span>2026-12-29</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数
 </span>
-<span class="source-unknown"><span aria-hidden="true">—</span><span class="sr-only">尚未测量
-</span></span>
-</td>
+    1
+    
+  </td>
 <td><details class="source-details"><summary>覆盖详情
 </summary><dl>
 <dt>连续失败
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>抽取覆盖情况
-</dt><dd>此快照未测量
+</dt><dd>已抽出候选，实际项目可能更多。
 </dd>
 <dt>扫描记录
-</dt><dd>—</dd>
+</dt><dd>1</dd>
 <dt>开放条目（上次扫描）
-</dt><dd>—</dd>
+</dt><dd>1</dd>
 <dt>层级
 </dt><dd>1</dd>
 <dt>地区
@@ -366,34 +367,33 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<tr class="source-row" data-outcome="records" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.fau.edu/research/smart/reu/" rel="noopener" target="_blank">Florida Atlantic University Sensing and Smart Systems REU</a></th>
 <td><span class="mobile-label">状态
 </span><span class="source-status status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label">抓取健康状态
-</span>尚未扫描
+</span>抓取成功
 </td>
 <td class="source-success"><span class="mobile-label">上次成功
-</span>从未
-</td>
+</span>2026-12-29</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数
 </span>
-<span class="source-unknown"><span aria-hidden="true">—</span><span class="sr-only">尚未测量
-</span></span>
-</td>
+    1
+    
+  </td>
 <td><details class="source-details"><summary>覆盖详情
 </summary><dl>
 <dt>连续失败
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>抽取覆盖情况
-</dt><dd>此快照未测量
+</dt><dd>已抽出候选，实际项目可能更多。
 </dd>
 <dt>扫描记录
-</dt><dd>—</dd>
+</dt><dd>1</dd>
 <dt>开放条目（上次扫描）
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>层级
 </dt><dd>1</dd>
 <dt>地区
@@ -410,34 +410,35 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<tr class="source-row" data-outcome="empty" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://biology.mit.edu/program-details-bsg-msrp-bio/" rel="noopener" target="_blank">MIT Biology Summer Research Program</a></th>
 <td><span class="mobile-label">状态
 </span><span class="source-status status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label">抓取健康状态
-</span>尚未扫描
+</span>抓取成功
 </td>
 <td class="source-success"><span class="mobile-label">上次成功
-</span>从未
-</td>
+</span>2026-12-29</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数
 </span>
-<span class="source-unknown"><span aria-hidden="true">—</span><span class="sr-only">尚未测量
-</span></span>
-</td>
+    0
+    
+  </td>
 <td><details class="source-details"><summary>覆盖详情
 </summary><dl>
 <dt>连续失败
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>抽取覆盖情况
-</dt><dd>此快照未测量
+</dt><dd>已检查 1 个页面，未提取到候选。
 </dd>
+<dt>连续未提取到候选的次数
+</dt><dd>1</dd>
 <dt>扫描记录
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>开放条目（上次扫描）
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>层级
 </dt><dd>1</dd>
 <dt>地区
@@ -454,34 +455,35 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<tr class="source-row" data-outcome="empty" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://ncifrederick.cancer.gov/events/conferences/2027SSACB" rel="noopener" target="_blank">NCI CCR Spring School on Algorithmic Cancer Biology</a></th>
 <td><span class="mobile-label">状态
 </span><span class="source-status status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label">抓取健康状态
-</span>尚未扫描
+</span>抓取成功
 </td>
 <td class="source-success"><span class="mobile-label">上次成功
-</span>从未
-</td>
+</span>2026-12-29</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数
 </span>
-<span class="source-unknown"><span aria-hidden="true">—</span><span class="sr-only">尚未测量
-</span></span>
-</td>
+    0
+    
+  </td>
 <td><details class="source-details"><summary>覆盖详情
 </summary><dl>
 <dt>连续失败
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>抽取覆盖情况
-</dt><dd>此快照未测量
+</dt><dd>已检查 1 个页面，未提取到候选。
 </dd>
+<dt>连续未提取到候选的次数
+</dt><dd>1</dd>
 <dt>扫描记录
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>开放条目（上次扫描）
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>层级
 </dt><dd>1</dd>
 <dt>地区
@@ -498,34 +500,35 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<tr class="source-row" data-outcome="empty" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://wlab.yale.edu/events/summer" rel="noopener" target="_blank">Yale Wright Laboratory Summer Student Research Program</a></th>
 <td><span class="mobile-label">状态
 </span><span class="source-status status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label">抓取健康状态
-</span>尚未扫描
+</span>抓取成功
 </td>
 <td class="source-success"><span class="mobile-label">上次成功
-</span>从未
-</td>
+</span>2026-12-29</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数
 </span>
-<span class="source-unknown"><span aria-hidden="true">—</span><span class="sr-only">尚未测量
-</span></span>
-</td>
+    0
+    
+  </td>
 <td><details class="source-details"><summary>覆盖详情
 </summary><dl>
 <dt>连续失败
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>抽取覆盖情况
-</dt><dd>此快照未测量
+</dt><dd>已检查 1 个页面，未提取到候选。
 </dd>
+<dt>连续未提取到候选的次数
+</dt><dd>1</dd>
 <dt>扫描记录
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>开放条目（上次扫描）
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>层级
 </dt><dd>1</dd>
 <dt>地区
@@ -542,34 +545,35 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<tr class="source-row" data-outcome="empty" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://highlandsbiological.org/summer-courses/conservation-biology-in-the-southern-appalachians/" rel="noopener" target="_blank">Highlands Biological Station Conservation Biology in the Southern Appalachians</a></th>
 <td><span class="mobile-label">状态
 </span><span class="source-status status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label">抓取健康状态
-</span>尚未扫描
+</span>抓取成功
 </td>
 <td class="source-success"><span class="mobile-label">上次成功
-</span>从未
-</td>
+</span>2026-12-29</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数
 </span>
-<span class="source-unknown"><span aria-hidden="true">—</span><span class="sr-only">尚未测量
-</span></span>
-</td>
+    0
+    
+  </td>
 <td><details class="source-details"><summary>覆盖详情
 </summary><dl>
 <dt>连续失败
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>抽取覆盖情况
-</dt><dd>此快照未测量
+</dt><dd>已检查 1 个页面，未提取到候选。
 </dd>
+<dt>连续未提取到候选的次数
+</dt><dd>1</dd>
 <dt>扫描记录
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>开放条目（上次扫描）
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>层级
 </dt><dd>1</dd>
 <dt>地区
@@ -586,34 +590,35 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<tr class="source-row" data-outcome="empty" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.umces.edu/imet-undergraduate-summer-internship/" rel="noopener" target="_blank">University of Maryland IMET Undergraduate Summer Internship</a></th>
 <td><span class="mobile-label">状态
 </span><span class="source-status status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label">抓取健康状态
-</span>尚未扫描
+</span>抓取成功
 </td>
 <td class="source-success"><span class="mobile-label">上次成功
-</span>从未
-</td>
+</span>2026-12-29</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数
 </span>
-<span class="source-unknown"><span aria-hidden="true">—</span><span class="sr-only">尚未测量
-</span></span>
-</td>
+    0
+    
+  </td>
 <td><details class="source-details"><summary>覆盖详情
 </summary><dl>
 <dt>连续失败
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>抽取覆盖情况
-</dt><dd>此快照未测量
+</dt><dd>已检查 1 个页面，未提取到候选。
 </dd>
+<dt>连续未提取到候选的次数
+</dt><dd>1</dd>
 <dt>扫描记录
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>开放条目（上次扫描）
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>层级
 </dt><dd>1</dd>
 <dt>地区
@@ -630,34 +635,35 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<tr class="source-row" data-outcome="empty" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://global.rutgers.edu/program-search/details/summer-rutgers-ru-archaeological-field-school-italy" rel="noopener" target="_blank">Rutgers University Archaeological Field School in Italy</a></th>
 <td><span class="mobile-label">状态
 </span><span class="source-status status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label">抓取健康状态
-</span>尚未扫描
+</span>抓取成功
 </td>
 <td class="source-success"><span class="mobile-label">上次成功
-</span>从未
-</td>
+</span>2026-12-29</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数
 </span>
-<span class="source-unknown"><span aria-hidden="true">—</span><span class="sr-only">尚未测量
-</span></span>
-</td>
+    0
+    
+  </td>
 <td><details class="source-details"><summary>覆盖详情
 </summary><dl>
 <dt>连续失败
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>抽取覆盖情况
-</dt><dd>此快照未测量
+</dt><dd>已检查 1 个页面，未提取到候选。
 </dd>
+<dt>连续未提取到候选的次数
+</dt><dd>1</dd>
 <dt>扫描记录
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>开放条目（上次扫描）
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>层级
 </dt><dd>1</dd>
 <dt>地区
@@ -674,34 +680,33 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<tr class="source-row" data-outcome="records" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://law.wisc.edu/hurst-institute/apply.html" rel="noopener" target="_blank">Hurst Summer Institute in Legal History</a></th>
 <td><span class="mobile-label">状态
 </span><span class="source-status status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label">抓取健康状态
-</span>尚未扫描
+</span>抓取成功
 </td>
 <td class="source-success"><span class="mobile-label">上次成功
-</span>从未
-</td>
+</span>2026-12-29</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数
 </span>
-<span class="source-unknown"><span aria-hidden="true">—</span><span class="sr-only">尚未测量
-</span></span>
-</td>
+    1
+    
+  </td>
 <td><details class="source-details"><summary>覆盖详情
 </summary><dl>
 <dt>连续失败
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>抽取覆盖情况
-</dt><dd>此快照未测量
+</dt><dd>已抽出候选，实际项目可能更多。
 </dd>
 <dt>扫描记录
-</dt><dd>—</dd>
+</dt><dd>1</dd>
 <dt>开放条目（上次扫描）
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>层级
 </dt><dd>1</dd>
 <dt>地区
@@ -718,34 +723,35 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<tr class="source-row" data-outcome="empty" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://artsci.tamu.edu/mathematics/academics/undergraduate/reu-index.html" rel="noopener" target="_blank">Texas A&amp;M University Mathematics REU</a></th>
 <td><span class="mobile-label">状态
 </span><span class="source-status status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label">抓取健康状态
-</span>尚未扫描
+</span>抓取成功
 </td>
 <td class="source-success"><span class="mobile-label">上次成功
-</span>从未
-</td>
+</span>2026-12-29</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数
 </span>
-<span class="source-unknown"><span aria-hidden="true">—</span><span class="sr-only">尚未测量
-</span></span>
-</td>
+    0
+    
+  </td>
 <td><details class="source-details"><summary>覆盖详情
 </summary><dl>
 <dt>连续失败
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>抽取覆盖情况
-</dt><dd>此快照未测量
+</dt><dd>已检查 1 个页面，未提取到候选。
 </dd>
+<dt>连续未提取到候选的次数
+</dt><dd>1</dd>
 <dt>扫描记录
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>开放条目（上次扫描）
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>层级
 </dt><dd>1</dd>
 <dt>地区
@@ -762,34 +768,33 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<tr class="source-row" data-outcome="records" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://reu.rice.edu/adams-research-laboratory-summer-undergraduate-research" rel="noopener" target="_blank">Rice University Adams Research Laboratory Summer Undergraduate Research</a></th>
 <td><span class="mobile-label">状态
 </span><span class="source-status status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label">抓取健康状态
-</span>尚未扫描
+</span>抓取成功
 </td>
 <td class="source-success"><span class="mobile-label">上次成功
-</span>从未
-</td>
+</span>2026-12-29</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数
 </span>
-<span class="source-unknown"><span aria-hidden="true">—</span><span class="sr-only">尚未测量
-</span></span>
-</td>
+    1
+    
+  </td>
 <td><details class="source-details"><summary>覆盖详情
 </summary><dl>
 <dt>连续失败
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>抽取覆盖情况
-</dt><dd>此快照未测量
+</dt><dd>已抽出候选，实际项目可能更多。
 </dd>
 <dt>扫描记录
-</dt><dd>—</dd>
+</dt><dd>1</dd>
 <dt>开放条目（上次扫描）
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>层级
 </dt><dd>1</dd>
 <dt>地区
@@ -806,34 +811,35 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<tr class="source-row" data-outcome="empty" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.feinberg.northwestern.edu/sites/sqlifts/research/summer-research-program.html" rel="noopener" target="_blank">Northwestern Kimberly Querrey Summer Research Program</a></th>
 <td><span class="mobile-label">状态
 </span><span class="source-status status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label">抓取健康状态
-</span>尚未扫描
+</span>抓取成功
 </td>
 <td class="source-success"><span class="mobile-label">上次成功
-</span>从未
-</td>
+</span>2026-12-29</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数
 </span>
-<span class="source-unknown"><span aria-hidden="true">—</span><span class="sr-only">尚未测量
-</span></span>
-</td>
+    0
+    
+  </td>
 <td><details class="source-details"><summary>覆盖详情
 </summary><dl>
 <dt>连续失败
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>抽取覆盖情况
-</dt><dd>此快照未测量
+</dt><dd>已检查 1 个页面，未提取到候选。
 </dd>
+<dt>连续未提取到候选的次数
+</dt><dd>1</dd>
 <dt>扫描记录
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>开放条目（上次扫描）
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>层级
 </dt><dd>1</dd>
 <dt>地区
@@ -850,34 +856,35 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<tr class="source-row" data-outcome="empty" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.gmri.org/projects/research-experience-undergraduates/" rel="noopener" target="_blank">Gulf of Maine Research Institute REU</a></th>
 <td><span class="mobile-label">状态
 </span><span class="source-status status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label">抓取健康状态
-</span>尚未扫描
+</span>抓取成功
 </td>
 <td class="source-success"><span class="mobile-label">上次成功
-</span>从未
-</td>
+</span>2026-12-29</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数
 </span>
-<span class="source-unknown"><span aria-hidden="true">—</span><span class="sr-only">尚未测量
-</span></span>
-</td>
+    0
+    
+  </td>
 <td><details class="source-details"><summary>覆盖详情
 </summary><dl>
 <dt>连续失败
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>抽取覆盖情况
-</dt><dd>此快照未测量
+</dt><dd>已检查 1 个页面，未提取到候选。
 </dd>
+<dt>连续未提取到候选的次数
+</dt><dd>1</dd>
 <dt>扫描记录
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>开放条目（上次扫描）
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>层级
 </dt><dd>1</dd>
 <dt>地区
@@ -894,34 +901,33 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<tr class="source-row" data-outcome="records" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://mote.org/internships/research-experiences/mote/" rel="noopener" target="_blank">Mote Marine Laboratory Undergraduate Research Experiences</a></th>
 <td><span class="mobile-label">状态
 </span><span class="source-status status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label">抓取健康状态
-</span>尚未扫描
+</span>抓取成功
 </td>
 <td class="source-success"><span class="mobile-label">上次成功
-</span>从未
-</td>
+</span>2026-12-29</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数
 </span>
-<span class="source-unknown"><span aria-hidden="true">—</span><span class="sr-only">尚未测量
-</span></span>
-</td>
+    1
+    
+  </td>
 <td><details class="source-details"><summary>覆盖详情
 </summary><dl>
 <dt>连续失败
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>抽取覆盖情况
-</dt><dd>此快照未测量
+</dt><dd>已抽出候选，实际项目可能更多。
 </dd>
 <dt>扫描记录
-</dt><dd>—</dd>
+</dt><dd>1</dd>
 <dt>开放条目（上次扫描）
-</dt><dd>—</dd>
+</dt><dd>1</dd>
 <dt>层级
 </dt><dd>1</dd>
 <dt>地区
@@ -938,34 +944,35 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<tr class="source-row" data-outcome="empty" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.mrl.ucsb.edu/education/undergraduate-opportunities/flam" rel="noopener" target="_blank">UC Santa Barbara Future Leaders in Advanced Materials</a></th>
 <td><span class="mobile-label">状态
 </span><span class="source-status status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label">抓取健康状态
-</span>尚未扫描
+</span>抓取成功
 </td>
 <td class="source-success"><span class="mobile-label">上次成功
-</span>从未
-</td>
+</span>2026-12-29</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数
 </span>
-<span class="source-unknown"><span aria-hidden="true">—</span><span class="sr-only">尚未测量
-</span></span>
-</td>
+    0
+    
+  </td>
 <td><details class="source-details"><summary>覆盖详情
 </summary><dl>
 <dt>连续失败
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>抽取覆盖情况
-</dt><dd>此快照未测量
+</dt><dd>已检查 1 个页面，未提取到候选。
 </dd>
+<dt>连续未提取到候选的次数
+</dt><dd>1</dd>
 <dt>扫描记录
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>开放条目（上次扫描）
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>层级
 </dt><dd>1</dd>
 <dt>地区
@@ -982,34 +989,33 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<tr class="source-row" data-outcome="records" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.whoi.edu/what-we-do/educate/undergraduate-programs/summer-student-fellowship/" rel="noopener" target="_blank">Woods Hole Oceanographic Institution Summer Student Fellowship</a></th>
 <td><span class="mobile-label">状态
 </span><span class="source-status status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label">抓取健康状态
-</span>尚未扫描
+</span>抓取成功
 </td>
 <td class="source-success"><span class="mobile-label">上次成功
-</span>从未
-</td>
+</span>2026-12-29</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数
 </span>
-<span class="source-unknown"><span aria-hidden="true">—</span><span class="sr-only">尚未测量
-</span></span>
-</td>
+    1
+    
+  </td>
 <td><details class="source-details"><summary>覆盖详情
 </summary><dl>
 <dt>连续失败
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>抽取覆盖情况
-</dt><dd>此快照未测量
+</dt><dd>已抽出候选，实际项目可能更多。
 </dd>
 <dt>扫描记录
-</dt><dd>—</dd>
+</dt><dd>1</dd>
 <dt>开放条目（上次扫描）
-</dt><dd>—</dd>
+</dt><dd>1</dd>
 <dt>层级
 </dt><dd>1</dd>
 <dt>地区
@@ -1026,34 +1032,35 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<tr class="source-row" data-outcome="empty" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://medicine.ecu.edu/sbrp/" rel="noopener" target="_blank">East Carolina University Brody Summer Biomedical Research Program</a></th>
 <td><span class="mobile-label">状态
 </span><span class="source-status status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label">抓取健康状态
-</span>尚未扫描
+</span>抓取成功
 </td>
 <td class="source-success"><span class="mobile-label">上次成功
-</span>从未
-</td>
+</span>2026-12-29</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数
 </span>
-<span class="source-unknown"><span aria-hidden="true">—</span><span class="sr-only">尚未测量
-</span></span>
-</td>
+    0
+    
+  </td>
 <td><details class="source-details"><summary>覆盖详情
 </summary><dl>
 <dt>连续失败
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>抽取覆盖情况
-</dt><dd>此快照未测量
+</dt><dd>已检查 1 个页面，未提取到候选。
 </dd>
+<dt>连续未提取到候选的次数
+</dt><dd>1</dd>
 <dt>扫描记录
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>开放条目（上次扫描）
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>层级
 </dt><dd>1</dd>
 <dt>地区
@@ -1070,34 +1077,35 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<tr class="source-row" data-outcome="empty" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.schulich.uwo.ca/research/student_trainee_programs/student/srtp/index.html" rel="noopener" target="_blank">Western University Schulich Summer Research Training Program</a></th>
 <td><span class="mobile-label">状态
 </span><span class="source-status status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label">抓取健康状态
-</span>尚未扫描
+</span>抓取成功
 </td>
 <td class="source-success"><span class="mobile-label">上次成功
-</span>从未
-</td>
+</span>2026-12-29</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数
 </span>
-<span class="source-unknown"><span aria-hidden="true">—</span><span class="sr-only">尚未测量
-</span></span>
-</td>
+    0
+    
+  </td>
 <td><details class="source-details"><summary>覆盖详情
 </summary><dl>
 <dt>连续失败
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>抽取覆盖情况
-</dt><dd>此快照未测量
+</dt><dd>已检查 1 个页面，未提取到候选。
 </dd>
+<dt>连续未提取到候选的次数
+</dt><dd>1</dd>
 <dt>扫描记录
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>开放条目（上次扫描）
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>层级
 </dt><dd>1</dd>
 <dt>地区
@@ -1114,34 +1122,35 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<tr class="source-row" data-outcome="empty" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.ameslab.gov/education-programs/science-undergraduate-laboratory-internships" rel="noopener" target="_blank">Ames National Laboratory Science Undergraduate Laboratory Internships</a></th>
 <td><span class="mobile-label">状态
 </span><span class="source-status status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label">抓取健康状态
-</span>尚未扫描
+</span>抓取成功
 </td>
 <td class="source-success"><span class="mobile-label">上次成功
-</span>从未
-</td>
+</span>2026-12-29</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数
 </span>
-<span class="source-unknown"><span aria-hidden="true">—</span><span class="sr-only">尚未测量
-</span></span>
-</td>
+    0
+    
+  </td>
 <td><details class="source-details"><summary>覆盖详情
 </summary><dl>
 <dt>连续失败
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>抽取覆盖情况
-</dt><dd>此快照未测量
+</dt><dd>已检查 1 个页面，未提取到候选。
 </dd>
+<dt>连续未提取到候选的次数
+</dt><dd>1</dd>
 <dt>扫描记录
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>开放条目（上次扫描）
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>层级
 </dt><dd>1</dd>
 <dt>地区
@@ -1158,34 +1167,35 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<tr class="source-row" data-outcome="empty" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.jpl.nasa.gov/edu/internships/apply/jpl-summer-internship-program/" rel="noopener" target="_blank">NASA Jet Propulsion Laboratory Summer Internship Program</a></th>
 <td><span class="mobile-label">状态
 </span><span class="source-status status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label">抓取健康状态
-</span>尚未扫描
+</span>抓取成功
 </td>
 <td class="source-success"><span class="mobile-label">上次成功
-</span>从未
-</td>
+</span>2026-12-29</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数
 </span>
-<span class="source-unknown"><span aria-hidden="true">—</span><span class="sr-only">尚未测量
-</span></span>
-</td>
+    0
+    
+  </td>
 <td><details class="source-details"><summary>覆盖详情
 </summary><dl>
 <dt>连续失败
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>抽取覆盖情况
-</dt><dd>此快照未测量
+</dt><dd>已检查 1 个页面，未提取到候选。
 </dd>
+<dt>连续未提取到候选的次数
+</dt><dd>1</dd>
 <dt>扫描记录
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>开放条目（上次扫描）
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>层级
 </dt><dd>1</dd>
 <dt>地区
@@ -1202,34 +1212,35 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<tr class="source-row" data-outcome="empty" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.sjf.edu/services/student-research/summer-research/" rel="noopener" target="_blank">St. John Fisher University Summer Fellows Program</a></th>
 <td><span class="mobile-label">状态
 </span><span class="source-status status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label">抓取健康状态
-</span>尚未扫描
+</span>抓取成功
 </td>
 <td class="source-success"><span class="mobile-label">上次成功
-</span>从未
-</td>
+</span>2026-12-29</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数
 </span>
-<span class="source-unknown"><span aria-hidden="true">—</span><span class="sr-only">尚未测量
-</span></span>
-</td>
+    0
+    
+  </td>
 <td><details class="source-details"><summary>覆盖详情
 </summary><dl>
 <dt>连续失败
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>抽取覆盖情况
-</dt><dd>此快照未测量
+</dt><dd>已检查 1 个页面，未提取到候选。
 </dd>
+<dt>连续未提取到候选的次数
+</dt><dd>1</dd>
 <dt>扫描记录
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>开放条目（上次扫描）
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>层级
 </dt><dd>1</dd>
 <dt>地区
@@ -1246,34 +1257,35 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<tr class="source-row" data-outcome="empty" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://rami.rice.edu/rami-undergraduate-research-fellowship-application-guidelines" rel="noopener" target="_blank">Rice Advanced Materials Institute Undergraduate Research Fellowship</a></th>
 <td><span class="mobile-label">状态
 </span><span class="source-status status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label">抓取健康状态
-</span>尚未扫描
+</span>抓取成功
 </td>
 <td class="source-success"><span class="mobile-label">上次成功
-</span>从未
-</td>
+</span>2026-12-29</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数
 </span>
-<span class="source-unknown"><span aria-hidden="true">—</span><span class="sr-only">尚未测量
-</span></span>
-</td>
+    0
+    
+  </td>
 <td><details class="source-details"><summary>覆盖详情
 </summary><dl>
 <dt>连续失败
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>抽取覆盖情况
-</dt><dd>此快照未测量
+</dt><dd>已检查 1 个页面，未提取到候选。
 </dd>
+<dt>连续未提取到候选的次数
+</dt><dd>1</dd>
 <dt>扫描记录
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>开放条目（上次扫描）
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>层级
 </dt><dd>1</dd>
 <dt>地区
@@ -1290,34 +1302,35 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<tr class="source-row" data-outcome="empty" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.urmc.rochester.edu/microbiology-immunology/education/summer-fellowship-in-immunological-sciences-research" rel="noopener" target="_blank">University of Rochester Summer Fellowship in Immunological Sciences Research</a></th>
 <td><span class="mobile-label">状态
 </span><span class="source-status status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label">抓取健康状态
-</span>尚未扫描
+</span>抓取成功
 </td>
 <td class="source-success"><span class="mobile-label">上次成功
-</span>从未
-</td>
+</span>2026-12-29</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数
 </span>
-<span class="source-unknown"><span aria-hidden="true">—</span><span class="sr-only">尚未测量
-</span></span>
-</td>
+    0
+    
+  </td>
 <td><details class="source-details"><summary>覆盖详情
 </summary><dl>
 <dt>连续失败
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>抽取覆盖情况
-</dt><dd>此快照未测量
+</dt><dd>已检查 1 个页面，未提取到候选。
 </dd>
+<dt>连续未提取到候选的次数
+</dt><dd>1</dd>
 <dt>扫描记录
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>开放条目（上次扫描）
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>层级
 </dt><dd>1</dd>
 <dt>地区
@@ -1334,34 +1347,33 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<tr class="source-row" data-outcome="records" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://pharmchem.ku.edu/undergraduate-research-program" rel="noopener" target="_blank">University of Kansas Pharmaceutical Chemistry Undergraduate Research Program</a></th>
 <td><span class="mobile-label">状态
 </span><span class="source-status status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label">抓取健康状态
-</span>尚未扫描
+</span>抓取成功
 </td>
 <td class="source-success"><span class="mobile-label">上次成功
-</span>从未
-</td>
+</span>2026-12-29</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数
 </span>
-<span class="source-unknown"><span aria-hidden="true">—</span><span class="sr-only">尚未测量
-</span></span>
-</td>
+    1
+    
+  </td>
 <td><details class="source-details"><summary>覆盖详情
 </summary><dl>
 <dt>连续失败
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>抽取覆盖情况
-</dt><dd>此快照未测量
+</dt><dd>已抽出候选，实际项目可能更多。
 </dd>
 <dt>扫描记录
-</dt><dd>—</dd>
+</dt><dd>1</dd>
 <dt>开放条目（上次扫描）
-</dt><dd>—</dd>
+</dt><dd>1</dd>
 <dt>层级
 </dt><dd>1</dd>
 <dt>地区
@@ -1378,34 +1390,33 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<tr class="source-row" data-outcome="records" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://physics-engineering-biology.yale.edu/summer-research-in-physical-engineering-biology" rel="noopener" target="_blank">Yale Summer Research in Physical and Engineering Biology</a></th>
 <td><span class="mobile-label">状态
 </span><span class="source-status status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label">抓取健康状态
-</span>尚未扫描
+</span>抓取成功
 </td>
 <td class="source-success"><span class="mobile-label">上次成功
-</span>从未
-</td>
+</span>2026-12-29</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数
 </span>
-<span class="source-unknown"><span aria-hidden="true">—</span><span class="sr-only">尚未测量
-</span></span>
-</td>
+    1
+    
+  </td>
 <td><details class="source-details"><summary>覆盖详情
 </summary><dl>
 <dt>连续失败
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>抽取覆盖情况
-</dt><dd>此快照未测量
+</dt><dd>已抽出候选，实际项目可能更多。
 </dd>
 <dt>扫描记录
-</dt><dd>—</dd>
+</dt><dd>1</dd>
 <dt>开放条目（上次扫描）
-</dt><dd>—</dd>
+</dt><dd>1</dd>
 <dt>层级
 </dt><dd>1</dd>
 <dt>地区
@@ -1422,34 +1433,35 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<tr class="source-row" data-outcome="empty" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://neurobiology.umaryland.edu/training/undergraduate-training/" rel="noopener" target="_blank">University of Maryland Neuroscience Scholars Program</a></th>
 <td><span class="mobile-label">状态
 </span><span class="source-status status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label">抓取健康状态
-</span>尚未扫描
+</span>抓取成功
 </td>
 <td class="source-success"><span class="mobile-label">上次成功
-</span>从未
-</td>
+</span>2026-12-29</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数
 </span>
-<span class="source-unknown"><span aria-hidden="true">—</span><span class="sr-only">尚未测量
-</span></span>
-</td>
+    0
+    
+  </td>
 <td><details class="source-details"><summary>覆盖详情
 </summary><dl>
 <dt>连续失败
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>抽取覆盖情况
-</dt><dd>此快照未测量
+</dt><dd>已检查 1 个页面，未提取到候选。
 </dd>
+<dt>连续未提取到候选的次数
+</dt><dd>1</dd>
 <dt>扫描记录
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>开放条目（上次扫描）
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>层级
 </dt><dd>1</dd>
 <dt>地区
@@ -1466,34 +1478,35 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<tr class="source-row" data-outcome="empty" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.albany.edu/cnse/summer-undergraduate-research-program" rel="noopener" target="_blank">University at Albany CNSE Summer Undergraduate Research Program</a></th>
 <td><span class="mobile-label">状态
 </span><span class="source-status status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label">抓取健康状态
-</span>尚未扫描
+</span>抓取成功
 </td>
 <td class="source-success"><span class="mobile-label">上次成功
-</span>从未
-</td>
+</span>2026-12-29</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数
 </span>
-<span class="source-unknown"><span aria-hidden="true">—</span><span class="sr-only">尚未测量
-</span></span>
-</td>
+    0
+    
+  </td>
 <td><details class="source-details"><summary>覆盖详情
 </summary><dl>
 <dt>连续失败
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>抽取覆盖情况
-</dt><dd>此快照未测量
+</dt><dd>已检查 1 个页面，未提取到候选。
 </dd>
+<dt>连续未提取到候选的次数
+</dt><dd>1</dd>
 <dt>扫描记录
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>开放条目（上次扫描）
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>层级
 </dt><dd>1</dd>
 <dt>地区
@@ -1510,34 +1523,35 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<tr class="source-row" data-outcome="empty" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://tyson.wustl.edu/undergraduate-opportunities" rel="noopener" target="_blank">Washington University in St. Louis Tyson Research Center Undergraduate Summer Research</a></th>
 <td><span class="mobile-label">状态
 </span><span class="source-status status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label">抓取健康状态
-</span>尚未扫描
+</span>抓取成功
 </td>
 <td class="source-success"><span class="mobile-label">上次成功
-</span>从未
-</td>
+</span>2026-12-29</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数
 </span>
-<span class="source-unknown"><span aria-hidden="true">—</span><span class="sr-only">尚未测量
-</span></span>
-</td>
+    0
+    
+  </td>
 <td><details class="source-details"><summary>覆盖详情
 </summary><dl>
 <dt>连续失败
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>抽取覆盖情况
-</dt><dd>此快照未测量
+</dt><dd>已检查 1 个页面，未提取到候选。
 </dd>
+<dt>连续未提取到候选的次数
+</dt><dd>1</dd>
 <dt>扫描记录
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>开放条目（上次扫描）
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>层级
 </dt><dd>1</dd>
 <dt>地区
@@ -1554,34 +1568,33 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<tr class="source-row" data-outcome="records" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://bmb.medicine.uiowa.edu/summer-undergraduate-research-bsurf" rel="noopener" target="_blank">University of Iowa Biochemistry Summer Undergraduate Research Fellowship</a></th>
 <td><span class="mobile-label">状态
 </span><span class="source-status status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label">抓取健康状态
-</span>尚未扫描
+</span>抓取成功
 </td>
 <td class="source-success"><span class="mobile-label">上次成功
-</span>从未
-</td>
+</span>2026-12-29</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数
 </span>
-<span class="source-unknown"><span aria-hidden="true">—</span><span class="sr-only">尚未测量
-</span></span>
-</td>
+    1
+    
+  </td>
 <td><details class="source-details"><summary>覆盖详情
 </summary><dl>
 <dt>连续失败
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>抽取覆盖情况
-</dt><dd>此快照未测量
+</dt><dd>已抽出候选，实际项目可能更多。
 </dd>
 <dt>扫描记录
-</dt><dd>—</dd>
+</dt><dd>1</dd>
 <dt>开放条目（上次扫描）
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>层级
 </dt><dd>1</dd>
 <dt>地区
@@ -1598,34 +1611,35 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<tr class="source-row" data-outcome="empty" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://ncems.psu.edu/participate/apply-for-summer-research-opportunities/" rel="noopener" target="_blank">Penn State NCEMS Undergraduate Summer Internship Program</a></th>
 <td><span class="mobile-label">状态
 </span><span class="source-status status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label">抓取健康状态
-</span>尚未扫描
+</span>抓取成功
 </td>
 <td class="source-success"><span class="mobile-label">上次成功
-</span>从未
-</td>
+</span>2026-12-29</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数
 </span>
-<span class="source-unknown"><span aria-hidden="true">—</span><span class="sr-only">尚未测量
-</span></span>
-</td>
+    0
+    
+  </td>
 <td><details class="source-details"><summary>覆盖详情
 </summary><dl>
 <dt>连续失败
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>抽取覆盖情况
-</dt><dd>此快照未测量
+</dt><dd>已检查 1 个页面，未提取到候选。
 </dd>
+<dt>连续未提取到候选的次数
+</dt><dd>1</dd>
 <dt>扫描记录
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>开放条目（上次扫描）
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>层级
 </dt><dd>1</dd>
 <dt>地区
@@ -1642,34 +1656,35 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<tr class="source-row" data-outcome="empty" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://seagrant.unh.edu/fellowships/doyle-fellowship" rel="noopener" target="_blank">New Hampshire Sea Grant Doyle Undergraduate Fellowship</a></th>
 <td><span class="mobile-label">状态
 </span><span class="source-status status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label">抓取健康状态
-</span>尚未扫描
+</span>抓取成功
 </td>
 <td class="source-success"><span class="mobile-label">上次成功
-</span>从未
-</td>
+</span>2026-12-29</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数
 </span>
-<span class="source-unknown"><span aria-hidden="true">—</span><span class="sr-only">尚未测量
-</span></span>
-</td>
+    0
+    
+  </td>
 <td><details class="source-details"><summary>覆盖详情
 </summary><dl>
 <dt>连续失败
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>抽取覆盖情况
-</dt><dd>此快照未测量
+</dt><dd>已检查 1 个页面，未提取到候选。
 </dd>
+<dt>连续未提取到候选的次数
+</dt><dd>1</dd>
 <dt>扫描记录
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>开放条目（上次扫描）
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>层级
 </dt><dd>1</dd>
 <dt>地区
@@ -1686,34 +1701,33 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<tr class="source-row" data-outcome="records" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://socks.w3.uvm.edu/socks/undergrad" rel="noopener" target="_blank">Vermont EPSCoR SOCKS Undergraduate Research Internships</a></th>
 <td><span class="mobile-label">状态
 </span><span class="source-status status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label">抓取健康状态
-</span>尚未扫描
+</span>抓取成功
 </td>
 <td class="source-success"><span class="mobile-label">上次成功
-</span>从未
-</td>
+</span>2026-12-29</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数
 </span>
-<span class="source-unknown"><span aria-hidden="true">—</span><span class="sr-only">尚未测量
-</span></span>
-</td>
+    1
+    
+  </td>
 <td><details class="source-details"><summary>覆盖详情
 </summary><dl>
 <dt>连续失败
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>抽取覆盖情况
-</dt><dd>此快照未测量
+</dt><dd>已抽出候选，实际项目可能更多。
 </dd>
 <dt>扫描记录
-</dt><dd>—</dd>
+</dt><dd>1</dd>
 <dt>开放条目（上次扫描）
-</dt><dd>—</dd>
+</dt><dd>1</dd>
 <dt>层级
 </dt><dd>1</dd>
 <dt>地区
@@ -1730,34 +1744,35 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<tr class="source-row" data-outcome="empty" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://medicine.uky.edu/centers/cvrc/usticr-summer-program" rel="noopener" target="_blank">University of Kentucky Undergraduate Summer Training in Cardiovascular Research</a></th>
 <td><span class="mobile-label">状态
 </span><span class="source-status status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label">抓取健康状态
-</span>尚未扫描
+</span>抓取成功
 </td>
 <td class="source-success"><span class="mobile-label">上次成功
-</span>从未
-</td>
+</span>2026-12-29</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数
 </span>
-<span class="source-unknown"><span aria-hidden="true">—</span><span class="sr-only">尚未测量
-</span></span>
-</td>
+    0
+    
+  </td>
 <td><details class="source-details"><summary>覆盖详情
 </summary><dl>
 <dt>连续失败
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>抽取覆盖情况
-</dt><dd>此快照未测量
+</dt><dd>已检查 1 个页面，未提取到候选。
 </dd>
+<dt>连续未提取到候选的次数
+</dt><dd>1</dd>
 <dt>扫描记录
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>开放条目（上次扫描）
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>层级
 </dt><dd>1</dd>
 <dt>地区
@@ -1774,34 +1789,35 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<tr class="source-row" data-outcome="empty" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://inbre.uidaho.edu/summer-undergraduate-research-10-weeks/" rel="noopener" target="_blank">Idaho INBRE Summer Undergraduate Research Program</a></th>
 <td><span class="mobile-label">状态
 </span><span class="source-status status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label">抓取健康状态
-</span>尚未扫描
+</span>抓取成功
 </td>
 <td class="source-success"><span class="mobile-label">上次成功
-</span>从未
-</td>
+</span>2026-12-29</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数
 </span>
-<span class="source-unknown"><span aria-hidden="true">—</span><span class="sr-only">尚未测量
-</span></span>
-</td>
+    0
+    
+  </td>
 <td><details class="source-details"><summary>覆盖详情
 </summary><dl>
 <dt>连续失败
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>抽取覆盖情况
-</dt><dd>此快照未测量
+</dt><dd>已检查 1 个页面，未提取到候选。
 </dd>
+<dt>连续未提取到候选的次数
+</dt><dd>1</dd>
 <dt>扫描记录
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>开放条目（上次扫描）
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>层级
 </dt><dd>1</dd>
 <dt>地区
@@ -1818,34 +1834,35 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<tr class="source-row" data-outcome="empty" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://inbre.uidaho.edu/rain-undergraduate-student-exchange/" rel="noopener" target="_blank">Idaho INBRE RAIN Undergraduate Student Exchange</a></th>
 <td><span class="mobile-label">状态
 </span><span class="source-status status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label">抓取健康状态
-</span>尚未扫描
+</span>抓取成功
 </td>
 <td class="source-success"><span class="mobile-label">上次成功
-</span>从未
-</td>
+</span>2026-12-29</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数
 </span>
-<span class="source-unknown"><span aria-hidden="true">—</span><span class="sr-only">尚未测量
-</span></span>
-</td>
+    0
+    
+  </td>
 <td><details class="source-details"><summary>覆盖详情
 </summary><dl>
 <dt>连续失败
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>抽取覆盖情况
-</dt><dd>此快照未测量
+</dt><dd>已检查 1 个页面，未提取到候选。
 </dd>
+<dt>连续未提取到候选的次数
+</dt><dd>1</dd>
 <dt>扫描记录
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>开放条目（上次扫描）
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>层级
 </dt><dd>1</dd>
 <dt>地区
@@ -1862,34 +1879,35 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<tr class="source-row" data-outcome="empty" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://nevadastate.edu/academics/inbre/isurf-program/" rel="noopener" target="_blank">Nevada State University INBRE Summer Undergraduate Research Fellowship</a></th>
 <td><span class="mobile-label">状态
 </span><span class="source-status status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label">抓取健康状态
-</span>尚未扫描
+</span>抓取成功
 </td>
 <td class="source-success"><span class="mobile-label">上次成功
-</span>从未
-</td>
+</span>2026-12-29</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数
 </span>
-<span class="source-unknown"><span aria-hidden="true">—</span><span class="sr-only">尚未测量
-</span></span>
-</td>
+    0
+    
+  </td>
 <td><details class="source-details"><summary>覆盖详情
 </summary><dl>
 <dt>连续失败
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>抽取覆盖情况
-</dt><dd>此快照未测量
+</dt><dd>已检查 1 个页面，未提取到候选。
 </dd>
+<dt>连续未提取到候选的次数
+</dt><dd>1</dd>
 <dt>扫描记录
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>开放条目（上次扫描）
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>层级
 </dt><dd>1</dd>
 <dt>地区
@@ -1906,34 +1924,33 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<tr class="source-row" data-outcome="records" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://med.virginia.edu/education/biomedical-sciences/summer-research-internship-program" rel="noopener" target="_blank">University of Virginia Biomedical Sciences Summer Research Internship Program</a></th>
 <td><span class="mobile-label">状态
 </span><span class="source-status status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label">抓取健康状态
-</span>尚未扫描
+</span>抓取成功
 </td>
 <td class="source-success"><span class="mobile-label">上次成功
-</span>从未
-</td>
+</span>2026-12-29</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数
 </span>
-<span class="source-unknown"><span aria-hidden="true">—</span><span class="sr-only">尚未测量
-</span></span>
-</td>
+    1
+    
+  </td>
 <td><details class="source-details"><summary>覆盖详情
 </summary><dl>
 <dt>连续失败
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>抽取覆盖情况
-</dt><dd>此快照未测量
+</dt><dd>已抽出候选，实际项目可能更多。
 </dd>
 <dt>扫描记录
-</dt><dd>—</dd>
+</dt><dd>1</dd>
 <dt>开放条目（上次扫描）
-</dt><dd>—</dd>
+</dt><dd>1</dd>
 <dt>层级
 </dt><dd>1</dd>
 <dt>地区
@@ -1950,34 +1967,35 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<tr class="source-row" data-outcome="empty" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://our.uky.edu/sustainability-fellowship" rel="noopener" target="_blank">University of Kentucky Sustainability Research Fellowship</a></th>
 <td><span class="mobile-label">状态
 </span><span class="source-status status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label">抓取健康状态
-</span>尚未扫描
+</span>抓取成功
 </td>
 <td class="source-success"><span class="mobile-label">上次成功
-</span>从未
-</td>
+</span>2026-12-29</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数
 </span>
-<span class="source-unknown"><span aria-hidden="true">—</span><span class="sr-only">尚未测量
-</span></span>
-</td>
+    0
+    
+  </td>
 <td><details class="source-details"><summary>覆盖详情
 </summary><dl>
 <dt>连续失败
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>抽取覆盖情况
-</dt><dd>此快照未测量
+</dt><dd>已检查 1 个页面，未提取到候选。
 </dd>
+<dt>连续未提取到候选的次数
+</dt><dd>1</dd>
 <dt>扫描记录
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>开放条目（上次扫描）
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>层级
 </dt><dd>1</dd>
 <dt>地区
@@ -1994,34 +2012,35 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<tr class="source-row" data-outcome="empty" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://knightcampus.uoregon.edu/bioengineering/undergraduate-programs/surf" rel="noopener" target="_blank">University of Oregon Knight Campus Bioengineering Summer Undergraduate Research Fellows</a></th>
 <td><span class="mobile-label">状态
 </span><span class="source-status status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label">抓取健康状态
-</span>尚未扫描
+</span>抓取成功
 </td>
 <td class="source-success"><span class="mobile-label">上次成功
-</span>从未
-</td>
+</span>2026-12-29</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数
 </span>
-<span class="source-unknown"><span aria-hidden="true">—</span><span class="sr-only">尚未测量
-</span></span>
-</td>
+    0
+    
+  </td>
 <td><details class="source-details"><summary>覆盖详情
 </summary><dl>
 <dt>连续失败
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>抽取覆盖情况
-</dt><dd>此快照未测量
+</dt><dd>已检查 1 个页面，未提取到候选。
 </dd>
+<dt>连续未提取到候选的次数
+</dt><dd>1</dd>
 <dt>扫描记录
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>开放条目（上次扫描）
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>层级
 </dt><dd>1</dd>
 <dt>地区
@@ -2038,34 +2057,35 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<tr class="source-row" data-outcome="empty" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.gs.washington.edu/genome-sciences-reu/" rel="noopener" target="_blank">University of Washington Genome Sciences REU</a></th>
 <td><span class="mobile-label">状态
 </span><span class="source-status status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label">抓取健康状态
-</span>尚未扫描
+</span>抓取成功
 </td>
 <td class="source-success"><span class="mobile-label">上次成功
-</span>从未
-</td>
+</span>2026-12-29</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数
 </span>
-<span class="source-unknown"><span aria-hidden="true">—</span><span class="sr-only">尚未测量
-</span></span>
-</td>
+    0
+    
+  </td>
 <td><details class="source-details"><summary>覆盖详情
 </summary><dl>
 <dt>连续失败
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>抽取覆盖情况
-</dt><dd>此快照未测量
+</dt><dd>已检查 1 个页面，未提取到候选。
 </dd>
+<dt>连续未提取到候选的次数
+</dt><dd>1</dd>
 <dt>扫描记录
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>开放条目（上次扫描）
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>层级
 </dt><dd>1</dd>
 <dt>地区
@@ -2082,34 +2102,35 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<tr class="source-row" data-outcome="empty" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://wertheim.scripps.ufl.edu/education/surf/" rel="noopener" target="_blank">University of Florida Scripps Summer Undergraduate Research Fellows</a></th>
 <td><span class="mobile-label">状态
 </span><span class="source-status status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label">抓取健康状态
-</span>尚未扫描
+</span>抓取成功
 </td>
 <td class="source-success"><span class="mobile-label">上次成功
-</span>从未
-</td>
+</span>2026-12-29</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数
 </span>
-<span class="source-unknown"><span aria-hidden="true">—</span><span class="sr-only">尚未测量
-</span></span>
-</td>
+    0
+    
+  </td>
 <td><details class="source-details"><summary>覆盖详情
 </summary><dl>
 <dt>连续失败
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>抽取覆盖情况
-</dt><dd>此快照未测量
+</dt><dd>已检查 1 个页面，未提取到候选。
 </dd>
+<dt>连续未提取到候选的次数
+</dt><dd>1</dd>
 <dt>扫描记录
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>开放条目（上次扫描）
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>层级
 </dt><dd>1</dd>
 <dt>地区
@@ -2126,34 +2147,33 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<tr class="source-row" data-outcome="records" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.uu.se/en/collaboration-innovation/the-baltic-university-programme/about-us/news/archive/2026-11-10-sustainera-summer-school-2027" rel="noopener" target="_blank">Tallinn University SustainERA Summer School</a></th>
 <td><span class="mobile-label">状态
 </span><span class="source-status status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label">抓取健康状态
-</span>尚未扫描
+</span>抓取成功
 </td>
 <td class="source-success"><span class="mobile-label">上次成功
-</span>从未
-</td>
+</span>2026-12-29</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数
 </span>
-<span class="source-unknown"><span aria-hidden="true">—</span><span class="sr-only">尚未测量
-</span></span>
-</td>
+    1
+    
+  </td>
 <td><details class="source-details"><summary>覆盖详情
 </summary><dl>
 <dt>连续失败
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>抽取覆盖情况
-</dt><dd>此快照未测量
+</dt><dd>已抽出候选，实际项目可能更多。
 </dd>
 <dt>扫描记录
-</dt><dd>—</dd>
+</dt><dd>1</dd>
 <dt>开放条目（上次扫描）
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>层级
 </dt><dd>1</dd>
 <dt>地区
@@ -2170,34 +2190,35 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<tr class="source-row" data-outcome="empty" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.usn.no/forskning/doktorgradsutdanning/humaniora-kultur-og-utdanningsvitenskap/ph-d-kurs/blended-research-phd-summer-school-in-critical-methodologies" rel="noopener" target="_blank">University of South-Eastern Norway PhD Summer School in Critical Methodologies</a></th>
 <td><span class="mobile-label">状态
 </span><span class="source-status status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label">抓取健康状态
-</span>尚未扫描
+</span>抓取成功
 </td>
 <td class="source-success"><span class="mobile-label">上次成功
-</span>从未
-</td>
+</span>2026-12-29</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数
 </span>
-<span class="source-unknown"><span aria-hidden="true">—</span><span class="sr-only">尚未测量
-</span></span>
-</td>
+    0
+    
+  </td>
 <td><details class="source-details"><summary>覆盖详情
 </summary><dl>
 <dt>连续失败
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>抽取覆盖情况
-</dt><dd>此快照未测量
+</dt><dd>已检查 1 个页面，未提取到候选。
 </dd>
+<dt>连续未提取到候选的次数
+</dt><dd>1</dd>
 <dt>扫描记录
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>开放条目（上次扫描）
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>层级
 </dt><dd>1</dd>
 <dt>地区
@@ -2214,34 +2235,33 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<tr class="source-row" data-outcome="records" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://summerschool-ivc.univie.ac.at/" rel="noopener" target="_blank">University of Vienna Scientific World Conceptions Summer School</a></th>
 <td><span class="mobile-label">状态
 </span><span class="source-status status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label">抓取健康状态
-</span>尚未扫描
+</span>抓取成功
 </td>
 <td class="source-success"><span class="mobile-label">上次成功
-</span>从未
-</td>
+</span>2026-12-29</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数
 </span>
-<span class="source-unknown"><span aria-hidden="true">—</span><span class="sr-only">尚未测量
-</span></span>
-</td>
+    1
+    
+  </td>
 <td><details class="source-details"><summary>覆盖详情
 </summary><dl>
 <dt>连续失败
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>抽取覆盖情况
-</dt><dd>此快照未测量
+</dt><dd>已抽出候选，实际项目可能更多。
 </dd>
 <dt>扫描记录
-</dt><dd>—</dd>
+</dt><dd>1</dd>
 <dt>开放条目（上次扫描）
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>层级
 </dt><dd>1</dd>
 <dt>地区
@@ -2258,34 +2278,33 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<tr class="source-row" data-outcome="records" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://i3se.kedivim.duth.gr/" rel="noopener" target="_blank">Democritus University of Thrace I3SE Photovoltaics Summer School</a></th>
 <td><span class="mobile-label">状态
 </span><span class="source-status status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label">抓取健康状态
-</span>尚未扫描
+</span>抓取成功
 </td>
 <td class="source-success"><span class="mobile-label">上次成功
-</span>从未
-</td>
+</span>2026-12-29</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数
 </span>
-<span class="source-unknown"><span aria-hidden="true">—</span><span class="sr-only">尚未测量
-</span></span>
-</td>
+    1
+    
+  </td>
 <td><details class="source-details"><summary>覆盖详情
 </summary><dl>
 <dt>连续失败
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>抽取覆盖情况
-</dt><dd>此快照未测量
+</dt><dd>已抽出候选，实际项目可能更多。
 </dd>
 <dt>扫描记录
-</dt><dd>—</dd>
+</dt><dd>1</dd>
 <dt>开放条目（上次扫描）
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>层级
 </dt><dd>1</dd>
 <dt>地区
@@ -2302,34 +2321,33 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<tr class="source-row" data-outcome="records" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://bio3ms.kedivim.duth.gr/" rel="noopener" target="_blank">Democritus University of Thrace Bio3Ms Summer School</a></th>
 <td><span class="mobile-label">状态
 </span><span class="source-status status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label">抓取健康状态
-</span>尚未扫描
+</span>抓取成功
 </td>
 <td class="source-success"><span class="mobile-label">上次成功
-</span>从未
-</td>
+</span>2026-12-29</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数
 </span>
-<span class="source-unknown"><span aria-hidden="true">—</span><span class="sr-only">尚未测量
-</span></span>
-</td>
+    1
+    
+  </td>
 <td><details class="source-details"><summary>覆盖详情
 </summary><dl>
 <dt>连续失败
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>抽取覆盖情况
-</dt><dd>此快照未测量
+</dt><dd>已抽出候选，实际项目可能更多。
 </dd>
 <dt>扫描记录
-</dt><dd>—</dd>
+</dt><dd>1</dd>
 <dt>开放条目（上次扫描）
-</dt><dd>—</dd>
+</dt><dd>1</dd>
 <dt>层级
 </dt><dd>1</dd>
 <dt>地区
@@ -2346,34 +2364,33 @@
 </dd>
 </dl></details></td>
 </tr>
-<tr class="source-row" data-outcome="unknown" data-source-state="attention">
+<tr class="source-row" data-outcome="records" data-source-state="healthy">
 <th class="source-name" scope="row" translate="no"><a href="https://www.cwm.pw.edu.pl/index.php/en/News/Important-information/CALL-FOR-APPLICATIONS-ENHANCE-Summer-School-on-Climate-Change-Climate-Technology-Future-at-WUT-Erasmus-BlP-4-ECTS-DEADLINE-13.01.2027" rel="noopener" target="_blank">Warsaw University of Technology ENHANCE Climate Change Summer School</a></th>
 <td><span class="mobile-label">状态
 </span><span class="source-status status-enabled">已启用
 </span></td>
 <td class="source-health"><span class="mobile-label">抓取健康状态
-</span>尚未扫描
+</span>抓取成功
 </td>
 <td class="source-success"><span class="mobile-label">上次成功
-</span>从未
-</td>
+</span>2026-12-29</td>
 <td class="source-extracted">
 <span class="mobile-label">候选数
 </span>
-<span class="source-unknown"><span aria-hidden="true">—</span><span class="sr-only">尚未测量
-</span></span>
-</td>
+    1
+    
+  </td>
 <td><details class="source-details"><summary>覆盖详情
 </summary><dl>
 <dt>连续失败
-</dt><dd>—</dd>
+</dt><dd>0</dd>
 <dt>抽取覆盖情况
-</dt><dd>此快照未测量
+</dt><dd>已抽出候选，实际项目可能更多。
 </dd>
 <dt>扫描记录
-</dt><dd>—</dd>
+</dt><dd>1</dd>
 <dt>开放条目（上次扫描）
-</dt><dd>—</dd>
+</dt><dd>1</dd>
 <dt>层级
 </dt><dd>1</dd>
 <dt>地区
