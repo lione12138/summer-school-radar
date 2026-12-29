@@ -43,6 +43,7 @@ def test_current_detail_enrichments_are_bilingual_sourced_and_edition_scoped():
     for override in entries:
         c = sample_candidate({})
         c.source_url = override['url']
+        c.identity_key = override.get('identity_key', c.identity_key)
         c.start_date = date(2027, 7, 23)
         result, = apply_overrides([c], [override])
         assert len(result.detail_sections) >= 3
@@ -51,6 +52,7 @@ def test_current_detail_enrichments_are_bilingual_sourced_and_edition_scoped():
             assert section['source_url'].startswith('https://')
         future = sample_candidate({})
         future.source_url = override['url']
+        future.identity_key = c.identity_key
         future.start_date = date(2028, 7, 23)
         assert not apply_overrides([future], [override])[0].detail_sections
 

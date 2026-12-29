@@ -5,6 +5,7 @@ from datetime import date, timedelta
 from .run_date import current_date
 from .models import Candidate
 from .financial_normalization import recommendation_funding, financial_terms
+from .funding_edition import funding_evidence_problem
 from .utils import DISPLAY_MIN_DURATION_DAYS
 
 
@@ -53,7 +54,10 @@ def apply_hard_filters(candidate: Candidate, profile: dict) -> Candidate:
     if 'conflicting' in {terms.support_status, terms.accommodation, terms.meals, terms.travel_support}:
         failed.append('financial coverage evidence is contradictory')
     low_fee = candidate.fee_eur is not None and candidate.fee_eur <= maximum_fee and terms.fee_status != 'provisional'
-    explicit_funding = recommendation_funding(candidate)
+    funding_problem = funding_evidence_problem(candidate)
+    if funding_problem:
+        failed.append(funding_problem)
+    explicit_funding = not funding_problem and recommendation_funding(candidate)
     if explicit_funding:
         candidate.financial_access_status = "funded"
     elif low_fee:

@@ -19,6 +19,7 @@ class GuideChecks:
         self.pages = {}
         self.evidence = {}
         self.related = {}
+        self.checklists = {}
 
     def observe(self, relative: str, doc: BeautifulSoup) -> None:
         if relative.startswith(("guides/", "en/guides/", "zh/guides/")):
@@ -34,6 +35,12 @@ class GuideChecks:
                 source = eligibility.select_one("a.eligibility-source[href]")
                 evidence["eligibility_link"] = source["href"] if source else ""
             self.evidence[relative] = evidence
+            self.checklists[relative] = [
+                (row["data-check"], row.dt.get_text(strip=True) if row.dt else "",
+                 value.get_text(strip=True) if (value := row.select_one("dd > span")) else "",
+                 row.a.get("href") if row.a else "")
+                for row in doc.select("#application-check [data-check]")
+            ]
 
     def validate(self, api: dict) -> list[str]:
         errors = []
@@ -45,6 +52,14 @@ class GuideChecks:
                     continue
                 try:
                     url = item["language_urls"][tag]
+                    if prefix:
+                        checks = item.get("application_brief", [])
+                        translated = [
+                            (row["key"], row["label_zh" if tag == "zh-Hans" else "label"],
+                             row["zh" if tag == "zh-Hans" else "en"], row["url"]) for row in checks
+                        ]
+                        if translated != self.checklists.get(unquote(url.removeprefix(SITE_URL)), []):
+                            errors.append(f"application checklist mismatch: {url}")
                     evidence = self.evidence.get(unquote(url.removeprefix(SITE_URL)), {})
                     for guide in select_guides(item, evidence, api["deadline_refresh_date"]):
                         if guide.anchor == "eligibility":

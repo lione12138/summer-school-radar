@@ -2139,3 +2139,21 @@ literal quotation, the previous link went to the general announcement.
 Preserve the specific link with the summary without inventing a quotation.
 The JRC school was the only open edition to change funding tiers. Its travel
 grants are separately administered by external organizations.
+
+## 2026-12-30 · Application checks and cost evidence
+
+Applicant questions uncovered several distinctions that a single funding
+summary obscured. A request for referee contacts can precede a letter, a
+preference can coexist with worldwide admission, and a registration waiver
+can leave participants paying for travel. Show one source per checklist item
+and keep the original eligibility text and evidence visible for exceptions.
+
+The Anchorage REU announcement had current support terms alongside a prior
+year's FAQ. A replay of the existing snapshot removed that edition from open
+results without reclassifying other listings. A fresh scan can cite the
+current section and exclude research purchases paid directly to vendors.
+No stored approval or published snapshot was edited by hand.
+
+Mobile checks with scripting disabled exposed an expanded navigation menu
+covering page anchors. The native menu now starts closed and can be opened
+without scripting. Desktop navigation expands when the layout script loads.

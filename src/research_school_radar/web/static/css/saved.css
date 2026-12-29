@@ -63,6 +63,8 @@
 .compare-scroll table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: .9375rem; }
 .compare-scroll th,.compare-scroll td { min-width: 215px; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: left; }
 .compare-scroll th { background: var(--panel-2); }
+.compare-scroll [data-check] th { overflow-wrap: anywhere; }
+.compare-scroll [data-check] a { color: var(--accent-ink); text-underline-offset: 3px; }
 .compare-scroll tr > :first-child { position: sticky; left: 0; min-width: 106px; width: 16%; border-right: 1px solid var(--line); }
 @media (max-width: 620px) {
   .planner header nav { gap: 0 8px; justify-content: space-between; font-size: .875rem; margin-block: 16px; }
@@ -70,7 +72,7 @@
   .planner-head .button { font-size: .875rem; padding-inline: 10px; }
   #saved-list article { align-items: start; gap: 6px; }
   #saved-list article .button { padding: 4px; border-color: transparent; font-size: .875rem; }
-  .compare-scroll tr > :first-child { min-width: 88px; }
+  .compare-scroll tr > :first-child { min-width: 96px; }
   .compare-scroll th,.compare-scroll td { padding: 10px 8px; min-width: min(235px,60vw); }
   #calendar-list a,#subscription-list li a { min-height: 44px; }
 }

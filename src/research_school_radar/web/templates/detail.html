@@ -48,6 +48,7 @@
       <span class="sr-only" id="edition-jumps">{{ text("On this page", "本页目录") }}</span>
       <a href="#overview" data-i18n="detail.overview">Overview</a>
       <a href="#eligibility">{{ text("Eligibility", "申请条件") }}</a>
+      {% if brief %}<a href="#application-check">{{ text("Checklist", "申请清单") }}</a>{% endif %}
       {% if detail_sections %}<a class="jump-programme" href="#programme-content-1">{{ text("Programme details", "项目详情") }}</a>{% endif %}
       <a href="#official-source" data-i18n="detail.source">Official source</a>
     </div>
@@ -111,6 +112,23 @@
           <a class="source-link eligibility-source" href="{{ eligibility_source }}" target="_blank" rel="noopener">{{ text("Check the official eligibility requirements", "查看官网申请资格说明") }} ↗</a>
           {% endif %}
         </section>
+        {% if brief %}
+        <section class="detail-panel application-check anchor" id="application-check" tabindex="-1">
+          <h2>{{ text("Before you apply", "申请前核对") }}</h2>
+          <dl>
+            {% for row in brief %}
+            <div data-check="{{ row.key }}">
+              <dt id="check-{{ row.key }}">{{ text(row.label, row.label_zh) }}</dt>
+              <dd>
+                <span>{{ text(row.en, row.zh) }}</span>
+                <a class="source-link" href="{{ row.url }}" target="_blank" rel="noopener" aria-describedby="check-{{ row.key }}">{{ text("Source", "官网") }} ↗</a>
+              </dd>
+            </div>
+            {% endfor %}
+          </dl>
+          <p>{{ text("Check the full requirements and any unlisted costs with the organiser.", "清单仅列已核实的要点。请向主办方确认完整要求和未列出的费用。") }}</p>
+        </section>
+        {% endif %}
         {% for section in detail_sections %}
         <section class="detail-panel programme-content" id="programme-content-{{ loop.index }}" tabindex="-1">
           <h2><span class="lang-en">{{ section.heading }}</span><span class="lang-zh">{{ section.heading_zh }}</span></h2>

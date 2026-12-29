@@ -4,6 +4,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 import re
 
+from .application_access import access_flags
 from .audience_facets import undergraduate_eligible_audience
 
 
@@ -72,26 +73,6 @@ _FREE_REGISTRATION = re.compile(
     r"|registration is free(?: but (?:compulsory|mandatory))?"
     r"|free registration|registration: free)(?: for all participants)?[.!]?", re.I,
 )
-
-
-# "International" alone also describes US-only enrolment and past cohorts.
-# Require an invitation to applicants, not a description of a scholarship.
-_WORLDWIDE = re.compile(
-    r"(?:^|[.;:!] |even though )(?:the )?(?:(?:programme|program|school|course|applications?) (?:is|are) )?"
-    r"open to (?:undergraduate |graduate |upper-level |university |doctoral |research )?"
-    r"(?:students|applicants|researchers) (?:of any nationality|from (?:universities worldwide|around the world|"
-    r"all countries)|worldwide)\b"
-    r"|^(?:undergraduate|graduate|doctoral) students worldwide studying\b", re.I,
-)
-_RESTRICTED = re.compile(
-    r"\b(?:except|excluding|ineligible|not eligible|cannot apply|may not apply|only|restricted to|"
-    r"limited to|permanent residents?|(?:citizenship|residency|passport) (?:is )?required|"
-    r"(?:must|need to) (?:also )?(?:hold|have) "
-    r"(?:a |an )?(?:[\w.-]+ ){0,3}(?:citizenship|passport|residency)|"
-    r"(?:must|need to) (?:currently )?be (?:a |an )?(?:[\w.-]+ ){0,3}(?:citizens?|residents?|enrolled|based)|"
-    r"(?:enrolled|studying|based|residing) (?:at [^.;]{1,45} )?in (?:the )?(?-i:[A-Z])[\w.-]*|"
-    r"worldwide (?:from|at|residing in|with an?))\b", re.I,
-)
 _APPLICANT = re.compile(
     r"\b(?:applicants?|students?|researchers?|candidates?|doctoral|postdocs?|fellows?|participants?|"
     r"undergraduates?|graduates?|bachelor['’]?s?|master['’]?s?|ph\.?d\.?|professionals?)\b", re.I,
@@ -109,7 +90,7 @@ def select_guides(row: dict, evidence: dict, as_of: str) -> list[Guide]:
     countries = set(row["countries"])
     funding = evidence.get("funding", {})
     has_support = bool(funding.get("url") and funding.get("text", "").strip())
-    if _WORLDWIDE.search(eligibility) and not _RESTRICTED.search(eligibility):
+    if "worldwide" in access_flags(eligibility):
         matches.append(WORLDWIDE)
     if (row["type"] == "summer_research_programme" and "undergraduate" in row["levels"]
             and undergraduate_eligible_audience(row["eligibility"])):

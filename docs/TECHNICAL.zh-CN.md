@@ -399,6 +399,10 @@ secret 不会写入生成文件或提交。
 
 同一届项目可以进入多个专题。`site_guides.py` 按资助档位和截止日期排列，开放项目的详情页提供对应专题的比较入口。少于两个不同项目的专题保留原网址并标记 `noindex`，从导航、站点地图和 `llms.txt` 移除。发布前对照公开 API 和对应语言的当届详情，核对记录、截止日期、证据出处、结构化列表和双向链接。
 
+公开 API、详情页与收藏对比共用开放项目的 `application_brief` 清单。每项含稳定键、中英文标签与说明，以及对应的官网地址。`site_evidence.py` 分开处理原文和摘要，构建时对照 API 核验两种语言的文字与出处。缺项表示暂未核实。所有对比项目都缺少同一项时，隐藏该行。
+
+`application_access.py` 区分就读地、国籍、录取偏好与资助资格。`application_requirements.py` 分开归纳授课语言、英语能力、材料和推荐要求。`application_materials.py` 仅从本次成功获取且日程明确的已注册单届页面保留短清单原文，无需额外抓取或调用模型。`application_brief.py` 分项展示项目费、食宿及差旅，不估算参加总成本。`funding_edition.py` 拦截明确属于其他届次的资助。新扫描仅在同一注册页面核对当届日程和资助段落后才能替换旧引文，仍须通过原有审核与发布检查。
+
 资格摘要可链接到同一主机的 HTTPS 说明页。自动发现记录须有通过核验的引文。归档后保留安全的资格来源链接，移除专题入口。资助证据仅指向外部机构独立管理的差旅奖项时，按有条件资助处理。地点筛选识别明确国家标签、无歧义的美国城市和州组合，以及与已知地区相符的单一现场出席说明。
 
 `api/opportunities.json` 中的 `_citation` 说明如何引用 `language_urls.en`、`language_urls.zh-Hans`、项目来源 `source_url` 与申请入口 `application_url`。全站扫描日期 `source_scan_date` 可为空，`deadline_refresh_date` 是状态重算日。RSS 保留原始链接和 GUID，增加对应届次已生成的中英文详情链接。详情页提供 `#application-status` 和按实际证据生成的 `#evidence-fee` 等链接，旧编号仍然有效。浏览器回归测试包含关闭 JavaScript 后的引用跳转。

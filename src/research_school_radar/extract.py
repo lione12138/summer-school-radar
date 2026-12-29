@@ -464,6 +464,15 @@ def _extract_candidate(page: Page, profile: dict, *, verified_intake: bool, as_o
             overrides.get("funding_evidence", _funding_offer_evidence(text))
         )
     funding_scope = str(overrides.get("funding_scope", _funding_scope(text)))
+    if (funding_available is True and not funding_scope and not sessions and not jsonld
+            and len(ranges) == len(deadlines) == 1 and (start, end) == ranges[0][:2]
+            and deadline == deadlines[0][0] and not overrides.get("source_conflicts")
+            and not any(key.startswith("funding_") for key in overrides)):
+        from .funding_edition import current_award, funding_edition_conflict
+        if funding_edition_conflict(funding_evidence, start, end):
+            if offer := current_award(page, ranges[0], deadlines[0]):
+                funding_evidence, funding_types = offer
+                funding_scope = funding_evidence
     mode = overrides.get("mode") or _extract_mode(text)
     # Fall back to the JSON-LD event name when the page's HTML titles are all
     # generic ("Home", "Events", ...).
@@ -630,6 +639,10 @@ def _extract_candidate(page: Page, profile: dict, *, verified_intake: bool, as_o
             and credit == candidate.organizer and credit in page.text):
         candidate.evidence_excerpts["organizer"] = credit
         record_origin(candidate, "organizer", page.url)
+    from .application_materials import application_materials
+    if materials := application_materials(page, candidate, ranges, deadlines, jsonld):
+        candidate.evidence_excerpts["application_materials"] = materials
+        record_origin(candidate, "application_materials", page.url)
     return candidate
 
 

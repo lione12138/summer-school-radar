@@ -22,6 +22,48 @@
 # corrections and exclusions may match a recurring URL without a cohort.
 require_edition_scope: true
 overrides:
+  - identity_key: uaa-cold-climate-reu:2027
+    url: https://www.uaa.alaska.edu/academics/college-of-engineering/departments/mechanical-engineering/reu.cshtml
+    edition_year: 2027
+    status: update
+    fields:
+      eligibility: >-
+        Applicants must be US citizens or permanent residents. They must have completed at least
+        one year of college and be pursuing an associate or bachelor's degree. Students transferring
+        between colleges over the summer may apply. Graduates who are no longer enrolled are ineligible.
+        No previous research experience is required.
+      eligibility_zh: >-
+        申请人须为美国公民或永久居民，已完成至少一年的大学学习，正在攻读副学士或学士学位。
+        暑期转学的学生也可申请，已毕业且不再就读的学生不符合条件。无需既往科研经验。
+      detail_sections:
+        - heading: Application and references
+          heading_zh: 申请材料与推荐流程
+          text: >-
+            Complete the application form and submit a CV and unofficial transcripts.
+            Provide contact details for two referees. Choose faculty members or supervisors.
+            The programme will contact them for letters. Admitted students must then provide official transcripts.
+          text_zh: >-
+            填写申请表，提交简历及非正式成绩单。提供两位教师或主管的姓名和邮箱，由项目方联系他们索取推荐信。
+            获录取后再提交正式成绩单。
+          source_url: https://www.uaa.alaska.edu/academics/college-of-engineering/departments/mechanical-engineering/reu.cshtml
+        - heading: Research and time commitment
+          heading_zh: 研究内容与时间投入
+          text: >-
+            Projects explore cold regions through field observations, laboratory work or modelling.
+            Plan for ten weeks of full-time research, about 40 hours per week. Summer classes and outside jobs are incompatible with the programme.
+          text_zh: >-
+            研究围绕寒区环境及工程问题展开，按课题开展野外观测、实验分析或建模。项目要求连续十周全职参加，
+            每周约投入 40 小时，期间不能另修暑期课程或兼职。
+          source_url: https://www.uaa.alaska.edu/academics/college-of-engineering/departments/mechanical-engineering/reu.cshtml
+        - heading: Selection and travel dates
+          heading_zh: 录取与抵离安排
+          text: >-
+            Mentor and student preferences inform project assignments. Expect offers in mid-March and reply by 30 March.
+            Arrive in Anchorage by 23 May 2027 and allow for departure on 31 July or later.
+          text_zh: >-
+            分配研究课题时会考虑学生与导师双方的意向。预计三月中旬通知录取结果，须在三月三十日前回复。
+            请最迟于 2027 年 5 月 23 日抵达安克雷奇，返程安排在 7 月 31 日或之后。
+          source_url: https://www.uaa.alaska.edu/academics/college-of-engineering/departments/mechanical-engineering/reu.cshtml
   - identity_key: ntu-lkc-healthcare-intelligence:2027
     status: exclude
     note: The short form registers interest only. Full course fees are SGD 2725 including GST, above the directory ceiling.

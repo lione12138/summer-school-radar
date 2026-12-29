@@ -58,6 +58,8 @@ def fixtures(directory: Path) -> None:
             application_link=f"https://example.org/school-{index}",
             deadline=date.today() + timedelta(days=30), deadline_status="open",
             location="Allan, Jordan", location_zh="约旦阿兰",
+            eligibility="Applicants must be enrolled at a US university.",
+            eligibility_zh="申请人须在美国高校就读。",
             source_layer="1", funding_available=True, funding_type=["accommodation support"],
         )
         candidates.append(apply_hard_filters(candidate, profile))
@@ -307,6 +309,11 @@ def check_detail(page, url: str, output: Path | None, label: str) -> None:
     page.goto(url)
     check_width(page)
     expect(page.locator("[data-save-edition]")).to_have_attribute("aria-pressed", "true")
+    if label.startswith("fixture"):
+        page.locator('.detail-jumps a[href="#application-check"]').click()
+        access = page.locator('#application-check [data-check="access"]')
+        expect(access).to_be_visible()
+        expect(access.locator("a")).to_have_attribute("href", page.locator("#official-source > a").get_attribute("href"))
     evidence = page.locator(".evidence-item").first
     if evidence.count():
         summary = evidence.locator("summary")
@@ -338,6 +345,14 @@ def check_planner(page, root: str, count: int, output: Path | None, label: str) 
         choices.nth(0).check()
         choices.nth(1).check()
         expect(page.locator("#compare-result thead a")).to_have_count(2)
+        if label.startswith("fixture"):
+            links = page.locator('#compare-result [data-check="access"] td a')
+            expect(links).to_have_count(2)
+            for idx in range(2):
+                title_link = page.locator("#compare-result thead a").nth(idx)
+                expect(links.nth(idx)).to_have_attribute("href", title_link.get_attribute("href") + "#application-check")
+                expect(links.nth(idx)).to_have_text("要求在美国院校就读" if label.endswith("-zh")
+                                                  else "Enrolment at a US institution")
         check_width(page)
         capture(page, output, label, "compare")
     page.locator('.planner [href="#subscriptions"]').click()
@@ -415,7 +430,12 @@ def check_fallback(browser, base: str) -> None:
         page.set_default_timeout(5000)
         page.goto(root)
         if not scripts:
+            toggle = page.locator(".nav-menu > summary")
+            expect(page.locator(".menu-links a").first).to_be_hidden()
+            toggle.click()
             expect(page.locator(".menu-links a").first).to_be_visible()
+            toggle.click()
+            expect(page.locator(".menu-links a").first).to_be_hidden()
         expect(page.locator("#opportunities")).to_be_visible()
         for name, selector, pager, search, empty in checks:
             page.goto(root + name + ".html")

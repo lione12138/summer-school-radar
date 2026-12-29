@@ -7,6 +7,7 @@ from urllib.parse import urlsplit
 from .run_date import current_date
 from .models import Candidate
 from .financial_normalization import fee_options, financial_terms, recommendation_funding
+from .funding_edition import funding_evidence_problem
 from .urls import safe_external_url
 from .utils import DISPLAY_MIN_DURATION_DAYS, is_too_short
 from .discovery_filter import _AGGREGATOR_HOSTS, _host_matches
@@ -206,6 +207,9 @@ def is_archive_candidate(candidate: Candidate) -> bool:
     if candidate.mode not in {"in-person", "hybrid"}:
         return False
     if candidate.start_date is None or not safe_external_url(candidate.source_url):
+        return False
+    # The archive intentionally accepts closed calls, but never a different cohort's benefits.
+    if funding_evidence_problem(candidate):
         return False
     return candidate.funding_available is True or candidate.fee_eur is not None
 

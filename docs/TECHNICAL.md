@@ -812,6 +812,24 @@ with `noindex` and drops out of navigation, the sitemap and `llms.txt`.
 Release checks compare entries, deadlines, citations, structured lists and
 links in both directions with the public API and localized editions.
 
+Open editions share an optional `application_brief` list across the public API,
+detail pages and saved comparisons. Each entry contains a stable key, a label
+and text in both languages, and the official URL for that specific fact.
+`site_evidence.py` keeps original quotes separate from summaries. The build
+checks the localized wording and citations against the API. Missing rows mean
+unconfirmed. The comparison table omits rows without evidence in any column.
+
+`application_access.py` separates enrolment, nationality and admission
+preferences from award conditions. `application_requirements.py` distinguishes
+teaching language, proficiency, supporting documents and referee instructions.
+`application_materials.py` can preserve a short literal list from a fresh,
+registered single-edition page with an unambiguous schedule. No additional
+fetches or model calls are needed. `application_brief.py` uses normalized
+benefits to distinguish fees, lodging, meals and travel without estimating a total.
+`funding_edition.py` blocks a conflicting award year. A fresh scan may replace
+the old quote only when the current schedule and support section match on the
+same registered page. The normal review and publication checks still apply.
+
 An eligibility summary can link to a separate same-host HTTPS page.
 Discovery records require a verified quotation for this link. An archived
 edition retains a safe eligibility reference but drops guide links.

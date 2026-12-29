@@ -3,6 +3,7 @@ from __future__ import annotations
 from datetime import date
 from typing import Any
 
+from .application_brief import application_brief
 from .audience_facets import audience_levels
 from .browse_topics import browse_candidate, candidate_topics
 from .run_date import current_date
@@ -135,6 +136,7 @@ def _public_record(candidate: Candidate, programme: dict[str, Any] | None) -> di
         "flexible_research_dates": candidate.flexible_research_dates,
         "application_deadline": _iso(candidate.deadline),
         "application_status": "closed" if archived else candidate.deadline_status,
+        "application_brief": application_brief(candidate) if not archived else [],
         "directory_tier": tier,
         "funding_tier": current or None,
         "financial_summary": financial_summary_short(candidate),

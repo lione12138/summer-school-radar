@@ -92,6 +92,11 @@
                     {% elif entry.condition == "nomination" %}{{ say("Ask your Director of Graduate Studies for a nomination.", "需由所在院系的研究生项目负责人提名。") }}{% endif %}
                   </p>
                 {% endif %}
+                {% if guide.key == "undergraduate-research" %}
+                  {% for row in item.application_brief if row.key == "access" %}
+                  <p class="guide-condition">{{ say(row.en, row.zh) }}</p>
+                  {% endfor %}
+                {% endif %}
                 {% if item.eligibility %}
                   <details class="guide-requirements"{% if worldwide or germany %} open{% endif %}>
                     <summary>{{ say("Who can apply?", "查看资格限制") }}</summary>
