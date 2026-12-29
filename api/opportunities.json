@@ -591,10 +591,17 @@
       "programme_id": "programme:a9319e675af3dddc",
       "source_url": "https://summerstudents.desy.de/",
       "application_url": "https://summerstudents.desy.de/application/",
-      "countries": [],
-      "cities": [],
-      "venues": [],
-      "location_basis": "unknown",
+      "countries": [
+        "Germany"
+      ],
+      "cities": [
+        "Hamburg",
+        "Zeuthen"
+      ],
+      "venues": [
+        "DESY sites in Hamburg and Zeuthen"
+      ],
+      "location_basis": "attendance_text",
       "levels": [
         "undergraduate",
         "master"
@@ -2499,10 +2506,14 @@
       "programme_id": "union-college-engineering-reu",
       "source_url": "https://www.union.edu/me/engineering-reu-site",
       "application_url": "https://etap.nsf.gov/award/8290/opportunity/12422",
-      "countries": [],
-      "cities": [],
+      "countries": [
+        "United States"
+      ],
+      "cities": [
+        "Schenectady"
+      ],
       "venues": [],
-      "location_basis": "unknown",
+      "location_basis": "named_location",
       "levels": [
         "undergraduate"
       ],
@@ -2706,10 +2717,14 @@
       "programme_id": "ohio-heritage-surf",
       "source_url": "https://www.ohio.edu/medicine/med-education/pre-med-education/summer-programs/surf",
       "application_url": "https://www.ohio.edu/medicine/med-education/pre-med-education/summer-programs/surf",
-      "countries": [],
-      "cities": [],
+      "countries": [
+        "United States"
+      ],
+      "cities": [
+        "Athens"
+      ],
       "venues": [],
-      "location_basis": "unknown",
+      "location_basis": "named_location",
       "levels": [
         "undergraduate"
       ],
@@ -3045,10 +3060,14 @@
       "programme_id": "wvu-kinetic-plasma-reu",
       "source_url": "https://kineticplasma.wvu.edu/events/reu",
       "application_url": "https://etap.nsf.gov/award/8354/opportunity/12411",
-      "countries": [],
-      "cities": [],
+      "countries": [
+        "United States"
+      ],
+      "cities": [
+        "Morgantown"
+      ],
       "venues": [],
-      "location_basis": "unknown",
+      "location_basis": "named_location",
       "levels": [
         "undergraduate"
       ],
@@ -3423,113 +3442,21 @@
       "sessions": []
     },
     {
-      "id": "jrc-non-animal-science:2027",
-      "edition_id": "jrc-non-animal-science:2027",
-      "programme_id": "jrc-non-animal-science",
-      "source_url": "https://joint-research-centre.ec.europa.eu/events/jrc-summer-school-non-animal-approaches-science-2027-05-24_en",
-      "application_url": "https://joint-research-centre.ec.europa.eu/events/jrc-summer-school-non-animal-approaches-science-2027-05-24_en",
-      "countries": [
-        "Italy"
-      ],
-      "cities": [
-        "Ispra"
-      ],
-      "venues": [
-        "Joint Research Centre, Ispra, Italy"
-      ],
-      "location_basis": "country_label",
-      "levels": [
-        "master",
-        "phd",
-        "early-career"
-      ],
-      "benefits": [
-        "travel"
-      ],
-      "filter_topics": [
-        "climate",
-        "artificial intelligence",
-        "biomedical research"
-      ],
-      "programme_url": "https://summamap.com/programmes/jrc-summer-school-on-non-animal-approaches-in-science-9fe32794.html",
-      "programme_language_urls": {
-        "x-default": "https://summamap.com/programmes/jrc-summer-school-on-non-animal-approaches-in-science-9fe32794.html",
-        "en": "https://summamap.com/en/programmes/jrc-summer-school-on-non-animal-approaches-in-science-9fe32794.html",
-        "zh-Hans": "https://summamap.com/zh/programmes/jrc-summer-school-on-non-animal-approaches-in-science-9fe32794.html"
-      },
-      "url": "https://summamap.com/opportunities/jrc-non-animal-science-2027-c1cacf93.html",
-      "language_urls": {
-        "x-default": "https://summamap.com/opportunities/jrc-non-animal-science-2027-c1cacf93.html",
-        "en": "https://summamap.com/en/opportunities/jrc-non-animal-science-2027-c1cacf93.html",
-        "zh-Hans": "https://summamap.com/zh/opportunities/jrc-non-animal-science-2027-c1cacf93.html"
-      },
-      "official_url": "https://joint-research-centre.ec.europa.eu/events/jrc-summer-school-non-animal-approaches-science-2027-05-24_en",
-      "title": "JRC Summer School on Non-Animal Approaches in Science",
-      "title_zh": "JRC非动物方法科学暑期学校",
-      "type": "summer school",
-      "organizer": "Joint Research Centre",
-      "organizer_zh": "Joint Research Centre",
-      "location": "Joint Research Centre, Ispra, Italy",
-      "location_zh": "Joint Research Centre，意大利Ispra",
-      "mode": "in-person",
-      "start_date": "2027-05-24",
-      "end_date": "2027-05-28",
-      "duration_days": 5,
-      "flexible_research_dates": false,
-      "application_deadline": "2027-01-22",
-      "application_status": "open",
-      "directory_tier": "funded-or-low-fee",
-      "funding_tier": "funded",
-      "financial_summary": "travel grant · amount not stated",
-      "financial_summary_zh": "差旅资助 · 金额未说明",
-      "fee": "free of charge",
-      "fee_eur": 0.0,
-      "funding_available": true,
-      "funding_type": [
-        "travel grant"
-      ],
-      "funding_scope": "",
-      "financial_terms": {
-        "participation_fee": "free of charge",
-        "fee_eur": 0.0,
-        "fee_status": "stated",
-        "support_status": "offered",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "offered",
-        "cost_status": "free",
-        "fee_options": []
-      },
-      "topics": [
-        "climate",
-        "artificial intelligence",
-        "biomedical research"
-      ],
-      "primary_topics": [
-        "climate",
-        "artificial intelligence",
-        "biomedical research"
-      ],
-      "secondary_topics": [],
-      "summary": "The summer school offers enthusiastic students (Master or PhD) or early-career scientists (maximum 4 years after completing studies) with a strong interest in non-animal approaches the opportunity to learn from experts in the field, share knowledge and experience with peers, and build a professional network. The school is free of charge, and open to a maximum of 120 participants.",
-      "summary_zh": "该暑期学校为对非动物方法有浓厚兴趣、充满热情的学生（硕士或博士）或早期职业科研人员（完成学业后最多4年）提供机会，向该领域专家学习，与同行分享知识和经验，并建立专业网络。学校免费，最多招收120名参与者。",
-      "eligibility": "We are looking for enthusiastic students (Master or PhD) or early-career scientists (maximum 4 years after completing studies) with a strong and well-motivated interest in non-animal approaches.",
-      "eligibility_zh": "我们面向对非动物方法有浓厚且明确兴趣、充满热情的学生（硕士或博士）或早期职业科研人员（完成学业后最多4年）。",
-      "sessions": []
-    },
-    {
       "id": "vermont-socks-summer:2027",
       "edition_id": "vermont-socks-summer:2027",
       "programme_id": "vermont-socks-summer",
       "source_url": "https://socks.w3.uvm.edu/socks/undergrad",
       "application_url": "https://uvm.edu/socks/node/81",
-      "countries": [],
-      "cities": [],
+      "countries": [
+        "United States"
+      ],
+      "cities": [
+        "Burlington"
+      ],
       "venues": [
         "University of Vermont campus in Burlington, Vermont USA"
       ],
-      "location_basis": "unknown",
+      "location_basis": "country_label",
       "levels": [
         "undergraduate"
       ],
@@ -4146,10 +4073,14 @@
       "programme_id": "mainehealth-surp",
       "source_url": "https://www.mainehealth.org/education-research-and-innovation/mainehealth-institute-research/education-training/summer-undergraduate-research-program",
       "application_url": "https://www.mainehealth.org/education-research-and-innovation/mainehealth-institute-research/education-training/summer-undergraduate-research-program",
-      "countries": [],
-      "cities": [],
+      "countries": [
+        "United States"
+      ],
+      "cities": [
+        "Portland"
+      ],
       "venues": [],
-      "location_basis": "unknown",
+      "location_basis": "named_location",
       "levels": [
         "undergraduate"
       ],
@@ -4231,10 +4162,14 @@
       "programme_id": "oregon-state-robotics-reu",
       "source_url": "https://engineering.oregonstate.edu/research/CoRIS/reu-robots-real-world",
       "application_url": "https://etap.nsf.gov/award/7375/opportunity/12362",
-      "countries": [],
-      "cities": [],
+      "countries": [
+        "United States"
+      ],
+      "cities": [
+        "Corvallis"
+      ],
       "venues": [],
-      "location_basis": "unknown",
+      "location_basis": "named_location",
       "levels": [
         "undergraduate"
       ],
@@ -4437,10 +4372,14 @@
       "programme_id": "ou-earth-and-sky-reu",
       "source_url": "https://www.ou.edu/ags/reu",
       "application_url": "https://www.ou.edu/ags/reu",
-      "countries": [],
-      "cities": [],
+      "countries": [
+        "United States"
+      ],
+      "cities": [
+        "Norman"
+      ],
       "venues": [],
-      "location_basis": "unknown",
+      "location_basis": "named_location",
       "levels": [
         "undergraduate"
       ],
@@ -5535,10 +5474,14 @@
       "programme_id": "mcw-spur",
       "source_url": "https://www.mcw.edu/education/graduate-school/prospective-students/summer-program-for-undergraduate-research",
       "application_url": "https://www.mcw.edu/education/graduate-school/prospective-students/summer-program-for-undergraduate-research",
-      "countries": [],
-      "cities": [],
+      "countries": [
+        "United States"
+      ],
+      "cities": [
+        "Milwaukee"
+      ],
       "venues": [],
-      "location_basis": "unknown",
+      "location_basis": "named_location",
       "levels": [
         "undergraduate"
       ],
@@ -5780,10 +5723,14 @@
       "programme_id": "vcu-massey-popp",
       "source_url": "https://www.masseycancercenter.org/education-and-training/graduate-and-md-programs/popp/",
       "application_url": "https://masseycrtec.vcu.edu/",
-      "countries": [],
-      "cities": [],
+      "countries": [
+        "United States"
+      ],
+      "cities": [
+        "Richmond"
+      ],
       "venues": [],
-      "location_basis": "unknown",
+      "location_basis": "named_location",
       "levels": [],
       "benefits": [
         "salary"
@@ -6230,12 +6177,16 @@
       "programme_id": "illinois-mrsec-reu",
       "source_url": "https://mrsec.illinois.edu/reu-program",
       "application_url": "https://my.mrl.illinois.edu/submit/go.asp?id=2062",
-      "countries": [],
-      "cities": [],
+      "countries": [
+        "United States"
+      ],
+      "cities": [
+        "Urbana"
+      ],
       "venues": [
         "University of Illinois Urbana-Champaign, Urbana, IL"
       ],
-      "location_basis": "unknown",
+      "location_basis": "named_location",
       "levels": [
         "undergraduate"
       ],
@@ -6505,10 +6456,14 @@
       "programme_id": "csu-arids-reeu",
       "source_url": "https://agsci.colostate.edu/agbio/ipm/reeu-information/",
       "application_url": "https://agsci.colostate.edu/agbio/ipm/reeu-information/",
-      "countries": [],
-      "cities": [],
+      "countries": [
+        "United States"
+      ],
+      "cities": [
+        "Fort Collins"
+      ],
       "venues": [],
-      "location_basis": "unknown",
+      "location_basis": "named_location",
       "levels": [],
       "benefits": [
         "salary"
@@ -6594,10 +6549,14 @@
       "programme_id": "harvard-cfa-astroai",
       "source_url": "https://astroai.cfa.harvard.edu/summer/index.html",
       "application_url": "https://academicjobsonline.org/ajo/jobs/33699",
-      "countries": [],
-      "cities": [],
+      "countries": [
+        "United States"
+      ],
+      "cities": [
+        "Cambridge"
+      ],
       "venues": [],
-      "location_basis": "unknown",
+      "location_basis": "named_location",
       "levels": [],
       "benefits": [
         "salary"
@@ -6780,10 +6739,14 @@
       "programme_id": "umbc-explore-reu",
       "source_url": "https://explore.umbc.edu/",
       "application_url": "https://etap.nsf.gov/award/8297/opportunity/12348",
-      "countries": [],
-      "cities": [],
+      "countries": [
+        "United States"
+      ],
+      "cities": [
+        "Baltimore"
+      ],
       "venues": [],
-      "location_basis": "unknown",
+      "location_basis": "named_location",
       "levels": [
         "undergraduate"
       ],
@@ -7967,6 +7930,102 @@
       "sessions": []
     },
     {
+      "id": "jrc-non-animal-science:2027",
+      "edition_id": "jrc-non-animal-science:2027",
+      "programme_id": "jrc-non-animal-science",
+      "source_url": "https://joint-research-centre.ec.europa.eu/events/jrc-summer-school-non-animal-approaches-science-2027-05-24_en",
+      "application_url": "https://joint-research-centre.ec.europa.eu/events/jrc-summer-school-non-animal-approaches-science-2027-05-24_en",
+      "countries": [
+        "Italy"
+      ],
+      "cities": [
+        "Ispra"
+      ],
+      "venues": [
+        "Joint Research Centre, Ispra, Italy"
+      ],
+      "location_basis": "country_label",
+      "levels": [
+        "master",
+        "phd",
+        "early-career"
+      ],
+      "benefits": [
+        "travel"
+      ],
+      "filter_topics": [
+        "climate",
+        "artificial intelligence",
+        "biomedical research"
+      ],
+      "programme_url": "https://summamap.com/programmes/jrc-summer-school-on-non-animal-approaches-in-science-9fe32794.html",
+      "programme_language_urls": {
+        "x-default": "https://summamap.com/programmes/jrc-summer-school-on-non-animal-approaches-in-science-9fe32794.html",
+        "en": "https://summamap.com/en/programmes/jrc-summer-school-on-non-animal-approaches-in-science-9fe32794.html",
+        "zh-Hans": "https://summamap.com/zh/programmes/jrc-summer-school-on-non-animal-approaches-in-science-9fe32794.html"
+      },
+      "url": "https://summamap.com/opportunities/jrc-non-animal-science-2027-c1cacf93.html",
+      "language_urls": {
+        "x-default": "https://summamap.com/opportunities/jrc-non-animal-science-2027-c1cacf93.html",
+        "en": "https://summamap.com/en/opportunities/jrc-non-animal-science-2027-c1cacf93.html",
+        "zh-Hans": "https://summamap.com/zh/opportunities/jrc-non-animal-science-2027-c1cacf93.html"
+      },
+      "official_url": "https://joint-research-centre.ec.europa.eu/events/jrc-summer-school-non-animal-approaches-science-2027-05-24_en",
+      "title": "JRC Summer School on Non-Animal Approaches in Science",
+      "title_zh": "JRC非动物方法科学暑期学校",
+      "type": "summer school",
+      "organizer": "Joint Research Centre",
+      "organizer_zh": "Joint Research Centre",
+      "location": "Joint Research Centre, Ispra, Italy",
+      "location_zh": "Joint Research Centre，意大利Ispra",
+      "mode": "in-person",
+      "start_date": "2027-05-24",
+      "end_date": "2027-05-28",
+      "duration_days": 5,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-01-22",
+      "application_status": "open",
+      "directory_tier": "competitive-funding",
+      "funding_tier": "competitive",
+      "financial_summary": "travel grant · amount not stated",
+      "financial_summary_zh": "差旅资助 · 金额未说明",
+      "fee": "free of charge",
+      "fee_eur": 0.0,
+      "funding_available": true,
+      "funding_type": [
+        "travel grant"
+      ],
+      "funding_scope": "",
+      "financial_terms": {
+        "participation_fee": "free of charge",
+        "fee_eur": 0.0,
+        "fee_status": "stated",
+        "support_status": "conditional",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "conditional",
+        "cost_status": "free",
+        "fee_options": []
+      },
+      "topics": [
+        "climate",
+        "artificial intelligence",
+        "biomedical research"
+      ],
+      "primary_topics": [
+        "climate",
+        "artificial intelligence",
+        "biomedical research"
+      ],
+      "secondary_topics": [],
+      "summary": "The summer school offers enthusiastic students (Master or PhD) or early-career scientists (maximum 4 years after completing studies) with a strong interest in non-animal approaches the opportunity to learn from experts in the field, share knowledge and experience with peers, and build a professional network. The school is free of charge, and open to a maximum of 120 participants.",
+      "summary_zh": "该暑期学校为对非动物方法有浓厚兴趣、充满热情的学生（硕士或博士）或早期职业科研人员（完成学业后最多4年）提供机会，向该领域专家学习，与同行分享知识和经验，并建立专业网络。学校免费，最多招收120名参与者。",
+      "eligibility": "We are looking for enthusiastic students (Master or PhD) or early-career scientists (maximum 4 years after completing studies) with a strong and well-motivated interest in non-animal approaches.",
+      "eligibility_zh": "我们面向对非动物方法有浓厚且明确兴趣、充满热情的学生（硕士或博士）或早期职业科研人员（完成学业后最多4年）。",
+      "sessions": []
+    },
+    {
       "id": "uppsala-glad-research-design:2027",
       "edition_id": "uppsala-glad-research-design:2027",
       "programme_id": "uppsala-glad-research-design",
@@ -8775,12 +8834,14 @@
       "programme_id": "ntua-euro-sustainable-supply-chains",
       "source_url": "https://orlog.simor.ntua.gr/index.php/phd-school-2027",
       "application_url": "https://orlog.simor.ntua.gr/index.php/phd-school-2027",
-      "countries": [],
+      "countries": [
+        "Greece"
+      ],
       "cities": [],
       "venues": [
         "National Technical University of Athens, Greece – Zografou Campus"
       ],
-      "location_basis": "unknown",
+      "location_basis": "country_label",
       "levels": [
         "phd",
         "early-career"
@@ -10704,10 +10765,14 @@
       "programme_id": "bsa-archaeology-topography",
       "source_url": "https://www.bsa.ac.uk/2026/12/22/the-archaeology-and-topography-of-greece-summer-school-2027/",
       "application_url": "https://www.bsa.ac.uk/2026/12/22/the-archaeology-and-topography-of-greece-summer-school-2027/",
-      "countries": [],
-      "cities": [],
+      "countries": [
+        "Greece"
+      ],
+      "cities": [
+        "Athens"
+      ],
       "venues": [],
-      "location_basis": "unknown",
+      "location_basis": "country_label",
       "levels": [
         "undergraduate"
       ],
@@ -12882,10 +12947,14 @@
       "programme_id": "msk-medical-student-summer",
       "source_url": "https://www.mskcc.org/hcp-education-training/medical-student-opportunities/summer-fellowship/medical-students-faqs",
       "application_url": "https://www.mskcc.org/hcp-education-training/medical-student-opportunities/summer-fellowship/medical-students-faqs",
-      "countries": [],
-      "cities": [],
+      "countries": [
+        "United States"
+      ],
+      "cities": [
+        "New York"
+      ],
       "venues": [],
-      "location_basis": "unknown",
+      "location_basis": "named_location",
       "levels": [],
       "benefits": [],
       "filter_topics": [
@@ -13665,12 +13734,16 @@
       "programme_id": "ku-frost-reu",
       "source_url": "https://erc-earth.ku.edu/frost-reu-fostering-research-opportunities-sustainable-technologies",
       "application_url": "https://deptsec.ku.edu/~engr/forms/form/204",
-      "countries": [],
-      "cities": [],
+      "countries": [
+        "United States"
+      ],
+      "cities": [
+        "Notre Dame"
+      ],
       "venues": [
         "University of Notre Dame, Notre Dame, Indiana"
       ],
-      "location_basis": "unknown",
+      "location_basis": "named_location",
       "levels": [
         "undergraduate"
       ],
@@ -14272,12 +14345,16 @@
       "programme_id": "tamu-engineering-summer-reu",
       "source_url": "https://engineering.tamu.edu/admissions-and-aid/undergraduate-summer-research-grants/index.html",
       "application_url": "https://engineering.tamu.edu/admissions-and-aid/undergraduate-summer-research-grants/index.html",
-      "countries": [],
-      "cities": [],
+      "countries": [
+        "United States"
+      ],
+      "cities": [
+        "College Station"
+      ],
       "venues": [
         "College Station, Texas"
       ],
-      "location_basis": "unknown",
+      "location_basis": "named_location",
       "levels": [
         "undergraduate"
       ],
@@ -19029,10 +19106,14 @@
       "programme_id": "eelisa-pyda-fluid-dynamics",
       "source_url": "https://eelisa.eu/events/eelisa-seasonal-school-pyda/",
       "application_url": "https://eelisa.eu/events/eelisa-seasonal-school-pyda/",
-      "countries": [],
-      "cities": [],
+      "countries": [
+        "Italy"
+      ],
+      "cities": [
+        "Pisa"
+      ],
       "venues": [],
-      "location_basis": "unknown",
+      "location_basis": "attendance_text",
       "levels": [],
       "benefits": [],
       "filter_topics": [
@@ -20143,10 +20224,14 @@
       "programme_id": "bgu-summer-archaeology",
       "source_url": "https://www.bgu.ac.il/en/study/short-term-programs/summer-programs/dig",
       "application_url": "https://www.tfaforms.com/5204695",
-      "countries": [],
-      "cities": [],
+      "countries": [
+        "Israel"
+      ],
+      "cities": [
+        "Hannathon"
+      ],
       "venues": [],
-      "location_basis": "unknown",
+      "location_basis": "country_label",
       "levels": [
         "undergraduate",
         "graduate"
