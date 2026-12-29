@@ -193,3 +193,192 @@ def test_visa_exception_and_invited_institution_remain_visible():
         "Be a current undergraduate student (non-Chinese nationals) enrolled at one of ShanghaiTech’s "
         "partner institutions or an institution by invitation."
     ) == ["non_chinese", "partner_institution"]
+
+
+LIMITED = (
+    "Applicants must be U.S. citizens or permanent residents. "
+    "The majority of the summer intern positions are funded by federal grants that require participants "
+    "be a U.S. citizen or hold a permanent resident visa. There are a limited number of summer intern "
+    "positions with different (non-federal) funding sources for which international students can be considered."
+)
+EXCEPTION = (
+    "Enrolled as an undergraduate student in good standing and plan to complete an undergraduate degree "
+    "program at a U.S. college or university. At least 18 years of age at the start of the program. "
+    "A U.S. citizen or permanent resident of the U.S. Contingent on funding, this site may sponsor "
+    "one additional participant who does not meet this criteria with non-REU funds."
+)
+ACCREDITED = (
+    "There is no citizenship requirement for REU participants. "
+    "Qualified applicants will: Have a grade point average of 2.8 or above. "
+    "Be enrolled at a US accredited institution."
+)
+
+
+@pytest.mark.parametrize(("text", "expected"), [
+    (LIMITED, "us_limited"),
+    (EXCEPTION, "us_exception"),
+    (EXCEPTION.replace("of the U.S. Contingent", "of the US. Contingent"), "us_exception"),
+    (ACCREDITED, "us_accreditation"),
+    (ACCREDITED.replace("US accredited", "U.S.-accredited"), "us_accreditation"),
+    ("Early-career African researchers.", "africa_audience"),
+    ("The program is open to all current first-year WashU students interested in research, "
+     "with special emphasis on those with prior limited exposure to research.", "institution_audience"),
+    ("The programme is open to all current first-year Lakes University students interested in research.",
+     "institution_audience"),
+])
+def test_restricted_routes_and_audiences_never_imply_global_or_guaranteed_admission(text, expected):
+    assert access_flags(text) == [expected]
+
+
+@pytest.mark.parametrize("text", [
+    LIMITED.removeprefix("Applicants must be U.S. citizens or permanent residents. "),
+    LIMITED.replace("summer intern positions with", "travel grants with"),
+    LIMITED.replace("be considered.", "be considered for scholarships."),
+    EXCEPTION.replace("does not meet", "meets"),
+    EXCEPTION.replace("may sponsor", "cannot sponsor"),
+    EXCEPTION.replace("Contingent on funding", "Last year, contingent on funding"),
+    ACCREDITED.replace("REU participants", "grant recipients"),
+    ACCREDITED.replace("Be enrolled", "You need not be enrolled"),
+    ACCREDITED.replace("institution.", "institution or at a foreign university."),
+    ACCREDITED.replace("Be enrolled", "For a scholarship, be enrolled"),
+    ACCREDITED + " Only permanent residents can apply.",
+    ACCREDITED + " International students are not eligible.",
+    "Be enrolled at a US-accredited institution.",
+    "There is no citizenship requirement for REU participants.",
+    "Travel grants are available for early-career African researchers.",
+    "Priority is given to early-career African researchers.",
+    "The program is open to all current first-year STEM students interested in research.",
+    "The program is open to all current first-year Lakes University students interested in research "
+    "or students at other institutions.",
+])
+def test_incomplete_or_contradictory_conditions_never_supply_a_new_route(text):
+    assert not set(access_flags(text)) & {
+        "us_limited", "us_exception", "us_accreditation", "africa_audience", "institution_audience",
+    }
+
+
+@pytest.mark.parametrize("text", [
+    "No, only U.S. citizens and permanent residents are eligible.",
+    "You must be a US Citizen or Permanent Resident (Green Card) You must be 18 years of age or older.",
+    "You must not have completed your degree before the program begins. Due to NSF funding requirements, "
+    "our program is open only to U.S. citizens or permanent residents.",
+    "Currently, participants must be citizens or permanent residents of the U.S. We highly value diversity "
+    "among our participants; women and students from small colleges are encouraged to apply.",
+    "US Citizen or permanent resident",
+    "U.S. citizens or U.S. permanent residents; Undergraduate students enrolled in accredited four-year "
+    "colleges or universities in the United States, Puerto Rico or other U.S. territories;",
+    "Eligibility: US citizens or US permanent residents; Students enrolled in colleges in the US, "
+    "Puerto Rico, or other US territories.",
+    "A strong record of academic achievement Ability to commit to 8 full weeks of programming "
+    "US Citizen or permanent resident",
+    "Applicants must be citizens, nationals or permanent residents of the U.S. Applicants are expected "
+    "to have completed at least two years of full-time college enrollment prior to June.",
+])
+def test_current_us_admission_statements_and_list_items(text):
+    assert access_flags(text) == ["us_status"]
+
+
+def test_federal_rationale_does_not_conflate_priority_and_admission():
+    assert access_flags(
+        "Current and incoming M.S. and Ph.D. students enrolled in U.S. institutions. "
+        "Priority may be given to U.S. citizens and permanent residents for a subset of spots because "
+        "this is a federally funded program that supports workforce development in the U.S. "
+        "All students affiliated with U.S. institutions are eligible."
+    ) == ["nationality_priority", "us_enrolment"]
+
+
+def test_no_citizenship_requirement_does_not_imply_worldwide_admission():
+    assert access_flags(
+        "We note that both US citizens and non-US citizens are eligible to apply "
+        "(citizenship is not a requirement)."
+    ) == ["us_citizenship_open"]
+
+
+def test_nationality_and_country_of_study_are_independent():
+    assert access_flags(
+        "To participate, students must fulfil the following criteria: be at least 18 years old; "
+        "be a national of an ESA Member State, an ESA Associate Member or Canada* ; "
+        "be enrolled in a Bachelor’s, Master’s or PhD programme."
+    ) == ["nationality_or_residence"]
+    assert access_flags(
+        "Amgen Scholars Asia Program applicants must be undergraduate students who are: Enrolled in colleges "
+        "or universities in Asia* that award a bachelor’s degree (or its equivalent); and At minimum, have "
+        "completed their first year of undergraduate study at the time the summer program begins."
+    ) == ["asia_enrolment"]
+
+
+@pytest.mark.parametrize("text", [
+    "Due to NSF funding requirements, our scholarship is open only to U.S. citizens or permanent residents.",
+    "Due to NSF funding requirements, our program is open only to U.S. citizens for travel grants.",
+    "Due to NSF funding requirements, participants must be US citizens for reimbursement.",
+    "Priority may be given to U.S. citizens and permanent residents for a subset of scholarships "
+    "because this is a federally funded program.",
+    "Applicants must be citizens, nationals or permanent residents of the U.S. or Canada.",
+    "Participants must be citizens or permanent residents of the U.S. to receive funding.",
+    "Last year participants must be citizens or permanent residents of the U.S.",
+    "Both US citizens and non-US citizens are eligible to apply for a grant (citizenship is not a requirement).",
+    "NSF funding requires: US Citizen or permanent resident",
+    "NSF-supported participants must be citizens or permanent residents of the U.S.",
+    "Grant eligibility: US citizens or US permanent residents",
+    "Eligibility for NSF funds: students must be citizens or permanent residents of the U.S.",
+])
+def test_grant_only_or_conditional_status_is_not_an_admission_requirement(text):
+    assert access_flags(text) == []
+
+
+INVITATION = (
+    "The Fields Undergraduate Summer Research Program (FUSRP) welcomes carefully selected undergraduate "
+    "students from around the world for a rich mathematical research experience from June to July."
+)
+SECURITY = (
+    "Note: International students may apply but participation will be dependent on any visa, travel, "
+    "or research security restrictions."
+)
+WORK = (
+    "The UCR program welcomes applications from any individual whose citizenship or residency makes them "
+    "eligible to work in the U.S."
+)
+EMPLOYMENT = "Eligible to be employed in the US Note: You don’t have to be a U.S. citizen to participate."
+
+
+def test_invitation_to_research_is_distinct_from_an_international_exception():
+    assert access_flags(INVITATION) == ["worldwide"]
+    assert access_flags(
+        INVITATION + " Preference will be given to US citizens."
+    ) == ["nationality_priority", "worldwide"]
+    assert access_flags(
+        "Q. Are there additional resources for students coming from outside the country? " + SECURITY
+        + " WHOI follows applicable laws and funder requirements concerning research security."
+    ) == ["international_conditional"]
+
+
+def test_work_authorization_does_not_imply_citizenship_a_visa_offer_or_local_enrolment():
+    assert access_flags(
+        WORK + " Please keep in mind that eligibility is set by regulations at the federal (U.S. government) level. "
+        "International students at U.S. institutions typically participate under F-1 status through CPT. "
+        "International students enrolled outside the U.S. may receive visa assistance. "
+        "SFI does not sponsor H-1B visas."
+    ) == ["us_work_authorization"]
+    assert access_flags(
+        EMPLOYMENT + " However, if you are an international student studying at a US academic institution, "
+        "you must consult with your school’s international office. MHIR does not sponsor visas."
+    ) == ["us_work_authorization"]
+
+
+@pytest.mark.parametrize("text", [
+    INVITATION.replace("Research Program", "Scholarship Program"),
+    INVITATION.replace("welcomes", "welcomed"),
+    INVITATION.replace("from June to July.", "from June to July 2023."),
+    INVITATION.replace("students", "speakers"),
+    INVITATION.replace("world for", "world except EU students for"),
+    INVITATION + " Only residents of the host country may apply.",
+    SECURITY.replace("may apply", "may apply for funding"),
+    "International students may apply.",
+    "Last year " + WORK,
+    WORK.replace("eligible to work", "ineligible to work"),
+    EMPLOYMENT.replace("employed", "educated"),
+    "International students at US institutions typically participate under F-1 status through CPT.",
+    "International students enrolled outside the US may receive visa assistance.",
+])
+def test_no_inference_from_historic_overseas_awards_and_visa_examples(text):
+    assert access_flags(text) == []

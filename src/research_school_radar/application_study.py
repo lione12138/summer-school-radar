@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import re
 
+from .application_access import access_flags
 from .date_extraction import _safe_parse_date
 from .detail_content import has_navigation
 
@@ -77,14 +78,25 @@ _STUDY = (
      r"or document that the course is approved into the applicant's current study program(?:me)?(?=$|[.;])",
      "Bachelor’s students or proof of course approval for your current programme",
      "本科在读，或提供本课程获现就读项目认可的证明"),
-    (r"\bapplicants must be undergraduate students who: [^.;]{0,170}(?:; and )?"
+    (r"(?:\bapplicants must be undergraduate students who(?: are)?: [^.;]{0,170}(?:; and )?"
+     r"|^Enrolled in colleges or universities in Asia that award a bachelor's degree \(or its equivalent\); and )"
      r"At (?:the )?minimum, have completed their first "
-     r"year of undergraduate study at the time the (?:summer )?program(?:me)? begins(?:; and)? "
+     r"year of undergraduate study at the time the (?:summer )?program(?:me)? begins(?:[;,] and)? "
      r"Are not graduating before the (?:summer )?program(?:me)? begins, and "
      r"(?P<after>after the (?:summer )?program(?:me)? ends )?will resume undergraduate studies "
-     r"for at least 1 semester or (?:1 )?quarter(?(after)| after the program(?:me)? ends)(?=$|[.;])",
-     "Finish undergraduate year 1 by the start · Return for at least 1 semester or quarter afterwards",
-     "开始时须已读完本科一年级，结束后须继续读本科至少 1 个学期或学季"),
+     r"for at least (?:1|one) semester or (?:(?:1|one) )?quarter(?(after)| after the program(?:me)? ends)(?=$|[.;])",
+     "Finish undergraduate year 1 by the start without graduating · Return for at least 1 semester or quarter afterwards",
+     "开始时须已读完本科一年级且尚未毕业，结束后须继续读本科至少 1 个学期或学季"),
+    (r"^Full-time registered undergraduates or graduates at your home university during your stay at "
+     r"(?-i:[A-Z]{2,12})[.;]? Have completed at least two years of undergraduate studies in the relevant "
+     r"major by the start of this program(?:me)?(?=$|[.;]| Excellent academic record\b)",
+     "Full-time undergraduate or graduate student at your home university throughout · "
+     "Complete at least 2 undergraduate years in the relevant major by the start",
+     "项目期间须在原校全日制就读本科或研究生，开始时已完成至少两年相关专业本科学习"),
+    (r"^Current student in good academic standing that has completed one year of undergraduate coursework "
+     r"in biology or biomedical related fields(?=$|[.;]| Interested in considering a career in research\b)",
+     "Current student in good standing with 1 year of undergraduate biology or biomedical coursework",
+     "在读且学业状况良好，已完成一年生物学或生物医学相关本科课程"),
     (rf"{_START}{_MUST}not complete a bachelor's degree until after the program(?:me)? ends(?=$|[.;])",
      "Complete your bachelor’s degree only after the programme ends", "本科毕业时间须晚于项目结束日"),
     (rf"{_START}(?:\w+ ){{0,2}}Fellowships are awarded to undergraduate students who will have completed "
@@ -118,12 +130,67 @@ _STUDY = (
 )
 
 
+def _qualified_invitation(text: str) -> tuple[str, str] | None:
+    """Keep the qualification attached to a complete invitation, never a standalone requirement."""
+    if m := re.fullmatch(
+        r"You are encouraged to apply if you: Have completed your first year of medical school \(rising M2\) "
+        r"at the ([A-Z]{2,12}) School of Medicine\. Have a career interest in oncology and cancer research\. "
+        r"Have identified a primary mentor and laboratory in which to conduct research\.?", text,
+    ):
+        return (f"{m[1]} medical students entering year 2 with an oncology research interest, a mentor and a lab "
+                "are encouraged to apply",
+                f"鼓励 {m[1]} 医学院即将升入二年级、有志从事肿瘤研究且已确定主导师和实验室的学生申请")
+    if re.fullmatch(r"Any PhD students or early[- ]career researchers working at the intersection of physics "
+                    r"and AI may apply to the summer school\.?", text, re.I):
+        return ("PhD students or early-career researchers working on physics and AI",
+                "从事物理与人工智能交叉研究的博士生或早期研究人员可申请")
+    if (text.startswith("Enrolled as an undergraduate student in good standing ")
+            and "us_exception" in access_flags(text)):
+        # The non-REU exception doesn't say that the age threshold itself can be waived.
+        if "At least 18 years of age at the start of the program." in text:
+            return ("Normally an undergraduate in good standing planning to graduate in the US, 18+ at the start · "
+                    "One extra non-REU place possible if funded",
+                    "常规要求为本科在读、学业良好、计划在美国院校完成学位，项目开始时年满 18 岁。视经费可能另设 1 个非 REU 名额")
+    return None
+
+
 def study_requirements(eligibility: str) -> tuple[str, str] | None:
     """Use only explicit terms. Caller checks the eligibility source and its attribution."""
     text = " ".join(eligibility.split()).replace("’", "'")
     text = re.sub(r"\bU\.S\.(?= (?:Applicants|Students|Participants) must )", "US.", text).replace("U.S.", "US")
-    if not text or has_navigation(text) or _AMBIGUOUS.search(text):
+    # A regional host directory can place the academic-year list before a
+    # separate language policy and a country-definition footnote.
+    if (m := re.fullmatch(
+        r"(?P<study>[^*]+universities in Asia\* that award a bachelor's degree [^*]+one quarter\.) "
+        r"Asia Program applicants must also have: A strong record of academic performance; and "
+        r"A good working knowledge of English, [^*]+ and An interest in pursuing a Ph\.D\. "
+        r"\*Eligible students must attend colleges or universities in Asia as defined in [^*]+"
+        r"Click here to see the full list of Asian countries and areas\.", text,
+    )) and not re.search(r"\b(?:except|waived|unless|however|no longer)\b", text, re.I):
+        text = m["study"]
+    if not text or has_navigation(text):
         return None
+    if invitation := _qualified_invitation(text):
+        return invitation
+    # This footnote defines the region, not the continuation-of-study requirement.
+    text = re.sub(r"(?<=universities in Asia)\*(?= that award a bachelor's degree)", "", text)
+    if _AMBIGUOUS.search(text):
+        return None
+    if (m := re.match(r"(?:The )?[Pp]rogram(?:me)? is open to all current first-year (.{2,75}?) "
+                      r"students interested in research", text)) and "institution_audience" in access_flags(text):
+        return (f"Open to current first-year {m[1]} students interested in research",
+                f"面向对科研感兴趣的 {m[1]} 一年级在读学生")
+    if text.startswith(
+        "Minimum qualifications: Must be at least 18 years of age by the start of the program. "
+        "Must be a US citizen or permanent resident. Must be a rising second-, third- or fourth-year student "
+        "currently enrolled in an undergraduate, community or technical college in the greater Seattle area, "
+        "and in good standing with your institution. Applicants currently in graduate school or medical school "
+        "are not eligible to apply. Post-baccs are also not eligible."
+    ):
+        return ("18+ at the start · In good standing at a Greater Seattle undergraduate, community or technical "
+                "college, entering years 2–4 · No graduate, medical or post-baccalaureate students",
+                "开始时须满 18 岁，在大西雅图地区本科、社区或技术学院就读，学业良好且将升入二至四年级。"
+                "研究生、医学生和本科毕业后进修生不符合条件")
     if sum(len(rule.findall(text)) for rule in (_FALL, _CUTOFF, _REMAINING)) > 1:
         return None
     age = None

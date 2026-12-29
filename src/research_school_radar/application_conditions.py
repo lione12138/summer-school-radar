@@ -1,10 +1,12 @@
 """Evidence-backed applicant conditions shared by browsing and the application checklist."""
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from urllib.parse import urlsplit
 
 from .application_access import access_flags
+from .applicant_evidence import SCOPE, scope_origin
 from .application_aid import aid_restriction
 from .application_study import study_requirements
 from .evidence import document_key
@@ -18,6 +20,20 @@ _ACCESS = {
     "nationality_priority": ("Preference by nationality or region", "部分国籍或地区的申请者优先"),
     "us_status": ("US citizenship or residency rules apply", "须符合美国公民或居留身份要求"),
     "us_enrolment": ("Enrolment at a US institution", "要求在美国院校就读"),
+    "us_limited": ("Most places require US citizenship or permanent residence · A few may consider international students",
+                   "多数名额要求美国公民或永久居民身份，少量名额可考虑国际学生"),
+    "us_exception": ("US citizenship or permanent residence normally required · One possible exception depends on funding",
+                     "通常要求美国公民或永久居民身份，视经费可能另设 1 个例外名额"),
+    "us_accreditation": ("No citizenship requirement · Enrolment at a US-accredited institution required",
+                         "不限国籍，须在获美国认证的院校就读"),
+    "us_citizenship_open": ("US citizenship is not required · Check other conditions", "不要求美国国籍，其他条件仍须核对"),
+    "international_conditional": ("International students may apply · Check visa, travel and research security restrictions",
+                                  "国际学生可申请，参加前须核对签证、出行和研究安全限制"),
+    "us_work_authorization": ("Eligibility to work in the US is required · Check applicable visa options",
+                              "须具备在美国工作的资格，请核对适用的签证安排"),
+    "africa_audience": ("For early-career African researchers", "面向非洲青年科研人员"),
+    "institution_audience": ("For first-year students at the named institution · Check the university",
+                             "面向指定院校的一年级学生，请核对院校名称"),
     "europe_enrolment": ("Enrolment at a European institution", "要求在欧洲院校就读"),
     "asia_enrolment": ("Enrolment at an Asian institution", "要求在亚洲院校就读"),
     "asia_invited": ("Students at Asian universities are encouraged to apply", "欢迎在亚洲院校就读的学生申请"),
@@ -46,17 +62,44 @@ def active_call(candidate: Candidate) -> bool:
                 and (candidate.source_layer != "discovery" or candidate.discovery_verified))
 
 
+def _work_note(quote: str) -> tuple[str, str] | None:
+    """Separate self-arranged authorization from possible help for students abroad."""
+    if re.search(r"\b(?:exceptions?|unless|formerly|previously|no longer)\b", quote, re.I):
+        return None
+    independent = re.search(
+        r"\b[A-Z]{2,12} does not sponsor visas for individuals coming to do research as undergraduates, "
+        r"so non-US citizens studying at non-US schools will need to secure their own visa and employment "
+        r"authorization in order to participate\.", quote,
+    )
+    assisted = re.search(
+        r"\bInternational students enrolled outside the U\.S\. may receive visa assistance "
+        r"\(i\.e\., for eligible participants, [A-Z]{2,12} can sponsor a short-term J-1 visa\)\.", quote,
+    )
+    if independent and not assisted:
+        return ("US work eligibility required · No visa sponsorship for undergraduate research",
+                "须具备在美国工作的资格，主办方不为本科研究人员提供签证担保")
+    if assisted and not independent:
+        return ("US work eligibility required · Eligible students enrolled outside the US may receive short-term J-1 support",
+                "须具备在美国工作的资格，在美国境外就读且符合条件的学生可能获得短期 J-1 签证协助")
+    return None
+
+
 @dataclass(frozen=True)
 class ApplicationConditions:
     access: tuple[str, ...] = ()
     study: tuple[str, str] | None = None
     aid: tuple[str, str, str] | None = None
     eligibility_url: str = ""
+    scope_url: str = ""
+    study_url: str = ""
+    work_note: tuple[str, str] | None = None
 
     @property
     def access_note(self) -> tuple[str, str] | None:
         if not self.access:
             return None
+        if self.work_note:
+            return self.work_note
         keys = sorted(self.access, key=lambda key: key == "nationality_priority")
         return " · ".join(_ACCESS[k][0] for k in keys), " · ".join(_ACCESS[k][1] for k in keys)
 
@@ -98,4 +141,15 @@ def application_conditions(candidate: Candidate, evidence: dict | None = None) -
             access = ()
         if study and study != study_requirements(text):
             study = None
-    return ApplicationConditions(access, study, aid, url)
+    extra = scope_origin(candidate) if not access else ""
+    study_url = url
+    work_note = None
+    if extra:
+        quote = candidate.evidence_excerpts[SCOPE]
+        access = tuple(access_flags(quote))
+        if access == ("us_work_authorization",):
+            work_note = _work_note(quote)
+        if not study and quote.startswith("Minimum qualifications:"):
+            study = study_requirements(quote)
+            study_url = extra
+    return ApplicationConditions(access, study, aid, url, scope_url=extra, study_url=study_url, work_note=work_note)

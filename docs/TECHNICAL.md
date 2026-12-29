@@ -827,6 +827,24 @@ finds worldwide invitations with a separate award condition. These are
 documented clues, never an individual eligibility verdict. The build checks
 the filter index against the API and the linked bilingual checklist.
 
+A registered provider may list an optional `evidence_urls.eligibility`
+document. Like a materials checklist, this document alone cannot establish
+a new intake, change dates or supply funding. `registered_audience.py` looks
+for the full audience passage on a single current call. A project catalogue
+keeps its programme introduction separate from individual project requirements.
+`applicant_evidence.py` checks reciprocal links on the same host, registry
+identity, fetch date and edition evidence. Regional directories must pair the
+specific host with its dates and deadline. A programme-local undated FAQ
+needs a current parent call and an unambiguous answer.
+
+A partial nationality, visa or employment rule has its own
+`applicant_scope` quotation and URL. It leaves the main eligibility text
+intact. The record audit requires the complete registered quotation on the
+matching fresh document and within its evidence budget. A missing, shared
+or truncated excerpt blocks that record before model calls. The application
+checklist links each condition to its own source. Eligibility to apply, a
+preference for certain applicants and eligibility for aid remain separate.
+
 Open editions share an optional `application_brief` list across the public API,
 detail pages and saved comparisons. Each entry contains a stable key, a label
 and text in both languages, and the official URL for that specific fact.

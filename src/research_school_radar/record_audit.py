@@ -15,6 +15,7 @@ from .run_date import current_date
 from .ai_cache import AICache
 from .atomic_io import write_text_atomic
 from .application_documents import MATERIALS, REFERENCES, material_origin
+from .applicant_evidence import SCOPE, scope_origin
 from .candidate_io import candidate_to_dict
 from .llm_client import BaseLLMClient, LLMConnectionInterrupted, LLMUnavailableError
 from .models import Candidate, Page
@@ -47,6 +48,7 @@ _ALLOWED_FIELDS = {
     "fee",
     "funding",
     "eligibility",
+    SCOPE,
     "summary",
     "topics",
     "application_link",
@@ -177,6 +179,7 @@ def record_context(candidate: Candidate) -> dict[str, Any]:
         "funding_evidence": candidate.funding_evidence,
         "financial_terms": financial_terms(candidate).public_dict(),
         "eligibility": candidate.eligibility,
+        **({SCOPE: candidate.evidence_excerpts[SCOPE]} if scope_origin(candidate) else {}),
         "summary": candidate.summary,
         "topics": candidate.topic_keywords,
         "primary_topics": candidate.primary_topics,
@@ -329,6 +332,25 @@ def _summary_quote(summary: str, url: str, pages: Sequence[Page]) -> str:
     return next((excerpt[:end] for end in reversed(boundaries) if end >= 40 and excerpt[:end] in text), "")
 
 
+def _registered_quote(row: Candidate) -> bool:
+    return bool(row.source_layer == "1" and row.programme_key and row.registry_id
+                and row.eligibility and "\n\n" not in row.eligibility
+                and row.eligibility == row.evidence_excerpts.get("eligibility"))
+
+
+def _missing_applicant_proof(row: Candidate, evidence: list[dict[str, str]]) -> bool:
+    required = []
+    if _registered_quote(row):
+        required.append(("eligibility_extract", evidence_url(row, "eligibility"), row.eligibility))
+    if origin := scope_origin(row):
+        required.append((SCOPE, origin, row.evidence_excerpts[SCOPE]))
+    for kind, url, quote in required:
+        included = " ".join(s["text"] for s in evidence if s["kind"] == kind and s["source_url"] == url)
+        if included != clean_space(quote):
+            return True
+    return False
+
+
 def build_evidence_packet(
     candidate: Candidate,
     pages: Sequence[Page],
@@ -364,6 +386,14 @@ def build_evidence_packet(
             parts = verified_eligibility_parts(candidate, matches[0])
             snippets.extend((label, url, part) for part in parts)
             continue
+        if label == "eligibility_extract" and _registered_quote(candidate):
+            matches = [p for p in pages if p.url == url and not p.stale_if_error and p.source.layer == "1"
+                       and p.source.source_id == candidate.registry_id
+                       and p.source.programme_key == candidate.programme_key]
+            if (len(matches) == 1 and (False, document_key(url)) not in shared_docs
+                    and clean_space(matches[0].text).count(quote) == 1):
+                snippets.extend((label, url, part) for part in _eligibility_parts(quote, config.max_chars_per_snippet))
+            continue
         # A language or mandatory attendance requirement often follows a long
         # enrolment list. Split only a literal, single-document quotation.
         if (label == "eligibility_extract" and candidate.source_layer == "1"
@@ -380,8 +410,8 @@ def build_evidence_packet(
     # Free-form page windows and page-level AI snippets have no row identity.
     discovery = candidate.source_layer == "discovery"
     candidate_urls = {doc for doc in candidate_documents(candidate) if (discovery, doc) not in shared_docs}
-    for key in (MATERIALS, REFERENCES):
-        origin = material_origin(candidate, key)
+    for key in (SCOPE, MATERIALS, REFERENCES):
+        origin = scope_origin(candidate) if key == SCOPE else material_origin(candidate, key)
         if not origin or document_key(origin) not in candidate_urls:
             continue
         quote = candidate.evidence_excerpts[key]
@@ -597,12 +627,17 @@ def run_record_audit(
                 excluded = shared_docs - {(True, own)}
         evidence = build_evidence_packet(candidate, pages, ai_items, config, shared_docs=excluded)
         deterministic = deterministic_record_issues(candidate)
-        if not evidence:
+        missing_proof = _missing_applicant_proof(candidate, evidence)
+        if missing_proof:
+            deterministic.append(_rule_issue(
+                "eligibility", "high", "Registered applicant evidence is missing, shared or truncated.",
+            ))
+        if not evidence or missing_proof:
             completed[index] = _audit_item(
                 candidate,
                 evidence,
                 deterministic,
-                {"verdict": "pass", "issues": [], "warnings": ["record_audit_no_source_evidence"]},
+                {"verdict": "pass", "issues": [], "warnings": [] if missing_proof else ["record_audit_no_source_evidence"]},
                 cache_hit=False,
             )
             continue
@@ -801,6 +836,8 @@ def _validated_model_result(
         cited = raw.get("evidence_ids", [])
         cited_ids = [clean_space(str(value)) for value in cited] if isinstance(cited, list) else []
         if field not in _ALLOWED_FIELDS or severity not in _ALLOWED_SEVERITIES:
+            continue
+        if field == SCOPE and not scope_origin(candidate):
             warnings.append("record_audit_invalid_issue_contract")
             continue
         if not cited_ids or any(value not in evidence_ids for value in cited_ids):
@@ -993,12 +1030,18 @@ def _relevant_page_windows(text: str, title: str, config: RecordAuditConfig) -> 
 
 
 def _audit_prompt(context: dict[str, Any], evidence: Sequence[dict[str, str]]) -> str:
+    allowed = _ALLOWED_FIELDS if context.get(SCOPE) else _ALLOWED_FIELDS - {SCOPE}
     linked_rule = (
         "Confirm that all cited pages describe the same programme and edition. "
         "Verify each field against its own URL in date_sources and supplement_sources. "
         "For application_link cite a literal official_page excerpt from the application URL itself.\n"
         if context.get("date_sources") or context.get("supplement_sources") else ""
     )
+    if context.get(SCOPE):
+        linked_rule += (
+            "Check applicant_scope alongside eligibility against the same edition. Separate conditions for "
+            "participation, funding, visa sponsorship and employment. Cite the applicant_scope excerpt.\n"
+        )
     if context.get("application_institution"):
         linked_rule += (
             "Audit application_institution (where applications are handled) and any coordinator against both pages. "
@@ -1052,7 +1095,7 @@ def _audit_prompt(context: dict[str, Any], evidence: Sequence[dict[str, str]]) -
         '{"field":"allowed field","severity":"low|medium|high|critical",'
         '"current_value":"...","suggested_value":"...","evidence_ids":["E1"],"reason":"..."}]'
         + discovery_schema + '}\n'
-        f"Allowed fields: {', '.join(sorted(_ALLOWED_FIELDS))}.\n"
+        f"Allowed fields: {', '.join(sorted(allowed))}.\n"
         f"RECORD:\n{json.dumps(context, ensure_ascii=False, default=str)}\n"
         f"EVIDENCE:\n{json.dumps(list(evidence), ensure_ascii=False)}"
     )

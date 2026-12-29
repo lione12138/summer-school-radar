@@ -4,6 +4,7 @@ from __future__ import annotations
 from urllib.parse import urlsplit
 
 from .application_documents import MATERIALS, REFERENCES, material_origin
+from .applicant_evidence import SCOPE, scope_origin
 from .evidence import document_key, evidence_url, is_discovery_track, registered_attendance_quote, supplement_sources
 from .models import Candidate
 from .nomination_evidence import verified_nomination_source
@@ -16,6 +17,7 @@ EVIDENCE_FIELDS = (
     ("fee", "detail.fee.evidence", "Fee evidence"),
     ("funding", "detail.funding.evidence", "Funding evidence"),
     ("eligibility", "detail.eligibility.evidence", "Eligibility evidence"),
+    (SCOPE, "detail.scope.evidence", "Additional applicant requirements"),
     ("organizer", "detail.organizer.evidence", "Organizing team"),
     ("coordinator", "detail.coordinator.evidence", "Course coordinator"),
     ("application_link", "detail.application.evidence", "How to apply"),
@@ -76,6 +78,8 @@ def _official_evidence(candidate: Candidate) -> dict[str, dict[str, str]]:
                     or key == "organizer" and candidate.evidence_excerpts.get(key) != candidate.organizer
                     or key != "organizer" and "application_institution" not in candidate.evidence_excerpts):
                 continue
+        if key == SCOPE and not scope_origin(candidate):
+            continue
         if key in (MATERIALS, REFERENCES) and not material_origin(candidate, key):
             continue
         if key == "application_instructions" and (

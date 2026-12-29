@@ -63,6 +63,79 @@ def test_return_to_study_keeps_the_quarter_alternative():
     assert "一年级" in notes[1] and "学季" in notes[1]
 
 
+ASIA = (
+    "Asia Program applicants must be undergraduate students who are: Enrolled in colleges or universities "
+    "in Asia* that award a bachelor’s degree (or its equivalent); and At minimum, have completed their "
+    "first year of undergraduate study at the time the summer program begins, and Are not graduating "
+    "before the summer program begins, and after the summer program ends will resume undergraduate "
+    "studies for at least one semester or one quarter."
+)
+EXCHANGE = (
+    "Full-time registered undergraduates or graduates at your home university during your stay at EXU "
+    "Have completed at least two years of undergraduate studies in the relevant major by the start of "
+    "this program Excellent academic record with demonstrated potential and passion for research "
+    "A good knowledge of English"
+)
+MEDICAL = (
+    "You are encouraged to apply if you: Have completed your first year of medical school (rising M2) at "
+    "the ABC School of Medicine. Have a career interest in oncology and cancer research. Have identified "
+    "a primary mentor and laboratory in which to conduct research."
+)
+EXCEPTION = (
+    "Enrolled as an undergraduate student in good standing and plan to complete an undergraduate degree "
+    "program at a U.S. college or university. At least 18 years of age at the start of the program. "
+    "A U.S. citizen or permanent resident of the U.S. Contingent on funding, this site may sponsor one "
+    "additional participant who does not meet this criteria with non-REU funds."
+)
+
+
+def test_eligibility_footnote_for_asia_does_not_hide_the_required_return_to_study():
+    en, zh = study_requirements(ASIA)
+    assert "year 1" in en and "semester or quarter" in en and "毕业" in zh and "学季" in zh
+    assert study_requirements(ASIA.partition(": ")[2]) == (en, zh)
+
+
+@pytest.mark.parametrize(("text", "en", "zh"), [
+    (EXCHANGE, "home university", "相关专业"),
+    ("Current student in good academic standing that has completed one year of undergraduate coursework "
+     "in biology or biomedical related fields Interested in considering a career in research Motivated to "
+     "participate in ongoing research projects at the ABC Own transportation and housing arrangements.",
+     "biology", "生物医学"),
+    ("The program is open to all current first-year WashU students interested in research, "
+     "with special emphasis on those with prior limited exposure to research.",
+     "first-year WashU", "WashU 一年级"),
+    ("Any PhD students or early career researchers working at the intersection of physics and AI "
+     "may apply to the summer school.", "early-career", "博士生或"),
+])
+def test_study_level_preserves_the_audience(text, en, zh):
+    result = study_requirements(text)
+    assert en in result[0] and zh in result[1]
+
+
+def test_medical_invitation_is_explicitly_advisory():
+    en, zh = study_requirements(MEDICAL)
+    assert "encouraged" in en and "ABC" in en and "mentor" in en
+    assert "鼓励" in zh and "二年级" in zh and "须" not in zh
+
+
+def test_standard_route_keeps_a_possible_funding_exception():
+    en, zh = study_requirements(EXCEPTION)
+    assert "18" in en and "possible" in en and "non-REU" in en
+    assert "项目开始" in zh and "常规" in zh and "经费" in zh
+
+
+@pytest.mark.parametrize("text", [
+    ASIA.replace("one quarter", "two quarters"), ASIA.replace("studies for", "studies* for"),
+    ASIA + " This rule does not apply to exchange students.",
+    EXCHANGE.replace("Full-time", "Part-time"), EXCHANGE + " Only for scholarships.",
+    MEDICAL.replace("encouraged", "not encouraged"), MEDICAL + " Exceptions apply.",
+    EXCEPTION.replace("one additional", "two additional"), EXCEPTION + " Minors may also apply.",
+    "The program is open to all current first-year students interested in research.",
+])
+def test_unclear_scope_does_not_expand_eligibility(text):
+    assert study_requirements(text) is None
+
+
 def test_planned_autumn_study_is_not_a_request_for_enrolment_proof():
     en, zh = study_requirements(
         "Applicants must be citizens of the U.S. Applicants must have completed at least two years "

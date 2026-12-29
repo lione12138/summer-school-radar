@@ -1809,6 +1809,8 @@ sources:
     region: North America
     source_type: research_training_provider
     programme_key: indiana-math-reu
+    evidence_urls:
+      eligibility: https://math.indiana.edu/undergraduate/reu-summer-research-program/faqs.html
     follow_links: false
     keywords: [mathematics, applied mathematics]
     notes: Guided research in Bloomington. The date for full consideration is distinct from an offer acceptance deadline.
@@ -2650,6 +2652,8 @@ sources:
     region: North America
     source_type: research_training_provider
     programme_key: sfi-undergraduate-complexity-research
+    evidence_urls:
+      eligibility: https://santafe.edu/engage/learn/programs/undergraduate-complexity-research/applying
     follow_links: false
     keywords: [complex systems, mathematical modelling]
     notes: Ten weeks of in-person research in Santa Fe with a stipend, meals, accommodation and travel. Full attendance is required.
@@ -3709,6 +3713,8 @@ sources:
     region: North America
     source_type: research_training_provider
     programme_key: seattle-childrens-sparq
+    evidence_urls:
+      eligibility: https://www.seattlechildrens.org/research/centers-programs/child-health-behavior-and-development/sparq/application-guidelines/
     follow_links: false
     keywords: [child development, psychology]
     notes: Check the research cohort and faculty mentor assignments.
@@ -6968,6 +6974,8 @@ sources:
     region: East Asia
     source_type: research_training_provider
     programme_key: tsinghua-amgen-scholars
+    evidence_urls:
+      eligibility: https://amgenscholars.com/asia-program/
     follow_links: false
     keywords: [biomedical science, biology]
     notes: Sponsor profile for undergraduate laboratory research at Tsinghua. Check the current host call before using dates or support terms.

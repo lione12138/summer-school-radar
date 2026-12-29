@@ -2213,3 +2213,22 @@ Existing subscriptions retain their parameter order. The two new controls
 retain valid options when availability drops to zero, so reopening a saved
 filter cannot quietly show every opportunity. No financial tier, publication
 gate or source snapshot changed.
+
+## 2026-12-30 · Verify applicant rules across programme documents
+
+The release at `07b8ce41` had 40 of 82 funded calls without a confirmed
+applicant scope. Existing evidence resolved five of them. Across 206 open
+editions, scope hints rose from 63 to 68 and study checks from 22 to 28.
+Aid checks stayed at 19. No financial tier or source snapshot changed.
+
+A separate replay of the official call pages and four configured documents
+recovered additional text for 16 of the 40. Fifteen supported an applicant
+scope. CMU REUSE described a separate funding route that made a single
+admission label misleading. The replay tested evidence packets locally.
+Publication of newly collected facts still requires the next audited scan.
+
+An annual call can link to an undated FAQ, a regional university list or a
+page that also contains archived material. Tests cover reciprocal links,
+the host next to the dates, conflicting headings, missing and shared pages,
+budget truncation and a cited critical audit finding. A nationality answer
+alone must leave room for a separate academic requirement.

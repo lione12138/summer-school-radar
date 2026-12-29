@@ -77,9 +77,9 @@ def application_brief(
         rows.append({"key": key, "en": text[0], "zh": text[1], "url": url})
 
     if access := conditions.access_note:
-        add("access", access, eligibility)
+        add("access", access, conditions.scope_url or eligibility)
     if conditions.study:
-        add("study", conditions.study, eligibility)
+        add("study", conditions.study, conditions.study_url or eligibility)
     if conditions.aid:
         en, zh, source = conditions.aid
         add("aid", (en, zh), source)

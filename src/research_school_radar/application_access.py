@@ -10,7 +10,10 @@ _WORLDWIDE = re.compile(
     r"open to (?:undergraduate |graduate |upper-level |university |doctoral |research )?"
     r"(?:students|applicants|researchers) (?:of any nationality|from (?:universities worldwide|around the world|"
     r"all countries)|worldwide)\b"
-    r"|^(?:undergraduate|graduate|doctoral) students worldwide studying\b", re.I,
+    r"|^(?:undergraduate|graduate|doctoral) students worldwide studying\b"
+    r"|^(?:The )?(?:(?-i:[A-Z][\w-]+) ){0,6}research program(?:me)?(?: \((?-i:[A-Z]{2,12})\))? "
+    r"welcomes (?:carefully selected )?(?:undergraduate|graduate|doctoral) students from around the world "
+    r"for an? (?:\w+ ){0,3}research experience(?: from [a-z]+ to [a-z]+)?(?=[.!]|$)", re.I,
 )
 _RESTRICTED = re.compile(
     r"\b(?:except|excluding|ineligible|not eligible|cannot apply|may not apply|only|restricted to|"
@@ -22,8 +25,17 @@ _RESTRICTED = re.compile(
     r"worldwide (?:from|at|residing in|with an?))\b", re.I,
 )
 _FUNDING = re.compile(
-    r"\b(?:funding|funded|financial (?:aid|support|assistance)|stipends?|scholarships?|grants?|bursar(?:y|ies)|"
+    r"\b(?:funding|funded|funds|NSF-supported|financial (?:aid|support|assistance)|stipends?|scholarships?|grants?|bursar(?:y|ies)|"
     r"awards?(?! (?:a |an )?(?:bachelor|master|degree))|waivers?|reimbursement|fellowship recipients?)\b", re.I,
+)
+# A funding rationale can qualify an explicit programme rule or selection
+# preference. Only keep the complete statement when its subject is admission.
+_FUNDED_ADMISSION = re.compile(
+    r"Due to (?-i:[A-Z]{2,10}) funding requirements, (?:our|the|this) program(?:me)? is open only "
+    r"to US citizens or permanent residents\.?"
+    r"|Priority (?:may|will) be given to US citizens and permanent residents for a subset of "
+    r"(?:spots|places) because this is a federally funded program(?:me)?(?: that supports [\w ,'-]{1,180})?\.?",
+    re.I,
 )
 _EXCEPTION = re.compile(
     r"\b(?:not(?! (?:graduating|have (?:already )?graduated|limited to [A-Z]\w+ majors))|needn't|don't|doesn't|without|"
@@ -45,7 +57,10 @@ _US_STATUS = re.compile(
     rf"\b(?:open to|only considering|sought from) [^.;]{{1,150}}?who are )"
     rf"(?:either |all |a )?{_US_PERSON}|\b{_US_PERSON} (?:is )?required\b|"
     r"\bmust be a permanent resident or a US citizen|\bmust (?:hold|have) US citizenship\b"
-    rf"|^(?:a )?{_US_PERSON} (?:or|and) permanent residents?\b(?! (?:may|can|are welcome))"
+    r"|\b(?:applicants|participants|students) must be citizens(?:, nationals,?)? or permanent residents "
+    r"of (?:the )?US(?=$|\.| (?:We|Applicants|Students|Participants) )"
+    rf"|\bability to commit to \d{{1,2}} full weeks of (?:programming|research) {_US_PERSON} or permanent resident\.?$"
+    rf"|(?:^|\beligibility: )(?:a )?{_US_PERSON} (?:or|and) (?:US )?permanent residents?\b(?! (?:may|can|are welcome))"
     rf"|\bmust(?: be)?: [^.;]{{1,108}}?\b(?:be )?a {_US_PERSON}", re.I,
 )
 # Some programmes list the main eligibility rules before describing alternative
@@ -57,7 +72,8 @@ _US_STATUS_EXCEPTION = re.compile(
 )
 _US_SCHOOL_EXCEPTION = re.compile(
     r"\b(?:outside (?:of )?(?:the )?US|abroad|overseas) "
-    rf"(?:are (?:also )?eligible|may apply|can apply)\b{_NOT_GRANT_ONLY}", re.I,
+    rf"(?:are (?:also )?eligible|may apply|can apply)\b{_NOT_GRANT_ONLY}"
+    r"|\bUS, Puerto Rico,? or other US territories\b", re.I,
 )
 _NON_CHINESE = re.compile(
     r"\b(?:must be |only )non-Chinese (?:nationals|citizens)\b(?! (?:and|or) )"
@@ -68,6 +84,34 @@ _ENROLLED = (r"\b(?:enrolled|attending|studying|must attend)\b"
              r"(?:,? (?:full|part)[- ]time(?:,? (?:\S+ )?undergraduate students?)?)?")
 _SCHOOL = r"(?:colleges?|universit(?:y|ies)|institutions?)"
 _SCHOOLS = rf"{_SCHOOL}(?: (?:or|and) {_SCHOOL})?"
+
+# These statements describe places, not eligibility for a grant. Keep the
+# standard conditions and their explicit exception together.
+_LIMITED_PLACES = re.compile(
+    r"(?:^|[.;] )(?:The majority of (?:the )?|Most )(?P<role>(?:summer )?(?:intern(?:ship)? )?positions) "
+    r"are funded by federal grants that require participants (?:to )?be (?:a US citizen or hold a permanent "
+    r"resident visa|US citizens or permanent residents)\. There (?:are|is) a limited number of (?P=role) "
+    r"with (?:different )?(?:non-federal|\(non-federal\)) funding (?:sources )?for which international "
+    r"students can be considered(?:\.|$)", re.I,
+)
+_CONTINGENT_PLACE = re.compile(
+    rf"Enrolled as an undergraduate student (?:in good standing )?and plan to complete an undergraduate "
+    rf"degree program(?:me)? at an? US {_SCHOOLS}\. "
+    r"(?:At least \d{2} years of age at the start of the program(?:me)?\. )?"
+    r"A US citizen or permanent resident of the US\.? Contingent on funding, (?:this site|the program(?:me)?) "
+    r"may sponsor (?:one|an) additional participant who does not meet (?:this|these) criteri(?:a|on) "
+    r"with non-REU funds\.?", re.I,
+)
+_NO_CITIZENSHIP = re.compile(
+    r"There is no citizenship requirement for (?:(?-i:[A-Z]{3,10}) )?(?:participants|applicants)\.?", re.I,
+)
+_ACCREDITED = re.compile(rf"(?:Applicants must be|Be) enrolled at an? US[- ]accredited {_SCHOOL}\.?", re.I)
+_INSTITUTION_AUDIENCE = re.compile(
+    r"(?:The )?program(?:me)? is open to all current first-year "
+    r"(?-i:[A-Z][a-z]+U|(?:[A-Z][\w'-]+ ){1,4}(?:University|College)) students interested in research"
+    r"(?:, with special emphasis on [^.]{1,250})?\.?", re.I,
+)
+
 _ENROLMENT = {
     "us_enrolment": re.compile(
         rf"{_ENROLLED} (?:in (?:an? )?(?:undergraduate )?(?:degree(?:-granting)? )?program(?:me)? )?"
@@ -86,6 +130,19 @@ _ENROLMENT = {
 # An explicit route for a subset of applicants does not require every applicant
 # to hold the same visa or attend a university in the same region.
 _ROUTES = {
+    "international_conditional": re.compile(
+        r"^(?:Note: )?International students may apply but participation (?:will be dependent on|is subject to) "
+        r"(?:any )?visa, travel,? or research security restrictions\.?$", re.I,
+    ),
+    "us_work_authorization": re.compile(
+        r"^(?:The )?(?:(?-i:[A-Z]{2,12}) )?program(?:me)? welcomes applications from any individual whose citizenship "
+        r"or residency makes them eligible to work in the US(?=$|\.| Please keep in mind\b)"
+        r"|^Eligible to be employed in the US Note: You don['’]t have to be a US citizen to participate\.?$", re.I,
+    ),
+    "us_citizenship_open": re.compile(
+        r"^(?:We note that )?both US citizens and non-US citizens are eligible to apply "
+        r"\(citizenship is not a requirement\)\.?$", re.I,
+    ),
     "asia_invited": re.compile(
         rf"\bwelcomes? (?:undergraduates|students) studying in Asian {_SCHOOL} to apply\b"
         r"(?:(?: to (?:the )?(?:(?-i:[A-Z][\w-]+) ){0,5}program(?:me)?)?, especially\b)?", re.I,
@@ -130,7 +187,9 @@ _ITEM_BREAK = re.compile(
 def access_flags(eligibility: str) -> list[str]:
     """Return distinct hints in a stable order. Silence never implies unrestricted access."""
     original = " ".join((eligibility or "").split())
-    text = re.sub(r"\b(?:U\.S\.(?:A\.)?|United States(?: of America)?\b)", "US", original)
+    # The final period also ends the sentence before a separate visa note.
+    text = re.sub(r"(?<=work in the )U\.S\.(?= International students )", "US.", original)
+    text = re.sub(r"\b(?:U\.S\.(?:A\.)?|United States(?: of America)?\b)", "US", text)
     flags = set()
     # A single-letter university abbreviation may precede an alliance name.
     sentences = re.split(r"[;!?]|(?<!\bU)\.\s+", text)
@@ -138,7 +197,7 @@ def access_flags(eligibility: str) -> list[str]:
     applicant_clauses = [
         item.strip()
         for sentence in sentences
-        if sentence.strip() and not _FUNDING.search(sentence)
+        if sentence.strip() and (not _FUNDING.search(sentence) or _FUNDED_ADMISSION.fullmatch(sentence.strip()))
         for item in _ITEM_BREAK.split(sentence)
     ]
     for clause in applicant_clauses:
@@ -166,7 +225,20 @@ def access_flags(eligibility: str) -> list[str]:
             flags.add("partner_institution")
         if _NOMINATION.search(clause):
             flags.add("nomination")
-    if flags & {"us_f1", "us_visa"} or _US_STATUS_EXCEPTION.search(text):
+    if "us_status" in flags and _LIMITED_PLACES.search(text):
+        flags.add("us_limited")
+    elif _CONTINGENT_PLACE.fullmatch(text):
+        flags.add("us_exception")
+    # Accreditation does not imply either campus location or nationality.
+    elif (not flags and not _FUNDING.search(text) and not _RESTRICTED.search(text)
+          and any(_NO_CITIZENSHIP.fullmatch(c) for c in applicant_clauses)
+          and any(_ACCREDITED.fullmatch(c) for c in applicant_clauses)):
+        flags.add("us_accreditation")
+    elif re.fullmatch(r"Early[- ]career African researchers\.?", text, re.I):
+        flags.add("africa_audience")
+    elif _INSTITUTION_AUDIENCE.fullmatch(text) and not _FUNDING.search(text):
+        flags.add("institution_audience")
+    if flags & {"us_f1", "us_visa", "us_exception", "us_limited"} or _US_STATUS_EXCEPTION.search(text):
         flags.discard("us_status")
     if _US_SCHOOL_EXCEPTION.search(text):
         flags.discard("us_enrolment")

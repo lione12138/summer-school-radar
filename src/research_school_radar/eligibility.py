@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import re
 
+from .date_extraction import _date_ranges
 from .evidence_snippets import sentence_ends
 from .run_date import current_date
 
@@ -118,10 +119,59 @@ def admission_section(text: str) -> str:
     return ""
 
 
+_RESEARCH_TITLE = r"Undergraduate (?:Summer )?Research Program(?:me)?"
+_CATALOGUE_INTRO = re.compile(
+    rf"\b(?P<year>20\d\d) (?P<title>(?:[A-Z][\w'-]+ ){{0,5}}{_RESEARCH_TITLE}) "
+    r"(?P<dates>[^.!?]{10,46}) Description:? "
+    r"(?P<quote>The (?P=title) \((?P<code>[A-Z]{3,12})\) welcomes (?:carefully selected )?"
+    r"undergraduate students from around the world(?: for a (?:[a-z-]+ ){0,4}research experience"
+    r"(?: from [A-Z][a-z]+ to [A-Z][a-z]+)?)?\.)"
+)
+_CATALOGUE_LIMIT = re.compile(
+    r"\b(?:only|except|unless|ineligible|eligible|eligibility|restricted|reserved|priority|preference|"
+    r"citizen\w*|permanent residents?|nominated|nomination|must|cannot apply|may not apply|"
+    r"required to|need to be|not open|not accept\w*|limited to|residing in|studying in)\b", re.I,
+)
+
+
+def _catalogue_audience(text: str) -> str | None:
+    """A project supervisor's prerequisites do not describe the whole intake."""
+    if "Research Projects" not in text:
+        return None
+    projects = re.search(r"\bResearch Projects:? Project 0?1:", text)
+    if (not projects or not re.search(_RESEARCH_TITLE, text[:projects.start()])
+            or not re.search(r"\bProject 0?2:", text[projects.end():])):
+        return None
+    # For this page structure a failed match must not fall through to the
+    # sentence scorer, which would promote a single project's prerequisites.
+    intros = list(_CATALOGUE_INTRO.finditer(text))
+    if len(intros) != 1 or intros[0].end() > projects.start():
+        return ""
+    intro, = intros
+    before, after = text[:projects.start()], text[projects.end():]
+    if _archived(before) or _UNRELATED.search(intro["quote"]):
+        return ""
+    dates = _date_ranges(intro["dates"])
+    if len(dates) != 1:
+        return ""
+    start, end, span = dates[0]
+    if not (start < end and start.year == end.year == int(intro["year"]) and span == intro["dates"]):
+        return ""
+    sections = after.split("Student Applications ")
+    if len(sections) != 2 or not sections[1].startswith(f"The {intro['code']} {intro['year']} "):
+        return ""
+    for section in (before, sections[1]):
+        if any(cue.search(section) for cue in (_CATALOGUE_LIMIT, _LABEL, _INVITE, _AUDIENCE)):
+            return ""
+    return intro["quote"]
+
+
 def programme_audience(text: str) -> str:
     """Keep attached restrictions, including semicolon lists. Never clip at a word budget."""
     if not _LEVEL.search(text):
         return _membership_quota(text)
+    if (catalogue := _catalogue_audience(text)) is not None:
+        return catalogue
     # A joint FAQ heading can introduce several eligibility conditions and
     # then a separate checklist. Keep the whole answer, including exceptions.
     faq = re.compile(
