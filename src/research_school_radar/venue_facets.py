@@ -75,13 +75,13 @@ _CITY_COUNTRIES = {
     "Hildesheim, Lower Saxony, DE": ("Germany", "Hildesheim"),
     "in Frankfurt am Main": ("Germany", "Frankfurt am Main"),
     "at Stony Brook University": ("United States", "Stony Brook"),
-    "Chicago, IL": ("United States", "Chicago"),
-    "Boulder, Colorado": ("United States", "Boulder"),
-    "Boulder, CO": ("United States", "Boulder"),
-    "Tempe, AZ": ("United States", "Tempe"),
-    "Tuscaloosa, Alabama": ("United States", "Tuscaloosa"),
-    "Princeton, New Jersey": ("United States", "Princeton"),
-    "Kingston, Rhode Island": ("United States", "Kingston"),
+}
+# A postal abbreviation alone can also identify a country (DE, IL, IN, etc.).
+# Keep abbreviated city/state pairs explicit. Full state names are handled below.
+_US_POSTAL_CITIES = {
+    "AZ": {"Tempe"}, "CO": {"Boulder"}, "IL": {"Chicago", "Urbana"}, "ME": {"Portland"},
+    "NY": {"Schenectady", "New York"}, "OH": {"Athens"}, "OR": {"Corvallis"},
+    "VA": {"Richmond"}, "WV": {"Morgantown"},
 }
 _REGIONS = {"Europe", "North America", "Asia", "Africa", "Latin America", "Global", "Oceania"}
 _VENUE = re.compile(
@@ -101,6 +101,7 @@ _REGION_LABELS = {
         "Washington", "West Virginia", "Wisconsin", "Wyoming",
     },
     "Canada": {"Ontario", "British Columbia", "Québec", "Quebec", "Alberta"},
+    "Greece": {"Attica"},
     "Japan": {"Chiba", "Okinawa"},
     "India": {"Meghalaya"},
     "Czechia": {"Krkonoše"},
@@ -109,8 +110,9 @@ _ON_SITE = re.compile(
     r"\b(?i:on[ -]?site in|on campus in|(?:school|program(?:me)?) (?:is|will be) held in|"
     r"(?:program(?:me)?|school) takes place in|at the University of [\w ]{1,60} in|"
     r"facility is located in (?:the [\w ]{1,40} community of )?|venue:|location:)"
-    r"\s*([A-Z][\w' -]{1,38}(?:, [A-Z][\w -]{1,28}?)?)(?=[.,;]| for (?:the |this )?(?:school|program)|$)"
-    r"|\b20\d\d ([\w -]{3,60}) Call for applications\b"
+    r"\s*(?P<place>[A-Z][\w' -]{1,38}(?:, [A-Z][\w -]{1,28}?)?)(?: \((?P<country>[A-Z][\w -]{1,28})\)|"
+    r"(?=[.,;]| for (?:the |this )?(?:school|program)|$))"
+    r"|\b20\d\d (?P<venue>[\w -]{3,60}) Call for applications\b"
 )
 _REGION_COUNTRIES = {
     "North America": {"United States", "Canada", "Mexico"},
@@ -136,11 +138,37 @@ def _cities(parts: list[str], country: str) -> list[str]:
         if len(parts) < 2:
             return []
         name = parts[-2]
+    name = name.rsplit(" campus in ", 1)[-1]
+    if country == "United States" and name == "College Station":
+        return [name]
     if _VENUE.search(name) or name.casefold() in _ALIASES or re.search(r"\b[A-Z]{3,}\b", name):
         return []
     if re.search(r"\b(?:online|remote|virtual|in person|off-site|on-site|tbd)\b", name, re.I) or name in _REGIONS:
         return []
     return [v.removesuffix(" city") for v in name.split(" and ") if _CITY.fullmatch(v) and v[0].isupper()]
+
+
+def _us_locality(parts: list[str]) -> list[str]:
+    """Require a locality next to the state. Leave Georgia ambiguous without an explicit country."""
+    if len(parts) < 2:
+        return []
+    state = re.sub(r" \d{5}(?:-\d{4})?$", "", parts[-1])
+    if state in _REGION_LABELS["United States"] and state != "Georgia":
+        localities = _cities([parts[-2], state], "United States")
+        if all(word[0].isupper() for city in localities for word in city.split()):
+            return localities
+    if parts[-2] in _US_POSTAL_CITIES.get(state, ()):
+        return [parts[-2]]
+    return []
+
+
+def _country_label(part: str) -> str | None:
+    if direct := _ALIASES.get(part.casefold()):
+        return direct
+    # Keep the rules anchored to a complete location field. Do not scan free prose.
+    label = re.sub(r"^(?:northern|southern|western|eastern|central) ", "", part, flags=re.I)
+    label = re.sub(r" [–—-] [\w’' -]{1,55} [Cc]ampus$", "", label)
+    return _ALIASES.get(label.casefold())
 
 
 def _from_location(place: str) -> VenueFacets:
@@ -151,6 +179,7 @@ def _from_location(place: str) -> VenueFacets:
         country, cities = _SITES[place]
         return VenueFacets((country,), cities, venues, "named_location")
     countries, cities = [], []
+    explicit_country = False
     # Split "Berlin, Germany and Lyon, France" after the first country,
     # but preserve "Boston and Cambridge, Massachusetts, USA".
     place = re.sub(
@@ -160,16 +189,25 @@ def _from_location(place: str) -> VenueFacets:
     )
     for segment in _SPLIT.split(place):
         parts = [part.strip().rstrip(".") for part in re.split(r"[(),]", segment) if part.strip()]
+        if parts and parts[-1].endswith(" USA") and parts[-1][:-4] in _REGION_LABELS["United States"]:
+            parts[-1:] = [parts[-1][:-4], "USA"]
+        before = len(countries)
         for index, part in enumerate(parts):
-            if country := _ALIASES.get(part.casefold()):
+            if country := _country_label(part):
                 countries.append(country)
                 cities.extend(_cities(parts[:index], country))
             elif " and " in part:
                 labels = [_ALIASES.get(x.casefold()) for x in part.split(" and ")]
                 if all(labels):
                     countries.extend(labels)
+        if len(countries) > before:
+            explicit_country = True
+        elif localities := _us_locality(parts):
+            countries.append("United States")
+            cities.extend(localities)
     if countries:
-        return VenueFacets(tuple(dict.fromkeys(countries)), tuple(dict.fromkeys(cities)), venues, "country_label")
+        basis = "country_label" if explicit_country else "named_location"
+        return VenueFacets(tuple(dict.fromkeys(countries)), tuple(dict.fromkeys(cities)), venues, basis)
     for suffix, (country, city) in _CITY_COUNTRIES.items():
         if re.search(rf"(?:^|[ ,]){re.escape(suffix)}(?: \d{{5}})?$", place):
             return VenueFacets((country,), (city,), venues, "named_location")
@@ -185,14 +223,24 @@ def venue_facets(candidate: Candidate) -> VenueFacets:
     text = candidate.mode_evidence
     if not text or candidate.is_online_only:
         return result
-    matches = list(_ON_SITE.finditer(text))
-    if len(matches) != 1:
-        return result
-    match = matches[0]
-    context = text[max(0, match.start() - 80):match.end()+45]
-    if re.search(r"\b(?:not|never|remote|optional|previous(?:ly)?|last year|formerly|virtual)\b", context, re.I):
-        return result
-    evidence = _from_location(match[1] or match[2])
+    named = text.strip().rstrip(".")
+    if named in _SITES and re.search(r"\b(?:sites?|campus)\b", named, re.I):
+        evidence = _from_location(named)
+    else:
+        matches = list(_ON_SITE.finditer(text))
+        if len(matches) != 1:
+            return result
+        match = matches[0]
+        context = text[max(0, match.start() - 80):match.end()+45]
+        if re.search(r"\b(?:no|not|never|remote|optional|previous(?:ly)?|last year|formerly|virtual|tentative)\b",
+                     context, re.I):
+            return result
+        location = match["place"] or match["venue"]
+        if country := match["country"]:
+            if country.casefold() not in _ALIASES or re.match(r"\s*(?:[/&]|(?:and|or)\b)", text[match.end():], re.I):
+                return result
+            location = f"{location}, {country}"
+        evidence = _from_location(location)
     if len(evidence.countries) != 1:
         return result
     if place not in {"", "Global"} and evidence.countries[0] not in _REGION_COUNTRIES.get(place, ()):

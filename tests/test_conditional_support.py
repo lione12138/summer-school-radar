@@ -1,9 +1,13 @@
+from datetime import date
 from types import SimpleNamespace
 
 import pytest
 
+from research_school_radar.extract import sample_candidate
 from research_school_radar.financial_normalization import financial_terms, recommendation_funding
 from research_school_radar.linked_costs import cost_fields
+from research_school_radar.publication import public_tier
+from research_school_radar.run_date import evaluation_date
 
 
 def _record(evidence, scope=""):
@@ -35,6 +39,34 @@ _EXCLUSIONS = (
     "Local living expenses (such as meals and local transportation) are not covered by the host research group. "
     "Insurance costs are not reimbursed by the host research group."
 )
+_EXTERNAL_TRAVEL = "The travel grants are funded and administered exclusively by the organisations listed."
+
+
+@pytest.mark.parametrize("quote", [
+    _EXTERNAL_TRAVEL,
+    "Travel Grants Organisations that offer travel grants: Association A (applications via this form ) "
+    "Foundation B " + _EXTERNAL_TRAVEL,
+])
+def test_independently_administered_travel_grants_are_not_part_of_admission(quote):
+    with evaluation_date(date(2026, 12, 29)):
+        row = sample_candidate({})
+        row.fee, row.fee_eur, row.fee_evidence = "free of charge", 0, "free of charge"
+        row.funding_type, row.funding_evidence, row.funding_scope = ["travel grant"], quote, ""
+        assert public_tier(row) == "competitive"
+    terms = financial_terms(row)
+    assert terms.support_status == terms.travel_support == "conditional"
+    assert not recommendation_funding(row)
+    assert row.funding_evidence == quote
+
+
+@pytest.mark.parametrize("quote", [
+    "Travel grants are funded by the organisations listed.",
+    "All admitted participants receive a travel grant. " + _EXTERNAL_TRAVEL,
+    _EXTERNAL_TRAVEL + " The grants are guaranteed to every student.",
+])
+def test_sponsorship_alone_does_not_restrict_a_travel_award(quote):
+    terms = financial_terms(_record(quote))
+    assert terms.support_status == terms.travel_support == "offered"
 
 
 def test_nonresident_claim_is_limited_to_the_same_city_as_the_free_college_accommodation():

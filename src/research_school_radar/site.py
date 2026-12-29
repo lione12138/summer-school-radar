@@ -256,6 +256,10 @@ def write_site(
         warn_localization_issues(topic_html, f"topics/{facet.key}.html", i18n_source)
         write_text_atomic(topic_dir / f"{facet.key}.html", topic_html)
 
+    public_api = public_api_payload(
+        detail_candidates, programme_by_edition, upcoming_candidates=homepage_candidates, scan_manifest=scan_manifest,
+    )
+    guide_links, related_guides = write_guides(output_dir, public_api, detail_candidates, i18n_source=i18n_source)
     detail_dir = output_dir / "opportunities"
     detail_dir.mkdir(parents=True, exist_ok=True)
     for candidate in detail_candidates:
@@ -264,12 +268,10 @@ def write_site(
             candidate,
             site_config or {},
             programme_href=f"../{programme_href}" if programme_href else "",
+            related_guides=related_guides.get(edition_identity(candidate)),
         )
         warn_localization_issues(detail_html, candidate_detail_filename(candidate), i18n_source)
         write_text_atomic(detail_dir / candidate_detail_filename(candidate), detail_html)
-    public_api = public_api_payload(
-        detail_candidates, programme_by_edition, upcoming_candidates=homepage_candidates, scan_manifest=scan_manifest,
-    )
     write_text_atomic(
         public_api_dir / "opportunities.json",
         json.dumps(public_api, indent=2, ensure_ascii=False),
@@ -287,7 +289,6 @@ def write_site(
                         public_location=_public_location, topics_label=topics_label),
         )
     write_text_atomic(output_dir / "robots.txt", robots_txt())
-    guide_links = write_guides(output_dir, public_api, detail_candidates, i18n_source=i18n_source)
     write_text_atomic(output_dir / "favicon.svg", favicon_svg())
     _copy_og_image(output_dir)
     _copy_verification_files(output_dir)

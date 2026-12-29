@@ -797,11 +797,28 @@ The Europe guide separates supported summer schools from competitive awards.
 The Asia guide requires an explicit, unconditional registration waiver and
 a single zero fee. The undergraduate guide requires a summer research
 programme with an explicit undergraduate applicant group in its eligibility
-text. `site_guides.py` orders entries by funding tier and deadline. A guide
+text. The worldwide guide requires a statement in eligibility inviting
+applicants worldwide. A grant or a past cohort described as international
+does not qualify. The Germany guide requires a German venue and stated
+applicant criteria. The mathematics grants guide requires mathematics as a
+primary topic, stated applicant criteria, competitive support and a cited
+funding passage.
+
+An edition can answer several questions. `site_guides.py` orders entries by
+funding tier and deadline and passes the matching guides back to each open
+edition for comparison. A guide
 with fewer than two distinct programmes stays available at its stable URL
 with `noindex` and drops out of navigation, the sitemap and `llms.txt`.
-Release checks compare entries, deadlines, source links and structured lists
-with the public API and the evidence in the localized edition pages.
+Release checks compare entries, deadlines, citations, structured lists and
+links in both directions with the public API and localized editions.
+
+An eligibility summary can link to a separate same-host HTTPS page.
+Discovery records require a verified quotation for this link. An archived
+edition retains a safe eligibility reference but drops guide links.
+Travel awards administered exclusively by outside organizations are grouped
+with conditional support when the evidence only refers applicants to those
+awards. Venue filters accept explicit country labels, unambiguous US
+city/state pairs and single attendance statements consistent with the region.
 
 In `api/opportunities.json`, `_citation` documents the edition URLs under
 `language_urls.en` and `language_urls.zh-Hans`, the organizer's `source_url`

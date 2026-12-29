@@ -120,6 +120,16 @@
   text-underline-offset: 4px;
 }
 .detail-panel .source-link:hover, .funding-context:hover { color: var(--signal); }
+.related-guides .source-link {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 8px;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+}
+.related-guides .source-link:is(:hover, :focus-visible) { text-decoration: underline; }
+.related-guides .icon { flex-shrink: 0; color: var(--signal); }
 .detail-panel > summary, .evidence-item summary, .decision-card .session-list summary {
   cursor: pointer;
   font-weight: 600;

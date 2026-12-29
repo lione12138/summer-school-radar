@@ -62,6 +62,12 @@ _SUPPORT_REFERRAL = re.compile(
     r"\b(?:see|refer to|visit|consult)\b[^.]{0,100}\b(?:support page|funding page|"
     r"website|information on (?:available )?(?:waivers?|fee waivers?|grants?|scholarships?))\b", re.I,
 )
+# A list of outside grant administrators is not an award to admitted students.
+# Match the complete referral so a separate promise of support still counts.
+_EXTERNAL_TRAVEL_GRANTS = re.compile(
+    r"(?:(?![^.;!?]*\bguaranteed\b)[^.;!?]{0,400}\bapplications? (?:via|through) (?:this |the )?form\b[^.;!?]{0,150} )?"
+    r"(?:the )?travel grants are funded and administered exclusively by the organi[sz]ations listed\.?", re.I,
+)
 
 _CURRENCY = r'EUR|USD|GBP|CHF|CNY|RMB|JPY|INR|KRW|SGD|AUD|CAD'
 _STIPEND_USE = re.compile(
@@ -188,7 +194,7 @@ def financial_terms(candidate: Candidate) -> FinancialTerms:
         status = 'not_offered'
     elif candidate.funding_available is not True or not candidate.funding_evidence.strip():
         status = 'unknown'
-    elif _CONDITIONAL.search(conditions):
+    elif _CONDITIONAL.search(conditions) or _EXTERNAL_TRAVEL_GRANTS.fullmatch(candidate.funding_evidence.strip()):
         status = 'conditional'
     elif _SUPPORT_REFERRAL.search(candidate.funding_evidence):
         status = 'unknown'

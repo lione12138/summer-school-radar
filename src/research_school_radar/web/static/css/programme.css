@@ -157,6 +157,8 @@ html[lang|="zh"] .topic-group .edition-card h3 { font: 700 1.1875rem/1.5 var(--s
 }
 
 .guide-requirements { margin-top: 8px; }
+.guide-condition { font-size: .9375rem; font-weight: 600; color: var(--ink); margin: 8px 0 0; }
+.guide-condition + .guide-requirements { margin-top: 0; }
 .guide-requirements summary { width: fit-content; color: var(--accent-ink); cursor: pointer; padding: 8px 0; font-weight: 600; }
 .guide-requirements p { margin: 4px 0; padding-inline-start: 16px; border-inline-start: 2px solid var(--line); }
 .research-guide .edition-deadline time { white-space: nowrap; font-variant-numeric: tabular-nums; }

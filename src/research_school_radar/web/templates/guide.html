@@ -16,6 +16,9 @@
   {% macro tier_label(key) -%}<span data-i18n="dir.{{ key }}">{{ key }}</span>{%- endmacro %}
   {% set europe = guide.key == "europe-summer-schools" %}
   {% set asia = guide.key == "asia-free-registration" %}
+  {% set worldwide = guide.key == "worldwide-applications" %}
+  {% set germany = guide.key == "germany-research" %}
+  {% set mathematics = guide.key == "mathematics-grants" %}
   {{ nav|safe }}
   <header class="programme-hero" id="top">
     <div class="wrap">
@@ -29,6 +32,12 @@
           "怎样判断欧洲暑校是否提供全奖？先逐项核对参加费、住宿、餐食和往返差旅。即使项目提供差旅补助，也可能只报销部分费用。") }}
         {% elif asia %}{{ say("Each school or short course below explicitly waives registration fees. You still need to register. Travel and accommodation may require a separate grant application.",
           "以下暑校和短期科研课程的官方材料均明确免注册费。参加者仍需办理报名手续，差旅和住宿补助可能要另行申请。") }}
+        {% elif worldwide %}{{ say("These programmes explicitly invite applications from around the world. Check your degree and university first. Some awards are reserved for students at partner institutions, even when admission is open worldwide.",
+          "以下项目明确接受全球申请。先看专业、年级和所在院校是否符合要求，再看资助范围。有些项目面向全球招生，但只向合作院校的学生提供补助。") }}
+        {% elif germany %}{{ say("Compare programmes held in Germany that specify who can apply. Look for the difference between a research stipend, free tuition and help with living costs.",
+          "这里收录在德国举办、已公布申请条件的暑校和短期科研项目。请分别核对科研津贴、学费减免和生活补贴，估算自己需要承担的费用。") }}
+        {% elif mathematics %}{{ say("Some mathematics schools require a nomination from your department. Others accept direct applications but restrict who can receive travel support. Check both rules before making travel plans.",
+          "申请数学暑校前，先看是否需要院系提名，再看自己能否申请差旅补助。部分学校接受来自不同地区的学生，但会按所在地区限制资助资格。") }}
         {% else %}{{ say("These summer research programmes explicitly invite undergraduate applicants. Check your year of study, university location and citizenship or residency against each programme’s requirements.",
           "以下暑期科研项目的申请条件明确提及在读本科生。请逐项核对年级、就读院校所在地以及国籍或居住身份限制。") }}{% endif %}
       </p>
@@ -76,8 +85,15 @@
                 {% else %}
                   <p class="subject-finance">{{ say(item.financial_summary, item.financial_summary_zh) }}</p>
                 {% endif %}
-                {% if guide.anchor == "eligibility" %}
-                  <details class="guide-requirements">
+                {% if entry.condition %}
+                  <p class="guide-condition">
+                    {% if entry.condition == "partners" %}{{ say("Funding is limited to students from partner universities.", "这项资助仅面向项目合作院校的学生。") }}
+                    {% elif entry.condition == "imu" %}{{ say("Funding is restricted to participants from developing countries under the IMU classification.", "仅限来自国际数学联盟（IMU）所列发展中国家的参加者申请资助。") }}
+                    {% elif entry.condition == "nomination" %}{{ say("Ask your Director of Graduate Studies for a nomination.", "需由所在院系的研究生项目负责人提名。") }}{% endif %}
+                  </p>
+                {% endif %}
+                {% if item.eligibility %}
+                  <details class="guide-requirements"{% if worldwide or germany %} open{% endif %}>
                     <summary>{{ say("Who can apply?", "查看资格限制") }}</summary>
                     <p>{{ say(item.eligibility, item.eligibility_zh) }}</p>
                   </details>
@@ -85,11 +101,15 @@
               </div>
               <div class="card-actions">
                 <span class="edition-deadline">{% if entry.session_deadlines %}{{ say("Latest session deadline", "最晚时段截止") }}
+                {% elif entry.condition == "nomination" %}{{ say("Deadline", "截止日期") }}
                 {% else %}{{ say("Apply by", "申请截止") }}{% endif %} <time datetime="{{ item.application_deadline }}">{{ item.application_deadline }}</time></span>
                 <a class="return-link" href="{{ entry.href }}#{{ guide.anchor }}">
-                  {% if europe %}{{ say("Funding evidence", "资助依据") }}{% elif asia %}{{ say("Fee evidence", "费用依据") }}{% else %}{{ say("Eligibility", "申请条件") }}{% endif %}{{ icon("arrow") }}
+                  {% if guide.anchor == "evidence-funding" %}{{ say("Funding evidence", "资助依据") }}{% elif asia %}{{ say("Fee evidence", "费用依据") }}{% else %}{{ say("Eligibility", "申请条件") }}{% endif %}{{ icon("arrow") }}
                 </a>
-                <a class="return-link" href="{{ entry.proof }}" rel="noopener">{{ say("Official source", "官方原文") }} ↗</a>
+                {% if entry.funding_url and guide.anchor != "evidence-funding" %}
+                  <a class="return-link" href="{{ entry.href }}#evidence-funding">{{ say("Funding evidence", "资助依据") }}{{ icon("arrow") }}</a>
+                {% endif %}
+                <a class="return-link guide-source" href="{{ entry.proof }}" rel="noopener">{{ say("Official source", "官方原文") }} ↗</a>
               </div>
             </article>
           {% endfor %}
@@ -104,6 +124,12 @@
           "官网提到费用减免时，先看是面向所有录取者，还是只有少数奖学金名额。差旅按实报销时，还要确认报销上限和到账时间。") }}</p>
           {% elif asia %}<p>{{ say("A free application form alone does not qualify a course for this list. The fee evidence link opens the specific registration policy, which may cover several schools.",
           "仅免申请费的课程不会列入本页。点击「费用依据」可查阅具体的注册政策，部分系列课程共用一份政策。") }}</p>
+          {% elif worldwide %}<p>{{ say("Check whether the organizer gives priority by citizenship or by university location. If a travel allowance is listed, confirm whether it covers the international part of your trip.",
+          "录取优先条件可能看国籍，也可能看就读院校所在地。若有差旅补助，请确认是否包含国际航段。") }}</p>
+          {% elif germany %}<p>{{ say("If the host arranges a room, check whether rent comes out of your stipend. Ask which nights are covered and whether you need to pay a deposit.",
+          "主办方安排住宿时，请核对房租是否要从津贴中支付、覆盖哪些晚上的住宿，以及是否需要预付押金。") }}</p>
+          {% elif mathematics %}<p>{{ say("When a nomination is required, ask your department about its internal deadline and available places. For travel support, check the reimbursement cap and prepare a cost estimate.",
+          "需要提名的项目，请提前询问院系内部截止日期和剩余名额。申请差旅补助时，先核对报销上限并准备行程预算。") }}</p>
           {% else %}<p>{{ say("If you graduate before the programme starts, check when student status is required. Some schools require enrolment through the end of the research period.",
           "如果你将在项目开始前毕业，请特别核对学籍要求的时间点。有些项目要求在整个科研期间保持在读身份。") }}</p>{% endif %}
           {% for other in others %}<a class="return-link" href="{{ other.guide.key }}.html">{{ say(other.guide.en, other.guide.zh) }}{{ icon("arrow") }}</a>{% endfor %}

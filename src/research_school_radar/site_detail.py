@@ -2,8 +2,10 @@ from __future__ import annotations
 
 from datetime import date
 from typing import Any
+from urllib.parse import urlsplit
 
 from .evidence import document_key, evidence_url, is_discovery_track, registered_attendance_quote, supplement_sources
+from .guide_selection import Guide
 from .localization import attendance_label, date_zh, financial_summary_zh, mode_zh, status_zh, topics_label_zh
 from .models import Candidate
 from .detail_content import normalize_detail_sections
@@ -42,6 +44,32 @@ EVIDENCE_FIELDS = (
     ("mode", "detail.attendance.evidence", "Attendance details"),
     ("application_instructions", "detail.track.application", "How to apply for this track"),
 )
+
+
+def eligibility_reference(primary: str, origin: str) -> str:
+    """Keep a same-host eligibility link attached to its original edition."""
+    primary = safe_external_url(primary)
+    origin = safe_external_url(origin)
+    if not primary or not origin or document_key(origin) == document_key(primary):
+        return primary
+    parts = urlsplit(origin)
+    if (parts.scheme == "https" and parts.hostname == urlsplit(primary).hostname
+            and parts.username is None and parts.port in (None, 443)):
+        return origin
+    return primary
+
+
+def eligibility_source_url(candidate: Candidate) -> str:
+    """A registered FAQ can support a summary without supplying a literal quote."""
+    primary = safe_external_url(candidate.source_url)
+    quote = candidate.evidence_excerpts.get("eligibility", "").strip()
+    if not primary or not (candidate.eligibility.strip() or quote):
+        return primary
+    if candidate.source_layer == "discovery":
+        if candidate.discovery_verified and quote:
+            return supplement_sources(candidate).get("eligibility") or primary
+        return primary
+    return eligibility_reference(primary, evidence_url(candidate, "eligibility"))
 
 
 def _official_evidence(candidate: Candidate) -> dict[str, dict[str, str]]:
@@ -90,6 +118,7 @@ def render_opportunity_detail(
     site_config: dict[str, Any] | None = None,
     *,
     programme_href: str = "",
+    related_guides: list[Guide] | None = None,
 ) -> str:
     official = safe_external_url(candidate.application_link) or safe_external_url(candidate.source_url)
     status_label, status_class = candidate_status(candidate)
@@ -168,6 +197,8 @@ def render_opportunity_detail(
         deadline=bilingual(deadline, deadline_cn),
         mode=bilingual(mode or "Mode uncertain", mode_cn),
         summary=bilingual(summary, candidate.summary_zh),
+        eligibility_source=eligibility_source_url(candidate),
+        related_guides=related_guides,
         eligibility=bilingual(
             eligibility or "No specific eligibility criteria were confirmed in the available evidence.",
             candidate.eligibility_zh or ("" if eligibility else "现有官方资料中未核实到具体资格限制。"),

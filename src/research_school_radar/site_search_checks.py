@@ -7,7 +7,7 @@ from urllib.parse import unquote
 
 from bs4 import BeautifulSoup
 
-from .guide_selection import GUIDES, select_guide
+from .guide_selection import GUIDES, select_guides
 from .site_funding_guide import TIERS
 from .site_seo import SITE_URL
 
@@ -18,21 +18,26 @@ class GuideChecks:
     def __init__(self):
         self.pages = {}
         self.evidence = {}
+        self.related = {}
 
     def observe(self, relative: str, doc: BeautifulSoup) -> None:
         if relative.startswith(("guides/", "en/guides/", "zh/guides/")):
             self.pages[relative] = doc
         elif relative.startswith(("en/opportunities/", "zh/opportunities/")):
+            self.related[relative] = Counter(a["href"] for a in doc.select(".related-guides a[href]"))
             evidence = {}
             for quote in doc.select(".evidence-item[id] blockquote[cite]"):
                 key = quote.parent["id"].removeprefix("evidence-")
                 evidence[key] = {"text": quote.get_text(strip=True), "url": quote["cite"]}
-            if not doc.find(id="eligibility"):
-                evidence["missing-eligibility"] = True
+            eligibility = doc.find(id="eligibility")
+            if eligibility:
+                source = eligibility.select_one("a.eligibility-source[href]")
+                evidence["eligibility_link"] = source["href"] if source else ""
             self.evidence[relative] = evidence
 
     def validate(self, api: dict) -> list[str]:
         errors = []
+        related = {}
         for prefix, tag in (("", "en"), ("en/", "en"), ("zh/", "zh-Hans")):
             expected = {guide: {} for guide in GUIDES}
             for item in api.get("opportunities", []):
@@ -41,13 +46,16 @@ class GuideChecks:
                 try:
                     url = item["language_urls"][tag]
                     evidence = self.evidence.get(unquote(url.removeprefix(SITE_URL)), {})
-                    guide = select_guide(item, evidence, api["deadline_refresh_date"])
-                    if guide:
-                        if guide.anchor == "eligibility" and "missing-eligibility" in evidence:
-                            errors.append(f"missing guide eligibility: {url}")
-                        field = guide.anchor.removeprefix("evidence-")
-                        proof = evidence.get(field, {}).get("url") or item["source_url"]
-                        expected[guide][item["edition_id"]] = (item, proof)
+                    for guide in select_guides(item, evidence, api["deadline_refresh_date"]):
+                        if guide.anchor == "eligibility":
+                            if "eligibility_link" not in evidence:
+                                errors.append(f"missing guide eligibility: {url}")
+                            proof = evidence.get("eligibility_link") or item["source_url"]
+                        else:
+                            proof = evidence[guide.anchor.removeprefix("evidence-")]["url"]
+                        funded = item["funding_tier"] in {"funded", "competitive"}
+                        needs_funding = funded and bool(evidence.get("funding", {}).get("url"))
+                        expected[guide][item["edition_id"]] = (item, proof, needs_funding)
                 except (KeyError, TypeError, AttributeError):
                     errors.append(f"invalid guide data: {item.get('edition_id')}")
             for guide, rows in expected.items():
@@ -60,18 +68,24 @@ class GuideChecks:
                 if Counter(card["data-edition"] for card in cards) != Counter(rows.keys()):
                     errors.append(f"guide editions mismatch: {path}")
                     continue
-                indexable = len({row["programme_id"] for row, _ in rows.values()}) >= 2
+                indexable = len({row["programme_id"] for row, _, _ in rows.values()}) >= 2
                 if indexable == bool(doc.select_one('meta[name=robots][content*="noindex"]')):
                     errors.append(f"guide indexing mismatch: {path}")
                 urls = []
                 for card in cards:
-                    item, proof = rows[card["data-edition"]]
+                    item, proof, needs_funding = rows[card["data-edition"]]
                     url = item["language_urls"][tag]
+                    if prefix and indexable:
+                        detail = unquote(url.removeprefix(SITE_URL))
+                        related.setdefault(detail, Counter())["../" + guide.path] += 1
                     urls.append(url)
                     target = "../" + url.removeprefix(SITE_URL + ("zh/" if tag == "zh-Hans" else "en/"))
                     links = {link.get("href") for link in card.find_all("a", href=True)}
                     deadline = card.select_one(".edition-deadline time")
-                    if (not {target, target + "#" + guide.anchor, proof} <= links
+                    source = card.select_one("a.guide-source[href]")
+                    if (not {target, target + "#" + guide.anchor} <= links
+                            or not source or source["href"] != proof
+                            or (needs_funding and target + "#evidence-funding" not in links)
                             or not card.find_parent("section", id=item["funding_tier"])
                             or not deadline or deadline.get("datetime") != item["application_deadline"]
                             or deadline.get_text(strip=True) != item["application_deadline"]):
@@ -83,6 +97,9 @@ class GuideChecks:
                             errors.append(f"guide list mismatch: {path}")
                     except (AttributeError, TypeError, KeyError, ValueError):
                         errors.append(f"invalid guide list: {path}")
+        for detail in sorted(self.related.keys() | related.keys()):
+            if self.related.get(detail, {}) != related.get(detail, {}):
+                errors.append(f"related guides mismatch: {detail}")
         return errors
 
 

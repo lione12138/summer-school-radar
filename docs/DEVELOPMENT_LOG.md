@@ -2124,3 +2124,18 @@ was a summer school. We label the other four as research training.
 The European listings did not establish universal coverage of fees, meals,
 lodging and return travel. Keep award conditions visible and link directly
 to the relevant evidence. The selection rules affect these guides alone.
+
+## 2026-12-29 · Eligibility, location and funding across guides
+
+On the same 208 open editions, the venue changes increased the number with
+a country from 101 to 122. The worldwide, Germany and mathematics grants
+guides returned 6, 7 and 19 entries respectively. All six guides together
+covered 80 distinct editions. They overlap because a school can welcome
+applicants worldwide but limit travel support to partner universities.
+Use the same selection for the comparison links on edition pages.
+
+Where a registered source provided a separate eligibility page without a
+literal quotation, the previous link went to the general announcement.
+Preserve the specific link with the summary without inventing a quotation.
+The JRC school was the only open edition to change funding tiers. Its travel
+grants are separately administered by external organizations.

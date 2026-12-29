@@ -7,6 +7,7 @@ import pytest
 
 from research_school_radar.extract import sample_candidate
 from research_school_radar.filter import apply_hard_filters
+from research_school_radar.guide_selection import ASIA, EUROPE, GERMANY, MATH, WORLDWIDE, select_guides
 from research_school_radar.run_date import evaluation_date
 from research_school_radar.site import write_site
 from research_school_radar.site_integrity import validate_site
@@ -112,3 +113,91 @@ def test_europe_support_and_undergraduate_rules(tmp_path):
     detail = tmp_path / url.removeprefix(SITE_URL)
     detail.write_text(detail.read_text(encoding="utf8").replace('id="eligibility"', ''), encoding="utf8")
     assert f"missing guide eligibility: {url}" in validate_site(tmp_path, require_publish_clean=False)
+
+
+def entry(**overrides):
+    return {
+        "title": "Summer School in Geometry", "type": "summer school", "primary_topics": ["mathematics"],
+        "application_status": "open", "application_deadline": "2027-01-02", "funding_tier": "competitive",
+        "source_url": "https://example.edu", "countries": ["Germany"], "eligibility": "Open to students worldwide.",
+        **overrides,
+    }
+
+
+GRANT = {"funding": {"text": "A limited number of travel grants is available.", "url": "https://example.edu"}}
+
+
+@pytest.mark.parametrize("text", [
+    "Applications are open to students from all countries.",
+    "The program is open to upper-level students from around the world who study physics.",
+    "Even though the programme is open to students of any nationality, preference goes to local students.",
+    "Taught in English; open to applicants worldwide.",
+    "The school is open to undergraduate students from universities worldwide.",
+    "Graduate students worldwide studying rotating fluids.",
+])
+def test_worldwide_requires_a_statement_about_applicants(text):
+    assert WORLDWIDE in select_guides(entry(eligibility=text), {}, "2027-01-02")
+
+
+@pytest.mark.parametrize("text", [
+    "Open to international students studying in the United States.",
+    "Applications are open to students worldwide except students from outside the EU.",
+    "Open to students worldwide. Applicants must be enrolled in Canada.",
+    "Open to applicants worldwide. Only US citizens may apply.",
+    "Open to applicants worldwide, but U.S. citizenship is required.",
+    "Open to applicants worldwide from US universities.",
+    "The course is not open to applicants worldwide.",
+    "The travel scholarship is open to applicants worldwide.",
+    "The program was open to students worldwide last year.",
+    "Previous cohorts included students from universities worldwide.",
+    "The school has speakers from all countries.", "No program is open to students worldwide.", "",
+])
+def test_international_marketing_history_and_local_restrictions_are_not_global_calls(text):
+    assert WORLDWIDE not in select_guides(entry(eligibility=text), GRANT, "2027-01-02")
+
+
+def test_independent_country_subject_and_eligibility_gates():
+    day = "2027-01-02"
+    assert set(select_guides(entry(), GRANT, day)) == {GERMANY, WORLDWIDE, MATH, EUROPE}
+    assert select_guides(entry(), GRANT, "2027-01-03") == []
+    assert select_guides(entry(application_status="closed"), GRANT, day) == []
+    assert select_guides(entry(eligibility="See programme page."), GRANT, day) == [EUROPE]
+    assert GERMANY not in select_guides(entry(countries=["Germany", "Japan"]), GRANT, day)
+    assert GERMANY not in select_guides(entry(countries=[], organizer="Germany"), GRANT, day)
+    assert MATH not in select_guides(entry(primary_topics=["biology"], topics=["mathematics"]), GRANT, day)
+    assert MATH not in select_guides(entry(funding_tier="funded"), GRANT, day)
+    assert MATH not in select_guides(entry(), {"funding": {"url": "https://example.edu", "text": ""}}, day)
+    fee = {"fee": {"url": "https://example.edu", "text": "No registration fee."}}
+    row = entry(countries=["Nepal"], eligibility="Graduate students", fee_eur=0,
+                financial_terms={"fee_status": "stated", "fee_options": []})
+    assert set(select_guides(row, {**GRANT, **fee}, day)) == {MATH, ASIA}
+
+
+def test_distinct_guides_share_an_edition_and_link_to_the_right_evidence(tmp_path):
+    faq = "https://example.edu/eligibility"
+    opts = dict(location="Berlin, Germany", funding_available=True, funding_type=["travel"],
+                funding_evidence="Competitive travel grants. Only students from the project's partner universities.",
+                funding_scope="Competitive travel grants.", topic_keywords=["mathematics"],
+                title="Mathematics Summer School", summary="A mathematics course in geometry and algebra.",
+                eligibility="Open to students worldwide.", eligibility_zh="面向全球学生。",
+                evidence_sources={"eligibility": faq})
+    write_site([school(i, **opts) for i in (1, 2)], [], tmp_path)
+    for lang in ("en", "zh"):
+        for guide in (WORLDWIDE, MATH, GERMANY, EUROPE):
+            relative = f"{lang}/{guide.path}"
+            page = read(tmp_path, relative)
+            assert len(page.select("#competitive article")) == 2, relative
+            assert page.select_one("link[rel=canonical]")["href"] == SITE_URL + relative
+            assert page.select_one('article a[href$="#evidence-funding"]')
+            assert ("合作院校" if lang == "zh" else "partner universities") in page.select_one(".guide-condition").text
+            if guide in (WORLDWIDE, GERMANY):
+                assert page.select_one("article a.guide-source")["href"] == faq
+                assert page.select_one("details.guide-requirements[open]")
+            else:
+                assert page.select_one("article a.guide-source")["href"].startswith("https://example.edu/event-")
+            assert read(tmp_path, f"{lang}/index.html").find("a", href=guide.path)
+        detail = read(tmp_path, lang + "/" + page.select_one("article h3 a")["href"].removeprefix("../"))
+        assert {link["href"] for link in detail.select(".related-guides a")} == {
+            "../" + guide.path for guide in (WORLDWIDE, MATH, GERMANY, EUROPE)
+        }
+    assert not validate_site(tmp_path, require_publish_clean=False)

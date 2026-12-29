@@ -16,7 +16,7 @@ from .localization import mode_zh, topics_label_zh
 from .programme_catalog import programme_path
 from .site_assets import render_template
 from .site_components import bilingual
-from .site_detail import EVIDENCE_FIELDS
+from .site_detail import EVIDENCE_FIELDS, eligibility_reference
 from .site_layout import footer_section, site_nav
 from .site_localization import language_urls
 from .site_programme import _edition_dates, _edition_deadline, _edition_status
@@ -181,6 +181,7 @@ def refresh_archive_detail(
         status_as_of=updated, deadline=bilingual(*deadline), deadline_iso=deadline_iso,
         has_session_deadlines=any(s.get("application_deadline") for s in edition.get("sessions") or [] if isinstance(s, dict)),
         summary=bilingual(*summary), eligibility=bilingual(*eligibility),
+        eligibility_source=eligibility_reference(source, _url(doc.select_one("#eligibility a.eligibility-source"))),
         evidence_items=_evidence(doc), detail_sections=_sections(doc, source), source_url=source,
         financial_summary=bilingual(*_pair(doc.select_one(".decision-value"), (
             edition.get("financial_summary") or "Fee not stated", edition.get("financial_summary_zh") or ""))),

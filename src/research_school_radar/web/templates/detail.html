@@ -104,7 +104,13 @@
       </aside>
       <div class="detail-stack">
         <section class="detail-panel anchor" id="overview" tabindex="-1"><h2 data-i18n="detail.overview">Overview</h2><p>{{ summary|safe }}</p></section>
-        <section class="detail-panel anchor" id="eligibility" tabindex="-1"><h2 data-i18n="detail.eligibility">Who should apply</h2><p>{{ eligibility|safe }}</p></section>
+        <section class="detail-panel anchor" id="eligibility" tabindex="-1">
+          <h2 data-i18n="detail.eligibility">Who should apply</h2>
+          <p>{{ eligibility|safe }}</p>
+          {% if eligibility_source and eligibility_source != source_url %}
+          <a class="source-link eligibility-source" href="{{ eligibility_source }}" target="_blank" rel="noopener">{{ text("Check the official eligibility requirements", "查看官网申请资格说明") }} ↗</a>
+          {% endif %}
+        </section>
         {% for section in detail_sections %}
         <section class="detail-panel programme-content" id="programme-content-{{ loop.index }}" tabindex="-1">
           <h2><span class="lang-en">{{ section.heading }}</span><span class="lang-zh">{{ section.heading_zh }}</span></h2>
@@ -131,6 +137,14 @@
           <p class="muted" data-i18n="detail.source.unavailable">No safe official URL is available for this record.</p>
           {% endif %}
         </section>
+        {% if related_guides %}
+        <nav class="detail-panel related-guides" aria-labelledby="related-guides-title">
+          <h2 id="related-guides-title">{{ text("Compare similar opportunities", "比较同类项目") }}</h2>
+          {% for guide in related_guides %}
+          <a class="source-link" href="../{{ guide.path }}">{{ text(guide.en, guide.zh) }}{{ icon("arrow") }}</a>
+          {% endfor %}
+        </nav>
+        {% endif %}
         <a class="detail-start" href="#edition-header">{{ icon("arrow") }}{{ text("Back to top", "返回顶部") }}</a>
       </div>
     </div>
