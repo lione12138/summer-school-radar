@@ -169,13 +169,16 @@ signal. Portuguese and Spanish school pages use labelled teaching periods
 separate from enrolment dates. Unresolved sessions stay out of this path.
 Weekly stipends and student awards do not establish participant fees.
 
-`record_audit.max_records` limits uncached records per run (120 in the
+`record_audit.max_records` limits uncached records per run (300 in the
 production profile, 80 when omitted),
 separately from the extraction page budget. Cached results are revalidated
 against the current evidence and rules. Reaching or passing an opening,
-deadline, programme or session date changes the audit cache key. If misses
-exceed the budget, the batch stops before any new record-audit request.
-Production still requires complete audit coverage to replace the last good snapshot.
+deadline, programme or session date changes the audit cache key. By default
+an over-budget batch stops before any new record-audit request.
+
+The production limit covers a cold start of the observed 266-record batch.
+It counts records. Retries on a record still obey `max_attempts`. Only a
+complete, validated audit can replace the previous snapshot.
 
 For product-level reasoning, successful experiments, failed experiments, and
 workflow tradeoffs, see `docs/DEVELOPMENT_LOG.md`.

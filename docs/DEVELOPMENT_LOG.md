@@ -2056,3 +2056,14 @@ records comprised 39 from new sources, 10 from continuing sources and two
 from discovery. Comparing only the directory totals would overstate the
 contribution of new sources. Preserve reports per synchronized full-scan
 commit, including queued pushes, and keep them outside the published site.
+
+The independent December 29 catch-up reached the final audit and stopped
+before any new record review. Of 266 candidates, 184 needed uncached reviews,
+above the configured 120. The preceding production manifest remained intact.
+Brave had returned HTTP 402, but Serper discovery and extraction completed.
+
+The maintainer chose a 300-record production ceiling to cover a cold start.
+The regression fixture simulates all 266 records without a cache and a
+repeat with 82 reusable and 184 new reviews. A 301-record cold batch still
+stops before any model calls. No changes to per-record retries, concurrency,
+extraction limits, evidence requirements or the publication gate were needed.
