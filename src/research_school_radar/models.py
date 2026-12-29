@@ -265,14 +265,18 @@ class Candidate:
                         f"otherwise {self.fee} · Apply on official page"
                     )
                 return "Registration-fee scholarship for selected participants · fee otherwise not stated"
+            from .application_pay import payment_note
+            if (not self.funding_scope or self.funding_scope == self.funding_evidence) and (pay := payment_note(self)):
+                return pay[0]
             if self.funding_scope:
                 if self.fee and self.fee_eur not in {None, 0}:
                     return f"{self.funding_scope} · otherwise {self.fee} · Apply on official page"
                 fee = "Fee EUR 0" if self.fee_eur == 0 else "Fee not stated"
                 return f"{fee} · {self.funding_scope}"
             funding_label = ", ".join(self.funding_type) or "Funding available"
-            amount = _money_amount(self.funding_evidence)
-            amount_text = amount or "amount not stated"
+            # A bare currency token may be a cap, a rate, an expense or one of
+            # several eligibility tracks. It cannot stand in for the offer.
+            amount_text = "Check award terms" if _money_amounts(self.funding_evidence) else "amount not stated"
             return f"{funding_label} · {amount_text} · Apply on official page"
         if self.fee_eur is not None:
             if self.fee_eur == 0:
@@ -288,15 +292,6 @@ class Candidate:
     def has_tiered_fee(self) -> bool:
         """Whether the official fee text carries multiple participant prices."""
         return len(_money_amounts(self.fee)) >= 2
-
-
-def _money_amount(value: str) -> str:
-    match = re.search(
-        r"(?:(?:EUR|USD|GBP|CHF|CNY|RMB|JPY|INR|KRW|SGD|AUD|CAD)\s?\d[\d,.]*|[€$£]\s?\d[\d,.]*)",
-        value,
-        flags=re.IGNORECASE,
-    )
-    return match.group(0) if match else ""
 
 
 def _money_amounts(value: str) -> list[str]:

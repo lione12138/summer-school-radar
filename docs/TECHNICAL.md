@@ -827,6 +827,23 @@ date, term or attendance period. `application_fees.py` checks prices and
 their qualifiers against the fee evidence before showing distinct rates.
 Lodging, meals and travel remain separate from the listed fee.
 
+The optional `pay` row uses the published unit and currency, including
+weekly rates, instalments, payment on completion and institutional limits.
+`stipend_terms.py` keeps payment details alongside its verified awards.
+`application_pay.py` also recognizes complete offers and checks the dates,
+payment period and any stated totals. The two language summaries no longer
+take the first currency token from an unrecognized paragraph. A participant
+budget can include travel or food. The site never adds those benefits to the
+award to estimate take-home pay.
+
+`application_board.py` and `application_travel.py` distinguish meals from
+allowances, free accommodation from reimbursement, travel limits from
+exceptional review thresholds and local transport from fares to the venue.
+Every row links to the supporting page. The comparison keeps the funding tier
+and omits a repeated summary only if its exact localized text already appears
+in a linked fee or pay row. These presentation rules do not change ranking
+or eligibility.
+
 `application_materials.py` captures literal lists on registered single-edition
 pages. Programme assembly preserves each quote's source. After extraction,
 `application_documents.py` can supplement a record from one registered,
@@ -845,6 +862,11 @@ The previous snapshot can cite only its specific verified 2027 attachment.
 `funding_edition.py` blocks a conflicting award year. A fresh scan may replace
 the old quote only when the current schedule and support section match on the
 same registered page. The normal review and publication checks still apply.
+When a navigation label displaced a real award, a uniquely identified
+stipend, housing and travel paragraph may supply the full quote on a fresh,
+dated single-programme page. A paper title within a journal citation cannot
+by itself establish hybrid attendance. Changes to reviewed fields still
+require a new successful audit before publication.
 
 An eligibility summary can link to a separate same-host HTTPS page.
 Discovery records require a verified quotation for this link. An archived

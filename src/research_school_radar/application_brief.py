@@ -5,11 +5,15 @@ import re
 from urllib.parse import urlsplit
 
 from .application_access import access_flags
+from .application_board import board_notes
 from .application_fees import fee_note
+from .application_pay import package_items, payment_note
 from .application_requirements import requirements
 from .application_study import study_requirements
+from .application_travel import travel_note
 from .evidence import document_key
 from .financial_normalization import financial_terms, stipend_and_travel_cap
+from .funding_edition import funding_evidence_problem
 from .models import Candidate
 from .site_evidence import _official_evidence, eligibility_source_url, verified_nomination_source
 from .urls import safe_external_url
@@ -22,6 +26,7 @@ _LABELS = {
     "documents": ("Documents", "申请材料"),
     "references": ("References", "推荐要求"),
     "fee": ("Listed fee", "项目收费"),
+    "pay": ("Stipend or pay", "津贴与报酬"),
     "accommodation": ("Accommodation", "住宿"),
     "meals": ("Meals", "餐食"),
     "travel": ("Travel", "差旅"),
@@ -110,8 +115,21 @@ def application_brief(candidate: Candidate, evidence: dict | None = None) -> lis
     funding = evidence.get("funding", {}).get("url", "")
     if _same_host_source(candidate, fee) and (amount := fee_note(candidate, terms, evidence["fee"]["text"])):
         add("fee", amount, fee)
+    benefits = {}
+    if _same_host_source(candidate, funding) and not funding_evidence_problem(candidate):
+        quote = evidence["funding"]["text"]
+        if quote and quote == candidate.funding_evidence.strip() and not candidate.source_conflicts:
+            benefits = board_notes(candidate, quote)
+            if pay := payment_note(candidate):
+                add("pay", pay, funding)
+                benefits.update(package_items(candidate, quote))
+            if terms.travel_support != "conflicting" and (travel := travel_note(candidate, quote)):
+                benefits["travel"] = travel
     for key, value in (("accommodation", terms.accommodation), ("meals", terms.meals),
                        ("travel", terms.travel_support)):
+        if key in benefits:
+            add(key, benefits[key], funding)
+            continue
         if value not in _BENEFITS:
             continue
         # Package inclusions are fee terms. A grant, even if conditional, needs funding evidence.

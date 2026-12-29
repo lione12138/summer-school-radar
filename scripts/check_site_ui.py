@@ -60,7 +60,9 @@ def fixtures(directory: Path) -> None:
             location="Allan, Jordan", location_zh="约旦阿兰",
             eligibility="Applicants must be enrolled at a US university.",
             eligibility_zh="申请人须在美国高校就读。",
-            source_layer="1", funding_available=True, funding_type=["accommodation support"],
+            source_layer="1", funding_available=True, funding_type=["stipend"],
+            funding_evidence="Participants receive a stipend of $5,000.", funding_scope="",
+            fee="", fee_evidence="", fee_eur=None,
         )
         candidates.append(apply_hard_filters(candidate, profile))
     assert all(c.fully_qualified for c in candidates)
@@ -346,6 +348,13 @@ def check_planner(page, root: str, count: int, output: Path | None, label: str) 
         choices.nth(1).check()
         expect(page.locator("#compare-result thead a")).to_have_count(2)
         if label.startswith("fixture"):
+            pay = page.locator('#compare-result [data-check="pay"] td a')
+            expect(pay).to_have_count(2)
+            expect(pay.first).to_have_text("津贴 $5,000" if label.endswith("-zh") else "$5,000 stipend")
+            # The linked pay row already contains this amount. Do not repeat
+            # the same summary under the funding tier in either language.
+            expect(page.locator('#compare-result tbody')).to_contain_text("$5,000")
+            assert page.locator('#compare-result tbody').inner_text().count("$5,000") == 2
             links = page.locator('#compare-result [data-check="access"] td a')
             expect(links).to_have_count(2)
             for idx in range(2):

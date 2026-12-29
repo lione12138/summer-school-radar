@@ -155,6 +155,13 @@ _SECTION_TITLE_WORDS = (
 
 ONLINE_ONLY_PATTERNS = [r"online-only", r"fully online", r"online course", r"webinar"]
 
+# A paper title followed by journal, volume and year is not an attendance
+# statement. Skip only that occurrence so a separate hybrid notice survives.
+_HYBRID_SIGNAL = (
+    r"hybrid(?!(?-i:(?: [A-Z][\w-]*){1,6}\s*, [A-Z][\w.-]*(?: [\w.-]+){0,6}, "
+    r"\d{1,4} \((?:19|20)\d{2}\)))"
+)
+
 # Phrases that say applications are over even when the page no longer shows a
 # deadline date, so a past edition is never presented as still open.
 # Strong signals close unconditionally; weak ones yield to an explicit
@@ -468,11 +475,10 @@ def _extract_candidate(page: Page, profile: dict, *, verified_intake: bool, as_o
             and len(ranges) == len(deadlines) == 1 and (start, end) == ranges[0][:2]
             and deadline == deadlines[0][0] and not overrides.get("source_conflicts")
             and not any(key.startswith("funding_") for key in overrides)):
-        from .funding_edition import current_award, funding_edition_conflict
-        if funding_edition_conflict(funding_evidence, start, end):
-            if offer := current_award(page, ranges[0], deadlines[0]):
-                funding_evidence, funding_types = offer
-                funding_scope = funding_evidence
+        from .funding_edition import current_award
+        if offer := current_award(page, ranges[0], deadlines[0], funding_evidence):
+            funding_evidence, funding_types = offer
+            funding_scope = funding_evidence
     mode = overrides.get("mode") or _extract_mode(text)
     # Fall back to the JSON-LD event name when the page's HTML titles are all
     # generic ("Home", "Events", ...).
@@ -1053,9 +1059,9 @@ def _mode_evidence(text: str) -> str:
         r"[^.;]{3,90}, \d{1,6} [\w. ’'-]{2,65}, [\w .'-]{2,45}, [A-Z]{2} \d{5}, (?:USA|United States)\b",
         text, re.I,
     )
-    if venue and not re.search(r"\b(?:online|virtual|remote|hybrid)\b", text, re.I):
+    if venue and not re.search(rf"\b(?:online|virtual|remote|{_HYBRID_SIGNAL})\b", text, re.I):
         return venue[0]
-    for pattern in IN_PERSON_PATTERNS + ONLINE_ONLY_PATTERNS + [r"hybrid"]:
+    for pattern in IN_PERSON_PATTERNS + ONLINE_ONLY_PATTERNS + [_HYBRID_SIGNAL]:
         window = evidence_window(text, pattern, radius=50)
         if window:
             return window
@@ -1091,15 +1097,12 @@ def _duration_days(start: date | None, end: date | None) -> int | None:
 
 
 def _extract_mode(text: str) -> str:
+    hybrid = re.search(_HYBRID_SIGNAL, text, re.I)
     if any(re.search(pattern, text, flags=re.IGNORECASE) for pattern in IN_PERSON_PATTERNS):
-        if re.search(r"hybrid", text, flags=re.IGNORECASE):
-            return "hybrid"
-        return "in-person"
+        return "hybrid" if hybrid else "in-person"
     if any(re.search(pattern, text, flags=re.IGNORECASE) for pattern in ONLINE_ONLY_PATTERNS):
         return "online"
-    if re.search(r"hybrid", text, flags=re.IGNORECASE):
-        return "hybrid"
-    return "uncertain"
+    return "hybrid" if hybrid else "uncertain"
 
 
 def _topic_in_text(topic: str, text: str) -> bool:

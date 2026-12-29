@@ -377,10 +377,15 @@ def financial_summary_zh(candidate: Candidate) -> str:
                 f"其他符合条件者：{_tiered_fee_zh(candidate.fee)}"
             )
         funding = "、".join(FUNDING_TYPE_ZH.get(item, item) for item in candidate.funding_type) or "提供资助"
+        from .application_pay import payment_note
+        if pay := payment_note(candidate):
+            return pay[1]
         if candidate.funding_type and set(candidate.funding_type) <= {
             "accommodation support", "accommodation", "fee waiver", "tuition waiver", "meals",
         }:
             return f"{funding} · 覆盖条件以官网为准"
+        if re.search(r"[$€£]|\b[A-Z]{3} ?\d", candidate.funding_evidence):
+            return f"{funding} · 金额及条件请核对官网"
         return f"{funding} · 金额未说明"
     if candidate.fee_eur is not None:
         if candidate.fee_eur == 0:

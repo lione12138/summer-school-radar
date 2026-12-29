@@ -142,6 +142,13 @@ class StipendTerms:
     meals: str = "unknown"
     travel: str = "unknown"
     variable_composition: bool = False
+    # Keep payment separate from the other benefits at the point where the
+    # whole offer is checked. Consumers must not mine the summary for numbers.
+    payment: tuple[str, str] | None = None
+
+
+def _stipend(amount: str) -> tuple[str, str]:
+    return f"{amount} stipend", f"津贴 {amount}"
 
 
 def stipend_terms(c: Candidate) -> StipendTerms | None:
@@ -159,10 +166,14 @@ def stipend_terms(c: Candidate) -> StipendTerms | None:
                 and (length := FELLOWSHIP_LENGTH.fullmatch(c.duration_evidence))
                 and WEEKS.get(award["minimum"]) == int(length[1]) == c.duration_days / 7
                 and WEEKS.get(award["maximum"]) == int(length[2]) > int(length[1])):
+            payment = (f"{award['pay']} per week", f"每周 {award['pay']}")
+            if tax := re.search(r"International students will have a (\d+%) U\.S\. Federal income tax", quote):
+                payment = (f"{payment[0]} · {tax[1]} withheld for international students",
+                           f"{payment[1]} · 国际学生预扣 {tax[1]} 美国联邦所得税")
             return StipendTerms(
                 f"{award['pay']} weekly stipend · Housing provided · Travel allowance up to {award['cap']}",
                 f"每周津贴 {award['pay']} · 提供住宿 · 交通补助最高 {award['cap']}",
-                accommodation="covered", travel="offered",
+                accommodation="covered", travel="offered", payment=payment,
             )
         return None
     if (c.type == "summer_research_programme" and "travel support" in c.funding_type
@@ -171,6 +182,7 @@ def stipend_terms(c: Candidate) -> StipendTerms | None:
         return StipendTerms(
             f"{award['pay']} compensation · Round-trip travel covered",
             f"报酬 {award['pay']} · 提供往返交通", travel="covered",
+            payment=(f"{award['pay']} for {award['weeks']} weeks", f"{award['weeks']} 周共 {award['pay']}"),
         )
     if c.type == "summer_research_programme" and "housing" in c.funding_type:
         if (quote == c.funding_scope and (award := RESIDENT_PAY.fullmatch(quote))
@@ -179,6 +191,8 @@ def stipend_terms(c: Candidate) -> StipendTerms | None:
                 f"{award['pay']} before tax · Housing covered · Round-trip travel arranged",
                 f"税前报酬 {award['pay']} · 免费住宿 · 安排往返交通",
                 accommodation="covered", travel="offered",
+                payment=(f"{award['pay']} before tax for {award['weeks']} weeks",
+                         f"{award['weeks']} 周税前共 {award['pay']}"),
             )
         if (c.funding_scope == NSF_AUDIENCE and NSF_AUDIENCE in c.eligibility
                 and (award := COMPLETION_ALLOWANCE.fullmatch(quote))
@@ -190,6 +204,9 @@ def stipend_terms(c: Candidate) -> StipendTerms | None:
                 f"完成项目后发放 {award['stipend']} 津贴 · NSF 资助仅限美国公民、美国国民或永久居民"
                 f" · 提供宿舍和部分餐补 · 差旅补助上限 {award['travel']}",
                 "covered", "unknown", "offered",
+                payment=(f"{award['stipend']} on completion · NSF funding requires US citizenship, national "
+                         "or permanent resident status",
+                         f"完成后发放 {award['stipend']} · NSF 资助限美国公民、美国国民或永久居民"),
             )
         if quote == c.funding_scope and (award := HOUSING_SUPPORT.fullmatch(quote)):
             return StipendTerms(f"{award[1]} stipend · Housing support included",
@@ -206,6 +223,7 @@ def stipend_terms(c: Candidate) -> StipendTerms | None:
                 f"{award['amount']} financial support · Travel, campus room and board covered · Food allowance",
                 f"资助总额 {award['amount']} · 另提供交通、校内食宿和餐补",
                 accommodation="covered", meals="covered", travel="offered",
+                payment=(f"{award['amount']} for {award['weeks']} weeks", f"{award['weeks']} 周共 {award['amount']}"),
             )
         if (not c.funding_scope and (award := INTERNSHIP_ALLOWANCE.fullmatch(quote))
                 and abs(c.duration_days - int(award["weeks"]) * 7) <= 3):
@@ -213,6 +231,7 @@ def stipend_terms(c: Candidate) -> StipendTerms | None:
                 f"{award['stipend']} stipend · Free campus housing · Daily food allowance · Travel up to {award['travel']}",
                 f"津贴 {award['stipend']} · 免费校内住宿 · 每日餐补 · 差旅补助上限 {award['travel']}",
                 "covered", "unknown", "offered",
+                payment=_stipend(award["stipend"]),
             )
         if (c.funding_scope == SELF_PAID_MEALS and (award := REU_TRAVEL.search(quote))
                 and award["campus"] in c.duration_evidence and abs(c.duration_days - int(award["weeks"]) * 7) <= 3):
@@ -220,6 +239,7 @@ def stipend_terms(c: Candidate) -> StipendTerms | None:
                 f"{award['stipend']} stipend · Apartment provided · Travel up to {award['travel']} · Meals at your expense",
                 f"津贴 {award['stipend']} · 提供公寓 · 差旅补助上限 {award['travel']} · 餐食自理",
                 "covered", "not_covered", "offered",
+                payment=_stipend(award["stipend"]),
             )
         if (quote == c.funding_scope and (award := REU_BOARD_ALLOWANCE.fullmatch(quote))
                 and f"({award['tag']})" in c.title and award["campus"] == c.location
@@ -229,6 +249,7 @@ def stipend_terms(c: Candidate) -> StipendTerms | None:
                 "Campus housing and round-trip travel provided",
                 f"津贴 {award['stipend']} · 餐补 {award['meals']} · 提供校内住宿和往返交通",
                 "covered", "unknown", "offered",
+                payment=_stipend(award["stipend"]),
             )
         if quote == c.funding_scope and (award := LAB_HOUSING.fullmatch(quote)):
             weeks = award["weeks"]
@@ -238,7 +259,7 @@ def stipend_terms(c: Candidate) -> StipendTerms | None:
                     return None
             amount = award["summer"] or award["total"]
             return StipendTerms(f"{amount} summer stipend · Campus housing provided",
-                                f"暑期津贴 {amount} · 提供校内住宿", "covered")
+                                f"暑期津贴 {amount} · 提供校内住宿", "covered", payment=_stipend(amount))
         if (66 <= c.duration_days <= 70 and (award := REU_APARTMENTS.fullmatch(quote))
                 and REU_EXTRAS.fullmatch(c.funding_scope)):
             return StipendTerms(
@@ -246,6 +267,7 @@ def stipend_terms(c: Candidate) -> StipendTerms | None:
                 f"Documented direct travel up to {award[3]} · Some optional activities at your expense",
                 f"津贴 {award[1]} · 提供附近公寓 · 餐补 {award[2]} · 直达差旅凭票报销，最高 {award[3]} · 部分自选活动自费",
                 "covered", "unknown", "conditional",
+                payment=_stipend(award[1]),
             )
         if (66 <= c.duration_days <= 70 and quote == c.funding_scope and (award := REU_CAMPUS.fullmatch(quote))
                 and f"@{award[2]})" in c.summary):
@@ -253,6 +275,7 @@ def stipend_terms(c: Candidate) -> StipendTerms | None:
                 f"{award[1]} stipend · Campus housing provided · Round-trip travel support up to {award[3]}",
                 f"津贴 {award[1]} · 提供校内住宿 · 往返差旅补助上限 {award[3]}",
                 "covered", "unknown", "offered",
+                payment=_stipend(award[1]),
             )
         if (75 <= c.duration_days <= 79 and (award := STATION_STIPEND.fullmatch(quote))
                 and f'"{award[1]}"' in c.title and (housing := STATION_HOUSING.fullmatch(c.funding_scope))
@@ -269,7 +292,8 @@ def stipend_terms(c: Candidate) -> StipendTerms | None:
             and (award := STIPEND_MINIMUM.fullmatch(quote))):
         return StipendTerms(f"Stipend of at least {award[1]}", f"津贴至少 {award[1]}")
     if not c.funding_scope and (award := LIVING.fullmatch(quote)) and award[1] in c.title:
-        return StipendTerms(f"{award[2]} summer living stipend", f"暑期生活津贴 {award[2]}")
+        living = (f"{award[2]} summer living stipend", f"暑期生活津贴 {award[2]}")
+        return StipendTerms(*living, payment=living)
     if not quote or quote.replace(" … ", " ") != c.funding_scope.replace(" … ", " "):
         return None
     if c.type == "summer_research_programme" and " Undergraduate Research Experience" in c.title:
@@ -278,7 +302,8 @@ def stipend_terms(c: Candidate) -> StipendTerms | None:
         if (re.fullmatch(rf"(?:Students|Participants) participating in the {re.escape(provider)} URE Program(?:me)? receive",
                          label) and (award := RESIDENTIAL_PAY.fullmatch(amount))
                 and abs(int(award["weeks"]) * 7 - c.duration_days) <= 3):
-            return StipendTerms(f"{award['pay']} total stipend", f"津贴共计 {award['pay']}")
+            total = (f"{award['pay']} total stipend", f"津贴共计 {award['pay']}")
+            return StipendTerms(*total, payment=total)
     first, _, last = quote.partition(" … ")
     if ((costs := COSTS.fullmatch(first)) and (award := COMPLETION.fullmatch(last))
             and int(costs[1]) == c.start_date.year and f"({costs[2]})" in c.title and costs[3] == c.organizer):
@@ -286,18 +311,23 @@ def stipend_terms(c: Candidate) -> StipendTerms | None:
             f"Travel, housing and meals covered · {award[1]} stipend on successful completion",
             f"提供差旅、住宿和餐食 · 顺利完成项目后发放 {award[1]} 津贴",
             "covered", "covered", "offered",
+            payment=(f"{award[1]} on successful completion", f"顺利完成项目后发放 {award[1]}"),
         )
     if (award := WEEKLY.fullmatch(quote)) and weekly_totals_match(award, c.duration_days):
         return StipendTerms(
             f"{award[5]} stipend · {award[6]} food allowance · Campus housing · Travel up to {award[3]}",
             f"津贴 {award[5]} · 餐补 {award[6]} · 提供校内住宿 · 差旅补助上限 {award[3]}",
             "covered", "unknown", "offered",
+            payment=(f"{award[1]} per week · {award[5]} total for {award[4]} weeks",
+                     f"每周 {award[1]} · {award[4]} 周共 {award[5]}"),
         )
     if (award := GRANT.fullmatch(quote)) and abs(int(award[2]) * 7 - c.duration_days) <= 2:
         return StipendTerms(
             f"{award[1]} stipend and campus housing · Some applicants must apply separately for funding",
             f"津贴 {award[1]} 和校内住宿 · 部分申请者需另行申请资助",
             "conditional",
+            payment=(f"{award[1]} for {award[2]} weeks · Some applicants must apply separately for funding",
+                     f"{award[2]} 周共 {award[1]} · 部分申请者须另行申请资助"),
         )
     if ((pay := PAY.match(first)) and (housing := HOUSING.fullmatch(last))
             and first[pay.end():] == " " + PAY_MIX
@@ -306,5 +336,7 @@ def stipend_terms(c: Candidate) -> StipendTerms | None:
             f"Total pay about {pay[1]} before tax, possibly including housing or travel · Housing costs about {housing[1]}",
             f"税前总报酬约 {pay[1]}，可能包含住宿或差旅补贴 · 住宿约 {housing[1]}",
             "conditional", "unknown", "conditional", variable_composition=True,
+            payment=(f"About {pay[1]} before tax, possibly including housing or travel",
+                     f"税前总报酬约 {pay[1]}，可能包含住宿或差旅补贴"),
         )
     return None

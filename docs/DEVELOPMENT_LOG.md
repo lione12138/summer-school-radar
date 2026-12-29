@@ -2174,3 +2174,25 @@ or reference details for 21 of them, 14 from the main page and seven from
 linked pages. These included the UW–Madison application instructions and the
 Carnegie Mellon REUSE FAQ. Replayed facts still need a regular scan and audit
 before publication. No snapshot was rewritten.
+
+## 2026-12-30 · Participant pay and reimbursement terms
+
+An English summary reduced a stipend range of $15k–$20k to $15, while the
+Chinese version said that the amount was unspecified. Both languages now
+use verified payments with their units and conditions. The first currency
+token in an offer might instead be a meal allowance or a travel cap.
+
+The refresh against the 29 December snapshot produced 441 checklist items
+across 188 of 206 open editions, including at least one item for every
+edition in the funded tier. The previous release had 324 items across 170
+of 207. No previously displayed item was removed from a retained edition.
+
+The [Kent State mathematics REU](https://www.kent.edu/math/research-experiences-undergraduates)
+had a scholarship menu label in its funding evidence and a citation to a
+paper in the attendance field. The department listed 13 February, while the
+[NSF application portal](https://etap.nsf.gov/award/8301/opportunity/12269)
+shows that submissions close at 11:59 pm Eastern on 12 February 2027.
+The edition-specific correction uses the portal deadline, cites both pages
+and explains the discrepancy. Its previous approval does not carry over.
+The next audited scan must evaluate the corrected facts before the listing
+can return. No source snapshot or approval was edited.

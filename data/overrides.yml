@@ -22,6 +22,80 @@
 # corrections and exclusions may match a recurring URL without a cohort.
 require_edition_scope: true
 overrides:
+  # The linked NSF portal closes a day before the date on the department page.
+  # The only occurrence of "hybrid" is in a paper title in the bibliography.
+  - identity_key: kent-mathematical-sciences-reu:2027
+    url: https://www.kent.edu/math/research-experiences-undergraduates
+    edition_year: 2027
+    status: update
+    fields:
+      application_link: https://etap.nsf.gov/award/8301/opportunity/12269
+      deadline: 2027-02-12
+      deadline_evidence: 'Application Window 12/01/2026 - 02/12/2027 11:59 PM ET'
+      location: Kent State University, Kent, Ohio, USA
+      location_zh: 美国俄亥俄州肯特市，肯特州立大学
+      mode: in-person
+      mode_evidence: 'Locations Kent State University KENT, OH Mathematical Sciences Building KENT, OH 44242 USA'
+      funding_type: [stipend, accommodation support, travel grant]
+      funding_evidence: &kent_support >-
+        The students will receive $5,600 toward stipend and expenses. We will provide free on-campus
+        housing and will pay up to $400 for travel expenses.
+      funding_scope: *kent_support
+      financial_note_zh: 津贴及开支合计 $5,600 · 免费校内住宿 · 差旅最高 $400
+      eligibility: >-
+        The department lists US citizenship or permanent residence and undergraduate enrolment.
+        Check the NSF application criteria below if you are a US national.
+      eligibility_zh: 院系列出美国公民或永久居民身份和本科在读要求。美国非公民国民还应核对下方 NSF 申请说明。
+      target_level: undergraduate
+      summary: >-
+        Apply through NSF ETAP by February 12, 2027 at 11:59 pm Eastern time.
+        Kent State lists February 13, one day later than the portal closes.
+        Nine undergraduates will work with faculty on projects in algebra, geometry or differential equations.
+      summary_zh: >-
+        NSF ETAP 申请系统于美国东部时间 2027 年 2 月 12 日 23:59 关闭，比院系网页标注的 2 月 13 日早一天。
+        项目招收 9 名本科生，由教师指导开展代数、几何或微分方程方向的研究。
+      evidence_sources:
+        deadline: &kent_etap https://etap.nsf.gov/award/8301/opportunity/12269
+        deadline_evidence: *kent_etap
+        deadline_status: *kent_etap
+        application_link: *kent_etap
+        location: *kent_etap
+        mode: *kent_etap
+        mode_evidence: *kent_etap
+        funding_evidence: https://www.kent.edu/math/research-experiences-undergraduates
+      detail_sections:
+        - heading: NSF application requirements
+          heading_zh: NSF 申请要求
+          source_url: *kent_etap
+          text: >-
+            NSF ETAP lists US citizens, US nationals and permanent residents.
+            Undergraduates must be at least 18 by June 1, 2027 and must not graduate before September 2027.
+            Submit a CV and unofficial transcripts including fall grades. Two letters of recommendation are required.
+            Answer three questions in the application form.
+          text_zh: >-
+            NSF ETAP 列出的申请对象包括美国公民、美国国民和永久居民。须为本科生，2027 年 6 月 1 日前年满 18 岁（含当日），
+            毕业时间不得早于 2027 年 9 月。提交简历和含秋季学期成绩的非正式成绩单，申请两封推荐信，并回答申请表中的三个问题。
+        - heading: Research projects and preparation
+          heading_zh: 研究课题与课程准备
+          source_url: https://www.kent.edu/math/research-experiences-undergraduates
+          text: >-
+            The department plans to select nine students for three projects. When choosing a project,
+            compare your coursework with the expected preparation in calculus, linear algebra and at least
+            one advanced mathematics course, such as abstract algebra or analysis. The selection committee
+            considers your grades, planned spring courses, personal statement and faculty recommendation.
+          text_zh: >-
+            数学系计划招收 9 人，分配到 3 个课题。选题时可对照院系期望的课程基础，包括微积分系列课程、线性代数和至少一门高阶数学课，
+            例如抽象代数或数学分析。评选还会参考课程成绩、春季选课计划、个人陈述和教师推荐意见。
+        - heading: Stipend, accommodation and travel
+          heading_zh: 津贴、住宿与差旅
+          source_url: https://www.kent.edu/math/research-experiences-undergraduates
+          text: >-
+            The department lists $5,600 for the stipend and expenses together. Campus housing is free.
+            Travel funding is capped at $400. Allow for any travel costs beyond that limit when planning
+            your summer budget.
+          text_zh: >-
+            院系列出的 5,600 美元合并计算津贴和相关开支，没有单独列出可自由支配的金额。另提供免费校内住宿，差旅支持最高 400 美元。
+            安排行程时，请为超出差旅上限的部分预留预算。
   - identity_key: uaa-cold-climate-reu:2027
     url: https://www.uaa.alaska.edu/academics/college-of-engineering/departments/mechanical-engineering/reu.cshtml
     edition_year: 2027

@@ -70,18 +70,72 @@ def _section(heading) -> list:
     return items
 
 
-def current_award(page: Page, period: tuple[date, date, str], cutoff: tuple[date, str]) -> tuple[str, list[str]] | None:
-    """Require adjacent dates and support sections on the same fresh registered programme."""
+_MENU_LABEL = re.compile(r"\bawards (?:and|&) scholarships\b", re.I)
+_OTHER_AWARD = re.compile(
+    r"[$€£]|\b(?:(?:USD|EUR|GBP|CAD|AUD)\s?\d+|stipends?|scholarships?|financial (?:aid|support)|funding|bursaries)\b",
+    re.I,
+)
+
+
+def _scholarship_menu(quote: str) -> bool:
+    """A navigation label can look like an award verb to the text extractor."""
+    return bool(_MENU_LABEL.search(quote)
+                and re.search(r"\b(?:log ?in|directory|menu|search|skip to main content)\b", quote, re.I)
+                and not _OTHER_AWARD.search(_MENU_LABEL.sub("", quote))
+                and not re.search(r"\b(?:receive|available|offered|provided|awarded|limited|eligible|"
+                                  r"only|no|not|may|must)\b", quote, re.I))
+
+
+STIPEND_PACKAGE = re.compile(
+    rf"(?:The )?(?:students|participants|fellows) will receive (?P<pay>{_AMOUNT}) towards? stipend and expenses\. "
+    rf"We will provide free on-campus housing and will pay up to (?P<travel>{_AMOUNT}) for travel expenses\.", re.I,
+)
+
+
+def _paragraph_award(doc, page: Page, span: str, deadline: str, year: int) -> tuple[str, list[str]] | None:
+    """Keep the entire package, including any expense component and travel cap."""
+    headings = [h for h in doc.find_all(_HEADING) if _OTHER_AWARD.search(clean_space(h.get_text(" ")))]
+    if len(headings) != 1:
+        return None
+    support, = headings
+    heading = clean_space(support.get_text(" "))
+    if not re.fullmatch(r"Stipends?(?:, (?:Room|Housing),? and Travel)?|Financial Support|Funding", heading, re.I):
+        return None
+    section = _section(support)
+    if len(section) != 1 or section[0].name != "p":
+        return None
+    quote = clean_space(section[0].get_text(" "))
+    if not STIPEND_PACKAGE.fullmatch(quote) or quote not in page.text:
+        return None
+    # The deadline may be in an application tab. The teaching dates must
+    # actually introduce this section, not appear only on a neighbouring tab.
+    visible = clean_space(doc.get_text(" "))
+    block = clean_space(support.parent.get_text(" "))
+    if (visible.count(deadline) != 1 or visible.count(span) != 1
+            or span not in block.partition(heading)[0] or set(_YEAR.findall(block)) != {str(year)}
+            or _OTHER_AWARD.search(_MENU_LABEL.sub("", visible.replace(f"{heading} {quote}", "", 1)))):
+        return None
+    return quote, ["stipend", "accommodation support", "travel grant"]
+
+
+def current_award(page: Page, period: tuple[date, date, str], cutoff: tuple[date, str],
+                  previous: str) -> tuple[str, list[str]] | None:
+    """Only replace a stale award or navigation noise on a fresh registered programme."""
     from .edition_links import registered_single_page, visible_programme_html
 
     start, end, span = period
     deadline, deadline_text = cutoff
+    stale = funding_edition_conflict(previous, start, end)
+    if not stale and not _scholarship_menu(previous):
+        return None
     if (not registered_single_page(page) or not deadline < start <= end
             or start.year != end.year or str(start.year) not in span):
         return None
     doc = visible_programme_html(page)
     if any(set(_YEAR.findall(h.get_text(" "))) - {str(start.year)} for h in doc.select("h1")):
         return None
+    if not stale:
+        return _paragraph_award(doc, page, span, deadline_text, start.year)
     headings = [h for h in doc.find_all(_HEADING) if clean_space(h.get_text(" ")).lower() == "financial support"]
     if len(headings) != 1:
         return None
