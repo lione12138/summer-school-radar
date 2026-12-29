@@ -57,7 +57,7 @@
 
   <script src="../assets/js/i18n-boot-8fbcba904df5c843.js"></script>
   <link rel="stylesheet" href="../assets/css/base-6e657ef149cbd604.css">
-  <link rel="stylesheet" href="../assets/css/detail-17c8c99bd24dac62.css">
+  <link rel="stylesheet" href="../assets/css/detail-93fb5d405aa46350.css">
   <link rel="stylesheet" href="../assets/css/bookmarks-327e4c6ff97ef4bc.css">
 </head>
 <body class="detail-page" data-page-title-en="SPARQ Program · Summa" data-page-title-zh="SPARQ Program · Summa">
@@ -143,9 +143,16 @@
         <h2 id="snapshot-title" data-i18n="detail.snapshot">Application snapshot</h2>
         
         <dl class="decision-facts">
+          <dt data-i18n="detail.application.status">Application status</dt>
+          <dd class="application-status" id="application-status">
+            <span class="lang-en" lang="en">Applications open</span><span class="lang-zh" lang="zh">开放申请</span>
+
+            <span class="status-date"><span class="lang-en" lang="en">Status refreshed</span><span class="lang-zh" lang="zh">状态刷新于</span>
+ <time datetime="2026-12-29">2026-12-29</time></span>
+          </dd>
           <dt data-i18n="detail.deadline">Application deadline</dt>
-          <dd class="deadline-value"><span class="lang-en" lang="en">08 Jan 2027</span><span class="lang-zh" lang="zh">2027年1月8日</span>
-</dd>
+          <dd class="deadline-value"><time datetime="2027-01-08"><span class="lang-en" lang="en">08 Jan 2027</span><span class="lang-zh" lang="zh">2027年1月8日</span>
+</time></dd>
           <dt data-i18n="detail.funding">Funding / fee</dt>
           <dd class="decision-value"><span class="lang-en" lang="en">stipend · $7,500</span><span class="lang-zh" lang="zh">津贴 · 金额未说明</span>
 </dd>
@@ -158,10 +165,27 @@
         </dl>
         
         
-        <div class="detail-actions"><a class="button primary" href="https://www.seattlechildrens.org/research/centers-programs/child-health-behavior-and-development/sparq/application-guidelines/" target="_blank" rel="noopener"><span data-i18n="action.official.open">Open official page</span><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        
+        <div class="evidence-links">
+          <span><span class="lang-en" lang="en">Official evidence</span><span class="lang-zh" lang="zh">官方依据</span>
+</span>
+          <a href="#evidence-deadline"><span class="lang-en" lang="en">Deadline</span><span class="lang-zh" lang="zh">截止日期</span>
+</a>
+          
+          <a href="#evidence-funding"><span class="lang-en" lang="en">Funding</span><span class="lang-zh" lang="zh">资助</span>
+</a>
+        </div>
+        
+        
+        <div class="detail-actions">
+    <a class="button primary" href="https://www.seattlechildrens.org/research/centers-programs/child-health-behavior-and-development/sparq/application-guidelines/" target="_blank" rel="noopener">
+      <span data-i18n="action.application.details">Application details</span>
+      <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
   <path d="M14 4h6v6m0-6L10 14m0-9H4v15h15v-6"/>
   
-</svg></a>
+</svg>
+    </a>
+    
     
 
 <details class="cal">
@@ -199,23 +223,22 @@
           <h2 data-i18n="detail.source">Official source</h2>
           <p class="muted" data-i18n="detail.source.original">Original source evidence is retained below for verification.</p>
           
-          
-          <details class="evidence-item" id="evidence-1" open>
-            <summary data-i18n="detail.deadline">Application deadline</summary>
+          <details class="evidence-item" id="evidence-deadline" open>
+            <summary id="evidence-1" data-i18n="detail.deadline">Application deadline</summary>
             <blockquote cite="https://www.seattlechildrens.org/research/centers-programs/child-health-behavior-and-development/sparq/">Applications for Summer 2027 will be open from November 23, 2026, through January 8, 2027</blockquote>
-            
+            <a class="source-link" href="https://www.seattlechildrens.org/research/centers-programs/child-health-behavior-and-development/sparq/" target="_blank" rel="noopener" aria-describedby="evidence-1" data-i18n="detail.quote.source">View source ↗</a>
           </details>
           
-          <details class="evidence-item" id="evidence-2" open>
-            <summary data-i18n="table.duration">Duration</summary>
+          <details class="evidence-item" id="evidence-duration" open>
+            <summary id="evidence-2" data-i18n="table.duration">Duration</summary>
             <blockquote cite="https://www.seattlechildrens.org/research/centers-programs/child-health-behavior-and-development/sparq/">June 14 through August 13, 2027</blockquote>
-            
+            <a class="source-link" href="https://www.seattlechildrens.org/research/centers-programs/child-health-behavior-and-development/sparq/" target="_blank" rel="noopener" aria-describedby="evidence-2" data-i18n="detail.quote.source">View source ↗</a>
           </details>
           
-          <details class="evidence-item" id="evidence-3" open>
-            <summary data-i18n="detail.funding.evidence">Funding evidence</summary>
+          <details class="evidence-item" id="evidence-funding" open>
+            <summary id="evidence-3" data-i18n="detail.funding.evidence">Funding evidence</summary>
             <blockquote cite="https://www.seattlechildrens.org/research/centers-programs/child-health-behavior-and-development/sparq/">Compensation Students will receive a $7,500 stipend and an ORCA card for Seattle-area public transportation to use during the internship period.</blockquote>
-            
+            <a class="source-link" href="https://www.seattlechildrens.org/research/centers-programs/child-health-behavior-and-development/sparq/" target="_blank" rel="noopener" aria-describedby="evidence-3" data-i18n="detail.quote.source">View source ↗</a>
           </details>
           
           
@@ -230,10 +253,15 @@
       </div>
     </div>
   </main>
-  <div class="mobile-actions"><a class="button primary" href="https://www.seattlechildrens.org/research/centers-programs/child-health-behavior-and-development/sparq/application-guidelines/" target="_blank" rel="noopener"><span data-i18n="action.official.open">Open official page</span><svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <div class="mobile-actions">
+    <a class="button primary" href="https://www.seattlechildrens.org/research/centers-programs/child-health-behavior-and-development/sparq/application-guidelines/" target="_blank" rel="noopener">
+      <span data-i18n="action.application.details">Application details</span>
+      <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
   <path d="M14 4h6v6m0-6L10 14m0-9H4v15h15v-6"/>
   
-</svg></a>
+</svg>
+    </a>
+    
     
 
 <details class="cal">
@@ -263,6 +291,7 @@
       <div class="col">
         <h4 data-i18n="foot.explore">Directory</h4>
         <a href="../explore.html" data-i18n="foot.opportunities">Opportunities</a>
+        <a href="../funding.html" data-i18n="guide.funding">Funding and fees</a>
         <a href="../library.html" data-i18n="browse.library">Past editions</a>
         <a href="../sources.html" data-i18n="foot.sources">Sources &amp; coverage</a>
         <a href="../api/opportunities.json" data-i18n="foot.api">Public opportunity API</a>
@@ -289,7 +318,7 @@
 <span class="src-credit" aria-hidden="true">Source: Summa &mdash; https://summamap.com/ &mdash; reuse under CC BY 4.0 with attribution. SSR-CANON-7q3v9x2k8m4w</span>
 
 
-  <script src="../assets/js/i18n-9d8a05edf9e6e1a7.js"></script>
+  <script src="../assets/js/i18n-8c7e4cc7e25e5a23.js"></script>
   <script src="../assets/js/bookmarks-e3a8837b7bda1109.js"></script>
 </body>
 </html>

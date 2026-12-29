@@ -53,7 +53,7 @@
 }</script>
 <script src="../../assets/js/theme-boot-776e15c95b1898b3.js"></script>
 <link href="../../assets/css/base-6e657ef149cbd604.css" rel="stylesheet"/>
-<link href="../../assets/css/detail-17c8c99bd24dac62.css" rel="stylesheet"/>
+<link href="../../assets/css/detail-93fb5d405aa46350.css" rel="stylesheet"/>
 <link href="../../assets/css/bookmarks-327e4c6ff97ef4bc.css" rel="stylesheet"/>
 <link href="https://summamap.com/en/opportunities/iahs-academy-2027-2df41880.html" hreflang="x-default" rel="alternate"/><link href="https://summamap.com/en/opportunities/iahs-academy-2027-2df41880.html" hreflang="en" rel="alternate"/><link href="https://summamap.com/zh/opportunities/iahs-academy-2027-2df41880.html" hreflang="zh-Hans" rel="alternate"/></head>
 <body class="detail-page" data-language="zh">
@@ -128,9 +128,15 @@
 <h2 id="snapshot-title">本届信息
 </h2>
 <dl class="decision-facts">
-<dt data-i18n="detail.deadline">申请截止日期</dt>
-<dd class="deadline-value">2026年9月30日
+<dt data-i18n="detail.application.status">申请状态</dt>
+<dd class="application-status" id="application-status">
+申请已结束
+<span class="status-date">状态刷新于
+<time datetime="2026-12-29">2026-12-29</time></span>
 </dd>
+<dt data-i18n="detail.deadline">申请截止日期</dt>
+<dd class="deadline-value"><time datetime="2026-09-30">2026年9月30日
+</time></dd>
 <dt data-i18n="detail.funding">资助 / 费用</dt>
 <dd class="decision-value">费用：EUR 650 （常规费用）; EUR 350 （适用于官方指定的经济困难国家参与者） · 录取后符合条件者可申请 SYSTA 差旅资助，不保证获得
 </dd>
@@ -141,6 +147,16 @@
 <dd>水文学、水资源、地球科学
 </dd>
 </dl>
+<div class="evidence-links">
+<span>官方依据
+</span>
+<a href="#evidence-deadline">截止日期
+</a>
+<a href="#evidence-fee">费用
+</a>
+<a href="#evidence-funding">资助
+</a>
+</div>
 <span class="note">本届申请已结束，下一届的日期和费用可能调整。
 </span>
 </aside>
@@ -152,21 +168,25 @@
 <section class="detail-panel source-evidence" id="official-source" tabindex="-1">
 <h2 data-i18n="detail.source">官方来源</h2>
 <p class="muted" data-i18n="detail.source.original">以下保留官网原文，供逐项核对。</p>
-<details class="evidence-item" id="evidence-1" open="">
-<summary data-i18n="detail.deadline">申请截止日期</summary>
+<details class="evidence-item" id="evidence-deadline" open="">
+<summary data-i18n="detail.deadline" id="evidence-1">申请截止日期</summary>
 <blockquote cite="https://iahs.info/News/news/iahs-academy-2027-closing-date/">Application deadline: 30 September 2026</blockquote>
+<a aria-describedby="evidence-1" class="source-link" data-i18n="detail.quote.source" href="https://iahs.info/News/news/iahs-academy-2027-closing-date/" rel="noopener" target="_blank">查看原文 ↗</a>
 </details>
-<details class="evidence-item" id="evidence-2" open="">
-<summary data-i18n="table.duration">时长</summary>
+<details class="evidence-item" id="evidence-duration" open="">
+<summary data-i18n="table.duration" id="evidence-2">时长</summary>
 <blockquote cite="https://iahs.info/News/news/iahs-academy-2027-closing-date/">11–17 January 2027</blockquote>
+<a aria-describedby="evidence-2" class="source-link" data-i18n="detail.quote.source" href="https://iahs.info/News/news/iahs-academy-2027-closing-date/" rel="noopener" target="_blank">查看原文 ↗</a>
 </details>
-<details class="evidence-item" id="evidence-3" open="">
-<summary data-i18n="detail.fee.evidence">费用依据</summary>
+<details class="evidence-item" id="evidence-fee" open="">
+<summary data-i18n="detail.fee.evidence" id="evidence-3">费用依据</summary>
 <blockquote cite="https://iahs.info/News/news/iahs-academy-2027-closing-date/">The course fee is EURO 650.00. Participants from Financially Disadvantaged Countries have access to a reduced fee of EURO 350.00.</blockquote>
+<a aria-describedby="evidence-3" class="source-link" data-i18n="detail.quote.source" href="https://iahs.info/News/news/iahs-academy-2027-closing-date/" rel="noopener" target="_blank">查看原文 ↗</a>
 </details>
-<details class="evidence-item" id="evidence-4" open="">
-<summary data-i18n="detail.funding.evidence">资助依据</summary>
+<details class="evidence-item" id="evidence-funding" open="">
+<summary data-i18n="detail.funding.evidence" id="evidence-4">资助依据</summary>
 <blockquote cite="https://iahs.info/News/news/iahs-academy-2027-closing-date/">Applicants who have been notified of their acceptance for the IAHS Academy may apply to the IAHS Sivapalan Young Scientists Travel Awards (SYSTA), if they meet the requirements for the SYSTA scholarship.</blockquote>
+<a aria-describedby="evidence-4" class="source-link" data-i18n="detail.quote.source" href="https://iahs.info/News/news/iahs-academy-2027-closing-date/" rel="noopener" target="_blank">查看原文 ↗</a>
 </details>
 <a class="source-link" data-i18n="action.official.programme" href="https://iahs.info/News/news/iahs-academy-2027-closing-date/" rel="noopener" target="_blank">打开项目官网 ↗</a>
 </section>
@@ -192,6 +212,7 @@
 <div class="col">
 <h4 data-i18n="foot.explore">项目目录</h4>
 <a data-i18n="foot.opportunities" href="../explore.html">项目</a>
+<a data-i18n="guide.funding" href="../funding.html">资助与费用指南</a>
 <a data-i18n="browse.library" href="../library.html">历届项目</a>
 <a data-i18n="foot.sources" href="../sources.html">来源与覆盖</a>
 <a data-i18n="foot.api" href="../../api/opportunities.json">公开项目 API</a>

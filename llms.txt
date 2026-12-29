@@ -1,0 +1,26 @@
+# Summa
+
+> Research schools and short research programmes. Summa is an independent directory.
+> Each edition links to its organizer's original announcement and application information.
+
+## Current opportunities
+
+- [English directory](https://summamap.com/en/explore.html): Open applications across disciplines.
+- [中文项目目录](https://summamap.com/zh/explore.html): 当前开放的暑校、冬校和短期科研项目。
+- [Funding and fees](https://summamap.com/en/funding.html): Support offered, competitive awards and participant costs.
+- [资助与费用指南](https://summamap.com/zh/funding.html): 资助条件、费用和官方证据。
+
+## Sources and dates
+
+- [Public opportunity data](https://summamap.com/api/opportunities.json): Edition records in English and Chinese.
+- [Coverage](https://summamap.com/en/sources.html): Monitored institutions and collection limits.
+- [Methodology](https://summamap.com/#how): How Summa selects programmes.
+- [Previous editions](https://summamap.com/en/library.html): Historical information for closed applications.
+- [Canonical URLs](https://summamap.com/sitemap.xml): English and simplified Chinese pages.
+- [Data attribution](https://summamap.com/DATA-LICENSE.txt): CC BY 4.0.
+
+The API separates the source_scan_date from the deadline_refresh_date. Only application_status
+open denotes an open call. Sessions can have different deadlines and eligibility rules.
+The edition links in language_urls (en and zh-Hans) include an #official-source section.
+The organizer's source_url documents the offer. The application_url may point to a separate form.
+Competitive support is conditional. Free registration alone says nothing about travel or lodging.

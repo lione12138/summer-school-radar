@@ -53,7 +53,7 @@
 }</script>
 <script src="../../assets/js/theme-boot-776e15c95b1898b3.js"></script>
 <link href="../../assets/css/base-6e657ef149cbd604.css" rel="stylesheet"/>
-<link href="../../assets/css/detail-17c8c99bd24dac62.css" rel="stylesheet"/>
+<link href="../../assets/css/detail-93fb5d405aa46350.css" rel="stylesheet"/>
 <link href="../../assets/css/bookmarks-327e4c6ff97ef4bc.css" rel="stylesheet"/>
 <link href="https://summamap.com/en/opportunities/discovery-track-026b304e438f16ba3cf5d1d4e3bd8cb3341950609b8ed3634e0ee1-520f4746.html" hreflang="x-default" rel="alternate"/><link href="https://summamap.com/en/opportunities/discovery-track-026b304e438f16ba3cf5d1d4e3bd8cb3341950609b8ed3634e0ee1-520f4746.html" hreflang="en" rel="alternate"/><link href="https://summamap.com/zh/opportunities/discovery-track-026b304e438f16ba3cf5d1d4e3bd8cb3341950609b8ed3634e0ee1-520f4746.html" hreflang="zh-Hans" rel="alternate"/></head>
 <body class="detail-page" data-language="zh">
@@ -127,9 +127,15 @@
 <aside aria-labelledby="snapshot-title" class="decision-card">
 <h2 data-i18n="detail.snapshot" id="snapshot-title">申请信息速览</h2>
 <dl class="decision-facts">
-<dt data-i18n="detail.deadline">申请截止日期</dt>
-<dd class="deadline-value">2027年1月11日
+<dt data-i18n="detail.application.status">申请状态</dt>
+<dd class="application-status" id="application-status">
+开放申请
+<span class="status-date">状态刷新于
+<time datetime="2026-12-29">2026-12-29</time></span>
 </dd>
+<dt data-i18n="detail.deadline">申请截止日期</dt>
+<dd class="deadline-value"><time datetime="2027-01-11">2027年1月11日
+</time></dd>
 <dt data-i18n="detail.funding">资助 / 费用</dt>
 <dd class="decision-value">差旅资助、津贴、经济资助 · 金额未说明
 </dd>
@@ -140,9 +146,21 @@
 <dd>人工智能、生物信息学、结构生物学、神经科学
 </dd>
 </dl>
-<div class="detail-actions"><a class="button primary" href="https://training.vbc.ac.at/how-to-apply/" rel="noopener" target="_blank"><span data-i18n="action.official.open">打开官方网站</span><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<div class="evidence-links">
+<span>官方依据
+</span>
+<a href="#evidence-deadline">截止日期
+</a>
+<a href="#evidence-funding">资助
+</a>
+</div>
+<div class="detail-actions">
+<a class="button primary" href="https://training.vbc.ac.at/how-to-apply/" rel="noopener" target="_blank">
+<span data-i18n="action.application.details">申请说明与入口</span>
+<svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
 <path d="M14 4h6v6m0-6L10 14m0-9H4v15h15v-6"></path>
-</svg></a>
+</svg>
+</a>
 <details class="cal">
 <summary><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
 <rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M7 3v4m10-4v4M3 10h18m-9 3v5m-2.5-2.5h5"></path>
@@ -172,30 +190,30 @@
 <section class="detail-panel source-evidence" id="official-source" tabindex="-1">
 <h2 data-i18n="detail.source">官方来源</h2>
 <p class="muted" data-i18n="detail.source.original">以下保留官网原文，供逐项核对。</p>
-<details class="evidence-item" id="evidence-1" open="">
-<summary data-i18n="detail.deadline">申请截止日期</summary>
+<details class="evidence-item" id="evidence-deadline" open="">
+<summary data-i18n="detail.deadline" id="evidence-1">申请截止日期</summary>
 <blockquote cite="https://training.vbc.ac.at/how-to-apply/">Applications must be submitted in the online system by 11 January 2027 at 2300hrs (CET)</blockquote>
-<a class="source-link" data-i18n="detail.content.source" href="https://training.vbc.ac.at/how-to-apply/" rel="noopener" target="_blank">查看本节官方说明 ↗</a>
+<a aria-describedby="evidence-1" class="source-link" data-i18n="detail.quote.source" href="https://training.vbc.ac.at/how-to-apply/" rel="noopener" target="_blank">查看原文 ↗</a>
 </details>
-<details class="evidence-item" id="evidence-2" open="">
-<summary data-i18n="table.duration">时长</summary>
+<details class="evidence-item" id="evidence-duration" open="">
+<summary data-i18n="table.duration" id="evidence-2">时长</summary>
 <blockquote cite="https://training.vbc.ac.at/how-to-apply/">Full attendance is a firm requirement: 1 June – 31 August 2027</blockquote>
-<a class="source-link" data-i18n="detail.content.source" href="https://training.vbc.ac.at/how-to-apply/" rel="noopener" target="_blank">查看本节官方说明 ↗</a>
+<a aria-describedby="evidence-2" class="source-link" data-i18n="detail.quote.source" href="https://training.vbc.ac.at/how-to-apply/" rel="noopener" target="_blank">查看原文 ↗</a>
 </details>
-<details class="evidence-item" id="evidence-3" open="">
-<summary data-i18n="detail.funding.evidence">资助依据</summary>
+<details class="evidence-item" id="evidence-funding" open="">
+<summary data-i18n="detail.funding.evidence" id="evidence-3">资助依据</summary>
 <blockquote cite="https://training.vbc.ac.at/summer-school/">Every selected fellow receives comprehensive financial support - there is no cost to participate. This includes a monthly stipend of approximately €820 net, fully funded student accommodation in Vienna, a Vienna public transport card, and reimbursement of travel costs to and from Vienna. Visa costs are also covered. There is no application fee. Medical insurance is covered as part of your employment.</blockquote>
-<a class="source-link" data-i18n="detail.content.source" href="https://training.vbc.ac.at/summer-school/" rel="noopener" target="_blank">查看本节官方说明 ↗</a>
+<a aria-describedby="evidence-3" class="source-link" data-i18n="detail.quote.source" href="https://training.vbc.ac.at/summer-school/" rel="noopener" target="_blank">查看原文 ↗</a>
 </details>
-<details class="evidence-item" id="evidence-4" open="">
-<summary data-i18n="detail.eligibility.evidence">申请资格依据</summary>
+<details class="evidence-item" id="evidence-eligibility" open="">
+<summary data-i18n="detail.eligibility.evidence" id="evidence-4">申请资格依据</summary>
 <blockquote cite="https://training.vbc.ac.at/how-to-apply/">The Talents for Future Program is open only to students who are currently enrolled at a university in , one of the following countries.</blockquote>
-<a class="source-link" data-i18n="detail.content.source" href="https://training.vbc.ac.at/how-to-apply/" rel="noopener" target="_blank">查看本节官方说明 ↗</a>
+<a aria-describedby="evidence-4" class="source-link" data-i18n="detail.quote.source" href="https://training.vbc.ac.at/how-to-apply/" rel="noopener" target="_blank">查看原文 ↗</a>
 </details>
-<details class="evidence-item" id="evidence-5" open="">
-<summary data-i18n="detail.track.application">该方向的申请步骤</summary>
+<details class="evidence-item" id="evidence-application-instructions" open="">
+<summary data-i18n="detail.track.application" id="evidence-5">该方向的申请步骤</summary>
 <blockquote cite="https://training.vbc.ac.at/how-to-apply/">Talents for Future Application Link First you need to create a u:account to access the portal and submit your application. You will be able to access and edit your application until the submission deadline, using your u:account credentials. Please follow the instructions on how to create a u:account here: How to Apply for a position After your u:account has been created you can start your application at the link below. Link to the Talents for Future application click here &gt;&gt;&gt; Talents for Future Link</blockquote>
-<a class="source-link" data-i18n="detail.content.source" href="https://training.vbc.ac.at/how-to-apply/" rel="noopener" target="_blank">查看本节官方说明 ↗</a>
+<a aria-describedby="evidence-5" class="source-link" data-i18n="detail.quote.source" href="https://training.vbc.ac.at/how-to-apply/" rel="noopener" target="_blank">查看原文 ↗</a>
 </details>
 <a class="source-link" data-i18n="action.official.programme" href="https://training.vbc.ac.at/summer-school/" rel="noopener" target="_blank">打开项目官网 ↗</a>
 </section>
@@ -206,9 +224,13 @@
 </div>
 </div>
 </main>
-<div class="mobile-actions"><a class="button primary" href="https://training.vbc.ac.at/how-to-apply/" rel="noopener" target="_blank"><span data-i18n="action.official.open">打开官方网站</span><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
+<div class="mobile-actions">
+<a class="button primary" href="https://training.vbc.ac.at/how-to-apply/" rel="noopener" target="_blank">
+<span data-i18n="action.application.details">申请说明与入口</span>
+<svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
 <path d="M14 4h6v6m0-6L10 14m0-9H4v15h15v-6"></path>
-</svg></a>
+</svg>
+</a>
 <details class="cal">
 <summary><svg aria-hidden="true" class="icon" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 24 24" width="20">
 <rect height="16" rx="2" width="18" x="3" y="5"></rect><path d="M7 3v4m10-4v4M3 10h18m-9 3v5m-2.5-2.5h5"></path>
@@ -235,6 +257,7 @@
 <div class="col">
 <h4 data-i18n="foot.explore">项目目录</h4>
 <a data-i18n="foot.opportunities" href="../explore.html">项目</a>
+<a data-i18n="guide.funding" href="../funding.html">资助与费用指南</a>
 <a data-i18n="browse.library" href="../library.html">历届项目</a>
 <a data-i18n="foot.sources" href="../sources.html">来源与覆盖</a>
 <a data-i18n="foot.api" href="../../api/opportunities.json">公开项目 API</a>

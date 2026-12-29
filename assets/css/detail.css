@@ -137,7 +137,13 @@ details.detail-panel {
 .detail-panel[open] > summary { margin-bottom: 4px; }
 .detail-panel[open] > p { margin-bottom: 12px; }
 .evidence-item { border-top: 1px solid var(--line); margin-top: 12px; }
+.evidence-item, .evidence-item summary { scroll-margin-top: 5rem; }
 .evidence-item[open] > summary { color: var(--ink); }
+.evidence-item:target > summary, .evidence-item[open] > summary:target { color: var(--signal); }
+.evidence-item .source-link { min-height: 36px; }
+.evidence-links { display: flex; align-items: center; flex-wrap: wrap; gap: 0 12px; font-size: .875rem; }
+.evidence-links span { color: var(--muted); }
+.evidence-links a { padding: 6px 0; color: var(--accent-ink); text-underline-offset: 3px; }
 .evidence-item blockquote {
   margin: 0;
   padding: 12px 16px;
@@ -168,6 +174,8 @@ details.detail-panel {
 }
 .decision-card p, .decision-facts, .decision-facts dd { margin: 0; }
 .decision-facts dd { margin-top: 4px; font-size: .9375rem; }
+.application-status { font-weight: 600; }
+.application-status .status-date { display: block; font-size: .8125rem; font-weight: 400; color: var(--muted); }
 .decision-facts dt, .decision-card .eyebrow {
   font-size: .8125rem;
   font-weight: 600;

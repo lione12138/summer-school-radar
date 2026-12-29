@@ -4,6 +4,18 @@
   "_attribution": "Summa",
   "_canonical": "https://summamap.com/",
   "generated": "2026-12-29",
+  "source_scan_date": "2026-12-29",
+  "deadline_refresh_date": "2026-12-29",
+  "_citation": {
+    "detail": {
+      "en": "language_urls.en",
+      "zh-Hans": "language_urls.zh-Hans"
+    },
+    "source": "source_url",
+    "apply": "application_url",
+    "guidance": "Cite the localized Summa edition and the official source. Upcoming calls have no edition page. Check application_status, session deadlines, eligibility and funding conditions on the source before applying. Competitive funding is not guaranteed.",
+    "dates": "source_scan_date is the last full site-wide scan, not verification of each listing. deadline_refresh_date is the date application status was recalculated."
+  },
   "upcoming_calls": [
     {
       "id": "aalto-asci-summer-research:2027",

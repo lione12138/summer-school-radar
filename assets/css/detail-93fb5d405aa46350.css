@@ -1,0 +1,256 @@
+.detail-page { background: var(--panel); }
+.detail-header {
+  background: var(--masthead);
+  color: var(--masthead-text);
+  padding: 8px 0 28px;
+  overflow-wrap: anywhere;
+}
+.detail-header :focus-visible { outline-color: var(--masthead-text); }
+.detail-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 16px;
+}
+.detail-back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: .875rem;
+  font-weight: 600;
+  color: var(--masthead-muted);
+  text-decoration: none;
+}
+.detail-back:hover { color: var(--masthead-text); text-decoration: underline; }
+.detail-header h1 {
+  max-width: 62rem;
+  margin: 12px 0;
+  font: 700 clamp(1.875rem, 3.2vw, 2.75rem)/1.2 var(--serif);
+  text-wrap: balance;
+}
+.detail-org { margin: 0; color: var(--masthead-muted); max-width: 88ch; }
+.detail-facts {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 16px;
+  font-size: .9375rem;
+  font-variant-numeric: tabular-nums;
+}
+.attendance-dates { display: inline-flex; align-items: baseline; gap: 8px; }
+.attendance-dates .icon { align-self: start; margin-top: .2em; }
+.status-badge {
+  display: inline-block;
+  background: var(--masthead-text);
+  color: var(--masthead);
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: .875rem;
+  font-weight: 700;
+}
+.status-badge.competitive { color: var(--warn); background: var(--warn-soft); }
+.status-badge.found, .status-badge.high-quality {
+  color: var(--masthead-text);
+  background: transparent;
+  border: 1px solid var(--masthead-muted);
+}
+
+/* Indexed editions can still use the older byline with two line breaks. */
+.detail-header .detail-back + br { display: none; }
+.detail-header .wrap > .detail-back { margin-right: 16px; }
+.detail-header .wrap > .status-badge { display: table; margin-top: 8px; }
+/* Legacy pages also repeat the application deadline without its label. */
+.detail-header .wrap > .status-badge ~ .detail-facts > span:nth-child(2):nth-last-child(2) {
+  display: none;
+}
+
+.detail-jumps { border-bottom: 1px solid var(--line); }
+.detail-jumps .wrap { display: flex; flex-wrap: wrap; gap: 0 32px; }
+.detail-jumps a, .detail-start {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  font-weight: 600;
+  color: var(--accent-ink);
+  text-decoration: none;
+  font-size: .9375rem;
+}
+.detail-jumps a:hover, .detail-start:hover {
+  color: var(--signal);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.detail-start { margin-top: 20px; gap: 6px; }
+.detail-start .icon { transform: rotate(-90deg); }
+.detail-main { padding: 32px 0 16px; }
+.detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(20rem, 31%, 24rem);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+  overflow-wrap: anywhere;
+}
+.detail-stack {
+  grid-row: 1;
+  grid-column: 1;
+  min-width: 0;
+  max-width: 74ch;
+  line-height: 1.75;
+}
+.detail-panel { margin: 0; }
+.detail-panel:target > h2 { color: var(--signal); }
+.detail-panel + .detail-panel { margin-top: 28px; }
+.detail-panel h2, .decision-card h2 {
+  margin: 0 0 8px;
+  font: 700 1.5rem/1.35 var(--serif);
+  text-wrap: balance;
+}
+.detail-panel p { margin: 0; text-wrap: pretty; color: var(--body); }
+.source-evidence p.muted { color: var(--muted); }
+.detail-panel p + p { margin-top: 12px; }
+.detail-panel .source-link, .funding-context {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent-ink);
+  font-size: .875rem;
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+.detail-panel .source-link:hover, .funding-context:hover { color: var(--signal); }
+.detail-panel > summary, .evidence-item summary, .decision-card .session-list summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--accent-ink);
+  min-height: 44px;
+  padding: 8px 0;
+}
+.detail-panel > summary:hover, .evidence-item summary:hover, .decision-card .session-list summary:hover {
+  text-decoration: underline;
+}
+details.detail-panel {
+  border-block: 1px solid var(--line);
+  padding: 4px 0;
+}
+.detail-panel[open] > summary { margin-bottom: 4px; }
+.detail-panel[open] > p { margin-bottom: 12px; }
+.evidence-item { border-top: 1px solid var(--line); margin-top: 12px; }
+.evidence-item, .evidence-item summary { scroll-margin-top: 5rem; }
+.evidence-item[open] > summary { color: var(--ink); }
+.evidence-item:target > summary, .evidence-item[open] > summary:target { color: var(--signal); }
+.evidence-item .source-link { min-height: 36px; }
+.evidence-links { display: flex; align-items: center; flex-wrap: wrap; gap: 0 12px; font-size: .875rem; }
+.evidence-links span { color: var(--muted); }
+.evidence-links a { padding: 6px 0; color: var(--accent-ink); text-underline-offset: 3px; }
+.evidence-item blockquote {
+  margin: 0;
+  padding: 12px 16px;
+  background: var(--panel-2);
+  border-radius: 4px;
+  font-size: .9375rem;
+  line-height: 1.65;
+  white-space: pre-line;
+}
+
+/* The application deadline belongs to the snapshot, apart from attendance dates. */
+.decision-card {
+  grid-column: 2;
+  display: grid;
+  min-width: 0;
+  gap: 12px;
+  padding: 20px 24px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.decision-card h2 {
+  margin: 0;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+  font-size: 1.375rem;
+}
+.decision-card p, .decision-facts, .decision-facts dd { margin: 0; }
+.decision-facts dd { margin-top: 4px; font-size: .9375rem; }
+.application-status { font-weight: 600; }
+.application-status .status-date { display: block; font-size: .8125rem; font-weight: 400; color: var(--muted); }
+.decision-facts dt, .decision-card .eyebrow {
+  font-size: .8125rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.decision-facts dt:not(:first-child) { margin-top: 16px; }
+.decision-card .deadline-value {
+  font-weight: 700;
+  font-size: 1.375rem;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.decision-card:has(.cal) .deadline-value { color: var(--signal); }
+.decision-card .decision-value { font-size: 1rem; font-weight: 600; line-height: 1.6; }
+.decision-card .session-list { margin: 0; }
+.decision-card .session-list ul { margin: 0; padding-left: 20px; font-size: .9375rem; }
+.decision-card .detail-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.decision-card .detail-actions > * { flex: 1 1 auto; margin: 0; }
+.decision-card .detail-actions > .button { flex-basis: 100%; }
+.decision-card .cal > summary, .mobile-actions .cal > summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  font-size: .875rem;
+}
+.decision-card .cal-menu { right: 0; left: auto; }
+.decision-card .note { font-size: .8125rem; color: var(--muted); }
+.mobile-actions { display: none; }
+
+@media (min-width: 52em) and (min-height: 48em) {
+  .decision-card { position: sticky; top: 88px; }
+  .decision-card .cal-menu { bottom: calc(100% + 8px); top: auto; }
+  .decision-card:has(.session-list[open]) { position: static; }
+}
+
+@media (max-width: 52em) {
+  .detail-page:has(.mobile-actions:not(:empty)) { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
+  .detail-page:has(.mobile-actions:not(:empty)) :focus { scroll-margin-bottom: calc(92px + env(safe-area-inset-bottom)); }
+  .detail-header { padding: 4px 0 20px; }
+  .detail-header h1 { margin-top: 8px; font-size: clamp(1.625rem, 6vw, 2rem); }
+  .detail-org { font-size: .9375rem; }
+  .detail-facts { gap: 8px 12px; font-size: .875rem; margin-top: 12px; }
+  .detail-jumps .wrap { gap: 0 16px; }
+  .detail-jumps a { min-height: 44px; font-size: .875rem; }
+  .detail-main { padding: 20px 0 4px; }
+  .detail-grid { display: flex; flex-direction: column; gap: 24px; }
+  .decision-card { width: 100%; order: -1; position: static; padding: 16px; gap: 8px; }
+  .decision-card h2 { padding-bottom: 8px; }
+  .decision-facts dt:not(:first-child) { margin-top: 12px; }
+  .decision-card .detail-actions { display: none; }
+  .detail-panel h2, .decision-card h2 { font-size: 1.25rem; }
+  .detail-panel + .detail-panel { margin-top: 20px; }
+  .mobile-actions:not(:empty) {
+    position: fixed;
+    z-index: 45;
+    inset: auto 0 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    background: var(--panel);
+  }
+  .mobile-actions .button.primary { flex: 1; white-space: normal; text-align: center; }
+  .mobile-actions .cal { flex: 0 1 auto; margin: 0; }
+  .mobile-actions .cal-menu { bottom: calc(100% + 8px); top: auto; right: 0; left: auto; }
+}
+@media (max-width: 34em) {
+  .detail-jumps .jump-programme { display: none; }
+  .detail-jumps .wrap { justify-content: space-between; gap: 0 8px; }
+  .detail-links { gap: 0 8px; }
+  .detail-back { font-size: .8125rem; }
+  .mobile-actions .button { padding-inline: 8px; font-size: .875rem; }
+}
+@media (max-width: 23em) {
+  .mobile-actions .button .icon { display: none; }
+}
