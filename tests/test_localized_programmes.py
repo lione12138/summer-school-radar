@@ -69,7 +69,7 @@ def test_language_directories_are_single_language_and_reciprocal(tmp_path) -> No
     english_alternates = {tag["hreflang"]: tag["href"] for tag in english.select('link[rel="alternate"][hreflang]')}
     chinese_alternates = {tag["hreflang"]: tag["href"] for tag in chinese.select('link[rel="alternate"][hreflang]')}
     assert english_alternates == chinese_alternates
-    assert english_alternates["en"].endswith("/en/")
+    assert english_alternates["en"] == SITE_URL
     assert english_alternates["zh-Hans"].endswith("/zh/")
     assert english.find(id="lang-toggle") is None
     assert english.select_one('a[aria-label="切换到中文"]')["href"] == "../zh/"
@@ -121,7 +121,7 @@ def test_x_default_root_opens_the_english_directory_without_a_redirect(tmp_path)
     assert website["url"] == SITE_URL and website["inLanguage"] == "en"
     assert SITE_URL + "en/opportunities/" in json.dumps(schema)
     assert alternates["x-default"] == SITE_URL
-    assert alternates["en"] == SITE_URL + "en/"
+    assert alternates["en"] == SITE_URL
     assert alternates["zh-Hans"] == SITE_URL + "zh/"
 
 

@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="../assets/css/detail.css">
   <link rel="stylesheet" href="../assets/css/bookmarks.css">
 </head>
-<body class="detail-page" data-page-title-en="{{ title }} · Summa" data-page-title-zh="{{ title_zh }} · Summa">
+<body class="detail-page" data-page-title-en="{{ title }} · Summa" data-page-title-zh="{{ title_zh }} · Summa"{% if archive_description_zh %} data-page-description-zh="{{ archive_description_zh }}"{% endif %}>
   {% from "components/icons.html" import icon %}
   {% macro text(en, zh) -%}{% include "components/bilingual.html" %}{%- endmacro %}
   {% macro action_links() -%}

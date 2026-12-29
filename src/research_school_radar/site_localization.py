@@ -8,7 +8,7 @@ from typing import Any
 from bs4 import BeautifulSoup, Tag
 
 from .atomic_io import write_text_atomic
-from .site_seo import SITE_URL
+from .site_seo import SITE_URL, canonical_url
 
 
 LANGUAGES = ("en", "zh")
@@ -58,6 +58,8 @@ def localize_html(
         soup.html["lang"] = LANGUAGE_TAGS[language]
     if soup.body is not None:
         soup.body["data-language"] = language
+        if description is None:
+            description = str(soup.body.get(f"data-page-description-{language}", "")).strip() or None
         if title is None:
             title_attr = "data-page-title-zh" if language == "zh" else "data-page-title-en"
             candidate_title = str(soup.body.get(title_attr, "")).strip()
@@ -70,9 +72,9 @@ def localize_html(
     _rewrite_local_paths(soup, root_prefix, directory=f"{language}/" if at_root and not page_path else "")
     _replace_language_toggle(soup, language, page_path, root_prefix)
     _replace_language_scripts(soup, root_prefix)
-    home_url = SITE_URL if at_root else SITE_URL + language + "/"
-    _set_seo_metadata(soup, home_url + page_path, page_path, title, description)
-    _localize_jsonld(soup, language, title, description, jsonld_text_map or {}, home_url)
+    home_url = SITE_URL + language + "/"
+    _set_seo_metadata(soup, canonical_url(home_url + page_path), page_path, title, description)
+    _localize_jsonld(soup, language, title, description, jsonld_text_map or {}, canonical_url(home_url))
     return str(soup)
 
 
@@ -202,7 +204,7 @@ def _set_hreflang(soup: BeautifulSoup, page_path: str) -> None:
     if soup.head is None:
         return
     for language, url in language_urls(page_path).items():
-        link = soup.new_tag("link", rel="alternate", hreflang=language, href=url)
+        link = soup.new_tag("link", rel="alternate", hreflang=language, href=canonical_url(url))
         soup.head.append(link)
 
 
@@ -228,7 +230,16 @@ def _localize_jsonld(
                 localized["name"] = title
             if description:
                 localized["description"] = description
-        script.string = json.dumps(localized, ensure_ascii=False, indent=2)
+        if isinstance(localized, list) and language == "zh":
+            for node in localized:
+                if not isinstance(node, dict):
+                    continue
+                if node.get("@type") == "WebSite" and description:
+                    node["description"] = description
+                if node.get("@type") == "ItemList":
+                    node["name"] = "开放申请的科研训练项目"
+        # Never turn quoted source text back into an executable closing script tag.
+        script.string = json.dumps(localized, ensure_ascii=False, indent=2).replace("<", "\\u003c")
 
 
 def _walk_jsonld(value: Any, language: str, text_map: dict[str, str], home_url: str) -> Any:
@@ -245,10 +256,10 @@ def _walk_jsonld(value: Any, language: str, text_map: dict[str, str], home_url: 
         return text_map[value]
     if value == SITE_URL:
         return home_url
-    for prefix in ("opportunities/", "programmes/", "topics/", "sources.html"):
-        absolute = SITE_URL + prefix
-        if value.startswith(absolute):
-            return SITE_URL + language + "/" + value.removeprefix(SITE_URL)
+    if value.startswith(SITE_URL):
+        path = value.removeprefix(SITE_URL).removeprefix("en/")
+        if path.startswith(("opportunities/", "programmes/", "topics/", "sources.html")):
+            return SITE_URL + language + "/" + path
     return value
 
 

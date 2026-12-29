@@ -762,17 +762,21 @@ For an independent check, run `python -m research_school_radar.site_verify
 
 The `x-default` homepage renders English highlights directly. The upper-right language link is available throughout the site.
 The switch is a normal link and preserves queries and fragments when JavaScript
-is available. Both `/en/` and
-`/zh/` contain the complete single-language directory, have language-specific
-canonical URLs and metadata, and link to one another with reciprocal
-`hreflang`. Detail, programme, topic, and source pages remain available in the
-root compatibility tree as well as both language trees.
+is available. Both `/en/` and `/zh/` contain the complete single-language
+directory. The English homepage uses `/` as its canonical URL. Interior pages
+use `/en/…` and `/zh/…`. The English and `x-default` annotations share the
+English canonical. Legacy paths still work and API links and identifiers stay
+stable. Only canonical, indexable pages belong in the sitemap. Saved tools,
+withdrawal notices, retained editions awaiting verification and programmes
+with only unconfirmed editions stay available outside the sitemap.
 
 SEO output keeps the homepage as a `WebSite` + `ItemList` directory whose item
 URLs point to Summa detail pages. Each eligible detail page owns its
 `EducationEvent` JSON-LD with dates, location, organizer, canonical Summa URL,
-official `sameAs` URL, and a single-price offer only when that price is
-unambiguous. The sitemap intentionally omits `lastmod` until per-page material
+and the official source as `sameAs` when available. The application data has
+no verified public ticket purchase link, so the event markup omits `Offer`.
+Localized search snippets use verified edition dates, funding conditions and
+organizers to distinguish similarly named schools. The sitemap intentionally omits `lastmod` until per-page material
 change dates can be tracked accurately. `robots.txt` allows `OAI-SearchBot` for
 ChatGPT Search while continuing to disallow the separate training crawler
 `GPTBot`.
@@ -791,9 +795,10 @@ source scan older than four days produces a warning instead of an implied daily
 crawl claim.
 
 CI runs Ruff and pytest on Python 3.10, 3.12 and 3.13. A production-surface
-build then validates sitemap targets, self-referencing canonicals, reciprocal
+build then validates sitemap coverage, canonical and sharing URLs, event markup, reciprocal
 `hreflang`, internal links, public API structure, programme references and the
-absence of scanner/debug artifacts before deployment.
+absence of scanner/debug artifacts before deployment. The page inventory is
+independent of the sitemap so excluded pages still receive link checks.
 
 It also writes `site/feed.xml`, an RSS 2.0 feed of curated, funded/low-fee, and verified self-funded open opportunities. Ordinary official listings and closed library entries never enter the feed.
 

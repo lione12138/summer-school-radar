@@ -917,11 +917,11 @@ def test_site_renders_figma_card_layout_and_detail_pages(tmp_path) -> None:
     assert jsonld_match is not None
     event = json.loads(jsonld_match.group(1))
     assert event["@type"] == "EducationEvent"
-    assert event["url"] == f"{SITE_URL}opportunities/{detail_files[0].name}"
-    assert event["sameAs"] == candidate.application_link
+    assert event["url"] == event["mainEntityOfPage"] == f"{SITE_URL}en/opportunities/{detail_files[0].name}"
+    assert event["sameAs"] == candidate.source_url
 
 
-def test_site_preserves_existing_detail_pages_and_keeps_them_in_sitemap(tmp_path) -> None:
+def test_site_preserves_withdrawal_notice_without_advertising_it_in_sitemap(tmp_path) -> None:
     detail_dir = tmp_path / "opportunities"
     detail_dir.mkdir(parents=True)
     stale = detail_dir / "previously-indexed-school.html"
@@ -931,7 +931,10 @@ def test_site_preserves_existing_detail_pages_and_keeps_them_in_sitemap(tmp_path
 
     assert stale.exists()
     sitemap = (tmp_path / "sitemap.xml").read_text(encoding="utf-8")
-    assert "opportunities/previously-indexed-school.html" in sitemap
+    assert "opportunities/previously-indexed-school.html" not in sitemap
+    for lang in ("", "en", "zh"):
+        doc = BeautifulSoup((tmp_path / lang / "opportunities" / stale.name).read_text(encoding="utf-8"), "html.parser")
+        assert "noindex" in doc.select_one("meta[name=robots]")["content"]
 
 
 def test_public_api_contains_only_clean_public_records(tmp_path) -> None:

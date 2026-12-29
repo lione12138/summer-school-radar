@@ -10,7 +10,8 @@ from xml.etree import ElementTree
 from bs4 import BeautifulSoup
 
 from .site_directory_checks import DirectoryChecks
-from .site_seo import PAGES_DOMAIN, SITE_URL
+from .site_localized_build import excludes_indexing, generated_pages
+from .site_seo import PAGES_DOMAIN, SITE_URL, canonical_path
 
 
 INTERNAL_ARTIFACTS = {
@@ -31,31 +32,47 @@ class SiteIntegrityError(RuntimeError):
 
 def validate_site(site_dir: Path, *, require_publish_clean: bool = True) -> list[str]:
     errors: list[str] = []
-    sitemap_paths = _sitemap_paths(site_dir, errors)
-    for relative in sitemap_paths:
-        target = _target(site_dir, relative)
-        if not target.is_file():
-            errors.append(f"sitemap target is missing: {relative or '/'}")
-
-    html_paths = [relative for relative in sitemap_paths if _target(site_dir, relative).suffix == ".html"]
+    sitemap_paths = set(_sitemap_paths(site_dir, errors))
+    html_paths = generated_pages(site_dir)
+    for relative in sorted(sitemap_paths.difference(html_paths)):
+        errors.append(f"unexpected sitemap URL: {relative}")
     alternates_by_path: dict[str, dict[str, str]] = {}
     directories = DirectoryChecks(site_dir)
     for relative in html_paths:
         target = _target(site_dir, relative)
         if not target.is_file():
+            errors.append(f"missing site page: {relative or '/'}")
             continue
         soup = BeautifulSoup(target.read_text(encoding="utf-8"), "html.parser")
         directories.observe(relative, soup)
-        expected = SITE_URL + _public_path(relative)
+        canonical_relative = canonical_path(relative)
+        expected = SITE_URL + canonical_relative
+        if excludes_indexing(soup):
+            if relative in sitemap_paths:
+                errors.append(f"noindex sitemap URL: {relative or '/'}")
+        elif relative != canonical_relative:
+            if relative in sitemap_paths:
+                errors.append(f"noncanonical sitemap URL: {relative}")
+        elif relative not in sitemap_paths:
+            errors.append(f"missing sitemap URL: {relative or '/'}")
         canonical = soup.select_one('link[rel="canonical"]')
         if canonical is None or unquote(str(canonical.get("href", ""))) != unquote(expected):
             errors.append(f"canonical mismatch: {relative or '/'}")
+        share = soup.select_one('meta[property="og:url"]')
+        if not share or unquote(str(share.get("content", ""))) != unquote(expected):
+            errors.append(f"sharing URL mismatch: {relative or '/'}")
+        errors.extend(_validate_structured_data(soup, relative, expected))
         alternates = {
             str(tag.get("hreflang")): str(tag.get("href"))
             for tag in soup.select('link[rel="alternate"][hreflang]')
         }
         if set(alternates) != REQUIRED_LANGUAGES:
             errors.append(f"hreflang set mismatch: {relative or '/'}")
+        else:
+            path = canonical_relative.removeprefix("en/").removeprefix("zh/")
+            english = SITE_URL + canonical_path(path)
+            if _normalized_urls(alternates) != {"en": english, "x-default": english, "zh-Hans": SITE_URL + "zh/" + path}:
+                errors.append(f"hreflang URL mismatch: {relative or '/'}")
         alternates_by_path[relative] = alternates
         errors.extend(_broken_internal_references(site_dir, relative, soup))
 
@@ -80,6 +97,25 @@ def validate_site(site_dir: Path, *, require_publish_clean: bool = True) -> list
     return errors
 
 
+def _validate_structured_data(soup: BeautifulSoup, relative: str, canonical: str) -> list[str]:
+    errors = []
+    for script in soup.select('script[type="application/ld+json"]'):
+        try:
+            payload = json.loads(script.string or "")
+        except json.JSONDecodeError:
+            errors.append(f"invalid JSON-LD: {relative or '/'}")
+            continue
+        for node in payload if isinstance(payload, list) else [payload]:
+            if not isinstance(node, dict) or node.get("@type") != "EducationEvent":
+                continue
+            if any(unquote(str(node.get(key, ""))) != canonical for key in ("url", "mainEntityOfPage")):
+                errors.append(f"event URL mismatch: {relative}")
+            # The current application schema has no verified public ticket purchase link.
+            if "offers" in node:
+                errors.append(f"unsupported event offer: {relative}")
+    return errors
+
+
 def require_valid_site(site_dir: Path, *, require_publish_clean: bool = True) -> None:
     errors = validate_site(site_dir, require_publish_clean=require_publish_clean)
     if errors:
@@ -92,15 +128,17 @@ def _sitemap_paths(site_dir: Path, errors: list[str]) -> list[str]:
     except (FileNotFoundError, OSError, ElementTree.ParseError) as exc:
         errors.append(f"invalid or missing sitemap.xml: {exc}")
         return []
-    result: list[str] = []
+    result: set[str] = set()
     for element in root.findall("{http://www.sitemaps.org/schemas/sitemap/0.9}url"):
         loc = element.findtext("{http://www.sitemaps.org/schemas/sitemap/0.9}loc", "")
         relative = _site_relative_url(loc)
         if relative is None:
             errors.append(f"sitemap URL is outside SITE_URL: {loc}")
+        elif relative in result:
+            errors.append(f"duplicate sitemap URL: {relative or '/'}")
         else:
-            result.append(relative)
-    return list(dict.fromkeys(result))
+            result.add(relative)
+    return sorted(result)
 
 
 def _broken_internal_references(site_dir: Path, page: str, soup: BeautifulSoup) -> list[str]:
@@ -223,12 +261,6 @@ def _site_relative_url(url: str) -> str | None:
 
 def _normalized_urls(values: dict[str, str]) -> dict[str, str]:
     return {language: unquote(url) for language, url in values.items()}
-
-
-def _public_path(relative: str) -> str:
-    if relative.endswith("index.html"):
-        return relative.removesuffix("index.html")
-    return relative
 
 
 def _target(site_dir: Path, relative: str) -> Path:

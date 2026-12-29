@@ -49,8 +49,8 @@ def test_registry_pages_cover_each_url_once_in_every_language(tmp_path):
         urls = []
         for number, filename in enumerate(("sources.html", "sources-2.html", "sources-3.html"), 1):
             page = _parse(tmp_path / prefix / filename)
-            assert prefix + filename in sitemap
-            assert page.select_one("link[rel=canonical]")["href"].endswith("/" + prefix + filename)
+            assert ((prefix + filename) in sitemap) == bool(prefix)
+            assert page.select_one("link[rel=canonical]")["href"].endswith("/" + (prefix or "en/") + filename)
             assert page.select_one(".source-filters")["data-index"] == index
             assert len(page.select(".source-row")) == (1 if number == 3 else 50)
             assert page.select_one(".source-position").get_text(strip=True) == f"{number} / 3"

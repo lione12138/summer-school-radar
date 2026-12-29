@@ -51,6 +51,7 @@ def render_programme_page(programme: dict[str, Any], site_config: dict[str, Any]
             og_type="article",
             image_alt=f"{title} programme history on Summa",
             alternates=language_urls(path),
+            indexable=any(catalogue_deadline_status(edition) in {"open", "closed"} for edition in editions),
         ),
         jsonld=_programme_jsonld({**programme, "editions": editions}, path),
         nav=site_nav(home="../index.html", root="../"),
@@ -217,14 +218,14 @@ def _programme_jsonld(programme: dict[str, Any], path: str) -> str:
                 "@type": "ListItem",
                 "position": index,
                 "name": str(edition.get("title") or "Programme edition"),
-                "url": SITE_URL + detail_path,
+                "url": SITE_URL + "en/" + detail_path,
             }
         )
     payload = {
         "@context": "https://schema.org",
         "@type": "CollectionPage",
         "name": str(programme.get("title") or "Research training programme"),
-        "url": SITE_URL + path,
+        "url": SITE_URL + "en/" + path,
         "description": str(programme.get("summary") or "Verified programme editions on Summa."),
         "image": OG_IMAGE,
         "mainEntity": {

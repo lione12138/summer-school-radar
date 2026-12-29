@@ -40,7 +40,7 @@ def test_retained_event_follows_its_canonical_url_on_domain_change(tmp_path):
             doc = BeautifulSoup(html, "html.parser")
             data = json.loads(doc.select_one('script[type="application/ld+json"]').string)
             canonical = doc.select_one('link[rel="canonical"]')["href"]
-            assert canonical == SITE_URL + (language + "/" if language else "") + path
+            assert canonical == SITE_URL + (language or "en") + "/" + path
             assert data["url"] == data["mainEntityOfPage"] == canonical
             assert data["image"] == [OG_IMAGE, photo]
             assert data["sameAs"] == official

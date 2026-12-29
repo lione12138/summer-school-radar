@@ -31,7 +31,7 @@ def planner(tmp_path_factory):
 def test_shell_keeps_static_language_links_without_private_data(planner, lang, label, prefix):
     page = BeautifulSoup((planner / lang / "saved.html").read_text(encoding="utf-8"), "html.parser")
     assert label in page.h1.get_text()
-    assert page.select_one("link[rel=canonical]")["href"] == SITE_URL + lang + "saved.html"
+    assert page.select_one("link[rel=canonical]")["href"] == SITE_URL + (lang or "en/") + "saved.html"
     assert {link["hreflang"] for link in page.select("link[hreflang]")} == {"x-default", "en", "zh-Hans"}
     assert page.select_one("#planner-data")["href"] == prefix + "api/opportunities.json"
     assert page.select_one("meta[name=robots]")["content"].startswith("noindex")

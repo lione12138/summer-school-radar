@@ -21,6 +21,18 @@ from .site_seo import jsonld_block
 PAGE_SIZE = 15
 _DIRECTORY = {"en": "All research opportunities", "zh": "全部科研项目"}
 _LIBRARY = {"en": "Past editions", "zh": "历届项目"}
+_DESCRIPTIONS = {
+    "explore": {
+        "en": "Compare open summer schools, winter schools and research programmes by subject, location, "
+              "funding and application deadline. Follow official links to apply.",
+        "zh": "查找正在接受申请的全球暑校、冬校和短期科研项目。按学科、地点和资助条件筛选，比较费用与截止日期，前往主办方官网申请。",
+    },
+    "library": {
+        "en": "Review past research schools and short programmes. Compare previous dates, fees and funding "
+              "to plan for the next application cycle.",
+        "zh": "查阅往届暑校、冬校与短期科研项目的举办时间、申请截止日期、费用和资助情况，为下一轮申请做准备。",
+    },
+}
 
 
 def _asset(root: Path, prefix: str, payload, *, api: str = "") -> str:
@@ -129,14 +141,18 @@ def write_directory(
                 opportunity_sections=sections(subset) or context["empty_html"],
                 archive_section=render_template("home/archive_section.html", rows="".join(part), count=len(data),
                                                 years=assets["years"], paged=True) if view == "library" else "",
-                jsonld=jsonld_block(ordered[start:start + PAGE_SIZE], public_location=public_location)
+                jsonld=jsonld_block(ordered[start:start + PAGE_SIZE], public_location=public_location, website=False)
                 if view == "explore" else "",
             )
             for lang, prefix in (("en", ""), ("en", "en"), ("zh", "zh")):
                 label = title[lang] + (f" · {page}" if page > 1 else "") + " | Summa"
+                description = _DESCRIPTIONS[view][lang]
+                if total > 1:
+                    description = (f"第 {page} 页，共 {total} 页。" if lang == "zh" else f"Page {page} of {total}. ") + description
                 localized = localize_html(
                     html, language=lang, page_path=name, root_prefix="../" if prefix else "",
-                    title=label, description=label, i18n=i18n,
+                    title=label, description=description, i18n=i18n,
+                    jsonld_text_map={c.title: c.title_zh for c in ordered[start:start + PAGE_SIZE] if c.title_zh},
                 )
                 write_text_atomic(root / prefix / name, localized)
         if view == "explore":

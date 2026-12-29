@@ -4,13 +4,15 @@ from pathlib import Path
 from typing import Any, Callable
 from urllib.parse import quote
 
+from bs4 import BeautifulSoup
+
 from .atomic_io import write_text_atomic
-from .localization import financial_summary_zh
 from .models import Candidate
 from .site_components import public_location, public_location_zh
 from .site_localization import LANGUAGES, localize_html, read_i18n_contract, write_localized_page
 from .site_paths import candidate_detail_filename
-from .site_seo import SITE_DESCRIPTION, SITE_TITLE, seo_description
+from .site_seo import SITE_DESCRIPTION, SITE_TITLE, canonical_path
+from .site_snippets import candidate_metadata, distinguish_titles, programme_metadata
 from .site_topics import TopicFacet
 
 
@@ -87,7 +89,7 @@ def write_localized_site(
         {candidate_detail_filename(candidate): candidate for candidate in candidates},
         i18n,
         text_map,
-        _candidate_metadata,
+        distinguish_titles(candidates, candidate_metadata),
     )
     _localize_page_directory(
         output_dir,
@@ -95,7 +97,7 @@ def write_localized_site(
         {f"{programme['slug']}.html": programme for programme in programmes},
         i18n,
         text_map,
-        _programme_metadata,
+        distinguish_titles(programmes, programme_metadata),
     )
     _localize_page_directory(
         output_dir,
@@ -108,6 +110,27 @@ def write_localized_site(
 
 
 def sitemap_pages(output_dir: Path) -> list[str]:
+    """Read final page directives, including notices restored from earlier releases."""
+    result = []
+    for path in generated_pages(output_dir):
+        if canonical_path(path) != path:
+            continue
+        target = output_dir / (path + "index.html" if not path or path.endswith("/") else path)
+        if not target.is_file():
+            continue
+        head = target.read_text(encoding="utf-8").partition("</head>")[0]
+        if "noindex" in head.lower() and excludes_indexing(BeautifulSoup(head, "html.parser")):
+            continue
+        result.append(path)
+    return result
+
+
+def excludes_indexing(doc: BeautifulSoup) -> bool:
+    return any("noindex" in str(tag.get("content", "")).lower() for tag in doc.select('meta[name="robots"]'))
+
+
+def generated_pages(output_dir: Path) -> list[str]:
+    """Inventory all public page families, even aliases and unlisted pages."""
     pages = ["", "sources.html", "en/", "en/sources.html", "zh/", "zh/sources.html"]
     for directory in (output_dir, *(output_dir / lang for lang in LANGUAGES)):
         for pattern in ("explore.html", "explore-[0-9]*.html", "library.html", "library-[0-9]*.html",
@@ -150,38 +173,6 @@ def _localize_page_directory(
                 description=description,
                 jsonld_text_map=text_map,
             )
-
-
-def _candidate_metadata(candidate: Candidate, language: str) -> tuple[str, str]:
-    if language == "zh":
-        title = candidate.title_zh or candidate.title
-        description = seo_description(
-            f"{title}。{candidate.summary_zh or candidate.summary}。"
-            f"地点：{public_location_zh(candidate.location)}；费用或资助：{financial_summary_zh(candidate)}。"
-        )
-        return f"{title} — 申请、费用与截止日期 | Summa", description
-    description = seo_description(
-        f"{candidate.title}. {candidate.summary} Location: {public_location(candidate.location)}; "
-        f"funding or fee: {candidate.financial_summary}."
-    )
-    return f"{candidate.title} — Application, Fees & Deadline | Summa", description
-
-
-def _programme_metadata(programme: dict[str, Any], language: str) -> tuple[str, str]:
-    count = int(programme.get("edition_count") or 0)
-    if language == "zh":
-        title = str(programme.get("title_zh") or programme.get("title") or "科研训练项目")
-        return (
-            f"{title} — 历届日期、费用与资助 | Summa",
-            seo_description(f"查看 {title} 已核实的 {count} 届项目，以及各届日期、申请状态、费用、资助和官网链接。"),
-        )
-    title = str(programme.get("title") or "Research training programme")
-    return (
-        f"{title} — Editions, Funding & Deadlines | Summa",
-        seo_description(
-            f"Review {count} verified edition{'s' if count != 1 else ''} of {title}, including dates, application status, fees, funding and official links."
-        ),
-    )
 
 
 def _topic_metadata(facet: TopicFacet, language: str) -> tuple[str, str]:

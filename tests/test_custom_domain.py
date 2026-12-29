@@ -10,7 +10,7 @@ def test_pages_custom_domain_survives_a_fresh_release(tmp_path):
     for path, language in (("", "en"), ("en/", "en"), ("zh/", "zh")):
         doc = BeautifulSoup((tmp_path / path / "index.html").read_bytes(), "html.parser")
         assert doc.html["lang"].split("-")[0] == language
-        assert doc.select_one('link[rel="canonical"]')["href"] == "https://summamap.com/" + path
+        assert doc.select_one('link[rel="canonical"]')["href"] == "https://summamap.com/" + ("zh/" if language == "zh" else "")
         other = "en" if language == "zh" else "zh"
         assert any(a["href"].endswith(other + "/") for a in doc.select("a[href]"))
     assert "Sitemap: https://summamap.com/sitemap.xml" in (tmp_path / "robots.txt").read_text(encoding="utf8")

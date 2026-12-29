@@ -2092,3 +2092,15 @@ Keep the English root and both language paths. An isolated rebuild with
 the site-owned event and image URLs during archive rendering while preserving
 official sources and identifiers. The second rebuild kept all 208 open
 editions, passed site integrity and had no old base URL in HTML, XML or JSON.
+
+## 2026-12-29 · Indexing after the domain switch
+
+The live sitemap listed 2,004 routes, including 204 pages that requested
+no indexing. It also advertised three copies of each bilingual page family.
+Keep all working routes, give each language a single preferred URL, and
+validate the sitemap against an independent inventory of generated pages.
+Retain closed editions as searchable history. Withhold uncertain calls
+from indexing until their status resolves. Replaying the previous deployment
+also revealed English summaries on some Chinese archive pages and ticket
+offers based on converted fees. Use localized archive facts and keep the
+official source distinct from an application form.

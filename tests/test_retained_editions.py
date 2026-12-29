@@ -68,6 +68,12 @@ def test_previous_open_calls_expire_or_require_rechecking_on_every_public_surfac
             status = closed if edition["id"] == expiring.identity_key else pending
             detail = BeautifulSoup((root / edition["detail_path"]).read_text(encoding="utf-8"), "html.parser")
             assert status in detail.select_one(".status-badge").get_text()
+            assert status in detail.select_one("meta[name=description]")["content"]
+            sitemap = (tmp_path / "sitemap.xml").read_text(encoding="utf-8")
+            for path in (edition["detail_path"], f"programmes/{programme['slug']}.html"):
+                assert (f"{SITE_URL}{language}/{path}" in sitemap) == (status == closed)
+                doc = BeautifulSoup((root / path).read_text(encoding="utf-8"), "html.parser")
+                assert ("noindex" in doc.select_one("meta[name=robots]")["content"]) == (status == pending)
             assert not detail.select(".cal, [data-i18n='detail.why']")
             assert "Apply by" in detail.select_one(".evidence-item").get_text()
             assert status in (root / "programmes" / (programme["slug"] + ".html")).read_text(encoding="utf-8")

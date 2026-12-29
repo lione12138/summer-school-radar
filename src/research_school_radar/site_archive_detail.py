@@ -19,7 +19,7 @@ from .site_components import bilingual
 from .site_layout import footer_section, site_nav
 from .site_localization import language_urls
 from .site_programme import _edition_dates, _edition_deadline, _edition_status
-from .site_seo import OG_IMAGE, SITE_URL, seo_description, seo_head
+from .site_seo import OG_IMAGE, SITE_URL, event_metadata, seo_description, seo_head
 from .urls import safe_external_url
 from .utils import topics_label
 
@@ -81,9 +81,35 @@ def _sections(doc: BeautifulSoup, official: str) -> list[dict[str, Any]]:
     return sections
 
 
-def _event(doc: BeautifulSoup, relative: str) -> str:
+def _programme_source(doc: BeautifulSoup, edition: dict[str, Any]) -> str:
+    if source := safe_external_url(edition.get("source_url")):
+        return source
+    previous = _url(doc.select_one('a[data-i18n="action.official.programme"]'))
+    if previous and previous != safe_external_url(edition.get("application_url")):
+        return previous
+    # Early catalogues had only one official link. Newer official_url often
+    # points directly to the application form, which may already be retired.
+    if "source_url" not in edition and "application_url" not in edition:
+        return safe_external_url(edition.get("official_url"))
+    return ""
+
+
+def _retire_application_metadata(event: dict[str, Any]) -> None:
+    # Previous releases defaulted every event to scheduled and every non-hybrid
+    # event to offline. Neither can be inferred from old application data.
+    for key in ("offers", "potentialAction", "eventAttendanceMode", "sameAs"):
+        event.pop(key, None)
+    if event.get("eventStatus") == "https://schema.org/EventScheduled":
+        event.pop("eventStatus")
+    children = event.get("subEvent", [])
+    for child in children if isinstance(children, list) else [children]:
+        if isinstance(child, dict):
+            _retire_application_metadata(child)
+
+
+def _event(doc: BeautifulSoup, relative: str, source: str, mode: str) -> str:
     script = doc.select_one('script[type="application/ld+json"]')
-    if not script:
+    if not script or mode == "online":
         return ""
     try:
         event = json.loads(script.get_text())
@@ -91,13 +117,8 @@ def _event(doc: BeautifulSoup, relative: str) -> str:
         return ""
     if not isinstance(event, dict) or event.get("@type") not in {"Event", "EducationEvent"}:
         return ""
-    # Retain event metadata, never a previous call to apply or buy a ticket.
-    for key in ("offers", "potentialAction"):
-        event.pop(key, None)
-    # Only migrate links emitted by Summa. Keep official sources and third-party images intact.
-    for key in ("url", "mainEntityOfPage"):
-        if event.get(key) == _LEGACY_SITE_URL + relative:
-            event[key] = SITE_URL + relative
+    _retire_application_metadata(event)
+    event.update(event_metadata(relative, source, mode))
     if isinstance(event.get("image"), list):
         event["image"] = [OG_IMAGE if url == _LEGACY_SITE_URL + "og-image.png" else url for url in event["image"]]
     payload = json.dumps(event, ensure_ascii=False).replace("<", "\\u003c")
@@ -127,7 +148,7 @@ def refresh_archive_detail(
     location_zh = edition.get("location_zh") or edition.get("location") or "地点待确认"
     topics = edition.get("topics") or []
     mode = edition.get("mode") or ""
-    source = _url(doc.select_one('a[data-i18n="action.official.programme"]')) or safe_external_url(edition.get("official_url"))
+    source = _programme_source(doc, edition)
     status_key, en, zh = _edition_status(edition)
     unconfirmed = status_key in {"programme.uncertain", "programme.open"}
     if unconfirmed:
@@ -143,10 +164,11 @@ def refresh_archive_detail(
         dates = _pair(doc.select_one(".session-list summary"), ("Selectable sessions", "可选时段"))
     html = render_template(
         "detail.html", archived=True, unconfirmed=unconfirmed, title=title, title_zh=title_zh,
-        seo_head=seo_head(SITE_URL + relative, seo_description(f"{title}. {en}. {summary[0]}"),
+        archive_description_zh=seo_description(f"{zh}。{title_zh} · {dates[1]} · {location_zh}"),
+        seo_head=seo_head(SITE_URL + relative, seo_description(f"{en}. {title} · {dates[0]} · {location}"),
                           site_config or {}, title=title, asset_prefix="../", og_type="article",
-                          alternates=language_urls(relative)),
-        jsonld=_event(doc, relative), nav=site_nav(home="../index.html", root="../"),
+                          alternates=language_urls(relative), indexable=not unconfirmed),
+        jsonld=_event(doc, relative, source, mode), nav=site_nav(home="../index.html", root="../"),
         programme_href="../" + programme_path(programme), status_class="found", status=bilingual(en, zh),
         bilingual_title=bilingual(title, title_zh),
         organization=bilingual(f"{programme['organizer']} · {location}",

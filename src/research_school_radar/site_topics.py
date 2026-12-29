@@ -313,7 +313,7 @@ def _topic_jsonld(
             "@type": "ListItem",
             "position": index,
             "name": str(programme.get("title") or "Research training programme"),
-            "url": SITE_URL + f"programmes/{programme['slug']}.html",
+            "url": SITE_URL + f"en/programmes/{programme['slug']}.html",
         }
         for index, programme in enumerate(programmes, start=1)
     ]
@@ -321,7 +321,7 @@ def _topic_jsonld(
         "@context": "https://schema.org",
         "@type": "CollectionPage",
         "name": facet.title,
-        "url": SITE_URL + path,
+        "url": SITE_URL + "en/" + path,
         "description": facet.description,
         "image": OG_IMAGE,
         "mainEntity": {"@type": "ItemList", "itemListElement": items},

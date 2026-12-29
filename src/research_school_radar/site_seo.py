@@ -82,6 +82,19 @@ def sitemap_xml(pages: list[str]) -> str:
     )
 
 
+def canonical_path(path: str) -> str:
+    """Keep old routes usable, but choose one search result per language."""
+    if path in {"", "en/"}:
+        return ""
+    return path if path.startswith(("en/", "zh/")) else "en/" + path
+
+
+def canonical_url(url: str) -> str:
+    if not url.startswith(SITE_URL):
+        return url
+    return SITE_URL + canonical_path(url.removeprefix(SITE_URL))
+
+
 def seo_head(
     canonical: str,
     description: str,
@@ -100,14 +113,14 @@ def seo_head(
     verification = str(seo.get("google_site_verification", "")).strip()
     return render_template(
         "components/seo_head.html",
-        canonical=canonical,
+        canonical=canonical_url(canonical),
         description=description,
         title=title,
         asset_prefix=asset_prefix,
         og_image=OG_IMAGE,
         og_type=og_type,
         image_alt=image_alt,
-        alternates=alternates or {},
+        alternates={lang: canonical_url(url) for lang, url in (alternates or {}).items()},
         verification=verification,
         indexable=indexable,
     )
@@ -141,6 +154,7 @@ def jsonld_block(
     candidates: list[Candidate],
     *,
     public_location: Callable[[str], str],
+    website: bool = True,
 ) -> str:
     """Homepage WebSite and ItemList markup.
 
@@ -156,7 +170,7 @@ def jsonld_block(
             "inLanguage": "en",
             "description": SITE_DESCRIPTION,
         }
-    ]
+    ] if website else []
     elements = []
     position = 1
     for candidate in candidates:
@@ -180,9 +194,23 @@ def jsonld_block(
                 "itemListElement": elements,
             }
         )
+    if not graph:
+        return ""
     payload = json.dumps(graph, ensure_ascii=False, indent=2)
     payload = payload.replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
     return render_template("components/jsonld.html", payload=payload)
+
+
+def event_metadata(relative: str, source_url: str, mode: str) -> dict[str, str]:
+    """Use the same evidence for live and retained edition pages."""
+    canonical = canonical_url(SITE_URL + relative)
+    fields = {"url": canonical, "mainEntityOfPage": canonical}
+    if official := safe_external_url(source_url):
+        fields["sameAs"] = official
+    attendance = {"in-person": "OfflineEventAttendanceMode", "hybrid": "MixedEventAttendanceMode"}
+    if mode in attendance:
+        fields["eventAttendanceMode"] = "https://schema.org/" + attendance[mode]
+    return fields
 
 
 def event_jsonld_block(
@@ -191,13 +219,12 @@ def event_jsonld_block(
     public_location: Callable[[str], str],
 ) -> str:
     """EducationEvent markup for one canonical detail page."""
-    if not (candidate.start_date and candidate.end_date):
+    if (candidate.is_online_only or candidate.flexible_research_dates
+            or not candidate.start_date or not candidate.end_date or candidate.start_date > candidate.end_date):
         return ""
     location = public_location(candidate.location).strip()
     if not seo_location_ok(location):
         return ""
-    canonical = SITE_URL + candidate_detail_href(candidate)
-    official = safe_external_url(candidate.application_link) or safe_external_url(candidate.source_url)
     description = seo_description(
         candidate.summary
         or candidate.recommendation_reason
@@ -207,34 +234,18 @@ def event_jsonld_block(
         "@context": "https://schema.org",
         "@type": "EducationEvent",
         "name": candidate.title,
-        "url": canonical,
-        "mainEntityOfPage": canonical,
+        **event_metadata(candidate_detail_href(candidate), candidate.source_url, candidate.mode),
         "startDate": candidate.start_date.isoformat(),
         "endDate": candidate.end_date.isoformat(),
-        "eventStatus": "https://schema.org/EventScheduled",
-        "eventAttendanceMode": (
-            "https://schema.org/MixedEventAttendanceMode"
-            if candidate.mode == "hybrid"
-            else "https://schema.org/OfflineEventAttendanceMode"
-        ),
         "location": {"@type": "Place", "name": location},
         "description": description,
         "image": [OG_IMAGE],
     }
-    if official:
-        event["sameAs"] = official
     if candidate.organizer and candidate.organizer.lower() != "uncertain":
         event["organizer"] = {"@type": "Organization", "name": candidate.organizer}
-    # A single normalized fee is safe to expose as an Offer. Tiered member /
-    # non-member or student / professional prices need richer source data; a
-    # lowest-price-only Offer would misrepresent the amount most users pay.
-    if candidate.fee_eur is not None and not candidate.has_tiered_fee and official:
-        event["offers"] = {
-            "@type": "Offer",
-            "url": official,
-            "price": f"{candidate.fee_eur:.2f}",
-            "priceCurrency": "EUR",
-        }
+    # Admissions deadlines do not establish event status or public ticket availability.
+    # Keep fees in the visible financial summary: fee_eur can be a conversion or a
+    # registration-only waiver, and application_link may require competitive selection.
     if candidate.sessions:
         event["subEvent"] = [
             {
