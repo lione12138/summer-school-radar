@@ -261,7 +261,9 @@ def test_launcher_reports_unsafe_runtime_before_scan(tmp_path, state):
                           "-File", str(development / "scripts" / launcher.name), "-RuntimePath", str(runtime),
                           "-Mode", "Full"], cwd=development, env=env, capture_output=True, timeout=30)
     assert run.returncode != 0
-    assert b"Isolated scan failed" in run.stderr
+    # Write-Error wraps at the console width, even inside a word when the
+    # temporary checkout path consumes most of the first line.
+    assert b"Isolatedscanfailed" in b"".join(run.stderr.split())
     assert not (runtime / "logs/python-called.txt").exists()
     assert not (runtime / ".git/summa-pending-publish.json").exists()
     assert _run(["git", "status", "--porcelain"], cwd=runtime).stdout == ""
