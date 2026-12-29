@@ -25,6 +25,7 @@ from .site_components import (
     public_location as _public_location,
     public_location_zh as _public_location_zh,
 )
+from .application_conditions import ApplicationConditions, application_conditions
 from .site_filters import candidate_topics, filter_values, render_filters, render_pagination
 from .site_freshness import site_freshness
 from .site_home import (
@@ -412,9 +413,13 @@ def _archive_section(rows: str, count: int) -> str:
 
 def _candidate_row(candidate: Candidate, status: str, *, index: int | None = None) -> str:
     official = safe_external_url(candidate.application_link or candidate.source_url)
+    conditions = application_conditions(candidate)
     return render_template(
         "home/candidate_row.html",
-        attrs=_row_attrs(candidate, status),
+        attrs=_row_attrs(candidate, status, conditions),
+        access=conditions.access_note,
+        study=conditions.study,
+        aid=conditions.aid,
         index=index,
         detail_href=candidate_detail_href(candidate),
         title=_bilingual(candidate.title, candidate.title_zh),
@@ -443,7 +448,9 @@ def _evidence_text(evidence: str) -> str:
     return text[:297].rstrip() + "..." if len(text) > 300 else text
 
 
-def _row_attrs(candidate: Candidate, status: str | None = None) -> dict[str, str]:
+def _row_attrs(
+    candidate: Candidate, status: str | None = None, conditions: ApplicationConditions | None = None,
+) -> dict[str, str]:
     status = status or ("qualified" if candidate.fully_qualified else "found")
     status_labels = {
         "qualified": ("Low fee", "低费用"),
@@ -460,7 +467,7 @@ def _row_attrs(candidate: Candidate, status: str | None = None) -> dict[str, str
         status_en, status_cn = "Self-funded · fee provisional", "自费 · 价格待确认"
     funding = public_tier(candidate) or candidate.financial_access_status
     topics = "|".join(topic.lower() for topic in candidate_topics(candidate))
-    facets = filter_values(candidate)
+    facets = filter_values(candidate, conditions)
     countries = facets["country"].split("|")
     searchable = " ".join(
         [

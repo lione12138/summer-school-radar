@@ -44,6 +44,23 @@
         <option value="true" data-i18n="filter.new.today">New today</option>
       </select>
     </div>
+    {% for name, english, chinese, labels in [
+      ("access", "Who can apply", "申请范围", access_labels),
+      ("condition", "Age, enrolment or aid", "年龄、学籍或资助资格", condition_labels)
+    ] %}
+    <div class="filter-group filter-eligibility">
+      <label for="filter-{{ name }}"><span class="lang-en">{{ english }}</span><span class="lang-zh">{{ chinese }}</span></label>
+      <select id="filter-{{ name }}" aria-describedby="eligibility-hint">
+        <option value="" data-label-en="All" data-label-zh="不限">All</option>
+        {% for value, (en, zh) in labels.items() %}
+        <option value="{{ value }}" data-label-en="{{ en }}" data-label-zh="{{ zh }}">{{ en }}</option>
+        {% endfor %}
+      </select>
+      {% if name == "condition" %}
+      <small id="eligibility-hint" data-i18n="filter.eligibility">Check admission and funding separately. An unconfirmed scope may still have restrictions.</small>
+      {% endif %}
+    </div>
+    {% endfor %}
     <details id="filter-extra" class="filter-extra">
       <summary data-i18n="filter.extra">Location, stage, deadline and support</summary>
       {% for name, en, zh, choices in options %}

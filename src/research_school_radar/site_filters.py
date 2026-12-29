@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from .application_conditions import ApplicationConditions, application_conditions
 from .audience_facets import LEVELS, audience_levels
 from .browse_topics import candidate_topics, canonical_topics
 from .localization import topic_zh
@@ -8,6 +9,29 @@ from .site_assets import render_template
 from .venue_facets import COUNTRIES, venue_facets
 
 
+# Keep these values stable when the last matching edition closes. Otherwise
+# a saved query would silently turn into an unfiltered directory.
+ACCESS_LABELS = {
+    "worldwide": ("Worldwide", "面向全球申请"),
+    "asia_enrolment": ("Study in Asia required", "须在亚洲院校就读"),
+    "asia_invited": ("Asia students invited", "欢迎亚洲院校在读生"),
+    "europe_enrolment": ("Study in Europe required", "须在欧洲院校就读"),
+    "us_enrolment": ("US study required", "须在美国院校就读"),
+    "us_f1": ("US F-1 student route", "在美 F-1 学生可申请"),
+    "us_visa": ("US visa conditions", "美国签证条件"),
+    "us_status": ("US status required", "美国公民或居留要求"),
+    "non_chinese": ("Non-Chinese nationals", "面向非中国籍申请者"),
+    "nationality_or_residence": ("Other citizenship rules", "其他国籍或居留要求"),
+    "enrolment_list": ("Countries of study", "限定就读国家名单"),
+    "partner_institution": ("Institution list", "参与院校名单"),
+    "nomination": ("Nomination required", "须获得提名"),
+    "nationality_priority": ("Geographic preference", "国籍或地区优先"),
+    "unconfirmed": ("Scope unconfirmed", "申请范围待核实"),
+}
+CONDITION_LABELS = {
+    "study": ("Age or enrolment", "年龄或学籍条件"),
+    "aid": ("Funding eligibility", "资助资格条件"),
+}
 SUPPORT_LABELS = {
     "salary": ("Salary or stipend", "薪资或津贴"),
     "lodging": ("Accommodation", "住宿支持"),
@@ -31,8 +55,11 @@ def support_types(candidate: Candidate) -> list[str]:
     return [key for key, labels in benefits.items() if kinds & labels]
 
 
-def filter_values(candidate: Candidate) -> dict[str, str]:
+def filter_values(candidate: Candidate, conditions: ApplicationConditions | None = None) -> dict[str, str]:
+    conditions = conditions or application_conditions(candidate)
     return {
+        "access": "|".join(conditions.access) or "unconfirmed",
+        "condition": "|".join(conditions.checks),
         "country": "|".join(venue_facets(candidate).countries), "level": "|".join(audience_levels(candidate)),
         "month": candidate.deadline.strftime("%Y-%m") if candidate.deadline else "",
         "benefit": "|".join(support_types(candidate)),
@@ -58,7 +85,10 @@ def render_filters(candidates: list[Candidate]) -> str:
         if name in {"country", "level"} and any(not row[name] for row in values):
             choices.append(("unknown", "Not confirmed", "暂未核实"))
         options.append((name, en, zh, choices))
-    return render_template("components/filters.html", topics=topic_options, options=options)
+    return render_template(
+        "components/filters.html", topics=topic_options, options=options,
+        access_labels=ACCESS_LABELS, condition_labels=CONDITION_LABELS,
+    )
 
 
 def render_pagination() -> str:

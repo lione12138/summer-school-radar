@@ -225,6 +225,23 @@ def check_explore(page, root: str, output: Path | None, label: str) -> tuple[str
     funding = rows.first.get_attribute("data-funding")
     if not page.locator("#filter-funding").is_visible():
         page.locator("#filter-mobile-toggle").click()
+    if label.startswith("fixture"):
+        access = page.locator("#filter-access")
+        access.select_option("us_enrolment")
+        expect(page.locator("#active-filters button")).to_have_count(1)
+        expect(rows.first.locator('.call-checks [data-check="access"]')).to_be_visible()
+        page.locator("#filter-condition").select_option("aid")
+        expect(page.locator("#filter-empty")).to_be_visible()
+        page.reload()
+        expect(page.locator("#filter-empty")).to_be_visible()
+        expect(access).to_have_value("us_enrolment")
+        expect(page.locator("#filter-condition")).to_have_value("aid")
+        page.locator("#active-filters button").last.click()
+        expect(rows).to_have_count(min(total, PAGE_SIZE))
+        page.locator("#active-filters button").click()
+        expect(access).to_have_value("")
+        if not page.locator("#filter-funding").is_visible():
+            page.locator("#filter-mobile-toggle").click()
     page.locator("#filter-funding").select_option(funding)
     expect(page.locator("[data-save-filter]")).to_be_visible()
     page.locator("[data-save-filter]").click()

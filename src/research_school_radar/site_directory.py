@@ -59,7 +59,7 @@ def _prepare(rows: list[str], archive: bool):
         else:
             key = tag["data-edition"]
             record = {"id": key, "kind": tag["data-programme-kind"], "fresh": tag["data-new"]}
-            for field in ("country", "level", "month", "benefit", "topics", "funding", "date"):
+            for field in ("country", "level", "month", "benefit", "access", "condition", "topics", "funding", "date"):
                 record[field] = tag.get(f"data-{field}", "")
         if key in text:
             raise ValueError(f"Duplicate published directory entry: {key}")

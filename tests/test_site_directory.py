@@ -20,6 +20,7 @@ def test_directory_pagination_and_index_are_the_same_approved_editions(tmp_path)
         c = replace(base, identity_key=f"approved:{n}", title=f"Research Training School {n}",
                     source_url=url, application_link=url, source_layer="1", location="Berlin, Germany",
                     organizer="Example Institute", funding_available=True,
+                    eligibility="Open to students worldwide." if n == 16 else "",
                     funding_type=["accommodation support"], funding_evidence="Accommodation is provided.")
         c = apply_hard_filters(c, profile)
         c.recommendation_reason_zh = "internal ranking rationale"
@@ -32,6 +33,8 @@ def test_directory_pagination_and_index_are_the_same_approved_editions(tmp_path)
     data = json.loads((tmp_path / "api/directory.json").read_bytes())
     expected = [row["id"] for row in data["rows"]]
     assert len(expected) == 17
+    assert {r["id"] for r in data["rows"] if r["access"] == "worldwide"} == {"approved:16"}
+    assert sum(row["access"] == "unconfirmed" for row in data["rows"]) == 16
     assert set(expected) == {c.identity_key for c in candidates}
     search = json.loads((tmp_path / "api/search.json").read_bytes())
     assert set(search) == set(expected)
@@ -44,10 +47,28 @@ def test_directory_pagination_and_index_are_the_same_approved_editions(tmp_path)
         assert first.select_one('a[rel="next"]')["href"] == "explore-2.html"
         assert second.select_one('a[rel="prev"]')["href"] == "explore.html"
         assert len(first.select("tr[data-edition]")) == 15
+        assert first.select_one('#filter-condition option[value="aid"]')
+        assert first.select_one('#filter-access option[value="worldwide"]')
+        notes = [tag for doc in (first, second) for tag in doc.select(".call-checks [data-check=access]")]
+        assert len(notes) == 1 and notes[0].find_parent("a")["href"].endswith("#application-check")
+        assert ("面向全球申请" if lang == "zh/" else "Applications welcome worldwide") in notes[0].get_text()
         assert [row["data-edition"] for doc in (first, second)
                 for row in doc.select("tr[data-edition]")] == expected
 
     assert not validate_site(tmp_path, require_publish_clean=False)
+    # Simulate a summary claiming an unsupported invitation, and a changed
+    # applicant rule with a stale directory. Both must block publication.
+    path = tmp_path / "api/opportunities.json"
+    original = path.read_bytes()
+    api = json.loads(original)
+    for item in api["opportunities"]:
+        item["access_flags"] = ["us_status"] if item["access_flags"] else ["worldwide"]
+    path.write_text(json.dumps(api), encoding="utf-8")
+    errors = validate_site(tmp_path, require_publish_clean=False)
+    assert any("applicant filters differ from checklist" in e for e in errors)
+    assert any("applicant filters differ from opportunities API" in e for e in errors)
+    path.write_bytes(original)
+
     filename = json.loads(page("zh/explore.html").body["data-chunks"])["zh"][1]
     (tmp_path / "assets/data" / filename).write_text("[]", encoding="utf-8")
     assert any("hash mismatch" in err for err in validate_site(tmp_path, require_publish_clean=False))

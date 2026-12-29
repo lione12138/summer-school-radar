@@ -10,7 +10,7 @@ _AMOUNT = r"[$£€][1-9]\d{0,4}(?:,\d{3})?"
 _PLACE = r"[A-Z][A-Za-zÀ-ÿ'’-]{1,25}(?: [A-Z][A-Za-zÀ-ÿ'’-]{1,25}){0,3}"
 
 
-def _awards(text: str) -> tuple[str, str] | None:
+def _awards(text: str, separate_aid: bool) -> tuple[str, str] | None:
     # A threshold for exceptional review is neither a cap nor a promised amount.
     if m := re.fullmatch(
         r"Only participants from developing countries \(as defined by the IMU classification ?\) are eligible for funding\. "
@@ -18,9 +18,11 @@ def _awards(text: str) -> tuple[str, str] | None:
         rf"Requests in excess of ({_AMOUNT}) will only be considered in exceptional circumstances\. "
         r"In all cases, partial funding may be granted\.", text,
     ):
-        return (f"IMU developing countries only · Submit a travel estimate · Partial aid possible · "
-                f"Requests over {m[1]} considered only in exceptional cases",
-                f"仅限来自 IMU 所列发展中国家的参与者 · 申请时需估算旅费 · 可能仅获部分资助 · 超过 {m[1]} 仅在特殊情况下考虑")
+        en = f"Submit a travel estimate · Partial aid possible · Requests over {m[1]} considered only in exceptional cases"
+        zh = f"申请时需估算旅费 · 可能仅获部分资助 · 超过 {m[1]} 仅在特殊情况下考虑"
+        if separate_aid:
+            return en, zh
+        return f"IMU developing countries only · {en}", f"仅限来自 IMU 所列发展中国家的参与者 · {zh}"
     if re.fullmatch(
         r"Travel grants and registration fee waivers are available for participants\. "
         r"Selection of awardees is handled directly by the organizers\. "
@@ -131,7 +133,7 @@ def _transport(text: str) -> tuple[str, str] | None:
     return None
 
 
-def travel_note(candidate: Candidate, quote: str) -> tuple[str, str] | None:
+def travel_note(candidate: Candidate, quote: str, *, separate_aid: bool = False) -> tuple[str, str] | None:
     """The caller verifies the citation URL. A summary can veto a claim, never establish it."""
     text = " ".join(quote.split())
     if not text or text != " ".join(candidate.funding_evidence.split()):
@@ -155,4 +157,4 @@ def travel_note(candidate: Candidate, quote: str) -> tuple[str, str] | None:
         return "Travel and transport at your own expense", "差旅及交通费自理"
     if candidate.funding_available is not True:
         return None
-    return _awards(text) or _reimbursements(text) or _transport(text)
+    return _awards(text, separate_aid) or _reimbursements(text) or _transport(text)

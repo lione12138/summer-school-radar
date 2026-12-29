@@ -6,7 +6,7 @@
   const t = (en, cn) => zh ? cn : en;
   const byId = id => document.getElementById(id);
   const params = {q:"search", kind:"kind", topic:"topic", funding:"funding", fresh:"new",
-    country:"country", level:"level", month:"month", benefit:"benefit"};
+    country:"country", level:"level", month:"month", benefit:"benefit", access:"access", condition:"condition"};
   if (directory === "home") {
     // Resolve old directory bookmarks, including the old tab hashes.
     const route = () => {
@@ -142,7 +142,7 @@
   function classify(row, values) {
     let uncertain = false;
     if (library) return !values["library-year"] || row.year === values["library-year"] ? 1 : 0;
-    for (const k of ["kind","fresh","funding","benefit","month","topic","country","level"]) {
+    for (const k of ["kind","fresh","funding","benefit","month","topic","country","level","access","condition"]) {
       const filter = values[k];
       if (!filter) continue;
       const value = row[k === "topic" ? "topics" : k];

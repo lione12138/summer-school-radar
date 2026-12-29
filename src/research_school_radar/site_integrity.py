@@ -202,6 +202,7 @@ def _validate_open_calls(site_dir: Path, api: dict, catalogue: dict, directories
     errors = []
     as_of = api.get("generated") or ""
     current = {}
+    conditions = {}
     for item in api.get("opportunities", []):
         if not isinstance(item, dict) or item.get("application_status") != "open":
             continue
@@ -210,6 +211,15 @@ def _validate_open_calls(site_dir: Path, api: dict, catalogue: dict, directories
         if identity in current or not identity or (deadline and deadline < as_of):
             errors.append(f"duplicate or stale open edition: {identity}")
         current[identity] = item.get("funding_tier")
+        access = item.get("access_flags")
+        checks = item.get("application_checks")
+        notes = {row.get("key") for row in item.get("application_brief", []) if isinstance(row, dict)}
+        if (not isinstance(access, list) or not isinstance(checks, list)
+                or not all(isinstance(key, str) and key and "|" not in key for key in access + checks)
+                or bool(access) != ("access" in notes) or set(checks) != notes & {"study", "aid"}):
+            errors.append(f"applicant filters differ from checklist: {identity}")
+            continue
+        conditions[identity] = ("|".join(access) or "unconfirmed", "|".join(checks))
     for programme in catalogue.get("programmes", []):
         if not isinstance(programme, dict):
             continue
@@ -218,7 +228,7 @@ def _validate_open_calls(site_dir: Path, api: dict, catalogue: dict, directories
                 continue
             if edition.get("id") not in current or (edition.get("deadline") or as_of) < as_of:
                 errors.append(f"stale programme status: {edition.get('id')}")
-    errors.extend(directories.validate(current))
+    errors.extend(directories.validate(current, conditions))
     errors.extend(validate_funding_guide(site_dir, api, current))
     homepage_ids = {}
     for lang in ("", "en", "zh"):

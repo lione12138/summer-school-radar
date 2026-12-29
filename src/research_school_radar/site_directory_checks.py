@@ -66,7 +66,7 @@ class DirectoryChecks:
             self.loaded[name] = json.loads(raw)
         return self.loaded[name]
 
-    def _verify(self, view: str, current: dict) -> None:
+    def _verify(self, view: str, current: dict, conditions: dict) -> None:
         attrs = self.pages["en", view, 1][0]
         source = view == "sources"
         size = SOURCE_SIZE if source else PAGE_SIZE
@@ -93,6 +93,8 @@ class DirectoryChecks:
                 if view == "explore":
                     if {row["id"]: row["funding"] for row in rows} != current:
                         raise ValueError("open IDs or funding tiers differ from opportunities API")
+                    if {row["id"]: (row["access"], row["condition"]) for row in rows} != conditions:
+                        raise ValueError("applicant filters differ from opportunities API")
                     for name, value in (("directory", index), ("search", texts)):
                         if json.loads((self.root / "api" / f"{name}.json").read_bytes()) != value:
                             raise ValueError(f"{name} API differs from browser data")
@@ -121,10 +123,10 @@ class DirectoryChecks:
             if sum(1 for tree, section, _ in self.pages if tree == lang and section == view) != total:
                 raise ValueError(f"{lang} wrong page count")
 
-    def validate(self, current: dict) -> list[str]:
+    def validate(self, current: dict, conditions: dict) -> list[str]:
         for view in ("explore", "library", "sources"):
             try:
-                self._verify(view, current)
+                self._verify(view, current, conditions)
             except (KeyError, OSError, ValueError, TypeError) as exc:
                 self.errors.append(f"invalid {view} directory: {exc}")
         return self.errors

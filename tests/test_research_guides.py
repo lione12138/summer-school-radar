@@ -120,6 +120,7 @@ def entry(**overrides):
         "title": "Summer School in Geometry", "type": "summer school", "primary_topics": ["mathematics"],
         "application_status": "open", "application_deadline": "2027-01-02", "funding_tier": "competitive",
         "source_url": "https://example.edu", "countries": ["Germany"], "eligibility": "Open to students worldwide.",
+        "access_flags": ["worldwide"],
         **overrides,
     }
 
@@ -171,6 +172,11 @@ def test_independent_country_subject_and_eligibility_gates():
     row = entry(countries=["Nepal"], eligibility="Graduate students", fee_eur=0,
                 financial_terms={"fee_status": "stated", "fee_options": []})
     assert set(select_guides(row, {**GRANT, **fee}, day)) == {MATH, ASIA}
+
+
+def test_uncorroborated_discovery_summary_stays_out_of_worldwide_guide():
+    assert WORLDWIDE not in select_guides(entry(access_flags=[]), {}, "2027-01-02")
+    assert WORLDWIDE in select_guides(entry(access_flags=["worldwide"]), {}, "2027-01-02")
 
 
 def test_distinct_guides_share_an_edition_and_link_to_the_right_evidence(tmp_path):

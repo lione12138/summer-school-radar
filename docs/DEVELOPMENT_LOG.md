@@ -2196,3 +2196,20 @@ The edition-specific correction uses the portal deadline, cites both pages
 and explains the discrepancy. Its previous approval does not carry over.
 The next audited scan must evaluate the corrected facts before the listing
 can return. No source snapshot or approval was edited.
+
+## 2026-12-30 · Applicant scope and funding eligibility
+
+On the 206 open editions in the morning release, a country-of-study list
+appeared on one Vienna BioCenter track while the other shared the same URL.
+HI-CS welcomed applicants worldwide and reserved DAAD travel and accommodation
+support for partner universities. We therefore derive hints for each edition
+and keep award rules separate from applicant scope. Discovery summaries must
+agree with attributed extracts, including numbered extracts for a single
+application track. A missing excerpt left one potential bursary rule unconfirmed.
+
+The resulting directory identifies applicant scope for 63 editions, age or
+enrolment conditions for 22 and award eligibility for 19. These counts overlap.
+Existing subscriptions retain their parameter order. The two new controls
+retain valid options when availability drops to zero, so reopening a saved
+filter cannot quietly show every opportunity. No financial tier, publication
+gate or source snapshot changed.

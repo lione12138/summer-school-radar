@@ -26,10 +26,10 @@ _FUNDING = re.compile(
     r"awards?(?! (?:a |an )?(?:bachelor|master|degree))|waivers?|reimbursement|fellowship recipients?)\b", re.I,
 )
 _EXCEPTION = re.compile(
-    r"\b(?:not(?! (?:graduating|have graduated|limited to [A-Z]\w+ majors))|needn't|don't|doesn't|without|"
+    r"\b(?:not(?! (?:graduating|have (?:already )?graduated|limited to [A-Z]\w+ majors))|needn't|don't|doesn't|without|"
     r"optional|waived|ineligible|excluded|cannot|previously|past cohorts?|last year|used to|"
     r"no (?:US )?(?:nomination|citizenship|residency|enrolment)|non[- ]US|(?:also|equally) eligible|alternatively|"
-    r"(?:or|and) (?:a |an )?(?:foreign|international|nonresident|overseas)|AB540|encouraged|welcome|"
+    r"(?:or|and) (?:a |an )?(?:foreign|international|nonresident|overseas)|AB540|encouraged|welcomes?|should be|"
     r"or (?:holders? of|nationals? of|(?:an? )?(?!(?:US|an?) )\w+ (?:citizens?|universit(?:y|ies)|institutions?))|"
     r"including students|may be(?! interested in)|were|could be|no longer|especially|preferably from)\b", re.I,
 )
@@ -49,13 +49,20 @@ _US_STATUS = re.compile(
     rf"|\bmust(?: be)?: [^.;]{{1,108}}?\b(?:be )?a {_US_PERSON}", re.I,
 )
 # Some programmes list the main eligibility rules before describing alternative
-# non-federal places or exceptions for US students at universities abroad.
+# non-federal places. Applying for funding alone does not waive admission rules.
+_NOT_GRANT_ONLY = rf"(?! (?:to apply )?for (?:an? |the )?(?:travel |need-based |merit-based )?{_FUNDING.pattern})"
 _US_STATUS_EXCEPTION = re.compile(
     r"\b(?:international (?:applicants|students)|foreign nationals|non-US (?:citizens|students)) "
-    r"(?:are (?:also )?eligible|can be considered|may (?:also )?apply|can apply)\b", re.I,
+    rf"(?:are (?:also )?eligible|can be considered|may (?:also )?apply|can apply)\b{_NOT_GRANT_ONLY}", re.I,
 )
 _US_SCHOOL_EXCEPTION = re.compile(
-    r"\b(?:outside (?:of )?(?:the )?US|abroad|overseas) (?:are (?:also )?eligible|may apply|can apply)\b", re.I,
+    r"\b(?:outside (?:of )?(?:the )?US|abroad|overseas) "
+    rf"(?:are (?:also )?eligible|may apply|can apply)\b{_NOT_GRANT_ONLY}", re.I,
+)
+_NON_CHINESE = re.compile(
+    r"\b(?:must be |only )non-Chinese (?:nationals|citizens)\b(?! (?:and|or) )"
+    r"|\bnon-Chinese (?:nationals|citizens) only\b"
+    r"|\b(?:undergraduates?|students?) \(non-Chinese (?:nationals|citizens)\)", re.I,
 )
 _ENROLLED = (r"\b(?:enrolled|attending|studying|must attend)\b"
              r"(?:,? (?:full|part)[- ]time(?:,? (?:\S+ )?undergraduate students?)?)?")
@@ -71,10 +78,33 @@ _ENROLMENT = {
                                    rf"{_SCHOOLS} in Europe)\b", re.I),
     "asia_enrolment": re.compile(rf"{_ENROLLED} (?:in |at )?(?:an? )?(?:Asian {_SCHOOL}|"
                                  rf"{_SCHOOLS} (?:in |across )(?:the |t he )?Asia)\b", re.I),
+    "enrolment_list": re.compile(
+        rf"\b(?:must be|open only to students who are) (?:currently )?enrolled at an? {_SCHOOL} "
+        r"in (?:, )?one of the (?:countries listed|listed countries|following countries)\b", re.I,
+    ),
+}
+# An explicit route for a subset of applicants does not require every applicant
+# to hold the same visa or attend a university in the same region.
+_ROUTES = {
+    "asia_invited": re.compile(
+        rf"\bwelcomes? (?:undergraduates|students) studying in Asian {_SCHOOL} to apply\b"
+        r"(?:(?: to (?:the )?(?:(?-i:[A-Z][\w-]+) ){0,5}program(?:me)?)?, especially\b)?", re.I,
+    ),
+    "us_f1": re.compile(
+        rf"\binternational students studying at (?:an? )?US (?:domestic )?{_SCHOOL} "
+        r"on an? F-?1 visa are eligible to apply\b", re.I,
+    ),
+    "us_visa": re.compile(
+        r"\bUS citizen, permanent resident, or a foreign national holding a valid "
+        r"(?:student|student, exchange or permanent resident) visa"
+        r"(?:, including an? F-?1, [\w, -]{1,50} visa)?,? with approved "
+        r"(?:CPT or OPT|OPT or CPT) before appointment\b", re.I,
+    ),
 }
 _PARTNER = re.compile(
     rf"\b(?:enrolled (?:at|in)|(?:only|open only to) students (?:from|at)|students? at) "
-    rf"(?:one of )?(?:[\w'’.-]+ ){{0,3}}(?:partner|participating) {_SCHOOL}\b", re.I,
+    rf"(?:one of )?(?:[\w'’.-]+ ){{0,3}}(?:partner|participating) {_SCHOOL}\b"
+    rf"|(?:^be|must be) enrolled (?:in )?at one of (?:the )?(?:[\w'’.-]+ ){{1,4}}alliance {_SCHOOL}\b", re.I,
 )
 _NOMINATION = re.compile(
     r"\b(?:(?:must|need to) be nominated|(?:nomination|nominations) (?:from [^.;]{1,55} )?"
@@ -93,6 +123,7 @@ _ITEM_BREAK = re.compile(
     r"|(?<=\d) (?=US (?:Citizen|National) or Permanent Resident [A-Z][a-z])"
     r"|(?<=[a-z]) (?=Be a US (?:citizen|national) or permanent resident [A-Z][a-z])"
     r"| (?=Non-US students [^.;]{0,60}are not eligible\b)"
+    r"| (?i:and|but) (?=(?i:priority|preference) (?:is|will be) given)"
 )
 
 
@@ -101,10 +132,12 @@ def access_flags(eligibility: str) -> list[str]:
     original = " ".join((eligibility or "").split())
     text = re.sub(r"\b(?:U\.S\.(?:A\.)?|United States(?: of America)?\b)", "US", original)
     flags = set()
+    # A single-letter university abbreviation may precede an alliance name.
+    sentences = re.split(r"[;!?]|(?<!\bU)\.\s+", text)
     # Discard financial conditions before splitting any flattened list.
     applicant_clauses = [
         item.strip()
-        for sentence in re.split(r"[;!?]|\.\s+", text)
+        for sentence in sentences
         if sentence.strip() and not _FUNDING.search(sentence)
         for item in _ITEM_BREAK.split(sentence)
     ]
@@ -115,11 +148,16 @@ def access_flags(eligibility: str) -> list[str]:
                                       r"(?:priority|preference).{0,40}\bnot (?:be )?given", clause, re.I)):
                 flags.add("nationality_priority")
             continue
+        route = next((key for key, pattern in _ROUTES.items() if pattern.search(clause)), None)
+        if route:
+            if not _EXCEPTION.search(_ROUTES[route].sub("", clause)):
+                flags.add(route)
+            continue
         if _EXCEPTION.search(clause):
             continue
         if _US_STATUS.search(clause):
             flags.add("us_status")
-        elif re.search(r"\bnon-Chinese (?:nationals|citizens)\b", clause, re.I):
+        elif _NON_CHINESE.search(clause):
             flags.add("non_chinese")
         elif _OTHER_STATUS.search(clause):
             flags.add("nationality_or_residence")
@@ -128,7 +166,7 @@ def access_flags(eligibility: str) -> list[str]:
             flags.add("partner_institution")
         if _NOMINATION.search(clause):
             flags.add("nomination")
-    if _US_STATUS_EXCEPTION.search(text):
+    if flags & {"us_f1", "us_visa"} or _US_STATUS_EXCEPTION.search(text):
         flags.discard("us_status")
     if _US_SCHOOL_EXCEPTION.search(text):
         flags.discard("us_enrolment")

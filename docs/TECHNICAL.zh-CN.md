@@ -399,6 +399,10 @@ secret 不会写入生成文件或提交。
 
 同一届项目可以进入多个专题。`site_guides.py` 按资助档位和截止日期排列，开放项目的详情页提供对应专题的比较入口。少于两个不同项目的专题保留原网址并标记 `noindex`，从导航、站点地图和 `llms.txt` 移除。发布前对照公开 API 和对应语言的当届详情，核对记录、截止日期、证据出处、结构化列表和双向链接。
 
+目录、订阅搜索和收藏对比通过 `application_conditions.py` 共用届次、来源和证据核验。申请范围筛选 `access` 匹配 API 的 `access_flags`。空列表对应“申请范围待核实” `access=unconfirmed`，不会命中 `access=worldwide`。全球开放与地区优先可以同时存在。举办地不能用来推断申请人的国籍或就读地。
+
+独立筛选 `condition` 匹配 `application_checks`。`condition=study` 对应有明确年龄或学籍条件的项目，`condition=aid` 对应有特定资助资格要求的项目。两者都可叠加学段、目的地和资助档位。例如 `?access=worldwide&condition=aid` 可找出面向全球申请、资助另有条件的项目。筛选只展示可核实的条件，不判断个人是否符合资格。构建时核对目录索引、API 与双语申请清单是否一致。
+
 公开 API、详情页与收藏对比共用开放项目的 `application_brief` 清单。每项含稳定键、中英文标签与说明，以及对应的官网地址。`site_evidence.py` 分开处理原文和摘要，构建时对照 API 核验两种语言的文字与出处。缺项表示暂未核实。所有对比项目都缺少同一项时，隐藏该行。
 
 `application_access.py` 区分就读地、国籍、录取偏好与资助资格。`application_requirements.py` 分开归纳授课语言、英语能力、材料和推荐要求。`application_study.py` 保留年龄与学籍要求对应的日期、学期或参加时段。`application_fees.py` 对照官网费用证据核实不同价格及适用条件，住宿、餐食和差旅单独展示。

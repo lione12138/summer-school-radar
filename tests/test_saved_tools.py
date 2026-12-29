@@ -43,6 +43,8 @@ def test_shell_keeps_static_language_links_without_private_data(planner, lang, l
     labels = json.loads(page.select_one("#subscription-list")["data-filter-labels"])
     assert labels["country"]["Italy"] == ["Italy", "意大利"]
     assert labels["level"]["phd"] == ["Doctoral", "博士生"]
+    assert labels["access"]["unconfirmed"][1] == "申请范围待核实"
+    assert labels["condition"]["aid"][1] == "资助资格条件"
     assert labels["funding"]["competitive"][1] == "竞争性资助"
     assert {tab["href"] for tab in page.select(".planner nav a")} == {
         "#saved", "#calendar", "#subscriptions", "#compare", "#transfer"
@@ -100,6 +102,22 @@ def test_subscription_query_is_scoped_and_matches_filtered_ids():
       assert.ok(!filters.matches(record,'country=Ita',{}));
       const results = filters.follow([query], [record], {a:'物理学'}, [{edition_id:'a'},{edition_id:'b'}]);
       assert.deepEqual(results[0][1], [{edition_id:'a'}]);
+    """)
+
+
+def test_saved_applicant_conditions_are_independent_and_survive_backup():
+    _run_script("""
+      const q = saved.criteria('condition=aid&access=worldwide&level=phd&page=3');
+      assert.equal(q, 'level=phd&access=worldwide&condition=aid');
+      const old = {version:1, editions:['one'], searches:['country=France&benefit=travel']};
+      const merged = saved.merge(old, {version:1, editions:[], searches:[q]});
+      assert.deepEqual(saved.validate(JSON.parse(JSON.stringify(merged))).searches, [...old.searches, q]);
+      const row = {level:'phd',access:'nationality_priority|worldwide',condition:'study|aid'};
+      assert.ok(filters.matches(row, q, {}));
+      assert.ok(!filters.matches({...row, access:'unconfirmed'}, q, {}));
+      assert.ok(!filters.matches({...row, condition:'study'}, q, {}));
+      assert.ok(filters.matches({...row, access:'unconfirmed'}, 'access=unconfirmed', {}));
+      assert.match(filters.searchTitle(q), /Applicants.*Conditions/);
     """)
 
 

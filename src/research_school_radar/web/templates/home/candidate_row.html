@@ -15,7 +15,20 @@
     <span class="card-status"><span class="lang-en">{{ attrs['data-status-label-en'] }}</span><span class="lang-zh">{{ attrs['data-status-label-zh'] }}</span></span>
     <span>{{ funding|safe }}</span>
   </td>
-  <td class="call-topics">{{ topics|safe }}</td>
+  <td class="call-topics">
+    {% if access or study or aid %}
+    <a class="call-checks" href="{{ detail_href }}#application-check">
+      {% for name, en, zh, note in [
+        ("access", "Eligibility", "申请范围", access),
+        ("study", "Age or enrolment", "年龄或学籍", study),
+        ("aid", "Funding eligibility", "资助资格", aid)
+      ] if note %}
+      <span data-check="{{ name }}"><span class="lang-en"><strong>{{ en }}</strong> {{ note[0] }}</span><span class="lang-zh"><strong>{{ zh }}</strong> {{ note[1] }}</span></span>
+      {% endfor %}
+    </a>
+    {% endif %}
+    {{ topics|safe }}
+  </td>
   <td class="card-actions">
     <button type="button" data-save-edition="{{ attrs['data-edition'] }}" hidden data-i18n="save.action">Save</button>
     <a class="button primary" href="{{ detail_href }}"><span data-i18n="action.details">View details</span>{{ icon("arrow") }}</a>

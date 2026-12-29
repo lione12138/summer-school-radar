@@ -4,6 +4,7 @@ from datetime import date
 from typing import Any
 
 from .application_brief import application_brief
+from .application_conditions import ApplicationConditions, application_conditions
 from .audience_facets import audience_levels
 from .browse_topics import browse_candidate, candidate_topics
 from .run_date import current_date
@@ -106,6 +107,7 @@ def _public_record(candidate: Candidate, programme: dict[str, Any] | None) -> di
     candidate = browse_candidate(candidate)
     archived = is_archive_candidate(candidate)
     current = public_tier(candidate)
+    conditions = ApplicationConditions() if archived else application_conditions(candidate)
     # Keep the original broad API category for consumers of schema v1.
     tier = "programme-library" if archived else {
         "funded": "funded-or-low-fee", "low-fee": "funded-or-low-fee",
@@ -136,7 +138,9 @@ def _public_record(candidate: Candidate, programme: dict[str, Any] | None) -> di
         "flexible_research_dates": candidate.flexible_research_dates,
         "application_deadline": _iso(candidate.deadline),
         "application_status": "closed" if archived else candidate.deadline_status,
-        "application_brief": application_brief(candidate) if not archived else [],
+        "access_flags": list(conditions.access),
+        "application_checks": conditions.checks,
+        "application_brief": application_brief(candidate, conditions=conditions) if not archived else [],
         "directory_tier": tier,
         "funding_tier": current or None,
         "financial_summary": financial_summary_short(candidate),

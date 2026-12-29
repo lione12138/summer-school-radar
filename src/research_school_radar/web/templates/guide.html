@@ -85,7 +85,11 @@
                 {% else %}
                   <p class="subject-finance">{{ say(item.financial_summary, item.financial_summary_zh) }}</p>
                 {% endif %}
-                {% if entry.condition %}
+                {% set award = item.application_brief|selectattr("key", "equalto", "aid")|first %}
+                {% if award %}
+                  <p class="guide-condition"><a href="{{ entry.href }}#application-check">{{ say(award.en, award.zh) }}</a></p>
+                {% endif %}
+                {% if entry.condition and (not award or entry.condition == "nomination") %}
                   <p class="guide-condition">
                     {% if entry.condition == "partners" %}{{ say("Funding is limited to students from partner universities.", "这项资助仅面向项目合作院校的学生。") }}
                     {% elif entry.condition == "imu" %}{{ say("Funding is restricted to participants from developing countries under the IMU classification.", "仅限来自国际数学联盟（IMU）所列发展中国家的参加者申请资助。") }}

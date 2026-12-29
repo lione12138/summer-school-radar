@@ -87,6 +87,34 @@ def test_unattributed_inputs_do_not_gain_an_official_link(school):
     assert "travel" not in index(replace(school, funding_evidence="", funding_scope="Travel is covered."))
 
 
+def test_discovery_requires_the_same_conditions_in_the_cited_text(school):
+    invite = "Open to applicants worldwide."
+    year = "You must have completed at least 2 full years of university study by 31 May 2027 and still be enrolled when the program begins."
+    item = replace(school, source_layer="discovery", discovery_verified=True,
+                   eligibility=invite + " " + year, evidence_sources={"eligibility": FAQ, "eligibility_2": FAQ},
+                   evidence_excerpts={"eligibility": invite, "eligibility_2": year})
+    notes = index(item)
+    assert notes["access"]["url"] == notes["study"]["url"] == FAQ
+    assert "全球" in notes["access"]["zh"]
+    assert "access" not in index(replace(item, eligibility="Applicants must be US citizens."))
+    assert "study" not in index(replace(item, evidence_excerpts={"eligibility": invite}))
+    assert "study" not in index(replace(item, evidence_sources={"eligibility": FAQ, "eligibility_2": AWARD}))
+
+
+def test_worldwide_call_with_separate_award_conditions(school):
+    item = replace(school, eligibility="Open to students worldwide.",
+                   funding_evidence="Only students from partner universities are eligible for funding.")
+    record, = public_api_payload([item])["opportunities"]
+    assert record["access_flags"] == ["worldwide"]
+    assert record["application_checks"] == ["aid"]
+    assert index(item)["access"]["url"] == FAQ and index(item)["aid"]["url"] == AWARD
+    doc = BeautifulSoup(render_opportunity_detail(item), "html.parser")
+    assert doc.select_one('#application-check [data-check="aid"] a')["href"] == AWARD
+    closed = replace(item, deadline_status="closed", deadline=date(2026, 12, 28))
+    archived, = public_api_payload([closed])["opportunities"]
+    assert archived["access_flags"] == archived["application_checks"] == archived["application_brief"] == []
+
+
 def test_competitive_funding_and_split_caps_are_not_flat_awards(school):
     split = "Travel reimbursements up to $350 for flights and $250 for those driving personal vehicles to Athens."
     assert "$350" not in index(replace(school, funding_evidence=split)).get("travel", {}).get("en", "")

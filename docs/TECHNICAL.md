@@ -812,6 +812,21 @@ with `noindex` and drops out of navigation, the sitemap and `llms.txt`.
 Release checks compare entries, deadlines, citations, structured lists and
 links in both directions with the public API and localized editions.
 
+The directory, saved searches and planner use the same applicant conditions.
+`application_conditions.py` checks the edition, source and evidence once per
+projection. The directory's `access` filter matches one of the API's
+`access_flags`. An empty list maps to `access=unconfirmed`, which never
+matches `access=worldwide`. A preference can coexist with a global invitation.
+The location of the school alone says nothing about who may apply.
+
+The independent `condition` filter matches `application_checks`. Use
+`condition=study` for a documented age or enrolment condition and
+`condition=aid` for award-specific eligibility. Both filters combine with
+stage, destination and funding tier. For example, `?access=worldwide&condition=aid`
+finds worldwide invitations with a separate award condition. These are
+documented clues, never an individual eligibility verdict. The build checks
+the filter index against the API and the linked bilingual checklist.
+
 Open editions share an optional `application_brief` list across the public API,
 detail pages and saved comparisons. Each entry contains a stable key, a label
 and text in both languages, and the official URL for that specific fact.

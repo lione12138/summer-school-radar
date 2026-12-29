@@ -10,7 +10,7 @@ from .audience_facets import LEVELS
 from .localization import TOPIC_ZH
 from .run_date import current_date
 from .site_assets import render_template
-from .site_filters import SUPPORT_LABELS
+from .site_filters import ACCESS_LABELS, CONDITION_LABELS, SUPPORT_LABELS
 from .site_layout import footer_section, site_nav
 from .site_localization import language_urls, read_i18n_contract, write_localized_page
 from .site_seo import SITE_URL, seo_head
@@ -36,6 +36,8 @@ def _filter_labels(i18n: dict) -> str:
         "topic": {en.lower(): (en, zh) for en, zh in TOPIC_ZH.items()},
         "level": LEVELS,
         "benefit": SUPPORT_LABELS,
+        "access": ACCESS_LABELS,
+        "condition": CONDITION_LABELS,
         "kind": {
             "research-school": ("Research schools and courses", "科研学校与短期课程"),
             "summer-research": ("Summer research programmes", "暑期科研项目"),

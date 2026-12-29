@@ -103,7 +103,7 @@
       [t("Organiser", "主办方"), item => translated(item, "organizer")],
       [t("Fees and funding", "费用与资助"), item => funding(item, true)],
       ...checks(["fee", "pay", "accommodation", "meals", "travel"]),
-      ...checks(["access", "study", "english", "documents", "references"]),
+      ...checks(["access", "study", "aid", "english", "documents", "references"]),
       [t("Eligibility", "申请资格"), item => translated(item, "eligibility")],
       [t("Topics", "学科"), item => (item.topics || []).map(topic =>
         t(topic, window.SummaSearches.valueLabel("topic", topic.toLowerCase()))).join(" · ")]

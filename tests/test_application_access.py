@@ -126,3 +126,70 @@ def test_us_status_survives_adjacent_unrelated_list_items(text):
 ])
 def test_do_not_treat_funding_accreditation_or_an_optional_route_as_a_requirement(text):
     assert access_flags(text) == []
+
+
+@pytest.mark.parametrize(("text", "expected"), [
+    ("The program is open only to students who are currently enrolled at a university in one of the "
+     "countries listed on the application page.", "enrolment_list"),
+    ("Applicants must be enrolled at an institution in one of the listed countries.", "enrolment_list"),
+    ("Be enrolled in at one of the Circle U. European Alliance universities", "partner_institution"),
+    ("Students must be enrolled at one of the North Academic Alliance institutions.", "partner_institution"),
+    ("NUS welcomes undergraduates studying in Asian universities to apply to the program, "
+     "especially from the surrounding SE Asia countries.", "asia_invited"),
+    ("We welcome students studying in Asian universities to apply.", "asia_invited"),
+    ("International students studying at US domestic institutions on a F-1 visa are eligible to apply "
+     "and participate in the program. The F-1 status is required for participation.", "us_f1"),
+    ("International students studying at a U.S. university on an F-1 visa are eligible to apply.", "us_f1"),
+    ("Full-time at any U.S. (or U.S. territories) college or university (must not have already graduated) "
+     "United States citizen, permanent resident, or a foreign national holding a valid student, exchange "
+     "or permanent resident visa, including an F-1, H1, H1B, J1, PR, TC or TN visa, with approved OPT "
+     "or CPT before appointment", "us_visa"),
+    ("US citizen, permanent resident, or a foreign national holding a valid student visa "
+     "with approved CPT or OPT before appointment.", "us_visa"),
+    ("Applications are open to non-Chinese nationals only.", "non_chinese"),
+])
+def test_distinguish_enrolment_rules_from_invitations_and_visa_routes(text, expected):
+    assert access_flags(text) == [expected]
+
+
+@pytest.mark.parametrize("text", [
+    "Both Chinese and non-Chinese nationals are eligible.",
+    "Non-Chinese nationals are welcome to apply.",
+    "Applicants should be enrolled at an Asian university.",
+    "Priority given to students affiliated with Circle U.",
+    "Awards are open only to students who are enrolled at a university in one of the countries listed.",
+    "The scholarship welcomes undergraduates studying in Asian universities to apply.",
+    "We do not welcome students studying in Asian universities to apply.",
+    "International students studying at US domestic institutions on an F-1 visa are not eligible to apply.",
+    "International students studying at US domestic institutions on an F-1 visa are eligible to apply for grants.",
+    "Last year international students studying at US domestic institutions on an F-1 visa were eligible to apply.",
+    "US citizen, permanent resident, or a foreign national holding a valid student visa without approved OPT or CPT.",
+])
+def test_do_not_turn_a_conditional_or_unconfirmed_route_into_an_access_flag(text):
+    assert access_flags(text) == []
+
+
+def test_other_benefits_and_preferences_do_not_override_admission_requirements():
+    assert access_flags(
+        "Applicants must be US citizens. International students can apply for scholarships."
+    ) == ["us_status"]
+    assert access_flags(
+        "Applicants must be enrolled at a US college. Students abroad may apply for a travel grant."
+    ) == ["us_enrolment"]
+    assert access_flags(
+        "Applicants must be U.S. citizens and priority is given to students with disabilities."
+    ) == ["us_status"]
+    assert access_flags(
+        "Applicants must be US citizens. International students may apply for admission without funding."
+    ) == []
+
+
+def test_visa_exception_and_invited_institution_remain_visible():
+    assert access_flags(
+        "Applicants must be US citizens. International students studying at a US university "
+        "on an F-1 visa are eligible to apply."
+    ) == ["us_f1"]
+    assert access_flags(
+        "Be a current undergraduate student (non-Chinese nationals) enrolled at one of ShanghaiTech’s "
+        "partner institutions or an institution by invitation."
+    ) == ["non_chinese", "partner_institution"]
