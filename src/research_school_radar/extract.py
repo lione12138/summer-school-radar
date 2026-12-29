@@ -620,6 +620,9 @@ def _extract_candidate(page: Page, profile: dict, *, verified_intake: bool, as_o
             and quote == candidate.mode_evidence and quote in page.text and page.url == page.source.url):
         candidate.evidence_excerpts["mode"] = quote
         record_origin(candidate, "mode", page.url)
+        if (selection := overrides.get("selection_quote")) and selection in page.text:
+            candidate.evidence_excerpts["eligibility"] = selection
+            record_origin(candidate, "eligibility", page.url)
     if (research_fields and funding_scope and funding_scope not in funding_evidence
             and funding_scope == research_fields.get("funding_scope") and funding_scope in page.text):
         candidate.evidence_excerpts["funding_scope"] = funding_scope

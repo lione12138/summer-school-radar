@@ -389,6 +389,7 @@ def build_evidence_packet(
     anchors, spare = _required_windows(candidate, config)
     pinned: dict[str, list[tuple[str, str, str]]] = {}
     location = clean_space(candidate.evidence_excerpts.get("location", ""))
+    selection = candidate.evidence_excerpts.get("eligibility") if registered_attendance_quote(candidate) else ""
     for page in pages:
         doc = document_key(page.url)
         if (page.source.layer == "discovery") != discovery or doc not in candidate_urls or (discovery and page.stale_if_error):
@@ -396,6 +397,10 @@ def build_evidence_packet(
         if not discovery and (action := _application_anchor(candidate, page)):
             if len(action) <= config.max_chars_per_snippet:
                 snippets.append(("application_anchor", page.url, action))
+        if (selection and registered_single_page(page) and page.source.programme_key == candidate.programme_key
+                and page.url == candidate.source_url == evidence_url(candidate, "eligibility")
+                and len(selection) <= config.max_chars_per_snippet and selection in page.text):
+            snippets.insert(0, ("selection_criteria", page.url, selection))
         # A registered venue can sit behind several high-scoring windows
         # from the call. A sentence that already proves attendance and venue
         # on this page needs only one slot in the bounded evidence packet.

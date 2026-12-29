@@ -10,13 +10,41 @@ from .models import Page, ProgrammeSession
 from .utils import clean_space, sanitize_location
 
 
+_CONTACT = r"(?:Dr|Prof)\. [\w’' -]{3,50} \( [\w.-]+@[\w.-]+ \)"
 _VENUE = re.compile(
     r"(?P<scope>The|Each session of the) Summer School will be activated with at least ([1-9]\d*) students\. "
     r"The maximum number of participants( for each session)? is set to ([1-9]\d*) students\. "
-    rf"(?P<campus>The Summer School will be held on campus,? in (?P<city>{_PLACE}), at "
+    r"(?:Please note that the first (?P<automatic>[1-9]\d*) applicants will be automatically accepted "
+    r"on a first come, first served basis\. The remaining applications will be evaluated by the committee, "
+    r"and priority will be given to candidates whose [^.!?]{10,350}\. )?"
+    rf"(?P<credit>The summer school is organized by {_CONTACT} and {_CONTACT}\. )?"
+    rf"(?P<campus>The Summer School will be held on campus,? in (?P<city>{_PLACE}), (?:in (?P=city), )?at "
     r"[A-ZÀ-ÖØ-Þ][\w’' -]{2,90}, [\w’' -]{2,75}, \d{1,4}(?: ?\.)?)"
     r"(?: (?P<distance>The program will be activated also in distance learning mode \(TEAMS platform\)\.))?(?= Aim )"
 )
+_SELECTION = re.compile(
+    r"The maximum number of participants is set at (\d+)\. The first (\d+) eligible applications received "
+    r"will be admitted automatically \(first come, first served\) ?\. The remaining (\d+) places will be "
+    r"assigned based on the evaluation of the submitted documents\."
+)
+_HISTORY = re.compile(
+    r"The school is at its [a-z]+ edition, the first [^.!?]{10,135} having been held in "
+    r"[^.!?]{3,225} was held [^.!?]{1,95} in 20\d\d\."
+)
+
+
+def _edition_years(text: str, paragraphs: set[str], year: int) -> set[str]:
+    # A separate, retrospective paragraph can describe earlier hosts. Never
+    # discard years from the active schedule, costs or application conditions.
+    for match in _HISTORY.finditer(text):
+        history = match[0]
+        if (history in paragraphs and text.count(history) == 1
+                and all(int(y) < year for y in re.findall(r"\b20\d\d\b", history))
+                and not re.search(r"deadline|application|fee|refund|payment|registration|tuition", history, re.I)):
+            text = text.replace(history, " ")
+    return set(re.findall(r"\b20\d\d\b", text))
+
+
 _FEES = re.compile(
     r"Tuition f\s?ees: ([1-9]\d{0,4})€"
     r"(?: Other costs: ([1-9]\d{0,4})€ (?:for didactic materials?|\(for didactic materials?\)))?"
@@ -98,7 +126,8 @@ def campus_course(page: Page, doc, text: str) -> dict:
             or text.count("Period:") != 1 or text.count("Deadline:") != 1):
         return {}
     venue = _VENUE.search(text)
-    if (not venue or int(venue[2]) > int(venue[4]) or sanitize_location(venue["city"]) != venue["city"]
+    if (not venue or int(venue[2]) > int(venue[4]) or int(venue["automatic"] or 0) > int(venue[4])
+            or sanitize_location(venue["city"]) != venue["city"]
             or _DENIAL.search(text[max(0, venue.start()-55):venue.start()].rsplit(".", 1)[-1])):
         return {}
     distance = venue["distance"] or ""
@@ -107,6 +136,16 @@ def campus_course(page: Page, doc, text: str) -> dict:
                               r"additional fees?|conditional on)\b", text[:venue.start()] + text[venue.end():], re.I):
         return {}
     paragraphs = {clean_space(p.get_text(" ")) for p in doc.select("p")}
+    quote, selection = venue[0], ""
+    if venue["credit"] or "eligible applications received" in text:
+        # Keep faculty contacts out of the attendance quotation. The separate
+        # application notice must explain every place in the advertised cohort.
+        notices = list(_SELECTION.finditer(text[venue.end():]))
+        if (not venue["automatic"] or len(notices) != 1 or distance
+                or notices[0][1] != venue[4] or notices[0][2] != venue["automatic"]
+                or int(notices[0][2]) + int(notices[0][3]) != int(venue[4])):
+            return {}
+        quote, selection = venue["campus"], notices[0][0]
     checked = _check_text(text, venue)
     price = _charges(checked)
     if (not price or venue["campus"] not in paragraphs
@@ -119,7 +158,7 @@ def campus_course(page: Page, doc, text: str) -> dict:
         return {}
     due, proof = calls[0]
     start, end = periods[0][0], periods[-1][1]
-    if (due >= start or end.year != start.year or set(re.findall(r"\b20\d\d\b", checked)) != {str(start.year)}
+    if (due >= start or end.year != start.year or _edition_years(checked, paragraphs, start.year) != {str(start.year)}
             or str(start.year) not in proof or proof not in head):
         return {}
     split = len(periods) == 2
@@ -133,12 +172,12 @@ def campus_course(page: Page, doc, text: str) -> dict:
     if (not criteria
             or "Application has to be submitted via " not in text
             or len({url for url, label in _links(page, soup=doc) if label == "how to apply page"}) != 1
-            or any(q not in page.text for q in (venue[0], price[0], criteria, span, proof))):
+            or any(q not in page.text for q in (venue[0], price[0], criteria, span, proof, selection))):
         return {}
     sessions = [ProgrammeSession(f"Session {i}", a, b) for i, (a, b, _) in enumerate(periods, 1)] if split else []
     total = int(price[1]) + int(price[2] or 0)
-    return dict(mode="hybrid" if distance else "in-person", location=venue["city"], mode_evidence=venue[0],
-                attendance_quote=venue[0],
+    return dict(mode="hybrid" if distance else "in-person", location=venue["city"], mode_evidence=quote,
+                attendance_quote=quote, selection_quote=selection,
                 start_date=start, end_date=end,
                 sessions=sessions, duration_evidence=span, labelled_period=True, deadline=due, deadline_evidence=proof,
                 fee=f"€{total}", fee_eur=float(total), fee_evidence=price[0], eligibility=criteria,

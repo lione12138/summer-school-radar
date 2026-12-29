@@ -2067,3 +2067,18 @@ The regression fixture simulates all 266 records without a cache and a
 repeat with 82 reusable and 184 new reviews. A 301-record cold batch still
 stops before any model calls. No changes to per-record retries, concurrency,
 extraction limits, evidence requirements or the publication gate were needed.
+
+The production retry completed all 265 record audits with 79 cache hits, 186
+fresh reviews and 17 publication gates. The scan kept 698 scanner records
+and reported 205 open records. The public directory contained 208 including
+three curated entries. Comparing the two same-day public releases identified
+15 unchanged CIMPA editions whose URLs differed only by an index.php path
+segment. Excluding those pairs left 78 additions and eight departures.
+
+Two departures exposed gaps in the registered course sheet checks. One host
+listed earlier editions in a separate historical paragraph and repeated the
+same city. Another placed an admissions policy and faculty contacts before
+the venue. Check the repeated city, admission notice and totals independently.
+Keep staff contact details out of the attendance quote. The follow-up replay
+used 16 current University of Pisa pages. Both records passed deterministic
+checks and still require the normal live audit before returning to the site.

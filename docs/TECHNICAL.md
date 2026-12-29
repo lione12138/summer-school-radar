@@ -2045,7 +2045,10 @@ For a registered campus course, `course_sheet.py` checks the period, deadline,
 venue, admission criteria and matching fee statements. The full charge includes
 compulsory materials. A separate distance option needs its own explicit sentence
 next to the campus venue. Preserve both in the audit and localized detail page.
-Conflicting years, conditional seats and unexplained charges require review.
+An isolated history of earlier hosts may contain past years. A fixed quota
+of automatic admissions needs a consistent total when a separate notice
+allocates the remaining places. Quote that notice with its source. Conflicting
+years, registration until seats run out and unexplained charges require review.
 Independent units sharing dates and generic titles should have distinct
 `programme_key` values. A past application cutoff takes precedence over a
 stale opening notice.

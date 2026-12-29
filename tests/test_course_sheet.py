@@ -135,6 +135,52 @@ def test_conditional_seats_do_not_become_a_fixed_open_deadline():
     assert not scan(HYBRID.replace("geosciences.", "geosciences. " + sentence))[2]
 
 
+def test_history_between_sheet_and_capacity_and_repeated_address():
+    history = ("The school is at its fifth edition, the first two editions (2016 and 2018) "
+               "having been held in Lakeside and the fourth was held in Lakeside in 2025.")
+    school = (SHEET.replace("in Lakeside, at", "in Lakeside, in Lakeside, at")
+              .replace("geosciences.</p>", f"geosciences.</p><p>{history}</p>"))
+    row, page, tier = scan(school)
+    assert tier == "self-funded" and row.location == "Lakeside"
+    assert "in Lakeside, in Lakeside" in row.mode_evidence and row.mode_evidence in page.text
+    assert not scan(school.replace("in Lakeside, at", "in Hilltown, at"))[2]
+    assert not scan(school.replace("in 2025.", "in 2028."))[2]
+    assert not scan(school.replace("in 2025.", "in 2025. Refunds end in 2026."))[2]
+    assert not scan(school.replace("in 2025.", "in 2025, with a deadline in 2026."))[2]
+
+
+def test_selection_policy_does_not_hide_the_location_or_replace_the_application_deadline():
+    selection = ("Please note that the first 15 applicants will be automatically accepted on a first come, "
+                 "first served basis. The remaining applications will be evaluated by the committee, "
+                 "and priority will be given to candidates whose background matches the course.")
+    school = (SHEET.replace("24 students.</p>", f"24 students.</p><p>{selection}</p>")
+              .replace("Please pay only", "The deadline for payment is set for 20 May 2027. Please pay only"))
+    row, page, tier = scan(school)
+    assert tier == "self-funded" and row.deadline == date(2027, 4, 9)
+    assert row.mode_evidence in page.text and selection in row.mode_evidence
+    assert not scan(school.replace("first 15", "first 25"))[2]
+    assert not scan(school.replace("the course.", "the course. Only day one is on campus."))[2]
+    assert not scan(school.replace("the course.", "the course. Applications close when full."))[2]
+    contacts = ("<p>The summer school is organized by Dr. Sam Lake ( sam@example.edu ) "
+                "and Prof. Clara Doe ( clara@example.edu ).</p>")
+    notice = ("The maximum number of participants is set at 24. The first 15 eligible applications received "
+              "will be admitted automatically (first come, first served) . The remaining 9 places will be "
+              "assigned based on the evaluation of the submitted documents.")
+    separated = school.replace("<p>The Summer School will be held", contacts + "<p>The Summer School will be held")
+    separated = separated.replace("<h3>Fees", "IMPORTANT NOTICE: " + notice + " <h3>Fees")
+    row, page, tier = scan(separated)
+    assert tier == "self-funded" and "@" not in row.mode_evidence
+    assert _official_evidence(row)["eligibility"]["text"] == notice
+    packet = build_evidence_packet(row, [page], None, RecordAuditConfig())
+    assert any(item["kind"] == "selection_criteria" and notice == item["text"] for item in packet)
+    for sources in ([replace(page, stale_if_error=True)], [replace(page, text=page.text.replace(notice, ""))]):
+        assert not any(item["kind"] == "selection_criteria" for item in
+                       build_evidence_packet(row, sources, None, RecordAuditConfig()))
+    assert not scan(separated.replace("remaining 9", "remaining 14"))[2]
+    assert not scan(separated.replace("first 15 eligible", "first 10 eligible"))[2]
+    assert not scan(separated.replace(notice, ""))[2]
+
+
 @pytest.mark.parametrize("caveat", [
     "On-campus attendance is only available on day one.",
     "In person for the opening day only.",
