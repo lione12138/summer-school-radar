@@ -31843,6 +31843,9 @@
     "source_type": "research_training_provider",
     "programme_key": "uic-pharmacy-surf",
     "follow_links": false,
+    "evidence_urls": {
+      "application": "https://surf.pharmacy.uic.edu/apply/"
+    },
     "keywords": [
       "pharmacy",
       "pharmaceutical sciences"
@@ -32503,6 +32506,11 @@
     "source_type": "research_training_provider",
     "programme_key": "virginia-biomedical-srip",
     "follow_links": false,
+    "evidence_urls": {
+      "application": "https://med.virginia.edu/education/biomedical-sciences/summer-research-internship-program/how-to-apply",
+      "programme": "https://med.virginia.edu/education/biomedical-sciences/summer-research-internship-program/about",
+      "support": "https://med.virginia.edu/education/biomedical-sciences/summer-research-internship-program/frequently-asked-questions"
+    },
     "keywords": [
       "biomedical sciences",
       "laboratory research"
@@ -32647,6 +32655,10 @@
     "source_type": "research_training_provider",
     "programme_key": "thrace-bio3ms",
     "follow_links": false,
+    "evidence_urls": {
+      "application": "https://bio3ms.kedivim.duth.gr/registration/",
+      "programme": "https://bio3ms.kedivim.duth.gr/course-schedule/"
+    },
     "keywords": [
       "biomaterials",
       "molecular science"
