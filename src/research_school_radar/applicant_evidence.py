@@ -5,6 +5,7 @@ import re
 from urllib.parse import urljoin, urlsplit
 
 from .application_access import access_flags
+from .application_routes import MEMBER_PRIORITY, RESIDENCE_FAQ
 from .date_extraction import _all_deadlines, _date_ranges
 from .edition_links import _usable, visible_programme_html
 from .models import Candidate, Page
@@ -230,6 +231,73 @@ def _supplement(root: Page, child: Page, row: Candidate) -> str:
     return _application_section(doc, row)
 
 
+def _local_scope(root: Page, row: Candidate) -> str:
+    """Keep a complete FAQ or admissions paragraph tied to this edition."""
+    if not row.start_date or not row.duration_evidence or root.text.count(row.duration_evidence) != 1:
+        return ""
+    if "Priority in admission" in root.text and row.deadline_evidence:
+        doc = visible_programme_html(root)
+        matches = [p for p in doc.select("p") if MEMBER_PRIORITY.fullmatch(_text(p))]
+        if len(matches) != 1 or root.text.count(row.deadline_evidence) != 1:
+            return ""
+        node, = matches
+        selection = _text(node)
+        before, _, after = root.text.partition(selection)
+        if (not node.find_parent(["aside", "nav", "form", "header", "footer"])
+                and row.duration_evidence in before.partition(row.deadline_evidence)[0]
+                and row.deadline_evidence in before and len(before.rsplit(row.deadline_evidence, 1)[1]) < 430
+                and after.strip().startswith("Admission to the School is free of charge")
+                and not re.search(r"\b(?:except|only open to|previously|last year|instead of|not eligible)\b",
+                                  before[-450:] + after[:160], re.I)):
+            return selection
+    # A single intake may keep the deadline on its registration guide. The
+    # programme still has to repeat the application date and internship dates.
+    if ("Which countries" not in root.text or not row.deadline or not row.eligibility
+            or root.source.evidence_urls.get("application") != row.application_link
+            or row.evidence_sources.get("deadline") != row.application_link
+            or row.evidence_sources.get("eligibility") != root.url or root.text.count(row.eligibility) != 1
+            or f"closes at noon on {row.deadline:%B} {row.deadline.day}, {row.deadline.year}" not in root.text):
+        return ""
+    # Some FAQ interfaces collapse answers until the reader opens them.
+    # Require both adjoining question controls and their own complete answers.
+    from bs4 import BeautifulSoup
+
+    doc = BeautifulSoup(root.html, "html.parser")
+    pairs = []
+    hidden_style = re.compile(r"display\s*:\s*none|visibility\s*:\s*hidden", re.I)
+    for node in doc.select("li.accordion"):
+        if not _text(node).startswith("Which countries"):
+            continue
+        sibling = node.find_next_sibling()
+        if not sibling or sibling.name != "li" or "accordion" not in sibling.get("class", []):
+            continue
+        if (node.find_parent(["aside", "header", "footer", "nav", "form", "template", "del", "s"])
+                or node.find_parent(attrs={"hidden": True})
+                or node.find_parent(attrs={"aria-hidden": "true"})
+                or node.find_parent(style=hidden_style)):
+            continue
+        for item in (node, sibling):
+            body = item.select_one(":scope > .body")
+            if (item.has_attr("hidden") or item.get("aria-hidden") == "true"
+                    or hidden_style.search(item.get("style", ""))
+                    or not item.select_one(":scope > .head > .button")
+                    or not body or not body.find("p")
+                    or any(n is not body for n in item.find_all(style=hidden_style))
+                    or re.search(r"visibility\s*:\s*hidden", body.get("style", ""), re.I)
+                    or item.select_one("[hidden], [aria-hidden=true], del, s, template")):
+                return ""
+        pairs.append(_text(node) + " " + _text(sibling))
+    if len(pairs) != 1 or not RESIDENCE_FAQ.fullmatch(pairs[0]) or root.text.count(pairs[0]) != 1:
+        return ""
+    before, _, after = root.text.partition(pairs[0])
+    faq = before.partition(row.duration_evidence)[2].partition("FAQ")[2]
+    if (not faq or _STALE.search(faq) or _other_edition(faq, row)
+            or re.search(r"\b(?:except|nationalit\w*|citizenship|reside\w*|live in|only if)\b",
+                         faq + after[:145], re.I)):
+        return ""
+    return pairs[0]
+
+
 def _employment(root: Page, row: Candidate) -> str:
     if ("eligible to be employed in the us" not in root.text.lower() or not row.duration_evidence
             or row.duration_evidence not in root.text or not row.deadline_evidence
@@ -280,6 +348,9 @@ def attach_applicant_conditions(row: Candidate, pages: list[Page]) -> None:
     child = by_url.get(roles.get("eligibility") or roles.get("programme"))
     page = child if child and child is not root else root
     quote = _employment(root, row) if page is root else _supplement(root, page, row)
+    if not quote and not roles.get("eligibility"):
+        page = root
+        quote = _local_scope(root, row)
     if vacant and not roles and not quote:
         from .registered_audience import visiting_scope
         if visiting := visiting_scope(root, row):

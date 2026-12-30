@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import re
 
+from .application_routes import qualified_route
 from .registered_audience import _VISITING, us_status_or_study
 
 
@@ -23,9 +24,9 @@ _RESTRICTED = re.compile(
     r"(?:must|need to) (?:also )?(?:hold|have) "
     r"(?:a |an )?(?:[\w.-]+ ){0,3}(?:citizenship|passport|residency)|"
     r"(?:must|need to) (?:currently )?be (?:a |an )?(?:[\w.-]+ ){0,3}(?:citizens?|nationals?|residents?|enrolled|based)|"
-    r"(?:must|need to) (?:currently )?(?:(?:live|reside|work|study) (?:in|within)|"
+    r"(?:must|need to) (?:currently )?(?:(?:live|reside|work|study) (?:in|within|outside)|"
     r"attend (?:[\w.-]+ ){0,4}(?:college|university|institution))|"
-    r"(?:enrolled|studying|based|residing) (?:at [^.;]{1,45} )?in (?:the )?(?-i:[A-Z])[\w.-]*|"
+    r"(?:enrolled|studying|based|residing) (?:at [^.;]{1,45} )?(?:in|outside) (?:the )?(?-i:[A-Z])[\w.-]*|"
     r"worldwide (?:from|at|residing in|with an?))\b", re.I,
 )
 _FUNDING = re.compile(
@@ -248,6 +249,8 @@ def access_flags(eligibility: str) -> list[str]:
     if re.match(r"Eligibility requirements for each funding source (?:is|are) listed below\b", original, re.I):
         # Citizenship and enrolment in the following lists apply to awards only.
         return []
+    if route := qualified_route(original):
+        return [route]
     if _VISITING.fullmatch(original):
         return ["visiting_undergraduates"]
     if undergraduate_routes(original):

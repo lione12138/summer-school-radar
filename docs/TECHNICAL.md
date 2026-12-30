@@ -894,6 +894,20 @@ directory order for open editions and flag session-specific deadlines.
 The build compares the directory index with the public API for access,
 requirements and support. These filters never determine funding tiers.
 
+Applicant scope preserves qualifications that affect a decision. For
+example, residence at the time of application and the country of enrolment
+are separate filters. A priority group may receive preference without
+excluding other applicants. Award restrictions appear under funding
+eligibility and do not establish admission requirements.
+
+For registered sources, `applicant_evidence.py` keeps related FAQ answers
+together when the same call confirms the dates. For search discoveries,
+`discovery_eligibility.py` can retain an attributed paragraph from a
+single current page on a copy before audit. Both paths require the
+original evidence. Discovery still needs official-page verification.
+A daily status refresh may use the saved evidence but cannot supply
+missing quotations or approve a new discovery.
+
 Open editions share an optional `application_brief` list across the public API,
 detail pages and saved comparisons. Each entry contains a stable key, a label
 and text in both languages, and the official URL for that specific fact.

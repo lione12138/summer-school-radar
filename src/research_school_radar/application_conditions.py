@@ -8,7 +8,9 @@ from urllib.parse import urlsplit
 from .application_access import access_flags
 from .applicant_evidence import SCOPE, scope_origin
 from .application_aid import aid_restriction
+from .application_routes import MEDICAL_INVITATION
 from .application_study import study_requirements
+from .detail_content import normalize_detail_sections
 from .evidence import document_key
 from .models import Candidate
 from .site_evidence import _official_evidence, eligibility_source_url, verified_nomination_source
@@ -24,6 +26,24 @@ _ACCESS = {
         "A few places for students from other countries",
         "主要面向在 IMU 所列发展中国家学习或任教的学生和科研教师，其他国家的学生也有少量名额",
     ),
+    "outside_europe_invited": (
+        "Mainly doctoral and research students from or studying in EERA member countries · "
+        "Applicants outside Europe also welcome",
+        "主要面向来自 EERA 成员国或在当地就读的博士生和研究型学生，也欢迎欧洲以外的申请者",
+    ),
+    "outside_japan_residence": (
+        "All nationalities welcome · You must live outside Japan when you apply",
+        "不限国籍，申请时须居住在日本境外",
+    ),
+    "international_no_visa_docs": (
+        "International applicants welcome · No invitation letters or visa documents provided",
+        "欢迎国际申请者，主办方不提供邀请函或签证支持文件",
+    ),
+    "ecsr_priority": ("Priority for PhD students at ECSR member institutions", "ECSR 成员院校的博士生优先录取"),
+    "medical_school_invitation": ("The named medical school encourages its own students to apply",
+                                  "项目鼓励指定医学院的在读学生申请"),
+    "us_ab540": ("US citizens, permanent residents or AB 540 eligible students",
+                 "美国公民、永久居民或符合 AB 540 条件的学生"),
     "outside_japan_enrolment": ("Enrolment at a university outside Japan required", "须在日本以外的大学就读"),
     "alliance_priority": ("PhD students and postdocs · Priority for those affiliated with Circle U.",
                           "面向博士生和博士后，Circle U. 联盟成员院校申请者优先"),
@@ -87,6 +107,35 @@ def active_call(candidate: Candidate) -> bool:
                 and (candidate.source_layer != "discovery" or candidate.discovery_verified))
 
 
+def _department_status(candidate: Candidate, url: str) -> tuple[str, str] | None:
+    """An NSF portal and the department can list different US status categories."""
+    if (candidate.source_layer != "1" or candidate.sessions or candidate.source_conflicts
+            or not candidate.start_date or candidate.registry_id != candidate.source_url
+            or candidate.evidence_sources.get("eligibility") != url or url != candidate.source_url
+            or not (candidate.application_link or "").startswith("https://etap.nsf.gov/award/")
+            or candidate.eligibility != (
+                "The department lists US citizenship or permanent residence and undergraduate enrolment. "
+                "Check the NSF application criteria below if you are a US national.")):
+        return None
+    quote = candidate.evidence_excerpts.get("eligibility", "")
+    end = re.fullmatch(
+        r"To be eligible you must Be a US citizen or a permanent resident \(Note: We will not be able to accept "
+        r"international students even if they pay for their housing\.\) Be an undergraduate student prior to "
+        r"the program start Not graduate by ([A-Z][a-z]+) (20\d\d)", quote,
+    )
+    if not end or str(candidate.start_date.year) != end[2]:
+        return None
+    portal = [section["text"] for section in normalize_detail_sections(candidate.detail_sections)
+              if section["source_url"] == candidate.application_link]
+    if len(portal) != 1 or not portal[0].startswith(
+        "NSF ETAP lists US citizens, US nationals and permanent residents. "
+    ) or f"must not graduate before {end[1]} {end[2]}." not in portal[0]:
+        return None
+    return ("The department lists US citizens and permanent residents and excludes international students · "
+            "NSF ETAP also lists US nationals. Confirm with the department if this applies to you",
+            "院系限美国公民或永久居民，不接受国际学生。NSF ETAP 另列美国国民，非公民国民请向院系确认")
+
+
 def _work_note(quote: str) -> tuple[str, str] | None:
     """Separate self-arranged authorization from possible help for students abroad."""
     if re.search(r"\b(?:exceptions?|unless|formerly|previously|no longer)\b", quote, re.I):
@@ -117,14 +166,14 @@ class ApplicationConditions:
     eligibility_url: str = ""
     scope_url: str = ""
     study_url: str = ""
-    work_note: tuple[str, str] | None = None
+    access_detail: tuple[str, str] | None = None
 
     @property
     def access_note(self) -> tuple[str, str] | None:
         if not self.access:
             return None
-        if self.work_note:
-            return self.work_note
+        if self.access_detail:
+            return self.access_detail
         keys = sorted(self.access, key=lambda key: key == "nationality_priority")
         return " · ".join(_ACCESS[k][0] for k in keys), " · ".join(_ACCESS[k][1] for k in keys)
 
@@ -164,13 +213,18 @@ def application_conditions(candidate: Candidate, evidence: dict | None = None) -
             study = None
     extra = scope_origin(candidate) if not access else ""
     study_url = url
-    work_note = None
+    access_detail = None
+    if access == ("medical_school_invitation",) and (match := MEDICAL_INVITATION.fullmatch(candidate.eligibility)):
+        access_detail = (f"The {match[1]} School of Medicine encourages its own students to apply",
+                         f"项目鼓励 {match[1]} 医学院的在读学生申请")
+    if not access and not extra and (access_detail := _department_status(candidate, url)):
+        access = ("us_status",)
     if extra:
         quote = candidate.evidence_excerpts[SCOPE]
         access = tuple(access_flags(quote))
         if access == ("us_work_authorization",):
-            work_note = _work_note(quote)
+            access_detail = _work_note(quote)
         if not study and quote.startswith("Minimum qualifications:"):
             study = study_requirements(quote)
             study_url = extra
-    return ApplicationConditions(access, study, aid, url, scope_url=extra, study_url=study_url, work_note=work_note)
+    return ApplicationConditions(access, study, aid, url, scope_url=extra, study_url=study_url, access_detail=access_detail)

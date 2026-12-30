@@ -524,6 +524,8 @@ def run_scan(
         override_withdrawals = reconcile_withdrawals(before_advisory_overrides, enriched, override_withdrawals)
         enriched = rank_candidates([apply_hard_filters(c, profile) for c in enriched], profile=profile)
     if enable_llm_extraction and not offline_sample:
+        from .discovery_eligibility import retain_discovery_eligibility
+        retain_discovery_eligibility(enriched, semantic_pages)
         audit_candidates = [row for row in enriched if needs_audit(row)]
         # An application destination must be fetched successfully before an
         # unregistered programme can pass the same final evidence audit.

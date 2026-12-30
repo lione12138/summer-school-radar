@@ -1,13 +1,15 @@
 """Explicit terms of an award, never conditions for admission to the programme."""
 from __future__ import annotations
 
+from calendar import monthrange
 import re
 from urllib.parse import urlsplit
 
 from .applicant_evidence import funding_terms_origin
-from .application_support import NEED_BASED_TRAVEL
+from .application_support import NEED_BASED_TRAVEL, current_award
 from .evidence import document_key, evidence_url, supplement_sources
 from .financial_evidence import PARTNER_WAIVER
+from .financial_normalization import financial_terms
 from .funding_edition import funding_evidence_problem
 from .models import Candidate
 from .stipend_terms import NSF_AUDIENCE
@@ -47,6 +49,61 @@ def _limited_award(quote: str) -> tuple[str, str] | None:
     ):
         return ("Limited attendance grants · Priority for participants from developing countries",
                 "参会资助名额有限，来自发展中国家的参与者优先")
+    return None
+
+
+def _award_selection(c: Candidate, quote: str) -> tuple[str, str] | None:
+    """Selection criteria on the same dated call as the grant, never admission restrictions."""
+    if (c.source_layer != "1" or not c.programme_key or c.registry_id != c.source_url
+            or not c.start_date or not c.end_date or not c.deadline or c.deadline >= c.start_date
+            or not c.duration_evidence or not c.deadline_evidence
+            or c.funding_scope not in ("", quote)
+            or any(c.evidence_sources.get(field) != c.source_url for field in (
+                "start_date", "end_date", "deadline", "funding_evidence", "funding_available", "funding_type",
+            ))
+            or not current_award(c, quote, financial_terms(c))):
+        return None
+    if m := re.fullmatch(
+        r"Travel grants and registration fee waivers are available for participants\. "
+        r"Selection of awardees is handled directly by the organizers\. ([A-Z]{2,12}) travel grants and "
+        r"registration fee waivers are allocated on the basis of the quality of the submitted abstract\. "
+        r"Applicants do not need to apply separately for these but should indicate on the registration form "
+        r"if they wish to be considered\.", quote,
+    ):
+        return (f"{m[1]} travel grants and registration fee waivers depend on abstract quality · "
+                "Request consideration when registering, no separate application",
+                f"{m[1]} 差旅补助和注册费减免均按摘要质量评选，需在注册表中注明意向，无需另行申请")
+    if m := re.fullmatch(
+        r"This year again, ([A-Z]{2,12}) will offer several grants covering all or part of the registration fee\. "
+        r"They will be awarded on the basis of scientific quality and the potential of the applications\.", quote,
+    ):
+        return (f"{m[1]} full or partial registration grants depend on scientific quality and proposal potential",
+                f"{m[1]} 按申请的学术质量和潜力评选，可补助全部或部分注册费")
+    if quote == (
+        "Participants, however, will be responsible for covering their travel expenses "
+        "(in cases of hardship these can be covered by a limited number of scholarships)."
+    ):
+        return ("Limited scholarships may cover travel in cases of financial hardship",
+                "经济困难者可争取差旅奖学金，名额有限")
+    if quote == (
+        "Funding to cover accommodation will be available, with particular attention to underrepresented groups "
+        "and gender equality."
+    ):
+        return ("Accommodation funding gives particular consideration to underrepresented groups and gender equality",
+                "住宿资助评选特别关注代表性不足的群体和性别平等")
+    # The stay can include a checkout day after teaching finishes.
+    start, end = c.start_date, c.end_date
+    if (start.month == end.month and start.year == end.year and c.duration_days == 4
+            and end.day < monthrange(end.year, end.month)[1] and c.fee_eur == 0
+            and re.fullmatch(
+                r"There are no registration fees associated with the summer school\. Refreshments and lunches "
+                r"during the workshop as well as accommodation \(incl\. breakfast\) for four nights "
+                rf"\({start:%B} {start.day}-{end.day + 1}, {start.year}\) for early-career participants will be "
+                r"covered by the [A-Z ]{2,30}\. Participants are asked to make their own travel arrangements "
+                r"and cover their travel costs to and from [\w -]{2,60}\.", quote,
+            )):
+        return ("Early-career participants receive refreshments, lunches and four nights with breakfast · Travel self-paid",
+                "为职业早期参与者提供茶点、午餐和 4 晚含早餐的住宿，差旅自理")
     return None
 
 
@@ -154,7 +211,7 @@ def aid_restriction(c: Candidate) -> tuple[str, str, str] | None:
                 "另需核对年级和读博意向，MD/PhD 仅在特殊情况下考虑",
             )
         if field == "funding" and quote == c.funding_evidence:
-            note = note or _limited_award(quote)
+            note = note or _limited_award(quote) or _award_selection(c, quote)
         if note:
             if not (url := _citation(c, field)):
                 return None

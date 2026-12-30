@@ -232,6 +232,18 @@ overrides:
         text: The summer school runs from 14 to 25 June. A subset of participants may also take a paid PSI Start internship of up to 15 weeks. The placement is a separate part of the summer programme.
         text_zh: 暑校于 6 月 14 日至 25 日在滑铁卢举行。部分学生还有机会参加最长 15 周的 PSI Start 带薪实习。官网将两项安排放在同一个申请页面，获得暑校录取并不代表同时获得实习名额。
         source_url: https://academicjobsonline.org/ajo/jobs/33186
+      - heading: Final year and graduate study
+        heading_zh: 本科毕业年级与研究生入学时间
+        text: >-
+          Final-year undergraduates and students in an integrated bachelor’s and master’s programme may apply
+          if they plan to enter graduate study in 2028 or later. A physics graduate programme starting in 2027
+          or a separate graduate degree already under way normally rules out participation. The FAQ describes
+          an exception for circumstances beyond the student's control.
+        text_zh: >-
+          本科毕业年级和本硕连读学生如果计划在 2028 年或以后开始研究生学习，也可申请。
+          计划于 2027 年开始物理学研究生课程，或已开始独立于本科的研究生课程，通常不符合条件。
+          官网常见问题提到，学生本人无法控制的特殊情况可能例外。
+        source_url: https://perimeterinstitute.ca/training/undergraduate-summer-programs/frequently-asked-questions
       - heading: Documents and references
         heading_zh: 申请材料与推荐信
         text: Upload a CV, a statement of interest of up to two pages and your university transcript. Arrange for two or three referees to submit their letters through the application portal.
@@ -934,9 +946,13 @@ overrides:
         source_url: https://summerstudents.desy.de/application/
       - heading: Participation conditions
         heading_zh: 参加条件与工作语言
-        text: Good English and basic computing skills are expected. Check restrictions on previous participation and
-          current university affiliation before applying.
-        text_zh: 须具备英语工作能力及基本计算机技能。学生必须在项目全程保持注册，往届 DESY 暑期学生不应重复申请。官网另列有在读院校限制，申请前请核对。
+        text: >-
+          Good English and basic computing skills are expected. You must stay enrolled throughout the programme.
+          Previous DESY summer students should not reapply. DESY does not accept students enrolled at universities
+          in Russia or Belarus, regardless of citizenship.
+        text_zh: >-
+          须具备英语工作能力及基本计算机技能，项目全程须保持在校注册。往届 DESY 暑期学生不应重复申请。
+          DESY 不接受在俄罗斯或白俄罗斯高校注册的学生申请，这项限制取决于就读院校所在地，与国籍无关。
         source_url: https://summerstudents.desy.de/conditions/
   - url: https://ellis.eu/events/ellis-winter-school-at-unit-trento-2027
     edition_year: 2027

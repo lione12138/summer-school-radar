@@ -2295,3 +2295,21 @@ routes. The directory can filter 32 documents, 15 reference and 17 English
 entries. Saved searches now use the directory order even when API ranking
 differs. Three additional dated calls need fresh collection and audit
 before their document notes can be published.
+
+## 2026-12-30 · Admission, residence and selection conditions
+
+On the same 211 open editions, 21 checklists changed. Attributed notes
+grew from 597 to 619. Applicant scope rose from 107 to 110, age or
+enrolment from 43 to 51, funding conditions from 24 to 34 and references
+from 15 to 16. Two more of the 85 funded editions have an applicant
+scope note, leaving 18 unconfirmed. Funding tiers stayed unchanged.
+A department and its NSF portal describe US nationals differently.
+The checklist preserves both descriptions and directs affected applicants
+to the department. A separate AB 540 route remains visible.
+
+A local replay recovered four more disclosures for the next full audit.
+NIG links nationality to residence, ECSR describes an admissions preference,
+the Spring AI school pairs its international invitation with a visa
+document limitation, and EERA describes applications from outside Europe.
+The replay checks evidence delivery. These four additions are excluded
+from the published counts until the normal audit and publication gates pass.

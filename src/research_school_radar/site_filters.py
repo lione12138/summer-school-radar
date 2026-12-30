@@ -18,28 +18,35 @@ from .venue_facets import COUNTRIES, venue_facets
 # A work permit requirement or a possible funding exception alone is insufficient.
 INTERNATIONAL_ROUTES = (
     "worldwide", "international_invited", "international_conditional", "us_f1", "us_visa",
+    "outside_japan_residence", "international_no_visa_docs", "outside_europe_invited",
     "us_limited", "us_accreditation", "us_citizenship_open", "us_study_routes",
 )
 ACCESS_GROUPS = (
     ("Application scope", "申请范围概览", ("international", "worldwide", "international_invited",
-                                        "international_conditional", "unconfirmed")),
+                                        "international_conditional", "international_no_visa_docs", "unconfirmed")),
     ("Region or country of study", "所在地区与就读地", (
         "asia_enrolment", "asia_invited", "asia_pacific_audience", "outside_japan_enrolment", "europe_enrolment",
-        "us_enrolment", "africa_audience", "developing_country_priority", "enrolment_list", "member_country_audience",
+        "outside_europe_invited", "us_enrolment", "africa_audience", "developing_country_priority", "enrolment_list", "member_country_audience",
     )),
     ("University or affiliation", "院校与机构", (
         "partner_institution", "institution_audience", "institutional_affiliation", "alliance_priority",
-        "us_accreditation", "nomination", "visiting_undergraduates",
+        "us_accreditation", "nomination", "visiting_undergraduates", "medical_school_invitation", "ecsr_priority",
     )),
     ("Citizenship, residence or visa", "国籍、居留与签证", (
         "non_chinese", "nationality_or_residence", "nationality_priority", "us_status", "us_status_or_study",
-        "us_study_routes",
+        "us_study_routes", "us_ab540", "outside_japan_residence",
         "us_limited", "us_exception", "us_citizenship_open", "us_f1", "us_visa", "us_work_authorization",
     )),
 )
 ACCESS_LABELS = {
     "international": ("International applicants", "国际生申请机会"),
     "international_invited": ("International students invited", "欢迎国际本科生和研究生"),
+    "outside_europe_invited": ("Outside Europe welcome", "欢迎欧洲以外的申请者"),
+    "outside_japan_residence": ("Must live outside Japan", "须居住在日本境外"),
+    "international_no_visa_docs": ("International without visa letters", "欢迎国际生，不提供签证材料"),
+    "ecsr_priority": ("ECSR institutions first", "ECSR 成员院校优先"),
+    "medical_school_invitation": ("Medical school invitation", "鼓励本校医学生申请"),
+    "us_ab540": ("US status or AB 540", "美国身份或符合 AB 540 条件"),
     "outside_japan_enrolment": ("Study outside Japan", "须在日本以外就读"),
     "asia_pacific_audience": ("Asia-Pacific applicants", "面向亚太地区"),
     "member_country_audience": ("Member society countries", "学会成员所在国"),

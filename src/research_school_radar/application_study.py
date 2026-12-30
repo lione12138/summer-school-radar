@@ -4,6 +4,7 @@ from __future__ import annotations
 import re
 
 from .application_access import access_flags, undergraduate_routes
+from .application_routes import MEDICAL_INVITATION
 from .date_extraction import _safe_parse_date
 from .detail_content import has_navigation
 
@@ -82,8 +83,20 @@ def _timing(text: str) -> tuple[str, str] | None:
         if cutoff := _safe_parse_date(m["date"]):
             when = f"{cutoff.year} 年 {cutoff.month} 月 {cutoff.day} 日"
             when = f"{when}前（不含当日）" if m["when"].lower() == "before" else f"截至 {when}"
-            return (f"Complete at least {m['n']} years at university {m['when']} {m['date']} · Still enrolled at the start",
-                    f"{when}须已完成至少 {m['n']} 年大学学业，项目开始时仍须在读")
+            en = f"Complete at least {m['n']} years at university {m['when']} {m['date']} · Still enrolled at the start"
+            zh = f"{when}须已完成至少 {m['n']} 年大学学业，项目开始时仍须在读"
+            # A separate track may have an experience requirement. Match all
+            # the remaining clauses and retain its name and timing.
+            if extra := re.fullmatch(
+                r"\. Your degree must be in a Life Science or directly related field\. "
+                r"The Open Program requires at least ([1-9]\d?) months of laboratory or research project "
+                r"experience before you apply\.", text[m.end():],
+            ):
+                en += (f" · Life sciences or directly related degree · Open Program requires at least {extra[1]} "
+                       "months of lab or research project experience before applying")
+                zh += (f" · 生命科学或直接相关专业 · Open Program 要求申请前已有至少 {extra[1]} 个月的实验室"
+                       "或科研项目经历")
+            return en, zh
     if m := _REMAINING.search(text):
         if month := _safe_parse_date(f"1 {m[1]} {m[2]}"):
             return ("At least 1 undergraduate semester left after the programme · "
@@ -93,6 +106,24 @@ def _timing(text: str) -> tuple[str, str] | None:
 
 
 _STUDY = (
+    (r"^The program(?:me)? is open to upper-level students from around the world who are enrolled to study "
+     r"natural sciences, life sciences, medicine, engineering, or related fields\.?$",
+     "Upper-level students studying natural sciences, life sciences, medicine, engineering or related fields",
+     "面向自然科学、生命科学、医学、工程或相关专业的高年级在读学生"),
+    (r"^PhD students and early-career researchers whose work connects physics and AI\.?$",
+     "PhD students and early-career researchers working on physics and AI",
+     "面向从事物理与人工智能交叉研究的博士生和早期研究人员"),
+    (r"^Graduate students worldwide studying rotating, stratified fluids\. Fellows must attend all eight weeks "
+     r"at 40 hours per week\.?$",
+     "Graduate students studying rotating, stratified fluids · Fellows must attend all 8 weeks, 40 hours a week",
+     "面向研究旋转分层流体的研究生 · 获选学员须参加全部 8 周，每周 40 小时"),
+    (r"^・Full-time students enrolled at one of our partner universities 協定校に在籍する正規のフルタイム学生であること "
+     r"・At least two years of undergraduate study completed before the program プログラム開始までに学部2年以上を修了していること "
+     r"・Must remain at least one semester in the current university after the program "
+     r"プログラム終了後、引き続き現在の大学に1セメスター以上在籍予定であること$",
+     "Full-time at a partner university · Complete at least 2 undergraduate years before the start · "
+     "Stay at that university for at least 1 semester afterwards",
+     "合作院校全日制在读，开始前须已读完至少两年本科，结束后须在原校继续就读至少 1 个学期"),
     (r"^Sophomores or juniors majoring in (?![^.]*\b(?:seniors?|freshmen|graduates?|students?)\b)"
      r"[\w, -]{2,100} \(cannot have graduated before the fellowship\)(?=$|[.;])",
      "Undergraduate year 2 or 3 · No graduation before the fellowship",
@@ -183,6 +214,39 @@ _STUDY = (
 
 def _qualified_invitation(text: str) -> tuple[str, str] | None:
     """Keep the qualification attached to a complete invitation, never a standalone requirement."""
+    if m := re.fullmatch(
+        r"Applicants must be interested in life sciences and be in the prefinal-year at the time of application, "
+        r"i\.e\. in the 3rd year of a 4-year bachelor's program, in the 2nd year of a 3-year bachelor's program, "
+        r"in the 4th year of a 5-year program, in the 1st year of a 2-year master's program, or in the 5th year "
+        r"of a 6-year program\. Students who are interested in enrolling in our PhD program at ([A-Z]{2,12}) "
+        r"are encouraged to apply\. Because of a highly competitive selection process, applications from "
+        r"non-prefinal students and students in a PhD course are not considered\.", text,
+    ):
+        return (f"Interest in life sciences · Penultimate year at application, including year 1 of a 2-year "
+                f"master’s · PhD students ineligible · Those considering a PhD at {m[1]} are encouraged to apply",
+                f"对生命科学感兴趣，申请时须为毕业前一年（含两年制硕士一年级）。在读博士不可申请，鼓励有意在 {m[1]} 读博者申请")
+    if m := re.fullmatch(
+        r"Applicants should plan to start graduate study in physics in (20\d\d) or later and know classical "
+        r"and quantum mechanics before the school begins\.", text,
+    ):
+        return (f"Applicants should plan to begin graduate study in physics in {m[1]} or later "
+                "and know classical and quantum mechanics before the school starts",
+                f"申请者应计划在 {m[1]} 年或之后开始攻读物理学研究生学位，并在开课前掌握经典力学与量子力学")
+    if text == ("Applicants at all career stages, from high school students to senior faculty, "
+                "may apply across disciplines."):
+        return ("All disciplines and career stages, from high school students to senior faculty",
+                "各学科、各学习和职业阶段均可申请，从高中生到资深教师均可")
+    if text == ("Undergraduate students from a variety of academic backgrounds are encouraged to apply, "
+                "including biology, chemistry, engineering, environmental science, marine science, and materials science."):
+        return ("Undergraduates from a range of fields are encouraged to apply, including biology, chemistry, "
+                "engineering, environmental science, marine science and materials science",
+                "鼓励不同专业的本科生申请，包括生物、化学、工程、环境科学、海洋科学及材料科学等")
+    if text == ("The summer university is aimed at doctoral students whose thesis touches on Food Studies. "
+                "Second-year Master's students may also apply if they plan to continue to a doctorate. "
+                "All discussions are held in English."):
+        return ("For PhD students whose thesis covers food studies · Second-year master’s students planning "
+                "a doctorate may also apply",
+                "面向论文涉及食物研究的博士生，计划继续读博的硕士二年级学生也可申请")
     if re.fullmatch(
         r"Applicants must be: Pursuing an undergraduate degree Graduating no sooner than December after "
         r"the summer they participate\* (?:A US Citizen or Permanent Resident of the US )?\*Students who "
@@ -201,11 +265,7 @@ def _qualified_invitation(text: str) -> tuple[str, str] | None:
         return ("US university undergraduates · Completing year 3 by summer is preferred · "
                 "Strong second-year students also considered",
                 "美国大学本科在读，优先考虑夏季开始时已读完三年级者，也会考虑优秀的二年级学生")
-    if m := re.fullmatch(
-        r"You are encouraged to apply if you: Have completed your first year of medical school \(rising M2\) "
-        r"at the ([A-Z]{2,12}) School of Medicine\. Have a career interest in oncology and cancer research\. "
-        r"Have identified a primary mentor and laboratory in which to conduct research\.?", text,
-    ):
+    if m := MEDICAL_INVITATION.fullmatch(text):
         return (f"{m[1]} medical students entering year 2 with an oncology research interest, a mentor and a lab "
                 "are encouraged to apply",
                 f"鼓励 {m[1]} 医学院即将升入二年级、有志从事肿瘤研究且已确定主导师和实验室的学生申请")

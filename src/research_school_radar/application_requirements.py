@@ -259,6 +259,15 @@ def requirements(candidate: Candidate, evidence: dict, eligibility_url: str) -> 
             )]
         documents, references = [], None
         for clause in clauses:
+            # The alternative counts belong to one required action. Never
+            # strip "or" from the general exclusion rule for optional choices.
+            if re.fullmatch(
+                r"Arrange for two or three referees to submit their letters through the application portal\.",
+                clause, re.I,
+            ):
+                references = ("2 or 3 referees submit letters via the application portal",
+                              "请 2 至 3 位推荐人通过申请系统直接提交推荐信")
+                continue
             check = clause.replace("by or before the deadline", "by the deadline")
             if not _ACTION.search(clause) or _EXCLUDE.search(check):
                 continue
