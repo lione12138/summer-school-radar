@@ -58,6 +58,7 @@
       "detail.fee.evidence": {en:"Fee evidence", zh:"费用依据"},
       "detail.funding.evidence": {en:"Funding evidence", zh:"资助依据"},
       "detail.eligibility.evidence": {en:"Eligibility evidence", zh:"申请资格依据"},
+      "detail.scope.evidence": {en:"Additional applicant requirements", zh:"补充申请条件依据"},
       "detail.materials.evidence": {en:"Application materials", zh:"申请材料依据"},
       "detail.references.evidence": {en:"Reference requirements", zh:"推荐要求依据"},
       "detail.track.application": {en:"How to apply for this track", zh:"该方向的申请步骤"},
@@ -119,6 +120,9 @@
       "filter.topic": {en:"Topic", zh:"主题"},
       "filter.funding": {en:"Financial Access", zh:"费用/资助"},
       "filter.deadline": {en:"Deadline", zh:"截止日期"},
+      "filter.international": {en:"International applicants", zh:"国际生申请机会"},
+      "filter.worldonly": {en:"Worldwide only", zh:"只看面向全球的项目"},
+      "filter.international.note": {en:"Includes worldwide calls and places with enrolment, visa or quota restrictions. Check funding separately.", zh:"包括面向全球的项目，也包括受学籍、签证或名额限制的机会。资助资格请单独核对。"},
       "filter.eligibility": {en:"Check admission and funding separately. An unconfirmed scope may still have restrictions.", zh:"申请与资助条件请分别核对。范围待核实的项目仍可能有限制。"},
       "filter.extra": {en:"Location, stage, deadline and support", zh:"地点、申请阶段、截止月份与资助范围"},
       "filter.scope": {en:"Only explicitly listed stages and support types are matched. Check the conditions for each award.", zh:"仅匹配已明确标注的阶段和支持类型。资助名额及条件详见项目说明。"},
@@ -297,7 +301,10 @@
       var els=document.querySelectorAll('[data-i18n]'); for(var i=0;i<els.length;i++) txt(els[i], lang);
       var attrs=document.querySelectorAll('[data-i18n-placeholder],[data-i18n-aria-label]'); for(var j=0;j<attrs.length;j++) attr(attrs[j], lang);
       var labels=document.querySelectorAll('[data-label-en][data-label-zh]');
-      for(var k=0;k<labels.length;k++) labels[k].textContent=labels[k].getAttribute('data-label-'+lang);
+      for(var k=0;k<labels.length;k++) {
+        var item=labels[k];
+        item[item.tagName==='OPTGROUP'?'label':'textContent']=item.getAttribute('data-label-'+lang);
+      }
       var titleKey='pageTitle'+(lang==='zh'?'Zh':'En');
       if(document.body&&document.body.dataset[titleKey]) document.title=document.body.dataset[titleKey];
       var b=document.getElementById('lang-toggle');

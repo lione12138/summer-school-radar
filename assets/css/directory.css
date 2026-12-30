@@ -26,7 +26,14 @@
 .sort-bar select,.pagination a,#active-filters button {border:1px solid var(--control-line);border-radius:var(--radius);background:var(--panel);font:inherit;color:var(--ink);padding:7px 10px;min-height:42px}
 .sort-bar .result-count {margin-right:auto;font-weight:600}
 #active-filters {gap:6px}
-#active-filters:not(:empty), #uncertain:not([hidden]) {margin-bottom:14px}
+.scope-tools {display:flex;align-items:center;gap:4px 16px;flex-wrap:wrap}
+#active-filters:empty {display:none}
+#access-shortcut {color:var(--accent-ink);background:transparent;border:0;padding:0;min-height:44px;font:inherit;font-size:.9375rem;font-weight:600}
+#access-shortcut:not([hidden]) {display:inline-flex;align-items:center;gap:8px}
+#access-shortcut strong {font-variant-numeric:tabular-nums}
+#access-shortcut:is(:hover,:focus-visible) span {text-decoration:underline;text-underline-offset:3px}
+#international-note {font-size:.875rem;line-height:1.55;margin:0 0 12px;color:var(--muted)}
+.scope-tools:has(#active-filters:not(:empty),#access-shortcut:not([hidden])), #uncertain:not([hidden]) {margin-bottom:12px}
 #active-filters button {background:var(--accent-soft);color:var(--accent-ink);font-size:.875rem;overflow-wrap:anywhere;min-height:36px}
 #uncertain {text-align:start}
 .pagination a {display:inline-flex;justify-content:center;align-items:center;min-width:44px;color:var(--accent-ink);font-weight:600;text-decoration:none;font-size:.875rem}

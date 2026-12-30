@@ -125,6 +125,8 @@ tr[data-funding="self-funded"] .card-status,tr[data-funding="low-fee"] .card-sta
   .filter-extra { grid-column: 1/-1; }
   .count { grid-column: 1; grid-row: 2; align-self: center; }
   .filter-reset { grid-column: 2; grid-row: 2; justify-self: end; }
+  .filter-sidebar:not(.is-open) .count { display: none; }
+  .filter-sidebar:not(.is-open) [data-save-filter] { grid-column: 1; grid-row: 2; justify-self: start; }
   .filter-sidebar:not(.is-open) .filters > :is(.filter-group:not(:first-child),.filter-extra),
   .filter-sidebar:not(.is-open,.has-filters) :is(.filter-reset,.count) { display: none; }
 }

@@ -61,6 +61,10 @@
   const controls = library ? {"library-q":byId("library-search"), "library-year":byId("library-year")} :
     Object.fromEntries(Object.entries(params).map(([k, id]) => [k,byId("filter-"+id)]));
   if (!library) controls.sort = byId("sort");
+  const shortcut = byId("access-shortcut");
+  const tierLinks = Array.from(document.querySelectorAll("[data-tier]"));
+  const totals = new Map(tierLinks.map(a => [a.dataset.tier, Number(a.querySelector("strong").textContent)]));
+  const scopeTotals = new Map(Array.from(controls.access?.options || [], o => [o.value, Number(o.dataset.total)]));
   const pageParam = library ? "library-page" : "page";
   const queryParam = library ? "library-q" : "q";
   let current = Number(document.body.dataset.page), showUnknown = false, revision = 0, timer;
@@ -72,8 +76,20 @@
   function read() {
     const p = new URLSearchParams(location.search);
     for (const [k, el] of Object.entries(controls)) {
-      const value = p.get(k) || "";
-      el.value = k === "topic" && value === "ai" ? "artificial intelligence" : value;
+      let value = p.get(k) || "";
+      if (k === "topic" && value === "ai") value = "artificial intelligence";
+      // A saved month or country can disappear between releases. Keep an
+      // explicit empty search until the reader removes that filter.
+      if (!library && el.options && k !== "sort") {
+        el.querySelector("[data-unavailable]")?.remove();
+        if (value && !Array.from(el.options).some(option => option.value === value)) {
+          const unavailable = new Option(t("Unavailable · ", "已失效 · ") + value.slice(0, 60), value);
+          unavailable.dataset.unavailable = "true";
+          el.add(unavailable);
+          el.closest(".filter-group").hidden = false;
+        }
+      }
+      el.value = value;
     }
     current = Math.max(1, parseInt(p.get(pageParam),10) || Number(location.pathname.match(/-(\d+)\.html$/)?.[1] || 1));
     showUnknown = !library && p.get("include") === "unknown";
@@ -98,7 +114,8 @@
     group.replaceChildren();
     for (const [k,control] of Object.entries(controls)) {
       if (!control.value || k === "sort") continue;
-      const value = control.selectedOptions?.[0]?.textContent || control.value;
+      const selected = control.selectedOptions?.[0];
+      const value = selected?.dataset.name || selected?.textContent || control.value;
       const button = document.createElement("button");
       button.type = "button"; button.textContent = value + " ×";
       button.setAttribute("aria-label",t("Remove ","取消筛选 ") + value);
@@ -106,10 +123,39 @@
       group.append(button);
     }
     sidebar.classList.toggle("has-filters",!!group.childElementCount);
-    document.querySelectorAll("[data-tier]").forEach(a => {
+    const query = new URLSearchParams();
+    for (const [key, el] of Object.entries(controls)) if (el.value) query.set(key, el.value);
+    for (const a of tierLinks) {
       if (a.dataset.tier === controls.funding.value) a.setAttribute("aria-current","true");
       else a.removeAttribute("aria-current");
-    });
+      query.set("funding", a.dataset.tier);
+      a.href = "explore.html?" + query;
+    }
+    byId("international-note").hidden = controls.access.value !== "international";
+  }
+  function updateCounts(tiers, scopes) {
+    if (library) return;
+    for (const a of tierLinks) a.querySelector("strong").textContent = tiers.get(a.dataset.tier) || 0;
+    const currentScope = controls.access.value;
+    for (const option of controls.access.options) {
+      if (!option.dataset.total) continue;
+      option.dataset.name ??= option.textContent;
+      option.textContent = option.dataset.name + " (" + (scopes.get(option.value) || 0) + ")";
+      // Keep zero-match options in the DOM for old bookmarks and subscriptions.
+      option.hidden = option.dataset.total === "0" && option.value !== currentScope;
+    }
+    for (const group of controls.access.querySelectorAll("optgroup")) {
+      group.hidden = !group.querySelector("option:not([hidden])");
+    }
+    const narrow = currentScope === "international";
+    shortcut.value = narrow ? "worldwide" : "international";
+    const count = scopes.get(shortcut.value) || 0;
+    const hadFocus = document.activeElement === shortcut;
+    shortcut.hidden = !count || !["", "international", "worldwide"].includes(currentScope);
+    shortcut.querySelector('[data-i18n="filter.international"]').hidden = narrow;
+    shortcut.querySelector('[data-i18n="filter.worldonly"]').hidden = !narrow;
+    shortcut.querySelector("strong").textContent = count;
+    if (hadFocus && shortcut.hidden) byId("filter-search").focus({preventScroll:true});
   }
   function renderPager(total) {
     const pages = Math.max(1,Math.ceil(total/pageSize));
@@ -142,7 +188,7 @@
   function classify(row, values) {
     let uncertain = false;
     if (library) return !values["library-year"] || row.year === values["library-year"] ? 1 : 0;
-    for (const k of ["kind","fresh","funding","benefit","month","topic","country","level","access","condition"]) {
+    for (const k of ["kind","fresh","benefit","month","topic","country","level","condition"]) {
       const filter = values[k];
       if (!filter) continue;
       const value = row[k === "topic" ? "topics" : k];
@@ -198,9 +244,21 @@
       if (id!==revision) return;
       if (meta.page_size!==pageSize || !Array.isArray(meta.rows)) throw new Error("Index mismatch");
       const matched=[], unknown=[];
+      const tiers = new Map(), scopes = new Map();
+      const add = (counts, key) => counts.set(key, (counts.get(key) || 0) + 1);
       for (const row of meta.rows) {
         if (query && !texts[row.id]?.includes(query)) continue;
         const type = classify(row,values);
+        if (!type) continue;
+        if (!library) {
+          const keys = window.SummaSaved.accessValues(row.access);
+          const scopeOK = !values.access || keys.includes(values.access);
+          const tierOK = !values.funding || values.funding === row.funding;
+          // Each count previews changing one facet while keeping the others.
+          if (type === 1 && scopeOK) add(tiers, row.funding);
+          if (type === 1 && tierOK) for (const key of keys) add(scopes, key);
+          if (!scopeOK || !tierOK) continue;
+        }
         if (type===1) matched.push(row);
         if (type===2) unknown.push(row);
       }
@@ -212,6 +270,7 @@
       const subset=results.slice(start,start+pageSize);
       const nodes=await fragment(subset);
       if (id!==revision) return;
+      updateCounts(tiers, scopes);
       listing.replaceChildren(...nodes);
       empty.hidden=!!results.length;
       const range = results.length > pageSize ? (start+1)+"–"+(start+subset.length)+" / " : "";
@@ -239,8 +298,13 @@
   }
   function change(event) {
     current=1; showUnknown=false;
+    if (!library) {
+      for (const option of sidebar.querySelectorAll("option[data-unavailable]")) {
+        if (!option.selected) option.remove();
+      }
+    }
     sync(); ++revision; clearTimeout(timer);
-    if (event?.target.type==="search") timer=setTimeout(refresh,120);
+    if (event?.target.type==="search") { chips(); timer=setTimeout(refresh,120); }
     else refresh();
   }
   for (const el of Object.values(controls)) el.addEventListener("input",change);
@@ -249,6 +313,10 @@
     change();controls[queryParam].focus();
   };
   if (!library) {
+    shortcut.onclick=()=>{
+      controls.access.value = shortcut.value;
+      change();
+    };
     toggle.onclick=()=>expand(!sidebar.classList.contains("is-open"));
     pending.onclick=()=>{showUnknown=!showUnknown;current=1;sync();refresh();};
   }
@@ -258,7 +326,7 @@
     const filtered=Object.values(controls).some(el=>el.value) || current!==Number(document.body.dataset.page);
     if (filtered) refresh();
     else {
-      ++revision;clearTimeout(timer);restoreStatic();chips();
+      ++revision;clearTimeout(timer);restoreStatic();chips();updateCounts(totals, scopeTotals);
       listing.removeAttribute("aria-busy");
       if(failed) byId("load-error").hidden=true;
       document.dispatchEvent(new CustomEvent("summa:results"));

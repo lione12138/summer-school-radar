@@ -8,6 +8,15 @@
   const valid = (s, limit) => typeof s === "string" && !!s.trim() && s.length <= limit &&
     !/[\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]/.test(s);
 
+  // The directory and the planner receive the same explicit routes from the site build.
+  const routeHost = document.getElementById("filter-access") || document.getElementById("subscription-list");
+  const international = new Set((routeHost?.dataset.international || "").split("|").filter(Boolean));
+  function accessValues(value) {
+    const keys = (value || "").split("|").filter(Boolean);
+    if (keys.some(key => international.has(key))) keys.push("international");
+    return keys;
+  }
+
   // Keep only directory filters. Never persist tracking parameters, fragments or arbitrary URLs.
   function criteria(query) {
     const from = new URLSearchParams(query);
@@ -96,7 +105,7 @@
     paint();
     document.dispatchEvent(new CustomEvent("summa:savedchange"));
   }
-  window.SummaSaved = {t, state, status, validate, merge, criteria, update, toggle, paint, seenKey};
+  window.SummaSaved = {t, state, status, validate, merge, criteria, accessValues, update, toggle, paint, seenKey};
   document.addEventListener("click", event => {
     const button = event.target.closest("[data-save-edition], [data-save-filter]");
     if (!button) return;

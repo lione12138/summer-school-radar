@@ -25,7 +25,9 @@
         continue;
       }
       const actual = row[key === "topic" ? "topics" : key] || "";
-      if (value === "unknown" && ["country","level","topic"].includes(key)) {
+      if (key === "access") {
+        if (!window.SummaSaved.accessValues(actual).includes(value)) return false;
+      } else if (value === "unknown" && ["country","level","topic"].includes(key)) {
         if (actual && actual !== "unknown") return false;
       } else if (!actual.split("|").includes(value)) return false;
     }

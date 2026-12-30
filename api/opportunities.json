@@ -2824,11 +2824,21 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-08",
       "application_status": "open",
-      "access_flags": [],
+      "access_flags": [
+        "outside_japan_enrolment"
+      ],
       "application_checks": [
         "study"
       ],
       "application_brief": [
+        {
+          "key": "access",
+          "en": "Enrolment at a university outside Japan required",
+          "zh": "须在日本以外的大学就读",
+          "url": "https://www.sci.osaka-u.ac.jp/en/international-summer-program-isp/",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
         {
           "key": "study",
           "en": "Stay enrolled at the same institution and in the same programme throughout",
@@ -10761,9 +10771,20 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-06-26",
       "application_status": "open",
-      "access_flags": [],
+      "access_flags": [
+        "alliance_priority"
+      ],
       "application_checks": [],
-      "application_brief": [],
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "PhD students and postdocs · Priority for those affiliated with Circle U.",
+          "zh": "面向博士生和博士后，Circle U. 联盟成员院校申请者优先",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/designing-human-centered-ai-in-evolving-society/",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "low-fee",
       "financial_summary": "Fee about EUR 250",
@@ -11403,9 +11424,19 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-22",
       "application_status": "open",
-      "access_flags": [],
+      "access_flags": [
+        "member_country_audience"
+      ],
       "application_checks": [],
       "application_brief": [
+        {
+          "key": "access",
+          "en": "Applicants should come from or study in a country with a member society",
+          "zh": "申请者应来自指定学会成员所在国，或在该国就读",
+          "url": "https://orlog.simor.ntua.gr/index.php/phd-school-2027",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
         {
           "key": "english",
           "en": "English proficiency expected",
@@ -12948,11 +12979,21 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-11",
       "application_status": "open",
-      "access_flags": [],
+      "access_flags": [
+        "developing_country_priority"
+      ],
       "application_checks": [
         "aid"
       ],
       "application_brief": [
+        {
+          "key": "access",
+          "en": "Mainly for students and faculty based in IMU-listed developing countries · A few places for students from other countries",
+          "zh": "主要面向在 IMU 所列发展中国家学习或任教的学生和科研教师，其他国家的学生也有少量名额",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
         {
           "key": "aid",
           "en": "Funding restricted to participants from IMU-listed developing countries",
@@ -13064,11 +13105,21 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-07-08",
       "application_status": "open",
-      "access_flags": [],
+      "access_flags": [
+        "developing_country_priority"
+      ],
       "application_checks": [
         "aid"
       ],
       "application_brief": [
+        {
+          "key": "access",
+          "en": "Mainly for students and faculty based in IMU-listed developing countries · A few places for students from other countries",
+          "zh": "主要面向在 IMU 所列发展中国家学习或任教的学生和科研教师，其他国家的学生也有少量名额",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
         {
           "key": "aid",
           "en": "Funding restricted to participants from IMU-listed developing countries",
@@ -13660,9 +13711,19 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-08",
       "application_status": "open",
-      "access_flags": [],
+      "access_flags": [
+        "institutional_affiliation"
+      ],
       "application_checks": [],
       "application_brief": [
+        {
+          "key": "access",
+          "en": "Formal institutional affiliation required from application to programme end",
+          "zh": "从申请到项目结束须保持正式的机构隶属关系",
+          "url": "https://cbs.riken.jp/en/summer/",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
         {
           "key": "accommodation",
           "en": "Subject to conditions, check eligibility",
@@ -13945,11 +14006,21 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-17",
       "application_status": "open",
-      "access_flags": [],
+      "access_flags": [
+        "developing_country_priority"
+      ],
       "application_checks": [
         "aid"
       ],
       "application_brief": [
+        {
+          "key": "access",
+          "en": "Mainly for students and faculty based in IMU-listed developing countries · A few places for students from other countries",
+          "zh": "主要面向在 IMU 所列发展中国家学习或任教的学生和科研教师，其他国家的学生也有少量名额",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
         {
           "key": "aid",
           "en": "Funding restricted to participants from IMU-listed developing countries",
@@ -14057,11 +14128,21 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-17",
       "application_status": "open",
-      "access_flags": [],
+      "access_flags": [
+        "developing_country_priority"
+      ],
       "application_checks": [
         "aid"
       ],
       "application_brief": [
+        {
+          "key": "access",
+          "en": "Mainly for students and faculty based in IMU-listed developing countries · A few places for students from other countries",
+          "zh": "主要面向在 IMU 所列发展中国家学习或任教的学生和科研教师，其他国家的学生也有少量名额",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
         {
           "key": "aid",
           "en": "Funding restricted to participants from IMU-listed developing countries",
@@ -14169,11 +14250,21 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-23",
       "application_status": "open",
-      "access_flags": [],
+      "access_flags": [
+        "developing_country_priority"
+      ],
       "application_checks": [
         "aid"
       ],
       "application_brief": [
+        {
+          "key": "access",
+          "en": "Mainly for students and faculty based in IMU-listed developing countries · A few places for students from other countries",
+          "zh": "主要面向在 IMU 所列发展中国家学习或任教的学生和科研教师，其他国家的学生也有少量名额",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
         {
           "key": "aid",
           "en": "Funding restricted to participants from IMU-listed developing countries",
@@ -14281,11 +14372,21 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-07",
       "application_status": "open",
-      "access_flags": [],
+      "access_flags": [
+        "developing_country_priority"
+      ],
       "application_checks": [
         "aid"
       ],
       "application_brief": [
+        {
+          "key": "access",
+          "en": "Mainly for students and faculty based in IMU-listed developing countries · A few places for students from other countries",
+          "zh": "主要面向在 IMU 所列发展中国家学习或任教的学生和科研教师，其他国家的学生也有少量名额",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
         {
           "key": "aid",
           "en": "Funding restricted to participants from IMU-listed developing countries",
@@ -14394,11 +14495,21 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-14",
       "application_status": "open",
-      "access_flags": [],
+      "access_flags": [
+        "developing_country_priority"
+      ],
       "application_checks": [
         "aid"
       ],
       "application_brief": [
+        {
+          "key": "access",
+          "en": "Mainly for students and faculty based in IMU-listed developing countries · A few places for students from other countries",
+          "zh": "主要面向在 IMU 所列发展中国家学习或任教的学生和科研教师，其他国家的学生也有少量名额",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
         {
           "key": "aid",
           "en": "Funding restricted to participants from IMU-listed developing countries",
@@ -14511,11 +14622,21 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-21",
       "application_status": "open",
-      "access_flags": [],
+      "access_flags": [
+        "developing_country_priority"
+      ],
       "application_checks": [
         "aid"
       ],
       "application_brief": [
+        {
+          "key": "access",
+          "en": "Mainly for students and faculty based in IMU-listed developing countries · A few places for students from other countries",
+          "zh": "主要面向在 IMU 所列发展中国家学习或任教的学生和科研教师，其他国家的学生也有少量名额",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
         {
           "key": "aid",
           "en": "Funding restricted to participants from IMU-listed developing countries",
@@ -14626,11 +14747,21 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-28",
       "application_status": "open",
-      "access_flags": [],
+      "access_flags": [
+        "developing_country_priority"
+      ],
       "application_checks": [
         "aid"
       ],
       "application_brief": [
+        {
+          "key": "access",
+          "en": "Mainly for students and faculty based in IMU-listed developing countries · A few places for students from other countries",
+          "zh": "主要面向在 IMU 所列发展中国家学习或任教的学生和科研教师，其他国家的学生也有少量名额",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
         {
           "key": "aid",
           "en": "Funding restricted to participants from IMU-listed developing countries",
@@ -14745,11 +14876,21 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-28",
       "application_status": "open",
-      "access_flags": [],
+      "access_flags": [
+        "developing_country_priority"
+      ],
       "application_checks": [
         "aid"
       ],
       "application_brief": [
+        {
+          "key": "access",
+          "en": "Mainly for students and faculty based in IMU-listed developing countries · A few places for students from other countries",
+          "zh": "主要面向在 IMU 所列发展中国家学习或任教的学生和科研教师，其他国家的学生也有少量名额",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
         {
           "key": "aid",
           "en": "Funding restricted to participants from IMU-listed developing countries",
@@ -14860,11 +15001,21 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-05",
       "application_status": "open",
-      "access_flags": [],
+      "access_flags": [
+        "developing_country_priority"
+      ],
       "application_checks": [
         "aid"
       ],
       "application_brief": [
+        {
+          "key": "access",
+          "en": "Mainly for students and faculty based in IMU-listed developing countries · A few places for students from other countries",
+          "zh": "主要面向在 IMU 所列发展中国家学习或任教的学生和科研教师，其他国家的学生也有少量名额",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
         {
           "key": "aid",
           "en": "Funding restricted to participants from IMU-listed developing countries",
@@ -14977,11 +15128,21 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-19",
       "application_status": "open",
-      "access_flags": [],
+      "access_flags": [
+        "developing_country_priority"
+      ],
       "application_checks": [
         "aid"
       ],
       "application_brief": [
+        {
+          "key": "access",
+          "en": "Mainly for students and faculty based in IMU-listed developing countries · A few places for students from other countries",
+          "zh": "主要面向在 IMU 所列发展中国家学习或任教的学生和科研教师，其他国家的学生也有少量名额",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
         {
           "key": "aid",
           "en": "Funding restricted to participants from IMU-listed developing countries",
@@ -15090,11 +15251,21 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-19",
       "application_status": "open",
-      "access_flags": [],
+      "access_flags": [
+        "developing_country_priority"
+      ],
       "application_checks": [
         "aid"
       ],
       "application_brief": [
+        {
+          "key": "access",
+          "en": "Mainly for students and faculty based in IMU-listed developing countries · A few places for students from other countries",
+          "zh": "主要面向在 IMU 所列发展中国家学习或任教的学生和科研教师，其他国家的学生也有少量名额",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
         {
           "key": "aid",
           "en": "Funding restricted to participants from IMU-listed developing countries",
@@ -15207,11 +15378,21 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-26",
       "application_status": "open",
-      "access_flags": [],
+      "access_flags": [
+        "developing_country_priority"
+      ],
       "application_checks": [
         "aid"
       ],
       "application_brief": [
+        {
+          "key": "access",
+          "en": "Mainly for students and faculty based in IMU-listed developing countries · A few places for students from other countries",
+          "zh": "主要面向在 IMU 所列发展中国家学习或任教的学生和科研教师，其他国家的学生也有少量名额",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
         {
           "key": "aid",
           "en": "Funding restricted to participants from IMU-listed developing countries",
@@ -15431,11 +15612,21 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-31",
       "application_status": "open",
-      "access_flags": [],
+      "access_flags": [
+        "developing_country_priority"
+      ],
       "application_checks": [
         "aid"
       ],
       "application_brief": [
+        {
+          "key": "access",
+          "en": "Mainly for students and faculty based in IMU-listed developing countries · A few places for students from other countries",
+          "zh": "主要面向在 IMU 所列发展中国家学习或任教的学生和科研教师，其他国家的学生也有少量名额",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
         {
           "key": "aid",
           "en": "Funding restricted to participants from IMU-listed developing countries",
@@ -24724,9 +24915,20 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-15",
       "application_status": "open",
-      "access_flags": [],
+      "access_flags": [
+        "asia_pacific_audience"
+      ],
       "application_checks": [],
-      "application_brief": [],
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "For applicants in Asia-Pacific · Check the regional criteria",
+          "zh": "面向亚太地区申请人，请核对地区范围",
+          "url": "https://ibro.org/training-opportunity/srilanka2027/",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "Fee not stated · Some benefits are conditional. What costs are covered for participants? Travel Meals School fees Accommodation (for international students) Local Transportation (for international students)",
@@ -24813,9 +25015,19 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-05-15",
       "application_status": "open",
-      "access_flags": [],
+      "access_flags": [
+        "international_invited"
+      ],
       "application_checks": [],
       "application_brief": [
+        {
+          "key": "access",
+          "en": "International undergraduate and graduate students are welcome",
+          "zh": "欢迎国际本科生和研究生申请",
+          "url": "https://www.bgu.ac.il/en/study/short-term-programs/summer-programs/dig",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
         {
           "key": "english",
           "en": "English proficiency expected",
