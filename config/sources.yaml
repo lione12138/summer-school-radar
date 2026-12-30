@@ -10869,3 +10869,98 @@ sources:
     keywords: [international development, global studies]
     notes: Check the current student tariff and the separate need-based travel and accommodation application.
     notes_zh: 核对学生收费和单独申请的差旅住宿补助、经济需求说明及优先地区。
+  - name: University of Bayreuth
+    health_id: bayreuth-planetary-health
+    url: https://www.pph.uni-bayreuth.de/de/Veranstaltungen/Spring-School-2027/index.html
+    layer: 1
+    region: continental Europe
+    source_type: research_training_provider
+    programme_key: bayreuth-planetary-health
+    follow_links: false
+    keywords: [planetary health, global health]
+    notes: Check the on-site school separately from the online preparation and limited travel grants.
+    notes_zh: 区分线下春校和线上预备课，核对住宿自理及有限差旅补助条件。
+  - name: Carnegie Mellon University
+    health_id: cmu-hcii
+    url: https://hcii.cmu.edu/summer-research-program
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: cmu-hcii
+    follow_links: false
+    evidence_urls:
+      programme: https://hcii.cmu.edu/summer-research-program/faq
+      application: https://hcii.cmu.edu/summer-research-program/application
+    keywords: [human-computer interaction, computer science, psychology]
+    notes: Confirm the student deadline and required residence against the current research programme FAQ.
+    notes_zh: 对照当届常见问题核实本科科研项目的申请时间、在读资格和住宿安排。
+  - name: World Food System Center, ETH Zurich
+    health_id: eth-wfsc
+    url: https://worldfoodsystem.ethz.ch/education/summer-schools.html
+    layer: 1
+    region: continental Europe
+    source_type: research_training_provider
+    programme_key: eth-wfsc
+    follow_links: false
+    keywords: [food systems, sustainability]
+    notes: Verify access by institution and study level. Tuition exemptions do not include personal travel or lodging.
+    notes_zh: 按院校及学业阶段核对申请资格，免课费不等于承担个人差旅和住宿。
+  - name: The Barcelona Past Networks Summer School
+    health_id: past-networks-barcelona
+    url: https://www.pastnetworks.net/application/
+    layer: 1
+    region: continental Europe
+    source_type: research_training_provider
+    programme_key: past-networks-barcelona
+    follow_links: false
+    keywords: [network analysis, archaeology, history]
+    notes: Count compulsory lunches separately from free registration and limited bursaries.
+    notes_zh: 免注册费仍须缴纳午餐费，另核对助学金的申请条件和限额。
+  - name: Center for Astrophysics | Harvard & Smithsonian
+    health_id: sao-nsf-solar
+    url: https://www.cfa.harvard.edu/opportunities/graduate-undergraduate-programs/heassp-solar-physics-reu-program
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: sao-nsf-solar
+    follow_links: false
+    keywords: [solar physics, astronomy, astrophysics]
+    notes: Check the Solar REU project list, citizenship rules and travel exceptions separately from other programmes.
+    notes_zh: 核对太阳物理科研项目、身份和在读要求。远程选项限无法前往现场的学生。
+  - name: British School at Athens
+    health_id: bsa-ceramic-petrology
+    url: https://apply.bsa.ac.uk/s/applications/item/1049
+    layer: 1
+    region: continental Europe
+    source_type: research_training_provider
+    programme_key: bsa-ceramic-petrology
+    follow_links: false
+    keywords: [archaeology, ceramic petrology, geology]
+    notes: Check the laboratory and field schedule, residential fee and separate hardship bursary.
+    notes_zh: 核对实验室和野外课程安排、含住宿的全额收费及经济困难助学金。
+  - name: University of Maryland BSOS Summer Research Initiative
+    health_id: umd-bsos-sri
+    url: https://bsos.umd.edu/diversity/summer-research-initiative
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: umd-bsos-sri
+    follow_links: false
+    keywords: [social science, behavioral science]
+    notes: Require both student applications and distinguish the later faculty reference deadline.
+    notes_zh: 核对学生主申请和补充申请的截止时间，另列推荐信期限。
+  - name: University of Cambridge Institute of Astronomy
+    health_id: cambridge-ioa
+    url: https://www.ast.cam.ac.uk/students/summer-internship-programme
+    layer: 1
+    region: UK
+    source_type: research_training_provider
+    programme_key: cambridge-ioa
+    follow_links: false
+    evidence_urls:
+      programme: https://www.ast.cam.ac.uk/students/summer-internship-programme/eligibility-duration-faq
+      application: https://www.ast.cam.ac.uk/students/summer-internship-programme/how-apply
+      support: https://www.ast.cam.ac.uk/students/summer-internship-programme/pay-accommodation
+    keywords: [astronomy, astrophysics]
+    notes: Check the supervised cohort, integrated degree eligibility, UK work authorization and pay for the same term.
+    notes_zh: 核对导师指导、英国高校本硕连读要求、在英工作资格和当期薪酬。

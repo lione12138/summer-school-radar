@@ -203,11 +203,11 @@ def _enrich_candidate(candidate: Candidate, item: dict[str, Any], profile: dict[
 
     application_url = safe_external_url(_trusted_text(item, "application_url"))
     existing = safe_external_url(candidate.application_link)
-    # A programme landing page is a fallback. Do not replace a specific
-    # application destination already supplied by an adapter or maintainer.
-    if not protected and not linked and application_url and application_url != existing and (
-        not existing or document_key(existing) == document_key(candidate.source_url)
-    ):
+    # A quoted application route can deliberately point to the instructions
+    # for several mandatory submissions. One form cannot replace those steps.
+    fallback = not existing or document_key(existing) == document_key(candidate.source_url)
+    if (fallback and not protected and not linked and not candidate.evidence_excerpts.get("application_link")
+            and application_url and application_url != existing):
         candidate.application_link = application_url
         record_origin(candidate, "application_link", source)
 

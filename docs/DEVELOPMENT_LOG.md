@@ -2421,3 +2421,26 @@ Four field schools exposed a shared error. A USD 45 application charge
 hid bills of USD 6,345 to 7,320. Reconcile the full amount before selecting
 a price. Padova's EUR 750 package is a temporary check within the normal
 discovery budget. Three HTTP 403s remained blocked.
+
+## 2026-12-30 — Second review of 16 deferred calls
+
+Replayed the official documents for eight manually selected entries.
+All eight matched the reference dates and passed deterministic checks
+locally. Four had participant support, three had competitive awards and
+one retained the standard paid rate with exemptions. This is a regression
+set selected after inspection. It cannot estimate search recall or predict
+the outcome of the separate whole-record audit.
+
+The two multi-page cohorts require visible links and corroboration. An
+undated clock on a student form needs the same dated FAQ. A university
+work requirement and a wage commitment keep separate citations. A solar
+REU mentions degree programmes in two enrolment exceptions. Check the
+whole list for eligibility and keep unrelated recruitment exclusions.
+Negative replays cover conflicting cutoffs, a closed notice outside the
+article, selective awards, and housing mistaken for free participation.
+
+Reserve one bounded recheck for the Saclay photosynthesis school. A
+contradictory dinner date provides no basis for claiming full board.
+Keep seven other calls deferred for unresolved deadlines, seat availability,
+eligibility, on-site attendance or separate flyer terms. No snapshot or
+manual opportunity was changed.

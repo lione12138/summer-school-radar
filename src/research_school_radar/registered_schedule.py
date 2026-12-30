@@ -13,6 +13,7 @@ from .date_extraction import (
 )
 from .edition_links import _usable, registered_single_page, visible_programme_html
 from .models import Page, ProgrammeSession
+from .school_admissions import AMBIGUOUS_SCHEDULE, event_fields, school_admissions, school_notice as school_notice
 from .urls import safe_external_url
 from .utils import clean_space
 
@@ -56,39 +57,6 @@ def _calendar_period(entry: re.Match, soup: BeautifulSoup) -> tuple[date, date] 
     return start, end
 
 
-def _school_admissions(page: Page, text: str, start: date) -> dict:
-    calls = list(re.finditer(rf"\bApplications? deadline: ({_NAMED_DATE})", text, re.I))
-    cutoff = _safe_parse_date(calls[0][1]) if len(calls) == 1 else None
-    deadlines = _all_deadlines(text, start)
-    result = {}
-    if not calls:
-        if len(deadlines) != 1:
-            return {}
-        cutoff, proof = deadlines[0]
-    else:
-        if not cutoff:
-            return {}
-        proof = calls[0][0]
-        if any(d != cutoff for d, _ in deadlines):
-            # Applicants and admitted participants use different forms.
-            timeline = re.search(
-                rf"\b(Application opens: ({_NAMED_DATE})) {re.escape(proof)} "
-                rf"Notification of acceptance: by ({_NAMED_DATE}) Registration opens: ({_NAMED_DATE}) "
-                rf"Registration deadline: ({_NAMED_DATE})", text, re.I,
-            )
-            if (not timeline or timeline[0] not in page.text
-                    or len(re.findall(r"\bApplications? opens?:", text, re.I)) != 1):
-                return {}
-            opens, decision, register, pay = map(_safe_parse_date, timeline.groups()[1:])
-            if (not all((opens, decision, register, pay)) or not opens < cutoff < decision <= register <= pay < start
-                    or {d for d, _ in deadlines} != {cutoff, pay}):
-                return {}
-            result.update(application_opens=opens, opening_evidence=timeline[1])
-    if cutoff >= start or proof not in page.text:
-        return {}
-    return dict(result, deadline=cutoff, deadline_evidence=proof)
-
-
 def school_calendar(page: Page, soup: BeautifulSoup, text: str) -> dict:
     """Bind local event dates to one school heading, place and participant call."""
     if (not page.source.enabled or page.source.follow_links or not page.source.health_id or page.source.evidence_urls
@@ -112,7 +80,7 @@ def school_calendar(page: Page, soup: BeautifulSoup, text: str) -> dict:
             or any(int(y) != start.year for y in re.findall(r"\b20\d\d\b", title + " " + page.title))
             or re.search(r"\b(?:TBC|TBA)\b", entry["place"], re.I)):
         return {}
-    if not (result := _school_admissions(page, text, start)):
+    if not (result := school_admissions(page, text, start)):
         return {}
     result.update(title=title, start_date=start, end_date=end, duration_evidence=entry[0],
                   labelled_period=True, location=entry["place"].rstrip("."), mode_evidence=entry[0],
@@ -144,38 +112,10 @@ def school_calendar(page: Page, soup: BeautifulSoup, text: str) -> dict:
     return result
 
 
-_AMBIGUOUS = re.compile(
-    r"\b(?:one week|either week|single week|per week|week [12] only|choose|optional|separately|"
-    r"alternative dates|part[- ]time|tracks|track [a-z0-9]|cohorts?|session [12]|online|virtual|hybrid|remote|"
-    r"cancelled|canceled|postponed|registration closed|fully booked|waiting list|sold out|"
-    r"grants? (?:cancelled|unavailable|exhausted)|no (?:accommodation )?grants?|not available|"
-    r"free registration|only (?:week|the first|the second)|(?:first|second) (?:week|call|round) only|"
-    r"(?:attend|select|register for|apply to|registration for) (?:only )?(?:week [12]|the (?:first|second) week)|"
-    r"applications? (?:are |have )?(?:closed|not open)|venue (?:TBC|to be confirmed))\b", re.I,
-)
 _ROUND = re.compile(
     rf"(First|Second) call Application deadline ({_NAMED_DATE}) Decision ({_NAMED_DATE}) "
     rf"Registration and payment deadline ({_NAMED_DATE})\b",
 )
-
-
-def _event_fields(soup: BeautifulSoup) -> dict:
-    """A single group of adjacent label/value pairs, in a table, definition list or CMS fields."""
-    fields = {}
-    group = None
-    for label in soup.select("tr > th, dt, .field__label"):
-        key = clean_space(label.get_text(" ")).casefold().rstrip(":").replace("start date", "from date")
-        if key not in {"event from date", "event end date", "event title", "event details"}:
-            continue
-        value = label.find_next_sibling()
-        parent = label.parent if label.name == "dt" else label.parent.parent
-        if (key in fields or not value or (group is not None and parent is not group)
-                or (label.name == "dt" and value.name != "dd")
-                or (label.name == "th" and value.name != "td")):
-            return {}
-        group = parent
-        fields[key] = value
-    return fields if len(fields) == 4 else {}
 
 
 def _event_application(page: Page, soup: BeautifulSoup, details, visible: str, start: date) -> dict:
@@ -212,7 +152,7 @@ def course_event(page: Page, soup: BeautifulSoup, visible: str, period: tuple) -
     """Reconcile an academic event's machine dates, printed dates and participant notice."""
     if (not registered_single_page(page) or not _usable(page.url) or _jsonld_events(page.html)
             or len(soup.select("h1")) != 1 or _date_ranges(page.text) != [period]
-            or _AMBIGUOUS.search(visible) or not (fields := _event_fields(soup))):
+            or AMBIGUOUS_SCHEDULE.search(visible) or not (fields := event_fields(soup))):
         return {}
     start, end, span = period
     days = (end - start).days + 1
@@ -449,8 +389,8 @@ def _blended_school(page: Page) -> dict:
     )
     if (not title or heading not in page.text or not timetable or timetable[0] not in page.text
             or visible.count("Programme structure:") != 1
-            or _AMBIGUOUS.search(page.text.replace(timetable[0], ""))
-            or _AMBIGUOUS.search(re.sub(r"\bonline\b", "", timetable[0], flags=re.I))):
+            or AMBIGUOUS_SCHEDULE.search(page.text.replace(timetable[0], ""))
+            or AMBIGUOUS_SCHEDULE.search(re.sub(r"\bonline\b", "", timetable[0], flags=re.I))):
         return {}
     host = re.search(r"\borgani[sz]ed by ([\w -]+? University(?: of [\w -]+)?) \([A-Z]{2,12}\) "
                      r"in cooperation with ", visible)
@@ -496,7 +436,7 @@ def resolved_schedule(page: Page) -> dict:
         if "Field Season Dates:" in text:
             return _field_sessions(text, visible, headings)
         return _school_with_conference(text, visible, headings)
-    if "Week 1" not in text or _AMBIGUOUS.search(text):
+    if "Week 1" not in text or AMBIGUOUS_SCHEDULE.search(text):
         return {}
     titles = [h for h in headings if re.fullmatch(r".{2,90}\bSummer School 20\d\d", h)]
     if len(titles) != 1 or headings.count("Schedule") != 1 or headings.count("Registration") != 1:

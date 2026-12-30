@@ -10,6 +10,18 @@ class BenefitFact:
     evidence: str
 
 
+# A later participant obligation or a narrower set of payees defeats a
+# guaranteed package, even when it is not part of the original offer sentence.
+_EXPENSE = r"(?:wages?|salary|stipends?|financial support|funding|travel|housing|accommodation|meals?)"
+PACKAGE_CONFLICT = re.compile(
+    rf"\b(?:only (?:some |selected |eligible )?(?:students|participants|applicants) [^.?!]{{0,50}}{_EXPENSE}|"
+    rf"(?:pay for|responsible for|cover|arrange) (?:their |your )?own {_EXPENSE}|"
+    rf"{_EXPENSE} [^.?!]{{0,42}}(?:own expense|at (?:your|their) cost|limited to|only available|"
+    r"restricted to|not (?:paid|included|provided|covered|guaranteed|available)|subject to funding)|"
+    rf"(?:no|does not cover|without) {_EXPENSE})\b", re.I,
+)
+
+
 _BENEFITS = {
     'accommodation': r'\baccommodations?\b|\blodging\b',
     'meals': r'\bmeals\b|\bfull board\b',
@@ -58,6 +70,21 @@ _TRAVEL_BURSARY = re.compile(
     r"(?!(?:NO|NOT|NEVER|IF|ONLY|FORMERLY|PREVIOUSLY)\b)(?:(?P<sponsor>[A-Z]{2,12}) )?"
     r"[Tt]ravel bursaries are available to students from (?P<group>low-GDP|low-income) countries\."
 )
+CAPPED_TRAVEL = re.compile(
+    r"(?:[1-9]\d?|one|two|three|four|five|six|seven|eight|nine|ten) travel (?:stipends|grants) "
+    r"of up to € ?[1-9]\d{0,2}(?:,\d{3})? are available for participants from "
+    r"[\w' -]{3,75} countries(?:, [\w' -]{3,100})?\.", re.I,
+)
+PARTICIPANT_PRICE = re.compile(
+    r"(?:The )?(?:participation|registration|course) fee is (?P<price>€ ?[1-9]\d{0,4}) ?[,.](?= |$)(?! \d)", re.I,
+)
+RESIDENTIAL_PRICE = re.compile(
+    r"\bThe (?:course )?fee is (?P<price>[£€$][1-9]\d{0,3}(?:,\d{3})?) \(including accommodation\)\."
+)
+PARTICIPANT_FARE = re.compile(
+    r"\bTravel to and from (?P<city>[A-Z][\w'-]*(?: [A-Z][\w'-]*){0,3})(?: and health insurance)? "
+    r"(?:is|are) the (?:sole )?responsibility of the (?:course )?participants?\."
+)
 MIXED_BOARD_OFFER = re.compile(
     r"\bAccommodation and meals will be provided, but (?:delegates|participants|students) "
     r"(?:will have to|must) cover (?:the cost for their|their own) travel"
@@ -98,6 +125,7 @@ _POSITIVE = re.compile(
 # the restrictions and the list of covered costs are in separate sentences.
 AWARD_RESTRICTION = re.compile(
     r'\ballocated on the basis of the quality of the submitted abstract\b|'
+    r'\b(?:a )?(?:very )?small number of (?:travel )?(?:scholarships|grants|waivers|bursaries|awards)\b|'
     r'\b(?:restricted (?:exclusively )?to|reserved for|only (?:to|for|if)|eligibility restrictions apply|'
     r'with (?:particular|special) attention to underrepresented groups|'
     r'(?:some|selected|a subset of) (?:of the )?(?:participants|students|applicants|attendees)|'
@@ -116,6 +144,13 @@ _CONDITIONAL = re.compile(
 
 # Only the explicit list of benefits promised to admitted participants.
 # "Housing" in a campus guide and the travel destination alone prove nothing.
+SCHOOL_HOUSING = re.compile(
+    r"\bFor (?:successful|accepted|admitted) (?:applicants|students|participants): (?:> )?"
+    r"The (?P<school>(?:Summer|Winter|Spring|Autumn|Training) School) will cover the following costs: "
+    r"(?:- The (?:scientific|academic) program(?:me)? )?- (?P<stay>(?:Housing|Accommodation|Lodging) "
+    r"from (?P<arrival>\w+day \w+ \d{1,2}) to (?P<departure>\w+day \w+ \d{1,2}) "
+    r"\((?P<nights>[1-9]\d?) nights?\))", re.I,
+)
 CAMPUS_AWARD = re.compile(
     r"\b(?:[Ss]uccessful applicants|[Aa]dmitted students|[Aa]ll participants) will receive paid round[- ]trip travel to "
     r"(?P<city>[A-Z][\w'-]*(?: [A-Z][\w'-]*){0,3}, [A-Z]{2}), (?:and )?on[- ]campus housing for the duration "
@@ -219,6 +254,8 @@ def attendance_grant(text: str, edition_year: int) -> str:
 
 def benefit_facts(text: str) -> tuple[BenefitFact, ...]:
     facts = []
+    if SCHOOL_HOUSING.fullmatch(text.strip()):
+        return (BenefitFact("accommodation", "covered", text.strip()),)
     if re.search(r"\b(?:accepted|admitted) (?:students|participants) (?:will )?receive "
                  r"[^.;]{1,60}, free housing, and reimbursement for round-trip travel expenses\.", text, re.I):
         facts.append(BenefitFact('accommodation', 'covered', text.strip()))
@@ -239,6 +276,13 @@ def benefit_facts(text: str) -> tuple[BenefitFact, ...]:
     # "Accommodation (incl. breakfast) ... will be covered" is one promise.
     for sentence in re.split(r'(?<!\bincl\.)(?<=[.!?。])\s+|;\s*|\s+(?:but|while|whereas)\s+'
                              r'|,\s*(?=travel\b|meals\b|accommodation\b)', text, flags=re.I):
+        # A flattened list of arrangements can run into a new award section.
+        # Help finding accommodation is not a promise to pay for it.
+        if re.search(r"\bmake their own arrangements for:", sentence, re.I):
+            heading = re.search(r"\b(?:Bursaries|Scholarships|Grants) (?:The|A|We)\b", sentence)
+            if not heading:
+                continue
+            sentence = sentence[heading.end():]
         payment = _SELF_PAID_COSTS.search(sentence)
         included = FEE_INCLUSION.search(sentence)
         if (re.fullmatch(r"The program(?:me)? covers housing costs\.", sentence, re.I)
@@ -265,7 +309,8 @@ def benefit_facts(text: str) -> tuple[BenefitFact, ...]:
                 status = 'unknown'
             elif _NEGATIVE.search(sentence) or (payment and re.search(pattern, payment['costs'], re.I)):
                 status = 'not_covered'
-            elif benefit == 'travel' and _TRAVEL_BURSARY.fullmatch(sentence.strip()):
+            elif benefit == 'travel' and (_TRAVEL_BURSARY.fullmatch(sentence.strip())
+                                           or CAPPED_TRAVEL.fullmatch(sentence.strip())):
                 status = 'conditional'
             elif promised or _POSITIVE.search(sentence) or re.search(
                     r"\bUniversity will pay for lodging, instruction, and course materials\.", sentence):

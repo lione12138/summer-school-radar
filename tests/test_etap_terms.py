@@ -88,3 +88,55 @@ def test_eligible_travel_reimbursement_does_not_make_a_guaranteed_award_conditio
 def test_ambiguous_awards_never_supply_verified_application_or_attendance(html):
     terms = labelled_call(_page(html))
     assert "application_link" not in terms and "mode" not in terms
+
+
+RESIDENCE = f"""
+For 10 weeks these students will participate in research about stars and galaxies in small groups.
+Projects range from simulation to instrument design. The application portal is live!
+Program Dates: June 7 - August 13, 2027
+Housing is provided to the students free of charge in a dormitory room nearby the LKU.
+Travel from the student's university or home city to Kent is also provided.
+The stipend for the summer is $6500 with an additional meal allowance.
+The student must be available for the entire 10 weeks of the program.
+Virtual internship options can be arranged if the student is unable to travel to Kent due to family reasons.
+Application Portal Opens: December 22, 2026 Application Deadline: February 1, 2027 at 11:59 PM EST.
+<ul><li>Must be 18 years of age on the first day (June 7, 2027).</li>
+<li>Must be a US citizen, US national, or US permanent resident.</li>
+<li>Must be an undergraduate enrolled at a university until the end of the REU program (August 13, 2027).</li>
+<li>Students enrolled in combined bachelor's/master's degree programs are still eligible.
+Students enrolled in master's degree programs at non-US colleges and universities will be considered on a case-by-case basis.</li>
+<li>Must not be enrolled at Example University.</li></ul>
+<p>You can apply for the program via NSF's ETAP site <a href="{LINK}">here</a>.</p>
+"""
+
+
+def test_enrolment_exception_preserves_full_restrictions_and_conditional_virtual_option():
+    page = _page(RESIDENCE)
+    row = extract_candidate(page, {}, as_of=DAY)
+    assert row and row.application_link == LINK and row.location == "Kent"
+    assert row.target_level == "undergraduate" and "11:59 PM EST" in row.deadline_evidence
+    assert row.mode == "hybrid" and "unable to travel" in row.mode_evidence
+    assert "case-by-case" in row.eligibility and "Must not be enrolled at Example" in row.eligibility
+    assert row.eligibility in page.text and row.deadline == date(2027, 2, 1)
+    assert financial_terms(row).travel_support == "offered"
+    assert financial_terms(row).accommodation == "covered"
+    assert row.fee_eur is None and "$6500" in row.funding_evidence
+
+
+@pytest.mark.parametrize("body", [
+    RESIDENCE + " Apply for our degree programs.",
+    RESIDENCE + " Fully online.",
+    RESIDENCE + " Only selected participants receive financial support.",
+    RESIDENCE + " Students pay for their own housing.",
+    RESIDENCE.replace("Application Deadline:", "Housing Application Deadline:"),
+    RESIDENCE.replace("You can apply", "Do not apply"),
+    RESIDENCE + " Application Deadline: March 2, 2027.",
+    RESIDENCE.replace("10 weeks of", "8 weeks of"),
+    RESIDENCE.replace("US permanent resident", "local resident"),
+    RESIDENCE.replace("to Kent due", "to Oxford due"),
+    RESIDENCE.replace("August 13, 2027)", "August 14, 2027)"),
+    RESIDENCE.replace("<a href", "<a aria-disabled='true' href"),
+    RESIDENCE.replace("https://etap.nsf.gov/", "https://example.org/"),
+])
+def test_enrolment_exception_does_not_hide_other_recruitment_or_conflicts(body):
+    assert extract_candidate(_page(body), {}, as_of=DAY) is None

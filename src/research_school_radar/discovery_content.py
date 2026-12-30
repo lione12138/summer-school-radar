@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import replace
+from datetime import date
 import re
 
 from bs4 import BeautifulSoup
@@ -53,6 +54,15 @@ def _organizer(text: str, title: str) -> str:
     """A publisher, venue, or search headline is not an organizer claim."""
     # The headline and the explicit school organizer must identify the same
     # network. Keep collaborators in their stated role, separate from the venue.
+    school = re.match(r"^((?:Summer|Winter|Spring|Autumn|Training) School) 20\d\d\b", title)
+    if school and len(re.findall(r"\borgani[sz]ed by\b", text, re.I)) == 1:
+        network = re.search(
+            rf"\b(?i:{school[1]} is organi[sz]ed by the )"
+            r"([A-Z][\w'-]+(?: [A-Z][\w'-]+){1,8}) \( *([A-Z]{2,10}) *\) network(?=[.,;])", text,
+        )
+        if (network and "".join(word[0] for word in network[1].split()) == network[2]
+                and f"{network[2]} {school[0]}" in text):
+            return network[1]
     named = re.match(r"^([A-Z]{2,12}) ((?:Summer|Winter|Spring|Autumn|Training) School)\b", title)
     if named and len(re.findall(r"\borgani[sz]ed by\b", text, re.I)) == 1:
         credit = re.search(
@@ -178,6 +188,20 @@ def prepare_discovery_page(page: Page) -> Page:
         content = clean_space(root.get_text(" "))
         if heading_text and heading_text not in content:
             content = clean_space(f"{heading_text} {content}")
+        subtitle = heading.find_next_sibling() if heading else None
+        if (subtitle and any("subtitle" in cls for cls in subtitle.get("class", []))
+                and re.fullmatch(r"(?:Summer|Winter|Spring|Autumn|Training) School 20\d\d", heading_text)
+                and len(root.select("h1")) == 1):
+            from .date_extraction import _date_ranges
+            caption = clean_space(subtitle.get_text(" "))
+            ranges = _date_ranges(content)
+            if (len(ranges) == 1 and str(ranges[0][0].year) == heading_text[-4:]
+                    and re.fullmatch(r"[A-Z][\w ’'(),-]{12,118}", caption)
+                    # Visible utility controls sometimes precede the date.
+                    # Don't remove them from the evidence or skip intervening prose.
+                    and any(content.startswith(f"{heading_text} {caption} {tools}{ranges[0][2]}")
+                            for tools in ("", "Print ", "Share ", "Print Share ", "Share Print "))):
+                heading_text += " " + caption
         title = _call_title(heading_text, title, content)
     source = replace(page.source, name=_organizer(content, title), region="")
     return replace(page, source=source, title=title, text=content, html=html)
@@ -197,6 +221,35 @@ def _call_title(heading: str, document_title: str, text: str) -> str:
             and re.search(rf"\b{re.escape(stem)}(?:\s+20\d{{2}})?\s*:\s*{re.escape(ranges[0][2])}", text, re.I)):
         return name
     return heading
+
+
+def _school_housing(page: Page, start: date, end: date, dates: str, organizer: str) -> dict:
+    """Only the reconciled housing line. Meals may have other dates and exclusions."""
+    from .financial_evidence import SCHOOL_HOUSING
+    from .fee_extraction import _COUNTRY_PRICE
+    text = page.text
+    stay = SCHOOL_HOUSING.search(text)
+    if not stay or stay["school"].lower() not in page.title.lower():
+        return {}
+    free = re.search(rf"\bThere is (no registration fee) for this {stay['school']}\. $", text[:stay.start()], re.I)
+    if not free:
+        return {}
+    outside = text[:stay.start()] + text[stay.end():]
+    tail = text[stay.end():].partition(" - ")[0].partition(".")[0]
+    if ((end - start).days != int(stay["nights"])
+            or any(stay[key] != f"{day:%A %B} {day.day}" for key, day in (("arrival", start), ("departure", end)))
+            or re.search(r"\b(?:accommodation|housing|lodging|subject to availability|limited funding)\b|"
+                         + _COUNTRY_PRICE, outside, re.I)
+            or (tail and not re.fullmatch(r" at [^.!?]{2,100}", tail))
+            or re.search(r"\b(?:only|if|except|fee|charge|cost|unless|optional|subject to|limited)\b", tail, re.I)):
+        return {"source_conflicts": ["Cannot reconcile the school's housing offer and dates."]}
+    offer = dict(fee=free[1], fee_evidence=free[0].strip(), funding_available=True, organizer_evidence=organizer,
+                 funding_type=["accommodation support"], funding_evidence=stay[0], funding_scope=stay["stay"])
+    # Use the dated place only when the venue gives the same city and country.
+    place = re.search(rf"{re.escape(dates)} [–-] ([A-ZÀ-Þ][\w'-]+) \(([A-ZÀ-Þ][\w'-]+)\)", text)
+    if place and re.search(rf"\bVenue [^.;]{{1,140}}\b{place[1]}\b[^.;]{{0,45}}\b{place[2]}\b", text):
+        offer.update(mode="in-person", mode_evidence=place[0])
+    return offer
 
 
 def _dated_announcement(page: Page, audience: str, organizer: str) -> dict:
@@ -252,6 +305,8 @@ def _dated_announcement(page: Page, audience: str, organizer: str) -> dict:
     if "location" not in result and not re.search(r"\b(?:venue|location)\b", text, re.I):
         result.update(lab_attendance(page.title, text))
     result.update(registration_tier_fee(text, start))
+    if organizer and not (result.get("source_conflicts") or "fee" in result or "funding_evidence" in result):
+        result.update(_school_housing(page, start, end, dates, organizer))
     if audience and not (result.get("source_conflicts") or "fee" in result or "funding_evidence" in result):
         result.update(doctoral_school_details(page, audience, organizer))
     return result

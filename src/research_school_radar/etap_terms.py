@@ -5,11 +5,12 @@ from datetime import date
 import re
 from urllib.parse import urlsplit
 
-from .date_extraction import _all_deadlines, _jsonld_events, _safe_parse_date
-from .edition_links import registered_single_page
-from .financial_evidence import RESIDENTIAL_STIPEND
+from .date_extraction import _NAMED_DATE, _all_deadlines, _jsonld_events, _safe_parse_date
+from .edition_links import registered_single_page, visible_programme_html
+from .financial_evidence import PACKAGE_CONFLICT, RESIDENTIAL_STIPEND
 from .models import Page
 from .programme_scope import research_cohort_evidence
+from .stipend_terms import RESIDENTIAL_OFFER
 from .utils import clean_space
 
 
@@ -58,6 +59,79 @@ def _campus(text, start, period, host, cutoff):
                 funding_type=["stipend", "travel grant", "accommodation support"])
 
 
+def _opportunity_link(soup):
+    links = [a for a in soup.select("a[href]") if a["href"].startswith("https://etap.nsf.gov/award/")]
+    if (len(links) == 1 and re.fullmatch(r"https://etap\.nsf\.gov/award/\d+/opportunity/\d+/?", links[0]["href"])
+            and not links[0].has_attr("disabled") and links[0].get("aria-disabled") != "true"
+            and not links[0].find_parent(attrs={"aria-disabled": "true"})):
+        return links[0]
+    return None
+
+
+def residential_eligibility(page: Page, period) -> tuple[str, dict] | None:
+    """Distinguish enrolment exceptions in a student checklist from a second degree offer."""
+    start, end, span = period
+    if (not registered_single_page(page) or _jsonld_events(page.html) or start.year != end.year
+            or not research_cohort_evidence(page.text)):
+        return None
+    soup = visible_programme_html(page)
+    text = clean_space(soup.get_text(" "))
+    link = _opportunity_link(soup)
+    if (not link or not re.fullmatch(r"You can apply for the program via NSF's ETAP site here ?\.?",
+                                     clean_space(link.parent.get_text(" ")))
+            or len(soup.select("h1")) != 1 or f"Program Dates: {span}" not in text
+            or "REU" not in (title := clean_space(soup.h1.get_text(" "))) or title not in page.title):
+        return None
+    criteria = [clean_space(node.get_text(" ")) for node in soup.select("ul")
+                if clean_space(node.get_text(" ")).startswith("Must be 18 years")]
+    if len(criteria) != 1 or criteria[0] not in page.text or "undergraduate enrolled" not in criteria[0]:
+        return None
+    audience = criteria[0]
+    enrolment = re.search(
+        r"Students enrolled in combined bachelor's/master's degree programs are still eligible\. "
+        r"Students enrolled in master's degree programs at non-US colleges and universities "
+        r"will be considered on a case-by-case basis\.", audience,
+    )
+    # Only remove the two checked sentences for the exclusion test. The full
+    # eligibility quotation, including exceptions, stays with the record.
+    if (not enrolment or page.text.count(enrolment[0]) != 1 or "US permanent resident" not in audience
+            or not all(f"({d:%B} {d.day}, {d.year})" in audience for d in (start, end))):
+        return None
+    stay = RESIDENTIAL_OFFER.search(text)
+    if not stay:
+        return None
+    exception = re.match(
+        r" The student must be available for the entire (\d+) weeks of the program\. "
+        rf"Virtual internship options can be arranged if the student is unable to travel to {re.escape(stay[1])} "
+        r"due to [^.]{1,80}\.", text[stay.end():],
+    )
+    cutoffs = _all_deadlines(text, start)
+    # A housing, funding or referee deadline can also contain "Application
+    # Deadline". Accept only the student timeline following the portal opening.
+    timeline = re.search(rf"\bApplication Portal Opens: ({_NAMED_DATE}) "
+                         rf"(Application Deadline: ({_NAMED_DATE}) at \d{{1,2}}:[0-5]\d [AP]M [A-Z]{{2,5}})\.", text)
+    if (not exception or int(exception[1]) * 7 - (end - start).days not in (1, 2, 3)
+            or not timeline or timeline[0] not in page.text or PACKAGE_CONFLICT.search(text)
+            or not (opened := _safe_parse_date(timeline[1])) or len(cutoffs) != 1
+            or not opened < cutoffs[0][0] < start or _safe_parse_date(timeline[3]) != cutoffs[0][0]
+            or text.lower().count("application deadline:") != 1
+            or "application portal is live!" not in text or stay[0] + exception[0] not in page.text
+            or re.search(r"\b(?:virtual|remote|hybrid|online|cancelled|canceled|closed|postponed|no longer|"
+                         r"fees?|tuition|stipends?|not guaranteed|subject to funding)\b",
+                         page.text.replace(stay[0] + exception[0], ""), re.I)):
+        return None
+    summary = re.search(rf"For {exception[1]} weeks these students will participate in [^.]*?research [^.]{{3,150}}\. "
+                        r"Projects range from [^.]{4,150}\.", text)
+    if not summary or summary[0] not in page.text:
+        return None
+    return page.text.replace(enrolment[0], ""), dict(
+        title=title, eligibility=audience, target_level="undergraduate", summary=summary[0], application_link=link["href"],
+        deadline=cutoffs[0][0], deadline_evidence=timeline[2], application_opens=opened, opening_evidence=timeline[0],
+        location=stay[1], mode="hybrid", mode_evidence=stay[0] + exception[0], funding_available=True,
+        funding_evidence=stay[0], funding_type=["housing", "travel support", "stipend", "meal support"],
+    )
+
+
 def etap_terms(page: Page, soup, text: str, period: tuple[date, date, str]) -> dict:
     start, end, span = period
     site = urlsplit(page.url)
@@ -70,17 +144,14 @@ def etap_terms(page: Page, soup, text: str, period: tuple[date, date, str]) -> d
                          r"competitive|limited)|(?:competitive|limited|conditional) (?:stipends?|funding))\b", text, re.I)):
         return {}
     deadlines = _all_deadlines(text, start)
-    links = [a for a in soup.select("a[href]") if a["href"].startswith("https://etap.nsf.gov/award/")]
-    if (len(deadlines) != 1 or not deadlines[0][0] < start or len(links) != 1
-            or not re.fullmatch(r"https://etap\.nsf\.gov/award/\d+/opportunity/\d+/?", links[0]["href"])
-            or links[0].has_attr("disabled") or links[0].get("aria-disabled") == "true"
-            or links[0].find_parent(attrs={"aria-disabled": "true"})
+    link = _opportunity_link(soup)
+    if (len(deadlines) != 1 or not deadlines[0][0] < start or not link
             or not re.fullmatch(r"Click here to Apply through NSF ETAP System|[\w -]+ REU [–-] NSF Education and Training Application",
-                                clean_space(links[0].get_text(" ")))):
+                                clean_space(link.get_text(" ")))):
         return {}
     campus = host[1].upper()
     terms = (_residential(text, start, end, span, campus, deadlines[0][0])
              or _campus(text, start, span, campus, deadlines[0][0]))
     if not terms or any(terms[k] not in page.text for k in terms if k.endswith(("evidence", "scope"))):
         return {}
-    return dict(terms, application_link=links[0]["href"], mode="in-person", funding_available=True)
+    return dict(terms, application_link=link["href"], mode="in-person", funding_available=True)

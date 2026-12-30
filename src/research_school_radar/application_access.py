@@ -65,6 +65,7 @@ _US_STATUS = re.compile(
     r"\bmust be a permanent resident or a US citizen|\bmust (?:hold|have) US citizenship\b"
     r"|\b(?:applicants|participants|students) must be citizens(?:, nationals,?)? or permanent residents "
     r"of (?:the )?US(?=$|\.| (?:We|Applicants|Students|Participants) )"
+    r"|^Be citizens or permanent residents of (?:the )?US\.?$"
     rf"|\bability to commit to \d{{1,2}} full weeks of (?:programming|research) {_US_PERSON} or permanent resident\.?$"
     rf"|(?:^|\beligibility: )(?:a )?{_US_PERSON} (?:or|and) (?:US )?permanent residents?\b(?! (?:may|can|are welcome))"
     rf"|\bmust(?: be)?: [^.;]{{1,108}}?\b(?:be )?a {_US_PERSON}", re.I,
@@ -169,6 +170,10 @@ _ROUTES = {
     "international_conditional": re.compile(
         r"^(?:Note: )?International students may apply but participation (?:will be dependent on|is subject to) "
         r"(?:any )?visa, travel,? or research security restrictions\.?$", re.I,
+    ),
+    "uk_work_authorization": re.compile(
+        r"^You will be required to prove that you hold the right to work in the UK "
+        r"via a relevant immigration status to be eligible for this internship\.?$", re.I,
     ),
     "us_work_authorization": re.compile(
         r"^(?:The )?(?:(?-i:[A-Z]{2,12}) )?program(?:me)? welcomes applications from any individual whose citizenship "

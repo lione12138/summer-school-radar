@@ -372,6 +372,10 @@ def labelled_call(page: Page) -> dict:
         from .residential_training import residential_training
         if call := residential_training(page, soup, text):
             return call
+    if re.search(r"\b(?:supplemental application|applications will be accepted until)\b", text, re.I):
+        from .cohort_applications import student_call
+        if call := student_call(page, soup, text):
+            return call
     if "student research fellowship" in page.title.lower():
         from .fellowship_window import registered_fellowship
         if fellowship := registered_fellowship(page, soup):
@@ -407,6 +411,10 @@ def labelled_call(page: Page) -> dict:
             result["application_link"] = link
         return result
     periods = _date_ranges(text)
+    if len(periods) == 1 and not _jsonld_events(page.html):
+        from .registered_schedule import school_notice
+        if notice := school_notice(page, soup, text, periods[0]):
+            return notice
     if len(periods) > 1:
         return {}
     if periods and ("lab activities at the" in text or "following participating universities:" in text):

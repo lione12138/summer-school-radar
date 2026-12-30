@@ -632,7 +632,7 @@ def _extract_candidate(page: Page, profile: dict, *, verified_intake: bool, as_o
         secondary_topics=classification.secondary,
         topic_evidence=classification.evidence,
         eligibility=eligibility,
-        target_level=_target_level(eligibility),
+        target_level=overrides.get("target_level") or _target_level(eligibility),
         fee=fee,
         fee_eur=fee_eur,
         application_link=str(overrides.get("application_link") or page.url),
@@ -656,6 +656,9 @@ def _extract_candidate(page: Page, profile: dict, *, verified_intake: bool, as_o
         if (selection := overrides.get("selection_quote")) and selection in page.text:
             candidate.evidence_excerpts["eligibility"] = selection
             record_origin(candidate, "eligibility", page.url)
+        if (route := overrides.get("application_quote")) and route in page.text and candidate.application_link == page.url:
+            candidate.evidence_excerpts["application_link"] = route
+            record_origin(candidate, "application_link", page.url)
     if (research_fields and funding_scope and funding_scope not in funding_evidence
             and funding_scope == research_fields.get("funding_scope") and funding_scope in page.text):
         candidate.evidence_excerpts["funding_scope"] = funding_scope

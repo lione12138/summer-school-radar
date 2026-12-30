@@ -4,12 +4,15 @@ from datetime import date
 from bs4 import BeautifulSoup
 import pytest
 
+from research_school_radar.date_extraction import _date_ranges
+from research_school_radar.edition_links import visible_programme_html
 from research_school_radar.extract import extract_candidate
 from research_school_radar.filter import apply_hard_filters
+from research_school_radar.financial_normalization import financial_terms
 from research_school_radar.localization import financial_summary_zh
 from research_school_radar.models import Page, Source
 from research_school_radar.publication import public_tier
-from research_school_radar.registered_schedule import resolved_schedule
+from research_school_radar.registered_schedule import resolved_schedule, school_notice
 from research_school_radar.run_date import evaluation_date
 from research_school_radar.utils import clean_space
 
@@ -133,3 +136,187 @@ def test_unregistered_or_stale_notices_cannot_recover():
         page = _page(body)
         assert not _extract(replace(page, stale_if_error=True))
         assert not _extract(replace(page, source=replace(page.source, follow_links=True)))
+
+
+RESIDENTIAL = """<h1>Winter School 2028</h1>
+<h2>Winter School 2028: River Ecology</h2>
+<p>Universität Linden, 6–10 March 2028</p>
+<p>Join our intensive winter school at the University of Linden for research on freshwater habitats.</p>
+<p>Who should apply?</p>
+<p>The winter school is open to Master's and PhD students from all disciplines.</p>
+<p>Before the winter school, all participants take part in an online preparatory session on field methods.</p>
+<p>The participation fee is <b>€ 120</b>, which includes lunch and one dinner. Accommodation is not included.</p>
+<p>Travel Stipends</p>
+<p>Two travel stipends of up to €1,200 are available for participants from low-income countries.</p>
+<p>Applications open on November 1st, 2027 and close on January 18th, 2028.</p>
+<p>Leave your email to be notified when applications open: <a href="https://alerts.example.edu/">Alerts</a></p>"""
+
+
+def _announcement(body=RESIDENTIAL, day=date(2027, 12, 7)):
+    with evaluation_date(day):
+        row = extract_candidate(_page(body, "Winter School 2028"), PROFILE)
+        if row:
+            row = apply_hard_filters(row, PROFILE)
+            return row, public_tier(row)
+        return None, ""
+
+
+def test_undated_preparation_does_not_extend_a_single_campus_period():
+    row, tier = _announcement()
+    assert row.title == "Winter School 2028: River Ecology" and row.location == "Linden"
+    assert row.start_date == date(2028, 3, 6) and row.end_date == date(2028, 3, 10)
+    assert row.mode == "hybrid" and row.duration_days == 5 and not row.sessions
+    assert "Linden" in row.duration_evidence and "online preparatory" in row.mode_evidence
+    assert row.application_opens == date(2027, 11, 1) and row.deadline == date(2028, 1, 18)
+    assert row.application_link == row.source_url and "PhD students" in row.eligibility
+    assert row.fee_eur == 120 and "Accommodation is not included" in row.fee_evidence
+    assert "€1,200" in row.funding_scope and "low-income countries" in row.funding_evidence
+    assert tier == "competitive"
+    terms = financial_terms(row)
+    assert (terms.travel_support, terms.accommodation, terms.meals) == ("conditional", "not_covered", "lunch_included")
+    for key in ("deadline", "opening", "funding", "mode", "duration", "fee"):
+        quote = getattr(row, key + "_evidence")
+        assert quote and quote in _page(RESIDENTIAL).text
+    for day, status in [(date(2027, 10, 31), "not_open"), (date(2028, 1, 19), "closed")]:
+        row, tier = _announcement(day=day)
+        assert row.deadline_status == status and not tier
+
+
+def test_participant_fee_must_match_the_quote_and_does_not_imply_a_travel_grant():
+    body = RESIDENTIAL.partition("<p>Travel Stipends")[0] + "<p>Application deadline: 16 January 2028.</p>"
+    row, tier = _announcement(body)
+    assert tier == "low-fee" and not row.funding_available
+    assert financial_terms(row).travel_support == "unknown"
+    for edited in (replace(row, fee_eur=210), replace(row, fee="€ 210"),
+                   replace(row, fee_evidence=row.fee_evidence.replace("includes lunch", "excludes lunch"))):
+        assert financial_terms(edited).meals == financial_terms(edited).accommodation == "unknown"
+
+
+@pytest.mark.parametrize(("old", "new"), [
+    ("Universität Linden", "Universität Cedar"),
+    ("Universität Linden", "Contact address, Linden"),
+    ("<p>Universität", "<p hidden>Universität"),
+    ("<p>Applications", "<p hidden>Applications"),
+    ("all participants", "some participants"),
+    ("Before the winter school", "During the winter school"),
+    ("field methods.", "field methods. The main programme takes place online."),
+    ("field methods.", "field methods. The campus visit is optional."),
+    ("field methods.", "field methods. Lectures are delivered via Zoom."),
+    ("field methods.", "field methods. Applications closed."),
+    ("field methods.", "field methods. Application deadline: 1 January 2028."),
+    ("January 18th", "March 18th"),
+    ("November 1st, 2027", "February 1st, 2028"),
+    ("<p>Applications", "<p>Travel grant applications"),
+    ("€ 120", "€ 120 per day"),
+    ("€ 120", "€ 120. Extra fee: €500"),
+    ("are available", "are not available"),
+    ("<p>Two travel", "<p hidden>Two travel"),
+])
+def test_conflicting_preparation_or_participant_terms_keep_the_school_unpublished(old, new):
+    assert not _announcement(RESIDENTIAL.replace(old, new))[1]
+
+
+PORTAL = """<header><h1 class="visually-hidden">Institute Application</h1></header>
+<main><h1>Mineral Analysis Course</h1><dl>
+<div><dt>Type of application</dt><dd>Mineral Analysis Course</dd></div>
+<div><dt>Link to the application form</dt>
+<dd><a href="https://example.edu/forms/mineral-analysis-course">Apply here</a></dd></div>
+<div><dt>Description</dt><dd>From 4 to 15 June 2027, the Mineral Laboratory will offer a hands-on training course
+in the analysis of field samples. The course is designed for graduate students in geology.
+The course includes 20 hours of laboratory practicals and a field trip.
+The course is organised as a collaboration between the Mineral Laboratory (University of Bath) and West Institute.
+The course fee includes fieldwork and accommodation for 13 days. The fee is £1,100 (including accommodation).
+Student accommodation will be provided at the College Hostel, next to the Mineral Laboratory building.
+Travel to and from Bath and health insurance are the sole responsibility of the course participant.
+A limited number of bursaries will be available to reduce fees only for students who show financial need
+in their application.</dd></div>
+<div><dt>Opening date</dt><dd>December 1st, 2026</dd></div>
+<div><dt>Deadline</dt><dd>Friday 5 February 2027</dd></div></dl></main>"""
+
+
+def _portal(body):
+    page = _page(body, "Mineral Analysis Course · Institute Application")
+    profile = {"financial_access": {"approximate_currency_to_eur": {"GBP": 1.20}}}
+    with evaluation_date(DAY):
+        if row := extract_candidate(page, profile):
+            row = apply_hard_filters(row, profile)
+            return row, public_tier(row)
+        return None, ""
+
+
+def test_portal_title_and_form_match_the_residential_course_and_its_validated_rate():
+    row, tier = _portal(PORTAL)
+    assert row.title == "Mineral Analysis Course" and row.location == "Bath"
+    assert row.organizer == "Mineral Laboratory (University of Bath) and West Institute"
+    assert row.application_link == "https://example.edu/forms/mineral-analysis-course"
+    assert row.mode == "in-person" and row.duration_days == 12
+    assert row.application_opens == date(2026, 12, 1) and row.deadline == date(2027, 2, 5)
+    assert row.fee_eur == 1320 and "£1,100" in row.fee_evidence
+    assert "health insurance" in row.fee_evidence and "financial need" in row.funding_scope
+    assert tier == "competitive" and not row.fully_qualified
+    terms = financial_terms(row)
+    assert terms.accommodation == "included" and terms.travel_support == "not_covered"
+    assert terms.meals == "unknown" and terms.support_status == "conditional"
+    assert financial_terms(replace(row, fee="£80")).accommodation == "unknown"
+    assert financial_terms(replace(row, location="York")).travel_support == "unknown"
+
+
+@pytest.mark.parametrize(("old", "new"), [
+    ('class="visually-hidden"', ""), ("<h1>Mineral", "<h1>Other"),
+    ("<dd>Mineral", "<dd>Alternative"), ("<dd>From", "<dd hidden>From"),
+    ("<dd>Friday", "<dd hidden>Friday"), ("Friday 5", "Monday 5"),
+    ("Friday 5 February 2027", "Wednesday 2 December 2026"),
+    ("<a href", "<a disabled href"), ("https://example.edu", "https://example.net"),
+    ("mineral-analysis-course", "different-course"), ("laboratory practicals", "discussions"),
+    ("a field trip", "an optional field trip"), ("a field trip", "an online field trip"),
+    ("Mineral Laboratory building", "another laboratory building"), ("from Bath", "from York"),
+    ("£1,100", "£2,400"), ("£1,100", "£1,100 plus £400"),
+    ("including accommodation", "excluding accommodation"), ("will be available", "are no longer available"),
+    ("in their application.", "in their application. Applications closed."),
+])
+def test_portal_must_not_recover_unrelated_or_invalid_course_applications(old, new):
+    assert not _portal(PORTAL.replace(old, new))[1]
+
+
+def _profile(body, title):
+    page = _page(body, title)
+    soup = visible_programme_html(page)
+    return school_notice(page, soup, clean_space(soup.get_text(" ")), _date_ranges(page.text)[0])
+
+
+ACCESS = """<p>Applicants must be enrolled in a university or recently graduated.
+Students from partner institutions can also apply. International places are limited.</p>
+<p>For selection, priority is given to local students. Applicants from other institutions may apply.</p>"""
+PANELS = """<h1>Summer Schools</h1><h2>Field Methods Summer School</h2>
+<p>Course dates: 4–8 July 2027. Application deadline: 12 January 2027.</p>
+<section title="Eligibility">""" + ACCESS + """<p>Course fee: €550.</p></section>
+<section title="Who can apply?">""" + ACCESS + "</section>"
+
+
+def test_eligibility_panel_preserves_all_exceptions_and_priority_before_fees():
+    terms = _profile(PANELS, "Summer Schools")
+    assert terms == {"eligibility": clean_space(BeautifulSoup(ACCESS, "html.parser").get_text(" "))}
+    for body in (PANELS.replace("local students", "partner students", 1),
+                 PANELS.replace('title="Eligibility"', 'title="Grant eligibility"'),
+                 PANELS.replace("Course fee:", "Only PhD students can apply. Course fee:"),
+                 PANELS.replace("For selection", "For scholarships")):
+        assert not _profile(body, "Summer Schools")
+
+
+APPLICATION_TITLE = "Application | Historical Methods Summer School"
+APPLICATION = """<aside><h2>Historical Methods Summer School</h2>
+<p>Annual 5-day summer school in Delft<br>Teaching methods to those studying archival records</p></aside>
+<article><h1>Application</h1><p>Historical Methods Summer School will take place in the city of
+Delft (Netherlands) from 4–8 July 2027. Apply via this online form.</p>
+<p>Application deadline: 12 January 2027.</p></article>"""
+
+
+def test_current_venue_requires_a_dated_statement_and_audience_must_agree_with_it():
+    fields = _profile(APPLICATION, APPLICATION_TITLE)
+    assert fields["location"] == "Delft (Netherlands)" and "4–8 July 2027" in fields["mode_evidence"]
+    assert fields["eligibility"] == "Teaching methods to those studying archival records"
+    for body in (APPLICATION.replace("5-day", "7-day"), APPLICATION.replace("in Delft", "in Oslo")):
+        assert "eligibility" not in _profile(body, APPLICATION_TITLE)
+    for body in (APPLICATION.replace("will take place", "was held"), APPLICATION + " Online participation only.",
+                 APPLICATION.replace("Delft (Netherlands)", "a venue to be confirmed")):
+        assert not _profile(body, APPLICATION_TITLE)

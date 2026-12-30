@@ -161,6 +161,35 @@ def _stipend(amount: str) -> tuple[str, str]:
     return f"{amount} stipend", f"津贴 {amount}"
 
 
+def participant_package(quote: str) -> dict[str, tuple[str, str]]:
+    """Only the student stipend counts as pay. Supplies are a separate, capped budget."""
+    offer, _, extras = quote.partition(". ")
+    if m := re.fullmatch(
+        rf"Students in the [A-Z][\w &-]{{3,80}} \(([A-Z]{{2,12}})\) will receive a ({_AMOUNT}) stipend "
+        r"\(before taxes\)(?: to support their participation in the program(?:me)?)?", offer,
+    ):
+        travel = re.fullmatch(
+            rf"The {m[1]} will (?:also )?cover housing, (?:expenses related (?:to )?program(?:me)? activities, )?"
+            r"round[- ]trip travel to and from ([A-Z][\w'-]+(?: [A-Z][\w'-]+){0,3})\.", extras,
+        )
+        if travel:
+            return {
+                "pay": (f"{m[2]} stipend before tax", f"税前津贴 {m[2]}"),
+                "accommodation": ("Housing covered", "提供住宿"),
+                "travel": (f"Round-trip travel to {travel[1]} covered", f"承担往返 {travel[1]} 的交通费"),
+            }
+    if m := re.fullmatch(
+        rf"[A-Z][A-Za-z]{{1,15}} scholars will receive a ({_AMOUNT}) stipend, a budget of up to ({_AMOUNT}) "
+        r"for project supplies, and on-campus housing(?: for the duration of the program(?:me)?)?\.", quote,
+    ):
+        return {
+            "pay": _stipend(m[1]),
+            "supplies": (f"Separate project supplies budget up to {m[2]}", f"另有项目耗材预算，上限 {m[2]}"),
+            "accommodation": ("Campus housing provided", "提供校内住宿"),
+        }
+    return {}
+
+
 def campus_package(quote: str, days: int) -> dict[str, tuple[str, str]]:
     """A fixed number of campus meals is not a weekly rate or unlimited board."""
     if m := _CAMPUS_STIPEND.fullmatch(quote):
@@ -180,6 +209,18 @@ def campus_package(quote: str, days: int) -> dict[str, tuple[str, str]]:
                 "travel": (f"Travel support up to {m['cap']}", f"差旅支持最高 {m['cap']}"),
             }
     return {}
+
+
+RESIDENTIAL_OFFER = re.compile(
+    r"Housing is provided to the students free of charge in a dormitory room nearby the [\w-]+\. "
+    r"Travel from the student's university or home city to (?P<city>[A-Z][\w -]{2,45}) is also provided\. "
+    rf"The stipend for the summer is (?P<pay>{_AMOUNT}) with an additional meal allowance\."
+)
+PAID_HOUSING = re.compile(
+    r"\bAll [A-Z -]{2,30} students will live in [^.]{0,60}on-campus [^.]{3,65}\. "
+    r"The program will reserve and pay for the housing directly\."
+)
+STUDENT_ALLOWANCE = "students will receive a stipend, travel support, and a food allowance."
 
 
 def stipend_terms(c: Candidate) -> StipendTerms | None:
@@ -215,7 +256,32 @@ def stipend_terms(c: Candidate) -> StipendTerms | None:
             f"报酬 {award['pay']} · 提供往返交通", travel="covered",
             payment=(f"{award['pay']} for {award['weeks']} weeks", f"{award['weeks']} 周共 {award['pay']}"),
         )
+    if (c.type == "summer_research_programme" and not c.funding_scope and not c.source_conflicts
+            and not c.sessions and c.end_date and (c.end_date - c.start_date).days + 1 == c.duration_days
+            and set(c.funding_type) == {"stipend", "housing", "travel support", "meal support"}):
+        if ((offer := RESIDENTIAL_OFFER.fullmatch(quote)) and c.location == offer["city"]
+                and c.mode_evidence.startswith(quote)):
+            return StipendTerms(
+                f"{offer['pay']} stipend · Free housing · Travel to {c.location} · Meal allowance",
+                f"津贴 {offer['pay']} · 免费住宿 · 提供前往 {c.location} 的交通及餐费补助",
+                accommodation="covered", travel="offered", payment=_stipend(offer["pay"]),
+            )
+        if quote == STUDENT_ALLOWANCE and PAID_HOUSING.fullmatch(c.mode_evidence):
+            return StipendTerms(
+                "Stipend · Campus housing covered · Travel support · Food allowance",
+                "提供津贴、校内住宿、差旅支持及餐费补助", accommodation="covered", travel="offered",
+            )
     if c.type == "summer_research_programme" and "housing" in c.funding_type:
+        if (quote == c.funding_scope and not c.sessions and not c.source_conflicts
+                and c.end_date and (c.end_date - c.start_date).days + 1 == c.duration_days
+                and (package := participant_package(quote))
+                and set(c.funding_type) == ({"stipend", "housing", "travel support"} if "travel" in package
+                                             else {"stipend", "housing"})):
+            return StipendTerms(
+                " · ".join(en for en, _ in package.values()), " · ".join(zh for _, zh in package.values()),
+                accommodation="covered", travel="offered" if "travel" in package else "unknown",
+                payment=package["pay"],
+            )
         if (quote == c.funding_scope and not c.sessions and not c.source_conflicts
                 and {"meal support", "travel support"} <= set(c.funding_type)
                 and c.end_date and (c.end_date - c.start_date).days + 1 == c.duration_days

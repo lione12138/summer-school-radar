@@ -29,6 +29,26 @@ _REQUIRED_FEE = re.compile(
     rf"(?:registration|participation|course|tuition) fee of ({_PRICE})(?=\s*(?:\.(?:\s|$)|$))", re.I,
 )
 _COUNTRY_PRICE = rf"(?:{_PRICE}|\d+(?:[.,]\d+)*\s?(?:EUR|USD|GBP|€|\$|£))"
+_STUDENT_TARIFF = (
+    r"\b(?:the )?(?:course|school|programme|participation) is free(?: of charge)? for "
+    r"(?P<students>(?:[\w, ’'-]{1,75} )?students)[.;] "
+    r"(?P<payers>postdocs?(?: and non-academic)?|(?:all )?other participants|non-students) "
+    r"(?:participation costs|(?:must )?pay)\b"
+)
+STUDENT_WAIVER = re.compile(
+    _STUDENT_TARIFF + rf" (?P<price>{_COUNTRY_PRICE})(?:\.(?=\s|$)|$)", re.I,
+)
+_FREE_REGISTRATION = r"\b(?:no registration fees?|registration is free(?: of charge)?|free registration)\."
+_SERVICE = r"(?:lunch|meal|materials)"
+_SERVICE_CHARGE = rf"(?P<price>{_COUNTRY_PRICE}) (?P<service>{_SERVICE}) fee"
+_MUST_PAY = r"(?:needs to be paid|must be paid|is mandatory|is compulsory)"
+MANDATORY_SERVICE = re.compile(
+    _FREE_REGISTRATION + rf"(?P<context>.{{0,240}}?)\b(?:a |the ){_SERVICE_CHARGE} {_MUST_PAY}"
+    r"(?: (?:at|upon|during) (?:the )?registration(?: phase)?)?(?:\.(?=\s|$)|$)", re.I,
+)
+_CONFIRMATION_PAYMENT = re.compile(
+    rf"\b(?:participation|registration|place) (?:is|will be) confirmed upon payment of the {_SERVICE_CHARGE}\.", re.I,
+)
 _COUNTRY_GROUP = (
     r"for (?:(?:participants|students|applicants) (?:(?:who are )?(?:currently )?(?:living|residing) in|from)"
     r"|residents of) (?:[a-z-]+ ){1,5}countries\*?"
@@ -239,7 +259,7 @@ def _without_other_payments(text: str) -> str:
 
 def fee_conflicts_with_evidence(fee: str, evidence: str) -> bool:
     """Reject a bare amount taken only from a non-tuition clause by the model."""
-    if charge := _itemized_charge(evidence):
+    if charge := _itemized_charge(evidence) or _restricted_charge(evidence):
         return (not charge["fee"] or _fee_currency(fee) != _fee_currency(charge["fee"])
                 or _fee_to_eur(fee, _IDENTITY_RATES) != _fee_to_eur(charge["fee"], _IDENTITY_RATES))
     if _non_fee_payment(fee) or _non_fee_payment(evidence):
@@ -284,20 +304,52 @@ def _itemized_charge(text: str, start: date | None = None) -> dict:
     return {"fee": prices[-1], "fee_evidence": block[0]}
 
 
+def _restricted_charge(text: str) -> dict:
+    """An exemption for one group or charge does not make the whole event free."""
+    if not re.search(r"\b(?:free|no registration fees?)\b", text, re.I):
+        return {}
+    match = STUDENT_WAIVER.search(text) or MANDATORY_SERVICE.search(text)
+    conflict = {"fee": "", "source_conflicts": ["Cannot verify the charge accompanying a fee exemption."]}
+    if not match:
+        if re.search(_STUDENT_TARIFF, text, re.I):
+            return conflict
+        if re.search(_FREE_REGISTRATION, text, re.I) and (
+            _CONFIRMATION_PAYMENT.search(text) or re.search(rf"\b{_SERVICE} fee {_MUST_PAY}\b", text, re.I)
+        ):
+            return conflict
+        return {}
+    price = match["price"]
+    currency = _fee_currency(price)
+    amount = _parse_amount(re.sub(r"[^\d.,]", "", price))
+    if not amount or not currency or price.startswith("$") or price.endswith("$"):
+        return conflict
+    outside = text[:match.start()] + " " + text[match.end():]
+    if match.re is MANDATORY_SERVICE:
+        # A confirmation instruction can repeat the same bill in symbol notation.
+        # It is neither an extra fee nor authority to ignore a different amount.
+        if payment := _CONFIRMATION_PAYMENT.search(outside):
+            if (payment["service"].lower() != match["service"].lower()
+                    or _fee_currency(payment["price"]) != currency
+                    or _parse_amount(re.sub(r"[^\d.,]", "", payment["price"])) != amount):
+                return conflict
+            outside = outside[:payment.start()] + " " + outside[payment.end():]
+        if re.search(r"\b(?:optional|only|unless|if|deposit|refund|previous|last year)\b|" + _COUNTRY_PRICE,
+                     match["context"], re.I):
+            return conflict
+    if re.search(_COUNTRY_PRICE, _without_other_payments(outside), re.I):
+        return conflict
+    return {"fee": price, "fee_evidence": match[0]}
+
+
 def required_participant_fee(text: str, *, start: date | None = None) -> dict:
     """Use a complete payment instruction before loose fee headings or table cells."""
-    if charge := _itemized_charge(text, start):
+    if charge := _itemized_charge(text, start) or _restricted_charge(text):
         return charge
     # A rate without an exchange reference cannot be treated as an unstated price.
     vat = re.search(r"\bPricing VAT Incl\.?\s*=\s*(R\s*\d[\d,]*\.\d{2})\b", text, re.I)
     if vat:
         return {"fee": vat[1], "fee_evidence": vat[0],
                 "source_conflicts": ["Listed price has no verified currency conversion."]}
-    # A student-only exemption does not waive the ordinary participant price.
-    tier = re.search(r"\bThe course is free of charge for [^.;]{2,85} students\. "
-                     rf"Postdoc and non-academic participation costs ({_PRICE})\.(?=\s|$)", text, re.I)
-    if tier:
-        return {"fee": tier[1], "fee_evidence": tier[0]}
     # Match a label only if the later payment instructions confirm the same
     # charge for training and board. Do not price a deposit or a nightly rate.
     package = re.search(rf"\bFee ({_COUNTRY_PRICE}) [–-] full board and lodging for (\d+) nights?, training\b",
@@ -367,7 +419,7 @@ def required_participant_fee(text: str, *, start: date | None = None) -> dict:
 
 
 def _extract_fee(text: str) -> str:
-    if charge := _itemized_charge(text):
+    if charge := _itemized_charge(text) or _restricted_charge(text):
         return charge["fee"]
     # Normalize a common spelled-out currency before applying the existing
     # amount grammars (for example, "1,000 Euro").
@@ -456,8 +508,9 @@ def _free_participation_fee(text: str) -> str:
     for match in re.finditer(r"\bfree of charge\b", text, flags=re.IGNORECASE):
         context = text[max(0, match.start() - 100):min(len(text), match.end() + 100)]
         if re.search(r"\b(?:accommodation|housing|lodging|meals?|lunch|dinner)\s+"
-                     r"(?:(?:is|are|will be|provided|offered)\s+)*$",
-                     text[max(0, match.start() - 60):match.start()], re.I):
+                     r"(?:(?:is|are|will be|provided|offered)\s+)*"
+                     r"(?:to (?:the |all |accepted |selected )?(?:students|participants|attendees)\s+)?$",
+                     text[max(0, match.start() - 100):match.start()], re.I):
             continue
         if re.search(r"\b(account|profile|membership|sign[ -]?up|login|website access)\b", context, re.IGNORECASE):
             continue

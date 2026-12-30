@@ -75,6 +75,7 @@ _ACCESS = {
     "us_citizenship_open": ("US citizenship is not required · Check other conditions", "不要求美国国籍，其他条件仍须核对"),
     "international_conditional": ("International students may apply · Check visa, travel and research security restrictions",
                                   "国际学生可申请，参加前须核对签证、出行和研究安全限制"),
+    "uk_work_authorization": ("Proof of the right to work in the UK is required", "须提供在英国合法工作的资格证明"),
     "us_work_authorization": ("Eligibility to work in the US is required · Check applicable visa options",
                               "须具备在美国工作的资格，请核对适用的签证安排"),
     "africa_audience": ("For early-career African researchers", "面向非洲青年科研人员"),
@@ -224,6 +225,18 @@ def application_conditions(candidate: Candidate, evidence: dict | None = None) -
     if access == ("medical_school_invitation",) and (match := MEDICAL_INVITATION.fullmatch(candidate.eligibility)):
         access_detail = (f"The {match[1]} School of Medicine encourages its own students to apply",
                          f"项目鼓励 {match[1]} 医学院的在读学生申请")
+    if access == ("us_enrolment", "us_status") and candidate.source_layer == "1":
+        criteria, _, audience = candidate.eligibility.partition("\n\n")
+        status, _, enrolment = criteria.partition("; ")
+        if (criteria == candidate.evidence_excerpts.get("eligibility")
+                and re.fullmatch(r"Be citizens or permanent residents of (?:the )?(?:United States|US)", status)
+                and re.match(r"Be enrolled full[- ]time at an accredited four[- ]year "
+                             r"(?:higher education institution|college|university)(?:;|, with preference)", enrolment)
+                and re.search(r"undergraduate students [^.]{1,75}in the United States and "
+                              r"(?:the United States|its) territories\.$", audience)):
+            access_detail = ("US citizens or permanent residents · Full-time undergraduates at accredited four-year "
+                             "institutions in the US or its territories",
+                             "须为美国公民或永久居民，并在美国或其属地经认证的四年制院校全日制就读本科")
     if not access and not extra and (access_detail := _department_status(candidate, url)):
         access = ("us_status",)
     if extra:

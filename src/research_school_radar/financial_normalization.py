@@ -11,10 +11,11 @@ from typing import TYPE_CHECKING
 
 from .affiliate_fees import PARTNER_EXEMPTION, STUDENT_BURSARY, affiliate_prices
 from .residential_costs import shared_airfare
-from .fee_extraction import _fee_currency, _labelled_prices, _parse_amount
+from .fee_extraction import MANDATORY_SERVICE, STUDENT_WAIVER, _fee_currency, _labelled_prices, _parse_amount, _restricted_charge
 from .stipend_terms import STATION_HOUSING, stipend_terms
 from .financial_evidence import (
-    AWARD_RESTRICTION, FREE_PARTICIPATION, FREE_WITH_OWN_COSTS, MIXED_BOARD_OFFER, SELF_PAID_TRAVEL,
+    AWARD_RESTRICTION, FREE_PARTICIPATION, FREE_WITH_OWN_COSTS, MIXED_BOARD_OFFER, PARTICIPANT_PRICE,
+    PARTICIPANT_FARE, RESIDENTIAL_PRICE, SELF_PAID_TRAVEL,
     COHORT_STIPEND, COHORT_TRAVEL, PARTNER_WAIVER, RESEARCH_STAY_AWARD, SCHOLAR_HOUSING, SCHOLAR_TRAVEL, STUDENT_EXEMPTION,
     RESIDENTIAL_STIPEND, benefit_facts, benefit_status, dated_stipend, verified_student_rates,
 )
@@ -95,6 +96,10 @@ _MONEY = re.compile(
     rf'(?:(?P<prefix>{_CURRENCY})\s*(?P<after>\d[\d,.]*)|'
     rf'(?P<before>\d[\d,.]*)\s*(?P<suffix>{_CURRENCY}))\b', re.I,
 )
+_OWN_COSTS = re.compile(
+    r"\bparticipants are responsible for (?:arranging and )?covering their accommodation, "
+    r"travel(?: to and from [\w '-]{2,80})?,? and meals(?: throughout the program(?:me)?)?\.", re.I,
+)
 
 
 def fee_options(fee: str) -> tuple[FeeOption, ...]:
@@ -171,6 +176,19 @@ def paid_room_and_board(candidate: Candidate) -> str:
             and re.search(r"\btravel costs(?:, including [^.]{1,140},)? must be covered by the participants\b", coverage)):
         return "included"
     return ""
+
+
+def _lunch_without_lodging(candidate: Candidate) -> bool:
+    """A paid lunch and an optional accommodation arrangement do not establish full board."""
+    quote = getattr(candidate, "fee_evidence", "")
+    price = PARTICIPANT_PRICE.match(quote)
+    if not price or price["price"] != candidate.fee or int(candidate.fee[1:]) != candidate.fee_eur:
+        return False
+    terms = quote[price.end():]
+    return bool(re.fullmatch(
+        r" which includes lunch\b[^.;]{0,125}\. Accommodation is not included"
+        r"(?: but can be arranged [^.;]{1,130})?\.", terms, re.I,
+    ) and not _PACKAGE_LIMIT.search(terms.partition(".")[0]))
 
 
 def financial_terms(candidate: Candidate) -> FinancialTerms:
@@ -280,6 +298,16 @@ def financial_terms(candidate: Candidate) -> FinancialTerms:
         accommodation = travel = 'not_covered'
         if includes_lunch_and_excursions(candidate):
             meals = 'lunch_included'
+    if candidate.funding_available is False and _OWN_COSTS.search(candidate.funding_evidence):
+        accommodation = travel = meals = 'not_covered'
+    if accommodation == meals == "unknown" and _lunch_without_lodging(candidate):
+        accommodation, meals = "not_covered", "lunch_included"
+    if (candidate.fee_eur and candidate.fee_eur > 0 and accommodation == travel == "unknown"
+            and (price := RESIDENTIAL_PRICE.match(getattr(candidate, "fee_evidence", "")))
+            and price["price"] == candidate.fee and (fare := PARTICIPANT_FARE.search(candidate.fee_evidence))
+            and fare["city"] == getattr(candidate, "location", "") and fare.end() == len(candidate.fee_evidence)
+            and not _PACKAGE_LIMIT.search(candidate.fee_evidence)):
+        accommodation, travel = "included", "not_covered"
     if affiliate_prices(candidate):
         meals = 'lunch_included'
         if PARTNER_EXEMPTION.fullmatch(candidate.fee_evidence):
@@ -344,8 +372,53 @@ def recommendation_funding(candidate: Candidate) -> bool:
     return financial_terms(candidate).support_status == 'offered'
 
 
-def student_prices(candidate: Candidate) -> tuple[str, str] | None:
+def _waiver_note(candidate: Candidate) -> tuple[str, str] | None:
+    """Display the quoted nonzero charge alongside the precise exemption."""
+    if not candidate.fee_eur or candidate.fee_eur < 0 or candidate.source_conflicts:
+        return None
+    quote = candidate.fee_evidence
+    match = STUDENT_WAIVER.fullmatch(quote) or MANDATORY_SERVICE.fullmatch(quote)
+    if not match or candidate.fee != match["price"] or not _restricted_charge(quote)["fee"]:
+        return None
+    amount = _parse_amount(re.sub(r"[^\d.,]", "", candidate.fee))
+    if not amount or (_fee_currency(candidate.fee) == "EUR" and amount != candidate.fee_eur):
+        return None
+    if match.re is MANDATORY_SERVICE:
+        service = match["service"].lower()
+        zh = {"lunch": "午餐", "meal": "餐", "materials": "材料"}[service]
+        return (f"Free registration · Mandatory {service} fee {candidate.fee}",
+                f"免注册费 · 须付{zh}费 {candidate.fee}")
+    group = match["students"].lower().removesuffix(" students")
+    labels = {"students": "学生", "undergraduate": "本科生", "postgraduate": "研究生",
+              "3rd year bsc": "本科三年级学生", "msc": "硕士生", "phd": "博士生", "doctoral": "博士生"}
+    parts = re.split(r", (?:and )?| and ", group)
+    students = "、".join(labels[s] for s in parts) if all(s in labels for s in parts) else match["students"]
+    payers = match["payers"].lower()
+    paying = {"postdoc": "博士后", "postdocs": "博士后", "postdoc and non-academic": "博士后及非学术人员",
+              "postdocs and non-academic": "博士后及非学术人员", "non-students": "非学生"}.get(payers, "其他参加者")
+    payers_en = "Postdocs and non-academic participants" if "non-academic" in payers else match["payers"]
+    return (f"Free for eligible {match['students']} · {payers_en} {candidate.fee}",
+            f"符合条件的{students}免课费 · {paying} {candidate.fee}")
+
+
+def student_prices(candidate: Candidate, *, fee_only: bool = False) -> tuple[str, str] | None:
     """Keep the general tariff when a discount or exemption only applies to specific students."""
+    if waiver := _waiver_note(candidate):
+        if fee_only:
+            return waiver
+        en, zh = waiver
+        if candidate.funding_available is False and _OWN_COSTS.search(candidate.funding_evidence):
+            return en + " · Lodging, meals and travel to the school at your expense", zh + " · 食宿及往返差旅自理"
+        if candidate.funding_available is True and financial_terms(candidate).support_status == "conditional":
+            awards = re.findall(r"\ba small number of bursaries between ([1-9]\d{0,5}) EUR "
+                                r"and ([1-9]\d{0,5}) EUR\b", candidate.funding_evidence, re.I)
+            if (len(awards) == 1 and int(awards[0][0]) <= int(awards[0][1])
+                    and candidate.funding_scope in ("", candidate.funding_evidence)
+                    and candidate.funding_type == ["bursary"]):
+                span = "€" + "–".join(awards[0])
+                return en + f" · Limited bursaries of {span}", zh + f" · 可申请 {span} 助学金，名额有限"
+            return en + " · Support is conditional", zh + " · 资助有条件限制"
+        return waiver
     if (candidate.fee == "No cost to students" and candidate.fee_eur == 0
             and candidate.funding_available is True and candidate.funding_scope in ("", STUDENT_BURSARY)
             and candidate.fee_evidence == candidate.funding_evidence == STUDENT_BURSARY):

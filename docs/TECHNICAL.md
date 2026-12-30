@@ -2235,11 +2235,25 @@ separate grant applications and conference travel distinct in both languages.
 
 ### Registered evidence and dates on sparse calls
 
-There are 1,009 active sources. For registered undergraduate research
+There are 1,017 active sources. For registered undergraduate research
 programmes such as BMCC, inferring in-person attendance requires a unique
 campus location, matching project dates, arranged housing and travel evidence.
 An arrangement alone establishes no fee waiver. The NSF application link
 must identify the correct cycle unambiguously.
+
+For a supervised summer cohort, match the registered application and FAQ
+to the programme by their visible links, document roles, institution and
+edition. A yearless student cutoff needs the same weekday, date, time and
+time zone in two independently dated statements. Keep each field's own
+URL, including work authorization and pay. An explicit dual submission
+keeps the official instructions as the application link. A later reference
+deadline cannot extend the student application window.
+
+For course notices, separate online preparation from teaching dates and
+required charges from tuition exemptions. Keep the standard rate for an
+applicant-specific waiver, and retain mandatory meal charges even with
+free registration. On discovery pages, accept accommodation only for
+the quoted nights when the stay agrees with the teaching calendar.
 
 Future selection announcements cannot establish a completed decision.
 Past cutoffs and explicit closures still take precedence. Agenda column

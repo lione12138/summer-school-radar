@@ -129,6 +129,10 @@ def degree_context(page: Page) -> tuple[str, dict]:
         return unchanged
     start, _, span = periods[0]
     if page.source.health_id and not page.source.follow_links and not page.source.evidence_urls:
+        if "REU" in page.title and "degree programs" in text:
+            from .etap_terms import residential_eligibility
+            if result := residential_eligibility(page, periods[0]):
+                return result
         scope, facts = _school_context(page, span)
         if scope != text:
             return scope, facts

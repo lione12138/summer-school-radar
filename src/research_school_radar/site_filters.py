@@ -36,6 +36,7 @@ ACCESS_GROUPS = (
         "non_chinese", "nationality_or_residence", "nationality_priority", "us_status", "us_status_or_study",
         "us_study_routes", "us_ab540", "outside_japan_residence",
         "us_limited", "us_exception", "us_citizenship_open", "us_f1", "us_visa", "us_work_authorization",
+        "uk_work_authorization",
     )),
 )
 ACCESS_LABELS = {
@@ -71,6 +72,7 @@ ACCESS_LABELS = {
     "us_accreditation": ("US accreditation required", "须在获美国认证的院校就读"),
     "us_citizenship_open": ("US citizenship not required", "不要求美国国籍"),
     "international_conditional": ("International with conditions", "国际学生有条件申请"),
+    "uk_work_authorization": ("UK work eligibility", "英国工作资格要求"),
     "us_work_authorization": ("US work eligibility", "美国工作资格要求"),
     "africa_audience": ("African researchers", "非洲青年科研人员"),
     "institution_audience": ("First year at named institution", "指定院校一年级学生"),

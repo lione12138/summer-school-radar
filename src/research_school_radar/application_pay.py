@@ -11,7 +11,7 @@ from .evidence import evidence_url, supplement_sources
 from .financial_normalization import financial_terms, stipend_and_travel_cap
 from .funding_edition import STIPEND_PACKAGE, funding_evidence_problem
 from .models import Candidate
-from .stipend_terms import WEEKS, campus_package, stipend_terms
+from .stipend_terms import WEEKS, campus_package, participant_package, stipend_terms
 from .urls import safe_external_url
 
 
@@ -151,7 +151,7 @@ def _lump_sum(c: Candidate, q: str) -> Pay | None:
 def package_items(c: Candidate, q: str) -> dict[str, Pay]:
     """Keep amounts tied to the benefit they describe in a single offer."""
     if (q == c.funding_scope == c.funding_evidence and c.duration_days
-            and (package := campus_package(q, c.duration_days)) and stipend_terms(c)):
+            and (package := campus_package(q, c.duration_days) or participant_package(q)) and stipend_terms(c)):
         return package
     if m := re.fullmatch(
         r"Students will receive a fellowship stipend \(\$(\d{1,3})k - \$(\d{1,3})k\) to cover living expenses and travel\.", q,
@@ -306,6 +306,11 @@ def payment_note(c: Candidate) -> Pay | None:
     if (status != "offered" or not c.start_date or not c.end_date
             or (c.end_date - c.start_date).days + 1 != c.duration_days):
         return None
+    if (not scope and c.funding_type == ["salary"] and c.type == "summer_research_programme"
+            and (wage := re.fullmatch(r"The successful candidates will be paid a National Living Wage, "
+                                     r"plus holiday pay for the (\d+)-week duration of the projects\.", q))
+            and 0 <= 7 * int(wage[1]) - c.duration_days <= 2):
+        return "National Living Wage plus holiday pay", "按英国国家生活工资标准付薪，另有假期工资"
     stipend, cap = stipend_and_travel_cap(c)
     if stipend:
         if cap and (m := re.search(r"distributed in ([1-9]\d?) payments", q)):

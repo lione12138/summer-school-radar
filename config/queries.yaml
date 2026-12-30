@@ -34,6 +34,11 @@ recheck_windows:
     end: "2027-01-22"
     urls:
       - https://www.cirgeo.unipd.it/earthsensinglab/earth-sensing-summer-school.html/index2027.html
+  # Edition-specific notices expire here. A recheck still needs fresh evidence and audit.
+  - start: "2027-01-25"
+    end: "2027-02-05"
+    urls:
+      - https://eng-saclay-plant-sciences.hub.inrae.fr/teaching-and-training/summer-schools/summer-school-2027-photosynthesis
 # Each nested pair occupies one slot. Use one wording for both engines
 # over eight completed scans. With one engine, change after four scans.
 queries:

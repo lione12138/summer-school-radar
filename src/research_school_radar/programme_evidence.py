@@ -64,6 +64,16 @@ def _documented_intake(root: Page, pages: dict[str, Page], primary: Candidate | 
     elif primary and primary.type == "summer school" and set(roles) == {"application", "programme"}:
         from .school_timetable import school_timetable
         row = school_timetable(root, application, details, primary)
+    elif (set(roles) in ({"application", "programme"}, {"application", "programme", "support"})
+          and "FAQ" in details.text and "summer" in root.title.lower()
+          and re.search(r"\b(?:accepting applications through|deadline for submitting the applications is)\b",
+                        application.text, re.I)
+          and (reasons in (["research_cohort_unconfirmed"], ["programme_type_unconfirmed"])
+               or (primary and primary.type == "summer_research_programme" and not primary.deadline
+                   and not primary.source_conflicts and not primary.sessions and primary.mode == "uncertain"
+                   and not primary.fee and primary.fee_eur is None and primary.funding_available is None))):
+        from .student_documents import student_intake
+        row = student_intake(root, application, details, support, profile)
     elif primary is not None:
         if (set(roles) != {"programme"} or primary.type != "summer_research_programme"
                 or primary.start_date or primary.end_date or primary.duration_days or not primary.deadline):

@@ -14,7 +14,8 @@ def _free(fee: str, quote: str) -> tuple[str, str] | None:
                      fee, re.I)
             and re.fullmatch(r"(?:in all cases,? )?(?:there (?:is|are) )?(?:no registration fees?|"
                              r"free registration|registration is free)(?: but (?:compulsory|mandatory)|"
-                             r" for the summer school| and limited funds are available for travel and local expenses)?"
+                             r" for (?:the|this) (?:summer|winter|spring|autumn|training) school"
+                             r"| and limited funds are available for travel and local expenses)?"
                              r"[.!]?", quote, re.I)):
         return "Free registration", "免注册费"
     if (re.fullmatch(r"no participation fee", fee, re.I)
@@ -160,7 +161,7 @@ def fee_note(candidate: Candidate, terms: FinancialTerms, quote: str) -> tuple[s
         kind, group = exemption
         name = "注册费" if kind == "registration" else "参与费"
         return f"Free {kind} for {group} students · Other rates not stated", f"{group} 学生免{name} · 其他费率未说明"
-    if rates := student_prices(candidate):
+    if rates := student_prices(candidate, fee_only=True):
         return rates
     if len(terms.fee_options) > 1:
         return _tiers(candidate, terms, quote)
