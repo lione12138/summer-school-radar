@@ -85,6 +85,8 @@
             const date = node("time", item.application_deadline);
             date.dateTime = item.application_deadline;
             info.append(t("Apply by ", "申请截止 "), date);
+            const clock = window.SummaCalendar?.timeLabel?.(item);
+            if (clock) info.append(" · " + clock);
           }
           li.append(info, a);
           items.append(li);

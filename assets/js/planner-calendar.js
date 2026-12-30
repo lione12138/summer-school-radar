@@ -19,6 +19,32 @@
     }
     return output;
   }
+  function cutoff(record) {
+    const clock = record?.application_cutoff;
+    if (!clock || record.application_status !== "open" || record.sessions?.length ||
+        !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:00Z$/.test(clock.utc) ||
+        !Number.isFinite(Date.parse(clock.utc)) || new Date(clock.utc).toISOString() !== clock.utc.slice(0, -1) + ".000Z" ||
+        !/^[0-2]\d:[0-5]\d [A-Za-z ]+$/.test(clock.official) ||
+        !/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(clock.beijing)) return null;
+    return clock;
+  }
+  function timeLabel(record) {
+    const clock = cutoff(record);
+    if (!clock) return "";
+    return clock.official + " · " + t(clock.utc.slice(5,16).replace("T"," ") + " UTC",
+      "北京时间 " + clock.beijing.slice(5));
+  }
+  function interval(event) {
+    const clock = !event.session && cutoff(event.record);
+    if (clock && event.record.application_deadline === event.date) {
+      const start = Date.parse(clock.utc);
+      const stamp = ms => new Date(ms).toISOString().replace(/[-:]/g, "").replace(".000Z", "Z");
+      return ["DTSTART:" + stamp(start), "DTEND:" + stamp(start + 60000)];
+    }
+    const next = new Date(event.date);
+    next.setUTCDate(next.getUTCDate() + 1);
+    return ["DTSTART;VALUE=DATE:" + icsDate(event.date), "DTEND;VALUE=DATE:" + icsDate(iso(next))];
+  }
   function deadlines(records, today) {
     const events = [];
     for (const record of records) {
@@ -39,10 +65,8 @@
     const stamp = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+Z$/, "Z");
     const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Summa//Application Calendar//EN", "CALSCALE:GREGORIAN"];
     for (const event of events) {
-      const next = new Date(event.date);
-      next.setUTCDate(next.getUTCDate() + 1);
       lines.push("BEGIN:VEVENT", "UID:" + encodeURIComponent(event.id) + "-" + event.index + "@summa",
-        "DTSTAMP:" + stamp, "DTSTART;VALUE=DATE:" + icsDate(event.date), "DTEND;VALUE=DATE:" + icsDate(iso(next)),
+        "DTSTAMP:" + stamp, ...interval(event),
         "SUMMARY:" + escape(t("Application deadline · ", "申请截止 · ") + event.title),
         "DESCRIPTION:" + escape(t("Verify the exact cutoff on the official page.", "请在官网核对具体截止时间。") + "\n" + event.url),
         "TRANSP:TRANSPARENT");
@@ -93,6 +117,8 @@
         const li = node("li"), link = node("a", event.title);
         link.href = event.url;
         li.append(link);
+        const clock = timeLabel(event.record);
+        if (clock) li.append(node("small", " · " + clock));
         group.append(li);
       }
     }
@@ -100,5 +126,5 @@
     month.onchange = () => draw(false);
     draw(false);
   }
-  window.SummaCalendar = {render, calendarFile, deadlines};
+  window.SummaCalendar = {render, calendarFile, deadlines, timeLabel};
 })();

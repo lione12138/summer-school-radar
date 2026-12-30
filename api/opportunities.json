@@ -425,8 +425,8 @@
       ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "travel grant, stipend · amount not stated",
-      "financial_summary_zh": "差旅资助、津贴 · 金额未说明",
+      "financial_summary": "Round-trip travel covered · Shared housing arranged · Stipend intended to cover rent and living costs",
+      "financial_summary_zh": "承担往返差旅费 · 安排合租公寓，津贴用于支付房租和基本生活费",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -649,6 +649,11 @@
       "duration_days": 54,
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
+      "application_cutoff": {
+        "utc": "2027-02-01T23:59:00Z",
+        "official": "23:59 GMT",
+        "beijing": "2027-02-02 07:59"
+      },
       "application_status": "open",
       "access_flags": [
         "europe_enrolment"
@@ -1099,6 +1104,11 @@
       "duration_days": 57,
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
+      "application_cutoff": {
+        "utc": "2027-02-02T07:59:00Z",
+        "official": "23:59 PT",
+        "beijing": "2027-02-02 15:59"
+      },
       "application_status": "open",
       "access_flags": [
         "us_enrolment"
@@ -1383,6 +1393,11 @@
       "duration_days": 64,
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
+      "application_cutoff": {
+        "utc": "2027-02-01T06:00:00Z",
+        "official": "15:00 JST",
+        "beijing": "2027-02-01 14:00"
+      },
       "application_status": "open",
       "access_flags": [
         "asia_enrolment"
@@ -1516,10 +1531,17 @@
       "duration_days": 40,
       "flexible_research_dates": false,
       "application_deadline": "2027-01-04",
+      "application_cutoff": {
+        "utc": "2027-01-04T03:00:00Z",
+        "official": "12:00 JST",
+        "beijing": "2027-01-04 11:00"
+      },
       "application_status": "open",
       "access_flags": [],
       "application_checks": [
-        "study"
+        "study",
+        "documents",
+        "references"
       ],
       "application_brief": [
         {
@@ -1529,6 +1551,22 @@
           "url": "https://www.nig.ac.jp/en/students/nig-intern/",
           "label": "Age and enrolment",
           "label_zh": "年龄与学籍"
+        },
+        {
+          "key": "documents",
+          "en": "Write up to 500 words in English on your motivation. Upload an English CV and a scan of your latest university transcript.",
+          "zh": "用英文写一份不超过 500 词的动机陈述，并上传英文简历和最新的本科或研究生成绩单扫描件。",
+          "url": "https://www.nig.ac.jp/en/students/application-guideline/",
+          "label": "Documents",
+          "label_zh": "申请材料"
+        },
+        {
+          "key": "references",
+          "en": "Ask two teachers before registering. Enter their names and email addresses so NIG can send each a link. Both letters are due by noon JST on January 4, 2027.",
+          "zh": "注册前先征得两位老师同意，填写姓名和邮箱后，系统会向两人发送邀请。两封信均须在 2027 年 1 月 4 日日本时间中午 12 点前提交。",
+          "url": "https://www.nig.ac.jp/en/students/application-guideline/",
+          "label": "References",
+          "label_zh": "推荐要求"
         },
         {
           "key": "accommodation",
@@ -1661,8 +1699,8 @@
       ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "Fee not stated · Waived fees of tuition, registration and on-campus housing",
-      "financial_summary_zh": "学费减免、住宿资助 · 覆盖条件以官网为准",
+      "financial_summary": "Tuition, registration and campus housing fees waived",
+      "financial_summary_zh": "免学费、注册费及校内住宿费",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -1895,8 +1933,8 @@
       ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "travel grant, financial support · amount not stated",
-      "financial_summary_zh": "差旅资助、经济资助 · 金额未说明",
+      "financial_summary": "Participation, housing and meals covered for all participants · Travel support",
+      "financial_summary_zh": "所有学员均免参加费用，含食宿，另有差旅支持",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -1983,6 +2021,11 @@
       "duration_days": 61,
       "flexible_research_dates": false,
       "application_deadline": "2027-01-22",
+      "application_cutoff": {
+        "utc": "2027-01-22T14:00:00Z",
+        "official": "08:00 Central Time",
+        "beijing": "2027-01-22 22:00"
+      },
       "application_status": "open",
       "access_flags": [
         "us_enrolment"
@@ -3245,8 +3288,8 @@
       ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "stipend · amount not stated",
-      "financial_summary_zh": "津贴 · 金额未说明",
+      "financial_summary": "Amgen Scholars · Round-trip flights to Beijing, tuition, housing and campus meal allowance · Stipend amount unspecified",
+      "financial_summary_zh": "Amgen Scholars 可获往返 Beijing 的机票、学费、住宿及校内餐补 · 津贴金额未说明",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -3432,6 +3475,11 @@
       "duration_days": 45,
       "flexible_research_dates": false,
       "application_deadline": "2027-01-24",
+      "application_cutoff": {
+        "utc": "2027-01-25T06:59:00Z",
+        "official": "23:59 MST",
+        "beijing": "2027-01-25 14:59"
+      },
       "application_status": "open",
       "access_flags": [
         "us_status"
@@ -3473,8 +3521,8 @@
       ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "$4000 for 6 weeks",
-      "financial_summary_zh": "6 周共 $4000",
+      "financial_summary": "$4000 for 6 weeks · Housing support · Travel support",
+      "financial_summary_zh": "6 周共 $4000 · 住宿支持 · 差旅支持",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -3599,8 +3647,8 @@
       ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "$700 per week for 10 weeks",
-      "financial_summary_zh": "每周 $700，共 10 周",
+      "financial_summary": "$700 per week for 10 weeks · Travel support",
+      "financial_summary_zh": "每周 $700，共 10 周 · 差旅支持",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -3910,8 +3958,8 @@
       ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "$650 per week · Final payment after submission of the research paper",
-      "financial_summary_zh": "每周 $650，提交研究论文后发放最后一笔款项",
+      "financial_summary": "$650 per week · Final payment after submission of the research paper · University dormitory housing · Food allowance $175 per week · Travel up to $930",
+      "financial_summary_zh": "每周 $650，提交研究论文后发放最后一笔款项 · 提供大学宿舍 · 每周餐补 $175 · 差旅补助最高 $930",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -4068,8 +4116,8 @@
       ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "Living allowance of $2,240 in two payments",
-      "financial_summary_zh": "生活津贴共 $2,240，分两次发放",
+      "financial_summary": "Living allowance of $2,240 in two payments · Single room in university housing · Reimbursement up to $350 for flights or $250 for driving a personal vehicle to Athens",
+      "financial_summary_zh": "生活津贴共 $2,240，分两次发放 · 提供学校宿舍单人间 · 乘机报销上限 $350 · 驾驶私家车前往 Athens 的报销上限 $250",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -4222,8 +4270,8 @@
       ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "$5,000 payment · Food and living expenses at your expense",
-      "financial_summary_zh": "补助 $5,000 · 餐食及其他生活开支自理",
+      "financial_summary": "$5,000 payment · Food and living expenses at your expense · Free accommodation provided · Travel support",
+      "financial_summary_zh": "补助 $5,000 · 餐食及其他生活开支自理 · 提供免费住宿 · 差旅支持",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -5481,8 +5529,8 @@
       ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "$7,000 stipend",
-      "financial_summary_zh": "津贴 $7,000",
+      "financial_summary": "$7,000 stipend · Campus apartment provided · Travel allowance provided",
+      "financial_summary_zh": "津贴 $7,000 · 提供校内公寓 · 提供差旅补贴",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -5624,8 +5672,8 @@
       ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "$6,300 stipend",
-      "financial_summary_zh": "津贴 $6,300",
+      "financial_summary": "$6,300 stipend · Housing provided · $700 meal card",
+      "financial_summary_zh": "津贴 $6,300 · 提供住宿 · 餐卡 $700",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -5824,7 +5872,9 @@
       "application_status": "open",
       "access_flags": [],
       "application_checks": [
-        "aid"
+        "aid",
+        "documents",
+        "references"
       ],
       "application_brief": [
         {
@@ -5834,6 +5884,22 @@
           "url": "https://biosciences.stanford.edu/pathways/ssrp-amgen-scholars-program/criteria-and-application-requirements/",
           "label": "Funding eligibility",
           "label_zh": "资助资格"
+        },
+        {
+          "key": "documents",
+          "en": "Complete the essay responses and upload your résumé or CV and unofficial college transcripts in the online application by February 1.",
+          "zh": "请在 2 月 1 日截止前完成申请短文，在网申系统上传简历和非正式大学成绩单。",
+          "url": "https://biosciences.stanford.edu/pathways/ssrp-amgen-scholars-program/criteria-and-application-requirements/",
+          "label": "Documents",
+          "label_zh": "申请材料"
+        },
+        {
+          "key": "references",
+          "en": "The online application must include two letters of recommendation. Check that both are in the application by the February 1 deadline.",
+          "zh": "网申材料包括两封推荐信。请在 2 月 1 日截止前确认两封信都已提交。",
+          "url": "https://biosciences.stanford.edu/pathways/ssrp-amgen-scholars-program/criteria-and-application-requirements/",
+          "label": "References",
+          "label_zh": "推荐要求"
         },
         {
           "key": "pay",
@@ -5870,8 +5936,8 @@
       ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "$4,800 stipend and a flex card",
-      "financial_summary_zh": "津贴 $4,800，另提供 Flex 卡",
+      "financial_summary": "$4,800 stipend and a flex card · Summer housing provided · Meals provided · Travel to and from Stanford",
+      "financial_summary_zh": "津贴 $4,800，另提供 Flex 卡 · 提供暑期住宿 · 提供餐食 · 提供往返 Stanford 的交通",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -6001,8 +6067,8 @@
       ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "$7,000 for 10 weeks, plus housing allowance",
-      "financial_summary_zh": "10 周共 $7,000，住宿补贴另计",
+      "financial_summary": "$7,000 for 10 weeks, plus housing allowance · Housing allowance $3,000",
+      "financial_summary_zh": "10 周共 $7,000，住宿补贴另计 · 住宿补贴 $3,000",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -6648,8 +6714,8 @@
       ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "$6,000 stipend",
-      "financial_summary_zh": "津贴 $6,000",
+      "financial_summary": "$6,000 stipend · Travel allowance provided",
+      "financial_summary_zh": "津贴 $6,000 · 提供差旅补贴",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -6924,8 +6990,8 @@
       ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "Stipend and food allowance combined $7,800",
-      "financial_summary_zh": "津贴与餐补合计 $7,800",
+      "financial_summary": "Stipend and food allowance combined $7,800 · Reasonable travel expenses to and from Madison",
+      "financial_summary_zh": "津贴与餐补合计 $7,800 · 支持往返 Madison 的合理差旅开支",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -7100,8 +7166,8 @@
       ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "$7,000 stipend plus $1,400 meal allowance",
-      "financial_summary_zh": "津贴 $7,000，另有餐补 $1,400",
+      "financial_summary": "$7,000 stipend plus $1,400 meal allowance · Air-conditioned campus housing · Travel to Pittsburgh at the start and back at the end",
+      "financial_summary_zh": "津贴 $7,000，另有餐补 $1,400 · 提供带空调的校内住宿 · 承担项目开始和结束时往返 Pittsburgh 的交通费",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -7489,8 +7555,8 @@
       ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "$7,000 stipend",
-      "financial_summary_zh": "津贴 $7,000",
+      "financial_summary": "$7,000 stipend · Free housing during the residential stay · Free meals during the residential stay",
+      "financial_summary_zh": "津贴 $7,000 · 驻校期间提供免费住宿 · 驻校期间提供免费餐食",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -7933,7 +7999,9 @@
       "application_status": "open",
       "access_flags": [],
       "application_checks": [
-        "study"
+        "study",
+        "documents",
+        "references"
       ],
       "application_brief": [
         {
@@ -7943,6 +8011,22 @@
           "url": "https://tnbrc.tulane.edu/summer-research-program",
           "label": "Age and enrolment",
           "label_zh": "年龄与学籍"
+        },
+        {
+          "key": "documents",
+          "en": "Upload a cover letter, résumé and unofficial transcripts as PDFs. Ask your college to email official transcripts directly to the programme.",
+          "zh": "在申请系统上传 PDF 版求职信、简历和非正式成绩单。另请所在学校将正式成绩单直接发到项目邮箱。",
+          "url": "https://tnbrc.tulane.edu/summer-research-program",
+          "label": "Documents",
+          "label_zh": "申请材料"
+        },
+        {
+          "key": "references",
+          "en": "Ask two referees to email their letters directly to summerprog_tnbrc@tulane.edu. Referees may include employers, professors or peers.",
+          "zh": "请两位推荐人各自把推荐信发至 summerprog_tnbrc@tulane.edu。推荐人可以是雇主、教授或同辈。",
+          "url": "https://tnbrc.tulane.edu/summer-research-program",
+          "label": "References",
+          "label_zh": "推荐要求"
         },
         {
           "key": "pay",
@@ -8294,8 +8378,8 @@
       ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "After completion · Bay Area colleges (ACS) $5,000 · Other colleges (NCI R25) $6,000",
-      "financial_summary_zh": "完成后发放 · 湾区院校学生（ACS）$5,000 · 湾区以外院校学生（NCI R25）$6,000",
+      "financial_summary": "After completion · Bay Area colleges (ACS) $5,000 · Other colleges (NCI R25) $6,000 · No housing assistance for ACS · $1,000 available for NCI R25",
+      "financial_summary_zh": "完成后发放 · 湾区院校学生（ACS）$5,000 · 湾区以外院校学生（NCI R25）$6,000 · ACS 不含住宿补助 · NCI R25 可获 $1,000 住宿补助",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -8923,8 +9007,8 @@
       ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "Visiting students $6,500 · UT Austin students $7,500",
-      "financial_summary_zh": "外校学生 $6,500 · UT Austin 学生 $7,500",
+      "financial_summary": "Visiting students $6,500 · UT Austin students $7,500 · Visiting students only · Campus housing · Visiting students only · Meal card · Travel support listed for visiting students",
+      "financial_summary_zh": "外校学生 $6,500 · UT Austin 学生 $7,500 · 仅外校学生享有校内住宿 · 仅外校学生享有餐卡 · 官网列明外校学生可获差旅支持",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -9058,8 +9142,8 @@
       ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "$7,000 stipend",
-      "financial_summary_zh": "津贴 $7,000",
+      "financial_summary": "$7,000 stipend · Housing support",
+      "financial_summary_zh": "津贴 $7,000 · 住宿支持",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -9190,8 +9274,8 @@
       ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "$7,000 stipend",
-      "financial_summary_zh": "津贴 $7,000",
+      "financial_summary": "$7,000 stipend · Housing support · Travel support",
+      "financial_summary_zh": "津贴 $7,000 · 住宿支持 · 差旅支持",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -9337,8 +9421,8 @@
       ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "$5,800 stipend",
-      "financial_summary_zh": "津贴 $5,800",
+      "financial_summary": "$5,800 stipend · Housing support · Meal support · Travel support",
+      "financial_summary_zh": "津贴 $5,800 · 住宿支持 · 餐食支持 · 差旅支持",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -9472,8 +9556,8 @@
       ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "Fee not stated · Interns will be given a stipend for the summer. Housing and travel expenses will be covered.",
-      "financial_summary_zh": "津贴 · 金额未说明",
+      "financial_summary": "Stipend amount unspecified · Housing and travel expenses covered",
+      "financial_summary_zh": "津贴金额未说明 · 项目承担住宿及差旅费",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -11039,6 +11123,11 @@
       "duration_days": 62,
       "flexible_research_dates": false,
       "application_deadline": "2027-01-11",
+      "application_cutoff": {
+        "utc": "2027-01-11T22:00:00Z",
+        "official": "23:00 CET",
+        "beijing": "2027-01-12 06:00"
+      },
       "application_status": "open",
       "access_flags": [],
       "application_checks": [
@@ -11080,8 +11169,8 @@
       ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "Net stipend of about €820 per month",
-      "financial_summary_zh": "每月税后津贴约 €820",
+      "financial_summary": "Net stipend of about €820 per month · Housing support · Selected fellows · Round-trip reimbursement and a Vienna public transport card",
+      "financial_summary_zh": "每月税后津贴约 €820 · 住宿支持 · 入选者可报销往返 Vienna 的差旅费，并获当地公交卡",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -11173,6 +11262,11 @@
       "duration_days": 92,
       "flexible_research_dates": false,
       "application_deadline": "2027-01-11",
+      "application_cutoff": {
+        "utc": "2027-01-11T22:00:00Z",
+        "official": "23:00 CET",
+        "beijing": "2027-01-12 06:00"
+      },
       "application_status": "open",
       "access_flags": [
         "enrolment_list"
@@ -11224,8 +11318,8 @@
       ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "Net stipend of about €820 per month",
-      "financial_summary_zh": "每月税后津贴约 €820",
+      "financial_summary": "Net stipend of about €820 per month · Housing support · Selected fellows · Round-trip reimbursement and a Vienna public transport card",
+      "financial_summary_zh": "每月税后津贴约 €820 · 住宿支持 · 入选者可报销往返 Vienna 的差旅费，并获当地公交卡",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -11606,8 +11700,8 @@
       ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "accommodation support · Check award terms",
-      "financial_summary_zh": "住宿资助 · 覆盖条件以官网为准",
+      "financial_summary": "Housing and meals covered · Up to €350 for travel to Belgium",
+      "financial_summary_zh": "项目承担食宿费 · 前往 Belgium 的差旅补助最高 €350",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -12023,6 +12117,11 @@
       "duration_days": 5,
       "flexible_research_dates": false,
       "application_deadline": "2027-02-15",
+      "application_cutoff": {
+        "utc": "2027-02-15T22:30:00Z",
+        "official": "23:30 CET",
+        "beijing": "2027-02-16 06:30"
+      },
       "application_status": "open",
       "access_flags": [
         "partner_institution"
@@ -12976,6 +13075,11 @@
       "duration_days": 5,
       "flexible_research_dates": false,
       "application_deadline": "2027-02-08",
+      "application_cutoff": {
+        "utc": "2027-02-09T06:59:00Z",
+        "official": "23:59 Mountain Time",
+        "beijing": "2027-02-09 14:59"
+      },
       "application_status": "open",
       "access_flags": [],
       "application_checks": [],
@@ -13148,8 +13252,8 @@
       ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "fee waiver · Check official coverage conditions",
-      "financial_summary_zh": "费用减免 · 覆盖条件以官网为准",
+      "financial_summary": "All admitted applicants receive a fee waiver plus housing and travel aid · Amounts unspecified",
+      "financial_summary_zh": "所有录取者均获费用减免及住宿和差旅补助，补助金额未说明",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
