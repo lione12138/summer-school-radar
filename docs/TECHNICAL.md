@@ -814,10 +814,22 @@ links in both directions with the public API and localized editions.
 
 The directory, saved searches and planner use the same applicant conditions.
 `application_conditions.py` checks the edition, source and evidence once per
-projection. The directory's `access` filter matches one of the API's
+projection. The directory's individual `access` options match the API's
 `access_flags`. An empty list maps to `access=unconfirmed`, which never
 matches `access=worldwide`. A preference can coexist with a global invitation.
 The location of the school alone says nothing about who may apply.
+
+`access=international` combines explicit worldwide invitations with documented
+routes for international students. Some require a particular visa, enrolment
+or a limited place. Work authorization alone, unspecified exceptions and
+regional preferences do not establish an international route. The directory
+and planner read the same `INTERNATIONAL_ROUTES` list from the generated HTML.
+The API retains the precise evidence flags. Each edition counts once.
+
+Funding links keep the other filters and reset pagination. Counts for each
+funding tier and applicant option preview the confirmed results of changing
+just that filter. Missing months and other unavailable options on saved
+URLs remain visible as removable conditions with no matches.
 
 The independent `condition` filter matches `application_checks`. Use
 `condition=study` for a documented age or enrolment condition and

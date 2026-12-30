@@ -17,6 +17,24 @@ from .urls import safe_external_url
 
 _ACCESS = {
     "worldwide": ("Applications welcome worldwide", "面向全球申请"),
+    "international_invited": ("International undergraduate and graduate students are welcome",
+                               "欢迎国际本科生和研究生申请"),
+    "developing_country_priority": (
+        "Mainly for students and faculty based in IMU-listed developing countries · "
+        "A few places for students from other countries",
+        "主要面向在 IMU 所列发展中国家学习或任教的学生和科研教师，其他国家的学生也有少量名额",
+    ),
+    "outside_japan_enrolment": ("Enrolment at a university outside Japan required", "须在日本以外的大学就读"),
+    "alliance_priority": ("PhD students and postdocs · Priority for those affiliated with Circle U.",
+                          "面向博士生和博士后，Circle U. 联盟成员院校申请者优先"),
+    "member_country_audience": ("Applicants should come from or study in a country with a member society",
+                                "申请者应来自指定学会成员所在国，或在该国就读"),
+    "institutional_affiliation": ("Formal institutional affiliation required from application to programme end",
+                                  "从申请到项目结束须保持正式的机构隶属关系"),
+    "asia_pacific_audience": ("For applicants in Asia-Pacific · Check the regional criteria",
+                              "面向亚太地区申请人，请核对地区范围"),
+    "us_status_or_study": ("US citizen, permanent resident or student at a US institution",
+                           "须为美国公民、永久居民，或在美国院校就读"),
     "nationality_priority": ("Preference by nationality or region", "部分国籍或地区的申请者优先"),
     "us_status": ("US citizenship or residency rules apply", "须符合美国公民或居留身份要求"),
     "us_enrolment": ("Enrolment at a US institution", "要求在美国院校就读"),

@@ -3,9 +3,10 @@ from datetime import date
 
 import pytest
 
+from research_school_radar.applicant_evidence import SCOPE, attach_applicant_conditions
 from research_school_radar.extract import sample_candidate
 from research_school_radar.models import Page, Source
-from research_school_radar.registered_audience import registered_audience
+from research_school_radar.registered_audience import registered_audience, us_status_or_study
 from research_school_radar.run_date import evaluation_date
 from research_school_radar.utils import html_to_text
 
@@ -109,3 +110,58 @@ def test_edition_and_literal_quote_must_agree_with_scanner_text(row):
     assert not registered_audience(call, replace(row, title=TITLE + " 2026"))
     assert not registered_audience(call, replace(row, start_date=date(2027, 6, 15)))
     assert not registered_audience(call, replace(row, source_url=HOME + "/other"))
+
+
+INTRO = "This program is open to undergraduate students studying chemistry."
+ROUTES = ("In order to be elligible for this program, studetns must either be a current US "
+          "citizen/permanent resident, or must be studying at a US-based institution.")
+PARAGRAPH = f"<p><strong>Eligibility</strong></p><p>{INTRO} {ROUTES}</p>"
+
+
+def test_an_alternative_admission_path_is_a_literal_continuation(row):
+    row = replace(row, eligibility=INTRO, evidence_sources={"eligibility": HOME})
+    call = page(PARAGRAPH + "<p><strong>Benefits</strong></p><p>A housing allowance.</p>")
+    assert registered_audience(call, row, supplement=True) == ROUTES
+    assert us_status_or_study(ROUTES)
+    assert us_status_or_study("Applicants must either be a U.S. citizen or permanent resident "
+                              "or be studying at a U.S.-based university.")
+    assert not us_status_or_study("For a grant, " + ROUTES)
+    assert not us_status_or_study(ROUTES.replace("or must", "and must"))
+    assert not us_status_or_study(ROUTES + " Waivers are available.")
+    assert not registered_audience(call, replace(row, evidence_sources={}), supplement=True)
+    assert not registered_audience(call, replace(row, eligibility=INTRO[:-1]), supplement=True)
+    assert not registered_audience(replace(call, text=call.text.replace(INTRO, "")), row, supplement=True)
+    funded = INTRO.replace("program", "scholarship program")
+    assert not registered_audience(page(PARAGRAPH.replace(INTRO, funded)),
+                                   replace(row, eligibility=funded), supplement=True)
+    assert row.eligibility == INTRO
+
+
+def test_alternative_route_remains_separate_from_the_primary_audience(row):
+    call = page(PARAGRAPH)
+    call = replace(call, source=replace(call.source, follow_links=False))
+    row = replace(row, eligibility=INTRO, evidence_sources={"eligibility": HOME}, eligibility_zh="",
+                  registry_id=call.source.source_id, deadline_status="open")
+    attach_applicant_conditions(row, [call])
+    assert row.eligibility == INTRO and row.evidence_sources["eligibility"] == HOME
+    assert row.evidence_excerpts[SCOPE] == ROUTES and row.evidence_sources[SCOPE] == HOME
+    missing = replace(row, evidence_excerpts={}, evidence_sources={"eligibility": HOME})
+    attach_applicant_conditions(missing, [replace(call, stale_if_error=True)])
+    assert SCOPE not in missing.evidence_excerpts
+
+
+@pytest.mark.parametrize("block", [
+    PARAGRAPH.replace("Eligibility", "Scholarship eligibility"),
+    PARAGRAPH.replace("students studying", "students currently studying"),
+    PARAGRAPH.replace(" In order", "</p><p>In order"),
+    PARAGRAPH.replace("US-based", "non-US"),
+    PARAGRAPH + "<p>Waivers are possible.</p>",
+    PARAGRAPH + "<h2>Exceptions</h2><p>International students may also apply.</p>",
+    PARAGRAPH + "<h3>Who can apply?</h3>",
+    "<h2>2026 Intake</h2>" + PARAGRAPH,
+    "<div hidden>" + PARAGRAPH + "</div>",
+    PARAGRAPH + "<h2>Another call</h2><p>Application deadline: February 17, 2027</p>",
+])
+def test_alternative_path_cannot_be_detached_from_its_eligibility_block(row, block):
+    row = replace(row, eligibility=INTRO, evidence_sources={"eligibility": HOME})
+    assert not registered_audience(page(block), row, supplement=True)

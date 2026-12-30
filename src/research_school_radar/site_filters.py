@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from collections import Counter
+
 from .application_conditions import ApplicationConditions, application_conditions
 from .audience_facets import LEVELS, audience_levels
 from .browse_topics import candidate_topics, canonical_topics
@@ -11,7 +13,38 @@ from .venue_facets import COUNTRIES, venue_facets
 
 # Keep these values stable when the last matching edition closes. Otherwise
 # a saved query would silently turn into an unfiltered directory.
+# Include explicit invitations and specific routes for international applicants.
+# A work permit requirement or a possible funding exception alone is insufficient.
+INTERNATIONAL_ROUTES = (
+    "worldwide", "international_invited", "international_conditional", "us_f1", "us_visa",
+    "us_limited", "us_accreditation", "us_citizenship_open",
+)
+ACCESS_GROUPS = (
+    ("Application scope", "申请范围概览", ("international", "worldwide", "international_invited",
+                                        "international_conditional", "unconfirmed")),
+    ("Region or country of study", "所在地区与就读地", (
+        "asia_enrolment", "asia_invited", "asia_pacific_audience", "outside_japan_enrolment", "europe_enrolment",
+        "us_enrolment", "africa_audience", "developing_country_priority", "enrolment_list", "member_country_audience",
+    )),
+    ("University or affiliation", "院校与机构", (
+        "partner_institution", "institution_audience", "institutional_affiliation", "alliance_priority",
+        "us_accreditation", "nomination",
+    )),
+    ("Citizenship, residence or visa", "国籍、居留与签证", (
+        "non_chinese", "nationality_or_residence", "nationality_priority", "us_status", "us_status_or_study",
+        "us_limited", "us_exception", "us_citizenship_open", "us_f1", "us_visa", "us_work_authorization",
+    )),
+)
 ACCESS_LABELS = {
+    "international": ("International applicants", "国际生申请机会"),
+    "international_invited": ("International students invited", "欢迎国际本科生和研究生"),
+    "outside_japan_enrolment": ("Study outside Japan", "须在日本以外就读"),
+    "asia_pacific_audience": ("Asia-Pacific applicants", "面向亚太地区"),
+    "member_country_audience": ("Member society countries", "学会成员所在国"),
+    "developing_country_priority": ("IMU developing countries first", "IMU 所列发展中国家优先"),
+    "institutional_affiliation": ("Affiliation required", "须保持机构隶属关系"),
+    "alliance_priority": ("Alliance members first", "联盟成员院校优先"),
+    "us_status_or_study": ("US status or US study", "美国身份或在美就读"),
     "worldwide": ("Worldwide", "面向全球申请"),
     "asia_enrolment": ("Study in Asia required", "须在亚洲院校就读"),
     "asia_invited": ("Asia students invited", "欢迎亚洲院校在读生"),
@@ -81,6 +114,9 @@ def render_filters(candidates: list[Candidate]) -> str:
     if any(not tags for tags in by_candidate):
         topic_options.append({"value": "unknown", "en": "Not confirmed", "zh": "暂未核实"})
     values = [filter_values(c) for c in candidates]
+    scopes = [row["access"].split("|") for row in values]
+    counts = Counter(key for scope in scopes for key in scope)
+    counts["international"] = sum(not set(scope).isdisjoint(INTERNATIONAL_ROUTES) for scope in scopes)
     options = []
     for name, en, zh, labels in [
         ("country", "Country or region", "国家或地区", {key: (key, zh) for key, zh in COUNTRIES.items()}),
@@ -96,6 +132,7 @@ def render_filters(candidates: list[Candidate]) -> str:
     return render_template(
         "components/filters.html", topics=topic_options, options=options,
         access_labels=ACCESS_LABELS, condition_labels=CONDITION_LABELS,
+        access_groups=ACCESS_GROUPS, access_counts=counts, international_routes=INTERNATIONAL_ROUTES,
     )
 
 

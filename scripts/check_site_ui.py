@@ -58,8 +58,9 @@ def fixtures(directory: Path) -> None:
             application_link=f"https://example.org/school-{index}",
             deadline=date.today() + timedelta(days=30), deadline_status="open",
             location="Allan, Jordan", location_zh="约旦阿兰",
-            eligibility="Applicants must be enrolled at a US university.",
-            eligibility_zh="申请人须在美国高校就读。",
+            eligibility=("Open to students worldwide." if index == 16 else
+                         "Applicants must be enrolled at a US university."),
+            eligibility_zh="面向全球学生申请。" if index == 16 else "申请人须在美国高校就读。",
             source_layer="1", funding_available=True, funding_type=["stipend"],
             funding_evidence="Participants receive a stipend of $5,000.", funding_scope="",
             fee="", fee_evidence="", fee_eur=None,
@@ -190,6 +191,25 @@ def check_explore(page, root: str, output: Path | None, label: str) -> tuple[str
     check_page_two(page, total, "tr[data-status]")
     if not total:
         return "", 0
+    if label.startswith("fixture"):
+        shortcut = page.locator("#access-shortcut")
+        expect(shortcut.locator("strong")).to_have_text("1")
+        shortcut.click()
+        expect(page.locator("#international-note")).to_be_visible()
+        expect(page.locator("tr[data-status]")).to_have_count(1)
+        expect(page.locator("[data-tier=funded] strong")).to_have_text("1")
+        shortcut.click()
+        expect(page.locator("#filter-access")).to_have_value("worldwide")
+        page.locator("[data-tier=funded]").click()
+        expect(page.locator("#filter-access")).to_have_value("worldwide")
+        expect(page.locator("#filter-funding")).to_have_value("funded")
+        expect(page.locator("tr[data-status]")).to_have_count(1)
+        page.goto(root + "explore.html?access=worldwide&month=2000-01")
+        expect(page.locator("#filter-empty")).to_be_visible()
+        expect(page.locator("#filter-month")).to_have_value("2000-01")
+        page.locator("#active-filters button").filter(has_text="2000-01").click()
+        expect(page.locator("tr[data-status]")).to_have_count(1)
+        page.goto(root + "explore.html")
     if page.viewport_size["width"] <= 920:
         page.locator("#filter-mobile-toggle").click()
         expect(page.locator("#filter-topic")).to_be_visible()

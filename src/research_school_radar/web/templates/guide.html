@@ -53,6 +53,10 @@
       <nav class="subject-index" aria-labelledby="guide-contents">
         <h2 id="guide-contents">{{ say("By funding", "按资助类型浏览") }}</h2>
         {% for key, entries in groups %}<a href="#{{ key }}">{{ tier_label(key) }}<span>{{ entries|length }}</span></a>{% endfor %}
+        {% if worldwide %}
+        <a class="return-link" href="../explore.html?access=worldwide">{{ say("Filter worldwide calls", "筛选全球开放项目") }}{{ icon("arrow") }}</a>
+        <a class="return-link" href="../explore.html?access=international">{{ say("More international options", "更多国际生申请机会") }}{{ icon("arrow") }}</a>
+        {% endif %}
         <a class="return-link" href="../funding.html"><span data-i18n="guide.funding">Funding and fees</span>{{ icon("arrow") }}</a>
       </nav>
       <div>

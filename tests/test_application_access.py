@@ -382,3 +382,93 @@ def test_work_authorization_does_not_imply_citizenship_a_visa_offer_or_local_enr
 ])
 def test_no_inference_from_historic_overseas_awards_and_visa_examples(text):
     assert access_flags(text) == []
+
+
+@pytest.mark.parametrize("restriction", [
+    "Applicants must be Chinese nationals.",
+    "Applicants must live in France.",
+    "Applicants need to reside in the UK.",
+    "Applicants must attend a Canadian university.",
+    "Only EU residents can apply for this funded program.",
+    "Only UK citizens may apply to the fully funded school.",
+])
+def test_programme_restrictions_override_a_general_invitation(restriction):
+    assert "worldwide" not in access_flags("The program is open to students worldwide. " + restriction)
+
+
+@pytest.mark.parametrize("award", [
+    "Only German nationals can receive scholarships.",
+    "Applicants must live in France to receive a travel grant.",
+    "Only EU residents can apply for the scholarship.",
+])
+def test_programme_admission_remains_worldwide_if_only_the_grant_is_restricted(award):
+    assert access_flags("The program is open to students worldwide. " + award) == ["worldwide"]
+
+
+IMU_AUDIENCE = (
+    "schools are primarily aimed at students and teacher-researchers based in developing countries "
+    "(as defined by the IMU ), but a small number of students from other countries may also attend."
+)
+ENROLMENT = (
+    "Applicants must be currently enrolled as an undergraduate or graduate student "
+    "( Bachelor’s or Master’s program) at a university outside Japan."
+)
+AFFILIATION = (
+    "Applicants must maintain an official institutional affiliation from the time of application "
+    "through the end of the Summer Program."
+)
+REGION = "Open to: Asia-Pacific. Postdoctoral Fellows PhD Students Master Students Bachelor Students Medical Doctors (MD)"
+INVITED = (
+    "The BGU Summer Archaeology Program welcomes international undergraduate and graduate students "
+    "from all academic backgrounds who are interested in archaeology, history, or related fields."
+)
+MEMBERS = "Candidates should: Be from, or be studying in, a EURO member society country."
+PRIORITY = "PhD students and postdoctoral researchers, with priority given to those affiliated with Circle U."
+
+
+@pytest.mark.parametrize(("text", "expected"), [
+    (IMU_AUDIENCE, "developing_country_priority"),
+    (IMU_AUDIENCE + " Funding is limited to participants from developing countries.", "developing_country_priority"),
+    (ENROLMENT, "outside_japan_enrolment"),
+    (PRIORITY, "alliance_priority"),
+    (PRIORITY + " member universities.", "alliance_priority"),
+    (MEMBERS + " Preference will be given to applicants in the first two years of their PhD.", "member_country_audience"),
+    (AFFILIATION, "institutional_affiliation"),
+    (REGION, "asia_pacific_audience"),
+    (INVITED, "international_invited"),
+])
+def test_distinct_audiences_are_not_universal_or_citizenship_requirements(text, expected):
+    assert access_flags(text) == [expected]
+
+
+@pytest.mark.parametrize("text", [
+    IMU_AUDIENCE.split(", but")[0],
+    IMU_AUDIENCE.replace("may also attend", "are not eligible"),
+    "Only participants from developing countries (as defined by the IMU) are eligible for funding.",
+    ENROLMENT.replace("outside Japan", "in or outside Japan"),
+    ENROLMENT.replace("Applicants", "Scholarship applicants"),
+    "Travel grants for " + PRIORITY,
+    MEMBERS.replace("Be from, or be studying in", "Be studying in"),
+    AFFILIATION.replace("Applicants", "Fellowship recipients"),
+    "Travel award " + REGION,
+    REGION.replace("Asia-Pacific", "Asia-Pacific and Europe"),
+    INVITED.replace("students", "speakers"),
+    "Last year " + INVITED,
+    INVITED + " International students are not eligible this year.",
+])
+def test_do_not_promote_awards_history_or_incomplete_audience_clauses(text):
+    assert access_flags(text) == []
+
+
+def test_one_alternative_never_becomes_two_mandatory_us_conditions():
+    assert access_flags(
+        "In order to be elligible for this program, studetns must either be a current US citizen/permanent "
+        "resident, or must be studying at a US-based institution."
+    ) == ["us_status_or_study"]
+    assert access_flags(
+        "Applicants must either be a US citizen or permanent resident or be studying at a US-based institution."
+    ) == ["us_status_or_study"]
+    assert access_flags(
+        "For funding, applicants must either be a US citizen or permanent resident or be studying "
+        "at a US-based institution."
+    ) == []

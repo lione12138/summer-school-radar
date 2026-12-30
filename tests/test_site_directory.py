@@ -9,6 +9,7 @@ from research_school_radar.extract import sample_candidate
 from research_school_radar.filter import apply_hard_filters
 from research_school_radar.site import write_site
 from research_school_radar.site_integrity import validate_site
+from research_school_radar.site_filters import ACCESS_LABELS, INTERNATIONAL_ROUTES
 
 
 def test_directory_pagination_and_index_are_the_same_approved_editions(tmp_path):
@@ -48,7 +49,16 @@ def test_directory_pagination_and_index_are_the_same_approved_editions(tmp_path)
         assert second.select_one('a[rel="prev"]')["href"] == "explore.html"
         assert len(first.select("tr[data-edition]")) == 15
         assert first.select_one('#filter-condition option[value="aid"]')
-        assert first.select_one('#filter-access option[value="worldwide"]')
+        access = first.select_one("#filter-access")
+        labels = [el["value"] for el in access.select("optgroup option")]
+        assert sorted(labels) == sorted(ACCESS_LABELS)
+        assert access.optgroup["label"] == ("申请范围概览" if lang == "zh/" else "Application scope")
+        assert access["data-international"].split("|") == list(INTERNATIONAL_ROUTES)
+        assert access.select_one('option[value="international"]')["data-total"] == "1"
+        assert access.select_one('option[value="unconfirmed"]')["data-total"] == "16"
+        assert access.select_one('option[value="worldwide"]')["data-total"] == "1"
+        assert access.select_one('option[value="us_visa"]')["data-total"] == "0"
+        assert first.select_one("#access-shortcut") and first.select_one("#international-note")
         notes = [tag for doc in (first, second) for tag in doc.select(".call-checks [data-check=access]")]
         assert len(notes) == 1 and notes[0].find_parent("a")["href"].endswith("#application-check")
         assert ("面向全球申请" if lang == "zh/" else "Applications welcome worldwide") in notes[0].get_text()

@@ -57,7 +57,15 @@
         <select id="sort"><option value="" data-i18n="dir.priority">Funding first</option><option value="deadline" data-i18n="dir.due">Earliest deadline</option></select>
       </div>
       {% include "home/index_notice.html" %}
-      <div id="active-filters"></div>
+      <div class="scope-tools">
+        <div id="active-filters"></div>
+        <button type="button" id="access-shortcut" hidden>
+          {{ icon("globe") }} <span data-i18n="filter.international">International applicants</span>
+          <span data-i18n="filter.worldonly" hidden>Worldwide only</span>
+          <strong></strong>
+        </button>
+      </div>
+      <p id="international-note" hidden data-i18n="filter.international.note">Includes worldwide calls and places with enrolment, visa or quota restrictions. Check funding separately.</p>
       <button id="uncertain" class="filter-reset" type="button" hidden></button>
       <p id="filter-empty" class="filter-empty" data-i18n="filter.empty" hidden>No opportunities match these filters.</p>
       <div id="result-rows">{{ opportunity_sections|safe }}</div>

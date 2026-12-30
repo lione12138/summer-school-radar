@@ -33,6 +33,19 @@ _SEPARATE = re.compile(
 )
 
 
+def us_status_or_study(text: str) -> bool:
+    """One alternative, never two independent citizenship and enrolment requirements."""
+    # Retain literal spelling errors in the evidence. Only the introductory
+    # words tolerate transposition or a doubled letter, never the conditions.
+    return bool(re.fullmatch(
+        r"(?:In order to be el{1,2}igible for this program(?:me)?, )?"
+        r"(?:students|studetns|applicants|participants) must either be (?:a )?(?:current )?"
+        r"US citizen(?:/| or (?:a )?)permanent resident,? or (?:must )?be studying at "
+        r"an? US-based (?:institution|college|university)\.?",
+        clean_space(text).replace("U.S.", "US"), re.I,
+    ))
+
+
 def _text(node: Tag) -> str:
     return clean_space(node.get_text(" "))
 
@@ -111,7 +124,29 @@ def _passage(main: Tag) -> str:
     return quote
 
 
-def registered_audience(page: Page, row: Candidate) -> str:
+def _continuation(main: Tag, row: Candidate) -> str:
+    """A second sentence must complete the same, explicitly labelled paragraph."""
+    if (row.evidence_sources.get("eligibility") != row.source_url
+            or row.evidence_excerpts.get("eligibility", row.eligibility) != row.eligibility
+            or re.search(r"\b(?:grant|funding|funded|scholarship|stipend|track|waiver)s?\b", row.eligibility, re.I)
+            or not re.fullmatch(r"(?:This|The) [^.?!]*\bprogram(?:me)? is open to (?:undergraduate |graduate )?"
+                                r"students\b[^.?!]*\.", row.eligibility, re.I)):
+        return ""
+    labels = [h for h in main.select("h1,h2,h3,h4,h5,h6,p") if _LABEL.fullmatch(_text(h))]
+    if len(labels) != 1:
+        return ""
+    paragraph = labels[0].find_next_sibling()
+    if not paragraph or paragraph.name != "p" or not _text(paragraph).startswith(row.eligibility + " "):
+        return ""
+    following = paragraph.find_next_sibling()
+    if following and not (_HEADING.fullmatch(following.name) or re.fullmatch(
+            r"(?:Benefits|How to apply|Application materials|Important dates):?", _text(following), re.I)):
+        return ""
+    quote = _text(paragraph)[len(row.eligibility):].strip()
+    return quote if us_status_or_study(quote) else ""
+
+
+def registered_audience(page: Page, row: Candidate, *, supplement: bool = False) -> str:
     """The caller verifies registry ownership and publication status before extraction."""
     if not page.html or page.stale_if_error or row.source_url != page.url:
         return ""
@@ -121,9 +156,10 @@ def registered_audience(page: Page, row: Candidate) -> str:
     main = _call(doc, row, page)
     if main is None:
         return ""
-    quote = _passage(main)
+    quote = _continuation(main, row) if supplement else _passage(main)
     body = _text(main)
     if (not 20 <= len(quote) <= 1600 or not _REQUIREMENT.search(quote)
+            or supplement and page.text.count(row.eligibility + " " + quote) != 1
             or page.text.count(quote) != 1 or body.count(quote) != 1):
         return ""
     before, _, after = body.partition(quote)

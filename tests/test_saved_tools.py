@@ -15,6 +15,7 @@ from research_school_radar.extract import sample_candidate
 from research_school_radar.site_assets import STATIC_ROOT, read_static_asset
 from research_school_radar.site_detail import render_opportunity_detail
 from research_school_radar.site_saved import write_saved_pages
+from research_school_radar.site_filters import INTERNATIONAL_ROUTES
 from research_school_radar.site_seo import SITE_URL
 
 
@@ -43,6 +44,8 @@ def test_shell_keeps_static_language_links_without_private_data(planner, lang, l
     labels = json.loads(page.select_one("#subscription-list")["data-filter-labels"])
     assert labels["country"]["Italy"] == ["Italy", "意大利"]
     assert labels["level"]["phd"] == ["Doctoral", "博士生"]
+    assert page.select_one("#subscription-list")["data-international"].split("|") == list(INTERNATIONAL_ROUTES)
+    assert labels["access"]["international"][1] == "国际生申请机会"
     assert labels["access"]["unconfirmed"][1] == "申请范围待核实"
     assert labels["condition"]["aid"][1] == "资助资格条件"
     assert labels["funding"]["competitive"][1] == "竞争性资助"
@@ -75,7 +78,10 @@ def _run_script(source: str):
     setup = """
       global.window = {addEventListener() {}};
       global.document = {
-        documentElement: {lang: 'en'}, getElementById() {}, addEventListener() {}, querySelectorAll() { return []; }
+        documentElement: {lang: 'en'}, addEventListener() {}, querySelectorAll() { return []; },
+        getElementById(id) {
+          if (id === 'subscription-list') return {dataset:{international:'__routes__'}};
+        }
       };
       global.location = {search: ''};
       const assert = require('node:assert/strict');
@@ -83,6 +89,7 @@ def _run_script(source: str):
         require('./' + name + '.js');
       const {SummaSaved: saved, SummaSearches: filters, SummaCalendar: cal, SummaTransfer: backup} = window;
     """
+    setup = setup.replace("__routes__", "|".join(INTERNATIONAL_ROUTES))
     run = subprocess.run(
         [node, "-"], input=setup + source, encoding="utf8", capture_output=True,
         cwd=STATIC_ROOT / "js", timeout=10, check=True,
@@ -102,6 +109,25 @@ def test_subscription_query_is_scoped_and_matches_filtered_ids():
       assert.ok(!filters.matches(record,'country=Ita',{}));
       const results = filters.follow([query], [record], {a:'物理学'}, [{edition_id:'a'},{edition_id:'b'}]);
       assert.deepEqual(results[0][1], [{edition_id:'a'}]);
+    """)
+
+
+def test_international_search_counts_explicit_routes_once_and_keeps_conditions():
+    _run_script("""
+      const q = saved.criteria('access=international&funding=funded&page=2');
+      assert.equal(q, 'funding=funded&access=international');
+      const row = {funding:'funded',access:'worldwide|nationality_priority'};
+      assert.ok(filters.matches(row, q, {}));
+      assert.equal(saved.accessValues('worldwide|us_visa').filter(k => k==='international').length, 1);
+      for (const access of ['us_f1','us_limited','international_invited','us_visa','international_conditional']) {
+        assert.ok(filters.matches({...row,access}, q, {}));
+        assert.ok(!filters.matches({...row,access}, 'access=worldwide', {}));
+      }
+      for (const access of ['us_exception','nationality_priority','us_work_authorization','us_status',
+                            'unconfirmed','developing_country_priority','',undefined]) {
+        assert.ok(!filters.matches({...row,access}, q, {}));
+      }
+      assert.ok(!filters.matches({...row,funding:'competitive'}, q, {}));
     """)
 
 

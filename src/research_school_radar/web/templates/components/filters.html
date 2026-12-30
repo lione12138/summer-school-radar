@@ -50,11 +50,22 @@
     ] %}
     <div class="filter-group filter-eligibility">
       <label for="filter-{{ name }}"><span class="lang-en">{{ english }}</span><span class="lang-zh">{{ chinese }}</span></label>
-      <select id="filter-{{ name }}" aria-describedby="eligibility-hint">
+      <select id="filter-{{ name }}" aria-describedby="eligibility-hint"{% if name == "access" %} data-international="{{ international_routes|join('|') }}"{% endif %}>
         <option value="" data-label-en="All" data-label-zh="不限">All</option>
-        {% for value, (en, zh) in labels.items() %}
-        <option value="{{ value }}" data-label-en="{{ en }}" data-label-zh="{{ zh }}">{{ en }}</option>
-        {% endfor %}
+        {% if name == "access" %}
+          {% for group_en, group_zh, members in access_groups %}
+          <optgroup label="{{ group_en }}" data-label-en="{{ group_en }}" data-label-zh="{{ group_zh }}">
+          {% for value in members %}
+            {% set en, zh = labels[value] %}
+            <option value="{{ value }}" data-label-en="{{ en }}" data-label-zh="{{ zh }}" data-total="{{ access_counts[value] }}">{{ en }}</option>
+          {% endfor %}
+          </optgroup>
+          {% endfor %}
+        {% else %}
+          {% for value, (en, zh) in labels.items() %}
+          <option value="{{ value }}" data-label-en="{{ en }}" data-label-zh="{{ zh }}">{{ en }}</option>
+          {% endfor %}
+        {% endif %}
       </select>
       {% if name == "condition" %}
       <small id="eligibility-hint" data-i18n="filter.eligibility">Check admission and funding separately. An unconfirmed scope may still have restrictions.</small>

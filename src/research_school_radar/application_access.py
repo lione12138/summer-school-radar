@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import re
 
+from .registered_audience import us_status_or_study
+
 
 # An invitation to applicants, not to speakers or scholarship recipients.
 _WORLDWIDE = re.compile(
@@ -20,7 +22,9 @@ _RESTRICTED = re.compile(
     r"limited to|last year|past cohorts?|previously|permanent residents?|(?:citizenship|residency|passport) (?:is )?required|"
     r"(?:must|need to) (?:also )?(?:hold|have) "
     r"(?:a |an )?(?:[\w.-]+ ){0,3}(?:citizenship|passport|residency)|"
-    r"(?:must|need to) (?:currently )?be (?:a |an )?(?:[\w.-]+ ){0,3}(?:citizens?|residents?|enrolled|based)|"
+    r"(?:must|need to) (?:currently )?be (?:a |an )?(?:[\w.-]+ ){0,3}(?:citizens?|nationals?|residents?|enrolled|based)|"
+    r"(?:must|need to) (?:currently )?(?:(?:live|reside|work|study) (?:in|within)|"
+    r"attend (?:[\w.-]+ ){0,4}(?:college|university|institution))|"
     r"(?:enrolled|studying|based|residing) (?:at [^.;]{1,45} )?in (?:the )?(?-i:[A-Z])[\w.-]*|"
     r"worldwide (?:from|at|residing in|with an?))\b", re.I,
 )
@@ -33,6 +37,7 @@ _FUNDING = re.compile(
 _FUNDED_ADMISSION = re.compile(
     r"Due to (?-i:[A-Z]{2,10}) funding requirements, (?:our|the|this) program(?:me)? is open only "
     r"to US citizens or permanent residents\.?"
+    r"|Only [\w -]{1,80} (?:can|may) apply (?:for|to) (?:this|the|our) (?:fully )?funded (?:program(?:me)?|school|course)\.?"
     r"|Priority (?:may|will) be given to US citizens and permanent residents for a subset of "
     r"(?:spots|places) because this is a federally funded program(?:me)?(?: that supports [\w ,'-]{1,180})?\.?",
     re.I,
@@ -111,6 +116,14 @@ _INSTITUTION_AUDIENCE = re.compile(
     r"(?-i:[A-Z][a-z]+U|(?:[A-Z][\w'-]+ ){1,4}(?:University|College)) students interested in research"
     r"(?:, with special emphasis on [^.]{1,250})?\.?", re.I,
 )
+_ALLIANCE_PRIORITY = re.compile(
+    r"PhD students and postdoctoral researchers, with priority given to those affiliated with "
+    r"Circle U\.(?: member universities\.?)?", re.I,
+)
+_ASIA_PACIFIC = re.compile(
+    r"Open to: Asia-Pacific\.(?: (?:Postdoctoral Fellows|PhD Students|Master Students|Bachelor Students|"
+    r"Medical Doctors \(MD\)))+\.?", re.I,
+)
 
 _ENROLMENT = {
     "us_enrolment": re.compile(
@@ -126,10 +139,32 @@ _ENROLMENT = {
         rf"\b(?:must be|open only to students who are) (?:currently )?enrolled at an? {_SCHOOL} "
         r"in (?:, )?one of the (?:countries listed|listed countries|following countries)\b", re.I,
     ),
+    "outside_japan_enrolment": re.compile(
+        r"^Applicants must be (?:currently )?enrolled (?:as an undergraduate or graduate student "
+        r"(?:\( ?Bachelor['’]s or Master['’]s program(?:me)? ?\) )?)?at a university outside Japan\.?$", re.I,
+    ),
 }
 # An explicit route for a subset of applicants does not require every applicant
 # to hold the same visa or attend a university in the same region.
 _ROUTES = {
+    "developing_country_priority": re.compile(
+        r"^(?:CIMPA )?schools are primarily aimed at students and teacher-researchers based in developing "
+        r"countries \(as defined by the IMU ?\), but a small number of students from other countries "
+        r"may also attend\.?$", re.I,
+    ),
+    "member_country_audience": re.compile(
+        r"^(?:Candidates|Applicants) should: Be from, or be studying in, an? (?-i:[A-Z]{2,12}) "
+        r"member society country\.?$", re.I,
+    ),
+    "institutional_affiliation": re.compile(
+        r"^Applicants must maintain an official institutional affiliation from the time of application "
+        r"through the end of the (?:summer )?program(?:me)?\.?$", re.I,
+    ),
+    "international_invited": re.compile(
+        r"^(?:The )?(?:(?-i:[A-Z][\w-]+) ){0,5}(?:program(?:me)?|school) welcomes international "
+        r"undergraduate and graduate students from all academic backgrounds"
+        r"(?: who are interested in [\w ,'-]{1,90})?\.?$", re.I,
+    ),
     "international_conditional": re.compile(
         r"^(?:Note: )?International students may apply but participation (?:will be dependent on|is subject to) "
         r"(?:any )?visa, travel,? or research security restrictions\.?$", re.I,
@@ -187,6 +222,8 @@ _ITEM_BREAK = re.compile(
 def access_flags(eligibility: str) -> list[str]:
     """Return distinct hints in a stable order. Silence never implies unrestricted access."""
     original = " ".join((eligibility or "").split())
+    if us_status_or_study(original):
+        return ["us_status_or_study"]
     # The final period also ends the sentence before a separate visa note.
     text = re.sub(r"(?<=work in the )U\.S\.(?= International students )", "US.", original)
     text = re.sub(r"\b(?:U\.S\.(?:A\.)?|United States(?: of America)?\b)", "US", text)
@@ -202,7 +239,9 @@ def access_flags(eligibility: str) -> list[str]:
     ]
     for clause in applicant_clauses:
         if _PREFERENCE.search(clause):
-            if (_GEOGRAPHIC.search(clause)
+            if _ALLIANCE_PRIORITY.fullmatch(clause):
+                flags.add("alliance_priority")
+            elif (_GEOGRAPHIC.search(clause)
                     and not re.search(r"\b(?:no|not|without)\b.{0,30}(?:priority|preference)|"
                                       r"(?:priority|preference).{0,40}\bnot (?:be )?given", clause, re.I)):
                 flags.add("nationality_priority")
@@ -236,6 +275,8 @@ def access_flags(eligibility: str) -> list[str]:
         flags.add("us_accreditation")
     elif re.fullmatch(r"Early[- ]career African researchers\.?", text, re.I):
         flags.add("africa_audience")
+    elif _ASIA_PACIFIC.fullmatch(text):
+        flags.add("asia_pacific_audience")
     elif _INSTITUTION_AUDIENCE.fullmatch(text) and not _FUNDING.search(text):
         flags.add("institution_audience")
     if flags & {"us_f1", "us_visa", "us_exception", "us_limited"} or _US_STATUS_EXCEPTION.search(text):
@@ -243,6 +284,8 @@ def access_flags(eligibility: str) -> list[str]:
     if _US_SCHOOL_EXCEPTION.search(text):
         flags.discard("us_enrolment")
     invitation = ". ".join(applicant_clauses)
-    if flags <= {"nationality_priority"} and _WORLDWIDE.search(invitation) and not _RESTRICTED.search(invitation):
+    if _RESTRICTED.search(invitation):
+        flags.discard("international_invited")
+    elif flags <= {"nationality_priority"} and _WORLDWIDE.search(invitation):
         flags.add("worldwide")
     return sorted(flags)

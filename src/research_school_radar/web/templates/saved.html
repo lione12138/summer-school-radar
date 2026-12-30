@@ -68,7 +68,7 @@
     <h2>{{ text("Follow searches", "追踪已保存的搜索") }}</h2>
     <p>{{ text("Save a search in the directory to follow matching opportunities here. New matches are checked when you visit this page. No email or push notifications are sent.", "在全部项目中保存搜索条件后，可在这里追踪匹配项目。打开此页时检查新匹配，不发送邮件或推送。") }}</p>
     <a class="button tonal" href="explore.html">{{ text("Choose filters", "选择筛选条件") }}</a>
-    <div id="subscription-list" data-filter-labels="{{ filter_labels }}"></div>
+    <div id="subscription-list" data-international="{{ international_routes|join('|') }}" data-filter-labels="{{ filter_labels }}"></div>
   </section>
   <section id="transfer" hidden>
     <h2>{{ text("Transfer saved items", "转移收藏和订阅") }}</h2>

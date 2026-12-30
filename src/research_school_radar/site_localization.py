@@ -107,7 +107,11 @@ def _translate_ui(
             element["aria-label"] = translated
     label_attr = "data-label-zh" if language == "zh" else "data-label-en"
     for element in soup.select("[data-label-en][data-label-zh]"):
-        element.string = str(element.get(label_attr, ""))
+        label = str(element.get(label_attr, ""))
+        if element.name == "optgroup":
+            element["label"] = label
+        else:
+            element.string = label
 
 
 def _select_bilingual_content(soup: BeautifulSoup, language: str) -> None:

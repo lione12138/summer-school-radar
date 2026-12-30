@@ -2232,3 +2232,23 @@ page that also contains archived material. Tests cover reciprocal links,
 the host next to the dates, conflicting headings, missing and shared pages,
 budget truncation and a cited critical audit finding. A nationality answer
 alone must leave room for a separate academic requirement.
+
+## 2026-12-30 · International applications and saved searches
+
+Of 206 open calls in release `8040c5b9`, 68 had a verified scope hint.
+Twenty-one more had usable text, including 15 CIMPA calls with a limited
+exception for admission and a separate condition for aid. All 68 prior
+hints remained intact. The international shortcut matched 11 calls, six
+of which explicitly invited worldwide applications. Seven offered funding,
+including three of the six worldwide calls.
+
+The funding strip used to discard a worldwide search, showing all 82
+funded calls. It now preserves the intersection. Saved links for expired
+months keep the inactive criterion to prevent silently widening a search.
+Fixtures exercise both cases. The planner and directory use one route list
+and preserve the original scope citations.
+
+On a separate replay of 135 registered pages, one current call had two
+alternative requirements in the sentence following its main eligibility
+statement. The additional quote is subject to the existing record audit.
+No scan snapshot or paid model budget changed.

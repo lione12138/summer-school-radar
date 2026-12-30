@@ -10,7 +10,7 @@ from .audience_facets import LEVELS
 from .localization import TOPIC_ZH
 from .run_date import current_date
 from .site_assets import render_template
-from .site_filters import ACCESS_LABELS, CONDITION_LABELS, SUPPORT_LABELS
+from .site_filters import ACCESS_LABELS, CONDITION_LABELS, INTERNATIONAL_ROUTES, SUPPORT_LABELS
 from .site_layout import footer_section, site_nav
 from .site_localization import language_urls, read_i18n_contract, write_localized_page
 from .site_seo import SITE_URL, seo_head
@@ -61,7 +61,7 @@ def write_saved_pages(output_dir: Path, *, i18n_source: str) -> None:
         "saved.html",
         title=title,
         title_zh=_SAVED_METADATA["zh"][0],
-        filter_labels=_filter_labels(i18n),
+        filter_labels=_filter_labels(i18n), international_routes=INTERNATIONAL_ROUTES,
         seo_head=seo_head(
             SITE_URL + path, description, {}, title=title,
             alternates=language_urls(path), indexable=False,

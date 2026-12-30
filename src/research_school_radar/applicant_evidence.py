@@ -216,6 +216,8 @@ def attach_applicant_conditions(row: Candidate, pages: list[Page]) -> None:
     child = by_url.get(roles.get("eligibility") or roles.get("programme"))
     page = child if child and child is not root else root
     quote = _employment(root, row) if page is root else _supplement(root, page, row)
+    if not roles and not quote and row.eligibility and "must either be" in root.text.lower():
+        quote = registered_audience(root, row, supplement=True)
     if (not 30 <= len(quote) <= 1600 or page.text.count(quote) != 1 or _STALE.search(quote)
             or not access_flags(quote)):
         return
