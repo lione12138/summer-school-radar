@@ -195,7 +195,8 @@ def _portal(page: Page, soup: BeautifulSoup, text: str, year: int) -> str:
             r"https://etap\.nsf\.gov/award/\d+/opportunity/\d+/?", a["href"],
         )]
         if (len({a["href"] for a in targets}) == 1
-                and any(re.fullmatch(r"Apply (?:now|here)", _text(a), re.I) for a in targets)):
+                and any(re.fullmatch(rf"Apply (?:now|here|for the Summer {year} Program)", _text(a), re.I)
+                        and not a.has_attr("disabled") and a.get("aria-disabled") != "true" for a in targets)):
             links.add(targets[0]["href"])
     for anchor in soup.select("a[href]"):
         url = safe_external_url(anchor["href"])
@@ -522,6 +523,11 @@ def labelled_call(page: Page) -> dict:
             result.update(cohort_terms(soup, text, periods[0][2]))
         if len(periods) == 1 and (link := _portal(page, soup, text, periods[0][0].year)):
             result["application_link"] = link
+            if (page.source.layer == "1" and page.url == page.source.url and not page.source.follow_links
+                    and link.startswith("https://etap.nsf.gov/award/") and not result.get("mode")
+                    and not result.get("attendance_unconfirmed") and not _jsonld_events(page.html)):
+                from .cohort_terms import residential_project
+                result.update(residential_project(soup, text, periods[0][2]))
         if re.search(r"\bapplications must be submitted using [^.]{1,80}\bportal\s*,? "
                      r"which will (?:become available|open)\b", text, re.I):
             result["deadline_status"] = "not_open"

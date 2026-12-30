@@ -52,7 +52,7 @@ from .query_metrics import capture_results, provider_contribution, query_metrics
 from .rank import rank_candidates
 from .report import update_readme, write_report
 from .review import apply_overrides, load_overrides, write_review_queue, with_current_normalization_review
-from .search import primary_routes, run_discovery_queries, run_primary_queries, serper_configured
+from .search import primary_engines, primary_routes, run_discovery_queries, run_primary_queries, serper_configured
 from .search_usage import search_session, search_usage
 from .scan_health import (
     SourceCoverage,
@@ -301,16 +301,19 @@ def run_scan(
             recovery_plan = [] if recheck_only else recovery_queries(
                 live, previous_manifest, today=search_date, round_number=discovery_stats["query_round"],
             )
+            regions = query_config.get("regional_families", [])
+            engines = primary_engines() if regions and not recheck_only else ()
+            variants = {}
             query_families = {} if recheck_only else grouped_query_plan(
                 query_config.get("queries", {}), today=search_date,
                 round_number=discovery_stats["query_round"], limit=DISCOVERY_BUDGET - len(recovery_plan),
+                single_engine=len(engines) == 1, variants=variants,
             )
             queries = list(query_families)
-            regions = query_config.get("regional_families", [])
             if recheck_only:
                 query_providers, search_results, search_errors = {}, [], []
             elif regions:
-                query_providers = primary_routes(query_families, regions, discovery_stats["query_round"])
+                query_providers = primary_routes(query_families, regions, discovery_stats["query_round"], engines=engines)
                 search_results, search_errors = run_primary_queries(query_providers)
             else:
                 query_providers = {}
@@ -348,6 +351,7 @@ def run_scan(
                 "generated": search_date.isoformat(), "queries": queries,
                 "query_round": discovery_stats["query_round"],
                 "query_families": query_families,
+                "query_variants": variants,
                 "resolution_queries": resolution_queries, "search_errors": search_errors,
                 "query_execution": search_usage().execution.copy(),
                 **capture_results(search_results, filtered_discovery.accepted, {**query_providers, **search_usage().providers},

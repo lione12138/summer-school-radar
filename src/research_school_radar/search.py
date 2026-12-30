@@ -34,13 +34,20 @@ def serper_configured() -> bool:
     return bool(_api_key("SERPER_API_KEY") or _api_key("SERPER_SEARCH_API_KEY"))
 
 
-def primary_routes(plan: dict[str, str], regions: list[str], round_number: int) -> dict[str, str]:
-    """Split core pairs within each family and swap engines on the next four-scan cycle."""
+def primary_engines() -> tuple[str, ...]:
+    """Decide the rotation from the engines available before any billable request."""
     serper = serper_configured()
     brave = not search_usage().brave_quota and bool(_api_key("BRAVE_SEARCH_API_KEY"))
-    default = "serper" if serper else "brave" if brave else "unavailable"
+    return tuple(name for name, available in (("serper", serper), ("brave", brave)) if available)
+
+
+def primary_routes(plan: dict[str, str], regions: list[str], round_number: int,
+                   *, engines: tuple[str, ...] | None = None) -> dict[str, str]:
+    """Split core pairs within each family and swap engines on the next four-scan cycle."""
+    engines = primary_engines() if engines is None else engines
+    default = engines[0] if engines else "unavailable"
     routes = dict.fromkeys(plan, default)
-    if serper and brave:
+    if len(engines) == 2:
         offsets = Counter()
         # Keep regional scopes intact. Also alternate unscoped calls rather
         # than sending every research topic to the same index forever.

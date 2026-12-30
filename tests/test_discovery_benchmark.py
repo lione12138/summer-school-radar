@@ -1,3 +1,4 @@
+from datetime import date
 import json
 from pathlib import Path
 
@@ -123,7 +124,7 @@ def test_regional_references_are_disjoint_and_expire_independently():
         assert not ids.intersection(editions) and not urls.intersection(aliases)
         ids.update(editions)
         urls.update(aliases)
-    assert len(ids) == 84
+    assert len(ids) == 87
     for cohort, count in (("discovery_winter", 8), ("discovery_asia", 3), ("discovery_americas", 14),
                           ("discovery_europe", 14), ("discovery_international", 11)):
         reference = REFERENCE_SETS[cohort][1]
@@ -132,6 +133,36 @@ def test_regional_references_are_disjoint_and_expire_independently():
     assert _score("2026-12-25", reference=REFERENCE_SETS["discovery_linked"][1])["sample_size"] == 8
     assert _score("2026-12-24", reference=REGIONAL)["sample_size"] == 6
     assert _score("2027-01-08", reference=REGIONAL)["sample_size"] == 4
+
+
+def test_blind_sample_never_retroactively_changes_the_five_observed_rounds():
+    from research_school_radar.discovery_benchmark import REFERENCE_SETS, active_references, evaluate_rotation
+
+    reference = REFERENCE_SETS["discovery_blind"][1]
+    gold = json.loads(reference.read_text(encoding="utf-8"))
+    assert gold["as_of"] == "2026-12-30" and gold["evaluation_from"] == "2026-12-31"
+    assert all(row["title"] and row["evidence"] for row in gold["programmes"])
+    total = 0
+    for day in (25, 26, 27, 29, 30):
+        samples, active, _ = active_references(REFERENCE_SETS, date(2026, 12, day))
+        total += len(active)
+        assert samples["discovery_blind"] == (set(), "not_yet_valid")
+    assert total == 370
+    old = public_sample(_score(gold["as_of"], reference=reference))
+    assert old["status"] == "not_yet_valid" and old["sample_size"] == 0
+    assert old["as_of"] == gold["as_of"] and old["evaluation_from"] == gold["evaluation_from"]
+    capture = {"query_round": 1, "generated": gold["as_of"], "results": [{"url": gold["programmes"][0]["url"]}]}
+    with pytest.raises(ValueError, match="predates"):
+        evaluate(gold, capture)
+    with pytest.raises(ValueError, match="window"):
+        evaluate_rotation(gold, [capture])
+    capture["generated"] = gold["evaluation_from"]
+    assert evaluate(gold, capture)["hits"]["search"] == 1
+    assert evaluate_rotation(gold, [capture])["hits"]["search"] == 1
+    assert _score(capture["generated"], reference=reference)["sample_size"] == 3
+    assert len(active_references(REFERENCE_SETS, date(2026, 12, 31))[1]) == 87
+    with pytest.raises(ValueError, match="before reference checks"):
+        evaluate(dict(gold, evaluation_from="2026-12-29"), capture)
 
 
 def _outcome(school, **changes):

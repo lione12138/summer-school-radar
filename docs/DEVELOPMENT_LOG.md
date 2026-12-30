@@ -2362,3 +2362,25 @@ sat outside a navigation-only main element. Both pages now yield candidates
 in isolated replay. Home-institution selection dates and daily living costs
 cannot supply personal deadlines or tuition. The EAN cross-year application
 period is separate from the May event. Replayed leads still require audit.
+
+### 2026-12-30 — Search coverage across rounds
+
+Five private captures yielded 12 hits in 370 active edition observations.
+Across 84 distinct editions, nine appeared in search. Of the 75 never seen,
+18 already appeared in the final open directory and 57 need investigation.
+Match registered aliases only when edition dates and deadline agree. Three
+older captures lack some ranking inputs, so replay remains approximate.
+
+In 26 exploratory public web query pairs, the first five results per query
+matched two distinct references for the original wording and nine for the
+alternatives. Using titles and URLs alone with 40 page slots per side left
+one and seven matches respectively. Removing repeated controls gave the
+same counts. Ten changes were selected after inspection. Provider yield
+and publication impact still need fresh scheduled observations. Three new
+blind references start on December 31. Further local-language expansion
+needs corresponding page signals and independent tests.
+
+BMCC lists three summers of plant chemical biology research. The live page
+provided a New York venue, a dated mentored project and a cycle-specific
+NSF link. Keep the stipend separate from arranged housing and capped
+travel. The real scan and audit remain responsible for publication.

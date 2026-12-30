@@ -17,19 +17,34 @@ def _directory(payload, active, aliases):
     if not isinstance(records, list):
         raise ValueError("Expected the public opportunities API")
     matches = defaultdict(set)
+    ambiguous = set()
     for row in records:
         if row["application_status"] != "open":
             continue
-        keys = {_lookup(aliases, _document(row.get(field) or "")) for field in ("source_url", "official_url")}
+        keys = {_lookup(aliases, _document(row.get(field) or ""))
+                for field in ("source_url", "official_url", "application_url")}
         keys.discard(None)
         if len(keys) != 1:
+            ambiguous.update(keys.intersection(active))
             continue
         key = keys.pop()
         ref = active.get(key)
-        if ref and (row["start_date"], row["end_date"], row["application_deadline"]) == (
-                ref["start"], ref["end"], ref["deadline"]):
+        if not ref:
+            continue
+        # The outer window and latest deadline can span distinct optional
+        # courses. Match one real session, including its own application date.
+        expected = ref["start"], ref["end"], ref["deadline"]
+        schedules = row.get("sessions") or [row]
+        count = sum(
+            (part.get("start_date"), part.get("end_date"), part.get("application_deadline")) == expected
+            for part in schedules if isinstance(part, dict)
+        )
+        if count == 1:
             matches[key].add(row["edition_id"])
-    return {k for k, v in matches.items() if len(v) == 1}, {k for k, v in matches.items() if len(v) > 1}
+        elif count > 1:
+            ambiguous.add(key)
+    ambiguous.update(key for key, ids in matches.items() if len(ids) > 1)
+    return set(matches) - ambiguous, ambiguous
 
 
 def _open_index(directory):

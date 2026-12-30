@@ -128,6 +128,44 @@ def _campus_award(soup, text: str, when: str) -> dict:
     return result
 
 
+def residential_project(soup, text: str, when: str) -> dict:
+    """Bind a dated mentored project to a single REU site and its residential logistics."""
+    if (not re.search(r"\b20\d{2}\b", when)
+            or re.search(r"\b(?:online|hybrid|virtual|remote|multiple sites|optional|cancelled|postponed|"
+                         r"previously|former site|last summer|not required to attend)\b", text, re.I)):
+        return {}
+    hosts = re.findall(
+        r"\bThis REU site in ([A-Z][\w &-]{2,64}) is located at "
+        r"([A-Z][\w &-]{2,74}(?:College|University|Institute))(?: \([A-Z]{2,10}\))? "
+        r"in ([A-Z][\w -]{1,35}, [A-Z]{2})(?=[.,])", text,
+    )
+    if len(hosts) != 1 or len(soup.select("h1")) != 1:
+        return {}
+    subject, host, city = hosts[0]
+    heading = _text(soup.h1)
+    if not re.fullmatch(r"(?:NSF-)?REU \(Research Experiences? for Undergraduates\)", heading):
+        return {}
+    # The programme calendar and the work in the benefits list must span
+    # exactly the same dates. An arranged room does not establish free lodging.
+    period = re.sub(r" (?:to|until|through) ", " to ", when)
+    projects = [li for li in soup.select("li") if re.fullmatch(
+        rf"A (?:fully )?mentored research project from {re.escape(period)}\.",
+        re.sub(r" (?:until|through) ", " to ", _text(li)),
+    )]
+    if len(projects) != 1 or projects[0].parent.name not in ("ul", "ol"):
+        return {}
+    items = [_text(li) for li in projects[0].parent.find_all("li", recursive=False)]
+    housing = [i for i, s in enumerate(items) if re.fullmatch(r"(?:Off|On)-campus housing arranged by the program\.", s)]
+    if (items[0] != _text(projects[0]) or housing not in ([1], [2])
+            or not any(s.startswith("Reimbursement for travel to and from the REU site ") for s in items)):
+        return {}
+    quote = " ".join(items[:housing[0] + 1])
+    if quote not in text or len(quote) > 280 or re.search(r"\b(?:not|if|only|subject to)\b", quote, re.I):
+        return {}
+    return dict(title=f"{heading} – {subject}", organizer=host, location=city, mode="in-person",
+                mode_evidence=quote, attendance_quote=quote)
+
+
 def cohort_terms(soup, text: str, when: str) -> dict:
     result = _campus_award(soup, text, when)
     if entry := _eligibility(soup, text):

@@ -1913,7 +1913,7 @@ body. A combined school and workshop needs separate teaching dates.
 
 Scheduled discovery logs aggregate provider counts for a scan and, when
 available, four consecutive scans. A missing baseline leaves the incremental
-count unknown. Nine reference sets track 84 editions in total. Use
+count unknown. Ten reference sets track 87 editions in total. Use
 the active denominator for each set and keep previously inspected regional
 cases separate from fresh holdouts.
 
@@ -1923,9 +1923,13 @@ scan does not invoke this experiment. [Offline replay](../benchmarks/README.md#p
 emits aggregate counts. Search matches cannot establish publication eligibility.
 
 An entry in a query family can contain a pair of alternative wordings.
-Each occupies the same slot for eight successful rounds, so both engines
-cover the same rotation before the wording changes. The request budget
-does not change. For a separate offline comparison, run
+The 80 slots include 21 wording pairs. Change wording every four successful
+rounds with one engine or eight with two. The request budget stays fixed.
+Private reports identify each pair and wording. Offline replay compares
+successful calls within an engine and query pair, including empty results.
+An optional final-day public directory separates editions already listed
+from those missing in both search and the directory. For a separate offline
+comparison, run
 `python -m research_school_radar.paired_search --wordings logs/recall-phase/wordings.json --day 2026-12-27 --depth 5`.
 Each private JSON row has a `provider`, `old` and `new` query strings,
 `old_hits` and `new_hits` arrays of ranked search results, and boolean
@@ -2231,7 +2235,13 @@ separate grant applications and conference travel distinct in both languages.
 
 ### Registered evidence and dates on sparse calls
 
-The active source count stays at 1,000. The economics school index has one
+There are 1,001 active sources. For registered undergraduate research
+programmes such as BMCC, inferring in-person attendance requires a unique
+campus location, matching project dates, arranged housing and travel evidence.
+An arrangement alone establishes no fee waiver. The NSF application link
+must identify the correct cycle unambiguously.
+
+The economics school index has one
 registered edition page. Its unique open link, dates, reciprocal link, venue,
 application form and repeated deadline must agree. All facts come from that
 edition. Check the partial award against the full fee and the remaining

@@ -174,10 +174,23 @@ Four field calls share a provider. Distinct programmes do not necessarily
 represent distinct website templates. The fixed CIMPA directory trial is
 outside all three samples.
 
-There are 84 distinct editions across nine positive samples. Each sample
-starts on its own verification date and shrinks as calls close. Report the
+The [December 30 blind sample](discovery-blind-2026-12.json) adds three
+independently selected calls after the wording choices were fixed. Its first
+eligible capture is December 31. Earlier runs retain their denominators.
+
+There are 87 distinct editions across ten positive samples. Each sample
+starts on its verification date or a later `evaluation_from` date and
+shrinks as calls close. Report the
 active denominator and keep the measured stages separate. These samples
 cannot estimate open-web recall or publication precision.
+
+Run `python -m research_school_radar.discovery_replay` with the private
+capture paths and `--directory site/api/opportunities.json --fail-on-loss`.
+The optional directory must be from the last capture day. Use `unique_active`
+and `unique_search` to count editions once across scans. An edition absent
+from search may already have arrived through a fixed source. A double miss
+still needs an eligibility check. Compare wording variants within the same
+provider and query pair. A successful zero counts, a failed request does not.
 
 ### Paired search comparison
 

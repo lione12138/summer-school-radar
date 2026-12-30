@@ -11,6 +11,7 @@ from .run_date import current_date
 from .search import SearchResult
 from .site_freshness import latest_full_scan
 from .source_history import source_history
+from .utils import content_hash
 
 
 DISCOVERY_BUDGET = 24
@@ -31,7 +32,8 @@ def grouped_queries(groups: dict, *, today: date, round_number: int, limit: int)
     return list(grouped_query_plan(groups, today=today, round_number=round_number, limit=limit))
 
 
-def grouped_query_plan(groups: dict, *, today: date, round_number: int, limit: int) -> dict[str, str]:
+def grouped_query_plan(groups: dict, *, today: date, round_number: int, limit: int,
+                       single_engine: bool = False, variants: dict | None = None) -> dict[str, str]:
     """Give every configured family a turn before allocating additional slots.
 
     Within each family move by its own allocation per completed scan. Unlike
@@ -56,18 +58,27 @@ def grouped_query_plan(groups: dict, *, today: date, round_number: int, limit: i
     cohort = str(today.year + (today.month >= 10))
     plan = {}
     for pos, i in slots:
-        entry = families[i][pos % len(families[i])]
+        slot = pos % len(families[i])
+        entry = families[i][slot]
+        trial = None
         if isinstance(entry, list):
-            # A pair is one slot. Each wording sees both four-scan provider
-            # rotations before advancing, never an additional request.
+            # With one engine a second pass would repeat the same requests.
+            # With two, give both a turn before switching the wording.
             if len(entry) != 2 or not all(isinstance(s, str) and s.strip() for s in entry):
                 raise ValueError("Expected two nonempty discovery query variants")
-            entry = entry[((round_number - 1) // 8) % 2]
+            arm = ((round_number - 1) // (4 if single_engine else 8)) % 2
+            if variants is not None:
+                # Never compare an edited pair to its predecessor or another intake.
+                pair = content_hash("\n".join([cohort, *entry]))[:16]
+                trial = {"slot": f"{names[i]}:{slot + 1}", "pair": pair, "arm": arm}
+            entry = entry[arm]
         template = str(entry).strip()
         query = (template.replace("{year}", str(today.year)).replace("{next_year}", str(today.year + 1))
                  .replace("{cohort}", cohort))
-        if query:
-            plan.setdefault(query, names[i])
+        if query and query not in plan:
+            plan[query] = names[i]
+            if trial is not None:
+                variants[query] = trial
     return plan
 
 

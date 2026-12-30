@@ -28,6 +28,14 @@ _BLOCKED_HOSTS = {
     "youtube.com",
 }
 _AGGREGATOR_HOSTS = {
+    "caisdeoportunidades.com.br",
+    "campusreality.in",
+    "fellowshipsguide.com",
+    "grantforyouth.com",
+    "linkforscholarship.com",
+    "opportunitiesradar.com",
+    "scholarshiptally.com",
+    "vishvo.com",
     "opencallsboard.com",
     "aspirova.org",
     "usajobs.gov",

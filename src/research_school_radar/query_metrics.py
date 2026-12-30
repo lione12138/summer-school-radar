@@ -1,6 +1,7 @@
 """Attribute distinct discovery pages to query families in private captures."""
 from collections import defaultdict
 from datetime import date
+import re
 
 from .candidate_io import candidate_from_mapping
 from .discovery_filter import discovery_rejection_reason, discovery_url_key
@@ -123,6 +124,46 @@ def query_metrics(capture: dict, families: dict[str, str]) -> dict:
         columns += ("failed_queries", "skipped_queries")
     return {label: {k: len(row[k]) if k in observed else None for k in columns}
             for label, row in counts.items()}
+
+
+def variant_performance(captures: list[dict]) -> list[dict]:
+    """Monitor live queries by cohort, wording pair and engine without exporting query text.
+
+    These are observations from different scans. Failed and skipped requests
+    never contribute a zero, and only complete calls can measure page yield.
+    """
+    grouped = defaultdict(lambda: [[], []])
+    stages = ("results", "accepted", "selected", "fetched", "extracted", "audited", "published")
+    for capture in captures:
+        variants = capture.get("query_variants")
+        if not variants:
+            continue
+        queries = capture["queries"]
+        counts = query_metrics(capture, {q: q for q in queries})
+        for query, trial in variants.items():
+            if query not in queries or capture.get("query_execution", {}).get(query) != "ok":
+                continue
+            owner = capture.get("query_providers", {}).get(query)
+            if owner not in ("brave", "serper"):
+                continue
+            slot, pair, arm = trial["slot"], trial["pair"], trial["arm"]
+            if (not re.fullmatch(r"[a-z0-9_]+:[1-9][0-9]*", slot)
+                    or not re.fullmatch(r"[0-9a-f]{16}", pair) or type(arm) is not int or arm not in (0, 1)):
+                raise ValueError("Invalid discovery variant")
+            row = counts[query]
+            if all(row.get(key) is not None for key in stages):
+                grouped[owner, slot, pair][arm].append(row)
+
+    def summary(rows):
+        if not rows:
+            return None
+        return {"queries": len(rows), **{key: sum(row[key] for row in rows) for key in stages}}
+
+    return [
+        {"provider": owner, "slot": slot, "pair": pair, "first": summary(first),
+         "second": summary(second), "both_observed": bool(first and second)}
+        for (owner, slot, pair), (first, second) in sorted(grouped.items())
+    ]
 
 
 def _edition(row) -> str:

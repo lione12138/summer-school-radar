@@ -59,6 +59,26 @@ def test_selection_uses_retained_result_and_only_open_edition_days(tmp_path):
     assert NEWS not in json.dumps(report)
 
 
+def test_unique_gaps_exclude_published_and_ambiguous_editions(tmp_path):
+    refs = references(tmp_path, CALL, OTHER, "https://absent.edu/call", "https://ambiguous.edu/call")
+    current = {"edition_id": "one", "source_url": OTHER, "application_status": "open",
+               "start_date": "2027-05-01", "end_date": "2027-05-08", "application_deadline": "2026-12-30"}
+    ambiguous = dict(current, source_url="https://ambiguous.edu/call", edition_id="two")
+    site = {"generated": "2026-12-27", "opportunities": [current, ambiguous, dict(ambiguous, edition_id="three")]}
+    days = [capture("2026-12-27"), capture("2026-12-26")]
+    report = replay(days, references=refs, directory=site)
+    assert report["totals"]["unique_active"] == 4 and report["totals"]["unique_search"] == 1
+    assert report["totals"]["misses"]["no_search_match"] == 6
+    gaps = report["directory"]
+    assert gaps["listed"] == 1 and gaps["ambiguous"] == ["edition-3"]
+    assert gaps["unlisted_with_search_hit"] == ["edition-0"]
+    assert gaps["unlisted_without_search_hit"] == ["edition-2"]
+    assert gaps["listed_without_search_hit"] == ["edition-1"]
+    assert OTHER not in json.dumps(report)
+    with pytest.raises(ValueError, match="final capture"):
+        replay(days, references=refs, directory=dict(site, generated="2026-12-28"))
+
+
 def test_matched_recheck_occupies_an_existing_search_slot(tmp_path):
     data = capture()
     data["matched_rechecks"] = [NEWS]

@@ -55,6 +55,42 @@ def test_conflicting_track_or_date_cannot_count_as_a_new_edition(batch):
     assert not compare(**batch)["directory_matches"]
 
 
+def test_session_match_requires_one_real_schedule_with_its_own_deadline(batch):
+    row = batch["directory"]["opportunities"][0]
+    first = {"name": "A", "start_date": "2027-06-01", "end_date": "2027-06-30",
+             "application_deadline": "2027-01-20"}
+    second = {"name": "B", "start_date": row["start_date"], "end_date": row["end_date"],
+              "application_deadline": row["application_deadline"]}
+    row.update(sessions=[first, second], start_date=first["start_date"],
+               application_deadline=first["application_deadline"])
+    report = compare(**batch)
+    assert report["directory_matches"] == ["summer"] and report["ambiguous"] == []
+    # A matching outer window or sibling deadline must never complete a session.
+    row.update(start_date=second["start_date"], application_deadline=second["application_deadline"])
+    second["application_deadline"] = None
+    assert compare(**batch)["directory_matches"] == []
+    second["application_deadline"] = row["application_deadline"]
+    row["sessions"].append(dict(second, name="C"))
+    report = compare(**batch)
+    assert report["directory_matches"] == [] and report["ambiguous"] == ["summer"]
+    assert "summer" not in report["search_gaps"]
+
+
+@pytest.mark.parametrize("field", ["official_url", "application_url"])
+def test_conflicting_official_alias_cannot_establish_a_match_or_gain(batch, field):
+    row = batch["directory"]["opportunities"][0]
+    original = dict(row)
+    row[field] = row["source_url"] + "/apply?utm_source=site"
+    assert compare(**batch)["directory_matches"] == ["summer"]
+    row[field] = row["source_url"] + "-2"
+    report = compare(**batch)
+    assert report["directory_matches"] == [] and report["ambiguous"] == ["missing", "summer"]
+    previous = dict(batch["directory"], opportunities=[dict(row)])
+    row.update(original)
+    row.pop(field)
+    assert compare(previous=previous, **batch)["newly_listed"] == []
+
+
 def test_directory_counts_curated_entries_and_new_tracks_once_even_outside_the_sample(batch):
     current = batch["directory"]
     existing, other = current["opportunities"]

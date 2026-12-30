@@ -13,9 +13,11 @@ import json
 from pathlib import Path
 
 from .discovery_benchmark import REFERENCE_SETS, _measure, active_references
+from .discovery_coverage import _directory
 from .discovery_filter import discovery_url_key
 from .discovery_history import backfill_urls
 from .empty_source_recovery import RECHECK_LIMIT, _temporary_urls, budgeted_pages
+from .query_metrics import variant_performance
 from .search import SearchResult
 from .utils import ROOT, load_yaml
 
@@ -118,6 +120,7 @@ def _round(capture: dict, day: date, references: dict, windows) -> dict:
         "samples": {sample: {name: len(keys & ids) for name, keys in stages.items()}
                     for sample, (ids, _) in samples.items()},
         "gained": sorted(after - before), "lost": sorted(before - after),
+        "active_ids": sorted(active), "search_ids": sorted(stages["search"]),
         "captured_ids": sorted(before), "replayed_ids": sorted(after),
         "misses": {
             "no_search_match": len(stages["open"] - stages["search"]),
@@ -129,7 +132,26 @@ def _round(capture: dict, day: date, references: dict, windows) -> dict:
     }
 
 
-def replay(captures: list[dict], *, references=REFERENCE_SETS, windows=()) -> dict:
+def _inventory(directory: dict, references: dict, day: date, seen: set[str]) -> dict:
+    """Compare historical hits to the last day's directory, never to a future edition."""
+    if directory.get("generated") != day.isoformat():
+        raise ValueError("Expected the public directory from the final capture date")
+    samples, active, aliases = active_references(references, day)
+    listed, ambiguous = _directory(directory, active, aliases)
+    gaps = set(active) - listed - ambiguous
+    return {
+        "as_of": day.isoformat(), "active": len(active), "listed": len(listed),
+        "ambiguous": sorted(ambiguous),
+        "listed_without_search_hit": sorted(listed - seen),
+        "unlisted_with_search_hit": sorted(gaps & seen),
+        "unlisted_without_search_hit": sorted(gaps - seen),
+        "samples": {name: {"active": len(ids), "listed": len(ids & listed),
+                           "unlisted_without_search_hit": len((ids & gaps) - seen)}
+                    for name, (ids, _) in samples.items()},
+    }
+
+
+def replay(captures: list[dict], *, references=REFERENCE_SETS, windows=(), directory=None) -> dict:
     """Compare selection on the same inputs, excluding future and expired labels."""
     dated = {date.fromisoformat(c["generated"]): c for c in captures}
     if not dated or len(dated) != len(captures):
@@ -141,8 +163,11 @@ def replay(captures: list[dict], *, references=REFERENCE_SETS, windows=()) -> di
         for row in rounds:
             counts.update(row[field])
         totals[field] = dict(counts)
-    for field in ("captured", "replayed"):
-        totals[f"unique_{field}"] = len({key for row in rounds for key in row[f"{field}_ids"]})
+    seen = {}
+    for field in ("active", "search", "captured", "replayed"):
+        seen[field] = {key for row in rounds for key in row[f"{field}_ids"]}
+        totals[f"unique_{field}"] = len(seen[field])
+    totals["never_matched"] = sorted(seen["active"] - seen["search"])
     misses = Counter()
     for row in rounds:
         misses.update({key: len(value) if isinstance(value, list) else value for key, value in row["misses"].items()})
@@ -152,12 +177,18 @@ def replay(captures: list[dict], *, references=REFERENCE_SETS, windows=()) -> di
     totals["regression"] = (any(row["lost"] for row in rounds)
                             or pages["direct_published"] > pages["direct_published_retained"]
                             or pages["published_leads"] > pages["published_leads_retained"])
-    return {"totals": totals, "rounds": rounds}
+    report = {"totals": totals, "rounds": rounds}
+    if directory is not None:
+        report["directory"] = _inventory(directory, references, max(dated), seen["search"])
+    if trials := variant_performance(captures):
+        report["query_variants"] = trials
+    return report
 
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("captures", type=Path, nargs="+")
+    parser.add_argument("--directory", type=Path, help="Final day's public api/opportunities.json")
     parser.add_argument("--queries", type=Path, default=ROOT / "config/queries.yaml",
                         help="Query configuration supplying date-bounded recheck windows")
     parser.add_argument("--fail-on-loss", action="store_true",
@@ -165,7 +196,8 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
     try:
         captures = [json.loads(path.read_text(encoding="utf-8")) for path in args.captures]
-        report = replay(captures, windows=load_yaml(args.queries).get("recheck_windows", []))
+        directory = json.loads(args.directory.read_text(encoding="utf-8-sig")) if args.directory else None
+        report = replay(captures, windows=load_yaml(args.queries).get("recheck_windows", []), directory=directory)
     except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
         parser.error(str(exc))
     print(json.dumps(report, indent=2))

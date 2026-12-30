@@ -7553,6 +7553,17 @@ sources:
     keywords: [neuroscience, psychology]
     notes: Separate the application period from the residency. The announcement lists a stipend and housing.
     notes_zh: 区分申请窗口与驻校研究日期，公告列明津贴和住宿。
+  - name: Borough of Manhattan Community College Plant Chemical Biology REU
+    health_id: bmcc-plant-chemical-biology-reu
+    url: https://www.bmcc.cuny.edu/academics/faculty-affairs/research-and-scholarly-inquiry/nsf-research-experience-for-undergraduates/
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: bmcc-plant-chemical-biology-reu
+    follow_links: false
+    keywords: [plant biology, chemical biology, natural products]
+    notes: BMCC announces summer cohorts for 2027 through 2029 on this page. Check the current dates and stipend each year. Housing arrangements do not establish free accommodation. Travel reimbursement is conditional and capped.
+    notes_zh: 学院公布了 2027 至 2029 年连续三届暑研计划。每年须重新核对日期和津贴。学校协助安排住宿，未说明免住宿费。差旅报销有资格限制和金额上限。
   - name: College of Staten Island Computer Science REU
     health_id: csi-cuny-cs-reu
     url: https://www.csi.cuny.edu/academics-and-research/departments-programs/computer-science/research-experiences-undergraduates-reu

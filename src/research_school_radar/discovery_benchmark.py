@@ -29,6 +29,7 @@ REFERENCE_SETS = {
     "discovery_americas": ("Americas", ROOT / "benchmarks/discovery-americas-2026-12.json"),
     "discovery_europe": ("Europe", ROOT / "benchmarks/discovery-europe-2026-12.json"),
     "discovery_international": ("International field schools", ROOT / "benchmarks/discovery-international-2026-12.json"),
+    "discovery_blind": ("Blind holdout", ROOT / "benchmarks/discovery-blind-2026-12.json"),
 }
 
 
@@ -49,8 +50,17 @@ def _lookup(aliases: dict, document: str) -> str | None:
     return aliases.get(document, aliases.get(document.partition("#")[0]))
 
 
+def _evaluation_start(gold: dict) -> date:
+    """A set assembled after a scan can only be tested on later captures."""
+    checked = date.fromisoformat(gold["as_of"])
+    start = date.fromisoformat(gold.get("evaluation_from", gold["as_of"]))
+    if start < checked:
+        raise ValueError("Evaluation cannot start before reference checks")
+    return start
+
+
 def _index(gold: dict) -> tuple[dict, dict]:
-    reference = date.fromisoformat(gold["as_of"])
+    reference = _evaluation_start(gold)
     programmes, aliases = {}, {}
     for school in gold["programmes"]:
         key = school["id"]
@@ -82,7 +92,7 @@ def active_references(references: dict, day: date) -> tuple[dict, dict, dict]:
             raise ValueError("Overlapping reference samples")
         seen.update(editions)
         aliases.update(addresses)
-        started = date.fromisoformat(gold["as_of"]) <= day
+        started = _evaluation_start(gold) <= day
         keys = {key for key, row in editions.items() if started and day <= date.fromisoformat(row["deadline"])}
         active.update((key, editions[key]) for key in keys)
         status = "ok" if keys else ("expired" if started else "not_yet_valid")
@@ -97,6 +107,10 @@ def evaluate(gold: dict, capture: dict) -> dict:
     missing dates. Keep those stage counts comparable across frozen runs.
     """
     programmes, aliases = _index(gold)
+    if "evaluation_from" in gold and (
+        not capture.get("generated") or date.fromisoformat(capture["generated"]) < _evaluation_start(gold)
+    ):
+        raise ValueError("Capture predates the holdout evaluation window")
     result = _measure(programmes, aliases, capture, as_of=gold["as_of"], live=False)
     if contribution := contribution_summary([capture]):
         result["provider_contribution"] = contribution
@@ -207,14 +221,16 @@ def score_capture(capture: dict, *, scan_date: str, discovery: dict, reference: 
     try:
         gold = json.loads(reference.read_text(encoding="utf-8"))
         programmes, aliases = _index(gold)
-        start = date.fromisoformat(gold["as_of"])
+        start = _evaluation_start(gold)
         deadlines = {key: date.fromisoformat(row["deadline"]) for key, row in programmes.items()}
     except FileNotFoundError:
         return {"status": "missing_reference"}
     except (OSError, ValueError, KeyError, TypeError, AttributeError):
         return {"status": "invalid_reference"}
 
-    window = {"as_of": start.isoformat(), "reference_size": len(programmes)}
+    window = {"as_of": gold["as_of"], "reference_size": len(programmes)}
+    if "evaluation_from" in gold:
+        window["evaluation_from"] = start.isoformat()
     try:
         day = date.fromisoformat(scan_date)
     except (TypeError, ValueError):
@@ -250,7 +266,7 @@ def score_capture(capture: dict, *, scan_date: str, discovery: dict, reference: 
 
 def public_sample(sample: dict) -> dict:
     """Only aggregate measurements belong in the publishable scan manifest."""
-    fields = ("status", "as_of", "valid_until", "reference_size", "sample_size", "excluded_expired",
+    fields = ("status", "as_of", "evaluation_from", "valid_until", "reference_size", "sample_size", "excluded_expired",
               "scan_date", "hits", "recall")
     return {key: sample[key] for key in fields if key in sample}
 
@@ -266,7 +282,7 @@ def evaluate_rotation(gold: dict, captures: list[dict]) -> dict:
     if (len(set(days)) != len(days) or not all(isinstance(n, int) for n in rounds)
             or any(b != a + 1 for a, b in zip(rounds, rounds[1:]))):
         raise ValueError("Expected distinct scan days and consecutive discovery rounds")
-    if days[0] < gold["as_of"] or not all(c.get("results") for c in reports):
+    if date.fromisoformat(days[0]) < _evaluation_start(gold) or not all(c.get("results") for c in reports):
         raise ValueError("Expected non-empty captures within the reference window")
     active = {key: row for key, row in programmes.items() if row["deadline"] >= days[-1]}
     if not active:
