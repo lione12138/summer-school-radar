@@ -167,7 +167,59 @@ def test_invalid_json_retry_requests_fresh_schema_compliant_audit():
     assert "invalid JSON" in client.prompts[1]
     assert "shortest sufficient exact quote" in client.prompts[1]
     assert "Include every material issue" in client.prompts[1]
+    assert '"current_value":' in client.prompts[0] and '"current_value":' not in client.prompts[1]
+    assert client.prompts[0].split("RECORD:\n")[1] == client.prompts[1].split("RECORD:\n")[1]
     assert item["validation_warnings"] == []
+
+
+@pytest.mark.parametrize("recover", [True, False])
+def test_length_limited_json_is_never_accepted_or_cached(monkeypatch, tmp_path, recover):
+    prompts = []
+
+    def post(url, **kwargs):
+        payload = kwargs["json"]
+        assert payload["max_tokens"] == 1800 and payload["response_format"] == {"type": "json_object"}
+        prompts.append(payload["messages"][0]["content"])
+        # Even a syntactically complete object may have been cut off by the provider.
+        truncated = len(prompts) == 1 or not recover
+        data = {"verdict": "pass", "issues": [], "extra": "discard-this-response"} if truncated else {
+            "verdict": "reject",
+            "issues": [{"field": "organizer", "severity": "high", "suggested_value": "University AI Lab",
+                        "evidence_ids": ["E2"], "reason": "The University AI Lab organizes the school."}],
+        }
+        response = requests.Response()
+        response.status_code = 200
+        response._content = json.dumps({"choices": [{
+            "finish_reason": "length" if truncated else "stop", "message": {"content": json.dumps(data)},
+        }]}).encode()
+        return response
+
+    monkeypatch.setattr("research_school_radar.llm_client.requests.post", post)
+    client = DeepSeekOpenAIClient(LLMClientConfig(api_key="test", max_tokens=1800))
+    cache = AICache(enabled=True, directory=tmp_path)
+    config = RecordAuditConfig(max_attempts=2)
+    item, = run_record_audit([_candidate()], [_page()], client=client, config=config, cache=cache)
+    assert len(prompts) == 2 and "discard-this-response" not in prompts[1] + json.dumps(item)
+    assert item["gate_publication"] and item["verdict"] == "reject"
+    if recover:
+        assert item["issues"][0]["current_value"] == "Listing Network"
+        cached, = run_record_audit([_candidate()], [_page()], client=client, config=config, cache=cache)
+        assert cached["cache_hit"] and cached["gate_publication"] and len(prompts) == 2
+    else:
+        assert item["validation_warnings"] == ["record_audit_invalid_json"]
+        assert not list(tmp_path.rglob("*.json"))
+
+
+def test_discovery_retry_keeps_each_verification_and_does_not_assume_pass():
+    client = StubClient({})
+    row = replace(_candidate(), source_layer="discovery")
+    item, = run_record_audit([row], [_page()], client=client, config=RecordAuditConfig(max_attempts=2))
+    assert item["gate_publication"] and not item["discovery_verified"]
+    assert client.calls == 2
+    for prompt in client.prompts:
+        schema = json.loads(prompt.split("Return one JSON object only with this schema:\n")[1].splitlines()[0])
+        assert set(schema["discovery_verification"]) == {"official_source", "research_training", "application_link"}
+        assert {"field", "severity", "suggested_value", "reason", "evidence_ids"} <= set(schema["issues"][0])
 
 
 def test_interrupted_audit_reuses_prompt_and_only_caches_success(monkeypatch, tmp_path):

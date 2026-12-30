@@ -106,7 +106,7 @@ def test_worldwide_call_with_separate_award_conditions(school):
                    funding_evidence="Only students from partner universities are eligible for funding.")
     record, = public_api_payload([item])["opportunities"]
     assert record["access_flags"] == ["worldwide"]
-    assert record["application_checks"] == ["aid"]
+    assert record["application_checks"] == ["aid", "documents", "references"]
     assert index(item)["access"]["url"] == FAQ and index(item)["aid"]["url"] == AWARD
     doc = BeautifulSoup(render_opportunity_detail(item), "html.parser")
     assert doc.select_one('#application-check [data-check="aid"] a')["href"] == AWARD

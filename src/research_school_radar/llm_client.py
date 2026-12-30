@@ -36,6 +36,7 @@ class LLMResult:
     elapsed_seconds: float
     model: str
     warnings: list[str] = field(default_factory=list)
+    finish_reason: str = ""
 
 
 class BaseLLMClient(Protocol):
@@ -91,12 +92,14 @@ class DeepSeekOpenAIClient:
                 continue
             self.last_model_used = model
             choices = data.get("choices", []) if isinstance(data, dict) else []
-            message = choices[0].get("message", {}) if choices and isinstance(choices[0], dict) else {}
+            choice = choices[0] if choices and isinstance(choices[0], dict) else {}
+            message = choice.get("message", {})
             return LLMResult(
                 content=str(message.get("content", "") if isinstance(message, dict) else ""),
                 elapsed_seconds=time.perf_counter() - start,
                 model=model,
                 warnings=[],
+                finish_reason=str(choice.get("finish_reason") or ""),
             )
         detail = f": {errors[-1]}" if errors else ""
         # A fallback must not hide an earlier permanent failure. Avoid replaying

@@ -8,6 +8,7 @@ from .applicant_evidence import SCOPE, scope_origin
 from .evidence import document_key, evidence_url, is_discovery_track, registered_attendance_quote, supplement_sources
 from .models import Candidate
 from .nomination_evidence import verified_nomination_source
+from .residential_costs import shared_airfare
 from .urls import safe_external_url
 
 
@@ -16,6 +17,7 @@ EVIDENCE_FIELDS = (
     ("duration", "table.duration", "Duration"),
     ("fee", "detail.fee.evidence", "Fee evidence"),
     ("funding", "detail.funding.evidence", "Funding evidence"),
+    ("funding_scope", "detail.participant_costs.evidence", "Costs paid by participants"),
     ("eligibility", "detail.eligibility.evidence", "Eligibility evidence"),
     (SCOPE, "detail.scope.evidence", "Additional applicant requirements"),
     ("organizer", "detail.organizer.evidence", "Organizing team"),
@@ -67,6 +69,8 @@ def _official_evidence(candidate: Candidate) -> dict[str, dict[str, str]]:
         "fee": candidate.fee_evidence, "funding": candidate.funding_evidence,
     }
     for key, label, title in EVIDENCE_FIELDS:
+        if key == "funding_scope" and not shared_airfare(candidate):
+            continue
         if key == "mode" and candidate.source_layer != "discovery":
             if not registered_attendance_quote(candidate):
                 continue

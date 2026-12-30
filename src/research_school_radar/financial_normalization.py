@@ -10,6 +10,7 @@ import re
 from typing import TYPE_CHECKING
 
 from .affiliate_fees import affiliate_prices
+from .residential_costs import shared_airfare
 from .fee_extraction import _fee_currency, _labelled_prices, _parse_amount
 from .stipend_terms import STATION_HOUSING, stipend_terms
 from .financial_evidence import (
@@ -299,7 +300,9 @@ def financial_terms(candidate: Candidate) -> FinancialTerms:
 
 
 def residential_summary(candidate: Candidate) -> tuple[str, str] | None:
-    """Describe guaranteed housing alongside travel conditions and personal costs."""
+    """Keep personal costs alongside any housing and travel support."""
+    if split := shared_airfare(candidate):
+        return split.summary
     if candidate.fee or candidate.fee_eur is not None or candidate.funding_available is not True:
         return None
     quote, scope = candidate.funding_evidence, candidate.funding_scope

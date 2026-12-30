@@ -3,7 +3,7 @@ from __future__ import annotations
 from datetime import date
 from typing import Any
 
-from .application_brief import application_brief
+from .application_brief import ApplicationChecklist, application_checklist
 from .application_conditions import ApplicationConditions, application_conditions
 from .audience_facets import audience_levels
 from .browse_topics import browse_candidate, candidate_topics
@@ -84,7 +84,9 @@ def public_api_payload(
     }
 
 
-def _browse_fields(candidate: Candidate, programme: dict[str, Any] | None) -> dict[str, Any]:
+def _browse_fields(
+    candidate: Candidate, programme: dict[str, Any] | None, *, benefits: list[str] | None = None,
+) -> dict[str, Any]:
     """Shared discovery fields for both sides of the application opening date."""
     place = venue_facets(candidate)
     return {
@@ -98,7 +100,7 @@ def _browse_fields(candidate: Candidate, programme: dict[str, Any] | None) -> di
         "venues": list(place.venues),
         "location_basis": place.basis,
         "levels": audience_levels(candidate),
-        "benefits": support_types(candidate),
+        "benefits": support_types(candidate) if benefits is None else benefits,
         "filter_topics": [t.lower() for t in candidate_topics(candidate)],
     }
 
@@ -108,6 +110,8 @@ def _public_record(candidate: Candidate, programme: dict[str, Any] | None) -> di
     archived = is_archive_candidate(candidate)
     current = public_tier(candidate)
     conditions = ApplicationConditions() if archived else application_conditions(candidate)
+    checklist = (ApplicationChecklist([], support_types(candidate)) if archived
+                 else application_checklist(candidate, conditions=conditions))
     # Keep the original broad API category for consumers of schema v1.
     tier = "programme-library" if archived else {
         "funded": "funded-or-low-fee", "low-fee": "funded-or-low-fee",
@@ -117,7 +121,7 @@ def _public_record(candidate: Candidate, programme: dict[str, Any] | None) -> di
     detail_path = candidate_detail_href(candidate)
     programme_url = SITE_URL + programme_path(programme) if programme else None
     return {
-        **_browse_fields(candidate, programme),
+        **_browse_fields(candidate, programme, benefits=checklist.benefits),
         "programme_url": programme_url,
         "programme_language_urls": language_urls(programme_path(programme)) if programme else None,
         "url": SITE_URL + detail_path,
@@ -139,8 +143,8 @@ def _public_record(candidate: Candidate, programme: dict[str, Any] | None) -> di
         "application_deadline": _iso(candidate.deadline),
         "application_status": "closed" if archived else candidate.deadline_status,
         "access_flags": list(conditions.access),
-        "application_checks": conditions.checks,
-        "application_brief": application_brief(candidate, conditions=conditions) if not archived else [],
+        "application_checks": checklist.checks,
+        "application_brief": checklist.rows,
         "directory_tier": tier,
         "funding_tier": current or None,
         "financial_summary": financial_summary_short(candidate),

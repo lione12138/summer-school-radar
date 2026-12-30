@@ -128,10 +128,6 @@ class ApplicationConditions:
         keys = sorted(self.access, key=lambda key: key == "nationality_priority")
         return " · ".join(_ACCESS[k][0] for k in keys), " · ".join(_ACCESS[k][1] for k in keys)
 
-    @property
-    def checks(self) -> list[str]:
-        return [key for key, value in (("study", self.study), ("aid", self.aid)) if value]
-
 
 def application_conditions(candidate: Candidate, evidence: dict | None = None) -> ApplicationConditions:
     if not active_call(candidate):

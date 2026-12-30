@@ -65,6 +65,14 @@ def fixtures(directory: Path) -> None:
             funding_evidence="Participants receive a stipend of $5,000.", funding_scope="",
             fee="", fee_evidence="", fee_eur=None,
         )
+        if index == 14:
+            candidate = replace(
+                candidate,
+                funding_evidence="UCR participants receive a $7,000 stipend over the course of the program, "
+                                 "along with housing and meals provided at no cost during their residential stay.",
+                evidence_sources={"application_materials": candidate.source_url, "funding": candidate.source_url},
+                evidence_excerpts={"application_materials": "Please submit a CV and two recommendation letters."},
+            )
         candidates.append(apply_hard_filters(candidate, profile))
     assert all(c.fully_qualified for c in candidates)
     archived = replace(candidates[0], identity_key="ui-check:archive", programme_key="ui-check-archive",
@@ -192,6 +200,16 @@ def check_explore(page, root: str, output: Path | None, label: str) -> tuple[str
     if not total:
         return "", 0
     if label.startswith("fixture"):
+        page.goto(root + "explore.html?condition=references&benefit=meals")
+        expect(page.locator("tr[data-status]")).to_have_count(1)
+        checks = page.locator("#result-rows .call-checks")
+        expect(checks.locator('[data-check="references"]')).to_be_visible()
+        expect(checks.locator('[data-check="documents"]')).to_contain_text("简历" if "/zh/" in root else "CV")
+        expect(checks).to_contain_text("驻校期间提供免费餐食" if "/zh/" in root else "Free meals during")
+        expect(page.locator('#filter-condition option[value="documents"]')).to_contain_text("(1)")
+        expect(page.locator('#filter-benefit option[value="lodging"]')).to_contain_text("(1)")
+        check_width(page)
+        page.goto(root + "explore.html")
         shortcut = page.locator("#access-shortcut")
         expect(shortcut.locator("strong")).to_have_text("1")
         shortcut.click()

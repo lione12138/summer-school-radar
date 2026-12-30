@@ -17,7 +17,7 @@ from .atomic_io import write_text_atomic
 from .application_documents import MATERIALS, REFERENCES, material_origin
 from .applicant_evidence import SCOPE, scope_origin
 from .candidate_io import candidate_to_dict
-from .llm_client import BaseLLMClient, LLMConnectionInterrupted, LLMUnavailableError
+from .llm_client import BaseLLMClient, DeepSeekOpenAIClient, LLMConnectionInterrupted, LLMUnavailableError
 from .models import Candidate, Page
 from .edition_links import registered_single_page
 from .financial_normalization import financial_terms
@@ -670,7 +670,13 @@ def run_record_audit(
         last_warning = "record_audit_invalid_json"
         for attempt in range(1, config.max_attempts + 1):
             try:
-                raw = client.complete(prompt)
+                if isinstance(client, DeepSeekOpenAIClient):
+                    # Request-local metadata avoids sharing completion state between workers.
+                    # A length-limited response may still close a valid but incomplete object.
+                    result = client.complete_with_metadata(prompt)
+                    raw = "" if result.finish_reason == "length" else result.content
+                else:
+                    raw = client.complete(prompt)
             except LLMUnavailableError as exc:
                 last_warning = f"record_audit_unavailable:{exc}"
                 if isinstance(exc, LLMConnectionInterrupted) and attempt < config.max_attempts:
@@ -680,16 +686,8 @@ def run_record_audit(
             parsed = _parse_json_object(raw)
             last_warning = _audit_contract_warning(parsed)
             if last_warning:
-                prompt = _audit_prompt(context, evidence) + (
-                    "\nYour previous response was invalid JSON or did not match the required schema. "
-                    "Include a valid verdict and an issues array of objects, empty if there are no issues. "
-                    "Repeat the audit using the schema above. Every object member must have a quoted key. "
-                    "For discovery include all three named keys: official_source, research_training, application_link. "
-                    "Keep the JSON compact. Cite the shortest sufficient exact quote for each verification, "
-                    "use evidence IDs for issues and keep each reason to a single sentence. "
-                    "Do not copy full summaries or entire evidence packets. Include every material issue. "
-                    "Return a complete JSON object, without commentary or markdown."
-                )
+                if attempt < config.max_attempts:
+                    prompt = _audit_prompt(context, evidence, compact=True)
                 continue
             validated = _validated_model_result(parsed, candidate, evidence)
             if cache is not None:
@@ -1036,7 +1034,7 @@ def _relevant_page_windows(text: str, title: str, config: RecordAuditConfig) -> 
     return selected
 
 
-def _audit_prompt(context: dict[str, Any], evidence: Sequence[dict[str, str]]) -> str:
+def _audit_prompt(context: dict[str, Any], evidence: Sequence[dict[str, str]], *, compact: bool = False) -> str:
     allowed = _ALLOWED_FIELDS - {key for key in _APPLICANT_FIELDS if not context.get(key)}
     linked_rule = (
         "Confirm that all cited pages describe the same programme and edition. "
@@ -1081,6 +1079,16 @@ def _audit_prompt(context: dict[str, Any], evidence: Sequence[dict[str, str]]) -
             for field in ("official_source", "research_training", "application_link")
         ) + '}'
     ) if context.get("source_layer") == "discovery" else ""
+    # The validator always takes current values from the record. On a retry,
+    # save output space without dropping an issue, its correction or its citations.
+    current_value = '' if compact else '"current_value":"...",'
+    retry = (
+        "The previous response was incomplete, invalid JSON or failed the schema. Repeat the full audit. "
+        "Include every material issue. Use [] when there are none. Quote all JSON keys. "
+        "Use one short sentence per reason. Do not repeat original values, summaries or evidence packets. "
+        "For each discovery verification use the shortest sufficient exact quote. "
+        "Return compact JSON only, without commentary or markdown.\n"
+    ) if compact else ""
     return (
         "You are the final evidence auditor for Summa, an academic research-training directory.\n"
         "Audit the complete record for factual consistency and source fidelity. The record is a claim, not evidence.\n"
@@ -1103,10 +1111,12 @@ def _audit_prompt(context: dict[str, Any], evidence: Sequence[dict[str, str]]) -
         "Do not report acronym-versus-expanded-name style differences when both identify the same organizer, and do not repeat a value that is already correct.\n"
         "Use verdict=reject only when a high/critical, evidence-backed error makes public display misleading or unsafe. "
         "Use needs_correction for supported non-blocking inaccuracies, otherwise pass.\n"
+        f"{retry}"
         "Return one JSON object only with this schema:\n"
         '{"verdict":"pass|needs_correction|reject","issues":['
         '{"field":"allowed field","severity":"low|medium|high|critical",'
-        '"current_value":"...","suggested_value":"...","evidence_ids":["E1"],"reason":"..."}]'
+        f'{current_value}'
+        '"suggested_value":"...","evidence_ids":["E1"],"reason":"..."}]'
         + discovery_schema + '}\n'
         f"Allowed fields: {', '.join(sorted(allowed))}.\n"
         f"RECORD:\n{json.dumps(context, ensure_ascii=False, default=str)}\n"

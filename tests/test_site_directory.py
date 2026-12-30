@@ -77,6 +77,12 @@ def test_directory_pagination_and_index_are_the_same_approved_editions(tmp_path)
     errors = validate_site(tmp_path, require_publish_clean=False)
     assert any("applicant filters differ from checklist" in e for e in errors)
     assert any("applicant filters differ from opportunities API" in e for e in errors)
+    api = json.loads(original)
+    item = api["opportunities"][0]
+    item["benefits"] = ["lodging"] if item["benefits"] != ["lodging"] else ["travel"]
+    path.write_text(json.dumps(api), encoding="utf-8")
+    errors = validate_site(tmp_path, require_publish_clean=False)
+    assert any("applicant filters differ from opportunities API" in e for e in errors)
     path.write_bytes(original)
 
     filename = json.loads(page("zh/explore.html").body["data-chunks"])["zh"][1]

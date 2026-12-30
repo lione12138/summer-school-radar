@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import re
 
+from .application_support import NEED_BASED_TRAVEL, ExpenseNote
 from .models import Candidate
 
 
@@ -11,6 +12,14 @@ _PLACE = r"[A-Z][A-Za-zÀ-ÿ'’-]{1,25}(?: [A-Z][A-Za-zÀ-ÿ'’-]{1,25}){0,3}"
 
 
 def _awards(text: str, separate_aid: bool) -> tuple[str, str] | None:
+    if m := re.fullmatch(
+        rf"They will be sponsored by [A-Z]{{2,12}} to cover accommodation and meals, as well as up to "
+        rf"({_AMOUNT}) for travelling to ({_PLACE})\.", text,
+    ):
+        return f"Up to {m[1]} for travel to {m[2]}", f"前往 {m[2]} 的差旅补助最高 {m[1]}"
+    if text.endswith(".") and NEED_BASED_TRAVEL.fullmatch(text[:-1]):
+        return ("Need-based travel scholarship · Can be requested alongside registration aid",
+                "有经济需要者可申请差旅奖学金，可与注册费补助同时申请")
     # A threshold for exceptional review is neither a cap nor a promised amount.
     if m := re.fullmatch(
         r"Only participants from developing countries \(as defined by the IMU classification ?\) are eligible for funding\. "
@@ -99,7 +108,8 @@ def _transport(text: str) -> tuple[str, str] | None:
         rf"(?:Compensation )?Students will receive a {_AMOUNT} stipend and an? ([A-Z]{{2,12}}) card for "
         rf"({_PLACE})-area public transportation to use during the (?:internship|program) period\.", text,
     ):
-        return f"{m[1]} card for local transit in {m[2]} during the programme", f"项目期间提供 {m[2]} 地区公交卡（{m[1]}）"
+        return ExpenseNote(f"{m[1]} card for local transit in {m[2]} during the programme",
+                           f"项目期间提供 {m[2]} 地区公交卡（{m[1]}）")
     if m := re.fullmatch(rf"[Aa]ccommodation, meals, and transportation from ({_PLACE}) are provided at no additional cost\.",
                          text):
         return f"Transport from {m[1]} at no extra cost", f"从 {m[1]} 出发的交通无需另付费"

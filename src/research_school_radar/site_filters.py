@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from collections import Counter
 
+from .application_brief import ApplicationChecklist, application_checklist
 from .application_conditions import ApplicationConditions, application_conditions
 from .audience_facets import LEVELS, audience_levels
 from .browse_topics import candidate_topics, canonical_topics
@@ -75,6 +76,9 @@ ACCESS_LABELS = {
 CONDITION_LABELS = {
     "study": ("Age or enrolment", "年龄或学籍条件"),
     "aid": ("Funding eligibility", "资助资格条件"),
+    "documents": ("Application materials", "申请材料"),
+    "references": ("Referee details or letters", "推荐人或推荐信"),
+    "english": ("English language information", "英语说明"),
 }
 SUPPORT_LABELS = {
     "salary": ("Salary or stipend", "薪资或津贴"),
@@ -86,27 +90,20 @@ SUPPORT_LABELS = {
 
 
 def support_types(candidate: Candidate) -> list[str]:
-    # Only classify explicit participant labels and benefits. An included
-    # hotel at the full self-funded price is not accommodation support.
-    kinds = {name.casefold() for name in candidate.funding_type} if candidate.funding_available else set()
-    benefits = {
-        "salary": {"salary", "stipend", "fellowship"},
-        "lodging": {"accommodation", "accommodation support", "housing", "housing support", "lodging"},
-        "travel": {"travel grant", "travel support"},
-        "meals": {"meals", "meal support"},
-        "waiver": {"registration grant", "registration fee waiver", "fee waiver", "tuition waiver", "tuition fee waiver"},
-    }
-    return [key for key, labels in benefits.items() if kinds & labels]
+    return application_checklist(candidate).benefits
 
 
-def filter_values(candidate: Candidate, conditions: ApplicationConditions | None = None) -> dict[str, str]:
+def filter_values(
+    candidate: Candidate, conditions: ApplicationConditions | None = None, checklist: ApplicationChecklist | None = None,
+) -> dict[str, str]:
     conditions = conditions or application_conditions(candidate)
+    checklist = checklist or application_checklist(candidate, conditions=conditions)
     return {
         "access": "|".join(conditions.access) or "unconfirmed",
-        "condition": "|".join(conditions.checks),
+        "condition": "|".join(checklist.checks),
         "country": "|".join(venue_facets(candidate).countries), "level": "|".join(audience_levels(candidate)),
         "month": candidate.deadline.strftime("%Y-%m") if candidate.deadline else "",
-        "benefit": "|".join(support_types(candidate)),
+        "benefit": "|".join(checklist.benefits),
     }
 
 
@@ -120,6 +117,8 @@ def render_filters(candidates: list[Candidate]) -> str:
     scopes = [row["access"].split("|") for row in values]
     counts = Counter(key for scope in scopes for key in scope)
     counts["international"] = sum(not set(scope).isdisjoint(INTERNATIONAL_ROUTES) for scope in scopes)
+    totals = {name: Counter(key for row in values for key in row[name].split("|") if key)
+              for name in ("condition", "benefit")}
     options = []
     for name, en, zh, labels in [
         ("country", "Country or region", "国家或地区", {key: (key, zh) for key, zh in COUNTRIES.items()}),
@@ -135,7 +134,7 @@ def render_filters(candidates: list[Candidate]) -> str:
     return render_template(
         "components/filters.html", topics=topic_options, options=options,
         access_labels=ACCESS_LABELS, condition_labels=CONDITION_LABELS,
-        access_groups=ACCESS_GROUPS, access_counts=counts, international_routes=INTERNATIONAL_ROUTES,
+        access_groups=ACCESS_GROUPS, access_counts=counts, international_routes=INTERNATIONAL_ROUTES, totals=totals,
     )
 
 

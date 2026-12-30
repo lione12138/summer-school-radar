@@ -9,6 +9,7 @@ from xml.etree import ElementTree
 
 from bs4 import BeautifulSoup
 
+from .application_brief import CHECK_KEYS
 from .site_directory_checks import DirectoryChecks
 from .site_guides import guide_markdown
 from .site_localized_build import excludes_indexing, generated_pages
@@ -213,13 +214,15 @@ def _validate_open_calls(site_dir: Path, api: dict, catalogue: dict, directories
         current[identity] = item.get("funding_tier")
         access = item.get("access_flags")
         checks = item.get("application_checks")
+        benefits = item.get("benefits")
         notes = {row.get("key") for row in item.get("application_brief", []) if isinstance(row, dict)}
         if (not isinstance(access, list) or not isinstance(checks, list)
-                or not all(isinstance(key, str) and key and "|" not in key for key in access + checks)
-                or bool(access) != ("access" in notes) or set(checks) != notes & {"study", "aid"}):
+                or not isinstance(benefits, list) or not all(isinstance(key, str) and key and "|" not in key
+                                                             for key in access + checks + benefits)
+                or bool(access) != ("access" in notes) or set(checks) != notes.intersection(CHECK_KEYS)):
             errors.append(f"applicant filters differ from checklist: {identity}")
             continue
-        conditions[identity] = ("|".join(access) or "unconfirmed", "|".join(checks))
+        conditions[identity] = ("|".join(access) or "unconfirmed", "|".join(checks), "|".join(benefits))
     for programme in catalogue.get("programmes", []):
         if not isinstance(programme, dict):
             continue

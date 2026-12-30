@@ -4,6 +4,7 @@ from __future__ import annotations
 import re
 
 from . import stipend_terms as awards
+from .application_support import ExpenseNote, current_award
 from .financial_normalization import financial_terms, stipend_and_travel_cap
 from .models import Candidate
 
@@ -48,6 +49,36 @@ def _stipend_board(candidate: Candidate, quote: str) -> _Notes:
 
 def _package(quote: str, days: int) -> _Notes:
     """Accept a complete offer. Stop at one package even when other benefits are mentioned."""
+    if (m := re.fullmatch(
+        r"([\w -]{2,45} Scholars)['’] benefits include a stipend, round-trip air travel to [\w -]{2,60}, "
+        r"paid summer session tuition, housing, and meal allowance on campus\.", quote,
+    )):
+        return {"accommodation": (f"{m[1]} · Housing provided", f"{m[1]} 可获住宿"),
+                "meals": (f"{m[1]} · Campus meal allowance", f"{m[1]} 可获校内餐补")}
+    if re.fullmatch(
+        r"(?:Stipend & Support )?[A-Z]{2,10} participants receive a \$[1-9][\d,]* stipend over the course "
+        r"of the program, along with housing and meals provided at no cost during their residential stay\.", quote,
+    ):
+        return {"accommodation": ("Free housing during the residential stay", "驻校期间提供免费住宿"),
+                "meals": ("Free meals during the residential stay", "驻校期间提供免费餐食")}
+    if re.fullmatch(
+        r"(?:Fully Funded Participation )?[A-Z][\w-]{1,24} covers course participation, accommodation, meals and "
+        r"travel support for all participants(?:, helping remove financial barriers to attending)?\.", quote,
+    ):
+        return {"accommodation": ("Housing covered for all participants", "所有学员均获住宿支持"),
+                "meals": ("Meals covered for all participants", "所有学员均获餐食支持")}
+    if re.fullmatch(
+        r"Travel costs to/from ([\w -]{2,45}) will be covered for participants of the programme\. "
+        r"Accommodation will be arranged by [A-Z]{2,12} in a shared apartment in \1, with electricity, heating "
+        r"and internet included, so students do not need to secure their own short-term housing\. "
+        r"Students will receive a stipend intended to cover the cost of that accommodation and basic living "
+        r"expenses during the programme\. The amount of the net stipend will therefore vary depending on the cost "
+        r"of the accommodation provided and allocated based on availability and personal needs or circumstances\. "
+        r"Successful students have the responsibility to acquire any required visas to spend \w+ weeks working "
+        r"in [\w -]{2,60} under these conditions\.", quote,
+    ):
+        return {"accommodation": ("Shared housing arranged · Stipend intended to cover rent and living costs",
+                                  "安排合租公寓，津贴用于支付房租和基本生活费")}
     if m := re.fullmatch(
         rf"Participants will receive: A {_MONEY} stipend\. Housing \+ ({_MONEY}) meal card at [\w -]{{2,72}}\.", quote
     ):
@@ -74,7 +105,7 @@ def _package(quote: str, days: int) -> _Notes:
         rf"Accepted students receive a {_MONEY} payment, free housing, and reimbursement for round-trip travel "
         r"expenses\. You arrange for your own food and other living expenses\.", quote
     ):
-        return {"accommodation": _FREE, "meals": ("Arrange your own meals", "餐食须自行安排")}
+        return {"accommodation": _FREE, "meals": ExpenseNote("Arrange your own meals", "餐食须自行安排")}
     if re.fullmatch(
         r"Admitted students will be provided hotel accommodation, all lunches and a social dinner\. "
         r"Other dinners and travel expenses to and from [\w -]{2,45} will not be covered\.", quote
@@ -130,20 +161,22 @@ def _restricted(quote: str) -> _Notes:
 
 def board_notes(candidate: Candidate, quote: str) -> _Notes:
     """Caller checks the funding citation. Scope may veto an offer but never supplies a new one."""
-    if (not quote or candidate.funding_available is not True or quote != candidate.funding_evidence.strip()
-            or candidate.evidence_excerpts.get("funding", quote).strip() != quote
-            or candidate.sessions or not candidate.start_date or not candidate.end_date or not candidate.duration_days
-            or (candidate.end_date - candidate.start_date).days + 1 != candidate.duration_days
-            or candidate.source_layer == "discovery" and not candidate.discovery_verified
-            or any(int(year) != candidate.start_date.year for year in re.findall(r"(?<![$\d])\b20\d{2}\b", quote))):
-        return {}
     terms = financial_terms(candidate)
-    if (terms.support_status not in {"offered", "conditional"} or
+    if (not current_award(candidate, quote, terms) or
             {terms.accommodation, terms.meals} & {"conflicting", "included", "included_except_weekends"}):
         return {}
     if notes := _stipend_board(candidate, quote):
         return notes
     scope = candidate.funding_scope.strip()
+    if (quote == "Travel support, accommodation, and food are provided for successful applicants."
+            and scope in ("", quote, "Travel support, accommodation and meals for successful applicants.")
+            and terms.support_status == "offered" and not candidate.fee_eur):
+        return {"accommodation": ("Housing provided for successful applicants", "录取者可获住宿"),
+                "meals": ("Meals provided for successful applicants", "录取者可获餐食")}
+    if (quote.endswith("plus a stipend for travel, housing, and food allowance.")
+            and terms.accommodation == "conditional" and stipend_and_travel_cap(candidate)[0]):
+        return {"meals": ("Additional allowance for food", "另提供餐补"),
+                "travel": ("Additional allowance for travel", "另提供差旅补助")}
     if scope and scope != quote and not (scope.endswith(".") and quote.startswith(scope + " ")):
         return {}
     if (terms.support_status == "offered" and terms.travel_support in {"conditional", "offered"}

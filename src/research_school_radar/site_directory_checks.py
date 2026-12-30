@@ -93,7 +93,7 @@ class DirectoryChecks:
                 if view == "explore":
                     if {row["id"]: row["funding"] for row in rows} != current:
                         raise ValueError("open IDs or funding tiers differ from opportunities API")
-                    if {row["id"]: (row["access"], row["condition"]) for row in rows} != conditions:
+                    if {row["id"]: (row["access"], row["condition"], row["benefit"]) for row in rows} != conditions:
                         raise ValueError("applicant filters differ from opportunities API")
                     for name, value in (("directory", index), ("search", texts)):
                         if json.loads((self.root / "api" / f"{name}.json").read_bytes()) != value:

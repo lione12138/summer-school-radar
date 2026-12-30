@@ -16,14 +16,13 @@
     <span>{{ funding|safe }}</span>
   </td>
   <td class="call-topics">
-    {% if access or study or aid %}
-    <a class="call-checks" href="{{ detail_href }}#application-check">
-      {% for name, en, zh, note in [
-        ("access", "Eligibility", "申请范围", access),
-        ("study", "Age or enrolment", "年龄或学籍", study),
-        ("aid", "Funding eligibility", "资助资格", aid)
-      ] if note %}
-      <span data-check="{{ name }}"><span class="lang-en"><strong>{{ en }}</strong> {{ note[0] }}</span><span class="lang-zh"><strong>{{ zh }}</strong> {{ note[1] }}</span></span>
+    {% if checks or support %}
+    <a class="call-checks" href="{{ detail_href }}#application-check"{% if not checks %} hidden{% endif %}>
+      {% for note in checks %}
+      <span data-check="{{ note.key }}"><span class="lang-en"><strong>{{ note.label }}</strong> {{ note.en }}</span><span class="lang-zh"><strong>{{ note.label_zh }}</strong> {{ note.zh }}</span></span>
+      {% endfor %}
+      {% for kind, note in support %}
+      <template data-support="{{ kind }}"><span><span class="lang-en"><strong>{{ note.label }}</strong> {{ note.en }}</span><span class="lang-zh"><strong>{{ note.label_zh }}</strong> {{ note.zh }}</span></span></template>
       {% endfor %}
     </a>
     {% endif %}

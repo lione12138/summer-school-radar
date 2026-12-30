@@ -871,6 +871,29 @@ Parallel funding lists need the full conditions of both awards. Their
 citizenship rules do not narrow the application filter. Stipend packages
 retain meal counts and travel caps without implying full reimbursement.
 
+A length-limited DeepSeek response cannot complete a record audit, even
+when the partial output parses. A format retry uses the same record and
+evidence. It saves space by omitting the redundant `current_value`, which
+the validator reads from the record. The retry budget and the requirement
+for valid evidence on every decision still apply.
+
+`application_checklist` supplies the directory, API and saved searches.
+The `condition` filter matches published notes on study, aid, English,
+documents and references. A match means the source discusses that subject.
+For example, referee details and a letter are distinct instructions.
+`application_material_notes.py` checks dated lists and preserves separate
+letter cutoffs. The submission deadline remains the application deadline.
+
+`application_support.py` supplements benefit labels with attributed
+award terms for a single edition. A conditional grant can match the
+`benefit` filter. Participant fees covering board, self-paid items and
+local transit cards do not establish separate grants. Selecting support
+reveals the relevant note on the card when available. Counts preview a
+change to one filter while keeping the others. Saved searches keep the
+directory order for open editions and flag session-specific deadlines.
+The build compares the directory index with the public API for access,
+requirements and support. These filters never determine funding tiers.
+
 Open editions share an optional `application_brief` list across the public API,
 detail pages and saved comparisons. Each entry contains a stable key, a label
 and text in both languages, and the official URL for that specific fact.

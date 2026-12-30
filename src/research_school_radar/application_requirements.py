@@ -4,9 +4,10 @@ from __future__ import annotations
 import re
 from urllib.parse import urlsplit
 
-from .application_documents import document_notes
+from .application_documents import MATERIALS, _cutoff, document_notes
+from .application_material_notes import material_notes
 from .detail_content import has_navigation, normalize_detail_sections
-from .evidence import document_key
+from .evidence import document_key, evidence_url
 from .models import Candidate
 from .urls import safe_external_url
 
@@ -19,14 +20,14 @@ def _sources(candidate: Candidate, evidence: dict, eligibility_url: str):
     for key in ("application_materials", "application_references", "application_instructions",
                 "eligibility", "deadline", "funding"):
         item = evidence.get(key) or {}
-        yield item.get("text", ""), item.get("url", "")
+        yield key, item.get("text", ""), item.get("url", "")
     if candidate.source_layer != "discovery":
         for section in normalize_detail_sections(candidate.detail_sections):
-            yield section["text"], section["source_url"]
+            yield "section", section["text"], section["source_url"]
         # An unsafe or unrelated eligibility page must not be credited to a fallback page.
         original = candidate.evidence_sources.get("eligibility", primary)
         if document_key(original) == document_key(eligibility_url):
-            yield candidate.eligibility, eligibility_url
+            yield "eligibility", candidate.eligibility, eligibility_url
 
 
 _ADVICE = re.compile(r"\b(?:recommended|preferred|desirable|helpful|encouraged)\b", re.I)
@@ -162,6 +163,12 @@ def _documents(clause: str) -> list[tuple[str, str]]:
     items = []
     if re.match(r"A complete application (?:consists of|includes) the online application form, ", clause, re.I):
         items.append(("Online application form", "在线申请表"))
+    if re.match(r"Submit (?:a |the )?completed application form, including uploading ", clause, re.I):
+        items.append(("Completed application form", "填写完整的申请表"))
+    if ranked := re.match(r"Rank (two|three|four|five|[2-9]) research areas and enter a motivation statement\b",
+                          clause, re.I):
+        n = _number(ranked[1])
+        items.append((f"Rank {n} research areas", f"按意向排列 {n} 个研究方向"))
     for item in _ITEM.finditer(clause):
         name = item["name"].lower()
         if name == "statement" and not (item["limit"] or item["length"]):
@@ -190,10 +197,37 @@ def _documents(clause: str) -> list[tuple[str, str]]:
     return items
 
 
+def _deadline_notes(candidate: Candidate, text: str) -> list[tuple[str, str, str]]:
+    """Preserve a complete dated request before splitting clauses at abbreviations such as a.m."""
+    day = candidate.deadline
+    if (candidate.source_layer != "1" or not day or candidate.sessions or candidate.source_conflicts
+            or text != candidate.deadline_evidence or not (date_text := _cutoff(text, day))):
+        return []
+    cutoff = re.escape(date_text)
+    if m := re.fullmatch(
+        r"Please submit an abstract of ([1-9]\d{1,3})[-–]([1-9]\d{1,3}) words outlining your research topic, "
+        r"perspective and question\(s\), and its relevance to one of the (?:thematic )?themes of the summer school "
+        rf"(?:until|by) {cutoff}(?:, to the Organizing Committee)?\.?", text,
+    ):
+        if int(m[1]) < int(m[2]):
+            return [("documents", f"Research abstract ({m[1]}–{m[2]} words) linking the topic to a school theme",
+                     f"研究摘要（{m[1]}–{m[2]} 词），说明研究主题与暑校专题的关联")]
+    if m := re.fullmatch(
+        r"Applications, unofficial transcripts and letters of recommendation are due electronically by "
+        rf"([1-9]|1[0-2]) ([ap])\.m\. \(Central Time\) {day:%A}, {cutoff}\.", text,
+    ):
+        hour = int(m[1]) % 12 + (12 if m[2] == "p" else 0)
+        en = f"Submit electronically by {m[1]} {m[2]}.m. Central Time on {date_text}"
+        zh = f"中部时间 {day.year} 年 {day.month} 月 {day.day} 日 {hour:02}:00 前以电子方式提交"
+        return [("documents", f"Application and unofficial transcript · {en}", f"申请和非正式成绩单 · {zh}"),
+                ("references", f"Recommendation letters · {en}", f"推荐信 · {zh}")]
+    return []
+
+
 def requirements(candidate: Candidate, evidence: dict, eligibility_url: str) -> list[dict]:
     """Use one attributable source per category. Never present these summaries as verbatim quotes."""
     notes = {}
-    for text, origin in _sources(candidate, evidence, eligibility_url):
+    for field, text, origin in _sources(candidate, evidence, eligibility_url):
         url = safe_external_url(origin)
         if not text or not url or has_navigation(text):
             continue
@@ -202,7 +236,16 @@ def requirements(candidate: Candidate, evidence: dict, eligibility_url: str) -> 
                 or (parts.hostname != urlsplit(candidate.source_url).hostname
                     and document_key(url) != document_key(candidate.application_link))):
             continue
-        if linked := document_notes(text):
+        linked = material_notes(candidate, text) if field == MATERIALS else None
+        if linked is not None:
+            # An empty result vetoes partial parsing of dated or conditional instructions.
+            if not linked or url != safe_external_url(candidate.source_url):
+                continue
+        elif field == "deadline" and url == safe_external_url(evidence_url(candidate, "deadline")):
+            linked = _deadline_notes(candidate, text) or document_notes(text)
+        else:
+            linked = document_notes(text)
+        if linked:
             for key, en, zh in linked:
                 notes.setdefault(key, {"key": key, "en": en, "zh": zh, "url": url})
             continue

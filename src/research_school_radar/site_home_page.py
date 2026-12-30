@@ -25,6 +25,8 @@ from .site_components import (
     public_location as _public_location,
     public_location_zh as _public_location_zh,
 )
+from .application_brief import CHECK_KEYS, ApplicationChecklist, application_checklist
+from .application_support import SUPPORT_ROWS
 from .application_conditions import ApplicationConditions, application_conditions
 from .site_filters import candidate_topics, filter_values, render_filters, render_pagination
 from .site_freshness import site_freshness
@@ -414,12 +416,12 @@ def _archive_section(rows: str, count: int) -> str:
 def _candidate_row(candidate: Candidate, status: str, *, index: int | None = None) -> str:
     official = safe_external_url(candidate.application_link or candidate.source_url)
     conditions = application_conditions(candidate)
+    checklist = application_checklist(candidate, conditions=conditions)
     return render_template(
         "home/candidate_row.html",
-        attrs=_row_attrs(candidate, status, conditions),
-        access=conditions.access_note,
-        study=conditions.study,
-        aid=conditions.aid,
+        attrs=_row_attrs(candidate, status, conditions, checklist),
+        checks=[note for note in checklist.rows if note["key"] == "access" or note["key"] in CHECK_KEYS],
+        support=[(SUPPORT_ROWS[n["key"]], n) for n in checklist.rows if SUPPORT_ROWS.get(n["key"]) in checklist.benefits],
         index=index,
         detail_href=candidate_detail_href(candidate),
         title=_bilingual(candidate.title, candidate.title_zh),
@@ -450,6 +452,7 @@ def _evidence_text(evidence: str) -> str:
 
 def _row_attrs(
     candidate: Candidate, status: str | None = None, conditions: ApplicationConditions | None = None,
+    checklist: ApplicationChecklist | None = None,
 ) -> dict[str, str]:
     status = status or ("qualified" if candidate.fully_qualified else "found")
     status_labels = {
@@ -467,7 +470,8 @@ def _row_attrs(
         status_en, status_cn = "Self-funded · fee provisional", "自费 · 价格待确认"
     funding = public_tier(candidate) or candidate.financial_access_status
     topics = "|".join(topic.lower() for topic in candidate_topics(candidate))
-    facets = filter_values(candidate, conditions)
+    checklist = checklist or application_checklist(candidate, conditions=conditions)
+    facets = filter_values(candidate, conditions, checklist)
     countries = facets["country"].split("|")
     searchable = " ".join(
         [
@@ -484,6 +488,7 @@ def _row_attrs(
             candidate.summary,
             candidate.summary_zh,
             candidate.eligibility_zh,
+            *(note[field] for note in checklist.rows for field in ("label", "en", "label_zh", "zh")),
             *countries,
             *(COUNTRIES.get(country, "") for country in countries),
         ]

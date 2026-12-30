@@ -5,6 +5,7 @@ import re
 from urllib.parse import urlsplit
 
 from .applicant_evidence import funding_terms_origin
+from .application_support import NEED_BASED_TRAVEL
 from .evidence import document_key, evidence_url, supplement_sources
 from .financial_evidence import PARTNER_WAIVER
 from .funding_edition import funding_evidence_problem
@@ -37,11 +38,7 @@ def _limited_award(quote: str) -> tuple[str, str] | None:
     ):
         return ("Limited travel aid for admitted participants without funding or participants from school districts "
                 "and state government", "差旅补助有限，面向获录取但缺经费者，或来自学区、州政府的参与者")
-    if re.fullmatch(
-        r"[Ss]cholarship funding is available to people who might otherwise be unable to attend the [A-Z]{2,10}\. "
-        r"Scholarship awards will be made available to help with registration and travel costs\. "
-        r"Applicants may apply to be considered for one or both", text,
-    ):
+    if NEED_BASED_TRAVEL.fullmatch(text):
         return ("Applicants who need help to attend may request a scholarship for registration, travel or both",
                 "如无资助可能无法参加，可申请注册费或差旅费补助，也可同时申请两项")
     if re.fullmatch(

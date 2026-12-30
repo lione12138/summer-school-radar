@@ -2272,3 +2272,26 @@ They still need the production audit. No generated records were edited.
 A separate replay found 21 material and reference excerpts in 20 of 156
 candidates. None was truncated. Reject missing or incomplete registered
 proof before cache lookup to prevent a partial audit on later runs.
+
+## 2026-12-30 · Recover one failed review and align filters with the checklist
+
+The 10:00 scan reached 950 of 987 attempted sources. Brave exhausted its
+quota and discovery retained Serper. The 10:39 publication gate stopped
+on one invalid JSON result among 275 audits. The failure alone did not
+identify the model's reason for stopping. Rechecking the original page
+reproduced all nine evidence entries and the audit key. A single retry
+rejected the repost. The 251 approved records and their proof hashes
+were unchanged. The final audit had 24 rejections. We validated the
+recovered snapshot with the production gates and regenerated the daily
+report with a collection summary after rollback. Subsequent format retries
+retain the full audit packet and reject length-limited completions.
+
+On the same 211 open editions, 57 gained at least one searchable support
+type. Travel went from 62 to 103, housing from 46 to 67 and meals from
+8 to 29. No edition moved tiers. The checklist grew from 582 to 597
+notes. All 85 funded editions have at least one linked note. A split airfare
+and lodging offer requires both cost tables and matching caps, dates and
+routes. The directory can filter 32 documents, 15 reference and 17 English
+entries. Saved searches now use the directory order even when API ranking
+differs. Three additional dated calls need fresh collection and audit
+before their document notes can be published.

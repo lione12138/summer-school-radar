@@ -64,7 +64,10 @@
   const shortcut = byId("access-shortcut");
   const tierLinks = Array.from(document.querySelectorAll("[data-tier]"));
   const totals = new Map(tierLinks.map(a => [a.dataset.tier, Number(a.querySelector("strong").textContent)]));
-  const scopeTotals = new Map(Array.from(controls.access?.options || [], o => [o.value, Number(o.dataset.total)]));
+  const counted = ["access", "condition", "benefit"];
+  const initialCounts = Object.fromEntries(counted.map(k => [
+    k, new Map(Array.from(controls[k]?.options || [], o => [o.value, Number(o.dataset.total)]))
+  ]));
   const pageParam = library ? "library-page" : "page";
   const queryParam = library ? "library-q" : "q";
   let current = Number(document.body.dataset.page), showUnknown = false, revision = 0, timer;
@@ -133,23 +136,25 @@
     }
     byId("international-note").hidden = controls.access.value !== "international";
   }
-  function updateCounts(tiers, scopes) {
+  function updateCounts(tiers, counts) {
     if (library) return;
     for (const a of tierLinks) a.querySelector("strong").textContent = tiers.get(a.dataset.tier) || 0;
-    const currentScope = controls.access.value;
-    for (const option of controls.access.options) {
-      if (!option.dataset.total) continue;
-      option.dataset.name ??= option.textContent;
-      option.textContent = option.dataset.name + " (" + (scopes.get(option.value) || 0) + ")";
-      // Keep zero-match options in the DOM for old bookmarks and subscriptions.
-      option.hidden = option.dataset.total === "0" && option.value !== currentScope;
+    for (const k of counted) {
+      for (const option of controls[k].options) {
+        if (!option.dataset.total) continue;
+        option.dataset.name ??= option.textContent;
+        option.textContent = option.dataset.name + " (" + (counts[k].get(option.value) || 0) + ")";
+        // Retain zero-match options to restore older bookmarks without widening the search.
+        option.hidden = option.dataset.total === "0" && !option.selected;
+      }
     }
+    const currentScope = controls.access.value;
     for (const group of controls.access.querySelectorAll("optgroup")) {
       group.hidden = !group.querySelector("option:not([hidden])");
     }
     const narrow = currentScope === "international";
     shortcut.value = narrow ? "worldwide" : "international";
-    const count = scopes.get(shortcut.value) || 0;
+    const count = counts.access.get(shortcut.value) || 0;
     const hadFocus = document.activeElement === shortcut;
     shortcut.hidden = !count || !["", "international", "worldwide"].includes(currentScope);
     shortcut.querySelector('[data-i18n="filter.international"]').hidden = narrow;
@@ -188,7 +193,7 @@
   function classify(row, values) {
     let uncertain = false;
     if (library) return !values["library-year"] || row.year === values["library-year"] ? 1 : 0;
-    for (const k of ["kind","fresh","benefit","month","topic","country","level","condition"]) {
+    for (const k of ["kind","fresh","month","topic","country","level"]) {
       const filter = values[k];
       if (!filter) continue;
       const value = row[k === "topic" ? "topics" : k];
@@ -198,7 +203,7 @@
     }
     return uncertain ? 2 : 1;
   }
-  async function fragment(rows) {
+  async function fragment(rows, selectedBenefit) {
     // Fetch only the pre-rendered chunks containing this slice. No query
     // strings or field values are interpolated into HTML.
     const html = await Promise.all(rows.map(async row => {
@@ -214,6 +219,13 @@
       (library ? n.querySelector("h3 a")?.getAttribute("href") : n.dataset.edition) !== rows[i].id))
       throw new Error("Invalid directory slice");
     if (library) return mount.childNodes;
+    // Show the precise benefit only on demand, including caps and restrictions.
+    if (selectedBenefit) for (const note of mount.querySelectorAll("[data-support]")) {
+      if (note.dataset.support === selectedBenefit) {
+        note.closest(".call-checks").hidden = false;
+        note.replaceWith(note.content.cloneNode(true));
+      }
+    }
     const section = document.createElement("section");
     section.className = "opportunity-tier";
     const table = document.createElement("table");
@@ -244,20 +256,29 @@
       if (id!==revision) return;
       if (meta.page_size!==pageSize || !Array.isArray(meta.rows)) throw new Error("Index mismatch");
       const matched=[], unknown=[];
-      const tiers = new Map(), scopes = new Map();
+      const tiers = new Map(), counts = Object.fromEntries(counted.map(k => [k, new Map()]));
       const add = (counts, key) => counts.set(key, (counts.get(key) || 0) + 1);
       for (const row of meta.rows) {
         if (query && !texts[row.id]?.includes(query)) continue;
         const type = classify(row,values);
         if (!type) continue;
         if (!library) {
-          const keys = window.SummaSaved.accessValues(row.access);
-          const scopeOK = !values.access || keys.includes(values.access);
+          const facets = {
+            access: window.SummaSaved.accessValues(row.access),
+            condition: (row.condition || "").split("|").filter(Boolean),
+            benefit: (row.benefit || "").split("|").filter(Boolean),
+          };
+          // A preview ignores only the facet being changed. A multi-valued
+          // benefit contributes once to each of its own options.
+          const excluded = counted.filter(k => values[k] && !facets[k].includes(values[k]));
           const tierOK = !values.funding || values.funding === row.funding;
-          // Each count previews changing one facet while keeping the others.
-          if (type === 1 && scopeOK) add(tiers, row.funding);
-          if (type === 1 && tierOK) for (const key of keys) add(scopes, key);
-          if (!scopeOK || !tierOK) continue;
+          if (type === 1 && !excluded.length) add(tiers, row.funding);
+          if (type === 1 && tierOK && excluded.length <= 1) {
+            for (const k of excluded.length ? excluded : counted) {
+              for (const key of facets[k]) add(counts[k], key);
+            }
+          }
+          if (excluded.length || !tierOK) continue;
         }
         if (type===1) matched.push(row);
         if (type===2) unknown.push(row);
@@ -268,9 +289,9 @@
       current=Math.min(current,Math.max(1,Math.ceil(results.length/pageSize)));
       const start=(current-1)*pageSize;
       const subset=results.slice(start,start+pageSize);
-      const nodes=await fragment(subset);
+      const nodes=await fragment(subset, values.benefit);
       if (id!==revision) return;
-      updateCounts(tiers, scopes);
+      updateCounts(tiers, counts);
       listing.replaceChildren(...nodes);
       empty.hidden=!!results.length;
       const range = results.length > pageSize ? (start+1)+"–"+(start+subset.length)+" / " : "";
@@ -326,7 +347,7 @@
     const filtered=Object.values(controls).some(el=>el.value) || current!==Number(document.body.dataset.page);
     if (filtered) refresh();
     else {
-      ++revision;clearTimeout(timer);restoreStatic();chips();updateCounts(totals, scopeTotals);
+      ++revision;clearTimeout(timer);restoreStatic();chips();updateCounts(totals, initialCounts);
       listing.removeAttribute("aria-busy");
       if(failed) byId("load-error").hidden=true;
       document.dispatchEvent(new CustomEvent("summa:results"));

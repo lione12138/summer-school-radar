@@ -7,6 +7,7 @@ from datetime import date
 import re
 from urllib.parse import urlsplit
 
+from .application_material_notes import dated_notes
 from .application_materials import _ITEM, application_materials
 from .date_extraction import _all_deadlines, _date_ranges, _jsonld_events
 from .edition_links import _links, _usable, registered_single_page, visible_programme_html
@@ -94,6 +95,8 @@ def material_origin(row: Candidate, key: str) -> str:
             or not row.evidence_excerpts.get(key)):
         return ""
     if origin == row.source_url:
+        if key == MATERIALS and dated_notes(row, row.evidence_excerpts[key]) == []:
+            return ""
         return origin if key == MATERIALS else ""
     date_quote = row.evidence_excerpts.get(_CUTOFF, "")
     if (row.deadline and row.registry_id and _usable(row.source_url) and not row.sessions
@@ -211,6 +214,52 @@ def _dated_section(root: Page, row: Candidate) -> str:
     return quote if quote == expected and root.text.count(quote) == 1 else ""
 
 
+def _dated_request(root: Page, row: Candidate) -> str:
+    """Keep a checklist together with its own deadline, including any letter extension."""
+    if (not registered_single_page(root) or not row.start_date or not row.end_date or not row.duration_evidence
+            or not row.deadline_evidence or root.text.count(row.deadline_evidence) != 1
+            or not re.search(r"\b(?:prepare and upload|recommenders may submit|and should include)\b", root.text)
+            or _CONFLICT.search(root.text) or _jsonld_events(root.html)):
+        return ""
+    doc = visible_programme_html(root)
+    matches = [p for p in doc.select("p") if row.deadline_evidence in clean_space(p.get_text(" "))]
+    if len(matches) != 1 or matches[0].find_parent(["aside", "form", "address", "header"]):
+        return ""
+    anchor, = matches
+    section = clean_space(anchor.parent.get_text(" "))
+    previous = anchor.find_previous(["h1", "h2", "h3", "h4", "h5", "h6"])
+    if (row.duration_evidence not in section.partition(row.deadline_evidence)[0]
+            or previous and _OTHER_SECTION.search(clean_space(previous.get_text(" ")))
+            or _date_ranges(root.text) != [(row.start_date, row.end_date, row.duration_evidence)]
+            or any(day != row.deadline for day, _ in _all_deadlines(root.text, row.start_date))
+            or set(re.findall(r"\b20\d\d\b", section)) != {str(row.start_date.year)}
+            or re.search(r"\b(?:archive\w*|earlier cohort|last year|superseded|optional|unless|exceptions?)\b",
+                         section, re.I)):
+        return ""
+    quote = clean_space(anchor.get_text(" "))
+    if quote.startswith("The application deadline has been extended"):
+        siblings = anchor.find_next_siblings(limit=4)
+        heading = anchor.find_previous_sibling()
+        reminder = "Please be sure all your documents have been submitted by the deadline."
+        if (not heading or clean_space(heading.get_text(" ")) != "Application"
+                or [p.name for p in siblings] != ["p", "ul", "p", heading.name]
+                or len(siblings[1].select("li")) != 6
+                or clean_space(siblings[2].get_text(" ")) != reminder):
+            return ""
+        quote += " " + clean_space(" ".join(p.get_text(" ") for p in siblings[:2]))
+    elif quote.endswith("and should include:"):
+        items = anchor.find_next_sibling()
+        if not items or items.name != "p":
+            return ""
+        quote += " " + clean_space(items.get_text(" "))
+    else:
+        quote = quote.removesuffix(" Click here to read more about application submission.")
+    if (root.text.count(quote) != 1 or section.count(quote) != 1 or not dated_notes(row, quote)
+            or _ITEM.search(root.text.replace(quote, " "))):
+        return ""
+    return quote
+
+
 def attach_document_requirements(row: Candidate, pages: list[Page]) -> None:
     """Take at most one registered document, never a free-form linked page."""
     if (row.source_layer != "1" or row.sessions or row.source_conflicts or row.deadline_status != "open"
@@ -226,7 +275,7 @@ def attach_document_requirements(row: Candidate, pages: list[Page]) -> None:
             or root.source.source_type != "research_training_provider" or not root.source.health_id
             or root.source.follow_links or root.fetched_at > row.deadline):
         return
-    if quote := _dated_section(root, row):
+    if quote := _dated_section(root, row) or _dated_request(root, row):
         row.evidence_excerpts[MATERIALS] = quote
         row.evidence_sources[MATERIALS] = root.url
         return

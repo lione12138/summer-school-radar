@@ -1,6 +1,7 @@
 """One projection for application decisions on the edition, guide and comparison pages."""
 from __future__ import annotations
 
+from dataclasses import dataclass
 import re
 
 from .application_board import board_notes
@@ -8,10 +9,12 @@ from .application_conditions import ApplicationConditions, active_call, applicat
 from .application_fees import fee_note
 from .application_pay import package_items, payment_note
 from .application_requirements import requirements
+from .application_support import ExpenseNote, current_award, labelled_support, matching_support
 from .application_travel import travel_note
 from .financial_normalization import financial_terms, stipend_and_travel_cap
 from .funding_edition import funding_evidence_problem
 from .models import Candidate
+from .residential_costs import shared_airfare
 from .site_evidence import _official_evidence, eligibility_source_url
 
 
@@ -61,12 +64,31 @@ def _travel(candidate: Candidate, quote: str) -> tuple[str, str]:
     return _BENEFITS["offered"]
 
 
+@dataclass(frozen=True)
+class ApplicationChecklist:
+    rows: list[dict[str, str]]
+    benefits: list[str]
+
+    @property
+    def checks(self) -> list[str]:
+        return [item["key"] for item in self.rows if item["key"] in CHECK_KEYS]
+
+
+CHECK_KEYS = ("study", "aid", "english", "documents", "references")
+
+
 def application_brief(
     candidate: Candidate, evidence: dict | None = None, *, conditions: ApplicationConditions | None = None,
 ) -> list[dict[str, str]]:
-    """Only show attributable facts. An absent category has no implied answer."""
+    return application_checklist(candidate, evidence, conditions=conditions).rows
+
+
+def application_checklist(
+    candidate: Candidate, evidence: dict | None = None, *, conditions: ApplicationConditions | None = None,
+) -> ApplicationChecklist:
+    """Derive search facets and bilingual notes from the same official excerpts."""
     if not active_call(candidate):
-        return []
+        return ApplicationChecklist([], labelled_support(candidate))
     if evidence is None:
         evidence = _official_evidence(candidate)
     conditions = conditions or application_conditions(candidate, evidence)
@@ -91,10 +113,25 @@ def application_brief(
     if same_host_source(candidate, fee) and (amount := fee_note(candidate, terms, evidence["fee"]["text"])):
         add("fee", amount, fee)
     benefits = {}
+    verified = False
     if same_host_source(candidate, funding) and not funding_evidence_problem(candidate):
         quote = evidence["funding"]["text"]
         if quote and quote == candidate.funding_evidence.strip() and not candidate.source_conflicts:
+            verified = current_award(candidate, quote, terms)
             benefits = board_notes(candidate, quote)
+            if (verified and (split := shared_airfare(candidate))
+                    and evidence.get("funding_scope", {}).get("url") == funding
+                    and evidence["funding_scope"].get("text") == candidate.funding_scope):
+                benefits["travel"] = (
+                    f"Round-trip flights from your place of study to Japan at actual cost up to {split.cap} · "
+                    "Travel insurance included · You pay any excess and domestic travel",
+                    f"就学地与日本间的往返机票按实报销，最高 {split.cap} · 含旅行保险 · 超额部分和境内交通自理",
+                )
+                benefits["accommodation"] = ExpenseNote(
+                    f"Guest house about {split.room} per person for {split.nights} nights · "
+                    "You pay for lodging, living and incidental expenses",
+                    f"招待所每人 {split.nights} 晚约 {split.room} · 住宿、生活费和杂费自理",
+                )
             if pay := payment_note(candidate):
                 add("pay", pay, funding)
                 benefits.update(package_items(candidate, quote))
@@ -130,4 +167,4 @@ def application_brief(
             add(key, note, url)
     for item in rows:
         item["label"], item["label_zh"] = _LABELS[item["key"]]
-    return rows
+    return ApplicationChecklist(rows, matching_support(candidate, terms, benefits, verified=verified))

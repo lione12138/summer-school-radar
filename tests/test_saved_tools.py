@@ -112,6 +112,68 @@ def test_subscription_query_is_scoped_and_matches_filtered_ids():
     """)
 
 
+def test_subscriptions_keep_directory_order_and_only_current_matches():
+    _run_script("""
+      const index = [
+        {id:'closed', funding:'funded', condition:'documents'},
+        {id:'soon', funding:'funded', condition:'documents|references'},
+        {id:'other', funding:'competitive', condition:'documents'},
+        {id:'tie2', funding:'funded', condition:'english|documents'},
+        {id:'tie1', funding:'funded', condition:'study|documents'},
+        {id:'later', funding:'funded', condition:'documents'}
+      ];
+      // The open API uses a different ranking and omits an elapsed deadline.
+      const open = ['later','missing','tie1','other','tie2','soon'].map(edition_id => ({edition_id}));
+      const queries = ['funding=funded&condition=documents', 'condition=references',
+                       'condition=english', 'month=2020-01'];
+      const result = filters.follow(queries, index, {}, open);
+      assert.deepEqual(result.map(([q,items]) => [q,items.map(x => x.edition_id)]), [
+        [queries[0], ['soon','tie2','tie1','later']], [queries[1], ['soon']],
+        [queries[2], ['tie2']], [queries[3], []]
+      ]);
+      assert.equal(open[0].edition_id,'later');
+      assert.equal(index[0].id,'closed');
+    """)
+
+
+def test_subscription_deadline_and_seen_labels_survive_reordering():
+    _run_script("""
+      const node = (name,textContent='',css='') => ({
+        name,textContent,css,children:[],
+        append(...children) { this.children.push(...children); },
+        replaceChildren() { this.children = []; },
+      });
+      const list = node('div');
+      document.getElementById = () => list;
+      const query = 'funding=funded', state = new Map([[saved.seenKey(query), '["multi"]']]);
+      global.localStorage = {getItem: k => state.get(k),setItem: (k,v) => state.set(k,v)};
+      const single = {edition_id:'single', application_deadline:'2030-02-03'};
+      const multi = {edition_id:'multi', application_deadline:'2030-03-01',
+                     sessions:[{application_deadline:'2030-01-01'},{application_deadline:'2030-03-01'}]};
+      const draw = records => {
+        filters.render({followed:[[query,records,'Funding']], node,
+                        title:x=>x.edition_id, url:x=>x.edition_id+'.html', status:()=>{}});
+        return list.children[0].children;
+      };
+      const collect = el => typeof el === 'string' ? el : el.textContent + el.children.map(collect).join('');
+      const [,count,details,actions] = draw([single,multi]);
+      const [first,second] = details.children[1].children;
+      assert.match(collect(count), /2 open .* 1 unseen/);
+      assert.match(collect(first), /Unseen.*Apply by 2030-02-03/);
+      assert.equal(first.children.at(-1).href, 'single.html');
+      assert.match(collect(second), /session deadlines/);
+      assert.doesNotMatch(collect(second), /Unseen|Apply by 2030-03-01/);
+      actions.children[0].onclick();
+      assert.equal(actions.children[0].disabled, true);
+      assert.deepEqual(JSON.parse(state.get(saved.seenKey(query))), ['single','multi']);
+      document.documentElement.lang = 'zh-Hans';
+      const [,zhCount,zhDetails] = draw([multi,single]);
+      assert.match(collect(zhCount), /0 个未读/);
+      assert.match(collect(zhDetails), /时段.*申请截止 2030-02-03/);
+      assert.doesNotMatch(collect(zhDetails), /未读/);
+    """)
+
+
 def test_international_search_counts_explicit_routes_once_and_keeps_conditions():
     _run_script("""
       const q = saved.criteria('access=international&funding=funded&page=2');
@@ -143,7 +205,7 @@ def test_saved_applicant_conditions_are_independent_and_survive_backup():
       assert.ok(!filters.matches({...row, access:'unconfirmed'}, q, {}));
       assert.ok(!filters.matches({...row, condition:'study'}, q, {}));
       assert.ok(filters.matches({...row, access:'unconfirmed'}, 'access=unconfirmed', {}));
-      assert.match(filters.searchTitle(q), /Applicants.*Conditions/);
+      assert.match(filters.searchTitle(q), /Applicants.*Application details/);
     """)
 
 

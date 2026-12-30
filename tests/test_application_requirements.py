@@ -1,4 +1,5 @@
 from dataclasses import replace
+from datetime import date
 
 import pytest
 
@@ -162,3 +163,76 @@ def test_joint_submission_cutoff_does_not_imply_direct_referee_upload(school):
         "Submit an unofficial transcript and two letters of recommendation."
     ), FAQ)
     assert docs["zh"] == "非正式成绩单" and refs["zh"] == "2 封推荐信"
+
+
+def test_form_and_ranked_choices_do_not_replace_other_documents(school):
+    doc, = requirements(school, packet(
+        "Submit completed application form, including uploading the personal statement and transcripts, "
+        "by January 25, 2027."
+    ), FAQ)
+    assert doc["en"] == "Completed application form · Personal statement · Transcript"
+    doc, = requirements(school, packet(
+        "Rank three research areas and enter a motivation statement of up to 1,000 characters."
+    ), FAQ)
+    assert doc["zh"] == "按意向排列 3 个研究方向 · 动机陈述（不超过 1,000 字符）"
+    assert not requirements(school, packet("You may rank three research areas and enter a motivation statement."), FAQ)
+
+
+ABSTRACT = (
+    "Please submit an abstract of 500-800 words outlining your research topic, perspective and question(s), "
+    "and its relevance to one of the thematic themes of the summer school until March 1st, 2027, "
+    "to the Organizing Committee"
+)
+ELECTRONIC = (
+    "Applications, unofficial transcripts and letters of recommendation are due electronically by "
+    "8 a.m. (Central Time) Friday, Jan. 22, 2027."
+)
+
+
+def test_research_abstract_keeps_both_bounds_and_its_own_citation(school):
+    row = replace(school, deadline=date(2027, 3, 1), deadline_evidence=ABSTRACT)
+    doc, = requirements(row, packet(ABSTRACT, HOME, "deadline"), FAQ)
+    assert doc["key"] == "documents" and doc["url"] == HOME
+    assert "500–800 词" in doc["zh"] and "500–800 words" in doc["en"]
+    assert not requirements(row, packet(ABSTRACT, HOME, "eligibility"), FAQ)
+    assert not requirements(row, packet(ABSTRACT, FAQ, "deadline"), FAQ)
+    assert not requirements(replace(row, deadline=date(2027, 3, 2)), packet(ABSTRACT, HOME, "deadline"), FAQ)
+    for quote in (ABSTRACT.replace("500-800", "800-500"), ABSTRACT + " if applying for aid.",
+                  ABSTRACT.replace("Please submit", "You may submit")):
+        assert not requirements(replace(row, deadline_evidence=quote), packet(quote, HOME, "deadline"), FAQ)
+
+
+@pytest.mark.parametrize(("clock", "translated"), [
+    ("8 a.m.", "08:00"), ("12 a.m.", "00:00"), ("12 p.m.", "12:00"), ("8 p.m.", "20:00"),
+])
+def test_time_and_zone_apply_to_both_pieces_of_the_same_joint_deadline(school, clock, translated):
+    quote = ELECTRONIC.replace("8 a.m.", clock)
+    row = replace(school, deadline=date(2027, 1, 22), deadline_evidence=quote)
+    docs, refs = requirements(row, packet(quote, HOME, "deadline"), FAQ)
+    assert "非正式成绩单" in docs["zh"] and refs["zh"].startswith("推荐信")
+    for note in (docs, refs):
+        assert clock + " Central Time" in note["en"] and "中部时间" in note["zh"]
+        assert translated in note["zh"] and note["url"] == HOME
+
+
+def test_ambiguous_dates_and_clocks_do_not_add_a_cutoff_to_the_checklist(school):
+    row = replace(school, deadline=date(2027, 1, 22))
+    for quote in (ELECTRONIC.replace("Friday", "Sunday"), ELECTRONIC.replace("22", "21"),
+                  ELECTRONIC.replace("a.m.", "a.m. or 9 p.m."), ELECTRONIC + " Separate deadline for letters."):
+        notes = requirements(replace(row, deadline_evidence=quote), packet(quote, HOME, "deadline"), FAQ)
+        assert all("Central Time" not in note["en"] for note in notes)
+
+
+def test_registered_materials_veto_prevents_partial_fallback_and_reassigned_citation(school):
+    cutoff = "The application deadline for the 2027 program is February 4, 2027."
+    quote = (cutoff + " Applications must be submitted by 11:59 pm EST on February 4, "
+             "but recommenders may submit their letters through February 9.")
+    row = replace(school, programme_key="current", deadline=date(2027, 2, 4), deadline_evidence=cutoff,
+                  start_date=date(2027, 5, 1), evidence_sources={"application_materials": HOME},
+                  evidence_excerpts={"application_materials": quote})
+    ref, = requirements(row, packet(quote, HOME), FAQ)
+    assert ref["key"] == "references" and "2 月 9 日" in ref["zh"] and "2 月 4 日" in ref["zh"]
+    assert not requirements(row, packet(quote, FAQ), FAQ)
+    changed = quote + " Submit your CV."
+    row = replace(row, evidence_excerpts={"application_materials": changed})
+    assert not requirements(row, packet(changed, HOME), FAQ)

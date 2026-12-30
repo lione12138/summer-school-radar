@@ -46,7 +46,7 @@
     </div>
     {% for name, english, chinese, labels in [
       ("access", "Who can apply", "申请范围", access_labels),
-      ("condition", "Age, enrolment or aid", "年龄、学籍或资助资格", condition_labels)
+      ("condition", "Application details", "申请信息", condition_labels)
     ] %}
     <div class="filter-group filter-eligibility">
       <label for="filter-{{ name }}"><span class="lang-en">{{ english }}</span><span class="lang-zh">{{ chinese }}</span></label>
@@ -63,12 +63,12 @@
           {% endfor %}
         {% else %}
           {% for value, (en, zh) in labels.items() %}
-          <option value="{{ value }}" data-label-en="{{ en }}" data-label-zh="{{ zh }}">{{ en }}</option>
+          <option value="{{ value }}" data-label-en="{{ en }}" data-label-zh="{{ zh }}" data-total="{{ totals.condition[value] }}">{{ en }}</option>
           {% endfor %}
         {% endif %}
       </select>
       {% if name == "condition" %}
-      <small id="eligibility-hint" data-i18n="filter.eligibility">Check admission and funding separately. An unconfirmed scope may still have restrictions.</small>
+      <small id="eligibility-hint" data-i18n="filter.eligibility">Choose a detail to see calls that describe it. Check funding eligibility separately from admission.</small>
       {% endif %}
     </div>
     {% endfor %}
@@ -80,12 +80,12 @@
         <select id="filter-{{ name }}">
           <option value="" data-label-en="All" data-label-zh="不限">All</option>
           {% for value, english, chinese in choices %}
-          <option value="{{ value }}" data-label-en="{{ english }}" data-label-zh="{{ chinese }}">{{ english }}</option>
+          <option value="{{ value }}" data-label-en="{{ english }}" data-label-zh="{{ chinese }}"{% if name == "benefit" %} data-total="{{ totals.benefit[value] }}"{% endif %}>{{ english }}</option>
           {% endfor %}
         </select>
       </div>
       {% endfor %}
-      <small data-i18n="filter.scope">Only explicitly listed stages and support types are matched. Check the conditions for each award.</small>
+      <small data-i18n="filter.scope">Support may be limited to an award, a group or a set amount. Check the terms for each call.</small>
     </details>
     <button type="button" data-save-filter hidden data-i18n="save.search">Save search</button>
     <button class="filter-reset" id="filter-reset" type="button" data-i18n="filter.reset">Clear filters</button>

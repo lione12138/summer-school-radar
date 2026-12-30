@@ -6,6 +6,7 @@ from datetime import date
 import re
 from urllib.parse import urlsplit
 
+from .application_support import ExpenseNote
 from .evidence import evidence_url, supplement_sources
 from .financial_normalization import financial_terms, stipend_and_travel_cap
 from .funding_edition import STIPEND_PACKAGE, funding_evidence_problem
@@ -159,7 +160,7 @@ def package_items(c: Candidate, q: str) -> dict[str, Pay]:
             span = f"${m[1]},000–${m[2]},000"
             return {
                 "pay": (f"{span} for living expenses and travel", f"津贴 {span}，用于生活和差旅"),
-                "travel": ("Paid from the fellowship stipend", "差旅费从上述津贴中支出"),
+                "travel": ExpenseNote("Paid from the fellowship stipend", "差旅费从上述津贴中支出"),
             }
     if m := re.fullmatch(
         rf"[A-Z]+ is a rewarding (\d{{1,2}})-week in-person program, offering a ({_PRICE}) stipend for visiting "
@@ -190,6 +191,19 @@ def package_items(c: Candidate, q: str) -> dict[str, Pay]:
                     f"完成后发放 · 湾区院校学生（ACS）{m[1]} · 湾区以外院校学生（NCI R25）{m[2]}"),
             "accommodation": (f"No housing assistance for ACS · {m[3]} available for NCI R25",
                               f"ACS 不含住宿补助 · NCI R25 可获 {m[3]} 住宿补助"),
+        }
+    if m := re.fullmatch(
+        r"Students accepted to the [A-Z]{2,12} program will receive the following financial support: "
+        rf"Travel cost support \(up ?to ({_PRICE})\)\. Stipend of ({_PRICE})/wk "
+        r"\(with the final paycheck dispersed upon receipt of the final research paper\)\. "
+        rf"University of ([A-Z][a-z]+(?: [A-Z][a-z]+){{0,3}}) dormitory housing\. Food allowance ({_PRICE})/wk\.?", q,
+    ):
+        return {
+            "pay": (f"{m[2]} per week · Final payment after submission of the research paper",
+                    f"每周 {m[2]}，提交研究论文后发放最后一笔款项"),
+            "travel": (f"Up to {m[1]}", f"最高 {m[1]}"),
+            "accommodation": ("University dormitory housing", "提供大学宿舍"),
+            "meals": (f"Food allowance {m[4]} per week", f"每周餐补 {m[4]}"),
         }
     if m := STIPEND_PACKAGE.fullmatch(q):
         return {
