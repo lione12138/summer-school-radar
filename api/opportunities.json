@@ -4,7 +4,7 @@
   "_attribution": "Summa",
   "_canonical": "https://summamap.com/",
   "generated": "2026-12-30",
-  "source_scan_date": "2026-12-29",
+  "source_scan_date": "2026-12-30",
   "deadline_refresh_date": "2026-12-30",
   "_citation": {
     "detail": {
@@ -1162,6 +1162,145 @@
       "sessions": []
     },
     {
+      "id": "kent-mathematical-sciences-reu:2027",
+      "edition_id": "kent-mathematical-sciences-reu:2027",
+      "programme_id": "kent-mathematical-sciences-reu",
+      "source_url": "https://www.kent.edu/math/research-experiences-undergraduates",
+      "application_url": "https://etap.nsf.gov/award/8301/opportunity/12269",
+      "countries": [
+        "United States"
+      ],
+      "cities": [
+        "Kent"
+      ],
+      "venues": [
+        "Kent State University, Kent, Ohio, USA"
+      ],
+      "location_basis": "country_label",
+      "levels": [
+        "undergraduate"
+      ],
+      "benefits": [
+        "salary",
+        "lodging",
+        "travel"
+      ],
+      "filter_topics": [
+        "physics",
+        "mathematics"
+      ],
+      "programme_url": "https://summamap.com/programmes/research-experiences-for-undergraduates-95e08465.html",
+      "programme_language_urls": {
+        "x-default": "https://summamap.com/programmes/research-experiences-for-undergraduates-95e08465.html",
+        "en": "https://summamap.com/en/programmes/research-experiences-for-undergraduates-95e08465.html",
+        "zh-Hans": "https://summamap.com/zh/programmes/research-experiences-for-undergraduates-95e08465.html"
+      },
+      "url": "https://summamap.com/opportunities/kent-mathematical-sciences-reu-2027-7be133f9.html",
+      "language_urls": {
+        "x-default": "https://summamap.com/opportunities/kent-mathematical-sciences-reu-2027-7be133f9.html",
+        "en": "https://summamap.com/en/opportunities/kent-mathematical-sciences-reu-2027-7be133f9.html",
+        "zh-Hans": "https://summamap.com/zh/opportunities/kent-mathematical-sciences-reu-2027-7be133f9.html"
+      },
+      "official_url": "https://etap.nsf.gov/award/8301/opportunity/12269",
+      "title": "Research Experiences for Undergraduates",
+      "title_zh": "本科生科研体验项目",
+      "type": "summer_research_programme",
+      "organizer": "Kent State University",
+      "organizer_zh": "Kent State University",
+      "location": "Kent State University, Kent, Ohio, USA",
+      "location_zh": "美国俄亥俄州肯特市，肯特州立大学",
+      "mode": "in-person",
+      "start_date": "2027-06-01",
+      "end_date": "2027-07-23",
+      "duration_days": 53,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-02-12",
+      "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
+      "application_brief": [
+        {
+          "key": "documents",
+          "en": "CV · Unofficial transcript",
+          "zh": "简历 · 非正式成绩单",
+          "url": "https://etap.nsf.gov/award/8301/opportunity/12269",
+          "label": "Documents",
+          "label_zh": "申请材料"
+        },
+        {
+          "key": "references",
+          "en": "2 recommendation letters",
+          "zh": "2 封推荐信",
+          "url": "https://etap.nsf.gov/award/8301/opportunity/12269",
+          "label": "References",
+          "label_zh": "推荐要求"
+        },
+        {
+          "key": "pay",
+          "en": "$5,600 for stipend and expenses combined",
+          "zh": "津贴及开支合计 $5,600",
+          "url": "https://www.kent.edu/math/research-experiences-undergraduates",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
+        },
+        {
+          "key": "accommodation",
+          "en": "Free campus housing",
+          "zh": "免费校内住宿",
+          "url": "https://www.kent.edu/math/research-experiences-undergraduates",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "travel",
+          "en": "Up to $400",
+          "zh": "最高 $400",
+          "url": "https://www.kent.edu/math/research-experiences-undergraduates",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
+      "directory_tier": "funded-or-low-fee",
+      "funding_tier": "funded",
+      "financial_summary": "$5,600 for stipend and expenses combined",
+      "financial_summary_zh": "津贴及开支合计 $5,600 · 免费校内住宿 · 差旅最高 $400",
+      "fee": "",
+      "fee_eur": null,
+      "funding_available": true,
+      "funding_type": [
+        "stipend",
+        "accommodation support",
+        "travel grant"
+      ],
+      "funding_scope": "The students will receive $5,600 toward stipend and expenses. We will provide free on-campus housing and will pay up to $400 for travel expenses.",
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "offered",
+        "support_scope": "The students will receive $5,600 toward stipend and expenses. We will provide free on-campus housing and will pay up to $400 for travel expenses.",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "topics": [
+        "physics",
+        "mathematics"
+      ],
+      "primary_topics": [
+        "physics",
+        "mathematics"
+      ],
+      "secondary_topics": [],
+      "summary": "Apply through NSF ETAP by February 12, 2027 at 11:59 pm Eastern time. Kent State lists February 13, one day later than the portal closes. Nine undergraduates will work with faculty on projects in algebra, geometry or differential equations.",
+      "summary_zh": "NSF ETAP 申请系统于美国东部时间 2027 年 2 月 12 日 23:59 关闭，比院系网页标注的 2 月 13 日早一天。 项目招收 9 名本科生，由教师指导开展代数、几何或微分方程方向的研究。",
+      "eligibility": "The department lists US citizenship or permanent residence and undergraduate enrolment. Check the NSF application criteria below if you are a US national.",
+      "eligibility_zh": "院系列出美国公民或永久居民身份和本科在读要求。美国非公民国民还应核对下方 NSF 申请说明。",
+      "sessions": []
+    },
+    {
       "id": "utokyo-amgen-scholars:2027",
       "edition_id": "utokyo-amgen-scholars:2027",
       "programme_id": "utokyo-amgen-scholars",
@@ -1293,6 +1432,88 @@
       "summary_zh": "该项目旨在为来自不同国家（包括部分来自日本）、致力于或考虑从事生物学或相关科学职业并希望继续攻读研究生的本科生，提供为期八周的基础科学与转化科学领域的生物医学研究经历。",
       "eligibility": "UTokyo Amgen Scholars Program (hereinafter the program) applicants must be undergraduate students who: Are attending colleges or universities across t he Asia region* that award a bachelor’s degree (or its equivalent); and At the minimum, have completed their first year of undergraduate study at the time the program begins; and Are not graduating before the program begins, and will resume undergraduate studies for at least 1 semester or 1 quarter after the program ends.",
       "eligibility_zh": "UTokyo Amgen Scholars Program（以下简称“该项目”）的申请人必须为本科生，并满足以下条件：就读于亚洲地区*授予学士学位（或同等学历）的学院或大学；在项目开始时至少已完成本科第一年的学习；在项目开始前不会毕业，并将在项目结束后继续本科学习至少1个学期或1个学季。",
+      "sessions": []
+    },
+    {
+      "id": "nig-intern:2027",
+      "edition_id": "nig-intern:2027",
+      "programme_id": "nig-intern",
+      "source_url": "https://www.nig.ac.jp/en/students/nig-intern/",
+      "application_url": "https://www.nig.ac.jp/en/students/application-guideline/",
+      "countries": [],
+      "cities": [],
+      "venues": [
+        "National Institute of Genetics"
+      ],
+      "location_basis": "unknown",
+      "levels": [
+        "undergraduate",
+        "graduate"
+      ],
+      "benefits": [
+        "travel"
+      ],
+      "filter_topics": [],
+      "programme_url": "https://summamap.com/programmes/summer-internship-nig-intern-a980a38f.html",
+      "programme_language_urls": {
+        "x-default": "https://summamap.com/programmes/summer-internship-nig-intern-a980a38f.html",
+        "en": "https://summamap.com/en/programmes/summer-internship-nig-intern-a980a38f.html",
+        "zh-Hans": "https://summamap.com/zh/programmes/summer-internship-nig-intern-a980a38f.html"
+      },
+      "url": "https://summamap.com/opportunities/nig-intern-2027-4821784d.html",
+      "language_urls": {
+        "x-default": "https://summamap.com/opportunities/nig-intern-2027-4821784d.html",
+        "en": "https://summamap.com/en/opportunities/nig-intern-2027-4821784d.html",
+        "zh-Hans": "https://summamap.com/zh/opportunities/nig-intern-2027-4821784d.html"
+      },
+      "official_url": "https://www.nig.ac.jp/en/students/application-guideline/",
+      "title": "Summer Internship(NIG-INTERN)",
+      "title_zh": "暑期实习（NIG-INTERN）",
+      "type": "summer_research_programme",
+      "organizer": "National Institute of Genetics",
+      "organizer_zh": "National Institute of Genetics",
+      "location": "National Institute of Genetics",
+      "location_zh": "National Institute of Genetics",
+      "mode": "in-person",
+      "start_date": "2027-06-14",
+      "end_date": "2027-07-23",
+      "duration_days": 40,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-01-04",
+      "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
+      "application_brief": [],
+      "directory_tier": "funded-or-low-fee",
+      "funding_tier": "funded",
+      "financial_summary": "Fee not stated · Costs covered by the participants Any amount exceeding 200,000 JPY of the round-trip airfare between the intern’s place of residence (location of school) and Japan Domestic travel expenses Accommodation fee (approx. 70,000 JPY for 39 nights per person) for NIG Guest House Living and miscellaneous expenses",
+      "financial_summary_zh": "差旅资助 · 金额未说明",
+      "fee": "",
+      "fee_eur": null,
+      "funding_available": true,
+      "funding_type": [
+        "travel grant"
+      ],
+      "funding_scope": "Costs covered by the participants Any amount exceeding 200,000 JPY of the round-trip airfare between the intern’s place of residence (location of school) and Japan Domestic travel expenses Accommodation fee (approx. 70,000 JPY for 39 nights per person) for NIG Guest House Living and miscellaneous expenses",
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "offered",
+        "support_scope": "Costs covered by the participants Any amount exceeding 200,000 JPY of the round-trip airfare between the intern’s place of residence (location of school) and Japan Domestic travel expenses Accommodation fee (approx. 70,000 JPY for 39 nights per person) for NIG Guest House Living and miscellaneous expenses",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "topics": [],
+      "primary_topics": [],
+      "secondary_topics": [],
+      "summary": "National Institute of Genetics (NIG) / Genetics Program, SOKENDAI offers a research internship program for undergraduate and postgraduate students who wish to gain research experience in genetics and related fields in life sciences. Interns will conduct independent research under the mentorship of a host investigator at NIG.",
+      "summary_zh": "National Institute of Genetics（NIG）/ Genetics Program, SOKENDAI 为希望在遗传学及生命科学相关领域获得研究经验的本科生和研究生提供研究实习项目。实习生将在 NIG 一位导师的指导下开展独立研究。",
+      "eligibility": "Applicants must be interested in life sciences and be in the prefinal-year at the time of application, i.e. in the 3rd year of a 4-year bachelor’s program, in the 2nd year of a 3-year bachelor’s program, in the 4th year of a 5-year program, in the 1st year of a 2-year master’s program, or in the 5th year of a 6-year program. Students who are interested in enrolling in our PhD program at NIG are encouraged to apply. Because of a highly competitive selection process, applications from non-prefinal students and students in a PhD course are not considered.",
+      "eligibility_zh": "申请人须对生命科学感兴趣，并在申请时处于毕业前一年，即四年制本科项目的第3年、三年制本科项目的第2年、五年制项目的第4年、两年制硕士项目的第1年，或六年制项目的第5年。有意报读 NIG 博士项目的学生鼓励申请。由于遴选竞争非常激烈，非毕业前一年学生及博士阶段学生的申请不予考虑。",
       "sessions": []
     },
     {
@@ -1710,9 +1931,9 @@
         },
         {
           "key": "references",
-          "en": "Recommendation letters",
-          "zh": "推荐信",
-          "url": "https://www.bcm.edu/education/graduate-school-of-biomedical-sciences/degree-programs-and-certificates/smart-program/admissions",
+          "en": "2 recommendation letters from faculty familiar with your work in maths, science or engineering",
+          "zh": "2 封推荐信，由了解你数学、科学或工程能力的教师撰写",
+          "url": "https://www.bcm.edu/education/graduate-school-of-biomedical-sciences/degree-programs-and-certificates/smart-program/frequently-asked-questions",
           "label": "References",
           "label_zh": "推荐要求"
         },
@@ -1848,6 +2069,22 @@
           "url": "https://www.bmb.colostate.edu/reu-how-to-apply/",
           "label": "Age and enrolment",
           "label_zh": "年龄与学籍"
+        },
+        {
+          "key": "documents",
+          "en": "Upload an unofficial transcript as a PDF",
+          "zh": "在线上传非正式成绩单 PDF",
+          "url": "https://www.bmb.colostate.edu/reu-how-to-apply/",
+          "label": "Documents",
+          "label_zh": "申请材料"
+        },
+        {
+          "key": "references",
+          "en": "2 referees complete the online recommendation form",
+          "zh": "2 位推荐人分别填写在线推荐表",
+          "url": "https://www.bmb.colostate.edu/reu-how-to-apply/",
+          "label": "References",
+          "label_zh": "推荐要求"
         },
         {
           "key": "pay",
@@ -2134,6 +2371,14 @@
           "label_zh": "申请材料"
         },
         {
+          "key": "references",
+          "en": "2 academic recommendation letters",
+          "zh": "2 封学术推荐信",
+          "url": "https://surf.pharmacy.uic.edu/apply/",
+          "label": "References",
+          "label_zh": "推荐要求"
+        },
+        {
           "key": "pay",
           "en": "$7,000 for 10 weeks",
           "zh": "10 周共 $7,000",
@@ -2185,154 +2430,6 @@
       "summary_zh": "SURF项目面向对生物医学研究感兴趣的本科生。学生将在导师的实验室中开展独立研究项目。开始工作前，学生需参加相关实验室安全培训。除个别指导外，项目还提供多项丰富活动：研究研讨会、高级研究仪器工作坊、在当地制药公司举办的职业日、如何准备科学报告的指导、模拟报告，以及所有参与者向学院听众展示其研究项目的小型研讨会。",
       "eligibility": "Sophomores or juniors majoring in biology, chemistry, biochemistry, or related field (cannot have graduated before the fellowship). GPA of 3.2 or higher on a 4.0 scale. Students should have a strong desire to pursue an advanced degree (PhD or PharmD/PhD) and must be available for the full 10 weeks of the program. The program is open to all US Citizens and Permanent Residents. Undergraduate students from groups underrepresented in health-related sciences, i.e. individuals from ethnic or racial groups (African American, Hispanic American, Native American, Alaskan and Hawaiian Natives); individuals from disadvantaged backgrounds, and individuals with physical or mental disabilities are strongly encouraged to apply.",
       "eligibility_zh": "生物学、化学、生物化学或相关专业的二年级或三年级学生（奖学金开始前不得已毕业）。GPA须达到4.0制下的3.2或以上。学生应强烈希望攻读高级学位（PhD或PharmD/PhD），并且必须能够全程参加为期10周的项目。项目面向所有美国公民和永久居民。强烈鼓励健康相关科学领域代表性不足群体的本科生申请，即少数族裔或种族群体成员（African American、Hispanic American、Native American、Alaskan and Hawaiian Natives）；来自弱势背景的个人；以及有身体或精神残疾的个人。",
-      "sessions": []
-    },
-    {
-      "id": "whoi-summer-student-fellowship:2027",
-      "edition_id": "whoi-summer-student-fellowship:2027",
-      "programme_id": "whoi-summer-student-fellowship",
-      "source_url": "https://www.whoi.edu/what-we-do/educate/undergraduate-programs/summer-student-fellowship/",
-      "application_url": "https://www.whoi.edu/what-we-do/educate/undergraduate-programs/summer-student-fellowship/ssf-admissions/",
-      "countries": [],
-      "cities": [],
-      "venues": [],
-      "location_basis": "unknown",
-      "levels": [
-        "undergraduate"
-      ],
-      "benefits": [
-        "salary",
-        "lodging",
-        "travel"
-      ],
-      "filter_topics": [
-        "engineering",
-        "meteorology",
-        "oceanography",
-        "geology",
-        "geophysics",
-        "physics",
-        "mathematics",
-        "chemistry"
-      ],
-      "programme_url": "https://summamap.com/programmes/woods-hole-oceanographic-institution-summer-student-fellow-6cb0a9de.html",
-      "programme_language_urls": {
-        "x-default": "https://summamap.com/programmes/woods-hole-oceanographic-institution-summer-student-fellow-6cb0a9de.html",
-        "en": "https://summamap.com/en/programmes/woods-hole-oceanographic-institution-summer-student-fellow-6cb0a9de.html",
-        "zh-Hans": "https://summamap.com/zh/programmes/woods-hole-oceanographic-institution-summer-student-fellow-6cb0a9de.html"
-      },
-      "url": "https://summamap.com/opportunities/whoi-summer-student-fellowship-2027-3dc3bdf7.html",
-      "language_urls": {
-        "x-default": "https://summamap.com/opportunities/whoi-summer-student-fellowship-2027-3dc3bdf7.html",
-        "en": "https://summamap.com/en/opportunities/whoi-summer-student-fellowship-2027-3dc3bdf7.html",
-        "zh-Hans": "https://summamap.com/zh/opportunities/whoi-summer-student-fellowship-2027-3dc3bdf7.html"
-      },
-      "official_url": "https://www.whoi.edu/what-we-do/educate/undergraduate-programs/summer-student-fellowship/ssf-admissions/",
-      "title": "Woods Hole Oceanographic Institution Summer Student Fellowship 2027",
-      "title_zh": "Woods Hole Oceanographic Institution 2027年暑期学生奖学金",
-      "type": "summer_research_programme",
-      "organizer": "Woods Hole Oceanographic Institution",
-      "organizer_zh": "Woods Hole Oceanographic Institution",
-      "location": "Woods Hole",
-      "location_zh": "Woods Hole",
-      "mode": "in-person",
-      "start_date": null,
-      "end_date": null,
-      "duration_days": 70,
-      "duration_min_days": 70,
-      "duration_max_days": 84,
-      "flexible_research_dates": true,
-      "application_deadline": "2027-02-01",
-      "application_status": "open",
-      "access_flags": [],
-      "application_checks": [
-        "study"
-      ],
-      "application_brief": [
-        {
-          "key": "study",
-          "en": "Finish undergraduate year 3 by the start · No graduation before then",
-          "zh": "开始时须已读完本科三年级，且此前尚未毕业",
-          "url": "https://www.whoi.edu/what-we-do/educate/undergraduate-programs/summer-student-fellowship/ssf-admissions/",
-          "label": "Age and enrolment",
-          "label_zh": "年龄与学籍"
-        },
-        {
-          "key": "pay",
-          "en": "$743 per week · 14% withheld for international students",
-          "zh": "每周 $743 · 国际学生预扣 14% 美国联邦所得税",
-          "url": "https://www.whoi.edu/what-we-do/educate/undergraduate-programs/summer-student-fellowship/ssf-faqs/",
-          "label": "Stipend or pay",
-          "label_zh": "津贴与报酬"
-        },
-        {
-          "key": "accommodation",
-          "en": "Support provided, check what is covered",
-          "zh": "提供支持，需核对覆盖范围",
-          "url": "https://www.whoi.edu/what-we-do/educate/undergraduate-programs/summer-student-fellowship/ssf-faqs/",
-          "label": "Accommodation",
-          "label_zh": "住宿"
-        },
-        {
-          "key": "travel",
-          "en": "Up to $740",
-          "zh": "最高 $740",
-          "url": "https://www.whoi.edu/what-we-do/educate/undergraduate-programs/summer-student-fellowship/ssf-faqs/",
-          "label": "Travel",
-          "label_zh": "差旅"
-        }
-      ],
-      "directory_tier": "funded-or-low-fee",
-      "funding_tier": "funded",
-      "financial_summary": "$743 weekly stipend · Housing provided · Travel allowance up to $740",
-      "financial_summary_zh": "每周津贴 $743 · 提供住宿 · 交通补助最高 $740",
-      "fee": "",
-      "fee_eur": null,
-      "funding_available": true,
-      "funding_type": [
-        "stipend",
-        "travel support",
-        "accommodation support"
-      ],
-      "funding_scope": "Institution housing is provided for all Fellowship recipients.",
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "offered",
-        "support_scope": "Institution housing is provided for all Fellowship recipients.",
-        "accommodation": "covered",
-        "meals": "unknown",
-        "travel_support": "offered",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "topics": [
-        "engineering",
-        "meteorology",
-        "oceanography",
-        "geology",
-        "geophysics",
-        "physics",
-        "mathematics",
-        "chemistry"
-      ],
-      "primary_topics": [
-        "engineering"
-      ],
-      "secondary_topics": [
-        "meteorology",
-        "oceanography",
-        "geology",
-        "geophysics",
-        "physics",
-        "mathematics",
-        "chemistry"
-      ],
-      "summary": "A research project is at the heart of the Summer Student Fellowship program. All Fellows work on a project selected in collaboration with their sponsor(s) that will provide meaningful results in one summer’s work. Project topics span the vast spectrum of research in ocean sciences and engineering conducted in WHOI’s science departments and the Woods Hole Coastal and Marine Science Center of the U. S. Geological Survey (USGS).",
-      "summary_zh": "暑期学生奖学金项目的核心是研究项目。所有奖学金获得者都将与导师合作选定一个项目，并在一整个暑期的工作中取得有意义的成果。项目主题涵盖WHOI各科学部门以及U. S. Geological Survey（USGS）的Woods Hole Coastal and Marine Science Center所开展的海洋科学与工程研究的广泛领域。",
-      "eligibility": "Summer Student Fellowships are awarded to undergraduate students who will have completed their junior year at colleges or universities by the start of the fellowship period . Students who will graduate before the fellowship begins are not eligible to apply. The program is designed for students to participate in the last summer of their undergraduate years. Applicants may be studying in any of the fields of science or engineering including but not limited to biology, chemistry, engineering, geology, geophysics, mathematics, meteorology, physics, oceanography, and marine policy. Students must have at least a tentative interest in the ocean sciences, oceanographic engineering, or marine policy.",
-      "eligibility_zh": "暑期学生奖学金授予在奖学金期开始前已完成大学三年级学业的本科生。在奖学金开始前毕业的学生不符合申请资格。该项目旨在让学生在其本科阶段的最后一个暑期参与。申请人可就读于任何科学或工程领域，包括但不限于生物学、化学、工程学、地质学、地球物理学、数学、气象学、物理学、海洋学和海洋政策。学生必须至少对海洋科学、海洋工程或海洋政策有初步兴趣。",
       "sessions": []
     },
     {
@@ -2955,7 +3052,9 @@
       "cities": [],
       "venues": [],
       "location_basis": "unknown",
-      "levels": [],
+      "levels": [
+        "undergraduate"
+      ],
       "benefits": [
         "salary"
       ],
@@ -2987,9 +3086,29 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
-      "access_flags": [],
-      "application_checks": [],
+      "access_flags": [
+        "asia_enrolment"
+      ],
+      "application_checks": [
+        "study"
+      ],
       "application_brief": [
+        {
+          "key": "access",
+          "en": "Enrolment at an Asian institution",
+          "zh": "要求在亚洲院校就读",
+          "url": "https://amgenscholars.com/asia-program/",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
+        {
+          "key": "study",
+          "en": "Finish undergraduate year 1 by the start without graduating · Return for at least 1 semester or quarter afterwards",
+          "zh": "开始时须已读完本科一年级且尚未毕业，结束后须继续读本科至少 1 个学期或学季",
+          "url": "https://amgenscholars.com/asia-program/",
+          "label": "Age and enrolment",
+          "label_zh": "年龄与学籍"
+        },
         {
           "key": "travel",
           "en": "Amgen Scholars · Round-trip flights to Beijing",
@@ -3026,9 +3145,9 @@
       "primary_topics": [],
       "secondary_topics": [],
       "summary": "Amgen Scholars at the Tsinghua University consists of eight weeks of intensive research program in a wide range of fields in biomedical sciences. The accepted applicants will join a faculty’s laboratory and involve in one or more specific research projects. Each Scholar will have a faculty member as his/her mentor. In addition, a postdoc, a technician or a graduate student will be assigned to train and assist the student in the lab. As a member of the lab, the Scholar will have the opportunity to participate in a series of academic activities, such as weekly lab meetings, group discussions, presentation training, and campus-wide seminars of…",
-      "summary_zh": "Tsinghua University 的 Amgen Scholars 项目为期八周，是涵盖生物医学科学多个领域的密集型研究项目。入选者将进入一位教员的实验室，参与一个或多个具体研究项目。每位 Scholar 将有一位教员担任导师。此外，还会安排一名博士后、技术员或研究生在实验室中培训和协助该学生。作为实验室成员，Scholar 将有机会参加一系列学术活动，如每周实验室会议、小组讨论、展示培训以及全校范围的研讨会……",
-      "eligibility": "",
-      "eligibility_zh": "",
+      "summary_zh": "Tsinghua University 的 Amgen Scholars 项目包括为期八周的生物医学科学多个领域的密集研究项目。被录取的申请人将加入一位教员的实验室，参与一个或多个具体研究项目。每位 Scholar 将有一位教员担任导师。此外，还将安排一名博士后、技术员或研究生在实验室中培训和协助该学生。作为实验室成员，Scholar 将有机会参加一系列学术活动，如每周实验室会议、小组讨论、演讲培训以及全校范围的研讨会……",
+      "eligibility": "Amgen Scholars Asia Program applicants must be undergraduate students who are: Enrolled in colleges or universities in Asia* that award a bachelor’s degree (or its equivalent); and At minimum, have completed their first year of undergraduate study at the time the summer program begins, and Are not graduating before the summer program begins, and after the summer program ends will resume undergraduate studies for at least one semester or one quarter. Asia Program applicants must also have: A strong record of academic performance; and A good working knowledge of English, demonstrated by a minimum TOEFL (iBT) score of 72, IELTS overall band score of 5.5, Cambridge English FCE, TOEIC score of 1095, TOEIC L&R score of 785, or TOEIC S&W score of 310, if not a native English speaker or English is not your first language, and An interest in pursuing a Ph.D. *Eligible students must attend colleges or universities in Asia as defined in ‘Classification of Countries by Region’ by the United Nations Department of Economic and Social Affairs / Population Division World Population Prospects: The 2024 Revision. Click here to see the full list of Asian countries and areas.",
+      "eligibility_zh": "Amgen Scholars Asia Program 申请人必须是本科生，且：就读于亚洲*授予学士学位（或同等学历）的学院或大学；并且在暑期项目开始时至少已完成本科第一年学习；且在暑期项目开始前不会毕业，并在暑期项目结束后将继续本科学习至少一个学期或一个学季。Asia Program 申请人还必须具备：优异的学业表现记录；以及良好的英语工作知识，若非英语母语者或英语不是第一语言，需通过最低 TOEFL（iBT）72 分、IELTS 总分 5.5、Cambridge English FCE、TOEIC 1095 分、TOEIC L&R 785 分或 TOEIC S&W 310 分证明；以及对攻读 Ph.D. 的兴趣。*符合条件的学生必须就读于联合国经济和社会事务部/人口司《World Population Prospects: The 2024 Revision》中“Classification of Countries by Region”所定义的亚洲学院或大学。点击此处查看亚洲国家和地区完整列表。",
       "sessions": []
     },
     {
@@ -3078,9 +3197,19 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
-      "access_flags": [],
+      "access_flags": [
+        "us_status"
+      ],
       "application_checks": [],
       "application_brief": [
+        {
+          "key": "access",
+          "en": "US citizenship or residency rules apply",
+          "zh": "须符合美国公民或居留身份要求",
+          "url": "https://math.indiana.edu/undergraduate/reu-summer-research-program/faqs.html",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
         {
           "key": "travel",
           "en": "Travel support, check eligible routes and limits",
@@ -3530,6 +3659,167 @@
       "sessions": []
     },
     {
+      "id": "uaa-cold-climate-reu:2027",
+      "edition_id": "uaa-cold-climate-reu:2027",
+      "programme_id": "uaa-cold-climate-reu",
+      "source_url": "https://www.uaa.alaska.edu/academics/college-of-engineering/departments/mechanical-engineering/reu.cshtml",
+      "application_url": "https://etap.nsf.gov/award/7370/opportunity/12117",
+      "countries": [],
+      "cities": [],
+      "venues": [],
+      "location_basis": "unknown",
+      "levels": [],
+      "benefits": [
+        "salary",
+        "lodging",
+        "travel",
+        "meals"
+      ],
+      "filter_topics": [
+        "climate",
+        "engineering",
+        "climate change",
+        "geology",
+        "geophysics",
+        "seismology",
+        "satellite",
+        "geospatial",
+        "sustainability",
+        "ecology",
+        "physics",
+        "mathematics",
+        "chemistry"
+      ],
+      "programme_url": "https://summamap.com/programmes/reu-site-research-experience-in-cold-climate-engineering-a-97462eaf.html",
+      "programme_language_urls": {
+        "x-default": "https://summamap.com/programmes/reu-site-research-experience-in-cold-climate-engineering-a-97462eaf.html",
+        "en": "https://summamap.com/en/programmes/reu-site-research-experience-in-cold-climate-engineering-a-97462eaf.html",
+        "zh-Hans": "https://summamap.com/zh/programmes/reu-site-research-experience-in-cold-climate-engineering-a-97462eaf.html"
+      },
+      "url": "https://summamap.com/opportunities/uaa-cold-climate-reu-2027-b816a67a.html",
+      "language_urls": {
+        "x-default": "https://summamap.com/opportunities/uaa-cold-climate-reu-2027-b816a67a.html",
+        "en": "https://summamap.com/en/opportunities/uaa-cold-climate-reu-2027-b816a67a.html",
+        "zh-Hans": "https://summamap.com/zh/opportunities/uaa-cold-climate-reu-2027-b816a67a.html"
+      },
+      "official_url": "https://etap.nsf.gov/award/7370/opportunity/12117",
+      "title": "REU Site: Research Experience in Cold Climate Engineering and Science",
+      "title_zh": "REU Site：寒冷气候工程与科学科研体验",
+      "type": "summer_research_programme",
+      "organizer": "University of Alaska Anchorage",
+      "organizer_zh": "University of Alaska Anchorage",
+      "location": "North America",
+      "location_zh": "北美",
+      "mode": "in-person",
+      "start_date": "2027-05-24",
+      "end_date": "2027-07-30",
+      "duration_days": 68,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-02-18",
+      "application_status": "open",
+      "access_flags": [
+        "us_status"
+      ],
+      "application_checks": [],
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "US citizenship or residency rules apply",
+          "zh": "须符合美国公民或居留身份要求",
+          "url": "https://www.uaa.alaska.edu/academics/college-of-engineering/departments/mechanical-engineering/reu.cshtml",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
+        {
+          "key": "documents",
+          "en": "CV · Unofficial transcript",
+          "zh": "简历 · 非正式成绩单",
+          "url": "https://www.uaa.alaska.edu/academics/college-of-engineering/departments/mechanical-engineering/reu.cshtml",
+          "label": "Documents",
+          "label_zh": "申请材料"
+        },
+        {
+          "key": "references",
+          "en": "Contact details for 2 referees",
+          "zh": "2 位推荐人的联系方式",
+          "url": "https://www.uaa.alaska.edu/academics/college-of-engineering/departments/mechanical-engineering/reu.cshtml",
+          "label": "References",
+          "label_zh": "推荐要求"
+        },
+        {
+          "key": "travel",
+          "en": "Travel support, check eligible routes and limits",
+          "zh": "有差旅支持，需核对适用路线及上限",
+          "url": "https://www.uaa.alaska.edu/academics/college-of-engineering/departments/mechanical-engineering/reu.cshtml",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
+      "directory_tier": "funded-or-low-fee",
+      "funding_tier": "funded",
+      "financial_summary": "Fee not stated · Students accepted to the REU program will receive the following financial support: Travel cost support (upto $930). Stipend of $650/wk (with the final paycheck dispersed upon receipt of the final research paper). University of Alaska Anchorage dormitory housing. Food allowance $175/wk",
+      "financial_summary_zh": "差旅资助、津贴、住宿资助、餐食支持 · 金额及条件请核对官网",
+      "fee": "",
+      "fee_eur": null,
+      "funding_available": true,
+      "funding_type": [
+        "travel grant",
+        "stipend",
+        "accommodation support",
+        "meal support"
+      ],
+      "funding_scope": "Students accepted to the REU program will receive the following financial support: Travel cost support (upto $930). Stipend of $650/wk (with the final paycheck dispersed upon receipt of the final research paper). University of Alaska Anchorage dormitory housing. Food allowance $175/wk",
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "offered",
+        "support_scope": "Students accepted to the REU program will receive the following financial support: Travel cost support (upto $930). Stipend of $650/wk (with the final paycheck dispersed upon receipt of the final research paper). University of Alaska Anchorage dormitory housing. Food allowance $175/wk",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "offered",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "topics": [
+        "climate",
+        "engineering",
+        "climate change",
+        "geology",
+        "geophysics",
+        "seismology",
+        "satellite",
+        "geospatial",
+        "sustainability",
+        "ecology",
+        "physics",
+        "mathematics",
+        "chemistry"
+      ],
+      "primary_topics": [
+        "climate",
+        "engineering"
+      ],
+      "secondary_topics": [
+        "climate change",
+        "geology",
+        "geophysics",
+        "seismology",
+        "satellite",
+        "geospatial",
+        "sustainability",
+        "ecology",
+        "physics",
+        "mathematics",
+        "chemistry"
+      ],
+      "summary": "This REU SITE aims to provide science and engineering undergraduate students with opportunities to participate in unique research available most likely only in Alaska. The University of Alaska Anchorage (UAA) is the largest university in Alaska, with roughly 15,000 students from all over the US and about 90 countries. UAA is in the heart of Alaska’s largest city, Anchorage, where culture, innovation, and adventure converge. Faculty at UAA conduct research in specialized fields, including environmental and natural science, cold climate engineering, renewable energy, biological field research to permafrost thawing and seismic hazards.",
+      "summary_zh": "该REU SITE旨在为理工科本科生提供参与独特科研的机会，这类研究很可能仅在阿拉斯加才能开展。University of Alaska Anchorage (UAA)是阿拉斯加最大的大学，约有15,000名学生，来自美国各地及约90个国家。UAA位于阿拉斯加最大城市Anchorage的中心地带，这里汇聚了文化、创新与探险。UAA的教师开展多个专业领域的研究，包括环境与自然科学、寒冷气候工程、可再生能源、生物野外研究，以及多年冻土融化和地震灾害研究。",
+      "eligibility": "Applicants must be US citizens or permanent residents. They must have completed at least one year of college and be pursuing an associate or bachelor's degree. Students transferring between colleges over the summer may apply. Graduates who are no longer enrolled are ineligible. No previous research experience is required.",
+      "eligibility_zh": "申请人须为美国公民或永久居民，已完成至少一年的大学学习，正在攻读副学士或学士学位。 暑期转学的学生也可申请，已毕业且不再就读的学生不符合条件。无需既往科研经验。",
+      "sessions": []
+    },
+    {
       "id": "ohio-heritage-surf:2027",
       "edition_id": "ohio-heritage-surf:2027",
       "programme_id": "ohio-heritage-surf",
@@ -3889,9 +4179,19 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-04",
       "application_status": "open",
-      "access_flags": [],
+      "access_flags": [
+        "worldwide"
+      ],
       "application_checks": [],
       "application_brief": [
+        {
+          "key": "access",
+          "en": "Applications welcome worldwide",
+          "zh": "面向全球申请",
+          "url": "https://www.fields.utoronto.ca/activities/26-27/FUSRP",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
         {
           "key": "travel",
           "en": "Travel support, check eligible routes and limits",
@@ -3973,9 +4273,9 @@
         "history"
       ],
       "summary": "The Fields Undergraduate Summer Research Program (FUSRP) welcomes carefully selected undergraduate students from around the world for a rich mathematical research experience from June to July. This competitive initiative matches a group of up to four excellent students with faculty from Fields Principal Sponsoring or Affiliate Universities , visiting scientists, or researchers in industry.",
-      "summary_zh": "Fields Undergraduate Summer Research Program（FUSRP）欢迎来自世界各地经过严格选拔的本科生，在6月至7月期间参与内容丰富的数学研究体验。该竞争性项目将最多四名优秀学生组成一组，与Fields Principal Sponsoring or Affiliate Universities的教师、访问科学家或产业界研究人员进行匹配。",
-      "eligibility": "Research students should have Taken fundamental mathematics and statistics courses including calculus, linear algebra, probability and statistics (linear regression recommended).",
-      "eligibility_zh": "研究学生应已修读基础数学与统计学课程，包括微积分、线性代数、概率与统计（建议修读线性回归）。",
+      "summary_zh": "Fields Undergraduate Summer Research Program（FUSRP）欢迎来自世界各地经过严格选拔的本科生，在6月至7月期间参与内容丰富的数学研究体验。该竞争性项目将最多四名优秀学生组成的小组与Fields Principal Sponsoring or Affiliate Universities的教师、访问科学家或产业界研究人员进行匹配。",
+      "eligibility": "The Fields Undergraduate Summer Research Program (FUSRP) welcomes carefully selected undergraduate students from around the world for a rich mathematical research experience from June to July.",
+      "eligibility_zh": "Fields Undergraduate Summer Research Program（FUSRP）欢迎来自世界各地经过严格选拔的本科生，在6月至7月期间参与内容丰富的数学研究体验。",
       "sessions": []
     },
     {
@@ -4169,9 +4469,19 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-08",
       "application_status": "open",
-      "access_flags": [],
+      "access_flags": [
+        "us_status"
+      ],
       "application_checks": [],
       "application_brief": [
+        {
+          "key": "access",
+          "en": "US citizenship or residency rules apply",
+          "zh": "须符合美国公民或居留身份要求",
+          "url": "https://maglabweb.magnet.fsu.edu/education/college-students/reu/",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
         {
           "key": "travel",
           "en": "Up to $800",
@@ -4229,9 +4539,9 @@
       ],
       "secondary_topics": [],
       "summary": "The MagLab Research Experiences for Undergraduates (REU) program offers college students interested in science careers an immersive summer research experience working closely with MagLab scientists. This program is funded by the National Science Foundation. The MagLab REU program offers a wide range of research experiences in physics, chemistry, biological sciences, geochemistry, materials science and magnet science and engineering. Participants work closely with MagLab mentors on a research project. Students also participate in weekly seminars and colloquia that broaden their knowledge of MagLab research and future careers. Participants…",
-      "summary_zh": "MagLab本科生科研体验项目（REU）为有志于科学职业的大学生提供沉浸式暑期科研体验，与MagLab科学家密切合作。该项目由美国国家科学基金会资助。MagLab REU项目提供物理学、化学、生物科学、地球化学、材料科学以及磁体科学与工程等领域的广泛科研体验。参与者与MagLab导师密切合作开展研究项目，并参加每周研讨会和学术报告会，以拓宽对MagLab研究及未来职业的了解。参与者……",
-      "eligibility": "",
-      "eligibility_zh": "",
+      "summary_zh": "MagLab本科生科研体验项目（REU）为有志于科学职业的大学生提供沉浸式暑期科研体验，与MagLab科学家密切合作。该项目由美国国家科学基金会资助。MagLab REU项目提供物理学、化学、生物科学、地球化学、材料科学以及磁体科学与工程等广泛领域的科研体验。参与者与MagLab导师密切合作开展研究项目，并参加每周研讨会和学术报告会，以拓宽对MagLab研究及未来职业发展的认识。参与者……",
+      "eligibility": "You must be a US Citizen or Permanent Resident (Green Card) You must be 18 years of age or older by the start of the program.",
+      "eligibility_zh": "申请人必须是美国公民或永久居民（绿卡持有者），且在项目开始时年满18岁。",
       "sessions": []
     },
     {
@@ -4366,7 +4676,9 @@
       ],
       "venues": [],
       "location_basis": "attendance_text",
-      "levels": [],
+      "levels": [
+        "phd"
+      ],
       "benefits": [
         "travel"
       ],
@@ -4395,7 +4707,7 @@
       },
       "official_url": "https://www.cuahsi.org/summer-institute/student-fellow-applications",
       "title": "Water Prediction Innovators Summer Institute",
-      "title_zh": "Water Prediction Innovators Summer Institute",
+      "title_zh": "水预测创新者暑期学院",
       "type": "summer institute",
       "organizer": "CUAHSI and University of Alabama Water Prediction Innovators Summer Institute",
       "organizer_zh": "CUAHSI and University of Alabama Water Prediction Innovators Summer Institute",
@@ -4408,9 +4720,20 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-12",
       "application_status": "open",
-      "access_flags": [],
+      "access_flags": [
+        "nationality_priority",
+        "us_enrolment"
+      ],
       "application_checks": [],
       "application_brief": [
+        {
+          "key": "access",
+          "en": "Enrolment at a US institution · Preference by nationality or region",
+          "zh": "要求在美国院校就读 · 部分国籍或地区的申请者优先",
+          "url": "https://www.cuahsi.org/summer-institute/student-fellow-applications",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
         {
           "key": "travel",
           "en": "Approved round-trip expenses reimbursed",
@@ -4468,9 +4791,9 @@
         "geoscience"
       ],
       "summary": "The Water Prediction Innovators Summer Institute (WPI-SI) is a partnership between CUAHSI and the University of Alabama that engages the academic community in research to advance water prediction and flood forecasting. This program supports workforce development in water prediction. Graduate student Fellows work in teams with peers from across the country on research projects that advance the field, and build skills and professional networks along the way.",
-      "summary_zh": "Water Prediction Innovators Summer Institute（WPI-SI）由 CUAHSI 与 University of Alabama 合作举办，旨在推动学术界参与研究，以推进水预测和洪水预报。该项目支持水预测领域的人才培养。研究生 Fellows 与来自全国各地的同行组成团队，开展推动该领域发展的研究项目，并在此过程中提升技能、拓展职业网络。",
-      "eligibility": "",
-      "eligibility_zh": "",
+      "summary_zh": "水预测创新者暑期学院（WPI-SI）由 CUAHSI 与 University of Alabama 合作举办，旨在让学术界参与研究，推动水预测和洪水预报的发展。该项目支持水预测领域的人才培养。研究生 Fellows 将与来自全国各地的同伴组成团队，开展推动该领域发展的研究项目，并在此过程中提升技能、建立职业网络。",
+      "eligibility": "Current and incoming M.S. and Ph.D. students enrolled in U.S. institutions. We seek Fellows from a wide range of institutions. Priority may be given to U.S. citizens and permanent residents for a subset of spots because this is a federally funded program that supports workforce development in water prediction in the U.S. All students affiliated with U.S. institutions are eligible. Students selected to participate must stay onsite in Tuscaloosa, Alabama for the program. Curricular Practical Training (CPT) for foreign national students: F-1 and other international students must have appropriate work authorization to participate in the program . Some foreign national students require Curricular Practical Training (CPT) authorization to participate in the Summer Institute. CPT is arranged through your home institution and must be approved before you arrive on campus. Foreign national students on F-1 visa status should consult with their home institution’s international student office as early as possible to find out whether CPT applies to you and how long approval takes. Timelines vary, so it is recommended to begin this conversation with your institution before the application deadline. If required by your home institution, CPT paperwork must be completed prior to your arrival on campus. Ultimately, it is the student’s responsibility to ensure that they are in compliance with all visa and work authorization requirements that apply to their participation in the Summer Institute.",
+      "eligibility_zh": "目前就读或即将入读美国院校的硕士和博士研究生。我们欢迎来自各类院校的 Fellows。由于该项目是由联邦资助、支持美国水预测人才培养的项目，部分名额可能优先考虑美国公民和永久居民。所有隶属于美国院校的学生均符合资格。入选参与的学生必须在项目期间驻留阿拉巴马州 Tuscaloosa。外国学生的课程实习培训（CPT）：F-1 及其他国际学生必须具备适当的工作授权才能参与该项目。部分外国学生需要课程实习培训（CPT）授权才能参加暑期学院。CPT 需通过所在院校办理，并必须在到校前获得批准。持 F-1 签证身份的外国学生应尽早咨询所在院校的国际学生办公室，了解 CPT 是否适用于自己以及审批需要多长时间。时间安排各不相同，建议在申请截止日期前就开始与所在院校沟通。如所在院校要求，CPT 材料必须在到校前完成。最终，学生有责任确保自己符合参与暑期学院所适用的所有签证和工作授权要求。",
       "sessions": []
     },
     {
@@ -4761,6 +5084,124 @@
       "summary_zh": "美国教育部教育科学研究所（IES）下属的国家教育研究中心（NCER）宣布举办第十四届教育科学整群随机试验（CRT）暑期研究培训学院。该培训旨在帮助在职教育研究人员规划、设计、实施和解读整群随机试验。",
       "eligibility": "We are only considering applicants who already have a PhD or EdD degree, experience conducting research relevant to education, and who are U.S. citizens or non-citizens with permanent residence status.",
       "eligibility_zh": "我们仅考虑已获得PhD或EdD学位、具有教育相关研究经验，并且是美国公民或拥有永久居留身份的非公民的申请人。",
+      "sessions": []
+    },
+    {
+      "id": "opportunities/perimeter-undergraduate-summer-school-05e10293",
+      "edition_id": "edition:679c254e979b78a3",
+      "programme_id": "programme:74280eccf50ca905",
+      "source_url": "https://perimeterinstitute.ca/training/undergraduate-summer-programs/undergraduate-summer-school",
+      "application_url": "https://academicjobsonline.org/ajo/jobs/33186",
+      "countries": [
+        "Canada"
+      ],
+      "cities": [
+        "Waterloo"
+      ],
+      "venues": [],
+      "location_basis": "country_label",
+      "levels": [
+        "undergraduate"
+      ],
+      "benefits": [
+        "lodging",
+        "travel",
+        "meals"
+      ],
+      "filter_topics": [
+        "physics"
+      ],
+      "programme_url": "https://summamap.com/programmes/perimeter-undergraduate-summer-school-28ca08b8.html",
+      "programme_language_urls": {
+        "x-default": "https://summamap.com/programmes/perimeter-undergraduate-summer-school-28ca08b8.html",
+        "en": "https://summamap.com/en/programmes/perimeter-undergraduate-summer-school-28ca08b8.html",
+        "zh-Hans": "https://summamap.com/zh/programmes/perimeter-undergraduate-summer-school-28ca08b8.html"
+      },
+      "url": "https://summamap.com/opportunities/perimeter-undergraduate-summer-school-05e10293.html",
+      "language_urls": {
+        "x-default": "https://summamap.com/opportunities/perimeter-undergraduate-summer-school-05e10293.html",
+        "en": "https://summamap.com/en/opportunities/perimeter-undergraduate-summer-school-05e10293.html",
+        "zh-Hans": "https://summamap.com/zh/opportunities/perimeter-undergraduate-summer-school-05e10293.html"
+      },
+      "official_url": "https://academicjobsonline.org/ajo/jobs/33186",
+      "title": "Perimeter Undergraduate Summer School",
+      "title_zh": "Perimeter Institute 本科生暑期学校",
+      "type": "summer school",
+      "organizer": "Perimeter Institute",
+      "organizer_zh": "Perimeter Institute",
+      "location": "Waterloo, Ontario, Canada",
+      "location_zh": "加拿大安大略省滑铁卢",
+      "mode": "in-person",
+      "start_date": "2027-06-14",
+      "end_date": "2027-06-25",
+      "duration_days": 12,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-01-17",
+      "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
+      "application_brief": [
+        {
+          "key": "documents",
+          "en": "CV · Statement of interest (up to 2 pages) · Transcript",
+          "zh": "简历 · 兴趣陈述（不超过 2 页） · 成绩单",
+          "url": "https://academicjobsonline.org/ajo/jobs/33186",
+          "label": "Documents",
+          "label_zh": "申请材料"
+        },
+        {
+          "key": "accommodation",
+          "en": "Support provided, check what is covered",
+          "zh": "提供支持，需核对覆盖范围",
+          "url": "https://perimeterinstitute.ca/undergraduate-summer-programs",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "travel",
+          "en": "Travel support, check eligible routes and limits",
+          "zh": "有差旅支持，需核对适用路线及上限",
+          "url": "https://perimeterinstitute.ca/undergraduate-summer-programs",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
+      "directory_tier": "funded-or-low-fee",
+      "funding_tier": "funded",
+      "financial_summary": "Fee EUR 0 · Travel support, accommodation and meals for successful applicants.",
+      "financial_summary_zh": "差旅资助、住宿支持、餐食支持 · 金额未说明",
+      "fee": "Free summer school",
+      "fee_eur": 0.0,
+      "funding_available": true,
+      "funding_type": [
+        "travel support",
+        "accommodation",
+        "meals"
+      ],
+      "funding_scope": "Travel support, accommodation and meals for successful applicants.",
+      "financial_terms": {
+        "participation_fee": "Free summer school",
+        "fee_eur": 0.0,
+        "fee_status": "stated",
+        "support_status": "offered",
+        "support_scope": "Travel support, accommodation and meals for successful applicants.",
+        "accommodation": "covered",
+        "meals": "unknown",
+        "travel_support": "offered",
+        "cost_status": "free",
+        "fee_options": []
+      },
+      "topics": [
+        "physics"
+      ],
+      "primary_topics": [
+        "physics"
+      ],
+      "secondary_topics": [],
+      "summary": "Perimeter Institute's two-week undergraduate school covers modern theoretical physics through short courses, independent study and collaborative problem solving.",
+      "summary_zh": "Perimeter Institute 在加拿大滑铁卢举办为期两周的本科生暑期学校。参与者通过短课、自主学习和小组解题接触现代理论物理课题。",
+      "eligibility": "Applicants should plan to start graduate study in physics in 2028 or later and know classical and quantum mechanics before the school begins.",
+      "eligibility_zh": "适合计划于 2028 年或以后开始攻读物理学研究生课程的本科生。开课前须具备经典力学和量子力学基础。",
       "sessions": []
     },
     {
@@ -5158,7 +5599,9 @@
       "cities": [],
       "venues": [],
       "location_basis": "unknown",
-      "levels": [],
+      "levels": [
+        "undergraduate"
+      ],
       "benefits": [
         "salary"
       ],
@@ -5177,7 +5620,7 @@
       },
       "official_url": "https://biosciences.stanford.edu/pathways/ssrp-amgen-scholars-program/",
       "title": "SSRP-AMGEN Scholars Program",
-      "title_zh": "SSRP-AMGEN 学者项目",
+      "title_zh": "SSRP-AMGEN Scholars Program",
       "type": "summer_research_programme",
       "organizer": "Stanford Biosciences",
       "organizer_zh": "Stanford Biosciences",
@@ -5191,8 +5634,18 @@
       "application_deadline": "2027-02-01",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "aid"
+      ],
       "application_brief": [
+        {
+          "key": "aid",
+          "en": "SSRP-Amgen and Stanford Medicine Dean’s Office funding · US citizens or permanent residents at accredited four-year institutions in the US, Puerto Rico or other US territories · GPA 3.2+ · Check year of study and PhD plans (MD/PhD in exceptional cases)",
+          "zh": "SSRP-Amgen 和斯坦福医学院院长办公室两项资助均要求美国公民或永久居民身份，在美国、波多黎各或其他美国属地获认证的四年制院校就读，GPA 至少 3.2。另需核对年级和读博意向，MD/PhD 仅在特殊情况下考虑",
+          "url": "https://biosciences.stanford.edu/pathways/ssrp-amgen-scholars-program/criteria-and-application-requirements/",
+          "label": "Funding eligibility",
+          "label_zh": "资助资格"
+        },
         {
           "key": "pay",
           "en": "$4,800 stipend and a flex card",
@@ -5253,9 +5706,9 @@
       "primary_topics": [],
       "secondary_topics": [],
       "summary": "2025 Stanford Summer Research Program Dates: June 19 – August 14, 2027. SSRP 2027 will be an in-person experience this coming summer. *Please note that acceptance to the SSRP does not guarantee placement in a specific laboratory. Lab assignments are contingent upon mentor availability and research project alignment.* The SSRP-Amgen Scholars Program is a fully-funded research-intensive residential program that takes place on Stanford’s beautiful campus for a eight-week period. Participants are matched with a member of Stanford’s distinguished faculty and work in one of our state-of-the-art research facilities. Each participant works with both…",
-      "summary_zh": "2025 年 Stanford Summer Research Program 日期：2027 年 6 月 19 日至 8 月 14 日。SSRP 2027 将于今年夏天以线下形式开展。*请注意，被 SSRP 录取并不保证分配到特定实验室。实验室分配取决于导师是否有空以及研究项目是否匹配。* SSRP-Amgen Scholars Program 是一个全额资助、以研究为主的住宿制项目，为期八周，在 Stanford 美丽的校园举行。参与者将与 Stanford 杰出教师中的一员配对，并在我们最先进的研究设施之一工作。每位参与者都与……",
-      "eligibility": "",
-      "eligibility_zh": "",
+      "summary_zh": "2025 Stanford Summer Research Program 日期：2027年6月19日至8月14日。SSRP 2027 将于今年夏天以线下形式开展。*请注意，被 SSRP 录取并不保证分配到特定实验室。实验室分配取决于导师是否有空以及研究项目是否匹配。* SSRP-Amgen Scholars Program 是一个全额资助、以研究为主的住宿制项目，为期八周，在 Stanford 美丽的校园举行。参与者将与 Stanford 杰出教师中的一员配对，并在我们最先进的研究设施之一工作。每位参与者都与……",
+      "eligibility": "Eligibility requirements for each funding source is listed below. All admitted scholars fully participate in the Stanford Summer Research Program, and are expected to meet all program requirements, regardless of their funding source. SSRP-Amgen Scholars Program Eligibility: U.S. citizens or U.S. permanent residents; Undergraduate students enrolled in accredited four-year colleges or universities in the United States, Puerto Rico or other U.S. territories; and Sophomores, juniors, or non-graduating seniors (who are returning in the fall after SSRP to continue undergraduate studies). A cumulative grade point average of 3.2 or above; and An interest in pursuing a PhD (or, in exceptional cases, those interested in the MD/PhD will also be considered) Stanford Medicine Dean’s Office Eligibility: U.S. citizens or U.S. permanent residents; Undergraduate students enrolled in accredited four-year colleges or universities in the United States, Puerto Rico or other U.S. territories; and Sophomores, juniors, or non-graduating seniors (who are returning in the fall after SSRP to continue undergraduate studies). A cumulative grade point average of 3.2 or above; and An interest in pursuing a PhD (or, in exceptional cases, those interested in the MD/PhD will also be considered)",
+      "eligibility_zh": "各资助来源的资格要求如下。所有被录取的学者都充分参与 Stanford Summer Research Program，并且无论资助来源如何，都应满足所有项目要求。SSRP-Amgen Scholars Program 资格：美国公民或美国永久居民；就读于美国、波多黎各或其他美国领土内经认证的四年制学院或大学的本科生；以及大二、大三或非毕业年级的大四学生（在 SSRP 结束后于秋季返校继续本科学习）。累计平均绩点 3.2 或以上；以及对攻读 PhD 有兴趣（或在特殊情况下，对 MD/PhD 有兴趣者也会被考虑）Stanford Medicine Dean’s Office 资格：美国公民或美国永久居民；就读于美国、波多黎各或其他美国领土内经认证的四年制学院或大学的本科生；以及大二、大三或非毕业年级的大四学生（在 SSRP 结束后于秋季返校继续本科学习）。累计平均绩点 3.2 或以上；以及对攻读 PhD 有兴趣（或在特殊情况下，对 MD/PhD 有兴趣者也会被考虑）",
       "sessions": []
     },
     {
@@ -5307,9 +5760,35 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-29",
       "application_status": "open",
-      "access_flags": [],
+      "access_flags": [
+        "us_status_or_study"
+      ],
       "application_checks": [],
       "application_brief": [
+        {
+          "key": "access",
+          "en": "US citizen, permanent resident or student at a US institution",
+          "zh": "须为美国公民、永久居民，或在美国院校就读",
+          "url": "https://ccas.nd.edu/outreach/surf-program/",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
+        {
+          "key": "documents",
+          "en": "Personal statement · Research statement · Transcript · CV",
+          "zh": "个人陈述 · 研究陈述 · 成绩单 · 简历",
+          "url": "https://ccas.nd.edu/outreach/surf-program/",
+          "label": "Documents",
+          "label_zh": "申请材料"
+        },
+        {
+          "key": "references",
+          "en": "2 recommendation letters",
+          "zh": "2 封推荐信",
+          "url": "https://ccas.nd.edu/outreach/surf-program/",
+          "label": "References",
+          "label_zh": "推荐要求"
+        },
         {
           "key": "pay",
           "en": "$7,000 for 10 weeks, plus housing allowance",
@@ -5420,9 +5899,19 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-01",
       "application_status": "open",
-      "access_flags": [],
+      "access_flags": [
+        "us_work_authorization"
+      ],
       "application_checks": [],
       "application_brief": [
+        {
+          "key": "access",
+          "en": "US work eligibility required · No visa sponsorship for undergraduate research",
+          "zh": "须具备在美国工作的资格，主办方不为本科研究人员提供签证担保",
+          "url": "https://www.mainehealth.org/education-research-and-innovation/mainehealth-institute-research/education-training/summer-undergraduate-research-program",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
         {
           "key": "pay",
           "en": "Current rate $18.00 per hour",
@@ -5914,9 +6403,19 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-12",
       "application_status": "open",
-      "access_flags": [],
+      "access_flags": [
+        "us_status"
+      ],
       "application_checks": [],
       "application_brief": [
+        {
+          "key": "access",
+          "en": "US citizenship or residency rules apply",
+          "zh": "须符合美国公民或居留身份要求",
+          "url": "https://mrsec.northwestern.edu/education/undergraduate-opportunities.html",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
         {
           "key": "pay",
           "en": "$6,000 stipend",
@@ -5968,8 +6467,8 @@
       "secondary_topics": [],
       "summary": "June 14 - August 13, 2027 Application deadline: Friday, February 12, 2027 The Northwestern University Materials Research Science & Engineering Center (NSF NU-MRSEC) offers a Research Experience for Undergraduates (REU) program over a 9-week period each summer. The NSF NU-MRSEC is an interdisciplinary center focused on multi-functional nanoscale material structures. Over 30 faculty from 7 different departments are involved. REU students will have the opportunity to contribute to a research project led by a center faculty member and will participate in interdisciplinary research group meetings, expanding their science and engineering…",
       "summary_zh": "2027年6月14日至8月13日 申请截止日期：2027年2月12日（星期五） Northwestern University Materials Research Science & Engineering Center（NSF NU-MRSEC）每年夏季提供为期9周的本科生科研体验项目（REU）。NSF NU-MRSEC是一个跨学科中心，专注于多功能纳米材料结构。来自7个不同院系的30多位教师参与其中。REU学生将有机会参与由中心教师主导的研究项目，并参加跨学科研究组会议，拓展其科学与工程……",
-      "eligibility": "",
-      "eligibility_zh": "",
+      "eligibility": "While there is no strict GPA requirement, the average GPA of admitted students is typically above 3.5. However, we do look favorably upon students who can work through adversity. Most accepted students are rising junior and seniors, though we encourage exceptional younger students who have some independent research experience to apply. You must not have completed your degree before the program begins. Due to NSF funding requirements, our program is open only to U.S. citizens or permanent residents.",
+      "eligibility_zh": "虽然没有严格的GPA要求，但被录取学生的平均GPA通常高于3.5。不过，我们也会优先考虑能够克服逆境的申请者。大多数被录取学生为大三和大四学生，但我们也鼓励具备一定独立科研经历的优秀低年级学生申请。项目开始前不得已完成学位。由于NSF资助要求，本项目仅面向美国公民或永久居民。",
       "sessions": []
     },
     {
@@ -6138,7 +6637,7 @@
       },
       "official_url": "https://www.astro.wisc.edu/undergraduate-program/uw-madison-reu-program/",
       "title": "UW–Madison REU Program",
-      "title_zh": "UW–Madison REU Program",
+      "title_zh": "UW–Madison REU 项目",
       "type": "summer_research_programme",
       "organizer": "Department of Astronomy",
       "organizer_zh": "Department of Astronomy",
@@ -6151,9 +6650,35 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-10",
       "application_status": "open",
-      "access_flags": [],
+      "access_flags": [
+        "us_status"
+      ],
       "application_checks": [],
       "application_brief": [
+        {
+          "key": "access",
+          "en": "US citizenship or residency rules apply",
+          "zh": "须符合美国公民或居留身份要求",
+          "url": "https://www.astro.wisc.edu/undergraduate-program/uw-madison-reu-program/",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
+        {
+          "key": "documents",
+          "en": "Unofficial transcripts accepted",
+          "zh": "接受非正式成绩单",
+          "url": "https://www.astro.wisc.edu/reu-application-information/",
+          "label": "Documents",
+          "label_zh": "申请材料"
+        },
+        {
+          "key": "references",
+          "en": "1 academic reference required · A second is optional via UW–Madison SROP",
+          "zh": "须有 1 份学术推荐，通过 UW–Madison SROP 可选交第 2 份",
+          "url": "https://www.astro.wisc.edu/reu-application-information/",
+          "label": "References",
+          "label_zh": "推荐要求"
+        },
         {
           "key": "pay",
           "en": "Stipend and food allowance combined $7,800",
@@ -6223,9 +6748,9 @@
         "chemistry"
       ],
       "summary": "The Astronomy Department and the Astrophysics group of the Physics Department will host a Research Experiences for Undergraduates program in Astronomy and Astrophysics for several students for the ten weeks from June 1 to August 7, 2027. Applications received by Feb 10th will receive full consideration. By agreement among NSF supported REU Astronomy programs, notification of acceptance will be no earlier than March 1st. Click here for application information.",
-      "summary_zh": "天文学系与物理系天体物理组将于2027年6月1日至8月7日的十周内，为若干学生举办天文学与天体物理学本科生研究体验项目。2月10日前收到的申请将获得充分考虑。根据NSF资助的REU天文学项目之间的协议，录取通知不会早于3月1日发出。点击此处获取申请信息。",
-      "eligibility": "",
-      "eligibility_zh": "",
+      "summary_zh": "天文学系与物理系天体物理组将于2027年6月1日至8月7日的十周内，为若干学生举办天文学与天体物理学本科生研究体验项目。2月10日前收到的申请将获得充分考虑。根据NSF资助的REU天文学项目之间的协议，录取通知不会早于3月1日发出。点击此处查看申请信息。",
+      "eligibility": "Currently, participants must be citizens or permanent residents of the U.S. We highly value diversity among our participants; women, members of under-represented minorities, and students from small colleges are all encouraged to apply.",
+      "eligibility_zh": "目前，参与者必须是美国公民或永久居民。我们高度重视参与者的多样性；鼓励女性、少数族裔成员以及来自小型学院的学生申请。",
       "sessions": []
     },
     {
@@ -6265,7 +6790,7 @@
       },
       "official_url": "https://etap.nsf.gov/award/8637/opportunity/12307",
       "title": "Carnegie Mellon Research Experiences for Undergraduates",
-      "title_zh": "Carnegie Mellon 本科生科研体验项目",
+      "title_zh": "Carnegie Mellon Research Experiences for Undergraduates",
       "type": "summer_research_programme",
       "organizer": "Carnegie Mellon University Software Engineering REUSE",
       "organizer_zh": "Carnegie Mellon University Software Engineering REUSE",
@@ -6278,9 +6803,45 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-28",
       "application_status": "open",
-      "access_flags": [],
-      "application_checks": [],
+      "access_flags": [
+        "us_study_routes"
+      ],
+      "application_checks": [
+        "study"
+      ],
       "application_brief": [
+        {
+          "key": "access",
+          "en": "Undergraduates at US institutions, or US citizens, nationals or permanent residents studying abroad · Saudi students may qualify through NCA · Admitted student visa holders must apply for CPT or OPT before the start",
+          "zh": "在美国院校读本科，或在美国境外读本科且为美国公民、国民或永久居民。沙特学生可另查 NCA 合作渠道。持学生签证的录取者须在项目开始前向所在院校申请 CPT 或 OPT",
+          "url": "https://www.cmu.edu/scs/s3d/reuse/index.html",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
+        {
+          "key": "study",
+          "en": "Age 18+ at the start · Graduation in November 2027 or later · Check separate NCA rules",
+          "zh": "开始时须满 18 岁，毕业时间不早于 2027 年 11 月。NCA 渠道另查条件",
+          "url": "https://www.cmu.edu/scs/s3d/reuse/index.html",
+          "label": "Age and enrolment",
+          "label_zh": "年龄与学籍"
+        },
+        {
+          "key": "documents",
+          "en": "Unofficial transcripts accepted",
+          "zh": "接受非正式成绩单",
+          "url": "https://www.cmu.edu/scs/s3d/reuse/faq.html",
+          "label": "Documents",
+          "label_zh": "申请材料"
+        },
+        {
+          "key": "references",
+          "en": "1 letter required via ETAP · Up to 2 additional letters optional",
+          "zh": "ETAP 申请须有 1 封推荐信，另可选交最多 2 封",
+          "url": "https://www.cmu.edu/scs/s3d/reuse/faq.html",
+          "label": "References",
+          "label_zh": "推荐要求"
+        },
         {
           "key": "pay",
           "en": "$7,000 stipend plus $1,400 meal allowance",
@@ -6353,9 +6914,9 @@
       ],
       "secondary_topics": [],
       "summary": "Carnegie Mellon's Research Experiences for Undergraduates in Software Engineering (REUSE) program is an opportunity for undergraduate students to spend a summer working with some of the world's leading Software Engineering faculty researchers. A number of projects are available in diverse areas such as distributed systems, machine learning, privacy, security, software testing, and verification. Accepted students will work closely with CMU faculty and researchers on research problems with the potential for publication and significant impact on the future practice of software engineering and related areas.",
-      "summary_zh": "Carnegie Mellon 的软件工程本科生科研体验项目（REUSE）为本科生提供机会，在暑期与全球顶尖的软件工程教师研究人员共事。项目涵盖分布式系统、机器学习、隐私、安全、软件测试和验证等多个领域的若干课题。被录取的学生将与 CMU 教师和研究人员密切合作，研究有望发表成果，并对软件工程及相关领域的未来实践产生重大影响。",
-      "eligibility": "",
-      "eligibility_zh": "",
+      "summary_zh": "Carnegie Mellon 的软件工程本科生研究体验项目（REUSE）为本科生提供暑期机会，与全球领先的软件工程教师研究人员共事。项目涵盖分布式系统、机器学习、隐私、安全、软件测试和验证等多个领域。被录取的学生将与 CMU 教师和研究人员密切合作，研究有潜力发表成果并对软件工程及相关领域的未来实践产生重大影响的问题。",
+      "eligibility": "You are interested in research in interdisciplinary software engineering. You have demonstrated success in introductory undergraduate computer science courses. You are currently an undergraduate student at an institution of higher education in the United States (or you are a U.S. Citizen, U.S. National, or U.S. Permanent Resident and currently enrolled as an undergraduate student at an institution of higher education outside the United States). You will graduate in November 2027 or later. You will be at least 18 years old when the program starts. Additionally, Saudi students who meet certain criteria may be eligible for the REUSE program through a partnership with the NCA. Please review the NCA Partnership requirements to determine your eligibiility. Unfortunately high school students and foreign nationals studying at non-U.S. institutions (except NCA candidates) are not eligible for REUSE. If you are on a student visa and you are accepted to REUSE, you will need to apply for CPT or OPT at your home institution before the program starts.",
+      "eligibility_zh": "你对跨学科软件工程研究感兴趣。你在本科计算机科学入门课程中表现出色。你目前是美国高等教育机构的本科生（或者你是美国公民、美国国民或美国永久居民，且目前在美国境外高等教育机构就读本科）。你将在 2027 年 11 月或之后毕业。项目开始时你至少年满 18 岁。此外，符合特定条件的沙特学生可能通过与 NCA 的合作获得 REUSE 项目资格。请查看 NCA Partnership 要求以确定你的资格。遗憾的是，高中生和在非美国机构就读的外国国民（NCA 候选人除外）不符合 REUSE 资格。如果你持学生签证并被 REUSE 录取，你需要在项目开始前在所在院校申请 CPT 或 OPT。",
       "sessions": []
     },
     {
@@ -6663,9 +7224,19 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-13",
       "application_status": "open",
-      "access_flags": [],
+      "access_flags": [
+        "us_work_authorization"
+      ],
       "application_checks": [],
       "application_brief": [
+        {
+          "key": "access",
+          "en": "US work eligibility required · Eligible students enrolled outside the US may receive short-term J-1 support",
+          "zh": "须具备在美国工作的资格，在美国境外就读且符合条件的学生可能获得短期 J-1 签证协助",
+          "url": "https://santafe.edu/engage/learn/programs/undergraduate-complexity-research/applying",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
         {
           "key": "pay",
           "en": "$7,000 stipend",
@@ -6733,7 +7304,10 @@
         "undergraduate"
       ],
       "benefits": [
-        "salary"
+        "salary",
+        "lodging",
+        "travel",
+        "meals"
       ],
       "filter_topics": [
         "chemistry"
@@ -6769,34 +7343,77 @@
       "application_checks": [],
       "application_brief": [
         {
+          "key": "documents",
+          "en": "Online application form · Current unofficial transcript",
+          "zh": "在线申请表 · 最新非正式成绩单",
+          "url": "https://chemistry.montana.edu/reu/index.html",
+          "label": "Documents",
+          "label_zh": "申请材料"
+        },
+        {
+          "key": "references",
+          "en": "2 recommendation letters submitted online by the application deadline",
+          "zh": "2 封推荐信，最迟须在申请截止时在线提交",
+          "url": "https://chemistry.montana.edu/reu/index.html",
+          "label": "References",
+          "label_zh": "推荐要求"
+        },
+        {
           "key": "pay",
           "en": "$7000 stipend",
           "zh": "津贴 $7000",
           "url": "https://chemistry.montana.edu/reu/index.html",
           "label": "Stipend or pay",
           "label_zh": "津贴与报酬"
+        },
+        {
+          "key": "accommodation",
+          "en": "Campus housing provided",
+          "zh": "提供校内住宿",
+          "url": "https://chemistry.montana.edu/reu/index.html",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "meals",
+          "en": "100 campus meals in total",
+          "zh": "校内供餐共 100 餐",
+          "url": "https://chemistry.montana.edu/reu/index.html",
+          "label": "Meals",
+          "label_zh": "餐食"
+        },
+        {
+          "key": "travel",
+          "en": "Travel allowance to and from Bozeman",
+          "zh": "提供往返 Bozeman 的交通补助",
+          "url": "https://chemistry.montana.edu/reu/index.html",
+          "label": "Travel",
+          "label_zh": "差旅"
         }
       ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "$7000 stipend",
-      "financial_summary_zh": "津贴 $7000",
+      "financial_summary": "$7000 stipend · Campus housing provided · 100 campus meals in total · Travel allowance to and from Bozeman",
+      "financial_summary_zh": "津贴 $7000 · 提供校内住宿 · 校内供餐共 100 餐 · 提供往返 Bozeman 的交通补助",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
       "funding_type": [
-        "stipend"
+        "stipend",
+        "housing",
+        "meal support",
+        "travel support"
       ],
-      "funding_scope": "",
+      "funding_scope": "Participants will receive a stipend of $7000 for the summer. Students will also receive compensation for travel to and from Bozeman for the summer. On-campus housing and 100 on-campus meals will also be provided.",
       "financial_terms": {
         "participation_fee": "",
         "fee_eur": null,
         "fee_status": "unknown",
         "support_status": "offered",
-        "support_scope": "",
-        "accommodation": "unknown",
+        "support_scope": "Participants will receive a stipend of $7000 for the summer. Students will also receive compensation for travel to and from Bozeman for the summer. On-campus housing and 100 on-campus meals will also be provided.",
+        "accommodation": "covered",
         "meals": "unknown",
-        "travel_support": "unknown",
+        "travel_support": "offered",
         "cost_status": "unknown",
         "fee_options": []
       },
@@ -6963,7 +7580,7 @@
       },
       "official_url": "https://www.cancer.northwestern.edu/research/education-training/summer-research/lyric.html",
       "title": "Lurie Cancer Center Undergraduate Summer Research Internships",
-      "title_zh": "Lurie Cancer Center本科生暑期研究实习",
+      "title_zh": "Lurie Cancer Center本科生暑期研究实习项目",
       "type": "summer_research_programme",
       "organizer": "Northwestern University Lurie Cancer Center",
       "organizer_zh": "Northwestern University Lurie Cancer Center",
@@ -6976,9 +7593,19 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-14",
       "application_status": "open",
-      "access_flags": [],
+      "access_flags": [
+        "us_status"
+      ],
       "application_checks": [],
       "application_brief": [
+        {
+          "key": "access",
+          "en": "US citizenship or residency rules apply",
+          "zh": "须符合美国公民或居留身份要求",
+          "url": "https://www.cancer.northwestern.edu/research/education-training/summer-research/lyric.html",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
         {
           "key": "pay",
           "en": "Taxable stipend of $6000 on completion",
@@ -7019,9 +7646,9 @@
       ],
       "secondary_topics": [],
       "summary": "We invite undergraduate students interested in biomedical and health sciences to participate in leading-edge cancer research and career exploration at the Robert H. Lurie Comprehensive Cancer Center of Northwestern University. Participants will spend 8 weeks working full-time (35-40 hours/week) under the mentorship of top cancer researchers in state-of-the-art laboratories and help advance novel research projects in cell and molecular biology, cancer immunology, metabolism, clinical investigation, developmental therapeutics, genomics, population science, health disparities, bioinformatics and other focus areas. Students will learn key…",
-      "summary_zh": "我们诚邀对生物医学和健康科学感兴趣的本科生，在Northwestern University的Robert H. Lurie Comprehensive Cancer Center参与前沿癌症研究与职业探索。参与者将在顶尖癌症研究人员的指导下，于先进实验室全职工作8周（每周35-40小时），协助推进细胞与分子生物学、癌症免疫学、代谢、临床研究、发育治疗学、基因组学、人群科学、健康差异、生物信息学及其他重点领域的新型研究项目。学生将学习关键……",
-      "eligibility": "",
-      "eligibility_zh": "",
+      "summary_zh": "我们邀请对生物医学和健康科学感兴趣的本科生，在Robert H. Lurie Comprehensive Cancer Center of Northwestern University参与前沿癌症研究和职业探索。参与者将在顶尖癌症研究人员的指导下，在先进实验室全职工作8周（每周35-40小时），协助推进细胞与分子生物学、癌症免疫学、代谢、临床研究、发育治疗学、基因组学、人群科学、健康差异、生物信息学及其他重点领域的新型研究项目。学生将学习关键……",
+      "eligibility": "Standing as a college freshman, sophomore, junior or senior student in September 2027 Demonstrated interest in the biological/health sciences with a strong record of academic achievement Ability to commit to 8 full weeks of programming US Citizen or permanent resident",
+      "eligibility_zh": "2027年9月时为大学一年级、二年级、三年级或四年级在读学生；已表现出对生物/健康科学的兴趣，并有优异的学业成绩；能够承诺参加完整的8周项目；美国公民或永久居民",
       "sessions": []
     },
     {
@@ -7387,9 +8014,29 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-24",
       "application_status": "open",
-      "access_flags": [],
-      "application_checks": [],
+      "access_flags": [
+        "visiting_undergraduates"
+      ],
+      "application_checks": [
+        "study"
+      ],
       "application_brief": [
+        {
+          "key": "access",
+          "en": "For undergraduates from other institutions",
+          "zh": "面向外校本科生",
+          "url": "https://med.stanford.edu/cancer/education/high-school-undergrad/stanford-acs-scrc.html",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
+        {
+          "key": "study",
+          "en": "Full-time STEM, GPA ≥ 3.0 · Entering years 2–4 or final year at community college · 40 h/week, no concurrent summer courses or research programmes",
+          "zh": "全日制 STEM 专业，GPA ≥ 3.0，即将升入本科二至四年级或在社区学院读最后一年。每周 40 小时，期间不得兼修暑课或参加其他暑研",
+          "url": "https://med.stanford.edu/cancer/education/high-school-undergrad/stanford-acs-scrc.html",
+          "label": "Age and enrolment",
+          "label_zh": "年龄与学籍"
+        },
         {
           "key": "pay",
           "en": "After completion · Bay Area colleges (ACS) $5,000 · Other colleges (NCI R25) $6,000",
@@ -7444,9 +8091,9 @@
       ],
       "secondary_topics": [],
       "summary": "The Stanford Cancer Research and Careers Program is a 10-week, in-person summer research experience for non-Stanford undergraduate students interested in exploring careers in cancer research. Participants gain hands-on experience in Stanford Cancer Institute labs, receive formal mentorship, and engage in scientific seminars, skills-building workshops, career development activities, and social events.",
-      "summary_zh": "Stanford Cancer Research and Careers Program 是为有意探索癌症研究职业方向的非 Stanford 本科生提供的为期 10 周的线下暑期科研体验。参与者将在 Stanford Cancer Institute 实验室获得实践机会，接受正式导师指导，并参加科学研讨会、技能提升工作坊、职业发展活动和社交活动。",
-      "eligibility": "",
-      "eligibility_zh": "",
+      "summary_zh": "Stanford Cancer Research and Careers Program 是为有兴趣探索癌症研究职业的非 Stanford 本科生提供的为期 10 周、线下暑期科研体验。参与者将在 Stanford Cancer Institute 实验室获得实践经验，接受正式导师指导，并参加科学研讨会、技能提升工作坊、职业发展活动和社交活动。",
+      "eligibility": "Applicants must meet the following criteria: Applicants must meet the following criteria: Be a rising sophomore, junior, or senior undergraduate student, or a student in their final year at a community college. Have a major in a STEM discipline (science, technology, engineering, or mathematics). Be in good academic standing, with a minimum GPA of 3.0. Be enrolled as a full-time student and not concurrently participate in summer courses or another summer research program at Stanford or another institution during the program. Be available to commit 40 hours per week to the research program.",
+      "eligibility_zh": "申请人必须满足以下条件：申请人必须满足以下条件：为本科二年级、三年级或四年级在读学生，或社区学院最后一年学生。主修 STEM 学科（科学、技术、工程或数学）。学业表现良好，最低 GPA 为 3.0。为全日制在读学生，且项目期间不得同时参加 Stanford 或其他机构的暑期课程或另一项暑期科研项目。能够每周投入 40 小时参与该项目。",
       "sessions": []
     },
     {
@@ -7601,9 +8248,29 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-08",
       "application_status": "open",
-      "access_flags": [],
-      "application_checks": [],
+      "access_flags": [
+        "us_status"
+      ],
+      "application_checks": [
+        "study"
+      ],
       "application_brief": [
+        {
+          "key": "access",
+          "en": "US citizenship or residency rules apply",
+          "zh": "须符合美国公民或居留身份要求",
+          "url": "https://www.seattlechildrens.org/research/centers-programs/child-health-behavior-and-development/sparq/application-guidelines/",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
+        {
+          "key": "study",
+          "en": "18+ at the start · In good standing at a Greater Seattle undergraduate, community or technical college, entering years 2–4 · No graduate, medical or post-baccalaureate students",
+          "zh": "开始时须满 18 岁，在大西雅图地区本科、社区或技术学院就读，学业良好且将升入二至四年级。研究生、医学生和本科毕业后进修生不符合条件",
+          "url": "https://www.seattlechildrens.org/research/centers-programs/child-health-behavior-and-development/sparq/application-guidelines/",
+          "label": "Age and enrolment",
+          "label_zh": "年龄与学籍"
+        },
         {
           "key": "pay",
           "en": "$7,500 stipend",
@@ -7707,9 +8374,19 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-03-15",
       "application_status": "open",
-      "access_flags": [],
+      "access_flags": [
+        "us_status"
+      ],
       "application_checks": [],
       "application_brief": [
+        {
+          "key": "access",
+          "en": "US citizenship or residency rules apply",
+          "zh": "须符合美国公民或居留身份要求",
+          "url": "https://nairs.mufaculty.umsystem.edu/research/nsf-neural-reu-project",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
         {
           "key": "pay",
           "en": "$7,000 stipend",
@@ -7760,8 +8437,8 @@
       ],
       "summary": "",
       "summary_zh": "",
-      "eligibility": "",
-      "eligibility_zh": "",
+      "eligibility": "Applicants must be citizens, nationals or permanent residents of the U.S. Applicants are expected to have completed at least two years of full-time college enrollment prior to June and be pursuing a major in biological sciences, psychological sciences, engineering, physics, mathematics or related fields. Students graduating prior to the program start (24 May 2027) are not eligible. Also, the program is for non-Mizzou students, i.e., students from University of Missouri-Columbia (MU) are not eligible.",
+      "eligibility_zh": "申请人须为美国公民、国民或永久居民。申请人须在6月前已完成至少两年全日制大学学习，并且正在攻读生物科学、心理科学、工程、物理、数学或相关领域的专业。在项目开始日期（2027年5月24日）之前毕业的学生不符合资格。此外，该项目面向非Mizzou学生，即来自University of Missouri-Columbia（MU）的学生不符合资格。",
       "sessions": []
     },
     {
@@ -7816,9 +8493,19 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-11",
       "application_status": "open",
-      "access_flags": [],
+      "access_flags": [
+        "us_citizenship_open"
+      ],
       "application_checks": [],
       "application_brief": [
+        {
+          "key": "access",
+          "en": "US citizenship is not required · Check other conditions",
+          "zh": "不要求美国国籍，其他条件仍须核对",
+          "url": "https://laccmss.github.io/2027/",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
         {
           "key": "pay",
           "en": "$15,000–$20,000 for living expenses and travel",
@@ -7885,8 +8572,8 @@
       ],
       "summary": "An increasing number of modern applications of physics, chemistry, materials science, and engineering rely on materials that exhibit manifestations of quantum physics. These quantum materials hold the key not only to new advanced technologies but also to raise fundamental questions about the microscopic physical world. To understand such systems, it has become increasingly necessary to employ a combination of high-resolution spectroscopies and microscopies in parallel with theoretical modeling of the interplay of spin, charge, orbital, and lattice degrees of freedom to disentangle the rich tapestry of complex properties across spatial and…",
       "summary_zh": "物理学、化学、材料科学和工程领域越来越多的现代应用依赖于展现出量子物理现象的材料。这些量子材料不仅是实现新型先进技术的关键，也提出了关于微观物理世界的基本问题。要理解这类系统，越来越需要将高分辨率光谱学和显微技术与对自旋、电荷、轨道和晶格自由度相互作用的理论建模相结合，以厘清跨越空间和……的复杂性质。",
-      "eligibility": "",
-      "eligibility_zh": "",
+      "eligibility": "This school is open to theoretical, computational, and experimental science students who have completed at least one year of graduate work and are familiar with advanced quantum mechanics and statistical mechanics. Each student will have the opportunity to present their work from their home institution to kick-off the school and present a talk at the close of the school on their summer research. Both events, along with various social activities, e.g., BBQs, hikes, picnics, are open to all students, visiting faculty, and the whole LANL community to encourage in-depth discussion and networking. This school will help train the next generation of researchers to use and develop these tools and methods in their own research programs. We note that both US citizens and non-US citizens are eligible to apply (citizenship is not a requirement).",
+      "eligibility_zh": "本暑期学校面向已完成至少一年研究生阶段学习、熟悉高等量子力学和统计力学的理论、计算和实验科学学生。每位学生将有机会在暑期学校开始时介绍其所在机构的研究工作，并在结束时就其暑期研究作报告。这两项活动以及烧烤、徒步、野餐等各种社交活动均向所有学生、访问教师和整个 LANL 社区开放，以促进深入讨论和交流。本暑期学校将帮助培养下一代研究人员，使其在自己的研究项目中运用并开发这些工具和方法。我们注意到，美国公民和非美国公民均可申请（不要求公民身份）。",
       "sessions": []
     },
     {
@@ -8488,6 +9175,22 @@
       "access_flags": [],
       "application_checks": [],
       "application_brief": [
+        {
+          "key": "documents",
+          "en": "Personal statement (up to 2 pages) · CV · Unofficial transcripts in one PDF",
+          "zh": "个人陈述（不超过 2 页） · 简历 · 非正式成绩单（合并为一个 PDF）",
+          "url": "https://astroai.cfa.harvard.edu/summer/index.html",
+          "label": "Documents",
+          "label_zh": "申请材料"
+        },
+        {
+          "key": "references",
+          "en": "2 recommendation letters submitted directly by your recommenders",
+          "zh": "2 封推荐信，由推荐人直接提交",
+          "url": "https://astroai.cfa.harvard.edu/summer/index.html",
+          "label": "References",
+          "label_zh": "推荐要求"
+        },
         {
           "key": "accommodation",
           "en": "Support provided, check what is covered",
@@ -9353,7 +10056,10 @@
         "undergraduate"
       ],
       "benefits": [
-        "salary"
+        "salary",
+        "lodging",
+        "travel",
+        "meals"
       ],
       "filter_topics": [
         "environmental science",
@@ -9399,28 +10105,55 @@
           "url": "https://web.uri.edu/plastics-reu/apply/",
           "label": "Stipend or pay",
           "label_zh": "津贴与报酬"
+        },
+        {
+          "key": "accommodation",
+          "en": "Free campus housing",
+          "zh": "免费校内住宿",
+          "url": "https://web.uri.edu/plastics-reu/apply/",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "meals",
+          "en": "15 meals per week",
+          "zh": "每周 15 餐",
+          "url": "https://web.uri.edu/plastics-reu/apply/",
+          "label": "Meals",
+          "label_zh": "餐食"
+        },
+        {
+          "key": "travel",
+          "en": "Travel support up to $500",
+          "zh": "差旅支持最高 $500",
+          "url": "https://web.uri.edu/plastics-reu/apply/",
+          "label": "Travel",
+          "label_zh": "差旅"
         }
       ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "$7,000 for 10 weeks",
-      "financial_summary_zh": "10 周共 $7,000",
+      "financial_summary": "$7,000 for 10 weeks · Free campus housing · 15 meals per week · Travel support up to $500",
+      "financial_summary_zh": "10 周共 $7,000 · 免费校内住宿 · 每周 15 餐 · 差旅支持最高 $500",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
       "funding_type": [
-        "stipend"
+        "stipend",
+        "housing",
+        "meal support",
+        "travel support"
       ],
-      "funding_scope": "",
+      "funding_scope": "Participants receive: A $7,000 stipend for the 10-week program. Free on-campus housing and 15 meals per week Up to $500 in travel funds",
       "financial_terms": {
         "participation_fee": "",
         "fee_eur": null,
         "fee_status": "unknown",
         "support_status": "offered",
-        "support_scope": "",
-        "accommodation": "unknown",
+        "support_scope": "Participants receive: A $7,000 stipend for the 10-week program. Free on-campus housing and 15 meals per week Up to $500 in travel funds",
+        "accommodation": "covered",
         "meals": "unknown",
-        "travel_support": "unknown",
+        "travel_support": "offered",
         "cost_status": "unknown",
         "fee_options": []
       },
@@ -9440,9 +10173,9 @@
       ],
       "secondary_topics": [],
       "summary": "The URI Plastics Initiative Research Experiences for Undergraduates (REU) is a 10-week summer research program at the University of Rhode Island. Supported by the National Science Foundation (NSF), the program provides undergraduate students with hands-on research experience exploring plastic pollution, microplastics, sustainability, and their environmental and societal impacts.",
-      "summary_zh": "URI Plastics Initiative Research Experiences for Undergraduates（REU）是 University of Rhode Island 为期10周的暑期研究项目。该项目由 National Science Foundation（NSF）资助，为本科生提供实践研究机会，探索塑料污染、微塑料、可持续性及其对环境和社会的影响。",
+      "summary_zh": "URI Plastics Initiative Research Experiences for Undergraduates（REU）是 University of Rhode Island 的为期10周的暑期研究项目。该项目由 National Science Foundation（NSF）资助，为本科生提供实践研究机会，探索塑料污染、微塑料、可持续性及其对环境和社会的影响。",
       "eligibility": "Undergraduate students from a variety of academic backgrounds are encouraged to apply, including biology, chemistry, engineering, environmental science, marine science, and materials science.",
-      "eligibility_zh": "欢迎具有多种学科背景的本科生申请，包括生物学、化学、工程学、环境科学、海洋科学和材料科学。",
+      "eligibility_zh": "欢迎来自多种学科背景的本科生申请，包括生物学、化学、工程学、环境科学、海洋科学和材料科学。",
       "sessions": []
     },
     {
@@ -9638,6 +10371,14 @@
           "url": "https://hi-cs.eu/summer/",
           "label": "English",
           "label_zh": "英语说明"
+        },
+        {
+          "key": "documents",
+          "en": "CV (up to 2 pages) · Transcript · Proof of enrolment showing the current semester",
+          "zh": "简历（不超过 2 页） · 成绩单 · 注明当前学期的在读证明",
+          "url": "https://hi-cs.eu/summer/apply/",
+          "label": "Documents",
+          "label_zh": "申请材料"
         },
         {
           "key": "fee",
@@ -10371,122 +11112,6 @@
       "sessions": []
     },
     {
-      "id": "jrc-non-animal-science:2027",
-      "edition_id": "jrc-non-animal-science:2027",
-      "programme_id": "jrc-non-animal-science",
-      "source_url": "https://joint-research-centre.ec.europa.eu/events/jrc-summer-school-non-animal-approaches-science-2027-05-24_en",
-      "application_url": "https://joint-research-centre.ec.europa.eu/events/jrc-summer-school-non-animal-approaches-science-2027-05-24_en",
-      "countries": [
-        "Italy"
-      ],
-      "cities": [
-        "Ispra"
-      ],
-      "venues": [
-        "Joint Research Centre, Ispra, Italy"
-      ],
-      "location_basis": "country_label",
-      "levels": [
-        "master",
-        "phd",
-        "early-career"
-      ],
-      "benefits": [
-        "travel"
-      ],
-      "filter_topics": [
-        "climate",
-        "artificial intelligence",
-        "biomedical research"
-      ],
-      "programme_url": "https://summamap.com/programmes/jrc-summer-school-on-non-animal-approaches-in-science-9fe32794.html",
-      "programme_language_urls": {
-        "x-default": "https://summamap.com/programmes/jrc-summer-school-on-non-animal-approaches-in-science-9fe32794.html",
-        "en": "https://summamap.com/en/programmes/jrc-summer-school-on-non-animal-approaches-in-science-9fe32794.html",
-        "zh-Hans": "https://summamap.com/zh/programmes/jrc-summer-school-on-non-animal-approaches-in-science-9fe32794.html"
-      },
-      "url": "https://summamap.com/opportunities/jrc-non-animal-science-2027-c1cacf93.html",
-      "language_urls": {
-        "x-default": "https://summamap.com/opportunities/jrc-non-animal-science-2027-c1cacf93.html",
-        "en": "https://summamap.com/en/opportunities/jrc-non-animal-science-2027-c1cacf93.html",
-        "zh-Hans": "https://summamap.com/zh/opportunities/jrc-non-animal-science-2027-c1cacf93.html"
-      },
-      "official_url": "https://joint-research-centre.ec.europa.eu/events/jrc-summer-school-non-animal-approaches-science-2027-05-24_en",
-      "title": "JRC Summer School on Non-Animal Approaches in Science",
-      "title_zh": "JRC非动物方法科学暑期学校",
-      "type": "summer school",
-      "organizer": "Joint Research Centre",
-      "organizer_zh": "Joint Research Centre",
-      "location": "Joint Research Centre, Ispra, Italy",
-      "location_zh": "Joint Research Centre，意大利Ispra",
-      "mode": "in-person",
-      "start_date": "2027-05-24",
-      "end_date": "2027-05-28",
-      "duration_days": 5,
-      "flexible_research_dates": false,
-      "application_deadline": "2027-01-22",
-      "application_status": "open",
-      "access_flags": [],
-      "application_checks": [],
-      "application_brief": [
-        {
-          "key": "fee",
-          "en": "No participation fee",
-          "zh": "免参与费",
-          "url": "https://joint-research-centre.ec.europa.eu/events/jrc-summer-school-non-animal-approaches-science-2027-05-24_en",
-          "label": "Listed fee",
-          "label_zh": "项目收费"
-        },
-        {
-          "key": "travel",
-          "en": "Subject to conditions, check eligibility",
-          "zh": "有条件支持，需核对资格",
-          "url": "https://joint-research-centre.ec.europa.eu/events/jrc-summer-school-non-animal-approaches-science-2027-05-24_en",
-          "label": "Travel",
-          "label_zh": "差旅"
-        }
-      ],
-      "directory_tier": "competitive-funding",
-      "funding_tier": "competitive",
-      "financial_summary": "travel grant · amount not stated",
-      "financial_summary_zh": "差旅资助 · 金额及条件请核对官网",
-      "fee": "free of charge",
-      "fee_eur": 0.0,
-      "funding_available": true,
-      "funding_type": [
-        "travel grant"
-      ],
-      "funding_scope": "",
-      "financial_terms": {
-        "participation_fee": "free of charge",
-        "fee_eur": 0.0,
-        "fee_status": "stated",
-        "support_status": "conditional",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "conditional",
-        "cost_status": "free",
-        "fee_options": []
-      },
-      "topics": [
-        "climate",
-        "artificial intelligence",
-        "biomedical research"
-      ],
-      "primary_topics": [
-        "climate",
-        "artificial intelligence",
-        "biomedical research"
-      ],
-      "secondary_topics": [],
-      "summary": "The summer school offers enthusiastic students (Master or PhD) or early-career scientists (maximum 4 years after completing studies) with a strong interest in non-animal approaches the opportunity to learn from experts in the field, share knowledge and experience with peers, and build a professional network. The school is free of charge, and open to a maximum of 120 participants.",
-      "summary_zh": "该暑期学校为对非动物方法有浓厚兴趣、充满热情的学生（硕士或博士）或早期职业科研人员（完成学业后最多4年）提供机会，向该领域专家学习，与同行分享知识和经验，并建立专业网络。学校免费，最多招收120名参与者。",
-      "eligibility": "We are looking for enthusiastic students (Master or PhD) or early-career scientists (maximum 4 years after completing studies) with a strong and well-motivated interest in non-animal approaches.",
-      "eligibility_zh": "我们面向对非动物方法有浓厚且明确兴趣、充满热情的学生（硕士或博士）或早期职业科研人员（完成学业后最多4年）。",
-      "sessions": []
-    },
-    {
       "id": "uppsala-glad-research-design:2027",
       "edition_id": "uppsala-glad-research-design:2027",
       "programme_id": "uppsala-glad-research-design",
@@ -10645,9 +11270,19 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-24",
       "application_status": "open",
-      "access_flags": [],
+      "access_flags": [
+        "nationality_or_residence"
+      ],
       "application_checks": [],
       "application_brief": [
+        {
+          "key": "access",
+          "en": "Nationality or residency rules apply",
+          "zh": "有国籍或居留身份要求",
+          "url": "https://education.esa.int/apply-for-the-first-edition-of-the-climate-action-training-course/",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
         {
           "key": "accommodation",
           "en": "Support provided, check what is covered",
@@ -10715,9 +11350,9 @@
         "economics"
       ],
       "summary": "ESA Academy is now accepting applications from university students for the first edition of the Climate Action Training Course. Developed in close collaboration with ESA’s Climate and Long-Term Action Division and experts in Earth observation and entrepreneurship, the course will be held at the ESA Academy’s Training & Learning Facility at ESA ESEC in Transinne, Belgium, from 12 to 16 April 2027.",
-      "summary_zh": "ESA Academy现面向大学生开放首届气候行动培训课程的申请。该课程与ESA’s Climate and Long-Term Action Division及地球观测和创业领域专家密切合作开发，将于2027年4月12日至16日在比利时Transinne的ESA ESEC内ESA Academy的Training & Learning Facility举行。",
-      "eligibility": "",
-      "eligibility_zh": "",
+      "summary_zh": "ESA Academy现面向大学生开放首届气候行动培训课程的申请。该课程与ESA’s Climate and Long-Term Action Division及地球观测和创业领域专家密切合作开发，将于2027年4月12日至16日在比利时Transinne的ESA ESEC内ESA Academy’s Training & Learning Facility举行。",
+      "eligibility": "To participate, students must fulfil the following criteria at the time of application: be at least 18 years old. ESA Academy and relevant partners will only appraise applications from students who have no or limited professional experience in relevant scientific or other space-related topics; be a national of an ESA Member State, an ESA Associate Member or Canada* ; be enrolled in a Bachelor’s, Master’s or PhD programme in environmental sciences, engineering, data science, business administration, economics, or other relevant disciplines for the academic year 2026-27;",
+      "eligibility_zh": "申请时，学生须满足以下条件：年满18岁。ESA Academy及相关合作伙伴仅评估在相关科学或其他航天相关主题方面没有或仅有有限专业经验的学生的申请；须为ESA Member State、ESA Associate Member或Canada*的国民；须在2026-27学年就读于环境科学、工程、数据科学、工商管理、经济学或其他相关学科的学士、硕士或博士项目；",
       "sessions": []
     },
     {
@@ -10822,6 +11457,122 @@
       "summary_zh": "2027年暑期学校的主题为“重新思考职业路径、过渡与流动性：政策与实践的批判性视角”。暑期学校将探讨职业路径、教育与职业过渡以及青年流动性，特别关注社会不平等、制度结构和劳动力市场政策如何塑造职业机会与选择。",
       "eligibility": "doctoral students in career guidance and counselling",
       "eligibility_zh": "职业指导与咨询方向的博士生",
+      "sessions": []
+    },
+    {
+      "id": "jrc-non-animal-science:2027",
+      "edition_id": "jrc-non-animal-science:2027",
+      "programme_id": "jrc-non-animal-science",
+      "source_url": "https://joint-research-centre.ec.europa.eu/events/jrc-summer-school-non-animal-approaches-science-2027-05-24_en",
+      "application_url": "https://joint-research-centre.ec.europa.eu/events/jrc-summer-school-non-animal-approaches-science-2027-05-24_en",
+      "countries": [
+        "Italy"
+      ],
+      "cities": [
+        "Ispra"
+      ],
+      "venues": [
+        "Joint Research Centre, Ispra, Italy"
+      ],
+      "location_basis": "country_label",
+      "levels": [
+        "master",
+        "phd",
+        "early-career"
+      ],
+      "benefits": [
+        "travel"
+      ],
+      "filter_topics": [
+        "climate",
+        "artificial intelligence",
+        "biomedical research"
+      ],
+      "programme_url": "https://summamap.com/programmes/jrc-summer-school-on-non-animal-approaches-in-science-9fe32794.html",
+      "programme_language_urls": {
+        "x-default": "https://summamap.com/programmes/jrc-summer-school-on-non-animal-approaches-in-science-9fe32794.html",
+        "en": "https://summamap.com/en/programmes/jrc-summer-school-on-non-animal-approaches-in-science-9fe32794.html",
+        "zh-Hans": "https://summamap.com/zh/programmes/jrc-summer-school-on-non-animal-approaches-in-science-9fe32794.html"
+      },
+      "url": "https://summamap.com/opportunities/jrc-non-animal-science-2027-c1cacf93.html",
+      "language_urls": {
+        "x-default": "https://summamap.com/opportunities/jrc-non-animal-science-2027-c1cacf93.html",
+        "en": "https://summamap.com/en/opportunities/jrc-non-animal-science-2027-c1cacf93.html",
+        "zh-Hans": "https://summamap.com/zh/opportunities/jrc-non-animal-science-2027-c1cacf93.html"
+      },
+      "official_url": "https://joint-research-centre.ec.europa.eu/events/jrc-summer-school-non-animal-approaches-science-2027-05-24_en",
+      "title": "JRC Summer School on Non-Animal Approaches in Science",
+      "title_zh": "JRC非动物方法科学暑期学校",
+      "type": "summer school",
+      "organizer": "Joint Research Centre",
+      "organizer_zh": "Joint Research Centre",
+      "location": "Joint Research Centre, Ispra, Italy",
+      "location_zh": "Joint Research Centre，意大利Ispra",
+      "mode": "in-person",
+      "start_date": "2027-05-24",
+      "end_date": "2027-05-28",
+      "duration_days": 5,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-01-22",
+      "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "No participation fee",
+          "zh": "免参与费",
+          "url": "https://joint-research-centre.ec.europa.eu/events/jrc-summer-school-non-animal-approaches-science-2027-05-24_en",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        },
+        {
+          "key": "travel",
+          "en": "Subject to conditions, check eligibility",
+          "zh": "有条件支持，需核对资格",
+          "url": "https://joint-research-centre.ec.europa.eu/events/jrc-summer-school-non-animal-approaches-science-2027-05-24_en",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
+      "directory_tier": "competitive-funding",
+      "funding_tier": "competitive",
+      "financial_summary": "travel grant · amount not stated",
+      "financial_summary_zh": "差旅资助 · 金额及条件请核对官网",
+      "fee": "free of charge",
+      "fee_eur": 0.0,
+      "funding_available": true,
+      "funding_type": [
+        "travel grant"
+      ],
+      "funding_scope": "",
+      "financial_terms": {
+        "participation_fee": "free of charge",
+        "fee_eur": 0.0,
+        "fee_status": "stated",
+        "support_status": "conditional",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "conditional",
+        "cost_status": "free",
+        "fee_options": []
+      },
+      "topics": [
+        "climate",
+        "artificial intelligence",
+        "biomedical research"
+      ],
+      "primary_topics": [
+        "climate",
+        "artificial intelligence",
+        "biomedical research"
+      ],
+      "secondary_topics": [],
+      "summary": "The summer school offers enthusiastic students (Master or PhD) or early-career scientists (maximum 4 years after completing studies) with a strong interest in non-animal approaches the opportunity to learn from experts in the field, share knowledge and experience with peers, and build a professional network. The school is free of charge, and open to a maximum of 120 participants.",
+      "summary_zh": "该暑期学校为对非动物方法有浓厚兴趣、充满热情的学生（硕士或博士）或早期职业科研人员（完成学业后最多4年）提供机会，向该领域专家学习，与同行分享知识和经验，并建立专业网络。学校免费，最多开放120名参与者。",
+      "eligibility": "We are looking for enthusiastic students (Master or PhD) or early-career scientists (maximum 4 years after completing studies) with a strong and well-motivated interest in non-animal approaches.",
+      "eligibility_zh": "我们寻找对非动物方法有浓厚且明确兴趣、充满热情的学生（硕士或博士）或早期职业科研人员（完成学业后最多4年）。",
       "sessions": []
     },
     {
@@ -12791,6 +13542,22 @@
           "url": "https://grad.uci.edu/prospective-students/graduate-preparation-programs/summer-undergraduate-research-fellowship/",
           "label": "Age and enrolment",
           "label_zh": "年龄与学籍"
+        },
+        {
+          "key": "documents",
+          "en": "Personal history statement · Unofficial transcript",
+          "zh": "个人经历陈述 · 非正式成绩单",
+          "url": "https://grad.uci.edu/prospective-students/graduate-preparation-programs/summer-undergraduate-research-fellowship/",
+          "label": "Documents",
+          "label_zh": "申请材料"
+        },
+        {
+          "key": "references",
+          "en": "1 recommendation letter",
+          "zh": "1 封推荐信",
+          "url": "https://grad.uci.edu/prospective-students/graduate-preparation-programs/summer-undergraduate-research-fellowship/",
+          "label": "References",
+          "label_zh": "推荐要求"
         }
       ],
       "directory_tier": "competitive-funding",
@@ -15706,6 +16473,112 @@
       "sessions": []
     },
     {
+      "id": "pretoria-makerere-business-rights:2027",
+      "edition_id": "pretoria-makerere-business-rights:2027",
+      "programme_id": "pretoria-makerere-business-rights",
+      "source_url": "https://www.chr.up.ac.za/courses-presented/business-and-human-rights",
+      "application_url": "https://www.chr.up.ac.za/courses-presented/business-and-human-rights",
+      "countries": [
+        "Uganda"
+      ],
+      "cities": [
+        "Kampala"
+      ],
+      "venues": [],
+      "location_basis": "country_label",
+      "levels": [],
+      "benefits": [],
+      "filter_topics": [
+        "artificial intelligence",
+        "law",
+        "international law",
+        "political science",
+        "sociology"
+      ],
+      "programme_url": "https://summamap.com/programmes/advanced-human-rights-course-business-and-human-rights-in--c60a54f4.html",
+      "programme_language_urls": {
+        "x-default": "https://summamap.com/programmes/advanced-human-rights-course-business-and-human-rights-in--c60a54f4.html",
+        "en": "https://summamap.com/en/programmes/advanced-human-rights-course-business-and-human-rights-in--c60a54f4.html",
+        "zh-Hans": "https://summamap.com/zh/programmes/advanced-human-rights-course-business-and-human-rights-in--c60a54f4.html"
+      },
+      "url": "https://summamap.com/opportunities/pretoria-makerere-business-rights-2027-fc0ac27e.html",
+      "language_urls": {
+        "x-default": "https://summamap.com/opportunities/pretoria-makerere-business-rights-2027-fc0ac27e.html",
+        "en": "https://summamap.com/en/opportunities/pretoria-makerere-business-rights-2027-fc0ac27e.html",
+        "zh-Hans": "https://summamap.com/zh/opportunities/pretoria-makerere-business-rights-2027-fc0ac27e.html"
+      },
+      "official_url": "https://www.chr.up.ac.za/courses-presented/business-and-human-rights",
+      "title": "Advanced Human Rights Course: Business and Human Rights in Africa",
+      "title_zh": "高级人权课程：非洲商业与人权",
+      "type": "short course",
+      "organizer": "University of Pretoria and Makerere University Business and Human Rights in Africa Short Course",
+      "organizer_zh": "University of Pretoria and Makerere University Business and Human Rights in Africa Short Course",
+      "location": "Kampala, Uganda",
+      "location_zh": "乌干达坎帕拉",
+      "mode": "hybrid",
+      "start_date": "2027-05-03",
+      "end_date": "2027-05-07",
+      "duration_days": 5,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-04-09",
+      "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
+      "application_brief": [
+        {
+          "key": "english",
+          "en": "English proficiency expected",
+          "zh": "需具备英语沟通能力",
+          "url": "https://www.chr.up.ac.za/courses-presented/business-and-human-rights",
+          "label": "English",
+          "label_zh": "英语说明"
+        }
+      ],
+      "directory_tier": "competitive-funding",
+      "funding_tier": "competitive",
+      "financial_summary": "$250 (USD) · Participants wishing to attend physically are required to write a short motivation for attending the course in person. A limited number of scholarships are available. These scholarships are awarded on a very competitive basis.",
+      "financial_summary_zh": "费用：$250 (USD) · 奖学金（有条件申请，不保证获得）",
+      "fee": "$250 (USD)",
+      "fee_eur": 237.5,
+      "funding_available": true,
+      "funding_type": [
+        "scholarship"
+      ],
+      "funding_scope": "Participants wishing to attend physically are required to write a short motivation for attending the course in person. A limited number of scholarships are available. These scholarships are awarded on a very competitive basis.",
+      "financial_terms": {
+        "participation_fee": "$250 (USD)",
+        "fee_eur": 237.5,
+        "fee_status": "stated",
+        "support_status": "conditional",
+        "support_scope": "Participants wishing to attend physically are required to write a short motivation for attending the course in person. A limited number of scholarships are available. These scholarships are awarded on a very competitive basis.",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "paid",
+        "fee_options": []
+      },
+      "topics": [
+        "artificial intelligence",
+        "law",
+        "international law",
+        "political science",
+        "sociology"
+      ],
+      "primary_topics": [
+        "artificial intelligence",
+        "law",
+        "international law",
+        "political science",
+        "sociology"
+      ],
+      "secondary_topics": [],
+      "summary": "The Centre for Human Rights, University of Pretoria, in collaboration with the Norwegian Centre for Human Rights and the faculty of Law, Makerere University, will host a 6-day intensive short course on Business and Human Rights from 3 to 7 May 2027 at the Makerere University, Kampala, Uganda. Course date: 3 - 7 May 2027 Venue: Hybrid Online (Zoom) In-person (kampala, Uganda)",
+      "summary_zh": "比勒陀利亚大学人权中心将与挪威人权中心及Makerere University法学院合作，于2027年5月3日至7日在乌干达坎帕拉的Makerere University举办为期6天的商业与人权强化短期课程。课程日期：2027年5月3日至7日；地点：混合形式，线上（Zoom）及线下（乌干达坎帕拉）。",
+      "eligibility": "A high proficiency in English is required to attend this course. All lectures and materials are in English. Prior to applying for this course, please read through the information on the practical Information and the payment details pages. * Please note that in order to apply for any of the Advanced Human Rights Courses, you are required to use a Google Gmail account.",
+      "eligibility_zh": "参加本课程需具备较高的英语水平。所有讲座和材料均为英文。申请本课程前，请阅读实用信息页面和付款详情页面上的信息。* 请注意，申请任何高级人权课程均须使用Google Gmail账户。",
+      "sessions": []
+    },
+    {
       "id": "https://cimpa.info/en/ecoles/mathematical-modeling-and-machine-learning-biomedicine-and-public-health#2027-05-31",
       "edition_id": "https://cimpa.info/en/ecoles/mathematical-modeling-and-machine-learning-biomedicine-and-public-health#2027-05-31",
       "programme_id": "programme:7e6177a5104459ba",
@@ -15966,6 +16839,14 @@
       "application_checks": [],
       "application_brief": [
         {
+          "key": "documents",
+          "en": "Enrolment form · CV",
+          "zh": "报名表 · 简历",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/from-tissues-to-organelles/",
+          "label": "Documents",
+          "label_zh": "申请材料"
+        },
+        {
           "key": "fee",
           "en": "Tuition 750€",
           "zh": "学费 750€",
@@ -16225,6 +17106,120 @@
       "summary_zh": "由基尔大学主办、面向研究生研究人员的入门级住宿制天文学暑期学校。",
       "eligibility": "",
       "eligibility_zh": "",
+      "sessions": []
+    },
+    {
+      "id": "pisa-wavefunction-electronic-structure:2027",
+      "edition_id": "pisa-wavefunction-electronic-structure:2027",
+      "programme_id": "pisa-wavefunction-electronic-structure",
+      "source_url": "https://www.unipi.it/en/education/courses/summer-schools/modern-wavefunction-based-methods-in-electronic-structure-theory/",
+      "application_url": "https://www.unipi.it/en/education/courses/summer-schools/modern-wavefunction-based-methods-in-electronic-structure-theory/",
+      "countries": [],
+      "cities": [],
+      "venues": [],
+      "location_basis": "unknown",
+      "levels": [
+        "master",
+        "phd",
+        "postdoc"
+      ],
+      "benefits": [],
+      "filter_topics": [
+        "chemistry",
+        "computational chemistry",
+        "design"
+      ],
+      "programme_url": "https://summamap.com/programmes/modern-wavefunction-based-methods-in-electronic-structure--a88eef5c.html",
+      "programme_language_urls": {
+        "x-default": "https://summamap.com/programmes/modern-wavefunction-based-methods-in-electronic-structure--a88eef5c.html",
+        "en": "https://summamap.com/en/programmes/modern-wavefunction-based-methods-in-electronic-structure--a88eef5c.html",
+        "zh-Hans": "https://summamap.com/zh/programmes/modern-wavefunction-based-methods-in-electronic-structure--a88eef5c.html"
+      },
+      "url": "https://summamap.com/opportunities/pisa-wavefunction-electronic-structure-2027-748761b2.html",
+      "language_urls": {
+        "x-default": "https://summamap.com/opportunities/pisa-wavefunction-electronic-structure-2027-748761b2.html",
+        "en": "https://summamap.com/en/opportunities/pisa-wavefunction-electronic-structure-2027-748761b2.html",
+        "zh-Hans": "https://summamap.com/zh/opportunities/pisa-wavefunction-electronic-structure-2027-748761b2.html"
+      },
+      "official_url": "https://www.unipi.it/en/education/courses/summer-schools/modern-wavefunction-based-methods-in-electronic-structure-theory/",
+      "title": "Modern Wavefunction Based Methods in Electronic Structure Theory",
+      "title_zh": "电子结构理论中的现代波函数方法",
+      "type": "summer school",
+      "organizer": "UNIPI",
+      "organizer_zh": "UNIPI",
+      "location": "Pisa",
+      "location_zh": "Pisa",
+      "mode": "in-person",
+      "start_date": "2027-08-29",
+      "end_date": "2027-09-03",
+      "duration_days": 6,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-04-30",
+      "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
+      "application_brief": [
+        {
+          "key": "documents",
+          "en": "Enrolment form · CV",
+          "zh": "报名表 · 简历",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/modern-wavefunction-based-methods-in-electronic-structure-theory/",
+          "label": "Documents",
+          "label_zh": "申请材料"
+        },
+        {
+          "key": "references",
+          "en": "Recommendation letters",
+          "zh": "推荐信",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/modern-wavefunction-based-methods-in-electronic-structure-theory/",
+          "label": "References",
+          "label_zh": "推荐要求"
+        },
+        {
+          "key": "fee",
+          "en": "Tuition 750€",
+          "zh": "学费 750€",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/modern-wavefunction-based-methods-in-electronic-structure-theory/",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
+      "directory_tier": "verified-self-funded",
+      "funding_tier": "self-funded",
+      "financial_summary": "Fee about EUR 750",
+      "financial_summary_zh": "费用约 EUR 750",
+      "fee": "€750",
+      "fee_eur": 750.0,
+      "funding_available": null,
+      "funding_type": [],
+      "funding_scope": "",
+      "financial_terms": {
+        "participation_fee": "€750",
+        "fee_eur": 750.0,
+        "fee_status": "stated",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "paid",
+        "fee_options": []
+      },
+      "topics": [
+        "chemistry",
+        "computational chemistry",
+        "design"
+      ],
+      "primary_topics": [
+        "chemistry",
+        "computational chemistry",
+        "design"
+      ],
+      "secondary_topics": [],
+      "summary": "The Summer School “Modern Wavefunction Based Methods in Electronic Structure Theory” (MWM27) is directed towards highly motivated PhD students and postdocs who want to deepen their knowledge in the field of ab initio electronic structure theory. In the recent past, wavefunction based ab initio methods have received revived interest in the theoretical chemistry community. It is generally recognized that these methods provide a systematic, accurate and transparent route towards solving the molecular Schrödinger equation to high precision. For a long time the high computational cost that is characteristic of these methods has precluded their…",
+      "summary_zh": "暑期学校“电子结构理论中的现代波函数方法”（MWM27）面向希望深化从头算电子结构理论知识的高积极性博士生和博士后。近年来，基于波函数的从头算方法在理论化学界重新受到关注。人们普遍认为，这些方法为高精度求解分子薛定谔方程提供了系统、准确且透明的途径。长期以来，这些方法固有的高计算成本阻碍了其……",
+      "eligibility": "PhD Students, Postdocs. Exceptionally, highly motivated Master’s Degree students can also be considered. Application Admission Requirements Being PhD Students, Postdocs. A letter of recommendation is required.",
+      "eligibility_zh": "博士生、博士后。特殊情况下，也可考虑积极性很高的硕士生。申请入学要求：须为博士生或博士后。需要一封推荐信。",
       "sessions": []
     },
     {
@@ -17291,109 +18286,6 @@
       "sessions": []
     },
     {
-      "id": "grenoble-ai-biology-chemistry:2027",
-      "edition_id": "grenoble-ai-biology-chemistry:2027",
-      "programme_id": "grenoble-ai-biology-chemistry",
-      "source_url": "https://grad-chembiohealth.univ-grenoble-alpes.fr/cbh-graduate-school/news-and-events/news/spring-school-2027-ai-meets-biology-and-chemistry-1856765.kjsp",
-      "application_url": "https://grad-chembiohealth.univ-grenoble-alpes.fr/cbh-graduate-school/news-and-events/news/spring-school-2027-ai-meets-biology-and-chemistry-1856765.kjsp",
-      "countries": [
-        "France"
-      ],
-      "cities": [],
-      "venues": [
-        "Université Grenoble Alpes Campus, France"
-      ],
-      "location_basis": "country_label",
-      "levels": [
-        "master",
-        "phd",
-        "postdoc"
-      ],
-      "benefits": [],
-      "filter_topics": [
-        "artificial intelligence",
-        "chemistry",
-        "structural biology"
-      ],
-      "programme_url": "https://summamap.com/programmes/spring-school-ai-meets-biology-and-chemistry-9e720d0f.html",
-      "programme_language_urls": {
-        "x-default": "https://summamap.com/programmes/spring-school-ai-meets-biology-and-chemistry-9e720d0f.html",
-        "en": "https://summamap.com/en/programmes/spring-school-ai-meets-biology-and-chemistry-9e720d0f.html",
-        "zh-Hans": "https://summamap.com/zh/programmes/spring-school-ai-meets-biology-and-chemistry-9e720d0f.html"
-      },
-      "url": "https://summamap.com/opportunities/grenoble-ai-biology-chemistry-2027-deb6856e.html",
-      "language_urls": {
-        "x-default": "https://summamap.com/opportunities/grenoble-ai-biology-chemistry-2027-deb6856e.html",
-        "en": "https://summamap.com/en/opportunities/grenoble-ai-biology-chemistry-2027-deb6856e.html",
-        "zh-Hans": "https://summamap.com/zh/opportunities/grenoble-ai-biology-chemistry-2027-deb6856e.html"
-      },
-      "official_url": "https://grad-chembiohealth.univ-grenoble-alpes.fr/cbh-graduate-school/news-and-events/news/spring-school-2027-ai-meets-biology-and-chemistry-1856765.kjsp",
-      "title": "Spring School 2027: AI Meets Biology and Chemistry",
-      "title_zh": "2027年春季学校：AI与生物学和化学的交汇",
-      "type": "summer school",
-      "organizer": "CBH Graduate School (Université Grenoble Alpes) and Temple University (Philadelphia)",
-      "organizer_zh": "CBH Graduate School (Université Grenoble Alpes) and Temple University (Philadelphia)",
-      "location": "Université Grenoble Alpes Campus, France",
-      "location_zh": "Université Grenoble Alpes Campus，法国",
-      "mode": "in-person",
-      "start_date": "2027-05-24",
-      "end_date": "2027-05-28",
-      "duration_days": 5,
-      "flexible_research_dates": false,
-      "application_deadline": "2027-02-12",
-      "application_status": "open",
-      "access_flags": [],
-      "application_checks": [],
-      "application_brief": [
-        {
-          "key": "fee",
-          "en": "Free participation for UGA students · Other rates not stated",
-          "zh": "UGA 学生免参与费 · 其他费率未说明",
-          "url": "https://grad-chembiohealth.univ-grenoble-alpes.fr/cbh-graduate-school/news-and-events/news/spring-school-2027-ai-meets-biology-and-chemistry-1856765.kjsp",
-          "label": "Listed fee",
-          "label_zh": "项目收费"
-        }
-      ],
-      "directory_tier": "official-listing",
-      "funding_tier": "unresolved",
-      "financial_summary": "Participation is free of charge for UGA students. · Other rates not stated",
-      "financial_summary_zh": "UGA 学生免参加费用，其他参加者的收费标准未说明",
-      "fee": "Participation is free of charge for UGA students.",
-      "fee_eur": null,
-      "funding_available": null,
-      "funding_type": [],
-      "funding_scope": "",
-      "financial_terms": {
-        "participation_fee": "Participation is free of charge for UGA students.",
-        "fee_eur": null,
-        "fee_status": "stated",
-        "support_status": "unknown",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "topics": [
-        "artificial intelligence",
-        "chemistry",
-        "structural biology"
-      ],
-      "primary_topics": [
-        "artificial intelligence",
-        "chemistry"
-      ],
-      "secondary_topics": [
-        "structural biology"
-      ],
-      "summary": "Learn how to apply AI tools directly through guided sessions and workshops in Chemistry, Genetics, or Structural Biology. Collaborative Ethics & AI Projects: Work in small, interdisciplinary teams to explore and debate ethical questions surrounding AI in chemistry, biology, and healthcare. The detailed program will be announced shortly.",
-      "summary_zh": "通过化学、遗传学或结构生物学领域的指导课程和工作坊，学习如何直接应用AI工具。协作伦理与AI项目：在小型跨学科团队中合作，探讨并辩论AI在化学、生物学和医疗保健领域的伦理问题。详细日程将很快公布。",
-      "eligibility": "Are you a Master or PhD student, or a Postdoc curious about how AI can accelerate your research? Join us this spring for an accessible, hands-on program designed specifically for chemistry, biology and health students or young researchers! No background in computer science or prior AI expertise is required. This school is intented for students or laboratory postdoc of UGA or Temple University or partners universities in Europe.",
-      "eligibility_zh": "你是硕士生、博士生或博士后，并对AI如何加速你的研究感到好奇吗？今年春季加入我们，参加专为化学、生物学和健康领域学生或青年研究人员设计的易上手实践项目！无需计算机科学背景或AI专业知识。本项目面向UGA、Temple University或欧洲合作大学的学生或实验室博士后。",
-      "sessions": []
-    },
-    {
       "id": "eajs-materiality:2027",
       "edition_id": "eajs-materiality:2027",
       "programme_id": "eajs-materiality",
@@ -17871,6 +18763,14 @@
       "application_checks": [],
       "application_brief": [
         {
+          "key": "documents",
+          "en": "Enrolment form · CV",
+          "zh": "报名表 · 简历",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/computer-aided-drug-design/",
+          "label": "Documents",
+          "label_zh": "申请材料"
+        },
+        {
           "key": "fee",
           "en": "Tuition 500€",
           "zh": "学费 500€",
@@ -18061,6 +18961,14 @@
       "application_checks": [],
       "application_brief": [
         {
+          "key": "documents",
+          "en": "Enrolment form · CV",
+          "zh": "报名表 · 简历",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/cardiovascular-summer-school-clinical-and-experimental/",
+          "label": "Documents",
+          "label_zh": "申请材料"
+        },
+        {
           "key": "fee",
           "en": "Tuition 500€",
           "zh": "学费 500€",
@@ -18154,6 +19062,14 @@
       "access_flags": [],
       "application_checks": [],
       "application_brief": [
+        {
+          "key": "documents",
+          "en": "Enrolment form · CV",
+          "zh": "报名表 · 简历",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/introduction-to-python-for-geoscience-applications/",
+          "label": "Documents",
+          "label_zh": "申请材料"
+        },
         {
           "key": "fee",
           "en": "Tuition 500€",
@@ -18806,6 +19722,14 @@
       "access_flags": [],
       "application_checks": [],
       "application_brief": [
+        {
+          "key": "documents",
+          "en": "Enrolment form · CV",
+          "zh": "报名表 · 简历",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/diagnosis-in-heritage-science/",
+          "label": "Documents",
+          "label_zh": "申请材料"
+        },
         {
           "key": "fee",
           "en": "Tuition 500€",
@@ -20240,6 +21164,96 @@
       "summary_zh": "组织者：Gregorio Baldi（CNRS/IMJ-PRG）、Anna Cadoret（IMJ-PRG）、Joshua Lam（MPIM Bonn和University of Bonn）、Daniel Litt（University of Toronto）。科学委员会：Mark Kisin（Harvard University）、Davesh Maulik（MIT）、Carlos Simpson（Université Côte d’Azur）。暑期学校将于2027年7月5日至16日在Institut des Hautes Études Scientifiques (IHES)举行。IHES位于巴黎以南的Bures-sur-Yvette（距巴黎乘火车40分钟）——交通地图。该校面向所有人开放，但主要面向年轻参与者，包括博士生和博士后研究员。申请截止日期：2月28日，……",
       "eligibility": "",
       "eligibility_zh": "",
+      "sessions": []
+    },
+    {
+      "id": "pisa-text-analysis-management:2027",
+      "edition_id": "pisa-text-analysis-management:2027",
+      "programme_id": "pisa-text-analysis-management",
+      "source_url": "https://www.unipi.it/en/education/courses/summer-schools/text-analysis-large-language-models-for-management-research/",
+      "application_url": "https://www.unipi.it/en/education/courses/summer-schools/text-analysis-large-language-models-for-management-research/",
+      "countries": [],
+      "cities": [],
+      "venues": [],
+      "location_basis": "unknown",
+      "levels": [
+        "phd"
+      ],
+      "benefits": [],
+      "filter_topics": [
+        "natural language processing"
+      ],
+      "programme_url": "https://summamap.com/programmes/text-analysis-and-large-language-models-for-management-res-aaabb742.html",
+      "programme_language_urls": {
+        "x-default": "https://summamap.com/programmes/text-analysis-and-large-language-models-for-management-res-aaabb742.html",
+        "en": "https://summamap.com/en/programmes/text-analysis-and-large-language-models-for-management-res-aaabb742.html",
+        "zh-Hans": "https://summamap.com/zh/programmes/text-analysis-and-large-language-models-for-management-res-aaabb742.html"
+      },
+      "url": "https://summamap.com/opportunities/pisa-text-analysis-management-2027-255ac166.html",
+      "language_urls": {
+        "x-default": "https://summamap.com/opportunities/pisa-text-analysis-management-2027-255ac166.html",
+        "en": "https://summamap.com/en/opportunities/pisa-text-analysis-management-2027-255ac166.html",
+        "zh-Hans": "https://summamap.com/zh/opportunities/pisa-text-analysis-management-2027-255ac166.html"
+      },
+      "official_url": "https://www.unipi.it/en/education/courses/summer-schools/text-analysis-large-language-models-for-management-research/",
+      "title": "Text Analysis and Large Language Models for Management Research",
+      "title_zh": "面向管理研究的文本分析与大语言模型",
+      "type": "summer school",
+      "organizer": "UNIPI",
+      "organizer_zh": "UNIPI",
+      "location": "Pisa",
+      "location_zh": "比萨",
+      "mode": "in-person",
+      "start_date": "2027-09-14",
+      "end_date": "2027-09-17",
+      "duration_days": 4,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-07-02",
+      "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "Tuition 500€",
+          "zh": "学费 500€",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/text-analysis-large-language-models-for-management-research/",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
+      "directory_tier": "verified-self-funded",
+      "funding_tier": "self-funded",
+      "financial_summary": "Fee about EUR 500",
+      "financial_summary_zh": "费用约 EUR 500",
+      "fee": "€500",
+      "fee_eur": 500.0,
+      "funding_available": null,
+      "funding_type": [],
+      "funding_scope": "",
+      "financial_terms": {
+        "participation_fee": "€500",
+        "fee_eur": 500.0,
+        "fee_status": "stated",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "paid",
+        "fee_options": []
+      },
+      "topics": [
+        "natural language processing"
+      ],
+      "primary_topics": [
+        "natural language processing"
+      ],
+      "secondary_topics": [],
+      "summary": "The Summer School “Text Analysis and Large Language Models for Management Research” offers an intensive four-day learning experience at the intersection of Natural Language Processing (NLP), Large Language Models (LLMs) and Management. The program is designed for PhD students, researchers, and scholars in Management, Business, Innovation, and Strategy Management, who wish to explore how text analysis can transform the way we analyse and interpret textual data from documents such as patents, scientific publications, and product reviews.",
+      "summary_zh": "暑期学校“面向管理研究的文本分析与大语言模型”提供为期四天的强化学习体验，聚焦自然语言处理（NLP）、大语言模型（LLMs）与管理学的交叉领域。该项目面向管理学、商业、创新与战略管理领域的博士生、研究人员和学者，旨在探索文本分析如何改变我们分析和解读专利、科学出版物及产品评论等文档中文本数据的方式。",
+      "eligibility": "PhD students, researchers, and scholars in Innovation, Strategy Management, Management and Business, who wish to explore how text analysis can transform the way we analyse and interpret textual data. Application Admission Requirements No specific prerequisites are required for participation in the Summer School. However, candidates must hold at least a Bachelor’s degree or an equivalent qualification.",
+      "eligibility_zh": "面向创新、战略管理、管理学与商业领域的博士生、研究人员和学者，他们希望探索文本分析如何改变我们分析和解读文本数据的方式。申请入学要求：参加暑期学校无需特定先修条件。但申请人须至少持有学士学位或同等学历。",
       "sessions": []
     },
     {
@@ -21830,6 +22844,14 @@
       "application_checks": [],
       "application_brief": [
         {
+          "key": "documents",
+          "en": "Enrolment form · CV",
+          "zh": "报名表 · 简历",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/consciousness-and-cognition/",
+          "label": "Documents",
+          "label_zh": "申请材料"
+        },
+        {
           "key": "fee",
           "en": "On campus €500 · Online €250",
           "zh": "线下 €500 · 线上 €250",
@@ -22063,6 +23085,14 @@
       "application_checks": [],
       "application_brief": [
         {
+          "key": "documents",
+          "en": "Enrolment form · CV",
+          "zh": "报名表 · 简历",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/enabling-technologies-for-industrial-internet-of-things/",
+          "label": "Documents",
+          "label_zh": "申请材料"
+        },
+        {
           "key": "fee",
           "en": "Standard €500 · Final-year bachelor’s, master’s and PhD students €250 · PhD waiver subject to department and supervisor requirements",
           "zh": "常规学费 €500 · 本科毕业年级、硕士生和博士生 €250 · 符合院系和导师条件的博士生免学费",
@@ -22273,6 +23303,22 @@
       "access_flags": [],
       "application_checks": [],
       "application_brief": [
+        {
+          "key": "documents",
+          "en": "Motivation letter · CV",
+          "zh": "动机信 · 简历",
+          "url": "https://meetings.embo.org/event/27-cancer-neuroscience",
+          "label": "Documents",
+          "label_zh": "申请材料"
+        },
+        {
+          "key": "references",
+          "en": "Recommendation letters",
+          "zh": "推荐信",
+          "url": "https://meetings.embo.org/event/27-cancer-neuroscience",
+          "label": "References",
+          "label_zh": "推荐要求"
+        },
         {
           "key": "fee",
           "en": "Students and postdocs €550 · Academic €550 · Industry €1100",
@@ -22853,79 +23899,6 @@
       "sessions": []
     },
     {
-      "id": "uarctic-wash-summer-school:2027",
-      "edition_id": "uarctic-wash-summer-school:2027",
-      "programme_id": "uarctic-wash-summer-school",
-      "source_url": "https://new.uarctic.org/news/2026/12/arctic-wash-summer-school-2027/",
-      "application_url": "https://new.uarctic.org/news/2026/12/arctic-wash-summer-school-2027/",
-      "countries": [],
-      "cities": [],
-      "venues": [],
-      "location_basis": "unknown",
-      "levels": [],
-      "benefits": [],
-      "filter_topics": [],
-      "programme_url": "https://summamap.com/programmes/arctic-wash-summer-school-2ac49b1e.html",
-      "programme_language_urls": {
-        "x-default": "https://summamap.com/programmes/arctic-wash-summer-school-2ac49b1e.html",
-        "en": "https://summamap.com/en/programmes/arctic-wash-summer-school-2ac49b1e.html",
-        "zh-Hans": "https://summamap.com/zh/programmes/arctic-wash-summer-school-2ac49b1e.html"
-      },
-      "url": "https://summamap.com/opportunities/uarctic-wash-summer-school-2027-e743f72c.html",
-      "language_urls": {
-        "x-default": "https://summamap.com/opportunities/uarctic-wash-summer-school-2027-e743f72c.html",
-        "en": "https://summamap.com/en/opportunities/uarctic-wash-summer-school-2027-e743f72c.html",
-        "zh-Hans": "https://summamap.com/zh/opportunities/uarctic-wash-summer-school-2027-e743f72c.html"
-      },
-      "official_url": "https://new.uarctic.org/news/2026/12/arctic-wash-summer-school-2027/",
-      "title": "Arctic WASH Summer School 2027",
-      "title_zh": "Arctic WASH Summer School 2027",
-      "type": "summer school",
-      "organizer": "Arctic WASH Summer School",
-      "organizer_zh": "Arctic WASH Summer School",
-      "location": "Europe",
-      "location_zh": "欧洲",
-      "mode": "in-person",
-      "start_date": "2027-08-23",
-      "end_date": "2027-08-28",
-      "duration_days": 6,
-      "flexible_research_dates": false,
-      "application_deadline": "2027-01-31",
-      "application_status": "open",
-      "access_flags": [],
-      "application_checks": [],
-      "application_brief": [],
-      "directory_tier": "official-listing",
-      "funding_tier": "unresolved",
-      "financial_summary": "Funding or fee not stated",
-      "financial_summary_zh": "资助或费用未说明",
-      "fee": "",
-      "fee_eur": null,
-      "funding_available": null,
-      "funding_type": [],
-      "funding_scope": "",
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "unknown",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "topics": [],
-      "primary_topics": [],
-      "secondary_topics": [],
-      "summary": "The summer school will include visits to treatment plants and onsite systems, and students will collaborate to solve real-world problems under the supervision of an international team of experts, including researchers, practitioners and northern community members from Canada, Finland, Sweden, Greenland/Denmark and beyond.",
-      "summary_zh": "暑期学校将安排参观污水处理厂和现场系统，学生将在国际专家团队指导下合作解决现实问题；该团队包括来自加拿大、芬兰、瑞典、格陵兰/丹麦及其他地区的研究人员、从业者和北方社区成员。",
-      "eligibility": "",
-      "eligibility_zh": "",
-      "sessions": []
-    },
-    {
       "id": "opportunities/summer-school-ds-food-design-of-sustainable-food-systems-6th-edition-5273c373",
       "edition_id": "edition:736b6cbf96f90a6f",
       "programme_id": "programme:6d05e72313fdb49c",
@@ -23263,6 +24236,14 @@
       "access_flags": [],
       "application_checks": [],
       "application_brief": [
+        {
+          "key": "documents",
+          "en": "Enrolment form · CV",
+          "zh": "报名表 · 简历",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/field-robotics/",
+          "label": "Documents",
+          "label_zh": "申请材料"
+        },
         {
           "key": "fee",
           "en": "Tuition 750€",
@@ -23645,6 +24626,14 @@
       "access_flags": [],
       "application_checks": [],
       "application_brief": [
+        {
+          "key": "documents",
+          "en": "Enrolment form · CV",
+          "zh": "报名表 · 简历",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/fiber-optic-sensing-for-geological-geophysical-environmental-applications/",
+          "label": "Documents",
+          "label_zh": "申请材料"
+        },
         {
           "key": "fee",
           "en": "Tuition 500€",
@@ -24193,6 +25182,14 @@
       "application_checks": [],
       "application_brief": [
         {
+          "key": "documents",
+          "en": "CV (up to 2 pages) · Motivation letter (up to 1 page) · Transcript",
+          "zh": "简历（不超过 2 页） · 动机信（不超过 1 页） · 成绩单",
+          "url": "https://www.rug.nl/education/summer-winter-schools/islands-and-sustainability/",
+          "label": "Documents",
+          "label_zh": "申请材料"
+        },
+        {
           "key": "fee",
           "en": "€ 450",
           "zh": "€ 450",
@@ -24525,6 +25522,121 @@
       "summary_zh": "全球范围内的水资源及相关挑战需要适当的管理应对措施。本课程聚焦全球南方与全球北方在水资源管理上的组织方式，以及这一过程中所做的选择。课程强调水资源管理的复杂性",
       "eligibility": "The course is designed for practitioners and academics in water management and related fields who seek to deepen their knowledge of integrated and cross-sectoral water governance. The course is also offered as a module f",
       "eligibility_zh": "本课程面向水资源管理及相关领域的从业者和学者，旨在加深其对综合性和跨部门水治理的认识。本课程也作为模块提供",
+      "sessions": []
+    },
+    {
+      "id": "opportunities/tnu-winter-school-2027-exploring-behavioural-neuroscience-3551ffa4",
+      "edition_id": "edition:85b2d0a4129868dd",
+      "programme_id": "programme:213373f333d49275",
+      "source_url": "https://theneurotech.eu/tnu-winter-school-2027-exploring-behavioural-neuroscience",
+      "application_url": "https://nteucampus.org/extracurricular-activities/tnu-winter-school-2027-exploring-behavioural-neuroscience",
+      "countries": [
+        "Netherlands"
+      ],
+      "cities": [
+        "Nijmegen"
+      ],
+      "venues": [
+        "Radboud University and Radboudumc, Nijmegen, The Netherlands"
+      ],
+      "location_basis": "country_label",
+      "levels": [],
+      "benefits": [],
+      "filter_topics": [
+        "neuroscience",
+        "artificial intelligence",
+        "data analysis",
+        "design"
+      ],
+      "programme_url": "https://summamap.com/programmes/tnu-winter-school-exploring-behavioural-neuroscience-def4b75e.html",
+      "programme_language_urls": {
+        "x-default": "https://summamap.com/programmes/tnu-winter-school-exploring-behavioural-neuroscience-def4b75e.html",
+        "en": "https://summamap.com/en/programmes/tnu-winter-school-exploring-behavioural-neuroscience-def4b75e.html",
+        "zh-Hans": "https://summamap.com/zh/programmes/tnu-winter-school-exploring-behavioural-neuroscience-def4b75e.html"
+      },
+      "url": "https://summamap.com/opportunities/tnu-winter-school-2027-exploring-behavioural-neuroscience-3551ffa4.html",
+      "language_urls": {
+        "x-default": "https://summamap.com/opportunities/tnu-winter-school-2027-exploring-behavioural-neuroscience-3551ffa4.html",
+        "en": "https://summamap.com/en/opportunities/tnu-winter-school-2027-exploring-behavioural-neuroscience-3551ffa4.html",
+        "zh-Hans": "https://summamap.com/zh/opportunities/tnu-winter-school-2027-exploring-behavioural-neuroscience-3551ffa4.html"
+      },
+      "official_url": "https://nteucampus.org/extracurricular-activities/tnu-winter-school-2027-exploring-behavioural-neuroscience",
+      "title": "TNU Winter School 2027: Exploring Behavioural Neuroscience",
+      "title_zh": "TNU Winter School 2027：探索行为神经科学",
+      "type": "winter school",
+      "organizer": "TNU in collaboration with the Central Animal Laboratory (CDL) and NeurotechEU",
+      "organizer_zh": "TNU in collaboration with the Central Animal Laboratory (CDL) and NeurotechEU",
+      "location": "Radboud University and Radboudumc, Nijmegen, The Netherlands",
+      "location_zh": "Radboud University 和 Radboudumc，荷兰奈梅亨",
+      "mode": "in-person",
+      "start_date": "2027-03-15",
+      "end_date": "2027-03-19",
+      "duration_days": 5,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-01-15",
+      "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
+      "application_brief": [
+        {
+          "key": "fee",
+          "en": "Multiple rates, check which applies",
+          "zh": "有多档收费，需核对适用档位",
+          "url": "https://theneurotech.eu/tnu-winter-school-2027-exploring-behavioural-neuroscience",
+          "label": "Listed fee",
+          "label_zh": "项目收费"
+        }
+      ],
+      "directory_tier": "funded-or-low-fee",
+      "funding_tier": "low-fee",
+      "financial_summary": "EUR 50 for Master’s students / EUR 80 for all other participants",
+      "financial_summary_zh": "费用：硕士生 EUR 50，其他参与者 EUR 80",
+      "fee": "EUR 50 for Master’s students / EUR 80 for all other participants",
+      "fee_eur": 80.0,
+      "funding_available": null,
+      "funding_type": [],
+      "funding_scope": "",
+      "financial_terms": {
+        "participation_fee": "EUR 50 for Master’s students / EUR 80 for all other participants",
+        "fee_eur": 80.0,
+        "fee_status": "stated",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "paid",
+        "fee_options": [
+          {
+            "amount": 50.0,
+            "currency": "EUR",
+            "conditions": "for Master’s students"
+          },
+          {
+            "amount": 80.0,
+            "currency": "EUR",
+            "conditions": "for all other participants"
+          }
+        ]
+      },
+      "topics": [
+        "neuroscience",
+        "artificial intelligence",
+        "data analysis",
+        "design"
+      ],
+      "primary_topics": [
+        "neuroscience"
+      ],
+      "secondary_topics": [
+        "artificial intelligence",
+        "data analysis",
+        "design"
+      ],
+      "summary": "The TNU Winter School offers a hands-on introduction to behavioural neuroscience in rodents, bringing together expertise from TNU researchers, NeurotechEU colleagues, and guest lecturers. Explore animal models and experimental design in behavioural neuroscience Gain practical experience with behavioural measurements, video tracking, and data analysis",
+      "summary_zh": "TNU Winter School 提供啮齿动物行为神经科学的实践入门，汇集 TNU 研究人员、NeurotechEU 同事和特邀讲师的专长。探索行为神经科学中的动物模型和实验设计，获得行为测量、视频追踪和数据分析的实践经验",
+      "eligibility": "All students and staff from NeurotechEU member universities , University of Debrecen and Western University are eligible to apply.",
+      "eligibility_zh": "NeurotechEU 成员大学、University of Debrecen 和 Western University 的所有学生和教职员工均可申请。",
       "sessions": []
     },
     {
