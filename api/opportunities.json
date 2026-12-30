@@ -376,7 +376,9 @@
         "nationality_priority",
         "worldwide"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "study"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -385,6 +387,14 @@
           "url": "https://www.eso.org/sci/meetings/2027/SummerResearch2027/eligibilitydates.html",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "study",
+          "en": "STEM students who have not started a PhD · Complete at least 2 years of study by June 30th 2027",
+          "zh": "STEM 专业在读，尚未开始读博，截至 2027 年 6 月 30 日已完成至少两年学位课程",
+          "url": "https://www.eso.org/sci/meetings/2027/SummerResearch2027/eligibilitydates.html",
+          "label": "Age and enrolment",
+          "label_zh": "年龄与学籍"
         },
         {
           "key": "english",
@@ -1819,7 +1829,9 @@
       "access_flags": [
         "us_status"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "study"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -1828,6 +1840,14 @@
           "url": "https://www.bmb.colostate.edu/reu-how-to-apply/",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "study",
+          "en": "Students graduating at the end of spring term 2027 are ineligible",
+          "zh": "2027 年春季学期末毕业者不可申请",
+          "url": "https://www.bmb.colostate.edu/reu-how-to-apply/",
+          "label": "Age and enrolment",
+          "label_zh": "年龄与学籍"
         },
         {
           "key": "pay",
@@ -1951,7 +1971,9 @@
       "access_flags": [
         "us_status"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "study"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -1960,6 +1982,14 @@
           "url": "https://web.uri.edu/bbb-reu/eligibility-dates/",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "study",
+          "en": "Still enrolled as an undergraduate after summer 2027",
+          "zh": "2027 年夏季结束后仍须本科在读",
+          "url": "https://web.uri.edu/bbb-reu/eligibility-dates/",
+          "label": "Age and enrolment",
+          "label_zh": "年龄与学籍"
         },
         {
           "key": "pay",
@@ -2075,7 +2105,9 @@
       "access_flags": [
         "us_status"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "study"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -2084,6 +2116,14 @@
           "url": "https://surf.pharmacy.uic.edu/apply/",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "study",
+          "en": "Undergraduate year 2 or 3 · No graduation before the fellowship",
+          "zh": "本科二或三年级，项目开始前尚未毕业",
+          "url": "https://surf.pharmacy.uic.edu/apply/",
+          "label": "Age and enrolment",
+          "label_zh": "年龄与学籍"
         },
         {
           "key": "documents",
@@ -3406,7 +3446,9 @@
       "access_flags": [
         "us_status"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "study"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -3415,6 +3457,14 @@
           "url": "https://www.union.edu/me/engineering-reu-site",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "study",
+          "en": "Enrolled or continuing in a STEM undergraduate programme",
+          "zh": "在读或继续就读 STEM 本科课程",
+          "url": "https://www.union.edu/me/engineering-reu-site",
+          "label": "Age and enrolment",
+          "label_zh": "年龄与学籍"
         },
         {
           "key": "accommodation",
@@ -3674,7 +3724,9 @@
       "access_flags": [
         "us_status"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "study"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -3683,6 +3735,14 @@
           "url": "https://med.nyu.edu/research/vilcek-institute-graduate-biomedical-sciences/summer-undergraduate-research-program",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "study",
+          "en": "Applications welcomed from undergraduates who have completed year 2 or 3",
+          "zh": "欢迎已读完本科二或三年级的在读学生申请",
+          "url": "https://med.nyu.edu/research/vilcek-institute-graduate-biomedical-sciences/summer-undergraduate-research-program",
+          "label": "Age and enrolment",
+          "label_zh": "年龄与学籍"
         },
         {
           "key": "pay",
@@ -4625,7 +4685,9 @@
       "access_flags": [
         "us_status"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "aid"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -4634,6 +4696,14 @@
           "url": "https://steppcenter.northwestern.edu/education-training/research-training-institute-on-cluster-randomized-trials.html",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "aid",
+          "en": "Limited travel aid for admitted participants without funding or participants from school districts and state government",
+          "zh": "差旅补助有限，面向获录取但缺经费者，或来自学区、州政府的参与者",
+          "url": "https://steppcenter.northwestern.edu/education-training/research-training-institute-on-cluster-randomized-trials.html",
+          "label": "Funding eligibility",
+          "label_zh": "资助资格"
         },
         {
           "key": "accommodation",
@@ -5727,7 +5797,9 @@
       "access_flags": [
         "us_status"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "study"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -5736,6 +5808,14 @@
           "url": "https://www.ou.edu/ags/reu",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "study",
+          "en": "No graduation before December of the programme year · Two-year degree graduates may participate if enrolled to continue a bachelor’s degree starting that autumn",
+          "zh": "本科生最早于参加当年 12 月毕业。两年制学位毕业生如已注册并将在当年秋季续读本科，也可参加",
+          "url": "https://www.ou.edu/ags/reu",
+          "label": "Age and enrolment",
+          "label_zh": "年龄与学籍"
         },
         {
           "key": "pay",
@@ -9157,7 +9237,9 @@
       "access_flags": [
         "us_status"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "study"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -9166,6 +9248,14 @@
           "url": "https://physics-engineering-biology.yale.edu/summer-research-in-physical-engineering-biology",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "study",
+          "en": "Enrolled at an undergraduate institution during the internship summer",
+          "zh": "实习当年夏季须在本科院校就读",
+          "url": "https://physics-engineering-biology.yale.edu/summer-research-in-physical-engineering-biology",
+          "label": "Age and enrolment",
+          "label_zh": "年龄与学籍"
         },
         {
           "key": "pay",
@@ -9675,7 +9765,9 @@
       "access_flags": [
         "worldwide"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "study"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -9684,6 +9776,14 @@
           "url": "https://www.mcqst.de/support/summer-bachelor-program/index.html",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "study",
+          "en": "Currently studying for a bachelor’s degree",
+          "zh": "目前在读学士学位课程",
+          "url": "https://www.mcqst.de/support/summer-bachelor-program/index.html",
+          "label": "Age and enrolment",
+          "label_zh": "年龄与学籍"
         },
         {
           "key": "fee",
@@ -11076,8 +11176,18 @@
       "application_deadline": "2027-03-05",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "aid"
+      ],
       "application_brief": [
+        {
+          "key": "aid",
+          "en": "Limited attendance grants · Priority for participants from developing countries",
+          "zh": "参会资助名额有限，来自发展中国家的参与者优先",
+          "url": "https://indico.ictp.it/event/11444",
+          "label": "Funding eligibility",
+          "label_zh": "资助资格"
+        },
         {
           "key": "fee",
           "en": "Free registration",
@@ -11565,8 +11675,18 @@
       "application_deadline": "2027-02-03",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "aid"
+      ],
       "application_brief": [
+        {
+          "key": "aid",
+          "en": "Limited attendance grants · Priority for participants from developing countries",
+          "zh": "参会资助名额有限，来自发展中国家的参与者优先",
+          "url": "https://indico.ictp.it/event/11424/",
+          "label": "Funding eligibility",
+          "label_zh": "资助资格"
+        },
         {
           "key": "fee",
           "en": "Free registration",
@@ -11888,20 +12008,30 @@
       "application_deadline": "2027-02-05",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "study"
+      ],
       "application_brief": [
         {
+          "key": "study",
+          "en": "Intended for upper-level undergraduates and early-stage graduate students",
+          "zh": "面向本科高年级和研究生低年级学生",
+          "url": "https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/announcing-2027-astrotech-summer-school/",
+          "label": "Age and enrolment",
+          "label_zh": "年龄与学籍"
+        },
+        {
           "key": "accommodation",
-          "en": "Subject to conditions, check eligibility",
-          "zh": "有条件支持，需核对资格",
+          "en": "Housing aid for all admitted applicants · Amount unspecified",
+          "zh": "所有录取者均获住宿补助，金额未说明",
           "url": "https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/announcing-2027-astrotech-summer-school/",
           "label": "Accommodation",
           "label_zh": "住宿"
         },
         {
           "key": "travel",
-          "en": "Subject to conditions, check eligibility",
-          "zh": "有条件支持，需核对资格",
+          "en": "Travel aid for all admitted applicants · Amount unspecified",
+          "zh": "所有录取者均获差旅补助，金额未说明",
           "url": "https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/announcing-2027-astrotech-summer-school/",
           "label": "Travel",
           "label_zh": "差旅"
@@ -12526,8 +12656,18 @@
       "application_deadline": "2027-01-12",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "study"
+      ],
       "application_brief": [
+        {
+          "key": "study",
+          "en": "Intended for final-year undergraduates, graduate students and postdocs",
+          "zh": "面向本科最后一年学生、研究生及博士后",
+          "url": "https://www.ictp-saifr.org/smcmis2027/",
+          "label": "Age and enrolment",
+          "label_zh": "年龄与学籍"
+        },
         {
           "key": "fee",
           "en": "Free registration",
@@ -18441,7 +18581,9 @@
       "access_flags": [
         "us_enrolment"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "study"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -18450,6 +18592,14 @@
           "url": "https://pharmchem.ku.edu/undergraduate-research-program",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "study",
+          "en": "US university undergraduates · Completing year 3 by summer is preferred · Strong second-year students also considered",
+          "zh": "美国大学本科在读，优先考虑夏季开始时已读完三年级者，也会考虑优秀的二年级学生",
+          "url": "https://pharmchem.ku.edu/undergraduate-research-program",
+          "label": "Age and enrolment",
+          "label_zh": "年龄与学籍"
         },
         {
           "key": "accommodation",
@@ -22005,8 +22155,18 @@
       "application_deadline": "2027-01-25",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "aid"
+      ],
       "application_brief": [
+        {
+          "key": "aid",
+          "en": "Applicants who need help to attend may request a scholarship for registration, travel or both",
+          "zh": "如无资助可能无法参加，可申请注册费或差旅费补助，也可同时申请两项",
+          "url": "https://www.mindandlife.org/event/2027-summer-research-institute/",
+          "label": "Funding eligibility",
+          "label_zh": "资助资格"
+        },
         {
           "key": "fee",
           "en": "Multiple rates, check which applies",

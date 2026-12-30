@@ -10616,6 +10616,9 @@
     "source_type": "research_training_provider",
     "programme_key": "stanford-ssrp-amgen",
     "follow_links": false,
+    "evidence_urls": {
+      "eligibility": "https://biosciences.stanford.edu/pathways/ssrp-amgen-scholars-program/criteria-and-application-requirements/"
+    },
     "keywords": [
       "life sciences"
     ],
