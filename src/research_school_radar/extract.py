@@ -476,7 +476,9 @@ def _extract_candidate(page: Page, profile: dict, *, verified_intake: bool, as_o
             and deadline == deadlines[0][0] and not overrides.get("source_conflicts")
             and not any(key.startswith("funding_") for key in overrides)):
         from .funding_edition import current_award
-        if offer := current_award(page, ranges[0], deadlines[0], funding_evidence):
+        stipend_only = (programme_type == "summer_research_programme" and funding_types == ["stipend"]
+                        and not supplemental_application_page and overrides.get("fee_eur") is None)
+        if offer := current_award(page, ranges[0], deadlines[0], funding_evidence, stipend_only=stipend_only):
             funding_evidence, funding_types = offer
             funding_scope = funding_evidence
     mode = overrides.get("mode") or _extract_mode(text)

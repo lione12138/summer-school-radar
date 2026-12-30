@@ -1,12 +1,14 @@
 from __future__ import annotations
 
 import json
+from dataclasses import replace
 from datetime import date
 
 import pytest
 import requests
 
 from research_school_radar.ai_cache import AICache
+from research_school_radar.application_documents import MATERIALS, REFERENCES
 from research_school_radar.extract import sample_candidate
 from research_school_radar.filter import apply_hard_filters
 from research_school_radar.llm_client import DeepSeekOpenAIClient, LLMClientConfig
@@ -17,6 +19,7 @@ from research_school_radar.record_audit import (
     build_evidence_packet,
     deterministic_record_issues,
     filter_display_candidates_by_audit,
+    record_context,
     run_record_audit,
 )
 from research_school_radar.site import write_site
@@ -98,6 +101,53 @@ def _candidate():
     candidate.funding_scope = ""
     candidate.summary = "The University AI Lab organizes the school in Bristol."
     return apply_hard_filters(candidate, PROFILE)
+
+
+@pytest.mark.parametrize(("key", "quote"), [
+    (MATERIALS, "We accept unofficial transcripts."),
+    (REFERENCES, "Request two letters of recommendation from academic sources."),
+])
+def test_registered_document_needs_its_own_complete_proof_before_audit(key, quote):
+    row = replace(_candidate(), source_layer="1", programme_key="school", registry_id="summer")
+    url = row.source_url + "/apply"
+    row.evidence_excerpts = {key: quote, "materials_cutoff": "July 1, 2099"}
+    row.evidence_sources = {key: url, "materials_cutoff": url}
+    source = Source("Lab", url, "1", "UK", "research_training_provider",
+                    programme_key=row.programme_key, registry_id=row.registry_id)
+    page = Page(url, "Apply", f"Deadline: July 1, 2099. {quote}", "", source, date(2099, 6, 1))
+    config = RecordAuditConfig()
+    client = StubClient({"verdict": "pass", "issues": []})
+    assert record_context(row)[key] == quote
+    other = replace(row, identity_key="another")
+    for pages, settings, pool in (
+        ([], config, [row]),
+        ([replace(page, stale_if_error=True)], config, [row]),
+        ([replace(page, text=quote[:-1])], config, [row]),
+        ([page], replace(config, max_chars_per_snippet=len(quote) - 1), [row]),
+        ([page], config, [row, other]),
+    ):
+        result, = run_record_audit([row], pages, client=client, config=settings, evidence_candidates=pool)
+        assert result["gate_publication"] and any(issue["field"] == key for issue in result["issues"])
+    assert client.calls == 0
+
+    packet = build_evidence_packet(row, [page], [], config)
+    cite = next(s["id"] for s in packet if s["kind"] == key)
+    client.response = {"verdict": "reject", "issues": [
+        {"field": key, "severity": "high", "reason": "Contradicted by this call.", "evidence_ids": [cite]},
+    ]}
+    result, = run_record_audit([row], [page], client=client, config=config)
+    assert result["gate_publication"] and result["issues"][0]["field"] == key
+    allowed = client.prompts[0].split("Allowed fields: ")[1].splitlines()[0]
+    assert key in allowed and ({MATERIALS, REFERENCES} - {key}).pop() not in allowed
+
+
+def test_unrelated_records_do_not_acquire_document_context_or_prompt():
+    row = _candidate()
+    client = StubClient({"verdict": "pass", "issues": []})
+    run_record_audit([row], [], client=client, config=RecordAuditConfig())
+    for key in (MATERIALS, REFERENCES):
+        assert key not in record_context(row) and key not in client.prompts[0]
+    assert "Check the application documents" not in client.prompts[0]
 
 
 def test_invalid_json_retry_requests_fresh_schema_compliant_audit():

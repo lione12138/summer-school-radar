@@ -118,15 +118,66 @@ def _paragraph_award(doc, page: Page, span: str, deadline: str, year: int) -> tu
     return quote, ["stipend", "accommodation support", "travel grant"]
 
 
+_SUPPORT = "Support for Participants"
+_QUESTION = re.compile(r"(?P<number>[1-9]\d?)\. (?P<label>What compensation and benefits does the program(?:me)? provide\?)")
+
+
+def _complete_stipend(doc, page: Page, period: tuple[date, date, str], deadline: str,
+                      previous: str) -> tuple[str, list[str]] | None:
+    """Extend only the existing stipend sentence within its own dated answer or section."""
+    from .stipend_terms import campus_package
+
+    start, end, span = period
+    if previous.startswith(_SUPPORT):
+        titles = [h for h in doc.find_all(_HEADING) if clean_space(h.get_text(" ")) == _SUPPORT]
+        if len(titles) != 1 or len(parts := _section(titles[0])) != 1 or parts[0].name != "p":
+            return None
+        heading, label = titles[0], _SUPPORT
+        quote = clean_space(parts[0].get_text(" "))
+    else:
+        questions = [(p, m) for p in doc.find_all("p") if (m := _QUESTION.fullmatch(clean_space(p.get_text(" "))))]
+        if len(questions) != 1:
+            return None
+        heading, question = questions[0]
+        label = question["label"]
+        group = list(heading.find_next_siblings(limit=3))
+        if (len(group) != 3 or [node.name for node in group] != ["p", "ul", "p"]
+                or clean_space(group[0].get_text(" ")) != "Participants receive:"
+                or len(group[1].find_all("li", recursive=False)) != 3
+                or not re.fullmatch(rf"{int(question['number']) + 1}\. [^?]+\?", clean_space(group[2].get_text(" ")))):
+            return None
+        quote = clean_space(" ".join(node.get_text(" ") for node in group[:2]))
+        if f"{quote} {clean_space(group[2].get_text(' '))}" not in page.text:
+            return None  # A free-standing condition may follow the list.
+    visible = clean_space(doc.get_text(" "))
+    section = clean_space(heading.parent.get_text(" "))
+    offer = f"{label} {quote}"
+    if (previous != offer.partition(".")[0] + "." or page.text.count(offer) != 1 or section.count(offer) != 1
+            or visible.count(span) != 1 or visible.count(deadline) != 1 or deadline not in section
+            or span not in section.partition(offer)[0] or set(_YEAR.findall(section)) != {str(start.year)}
+            or not campus_package(quote, (end - start).days + 1)):
+        return None
+    other = visible.replace(offer, "", 1)
+    # A previous cohort heading can qualify this offer. A later link to
+    # previous summer photos cannot.
+    if (_OTHER_AWARD.search(other)
+            or re.search(r"\b(?:previous|last|prior) (?:year|summer|cohort)\b", section.partition(offer)[0], re.I)
+            or re.search(r"\b(?:housing|meals?|travel|lodging|allowances?|accommodation|"
+                         r"subject to availability|only for|available only|limited to)\b", other, re.I)):
+        return None
+    return quote, ["stipend", "housing", "meal support", "travel support"]
+
+
 def current_award(page: Page, period: tuple[date, date, str], cutoff: tuple[date, str],
-                  previous: str) -> tuple[str, list[str]] | None:
-    """Only replace a stale award or navigation noise on a fresh registered programme."""
+                  previous: str, *, stipend_only: bool = False) -> tuple[str, list[str]] | None:
+    """Repair or complete an award only on a fresh registered programme."""
     from .edition_links import registered_single_page, visible_programme_html
 
     start, end, span = period
     deadline, deadline_text = cutoff
     stale = funding_edition_conflict(previous, start, end)
-    if not stale and not _scholarship_menu(previous):
+    complete = stipend_only and previous.startswith((_SUPPORT, "What compensation and benefits does the program"))
+    if not complete and not stale and not _scholarship_menu(previous):
         return None
     if (not registered_single_page(page) or not deadline < start <= end
             or start.year != end.year or str(start.year) not in span):
@@ -134,6 +185,8 @@ def current_award(page: Page, period: tuple[date, date, str], cutoff: tuple[date
     doc = visible_programme_html(page)
     if any(set(_YEAR.findall(h.get_text(" "))) - {str(start.year)} for h in doc.select("h1")):
         return None
+    if complete:
+        return _complete_stipend(doc, page, period, deadline_text, previous)
     if not stale:
         return _paragraph_award(doc, page, span, deadline_text, start.year)
     headings = [h for h in doc.find_all(_HEADING) if clean_space(h.get_text(" ")).lower() == "financial support"]

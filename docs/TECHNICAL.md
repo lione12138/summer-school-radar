@@ -857,6 +857,20 @@ or truncated excerpt blocks that record before model calls. The application
 checklist links each condition to its own source. Eligibility to apply, a
 preference for certain applicants and eligibility for aid remain separate.
 
+The same audit check covers registered `application_materials` and
+`application_references`. A quote must survive the evidence budget in full
+on its own source before the audit cache can be reused. The prompt exposes
+only fields present on that edition. Referee contact details and letters,
+including any separate deadlines, remain distinct.
+
+A visiting-student rule is separate from year, GPA and workload conditions.
+A combined enrolment, citizenship and partner route retains its exceptions
+as one option. The international shortcut includes explicit visa routes
+while the worldwide filter still needs an unrestricted geographic invitation.
+Parallel funding lists need the full conditions of both awards. Their
+citizenship rules do not narrow the application filter. Stipend packages
+retain meal counts and travel caps without implying full reimbursement.
+
 Open editions share an optional `application_brief` list across the public API,
 detail pages and saved comparisons. Each entry contains a stable key, a label
 and text in both languages, and the official URL for that specific fact.

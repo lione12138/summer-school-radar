@@ -152,3 +152,26 @@ def test_anchorage_editorial_notes_are_edition_bound_and_distinguish_contacts(sc
     assert "permanent residents" in item.eligibility and "永久居民" in item.eligibility_zh
     assert index(item)["references"]["zh"] == "2 位推荐人的联系方式"
     assert index(item)["documents"]["zh"] == "简历 · 非正式成绩单"
+
+
+ALL_ADMITTED = (
+    "With generous funding from the Heising-Simons Foundation, all applicants selected to participate "
+    "in AstroTech will be provided with a fee waiver and substantial financial assistance for travel "
+    "and accommodations."
+)
+
+
+def test_support_for_every_admitted_student_is_not_a_full_cost_promise(school):
+    school = replace(school, title="AstroTech Summer School", funding_evidence=ALL_ADMITTED,
+                     fee="", fee_evidence="", fee_eur=None)
+    notes = index(school)
+    for key in ("travel", "accommodation"):
+        assert notes[key]["url"] == AWARD and "金额未说明" in notes[key]["zh"]
+        assert "all admitted" in notes[key]["en"]
+    assert "fee" not in notes
+    for other in (replace(school, title="Different Program"),
+                  replace(school, funding_evidence=ALL_ADMITTED.replace("all applicants", "some applicants")),
+                  replace(school, funding_evidence=ALL_ADMITTED + " Travel is limited to domestic flights."),
+                  replace(school, funding_scope="For selected fellows only."),
+                  replace(school, funding_available=False)):
+        assert not any("all admitted" in n["en"] for n in application_brief(other))

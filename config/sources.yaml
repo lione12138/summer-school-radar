@@ -2160,6 +2160,8 @@ sources:
     source_type: research_training_provider
     programme_key: stanford-ssrp-amgen
     follow_links: false
+    evidence_urls:
+      eligibility: https://biosciences.stanford.edu/pathways/ssrp-amgen-scholars-program/criteria-and-application-requirements/
     keywords: [life sciences]
     notes: Check lab assignment, attendance and Amgen Scholars eligibility.
     notes_zh: 核对实验室分配、到校时间和安进学者资格条件。

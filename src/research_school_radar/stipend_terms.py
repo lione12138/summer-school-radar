@@ -8,6 +8,16 @@ from .models import Candidate
 from .programme_sessions import FELLOWSHIP_LENGTH
 
 _AMOUNT = r"\$[1-9]\d*(?:,\d{3})*"
+_CAMPUS_STIPEND = re.compile(
+    rf"Participants will receive a stipend of (?P<pay>{_AMOUNT}) for the summer\. "
+    r"Students will also receive compensation for travel to and from (?P<city>[A-Z][a-z]+(?: [A-Z][a-z]+){0,3}) "
+    r"for the summer\. On-campus housing and (?P<meals>[1-9]\d{0,2}) on-campus meals will also be provided\."
+)
+_WEEKLY_MEALS = re.compile(
+    rf"Participants receive: A (?P<pay>{_AMOUNT}) stipend for the (?P<weeks>[1-9]\d?)-week program(?:me)?\. "
+    r"Free on-campus housing and (?P<meals>[1-9]\d?) meals per week\.? "
+    rf"Up to (?P<cap>{_AMOUNT}) in travel funds\.?"
+)
 RESIDENT_PAY = re.compile(
     rf"Financial support is provided to participants as a stipend or wage in the amount of (?P<pay>{_AMOUNT}) "
     r"\(pre-tax dollars\) for research work during the (?P<weeks>\d{1,2})-week experience\. "
@@ -151,6 +161,27 @@ def _stipend(amount: str) -> tuple[str, str]:
     return f"{amount} stipend", f"津贴 {amount}"
 
 
+def campus_package(quote: str, days: int) -> dict[str, tuple[str, str]]:
+    """A fixed number of campus meals is not a weekly rate or unlimited board."""
+    if m := _CAMPUS_STIPEND.fullmatch(quote):
+        if int(m["meals"]) <= 3 * days:
+            return {
+                "pay": _stipend(m["pay"]),
+                "accommodation": ("Campus housing provided", "提供校内住宿"),
+                "meals": (f"{m['meals']} campus meals in total", f"校内供餐共 {m['meals']} 餐"),
+                "travel": (f"Travel allowance to and from {m['city']}", f"提供往返 {m['city']} 的交通补助"),
+            }
+    if m := _WEEKLY_MEALS.fullmatch(quote):
+        if int(m["meals"]) <= 21 and 0 <= 7 * int(m["weeks"]) - days <= 3:
+            return {
+                "pay": (f"{m['pay']} for {m['weeks']} weeks", f"{m['weeks']} 周共 {m['pay']}"),
+                "accommodation": ("Free campus housing", "免费校内住宿"),
+                "meals": (f"{m['meals']} meals per week", f"每周 {m['meals']} 餐"),
+                "travel": (f"Travel support up to {m['cap']}", f"差旅支持最高 {m['cap']}"),
+            }
+    return {}
+
+
 def stipend_terms(c: Candidate) -> StipendTerms | None:
     """Use the published total only when the rest of the recorded offer agrees."""
     # Fee-only projections have no edition against which to verify an award.
@@ -185,6 +216,14 @@ def stipend_terms(c: Candidate) -> StipendTerms | None:
             payment=(f"{award['pay']} for {award['weeks']} weeks", f"{award['weeks']} 周共 {award['pay']}"),
         )
     if c.type == "summer_research_programme" and "housing" in c.funding_type:
+        if (quote == c.funding_scope and not c.sessions and not c.source_conflicts
+                and {"meal support", "travel support"} <= set(c.funding_type)
+                and c.end_date and (c.end_date - c.start_date).days + 1 == c.duration_days
+                and (package := campus_package(quote, c.duration_days))):
+            return StipendTerms(
+                " · ".join(en for en, _ in package.values()), " · ".join(zh for _, zh in package.values()),
+                accommodation="covered", travel="offered", payment=package["pay"],
+            )
         if (quote == c.funding_scope and (award := RESIDENT_PAY.fullmatch(quote))
                 and abs(int(award["weeks"]) * 7 - c.duration_days) <= 3):
             return StipendTerms(

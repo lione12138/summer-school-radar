@@ -2,12 +2,14 @@
 from __future__ import annotations
 
 import calendar
+from dataclasses import replace
 from datetime import date
 import re
 from urllib.parse import urlsplit
 
-from .date_extraction import _all_deadlines
-from .edition_links import _links, _usable, visible_programme_html
+from .application_materials import _ITEM, application_materials
+from .date_extraction import _all_deadlines, _date_ranges, _jsonld_events
+from .edition_links import _links, _usable, registered_single_page, visible_programme_html
 from .models import Candidate, Page
 from .utils import clean_space
 
@@ -157,6 +159,58 @@ def _linked_claims(row: Candidate, root: Page, child: Page, role: str) -> dict[s
     return {key: items.pop() for key, items in matches.items() if len(items) == 1}
 
 
+def _dated_section(root: Page, row: Candidate) -> str:
+    """An application section can precede a separate retrospective on the same page."""
+    if (not registered_single_page(root) or not row.start_date or not row.end_date
+            or not re.search(r"\brequired application (?:materials|documents)\b", root.text, re.I)):
+        return ""
+    doc = visible_programme_html(root)
+    headings = doc.select("h1,h2,h3,h4,h5,h6")
+    labels = [h for h in headings if re.fullmatch(
+        r"required application (?:materials|documents):?", clean_space(h.get_text(" ")), re.I,
+    )]
+    if len(labels) != 1 or len(doc.select("h1")) > 1 or _CONFLICT.search(root.text):
+        return ""
+    label, = labels
+    block = label.parent
+    if block.name != "section" or block.find_parent(["aside", "header", "form", "address"]):
+        return ""
+    title = block.find(["h1", "h2", "h3", "h4"])
+    if (not title or title.name >= label.name or block.find() is not title
+            or not re.fullmatch(rf"{row.start_date.year} (?:summer |winter |spring |autumn )?"
+                                r"(?:program(?:me)?|school) applications:?", clean_space(title.get_text(" ")), re.I)):
+        return ""
+    listing = label.find_next_sibling()
+    if not listing or listing.name not in {"ul", "ol"}:
+        return ""
+    tail = listing.find_next_sibling()
+    if tail and (tail.name != "a" or not re.match(r"Apply\b", clean_space(tail.get_text(" ")), re.I)
+                 or tail.find_next_sibling()):
+        return ""
+    for heading in [root.title, *(h.get_text(" ") for h in headings[:headings.index(title)])]:
+        if (_OTHER_SECTION.search(heading) or re.search(r"\b(?:archived|superseded|previously)\b", heading, re.I)
+                or set(re.findall(r"\b20\d\d\b", heading)) - {str(row.start_date.year)}):
+            return ""
+    # Require both edition anchors inside this block and on the whole page.
+    # A neighbouring timeline, competing application list or alternate track is ambiguous.
+    text = clean_space(block.get_text(" "))
+    if (_OTHER_SECTION.search(text) or root.text.count(text) != 1
+            or _ITEM.search(root.text.replace(text, " "))
+            or not row.duration_evidence or not row.deadline_evidence
+            or row.duration_evidence not in text or row.deadline_evidence not in text
+            or set(re.findall(r"\b20\d\d\b", text)) != {str(row.start_date.year)}):
+        return ""
+    ranges = _date_ranges(root.text)
+    cutoffs = _all_deadlines(root.text, row.start_date)
+    if (ranges != [(row.start_date, row.end_date, row.duration_evidence)]
+            or cutoffs != [(row.deadline, row.deadline_evidence)]):
+        return ""
+    scoped = replace(root, html=str(block), text=text)
+    quote = application_materials(scoped, row, ranges, cutoffs, _jsonld_events(root.html))
+    expected = clean_space(label.get_text(" ") + " " + listing.get_text(" "))
+    return quote if quote == expected and root.text.count(quote) == 1 else ""
+
+
 def attach_document_requirements(row: Candidate, pages: list[Page]) -> None:
     """Take at most one registered document, never a free-form linked page."""
     if (row.source_layer != "1" or row.sessions or row.source_conflicts or row.deadline_status != "open"
@@ -171,6 +225,10 @@ def attach_document_requirements(row: Candidate, pages: list[Page]) -> None:
             or root.source.source_id != row.registry_id or root.source.programme_key != row.programme_key
             or root.source.source_type != "research_training_provider" or not root.source.health_id
             or root.source.follow_links or root.fetched_at > row.deadline):
+        return
+    if quote := _dated_section(root, row):
+        row.evidence_excerpts[MATERIALS] = quote
+        row.evidence_sources[MATERIALS] = root.url
         return
     for role in ("materials", "application", "programme"):
         page = by_url.get(root.source.evidence_urls.get(role))

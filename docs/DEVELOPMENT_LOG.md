@@ -2252,3 +2252,23 @@ On a separate replay of 135 registered pages, one current call had two
 alternative requirements in the sentence following its main eligibility
 statement. The additional quote is subject to the existing record audit.
 No scan snapshot or paid model budget changed.
+
+## 2026-12-30 · Check academic conditions and award evidence separately
+
+Replayed the 206 open editions from Pages release `8c52092d`. Existing
+citations added 12 academic notes and four aid notes. The AstroTech call
+explicitly offers all admitted students travel and housing assistance
+without specifying an amount. All 89 application-scope hints and funding
+tiers stayed unchanged. Thirty-five funded entries still lacked a verified
+scope in this snapshot.
+
+Six offline programme replays checked the next full scan. CMU kept the
+overseas and NCA alternatives. Two Stanford calls distinguished visiting
+undergraduates from award-specific rules. Harvard and Montana retained
+document and referee requirements. Montana and Rhode Island preserved
+meal quantities and travel terms. All six fit the normal audit packet.
+They still need the production audit. No generated records were edited.
+
+A separate replay found 21 material and reference excerpts in 20 of 156
+candidates. None was truncated. Reject missing or incomplete registered
+proof before cache lookup to prevent a partial audit on later runs.

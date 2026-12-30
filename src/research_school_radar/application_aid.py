@@ -1,9 +1,10 @@
-"""Explicit limits on an award, never on admission to the programme."""
+"""Explicit terms of an award, never conditions for admission to the programme."""
 from __future__ import annotations
 
 import re
 from urllib.parse import urlsplit
 
+from .applicant_evidence import funding_terms_origin
 from .evidence import document_key, evidence_url, supplement_sources
 from .financial_evidence import PARTNER_WAIVER
 from .funding_edition import funding_evidence_problem
@@ -24,6 +25,32 @@ _AUDIENCE = {
     "US permanent residents": "美国永久居民",
     "students enrolled at a US university": "在美国高校就读的学生",
 }
+
+
+def _limited_award(quote: str) -> tuple[str, str] | None:
+    """Keep alternative routes and priorities attached to the specific award."""
+    text = " ".join(quote.split()).replace(" .", ".").removesuffix(".")
+    if re.fullmatch(
+        r"(?:(?:[A-Z][\w'-]* ){1,5}University will pay for lodging, instruction, and course materials\. )?"
+        r"A limited amount of travel support is available for special situations where a participant is accepted "
+        r"but lacks funding or for participants from school districts and state government", text,
+    ):
+        return ("Limited travel aid for admitted participants without funding or participants from school districts "
+                "and state government", "差旅补助有限，面向获录取但缺经费者，或来自学区、州政府的参与者")
+    if re.fullmatch(
+        r"[Ss]cholarship funding is available to people who might otherwise be unable to attend the [A-Z]{2,10}\. "
+        r"Scholarship awards will be made available to help with registration and travel costs\. "
+        r"Applicants may apply to be considered for one or both", text,
+    ):
+        return ("Applicants who need help to attend may request a scholarship for registration, travel or both",
+                "如无资助可能无法参加，可申请注册费或差旅费补助，也可同时申请两项")
+    if re.fullmatch(
+        r"A limited number of grants are available to support the attendance of selected participants, "
+        r"with priority given to participants from developing countries", text,
+    ):
+        return ("Limited attendance grants · Priority for participants from developing countries",
+                "参会资助名额有限，来自发展中国家的参与者优先")
+    return None
 
 
 def _restriction(quote: str) -> tuple[str, str] | None:
@@ -119,7 +146,19 @@ def aid_restriction(c: Candidate) -> tuple[str, str, str] | None:
             return None
     hits = set()
     for field, quote in quotes:
-        if note := _restriction(quote):
+        note = _restriction(quote)
+        if field == "eligibility" and funding_terms_origin(c):
+            note = (
+                "SSRP-Amgen and Stanford Medicine Dean’s Office funding · US citizens or permanent residents "
+                "at accredited four-year institutions in the US, Puerto Rico or other US territories · "
+                "GPA 3.2+ · Check year of study and PhD plans (MD/PhD in exceptional cases)",
+                "SSRP-Amgen 和斯坦福医学院院长办公室两项资助均要求美国公民或永久居民身份，"
+                "在美国、波多黎各或其他美国属地获认证的四年制院校就读，GPA 至少 3.2。"
+                "另需核对年级和读博意向，MD/PhD 仅在特殊情况下考虑",
+            )
+        if field == "funding" and quote == c.funding_evidence:
+            note = note or _limited_award(quote)
+        if note:
             if not (url := _citation(c, field)):
                 return None
             hits.add((*note, url))

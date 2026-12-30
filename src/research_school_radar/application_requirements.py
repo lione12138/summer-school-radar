@@ -119,6 +119,13 @@ def _references(clause: str) -> tuple[str, str] | None:
         return ("Recommendation letters", "推荐信") if letters else None
     en = "recommendation" + (" letter" if letters else "") + ("s" if n != "1" else "")
     zh = "封推荐信" if letters else "份推荐意见"
+    if re.match(r" submitted directly by your recommenders\b", clause[match.end():], re.I):
+        en += " submitted directly by your recommenders"
+        zh += "，由推荐人直接提交"
+    elif re.fullmatch(r", all of which need to be submitted electronically by or before the deadline\.?",
+                      clause[match.end():], re.I):
+        en += " submitted online by the application deadline"
+        zh += "，最迟须在申请截止时在线提交"
     return (f"At least {n} {en}", f"至少 {n} {zh}") if match["minimum"] else (f"{n} {en}", f"{n} {zh}")
 
 
@@ -129,6 +136,7 @@ _DOCUMENTS = {
     "unofficial academic transcript": ("Unofficial transcript", "非正式成绩单"),
     "official academic transcript": ("Official transcript", "正式成绩单"),
     "transcript": ("Transcript", "成绩单"), "unofficial transcript": ("Unofficial transcript", "非正式成绩单"),
+    "current unofficial transcript": ("Current unofficial transcript", "最新非正式成绩单"),
     "official transcript": ("Official transcript", "正式成绩单"),
     "personal statement": ("Personal statement", "个人陈述"),
     "personal history statement": ("Personal history statement", "个人经历陈述"),
@@ -152,6 +160,8 @@ _UNITS = {"word": "词", "character": "字符", "page": "页"}
 
 def _documents(clause: str) -> list[tuple[str, str]]:
     items = []
+    if re.match(r"A complete application (?:consists of|includes) the online application form, ", clause, re.I):
+        items.append(("Online application form", "在线申请表"))
     for item in _ITEM.finditer(clause):
         name = item["name"].lower()
         if name == "statement" and not (item["limit"] or item["length"]):
@@ -160,6 +170,9 @@ def _documents(clause: str) -> list[tuple[str, str]]:
         if item["count"]:
             n = _number(item["count"])
             en, zh = f"{n} {en.lower()}" + ("s" if n != "1" else ""), f"{n} 份{zh}"
+        if name.endswith("transcript") and re.match(r" combined into one PDF\b", clause[item.end():], re.I):
+            en += ("" if item["count"] else "s") + " in one PDF"
+            zh += "（合并为一个 PDF）"
         if item["length"]:
             length, unit = _number(item["length"]), item["measure"].lower()
             en += f" ({length} {unit}{'s' if length != '1' else ''}{' each' if item['count'] else ''})"

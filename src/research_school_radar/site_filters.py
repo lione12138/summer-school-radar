@@ -17,7 +17,7 @@ from .venue_facets import COUNTRIES, venue_facets
 # A work permit requirement or a possible funding exception alone is insufficient.
 INTERNATIONAL_ROUTES = (
     "worldwide", "international_invited", "international_conditional", "us_f1", "us_visa",
-    "us_limited", "us_accreditation", "us_citizenship_open",
+    "us_limited", "us_accreditation", "us_citizenship_open", "us_study_routes",
 )
 ACCESS_GROUPS = (
     ("Application scope", "申请范围概览", ("international", "worldwide", "international_invited",
@@ -28,10 +28,11 @@ ACCESS_GROUPS = (
     )),
     ("University or affiliation", "院校与机构", (
         "partner_institution", "institution_audience", "institutional_affiliation", "alliance_priority",
-        "us_accreditation", "nomination",
+        "us_accreditation", "nomination", "visiting_undergraduates",
     )),
     ("Citizenship, residence or visa", "国籍、居留与签证", (
         "non_chinese", "nationality_or_residence", "nationality_priority", "us_status", "us_status_or_study",
+        "us_study_routes",
         "us_limited", "us_exception", "us_citizenship_open", "us_f1", "us_visa", "us_work_authorization",
     )),
 )
@@ -44,6 +45,8 @@ ACCESS_LABELS = {
     "developing_country_priority": ("IMU developing countries first", "IMU 所列发展中国家优先"),
     "institutional_affiliation": ("Affiliation required", "须保持机构隶属关系"),
     "alliance_priority": ("Alliance members first", "联盟成员院校优先"),
+    "visiting_undergraduates": ("Undergraduates from other institutions", "面向外校本科生"),
+    "us_study_routes": ("US study, US status or NCA route", "在美就读、美国身份或 NCA 渠道"),
     "us_status_or_study": ("US status or US study", "美国身份或在美就读"),
     "worldwide": ("Worldwide", "面向全球申请"),
     "asia_enrolment": ("Study in Asia required", "须在亚洲院校就读"),

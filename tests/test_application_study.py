@@ -194,3 +194,84 @@ def test_explicit_timing_and_level_stay_separate_from_nationality_and_advice(tex
 ])
 def test_skip_conditional_ambiguous_or_incomplete_rules(text):
     assert study_requirements(text) is None
+
+
+DEGREE_PROGRESS = (
+    "The Summer Research Programme is an opportunity for university students from STEM fields who "
+    "have not yet started a PhD programme and have completed at least two years of their degree "
+    "by June 30th 2028 ."
+)
+CONTINUING = (
+    "The program is open to undergraduate students who are U.S. citizens, U.S. nationals, or "
+    "permanent residents, who will still be enrolled as undergraduates after summer 2028, and who "
+    "can take part in person for the full program, May 24 to July 30, 2028."
+)
+TWO_YEAR = (
+    "Applicants must be: Pursuing an undergraduate degree Graduating no sooner than December after "
+    "the summer they participate* A U.S. Citizen or Permanent Resident of the U.S. *Students who "
+    "are graduating from a 2-year degree program are eligible to participate so long as they are "
+    "enrolled and will start the remaining portion of a full bachelor's degree in the fall after "
+    "their summer participation."
+)
+PREFERRED = (
+    "Undergraduates currently attending any U.S. university and who have preferably completed their "
+    "junior year by the beginning of the summer are eligible. Highly qualified sophomore students "
+    "will be considered as well."
+)
+
+
+def test_degree_progress_keeps_both_conditions_and_the_cutoff():
+    en, zh = study_requirements(DEGREE_PROGRESS)
+    assert "not started a PhD" in en and "at least 2 years" in en and "June 30th 2028" in en
+    assert "尚未开始读博" in zh and "至少两年" in zh and "截至 2028 年 6 月 30 日" in zh
+
+
+def test_two_year_degree_exception_requires_registration_and_autumn_continuation():
+    en, zh = study_requirements(TWO_YEAR)
+    assert "December" in en and "if enrolled" in en and "autumn" in en
+    assert "12 月" in zh and "两年制" in zh and "已注册" in zh and "秋季续读本科" in zh
+
+
+@pytest.mark.parametrize(("text", "en", "zh"), [
+    (CONTINUING, "undergraduate after summer 2028", "2028 年夏季结束后仍须本科在读"),
+    ("Students who will graduate at the end of the Spring 2029 term are not eligible for this program.",
+     "spring term 2029 are ineligible", "2029 年春季学期末毕业者不可申请"),
+    ("Sophomores or juniors majoring in chemistry or related fields (cannot have graduated before "
+     "the fellowship).", "No graduation before", "项目开始前尚未毕业"),
+    ("Applicants must be enrolled/continuing in STEM undergraduate programmes.", "STEM", "STEM 本科"),
+    ("You must be enrolled at an undergraduate institution the summer of your internship.",
+     "internship summer", "实习当年夏季"),
+    ("The programme is open to undergraduate students from universities worldwide who are currently "
+     "pursuing a bachelor's degree in mathematics.", "bachelor", "学士学位"),
+])
+def test_enrolment_dates_and_degree_stages(text, en, zh):
+    note = study_requirements(text)
+    assert en in note[0] and zh in note[1]
+
+
+@pytest.mark.parametrize(("text", "en", "zh"), [
+    (PREFERRED, "preferred", "也会考虑优秀的二年级"),
+    ("The Summer School is designed for upper-level undergraduate students and early graduate "
+     "students interested in engineering.", "Intended for", "研究生低年级"),
+    ("The school is intended for final-year undergraduate students, graduate students, and "
+     "postdoctoral researchers in physics.", "postdocs", "本科最后一年"),
+    ("We welcome applications from undergraduates who have completed their sophomore or junior "
+     "year of college.", "welcomed", "欢迎"),
+])
+def test_invited_and_preferred_stages_are_not_requirements(text, en, zh):
+    note = study_requirements(text)
+    assert en in note[0] and zh in note[1]
+    assert "must" not in note[0] and "须" not in note[1]
+
+
+@pytest.mark.parametrize("text", [
+    DEGREE_PROGRESS.replace("30th", "31st"), DEGREE_PROGRESS.replace("not yet started", "started"),
+    CONTINUING.replace("summer 2028", "summer 2027"), CONTINUING.replace("will still", "might still"),
+    TWO_YEAR.partition("*Students")[0], TWO_YEAR.replace("in the fall", "in the spring"),
+    PREFERRED.partition(". Highly")[0], PREFERRED + " Exceptions may apply.",
+    "Sophomores or juniors majoring in chemistry, or seniors (cannot have graduated before the fellowship).",
+    "You must be enrolled at an undergraduate institution the summer of your internship unless exempt.",
+    "Undergraduate students from a variety of academic backgrounds are encouraged to apply.",
+])
+def test_skip_uncertain_cohorts_incomplete_exceptions_and_generic_encouragement(text):
+    assert study_requirements(text) is None

@@ -146,6 +146,18 @@ def board_notes(candidate: Candidate, quote: str) -> _Notes:
     scope = candidate.funding_scope.strip()
     if scope and scope != quote and not (scope.endswith(".") and quote.startswith(scope + " ")):
         return {}
+    if (terms.support_status == "offered" and terms.travel_support in {"conditional", "offered"}
+            and terms.accommodation in {"conditional", "covered"} and (m := re.fullmatch(
+                r"(?:With generous funding from the [A-Z][\w -]{1,60} Foundation, )?"
+                r"[Aa]ll applicants selected to participate in ([A-Z][a-zA-Z-]{1,40}) will be provided with "
+                r"a fee waiver and substantial financial assistance for travel and accommodations?\.", quote,
+            )) and re.search(rf"\b{re.escape(m[1])}\b", candidate.title)):
+        return {
+            "accommodation": ("Housing aid for all admitted applicants · Amount unspecified",
+                              "所有录取者均获住宿补助，金额未说明"),
+            "travel": ("Travel aid for all admitted applicants · Amount unspecified",
+                       "所有录取者均获差旅补助，金额未说明"),
+        }
     if terms.support_status == "conditional":
         return _restricted(quote)
     if re.fullmatch(r"accommodation, meals, and transportation from [\w -]{2,36} are provided at no additional cost\.",

@@ -4,7 +4,12 @@ from datetime import date
 import pytest
 
 from research_school_radar.applicant_evidence import SCOPE, attach_applicant_conditions
+from research_school_radar.application_access import access_flags
+from research_school_radar.application_brief import application_brief
+from research_school_radar.application_study import study_requirements
 from research_school_radar.extract import sample_candidate
+from research_school_radar.record_audit import RecordAuditConfig, _missing_applicant_proof, build_evidence_packet
+from research_school_radar.site_filters import INTERNATIONAL_ROUTES
 from research_school_radar.models import Page, Source
 from research_school_radar.registered_audience import registered_audience, us_status_or_study
 from research_school_radar.run_date import evaluation_date
@@ -165,3 +170,94 @@ def test_alternative_route_remains_separate_from_the_primary_audience(row):
 def test_alternative_path_cannot_be_detached_from_its_eligibility_block(row, block):
     row = replace(row, eligibility=INTRO, evidence_sources={"eligibility": HOME})
     assert not registered_audience(page(block), row, supplement=True)
+
+
+NCA_ROUTES = (
+    "You are interested in research in interdisciplinary software engineering. You have demonstrated "
+    "success in introductory undergraduate computer science courses. You are currently an "
+    "undergraduate student at an institution of higher education in the United States (or you are a "
+    "U.S. Citizen, U.S. National, or U.S. Permanent Resident and currently enrolled as an "
+    "undergraduate student at an institution of higher education outside the United States). You will "
+    "graduate in November 2027 or later. You will be at least 18 years old when the program starts. "
+    "Additionally, Saudi students who meet certain criteria may be eligible for the REUSE program "
+    "through a partnership with the NCA. Please review the NCA Partnership requirements to determine "
+    "your eligibiility. Unfortunately high school students and foreign nationals studying at non-U.S. "
+    "institutions (except NCA candidates) are not eligible for REUSE. If you are on a student visa "
+    "and you are accepted to REUSE, you will need to apply for CPT or OPT at your home institution "
+    "before the program starts."
+)
+VISITOR = (
+    "The Example Cancer Research and Careers Program is a 9-week, in-person summer research experience "
+    "for non-Example undergraduate students interested in exploring careers in cancer research."
+)
+CRITERIA = (
+    "Applicants must meet the following criteria: Applicants must meet the following criteria: Be a "
+    "rising sophomore, junior, or senior undergraduate student, or a student in their final year at a "
+    "community college. Have a major in a STEM discipline (science, technology, engineering, or "
+    "mathematics). Be in good academic standing, with a minimum GPA of 3.0. Be enrolled as a "
+    "full-time student and not concurrently participate in summer courses or another summer research "
+    "program at Example or another institution during the program. Be available to commit 40 hours "
+    "per week to the research program."
+)
+VISITOR_INTRO = (
+    "<p>Virtual interviews: February 1-12, 2027</p><h2>About the program:</h2>"
+    f"<p>{VISITOR}</p><p>In summer 2027, the program will bring together 18 students.</p>"
+    f"<h3>Eligibility:</h3><p>{CRITERIA}</p><h3>Commitment and expectations:</h3>"
+    "<p>Participate in meetings.</p><h3>2025 student experiences</h3>"
+)
+
+
+def test_overseas_enrolment_exception_preserves_all_three_routes():
+    assert access_flags(NCA_ROUTES) == ["us_study_routes"]
+    assert "us_study_routes" in INTERNATIONAL_ROUTES
+    en, zh = study_requirements(NCA_ROUTES)
+    assert "18+" in en and "November 2027" in en and "2027 年 11 月" in zh and "NCA" in zh
+    assert "2028 年 6 月" in study_requirements(NCA_ROUTES.replace("November 2027", "June 2028"))[1]
+
+
+@pytest.mark.parametrize("quote", [
+    NCA_ROUTES.replace("(except NCA candidates) ", ""), NCA_ROUTES.replace("or you are", "and you are"),
+    NCA_ROUTES.replace("eligible for REUSE.", "eligible for OTHER."),
+    NCA_ROUTES.split(" If you are on a student visa")[0], "For funding only. " + NCA_ROUTES,
+    NCA_ROUTES + " Except for previous participants.",
+])
+def test_never_generalize_a_partial_or_changed_partnership(quote):
+    assert "us_study_routes" not in access_flags(quote)
+    assert not study_requirements(quote)
+
+
+def _visiting_call(row, body):
+    title = "Example Cancer Research and Careers Program"
+    call = page(body, f"<h1>{title}</h1>")
+    call = replace(call, source=replace(call.source, follow_links=False))
+    student = replace(row, title=title, eligibility_zh="", organizer="Example Cancer Institute",
+                      registry_id=call.source.source_id, deadline_status="open")
+    with evaluation_date(date(2026, 12, 29)):
+        attach_applicant_conditions(student, [call])
+    return student, call
+
+
+def test_current_visitor_scope_keeps_separate_academic_requirements(row):
+    student, call = _visiting_call(row, VISITOR_INTRO)
+    assert student.evidence_excerpts[SCOPE] == VISITOR
+    assert student.eligibility == CRITERIA
+    assert access_flags(VISITOR) == ["visiting_undergraduates"]
+    assert "visiting_undergraduates" not in INTERNATIONAL_ROUTES
+    with evaluation_date(date(2026, 12, 29)):
+        notes = {n["key"]: n for n in application_brief(student)}
+        assert "外校本科生" in notes["access"]["zh"]
+        assert "社区学院" in notes["study"]["zh"] and "3.0" in notes["study"]["en"]
+        packet = build_evidence_packet(student, [call], [], RecordAuditConfig())
+        assert not _missing_applicant_proof(student, packet)
+        assert {SCOPE, "eligibility_extract"} <= {item["kind"] for item in packet}
+
+
+@pytest.mark.parametrize("body", [
+    VISITOR_INTRO.replace("non-Example", "non-Other"), VISITOR_INTRO.replace("In summer 2027", "In summer 2026"),
+    VISITOR_INTRO.replace("9-week", "6-week"), VISITOR_INTRO.replace("About the program", "Previous programs"),
+    VISITOR_INTRO.replace("Eligibility:", "Visa:"), VISITOR_INTRO.replace(VISITOR, VISITOR + " " + VISITOR),
+    VISITOR_INTRO.replace("18 students.", "18 students. Exceptions may apply."),
+    VISITOR_INTRO + "<p>Applicants must be US citizens.</p>",
+])
+def test_requires_one_consistent_named_current_call(row, body):
+    assert SCOPE not in _visiting_call(row, body)[0].evidence_excerpts

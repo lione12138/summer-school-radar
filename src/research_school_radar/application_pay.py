@@ -10,7 +10,7 @@ from .evidence import evidence_url, supplement_sources
 from .financial_normalization import financial_terms, stipend_and_travel_cap
 from .funding_edition import STIPEND_PACKAGE, funding_evidence_problem
 from .models import Candidate
-from .stipend_terms import WEEKS, stipend_terms
+from .stipend_terms import WEEKS, campus_package, stipend_terms
 from .urls import safe_external_url
 
 
@@ -149,6 +149,9 @@ def _lump_sum(c: Candidate, q: str) -> Pay | None:
 
 def package_items(c: Candidate, q: str) -> dict[str, Pay]:
     """Keep amounts tied to the benefit they describe in a single offer."""
+    if (q == c.funding_scope == c.funding_evidence and c.duration_days
+            and (package := campus_package(q, c.duration_days)) and stipend_terms(c)):
+        return package
     if m := re.fullmatch(
         r"Students will receive a fellowship stipend \(\$(\d{1,3})k - \$(\d{1,3})k\) to cover living expenses and travel\.", q,
     ):

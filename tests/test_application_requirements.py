@@ -136,3 +136,29 @@ def test_ignore_unverified_or_untranslated_sections_and_repeated_items(school):
     assert not requirements(row, {}, FAQ)
     docs, = requirements(row, packet("Submit a CV. Upload a CV."), FAQ)
     assert docs["en"] == "CV"
+
+
+def test_pdf_and_referee_instructions_belong_to_their_individual_items(school):
+    docs, refs = requirements(school, packet(
+        "Required application materials Personal statement (up to two pages) Curriculum vitae (CV) "
+        "Two letters of recommendation submitted directly by your recommenders "
+        "Unofficial transcripts combined into one PDF"
+    ), FAQ)
+    assert docs["en"] == "Personal statement (up to 2 pages) · CV · Unofficial transcripts in one PDF"
+    assert docs["zh"] == "个人陈述（不超过 2 页） · 简历 · 非正式成绩单（合并为一个 PDF）"
+    assert refs["zh"] == "2 封推荐信，由推荐人直接提交"
+    assert docs["url"] == refs["url"] == FORM
+
+
+def test_joint_submission_cutoff_does_not_imply_direct_referee_upload(school):
+    docs, refs = requirements(school, packet(
+        "A complete application consists of the online application form, a current unofficial transcript, "
+        "and two letters of recommendation, all of which need to be submitted electronically by or before the deadline."
+    ), FAQ)
+    assert docs["zh"] == "在线申请表 · 最新非正式成绩单"
+    assert refs["en"] == "2 recommendation letters submitted online by the application deadline"
+    assert "推荐人直接" not in refs["zh"]
+    docs, refs = requirements(school, packet(
+        "Submit an unofficial transcript and two letters of recommendation."
+    ), FAQ)
+    assert docs["zh"] == "非正式成绩单" and refs["zh"] == "2 封推荐信"

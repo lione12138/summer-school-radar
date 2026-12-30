@@ -15,6 +15,20 @@ AID = HOME + "/funding"
 NSF = "NSF-funded applicants must be U.S. citizens or permanent residents ."
 PARTNER = "Only students from partner universities are eligible for funding."
 IMU = "Only participants from developing countries (as defined by the IMU classification ) are eligible for funding."
+TRAVEL = (
+    "Northwestern University will pay for lodging, instruction, and course materials. "
+    "A limited amount of travel support is available for special situations where a participant is accepted "
+    "but lacks funding or for participants from school districts and state government."
+)
+SCHOLARSHIP = (
+    "scholarship funding is available to people who might otherwise be unable to attend the SRI. "
+    "Scholarship awards will be made available to help with registration and travel costs. "
+    "Applicants may apply to be considered for one or both."
+)
+GRANTS = (
+    "A limited number of grants are available to support the attendance of selected participants, "
+    "with priority given to participants from developing countries."
+)
 
 
 @pytest.fixture
@@ -76,6 +90,31 @@ def test_names_the_award_and_the_applicable_condition(school, quote, english, ch
     assert english in en and chinese in zh and url == AID
 
 
+@pytest.mark.parametrize("quote, english, chinese", [
+    (TRAVEL, "without funding or participants from school districts and state government", "或来自学区、州政府"),
+    (SCHOLARSHIP, "may request a scholarship for registration, travel or both", "也可同时申请两项"),
+    (GRANTS, "Priority for participants from developing countries", "来自发展中国家的参与者优先"),
+])
+def test_limited_awards_preserve_preferences_and_alternative_routes(school, quote, english, chinese):
+    item = replace(school, funding_evidence=quote, funding_scope=quote)
+    en, zh, url = aid_restriction(item)
+    assert english in en and chinese in zh and url == AID
+    assert "restricted" not in en and "仅限" not in zh
+    assert access_flags(item.eligibility) == ["worldwide"]
+    assert aid_restriction(replace(item, evidence_excerpts={"funding": quote + " With exceptions."})) is None
+    assert aid_restriction(replace(item, evidence_sources={"funding": AID, "funding_scope": HOME})) is None
+
+
+def test_award_preferences_require_the_full_award_quote(school):
+    item = replace(school, funding_evidence="Limited grants available.", funding_scope=GRANTS,
+                   eligibility=GRANTS + " Other terms may apply.",
+                   evidence_sources={"funding_scope": HOME, "eligibility": HOME},
+                   evidence_excerpts={"funding_scope": GRANTS})
+    assert aid_restriction(item) is None
+    assert aid_restriction(replace(school, funding_evidence=GRANTS, source_layer="discovery",
+                                   discovery_verified=True, evidence_excerpts={"organizer": "University"})) is None
+
+
 @pytest.mark.parametrize("quote", [
     "Applicants must be US citizens.", "No US citizenship required.",
     "Applicants from developing countries receive priority for funding.",
@@ -85,6 +124,13 @@ def test_names_the_award_and_the_applicable_condition(school, quote, english, ch
     "Last year, " + NSF, NSF + " Except for students at EU universities.",
     "Stipends are restricted to US citizens or international students.",
     "Tuition and registration fees are waived for students from non-partner institutions.",
+    "Due to NSF funding requirements, our program is open only to U.S. citizens or permanent residents.",
+    "On-campus housing provided, $7,000 stipend for ten weeks of REU",
+    "Participants receive: A $7,000 stipend for the 10-week program.",
+    "primary funding sources are limited to U.S. citizens and permanent residents.",
+    TRAVEL.split(" or for participants")[0] + ".", SCHOLARSHIP.replace("one or both", "only one"),
+    GRANTS + " Only domestic applicants are eligible.", "Last year: " + GRANTS,
+    GRANTS.replace("priority given", "admission priority given"),
 ])
 def test_no_inference_from_admission_priorities_routes_or_exceptions(school, quote):
     assert aid_restriction(replace(school, funding_evidence=quote)) is None

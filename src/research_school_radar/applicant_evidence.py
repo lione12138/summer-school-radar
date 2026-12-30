@@ -5,6 +5,7 @@ import re
 from urllib.parse import urljoin, urlsplit
 
 from .application_access import access_flags
+from .date_extraction import _all_deadlines, _date_ranges
 from .edition_links import _usable, visible_programme_html
 from .models import Candidate, Page
 from .registered_audience import registered_audience
@@ -13,6 +14,67 @@ from .utils import clean_space
 
 SCOPE = "applicant_scope"
 _STALE = re.compile(r"\b(?:archive|archived|previous (?:cohort|year)|formerly|last year|superseded|no longer)\b", re.I)
+_FUNDING_INTRO = "Eligibility requirements for each funding source is listed below."
+_FUNDING_PATH = "criteria-and-application-requirements/"
+_CHANNEL_RULES = (
+    "U.S. citizens or U.S. permanent residents; "
+    "Undergraduate students enrolled in accredited four-year colleges or universities in the United States, "
+    "Puerto Rico or other U.S. territories; and "
+    "Sophomores, juniors, or non-graduating seniors (who are returning in the fall after SSRP to continue "
+    "undergraduate studies). A cumulative grade point average of 3.2 or above; and "
+    "An interest in pursuing a PhD (or, in exceptional cases, those interested in the MD/PhD will also be considered)"
+)
+
+
+def _shared_funding_terms(quote: str) -> bool:
+    """Both complete lists must still agree, including the exceptional MD/PhD route."""
+    return quote.replace("’", "'") == (
+        f"{_FUNDING_INTRO} All admitted scholars fully participate in the Stanford Summer Research Program, "
+        "and are expected to meet all program requirements, regardless of their funding source. "
+        f"SSRP-Amgen Scholars Program Eligibility: {_CHANNEL_RULES} "
+        f"Stanford Medicine Dean's Office Eligibility: {_CHANNEL_RULES}"
+    )
+
+
+def funding_terms_origin(row: Candidate) -> str:
+    url = row.evidence_sources.get("eligibility", "")
+    if (row.source_layer == "1" and row.programme_key and row.registry_id == row.source_url and _usable(url)
+            and url == row.source_url.rstrip("/") + "/" + _FUNDING_PATH
+            and row.eligibility == row.evidence_excerpts.get("eligibility") and _shared_funding_terms(row.eligibility)):
+        return url
+    return ""
+
+
+def _funding_channels(root: Page, doc, row: Candidate) -> str:
+    # The criteria page gives the month/day only. Require the same deadline
+    # and a dated programme statement on the visible parent, not footer years.
+    parent = _text(visible_programme_html(root))
+    text = _text(doc)
+    if (not row.deadline or not row.start_date or row.deadline.year != row.start_date.year
+            or _other_edition(text, row) or _STALE.search(text) or text.count("Eligibility:") != 2
+            or text.count("application deadline") != 1 or parent.count(f"SSRP {row.start_date.year}") != 1
+            or parent.count(row.deadline_evidence) != 1 or parent.count(row.duration_evidence) != 1
+            or _date_ranges(row.duration_evidence) != [(row.start_date, row.end_date, row.duration_evidence)]
+            or _all_deadlines(row.deadline_evidence, row.start_date) != [(row.deadline, row.deadline_evidence)]):
+        return ""
+    intros = [p for p in doc.select("p") if _text(p).endswith(_FUNDING_INTRO)]
+    if len(intros) != 1:
+        return ""
+    blocks = intros[0].find_next_siblings(limit=8)
+    if ([b.name for b in blocks] != ["p", "p", "ul", "p", "ul", "p", "p", "p"]
+            or any(len(blocks[i].select("li")) != 5 for i in (2, 4))
+            or not _text(blocks[5]).startswith("Students who have already completed their undergraduate work "
+                                               "are ineligible for the SSRP")
+            or _text(blocks[6]) != "Application Requirements and Placement"):
+        return ""
+    deadline = re.fullmatch(
+        r"Online applications to the Stanford Summer Research Program will be accepted until the "
+        r"([A-Z][a-z]+) (\d{1,2})(?:st|nd|rd|th) application deadline ?\.", _text(blocks[7]),
+    )
+    if not deadline or (deadline[1], int(deadline[2])) != (row.deadline.strftime("%B"), row.deadline.day):
+        return ""
+    quote = text[text.index(_FUNDING_INTRO):text.index(_text(blocks[5]))].strip()
+    return quote if _shared_funding_terms(quote) else ""
 
 
 def _text(node) -> str:
@@ -163,6 +225,8 @@ def _supplement(root: Page, child: Page, row: Candidate) -> str:
         return ""
     if leaf in {"faq", "faqs", "faqs.html"}:
         return _faq(doc, row)
+    if leaf + "/" == _FUNDING_PATH and _FUNDING_INTRO in _text(doc):
+        return _funding_channels(root, doc, row)
     return _application_section(doc, row)
 
 
@@ -216,10 +280,26 @@ def attach_applicant_conditions(row: Candidate, pages: list[Page]) -> None:
     child = by_url.get(roles.get("eligibility") or roles.get("programme"))
     page = child if child and child is not root else root
     quote = _employment(root, row) if page is root else _supplement(root, page, row)
+    if vacant and not roles and not quote:
+        from .registered_audience import visiting_scope
+        if visiting := visiting_scope(root, row):
+            quote, criteria = visiting
+            if not (_STALE.search(quote) or _STALE.search(criteria) or access_flags(criteria)):
+                row.eligibility = row.evidence_excerpts["eligibility"] = criteria
+                row.evidence_excerpts[SCOPE] = quote
+                row.evidence_sources["eligibility"] = row.evidence_sources[SCOPE] = root.url
+            return
     if not roles and not quote and row.eligibility and "must either be" in root.text.lower():
         quote = registered_audience(root, row, supplement=True)
-    if (not 30 <= len(quote) <= 1600 or page.text.count(quote) != 1 or _STALE.search(quote)
-            or not access_flags(quote)):
+    if not 30 <= len(quote) <= 1600 or page.text.count(quote) != 1 or _STALE.search(quote):
+        return
+    if _shared_funding_terms(quote):
+        if (vacant and not access_flags(quote) and row.funding_available is True
+                and page.url == _directory(root) + _FUNDING_PATH):
+            row.eligibility = row.evidence_excerpts["eligibility"] = quote
+            row.evidence_sources["eligibility"] = page.url
+        return
+    if not access_flags(quote):
         return
     # A single visa or nationality answer says nothing about academic
     # requirements. Keep it separate even if the main audience is missing.

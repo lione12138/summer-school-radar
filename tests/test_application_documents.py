@@ -126,3 +126,52 @@ def test_portal_optional_references_do_not_become_required():
     row = extract(pair(details=f"<p>How many letters? {statement}</p>"))
     ref = next(r for r in application_brief(row) if r["key"] == "references")
     assert "1 封" in ref["zh"] and "可选交最多 2 封" in ref["zh"]
+
+
+_LIST = ("<h4>Required application materials</h4><ul><li>Personal statement (up to two pages)</li>"
+         "<li>Curriculum vitae (CV)</li><li>Two letters of recommendation submitted directly by your recommenders</li>"
+         "<li>Unofficial transcripts combined into one PDF</li></ul>")
+_TIMELINE = "<p>Application deadline: March 1, 2027. Program dates: June 14–25, 2027.</p>"
+_SECTION = f"<section><h3>2027 Summer Program applications</h3>{_TIMELINE}{_LIST}</section>"
+
+
+def _dated_page(section=_SECTION):
+    source = replace(pair()[0].source, evidence_urls={})
+    html = (f"<h1>{TITLE}</h1><p>An in-person summer school in Berlin, Germany.</p>{section}"
+            "<h2>2025 Summer Program recap</h2><p>Last year's photos.</p>")
+    return document(source, html, TITLE)
+
+
+def test_current_call_has_its_own_auditable_list_above_a_retrospective():
+    root = _dated_page()
+    row = extract([root])
+    proof = clean_space(BeautifulSoup(_LIST, "html.parser").get_text(" "))
+    assert proof in root.text and row.evidence_excerpts[MATERIALS] == proof
+    assert row.evidence_sources[MATERIALS] == MAIN
+    packet = build_evidence_packet(row, [root], [], RecordAuditConfig())
+    assert [(i["source_url"], i["text"]) for i in packet if i["kind"] == MATERIALS] == [(MAIN, proof)]
+    brief = {item["key"]: item for item in application_brief(candidate_from_mapping(candidate_to_dict(row)))}
+    assert brief["documents"]["url"] == brief["references"]["url"] == MAIN
+    assert "一个 PDF" in brief["documents"]["zh"] and "directly" in brief["references"]["en"]
+
+
+@pytest.mark.parametrize("section", [
+    _SECTION.replace("2027 Summer", "2026 Summer"),
+    _SECTION.replace("2027 Summer", "Archived 2027 Summer"),
+    _SECTION.replace(_TIMELINE, "") + _TIMELINE,
+    _SECTION.replace("March 1, 2027", "March 1, 2027 or March 1, 2026"),
+    _SECTION + "<p>Application deadline: February 12, 2027.</p>",
+    _SECTION + "<p>July 8–20, 2027.</p>",
+    _SECTION + _LIST,
+    _SECTION + "<p>Please submit three letters of recommendation.</p>",
+    _SECTION.replace(_LIST, f"<aside>{_LIST}</aside>"),
+    _SECTION.replace(_LIST, f"<div hidden>{_LIST}</div>"),
+    _SECTION.replace(_LIST, _LIST + "<p>Optional for returning applicants.</p>"),
+    _SECTION.replace("Personal statement", "Optional personal statement"),
+    _SECTION.replace("Personal statement", "Scholarship applicants submit a personal statement"),
+    "<h2>Grant applications</h2>" + _SECTION,
+    "<h2>Previous cohorts</h2>" + _SECTION,
+    "<h2>Track A</h2>" + _SECTION,
+])
+def test_recaps_do_not_override_materials_guards(section):
+    assert MATERIALS not in extract([_dated_page(section)]).evidence_excerpts

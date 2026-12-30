@@ -193,3 +193,54 @@ def registered_audience(page: Page, row: Candidate, *, supplement: bool = False)
         if set(re.findall(r"\b20\d\d\b", label)) - {str(row.start_date.year)}:
             return ""
     return quote
+
+_VISITING = re.compile(
+    r"The (?P<title>(?P<host>[A-Z][a-z]{2,30}) [A-Z][\w -]{4,90} Program(?:me)?) is an? "
+    r"(?P<weeks>[1-9]\d?)-week, in-person summer research experience for non-(?P=host) "
+    r"undergraduate students interested in exploring careers in [a-z -]{3,60}\."
+)
+
+
+def visiting_scope(root: Page, row: Candidate) -> tuple[str, str] | None:
+    """Pair a current call's external-student audience with its complete academic criteria."""
+    if ("research experience for non-" not in root.text or not row.start_date or not row.end_date
+            or not row.deadline or not row.duration_evidence or not row.deadline_evidence
+            or root.stale_if_error or row.source_url != root.url):
+        return None
+    doc = visible_programme_html(root)
+    main = doc.find("main") or doc
+    headings = main.find_all(_HEADING)
+    if (not headings or _text(headings[0]) != row.title or headings[0].name != "h1"
+            or len(doc.select("main")) > 1):
+        return None
+    descriptions = [m for p in main.find_all("p") if (m := _VISITING.fullmatch(_text(p)))]
+    if len(descriptions) != 1:
+        return None
+    intro, = descriptions
+    body = _text(main)
+    quote = intro[0]
+    criteria = _passage(main)
+    if (intro["title"] != row.title or not row.organizer.startswith(intro["host"] + " ")
+            or not 0 <= int(intro["weeks"]) * 7 - ((row.end_date - row.start_date).days + 1) <= 2
+            or not 40 <= len(criteria) <= 1000 or not _REQUIREMENT.search(criteria)
+            or any(root.text.count(s) != 1 or body.count(s) != 1
+                   for s in (quote, criteria, row.duration_evidence, row.deadline_evidence))):
+        return None
+    before, _, after = body.partition(quote)
+    # Interview windows are not competing courses. Later alumni sections can
+    # name earlier years, so bind the description to the dated call above it.
+    dates = re.sub(r"\b(?:Virtual )?[Ii]nterviews?: [A-Z][a-z]+ \d{1,2}[-–]\d{1,2}, 20\d\d\b", "", before)
+    if (_date_ranges(dates) != [(row.start_date, row.end_date, row.duration_evidence)]
+            or _all_deadlines(body, row.start_date) != [(row.deadline, row.deadline_evidence)]
+            or row.deadline_evidence not in before or criteria not in after
+            or not re.search(rf"\bIn summer {row.start_date.year}, the program\b", after.partition(criteria)[0])
+            or re.search(r"\b(?:archive|previously|last year|former|except|unless|only|waiver|also eligible)\b",
+                         before.partition(row.duration_evidence)[2] + " " + after.partition(criteria)[0], re.I)
+            or _SEPARATE.search(after.replace(criteria, ""))):
+        return None
+    for heading in headings[1:]:
+        if _LABEL.fullmatch(_text(heading)):
+            break
+        if heading.name == "h1" or re.search(r"\b(?:archive|past|previous|20\d\d)\b", _text(heading), re.I):
+            return None
+    return quote, criteria

@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import re
 
-from .application_access import access_flags
+from .application_access import access_flags, undergraduate_routes
 from .date_extraction import _safe_parse_date
 from .detail_content import has_navigation
 
@@ -44,9 +44,35 @@ _REMAINING = re.compile(
     rf"{_START}{_MUST}have at least one semester of undergraduate study remaining after completing "
     r"the (?:[\w-]+ )?program(?:me)? \(graduate in or after ([a-z]+) (20\d\d)\)(?=$|[.;])", re.I,
 )
+_DEGREE_PROGRESS = re.compile(
+    r"^(?:The (?:(?-i:[A-Z][\w-]*) ){0,6}(?:program(?:me)?|school) is an opportunity for )?"
+    r"university students from STEM fields who have not yet started a PhD program(?:me)? and have "
+    r"completed at least two years of their degree by (?P<date>[a-z]+ \d{1,2}(?:st|nd|rd|th)?,? 20\d\d) ?(?=$|[.;])",
+    re.I,
+)
+_SPRING_GRADUATION = re.compile(
+    rf"{_START}Students who will graduate at the end of the spring (20\d\d) term are not eligible "
+    r"for this program(?:me)?(?=$|[.;])", re.I,
+)
+_AFTER_SUMMER = re.compile(
+    r"^(?:The (?:summer )?program(?:me)?|(?-i:[A-Z][\w@-]*)) is open to undergraduate students who "
+    r"(?:are US citizens, (?:US nationals, )?or permanent residents, who )?will still be enrolled "
+    r"as undergraduates after summer (20\d\d)(?=$|[.;]|, and who can take part in person )", re.I,
+)
+_TIMINGS = (_FALL, _CUTOFF, _REMAINING, _DEGREE_PROGRESS, _SPRING_GRADUATION, _AFTER_SUMMER)
 
 
 def _timing(text: str) -> tuple[str, str] | None:
+    if m := _DEGREE_PROGRESS.search(text):
+        if cutoff := _safe_parse_date(m["date"]):
+            return (f"STEM students who have not started a PhD · Complete at least 2 years of study by {m['date']}",
+                    f"STEM 专业在读，尚未开始读博，截至 {cutoff.year} 年 {cutoff.month} 月 {cutoff.day} 日"
+                    "已完成至少两年学位课程")
+    if m := _SPRING_GRADUATION.search(text):
+        return (f"Students graduating at the end of spring term {m[1]} are ineligible",
+                f"{m[1]} 年春季学期末毕业者不可申请")
+    if m := _AFTER_SUMMER.search(text):
+        return f"Still enrolled as an undergraduate after summer {m[1]}", f"{m[1]} 年夏季结束后仍须本科在读"
     if m := _FALL.search(text):
         if m["degrees"]:
             return (f"Bachelor’s or associate degree enrolment in autumn {m['year']}",
@@ -67,6 +93,31 @@ def _timing(text: str) -> tuple[str, str] | None:
 
 
 _STUDY = (
+    (r"^Sophomores or juniors majoring in (?![^.]*\b(?:seniors?|freshmen|graduates?|students?)\b)"
+     r"[\w, -]{2,100} \(cannot have graduated before the fellowship\)(?=$|[.;])",
+     "Undergraduate year 2 or 3 · No graduation before the fellowship",
+     "本科二或三年级，项目开始前尚未毕业"),
+    (rf"{_START}We welcome applications from (?:mature, well-qualified )?undergraduates who have completed "
+     r"their sophomore or junior year of college(?=$|[.;])",
+     "Applications welcomed from undergraduates who have completed year 2 or 3",
+     "欢迎已读完本科二或三年级的在读学生申请"),
+    (r"^(?:To be eligible, students must be US citizens, (?:US nationals, )?or US permanent residents |"
+     r"Applicants must be )enrolled/continuing in STEM undergraduate program(?:me)?s\.?$",
+     "Enrolled or continuing in a STEM undergraduate programme", "在读或继续就读 STEM 本科课程"),
+    (rf"(?:{_START}|, and )you must be enrolled at an undergraduate institution the summer of your internship"
+     r"(?=$|[.;])", "Enrolled at an undergraduate institution during the internship summer",
+     "实习当年夏季须在本科院校就读"),
+    (r"^The program(?:me)? is open to undergraduate students from universities worldwide who are currently "
+     r"pursuing a bachelor's degree(?=$|[.;]| in )",
+     "Currently studying for a bachelor’s degree", "目前在读学士学位课程"),
+    (r"^The (?:(?-i:[A-Z][\w-]*) ){0,4}(?:school|program(?:me)?) is designed for upper-level undergraduate students "
+     r"and early graduate students(?=$|[.;]| interested in )",
+     "Intended for upper-level undergraduates and early-stage graduate students",
+     "面向本科高年级和研究生低年级学生"),
+    (r"^The (?:school|program(?:me)?) is intended for final-year undergraduate students, graduate students, "
+     r"and postdoctoral researchers(?=$|[.;]| in )",
+     "Intended for final-year undergraduates, graduate students and postdocs",
+     "面向本科最后一年学生、研究生及博士后"),
     (rf"{_START}{_MUST}be full-time undergraduates,? and have at least one academic term remaining "
      r"after the program(?:me)?(?=$|[.;])",
      "Full-time undergraduates with at least 1 term left after the programme",
@@ -132,6 +183,24 @@ _STUDY = (
 
 def _qualified_invitation(text: str) -> tuple[str, str] | None:
     """Keep the qualification attached to a complete invitation, never a standalone requirement."""
+    if re.fullmatch(
+        r"Applicants must be: Pursuing an undergraduate degree Graduating no sooner than December after "
+        r"the summer they participate\* (?:A US Citizen or Permanent Resident of the US )?\*Students who "
+        r"are graduating from a 2-year degree program(?:me)? are eligible to participate so long as they "
+        r"are enrolled and will start the remaining portion of a full bachelor's degree in the fall "
+        r"after their summer participation\.?", text, re.I,
+    ):
+        return ("No graduation before December of the programme year · Two-year degree graduates may "
+                "participate if enrolled to continue a bachelor’s degree starting that autumn",
+                "本科生最早于参加当年 12 月毕业。两年制学位毕业生如已注册并将在当年秋季续读本科，也可参加")
+    if re.fullmatch(
+        r"Undergraduates currently attending any US university and who have preferably completed their "
+        r"junior year by the beginning of the summer are eligible\. Highly qualified sophomore students "
+        r"will be considered as well\.?", text, re.I,
+    ):
+        return ("US university undergraduates · Completing year 3 by summer is preferred · "
+                "Strong second-year students also considered",
+                "美国大学本科在读，优先考虑夏季开始时已读完三年级者，也会考虑优秀的二年级学生")
     if m := re.fullmatch(
         r"You are encouraged to apply if you: Have completed your first year of medical school \(rising M2\) "
         r"at the ([A-Z]{2,12}) School of Medicine\. Have a career interest in oncology and cancer research\. "
@@ -170,6 +239,24 @@ def study_requirements(eligibility: str) -> tuple[str, str] | None:
         text = m["study"]
     if not text or has_navigation(text):
         return None
+    if routes := undergraduate_routes(text):
+        if cutoff := _safe_parse_date(f"1 {routes['month']} {routes['year']}"):
+            return (f"Age {routes['age']}+ at the start · Graduation in {routes['month']} {routes['year']} or later "
+                    "· Check separate NCA rules",
+                    f"开始时须满 {routes['age']} 岁，毕业时间不早于 {cutoff.year} 年 {cutoff.month} 月。NCA 渠道另查条件")
+    if m := re.fullmatch(
+        r"(?:Applicants must meet the following criteria: ){1,2}"
+        r"Be a rising sophomore, junior, or senior undergraduate student, or a student in their final year "
+        r"at a community college\. Have a major in a STEM discipline \(science, technology, engineering, "
+        r"or mathematics\)\. Be in good academic standing, with a minimum GPA of ([1-4]\.\d)\. "
+        r"Be enrolled as a full-time student and not concurrently participate in summer courses or another "
+        r"summer research program at [A-Z][a-z]+ or another institution during the program\. "
+        r"Be available to commit ([1-9]\d?) hours per week to the research program\.", text,
+    ):
+        return (f"Full-time STEM, GPA ≥ {m[1]} · Entering years 2–4 or final year at community college · "
+                f"{m[2]} h/week, no concurrent summer courses or research programmes",
+                f"全日制 STEM 专业，GPA ≥ {m[1]}，即将升入本科二至四年级或在社区学院读最后一年。"
+                f"每周 {m[2]} 小时，期间不得兼修暑课或参加其他暑研")
     if invitation := _qualified_invitation(text):
         return invitation
     # This footnote defines the region, not the continuation-of-study requirement.
@@ -191,7 +278,7 @@ def study_requirements(eligibility: str) -> tuple[str, str] | None:
                 "college, entering years 2–4 · No graduate, medical or post-baccalaureate students",
                 "开始时须满 18 岁，在大西雅图地区本科、社区或技术学院就读，学业良好且将升入二至四年级。"
                 "研究生、医学生和本科毕业后进修生不符合条件")
-    if sum(len(rule.findall(text)) for rule in (_FALL, _CUTOFF, _REMAINING)) > 1:
+    if len(set(re.findall(r"\b20\d\d\b", text))) > 1 or sum(len(rule.findall(text)) for rule in _TIMINGS) > 1:
         return None
     age = None
     stage = _timing(text)

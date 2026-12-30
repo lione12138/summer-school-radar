@@ -33,6 +33,13 @@ _ACCESS = {
                                   "从申请到项目结束须保持正式的机构隶属关系"),
     "asia_pacific_audience": ("For applicants in Asia-Pacific · Check the regional criteria",
                               "面向亚太地区申请人，请核对地区范围"),
+    "visiting_undergraduates": ("For undergraduates from other institutions", "面向外校本科生"),
+    "us_study_routes": (
+        "Undergraduates at US institutions, or US citizens, nationals or permanent residents studying abroad · "
+        "Saudi students may qualify through NCA · Admitted student visa holders must apply for CPT or OPT before the start",
+        "在美国院校读本科，或在美国境外读本科且为美国公民、国民或永久居民。沙特学生可另查 NCA 合作渠道。"
+        "持学生签证的录取者须在项目开始前向所在院校申请 CPT 或 OPT",
+    ),
     "us_status_or_study": ("US citizen, permanent resident or student at a US institution",
                            "须为美国公民、永久居民，或在美国院校就读"),
     "nationality_priority": ("Preference by nationality or region", "部分国籍或地区的申请者优先"),

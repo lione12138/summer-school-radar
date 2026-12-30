@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import re
 
-from .registered_audience import us_status_or_study
+from .registered_audience import _VISITING, us_status_or_study
 
 
 # An invitation to applicants, not to speakers or scholarship recipients.
@@ -219,9 +219,39 @@ _ITEM_BREAK = re.compile(
 )
 
 
+# These clauses belong together. In particular the exception for applicants at
+# institutions outside the US must survive alongside the normal enrolment rule.
+_STUDY_ROUTES = re.compile(
+    r"(?:You are interested in research in interdisciplinary software engineering\. "
+    r"You have demonstrated success in introductory undergraduate computer science courses\. )?"
+    r"You are currently an undergraduate student at an institution of higher education in the United States "
+    r"\(or you are a US Citizen, US National, or US Permanent Resident and currently enrolled as "
+    r"an undergraduate student at an institution of higher education outside the United States\)\. "
+    r"You will graduate in (?P<month>January|February|March|April|May|June|July|August|September|October|November|December) "
+    r"(?P<year>20\d{2}) or later\. You will be at least (?P<age>1[6-9]|2[01]) years old when the program starts\. "
+    r"Additionally, Saudi students who meet certain criteria may be eligible for the (?P<program>[A-Z]{2,12}) "
+    r"program through a partnership with the NCA\. Please review the NCA Partnership requirements to determine "
+    r"your eligibi{1,2}lity\. Unfortunately high school students and foreign nationals studying at non-US "
+    r"institutions \(except NCA candidates\) are not eligible for (?P=program)\. "
+    r"If you are on a student visa and you are accepted to (?P=program), you will need to apply for CPT or OPT "
+    r"at your home institution before the program starts\."
+)
+
+
+def undergraduate_routes(quote: str) -> re.Match[str] | None:
+    return _STUDY_ROUTES.fullmatch(quote.replace("U.S.", "US")) if "NCA Partnership" in quote else None
+
+
 def access_flags(eligibility: str) -> list[str]:
     """Return distinct hints in a stable order. Silence never implies unrestricted access."""
     original = " ".join((eligibility or "").split())
+    if re.match(r"Eligibility requirements for each funding source (?:is|are) listed below\b", original, re.I):
+        # Citizenship and enrolment in the following lists apply to awards only.
+        return []
+    if _VISITING.fullmatch(original):
+        return ["visiting_undergraduates"]
+    if undergraduate_routes(original):
+        return ["us_study_routes"]
     if us_status_or_study(original):
         return ["us_status_or_study"]
     # The final period also ends the sentence before a separate visa note.
