@@ -71,7 +71,9 @@ _PARTICIPATION_CHARGE = re.compile(
 # heading and its year. Neither that rate nor a concession for a selected
 # group establishes the ordinary course price.
 _NONSTANDARD_PRICE = re.compile(
-    r"\b(?:(?:estimated )?(?:accommodation|housing|lodging|living)(?: and living)? costs?\s*:\s*"
+    rf"(?<!\w)(?:application fee\s*:?\s*(?:of\s+|is\s+|there is an?\s+)?{_COUNTRY_PRICE}"
+    rf"|(?:{_COUNTRY_PRICE})\s+fee to submit an? (?:online )?application\b"
+    r"|(?:estimated )?(?:accommodation|housing|lodging|living)(?: and living)? costs?\s*:\s*"
     rf"(?:about |approximately )?{_COUNTRY_PRICE}\s*(?:per\s+|/)(?:day|night|week|month)\b"
     rf"|selected (?:participants|students|applicants) pay a reduced (?:registration |participation )?fee of "
     rf"{_COUNTRY_PRICE}(?!\w))", re.I,
@@ -237,6 +239,9 @@ def _without_other_payments(text: str) -> str:
 
 def fee_conflicts_with_evidence(fee: str, evidence: str) -> bool:
     """Reject a bare amount taken only from a non-tuition clause by the model."""
+    if charge := _itemized_charge(evidence):
+        return (not charge["fee"] or _fee_currency(fee) != _fee_currency(charge["fee"])
+                or _fee_to_eur(fee, _IDENTITY_RATES) != _fee_to_eur(charge["fee"], _IDENTITY_RATES))
     if _non_fee_payment(fee) or _non_fee_payment(evidence):
         return True
     if _NONSTANDARD_PRICE.search(evidence):
@@ -251,8 +256,60 @@ def fee_conflicts_with_evidence(fee: str, evidence: str) -> bool:
     return any(_parse_amount(n) not in allowed for n in numbers)
 
 
-def required_participant_fee(text: str) -> dict:
+_IDENTITY_RATES = {"financial_access": {"approximate_currency_to_eur": dict.fromkeys(SUPPORTED_FEE_CURRENCIES, 1)}}
+_ITEMIZED_TOTAL = re.compile(
+    rf"\bProgram(?:me)? Fees? \((20\d\d)\) Tuition ({_PRICE}) Transcript Fee\*? ({_PRICE}) "
+    rf"Health (?:&|and) Evacuation Insurance ({_PRICE}) Room (?:&|and) Board ({_PRICE}) "
+    rf"TOTAL:\s*({_PRICE})(?!\w|[,.]\d)", re.I,
+)
+
+
+def _itemized_charge(text: str, start: date | None = None) -> dict:
+    """A single edition, one currency, and a total reconciled with every line item."""
+    if not re.search(r"\bProgram(?:me)? Fees? \(20\d\d\) Tuition\b", text, re.I):
+        return {}
+    blocks = list(_ITEMIZED_TOTAL.finditer(text))
+    problem = {"fee": "", "source_conflicts": ["Unverified programme fee total or edition."]}
+    if len(blocks) != 1 or len(re.findall(r"\bProgram(?:me)? Fees? \(20\d\d\)", text, re.I)) != 1:
+        return problem
+    block = blocks[0]
+    if start and int(block[1]) != start.year:
+        return problem
+    prices = block.groups()[1:]
+    amounts = [_parse_amount(re.sub(r"^[^\d]+", "", token)) for token in prices]
+    if (len({_fee_currency(token) for token in prices}) != 1 or not all(amounts)
+            or len(re.findall(r"\bTOTAL:", text, re.I)) > 1
+            or round(sum(amounts[:-1]), 2) != amounts[-1]):
+        return problem
+    return {"fee": prices[-1], "fee_evidence": block[0]}
+
+
+def required_participant_fee(text: str, *, start: date | None = None) -> dict:
     """Use a complete payment instruction before loose fee headings or table cells."""
+    if charge := _itemized_charge(text, start):
+        return charge
+    # A rate without an exchange reference cannot be treated as an unstated price.
+    vat = re.search(r"\bPricing VAT Incl\.?\s*=\s*(R\s*\d[\d,]*\.\d{2})\b", text, re.I)
+    if vat:
+        return {"fee": vat[1], "fee_evidence": vat[0],
+                "source_conflicts": ["Listed price has no verified currency conversion."]}
+    # A student-only exemption does not waive the ordinary participant price.
+    tier = re.search(r"\bThe course is free of charge for [^.;]{2,85} students\. "
+                     rf"Postdoc and non-academic participation costs ({_PRICE})\.(?=\s|$)", text, re.I)
+    if tier:
+        return {"fee": tier[1], "fee_evidence": tier[0]}
+    # Match a label only if the later payment instructions confirm the same
+    # charge for training and board. Do not price a deposit or a nightly rate.
+    package = re.search(rf"\bFee ({_COUNTRY_PRICE}) [–-] full board and lodging for (\d+) nights?, training\b",
+                        text, re.I)
+    if package:
+        instructions = list(re.finditer(
+            rf"\bcontribution fee of ({_COUNTRY_PRICE}) covering full accommodation and meals "
+            r"for \d+ days? / (\d+) nights?, plus training\b[^.]{0,100}\.", text, re.I,
+        ))
+        if len(instructions) != 1 or instructions[0].groups() != package.groups():
+            return {"fee": "", "source_conflicts": ["Unconfirmed course package price."]}
+        return {"fee": package[1], "fee_evidence": instructions[0][0]}
     deposit = re.search(r"\b(?:non-refundable )?application fee of (?:[$€£]|USD |EUR |GBP )[\d,]+"
                         r"\. For tuition and housing information, see [^.]{2,110}\.", text, re.I)
     if deposit:
@@ -310,6 +367,8 @@ def required_participant_fee(text: str) -> dict:
 
 
 def _extract_fee(text: str) -> str:
+    if charge := _itemized_charge(text):
+        return charge["fee"]
     # Normalize a common spelled-out currency before applying the existing
     # amount grammars (for example, "1,000 Euro").
     text = re.sub(r"\beuros?\b", "EUR", text, flags=re.IGNORECASE)
@@ -426,10 +485,9 @@ def _course_fee_table_fee(text: str) -> str:
         flags=re.IGNORECASE,
     )
     fees: list[tuple[float, str]] = []
-    identity_rates = {"financial_access": {"approximate_currency_to_eur": {currency: 1 for currency in SUPPORTED_FEE_CURRENCIES}}}
     for token in tokens:
         fee = clean_space(token)
-        amount = _fee_to_eur(fee, identity_rates)
+        amount = _fee_to_eur(fee, _IDENTITY_RATES)
         if amount is not None and amount >= 20:
             if len(tokens) == 1 and (tax := re.search(re.escape(token) + r"\s*\(incl\.\s*(?:GST|VAT)\)", block, re.I)):
                 fee = clean_space(tax[0])
@@ -452,7 +510,7 @@ def _participant_fee(text: str) -> str:
             if any(word in context for word in ("room", "board", "housing", "accommodation", "hotel")):
                 continue
             fee = clean_space(match.group(1)).rstrip(" .;,")
-            amount = _fee_to_eur(fee, {"financial_access": {"approximate_currency_to_eur": {currency: 1 for currency in SUPPORTED_FEE_CURRENCIES}}})
+            amount = _fee_to_eur(fee, _IDENTITY_RATES)
             # Fee tables often have a first column like "1 course"; a regex can
             # accidentally capture "1 €" from "1 € 210,00". That is a row label,
             # not a participant fee.

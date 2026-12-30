@@ -29,6 +29,11 @@ recheck_windows:
     end: "2027-01-15"
     urls:
       - https://euroma.org/euroma-summer-school-2027-applications-are-now-open/
+  # Time-limited university calls, queued only after closer winter deadlines.
+  - start: "2027-01-11"
+    end: "2027-01-22"
+    urls:
+      - https://www.cirgeo.unipd.it/earthsensinglab/earth-sensing-summer-school.html/index2027.html
 # Each nested pair occupies one slot. Use one wording for both engines
 # over eight completed scans. With one engine, change after four scans.
 queries:

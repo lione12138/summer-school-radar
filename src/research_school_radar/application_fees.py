@@ -151,7 +151,11 @@ def fee_note(candidate: Candidate, terms: FinancialTerms, quote: str) -> tuple[s
     if candidate.fee_evidence and quote != " ".join(candidate.fee_evidence.split()):
         return None
     if terms.fee_eur == 0:
-        return None if terms.fee_options else _free(fee, quote)
+        if terms.fee_options:
+            return None
+        if candidate.fee_eur == 0 and (rates := student_prices(candidate)):
+            return rates
+        return _free(fee, quote)
     if exemption := student_exemption(candidate):
         kind, group = exemption
         name = "注册费" if kind == "registration" else "参与费"

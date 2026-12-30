@@ -38,6 +38,7 @@ FUNDING_PATTERNS = {
     "salary": r"\b(?:students?|participants?|fellows?) (?:will )?receive (?:an? )?(?:daily |monthly )?salary\b",
     "travel grant": (
         r"travel grant[s]?|travel bursar(?:y|ies)|travel support"
+        r"|travel (?:&|and) accommodation grants are available for a limited number of participants"
         r"|reimbursement of (?:their )?travel (?:costs?|expenses?)"
         r"|travel(?:\s*(?:&|and)\s*subsistence|\s+costs?)?[^.\n]{0,30}"
         r"(?:covered|reimbursed|claimed back)"
@@ -249,6 +250,15 @@ def extract_candidate(page: Page, profile: dict, *, as_of: date | None = None,
     from .edition_links import registered_single_page
 
     single = registered_single_page(page)
+    if single and "aria-controls" in page.html and "Summer Research Program [Application" in page.text:
+        from .research_panels import summer_panel
+        if intake := summer_panel(page):
+            scoped, fields = intake
+            return _extract_candidate(scoped, profile, as_of=as_of, skips=skips,
+                                      verified_intake=False, research_fields=fields)
+        if skips is not None:
+            skips.setdefault(page.source.name, []).append("unverified_research_panel")
+        return None
     reasons = {} if single else skips
     candidate = _extract_candidate(page, profile, as_of=as_of, allow_undated_discovery=allow_undated_discovery,
                                    skips=reasons, verified_intake=False)
@@ -502,7 +512,7 @@ def _extract_candidate(page: Page, profile: dict, *, verified_intake: bool, as_o
     topics = classification.primary + classification.secondary
     with evaluation_date(as_of):
         eligibility = str(overrides.get("eligibility") or programme_audience(text))
-    if "fee" not in overrides and (charge := required_participant_fee(text)):
+    if "fee" not in overrides and (charge := required_participant_fee(text, start=start)):
         if "source_conflicts" in charge:
             charge["source_conflicts"] = [*overrides.get("source_conflicts", []), *charge["source_conflicts"]]
         overrides.update(charge)
@@ -763,6 +773,7 @@ def _funding_offer_evidence(text: str) -> str:
     # award ceiling. Keep both together instead of presenting a universal offer.
     limited = re.search(
         r"\b(?:Financial assistance is available to a limited number of participants|"
+        r"Travel (?:&|and) accommodation grants are available for a limited number of participants|"
         r"Limited financial assistance is provided by [^.\n]{1,120} in the form of travel grants?|"
         r"A limited number of [^.\n]{0,65}(?:registration grants?|travel grants?|scholarships?|bursaries)"
         r" (?:is|are) available)"

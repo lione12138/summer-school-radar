@@ -7,6 +7,15 @@ from .models import Candidate
 
 
 _AMOUNT = r"[1-9]\d{0,4}"
+STUDENT_BURSARY = "No cost to students and travel bursaries available"
+_SCHOOL = r"[\w ’'-]{2,70} \([A-Za-z -]{2,40}\)"
+PARTNER_EXEMPTION = re.compile(
+    r"Registration is free for students from the following participating universities: "
+    rf"(?P<schools>{_SCHOOL}(?:, {_SCHOOL}){{0,7}} and (?:the )?{_SCHOOL})\. "
+    rf"The registration fee for students from universities other than the listed above is € ?(?P<normal>{_AMOUNT})\. "
+    r"The registration fee includes ?: [^.;]{2,68}, lunches, [^.;]{3,85}\. Please note that the costs associated with travel "
+    r"and accommodation are not included in the registration fee and should be covered by the participants themselves\b"
+)
 _FEES = re.compile(
     rf"Normal fees for attending the Programme run into €(?P<normal>{_AMOUNT})/person\. "
     rf"For (?P<a>[A-Z]{{2,10}}) students only the fees run into €(?P<first>{_AMOUNT})/person\. "
@@ -34,6 +43,17 @@ def verified_tariff(quote: str) -> re.Match | None:
 
 
 def affiliate_prices(candidate: Candidate) -> tuple[str, str] | None:
+    if (not candidate.funding_available and not candidate.funding_scope and not candidate.funding_evidence
+            and (rates := PARTNER_EXEMPTION.fullmatch(candidate.fee_evidence))):
+        normal = "€" + rates["normal"]
+        if candidate.fee != normal or candidate.fee_eur != int(rates["normal"]):
+            return None
+        universities = re.sub(r" \([A-Za-z -]+\)", "", rates["schools"])
+        schools = re.split(r", | and (?:the )?", universities)
+        return (
+            f"Registration {normal} · Free for students at {universities} · Travel and lodging at your expense",
+            f"注册费 {normal} · {'、'.join(schools)} 的学生免注册费 · 差旅和住宿自理",
+        )
     if (candidate.funding_available is True or candidate.funding_evidence or candidate.funding_scope
             or not (rates := verified_tariff(candidate.fee_evidence))
             or candidate.fee != "€" + rates["normal"] or candidate.fee_eur != int(rates["normal"])):

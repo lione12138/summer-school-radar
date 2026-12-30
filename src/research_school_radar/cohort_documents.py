@@ -5,13 +5,123 @@ from dataclasses import replace
 import re
 from urllib.parse import urlsplit
 
-from .date_extraction import _NAMED_DATE, _WEEKDAY, _WEEKDAYS, _date_ranges, _jsonld_events, _safe_parse_date
+from .date_extraction import _NAMED_DATE, _WEEKDAY, _WEEKDAYS, _all_deadlines, _date_ranges, _jsonld_events, _safe_parse_date
 from .edition_links import _links, _usable, visible_programme_html
 from .evidence import record_origin
-from .extract import _deadline_status, _extract_candidate
+from .extract import _applications_closed, _applications_not_open, _deadline_status, _extract_candidate, _region_priority
+from .fee_extraction import _fee_to_eur
 from .models import Candidate, Page
+from .parse import is_excluded_programme
 from .stipend_terms import HOUSING, PAY, PAY_MIX, WEEKS
+from .topic_taxonomy import classify_topics
 from .utils import clean_space
+
+
+def _campus_calendar(programme: str, call: str, code: str, city: str):
+    """One active track. Require independent end points and a repeated student cutoff."""
+    schedules = _date_ranges(programme)
+    cutoffs = _all_deadlines(call)
+    if (len(schedules) != 1 or len(cutoffs) != 1 or _date_ranges(call)
+            or _all_deadlines(programme) or programme.count("Program Period") != 1):
+        return
+    start, end, period = schedules[0]
+    due, _ = cutoffs[0]
+    year = start.year
+    days = (end - start).days + 1
+    title = f"{code} {city}"
+    track = re.search(rf"\b{year} {re.escape(title)} will offer a program with this schedule "
+                      rf"\(only Program ([A-Z])\): Program Period \1 {re.escape(period)} \({days} days\)", programme)
+    stamp = f"{_WEEKDAYS[due.weekday()].title()}, {due:%B} {due.day}, {due.year}"
+    deadline = re.search(rf"\bThe application deadline is {re.escape(stamp)} at "
+                         r"((?:[01]\d|2[0-3]):[0-5]\d) Japan time\b", call)
+    if (not track or not deadline or not due < start <= end or end.year != year
+            or call.casefold().count("application deadline") != 2 or call.count(stamp) != 2
+            or f"Application deadline {stamp} at {deadline[1]} Japan time" not in call
+            or f"{due:%B} {due.day}, {deadline[1]} Application submission deadline" not in programme
+            or f"Applications for {code} {year} are now open" not in call
+            or f"{start:%B} {start.day} Start of {title} {year} {end:%B} {end.day} End of {title} {year}" not in programme):
+        return
+    return dict(start_date=start, end_date=end, duration_days=days, duration_evidence=track[0],
+                deadline=due, deadline_status=_deadline_status(due), deadline_evidence=deadline[0])
+
+
+def campus_internship(root: Page, application: Page, details: Page, profile: dict) -> Candidate | None:
+    """The registered hub identifies the lab programme. Only the linked tuition
+    and schedule page can establish awards; a follow-on degree is a separate offer.
+    """
+    title = re.fullmatch(r"Summer Internship Program in ([A-Z]\w+) \(([A-Z]{3,10}) \1\)｜"
+                         r"([^｜]+, The University of [A-Z][\w ]+)", root.title)
+    if not title or details.title != "Program｜" + title[3] or application.title != "How to Apply｜" + title[3]:
+        return None
+    city, code, host = title.groups()
+    texts = []
+    for p in (root, details, application):
+        doc = visible_programme_html(p)
+        if len(doc.select("main")) != 1 or _jsonld_events(p.html):
+            return None
+        body = clean_space(doc.main.get_text(" "))
+        if (not body or body not in p.text or _applications_closed(p.text) or _applications_not_open(p.text)
+                or re.search(r"\b(?:closed|cancelled|postponed|extended|remote|hybrid|virtual|no longer|"
+                             r"online only|not guaranteed|subject to availability|additional fees?)\b", p.text, re.I)):
+            return None
+        if p is root:
+            links = list(_links(p, soup=doc.main))
+            if ([url for url, label in links if label == "program"] != [details.url]
+                    or [url for url, label in links if label == "how to apply"] != [application.url]):
+                return None
+        texts.append(body)
+    home, programme, call = texts
+    calendar = _campus_calendar(programme, call, code, city)
+    summary = re.match(rf"{code} {city} provides hands-on research internship [^.]{{1,140}}\..{{1,300}}?"
+                       r"a (\w+)-week summer program for [^.]{1,80}undergraduate students\..{1,130}?"
+                       r"All participants will be assigned to a laboratory [^.]{1,120}conduct a research project "
+                       r"under the guidance of [^.]{1,100}\.", home)
+    eligibility = re.search(r"\bParticipants must be in their undergraduate program at an overseas college or university "
+                            r".{1,335}?Participants are required to participate in all activities including classes, "
+                            rf"laboratory work, and special events organized by {code}\.", programme)
+    attendance = re.search(rf"\b{code} {city} participants are to be housed in a designated accommodation by the Program\. "
+                           r"They must check in [^.]{1,130}\.", programme)
+    price = re.search(r"\bParticipation Fee (JPY [1-9]\d{0,2}(?:,\d{3})+) Note: This fee must be remitted "
+                      r"by the designated date\. Please be advised that the fee is non-refundable once paid, "
+                      r"regardless of the reason\.", programme)
+    award = re.search(rf"\b\w+ provides a {code} scholarship and accommodation to participants\. "
+                      rf"{code} scholarship amount JPY [1-9]\d{{0,2}}(?:,\d{{3}})+(?![\d,.])", programme)
+    if (not calendar or not summary or not eligibility or not attendance or not price or not award
+            or not 0 <= WEEKS.get(summary[1], 0) * 7 - calendar["duration_days"] <= 2
+            or f"Apply through the {code} online application system" not in call
+            or "will not have completed their bachelor's (equivalent level) degree program" not in eligibility[0]
+            or "considering matriculating to graduate level study" not in eligibility[0]
+            or "Arrive in Japan and check into the designated accommodation" not in programme
+            or f"{city} campus" not in programme or programme.casefold().count("participation fee") != 1
+            or programme.casefold().count("scholarship amount") != 1
+            # An insurance exclusion is not a withdrawn scholarship or room.
+            or re.search(r"\b(?:tuition|fees?|scholarship) (?:of |is )?(?:JPY|\d)|"
+                         r"\b(?:accommodation|housing|scholarship|funding)(?: (?:costs?|places?))? "
+                         r"(?:(?:is|are|will be) )?not (?:covered|available|provided)|"
+                         r"\bno (?:scholarship|funding|accommodation)\b", programme.replace(price[0], "") + " " + call, re.I)
+            or is_excluded_programme(programme.replace("bachelor's (equivalent level) degree program", ""))
+            or is_excluded_programme(call)):
+        return None
+    name = root.title.partition("｜")[0]
+    topics = classify_topics(name, summary[0], profile.get("preferred_topics", []))
+    row = Candidate(
+        **calendar, title=name, organizer=host, type="summer_research_programme",
+        source_layer=root.source.layer, registry_id=root.source.source_id,
+        region_priority=_region_priority(root.source.region, profile), source_url=root.url,
+        application_link=application.url, mode="in-person", mode_evidence=attendance[0],
+        location=f"{city}, Japan", eligibility=eligibility[0], target_level="undergraduate",
+        fee=price[1], fee_eur=_fee_to_eur(price[1], profile), fee_evidence=price[0],
+        funding_available=True, funding_type=["scholarship", "accommodation support"],
+        funding_evidence=award[0], funding_scope=award[0], summary=summary[0],
+        topic_keywords=topics.primary + topics.secondary, primary_topics=topics.primary,
+        secondary_topics=topics.secondary, topic_evidence=topics.evidence, recommendation_reason="", risk_points="",
+    )
+    for field in ("duration", "start_date", "end_date", "eligibility", "mode", "location", "fee", "funding", "funding_scope"):
+        record_origin(row, field, details.url)
+    for field in ("deadline", "application_link"):
+        record_origin(row, field, application.url)
+    row.evidence_excerpts["location"] = attendance[0]
+    return row
 
 
 def _documents(root, application, details):

@@ -409,6 +409,10 @@ def labelled_call(page: Page) -> dict:
     periods = _date_ranges(text)
     if len(periods) > 1:
         return {}
+    if periods and ("lab activities at the" in text or "following participating universities:" in text):
+        from .campus_call import campus_terms
+        if terms := campus_terms(page, soup, periods[0]):
+            return terms
     if periods and re.search(r"\bEvent (?:From|Start) Date\b", text, re.I):
         from .registered_schedule import course_event
         if event := course_event(page, soup, text, periods[0]):
@@ -543,4 +547,7 @@ def labelled_call(page: Page) -> dict:
                           r"they are U\.S\. citizens or permanent residents of the U\.S\.)?", text)
         if entry:
             result["eligibility"] = entry[0]
+        if len(periods) == 1 and set(result) <= {"organizer"} and "https://etap.nsf.gov/award/" in page.html:
+            from .etap_terms import etap_terms
+            result.update(etap_terms(page, soup, text, periods[0]))
     return result

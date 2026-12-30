@@ -10776,3 +10776,96 @@ sources:
     keywords: [Roman archaeology, field research]
     notes: Archaeology programme in Portugal with two-, three- and five-week options. Verify the fee and availability of each session.
     notes_zh: 葡萄牙圣苏珊娜考古项目分两周、三周和五周班，核对各期费用与剩余名额。
+  - name: University of Waterloo Institute for Quantum Computing
+    health_id: waterloo-useqip
+    url: https://uwaterloo.ca/institute-for-quantum-computing/outreach/useqip
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: waterloo-useqip
+    follow_links: false
+    keywords: [quantum information, experimental physics]
+    notes: Check the undergraduate school deadline separately from the reference deadline and the optional research placement.
+    notes_zh: 区分本科量子信息实验课程、推荐信截止日与后续可选研究项目。
+  - name: KU Leuven
+    health_id: leuven-education
+    url: https://www.kuleuven.be/english/summer-schools/history-of-education
+    layer: 1
+    region: continental Europe
+    source_type: research_training_provider
+    programme_key: leuven-education
+    follow_links: false
+    keywords: [history of education, educational research]
+    notes: Use the campus school dates. Check the list of participating universities for fee exemptions.
+    notes_zh: 教育史暑校以到校课程为准，按当届合作院校名单核对注册费减免。
+  - name: University of Washington Institute for Protein Design Summer Research Program
+    health_id: uw-ipd
+    url: https://www.ipd.uw.edu/undergraduate-research/
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: uw-ipd
+    follow_links: false
+    keywords: [protein design, biochemistry, undergraduate research]
+    notes: Check the summer cohort separately from autumn and academic-year research placements.
+    notes_zh: 蛋白质设计暑研单独核对夏季学期的起止时间、津贴和差旅责任。
+  - name: University of Tokyo Summer Internship Program in Kashiwa
+    health_id: utsip-kashiwa
+    url: https://www.k.u-tokyo.ac.jp/en/education/for_undergraduate/
+    layer: 1
+    region: East Asia
+    source_type: research_training_provider
+    programme_key: utsip-kashiwa
+    follow_links: false
+    evidence_urls:
+      programme: https://www.k.u-tokyo.ac.jp/en/education/for_undergraduate/utsip/
+      application: https://www.k.u-tokyo.ac.jp/en/education/for_undergraduate/how_to_apply/
+    keywords: [interdisciplinary research, undergraduate research]
+    notes: Check current programme tracks, applicant status and support against the call and application instructions.
+    notes_zh: 柏校区暑研核对当届开放期次、在读身份、项目费和奖学金。
+  - name: Middle Tennessee State University Raider REU
+    health_id: mtsu-raider
+    url: https://urc.mtsu.edu/raider-reu/
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: mtsu-raider
+    follow_links: false
+    keywords: [STEM education, undergraduate research]
+    notes: Verify residence, eligibility and the timing of stipend payments, including any later presentation.
+    notes_zh: 核对住宿、申请资格和分期津贴的发放条件，包括结项后的汇报。
+  - name: Northern Arizona University Astronomy REU
+    health_id: nau-astro
+    url: https://in.nau.edu/astro-reu/
+    layer: 1
+    region: North America
+    source_type: research_training_provider
+    programme_key: nau-astro
+    follow_links: false
+    keywords: [astronomy, undergraduate research]
+    notes: Check the campus dates and the current application portal for the supervised astronomy programme.
+    notes_zh: 核对天文学暑研的在校时段与当届申请入口。
+  - name: University of Florence
+    health_id: florence-research-methodology
+    url: https://researchmethodologyws.org/
+    layer: 1
+    region: continental Europe
+    source_type: research_training_provider
+    programme_key: florence-research-methodology
+    follow_links: false
+    evidence_urls:
+      application: https://researchmethodologyws.org/registration
+    keywords: [research methodology, urban studies, spatial planning]
+    notes: Match the registration deadline across both pages. Keep cancellations and optional closing credits separate.
+    notes_zh: 核对研究方法冬校的报名截止日，另行标明取消登记期限和可选结课讲座。
+  - name: Vienna Global Forum
+    health_id: vienna-global-futures
+    url: https://viennaglobalforum.org/summer-school/
+    layer: 1
+    region: continental Europe
+    source_type: research_training_provider
+    programme_key: vienna-global-futures
+    follow_links: false
+    keywords: [international development, global studies]
+    notes: Check the current student tariff and the separate need-based travel and accommodation application.
+    notes_zh: 核对学生收费和单独申请的差旅住宿补助、经济需求说明及优先地区。

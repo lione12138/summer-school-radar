@@ -43,7 +43,11 @@ def verified_student_rates(quote: str) -> re.Match | None:
     return None
 
 
-SELF_PAID_TRAVEL = re.compile(_PAYMENT + _TRAVEL, re.I)
+SELF_PAID_TRAVEL = re.compile(
+    _PAYMENT + _TRAVEL +
+    r"|\btravel to and from [\w '-]{2,35}, [A-Z]{2}, is not covered by the program(?:me)? "
+    r"and is the responsibility of the (?:student|participant)\b", re.I,
+)
 FREE_PARTICIPATION = re.compile(
     r"\bParticipation in the (?:(?:summer|winter|spring|autumn) school|school|conference|course) is free of charge\s*\.",
     re.I,
@@ -136,6 +140,11 @@ SCHOLAR_TRAVEL = re.compile(
     r"Receipts and reimbursement claim forms will need to be provided\."
 )
 
+RESIDENTIAL_STIPEND = re.compile(
+    r"\bThe total stipend is \$[1-9][\d,]*, and each student will be eligible to receive up to "
+    r"\$[1-9][\d,]* in travel expense reimbursement\. Housing is included with the program, "
+    r"and room choices are based on availability at the ([A-Z]{2,8}) dorms \(i\.e\. single or shared rooms\)\."
+)
 _HOUSING_PROMISE = re.compile(
     r"(?:Additionally, )?(?:students|participants|interns) (?:will )?receive free housing|"
     r"(?:Stipends, Lodging, and Travel Expenses: )?(?:students|participants|interns) will receive "
@@ -232,6 +241,10 @@ def benefit_facts(text: str) -> tuple[BenefitFact, ...]:
                              r'|,\s*(?=travel\b|meals\b|accommodation\b)', text, flags=re.I):
         payment = _SELF_PAID_COSTS.search(sentence)
         included = FEE_INCLUSION.search(sentence)
+        if (re.fullmatch(r"The program(?:me)? covers housing costs\.", sentence, re.I)
+                or re.fullmatch(r"\w+ provides a [A-Z]{3,10} scholarship and accommodation to participants\.", sentence)):
+            facts.append(BenefitFact("accommodation", "covered", sentence))
+            continue
         package = CAMPUS_AWARD.search(sentence)
         if package and re.search(r"\b(?:not|never|no|formerly|last year)\b", sentence[:package.start()], re.I):
             package = None

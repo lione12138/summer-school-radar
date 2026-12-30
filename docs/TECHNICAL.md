@@ -2235,7 +2235,7 @@ separate grant applications and conference travel distinct in both languages.
 
 ### Registered evidence and dates on sparse calls
 
-There are 1,001 active sources. For registered undergraduate research
+There are 1,009 active sources. For registered undergraduate research
 programmes such as BMCC, inferring in-person attendance requires a unique
 campus location, matching project dates, arranged housing and travel evidence.
 An arrangement alone establishes no fee waiver. The NSF application link
@@ -2247,6 +2247,17 @@ headings do not supply the venue. For a registered application offering
 separate on-site and remote tracks, the dates, title, physical venue, form
 options and eligibility must agree. Retain the original conditions on
 housing and travel. An unverified form cannot confirm the on-site track.
+
+For several research terms on one page, bind the heading to its own panel
+before reading the deadline, award and dates. When a university hub links
+to the programme and application documents, match the active track and
+year across all three. Distinguish reference, priority and cancellation
+dates from the student application cutoff.
+
+Check a programme bill against the sum of its items for the same edition
+and currency. A submission charge alone cannot establish tuition. Withhold
+conflicting totals and unconvertible VAT prices from the ordinary directory.
+Preserve conditions on partner exemptions, travel caps and staged payments.
 
 The economics school index has one
 registered edition page. Its unique open link, dates, reciprocal link, venue,

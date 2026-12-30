@@ -9,14 +9,14 @@ from dataclasses import asdict, dataclass
 import re
 from typing import TYPE_CHECKING
 
-from .affiliate_fees import affiliate_prices
+from .affiliate_fees import PARTNER_EXEMPTION, STUDENT_BURSARY, affiliate_prices
 from .residential_costs import shared_airfare
 from .fee_extraction import _fee_currency, _labelled_prices, _parse_amount
 from .stipend_terms import STATION_HOUSING, stipend_terms
 from .financial_evidence import (
     AWARD_RESTRICTION, FREE_PARTICIPATION, FREE_WITH_OWN_COSTS, MIXED_BOARD_OFFER, SELF_PAID_TRAVEL,
     COHORT_STIPEND, COHORT_TRAVEL, PARTNER_WAIVER, RESEARCH_STAY_AWARD, SCHOLAR_HOUSING, SCHOLAR_TRAVEL, STUDENT_EXEMPTION,
-    benefit_facts, benefit_status, dated_stipend, verified_student_rates,
+    RESIDENTIAL_STIPEND, benefit_facts, benefit_status, dated_stipend, verified_student_rates,
 )
 
 if TYPE_CHECKING:
@@ -195,7 +195,8 @@ def financial_terms(candidate: Candidate) -> FinancialTerms:
         status = 'not_offered'
     elif candidate.funding_available is not True or not candidate.funding_evidence.strip():
         status = 'unknown'
-    elif _CONDITIONAL.search(conditions) or _EXTERNAL_TRAVEL_GRANTS.fullmatch(candidate.funding_evidence.strip()):
+    elif (_CONDITIONAL.search(conditions) or _EXTERNAL_TRAVEL_GRANTS.fullmatch(candidate.funding_evidence.strip())
+          or candidate.funding_evidence.strip() == STUDENT_BURSARY):
         status = 'conditional'
     elif _SUPPORT_REFERRAL.search(candidate.funding_evidence):
         status = 'unknown'
@@ -224,7 +225,9 @@ def financial_terms(candidate: Candidate) -> FinancialTerms:
     accommodation = benefit_status(facts, 'accommodation')
     meals = benefit_status(facts, 'meals')
     travel = benefit_status(facts, 'travel')
-    if capped_travel and travel == "unknown":
+    if travel == "unknown" and (capped_travel or (
+            status == "conditional" and candidate.funding_evidence == STUDENT_BURSARY
+            and candidate.funding_scope in ("", STUDENT_BURSARY))):
         travel = "conditional"
     if (status == "offered" and accommodation == "covered" and travel == "unknown"
             and (housing := SCHOLAR_HOUSING.match(candidate.funding_evidence))
@@ -232,6 +235,14 @@ def financial_terms(candidate: Candidate) -> FinancialTerms:
             and housing["city"] == claim["city"]):
         travel = "conditional"
     # Scope can restrict one benefit without making every award competitive.
+    # Only the travel reimbursement is capped. Room type depends on
+    # availability, whereas the stipend and housing are explicitly included.
+    if (status == "conditional" and not candidate.funding_scope and not candidate.fee and candidate.fee_eur is None
+            and RESIDENTIAL_STIPEND.fullmatch(candidate.funding_evidence)
+            and getattr(candidate, "mode", "") == "in-person" and "stipend" in getattr(candidate, "funding_type", ())
+            and re.fullmatch(r"https://etap\.nsf\.gov/award/\d+/opportunity/\d+/?",
+                             getattr(candidate, "application_link", ""))):
+        status, accommodation, travel = "offered", "covered", "conditional"
     if (status == "conditional" and _SUMMER_STIPEND.fullmatch(candidate.funding_evidence)
             and re.fullmatch(r"The program covers the cost of the housing; however, participants whose "
                              r"home permanent address (?:is|are) within a \d+-mile radius of the "
@@ -271,6 +282,8 @@ def financial_terms(candidate: Candidate) -> FinancialTerms:
             meals = 'lunch_included'
     if affiliate_prices(candidate):
         meals = 'lunch_included'
+        if PARTNER_EXEMPTION.fullmatch(candidate.fee_evidence):
+            accommodation = travel = "not_covered"
     package = paid_room_and_board(candidate)
     if package:
         accommodation = meals = "included" if package == "lodging_charge" else package
@@ -333,6 +346,11 @@ def recommendation_funding(candidate: Candidate) -> bool:
 
 def student_prices(candidate: Candidate) -> tuple[str, str] | None:
     """Keep the general tariff when a discount or exemption only applies to specific students."""
+    if (candidate.fee == "No cost to students" and candidate.fee_eur == 0
+            and candidate.funding_available is True and candidate.funding_scope in ("", STUDENT_BURSARY)
+            and candidate.fee_evidence == candidate.funding_evidence == STUDENT_BURSARY):
+        return ("No fee for students · Travel bursaries available but not guaranteed",
+                "学生免项目费 · 可申请差旅补助，获资助情况以审核结果为准")
     if not candidate.fee or candidate.funding_available is True or not candidate.fee_eur:
         return None
     if affiliation := affiliate_prices(candidate):

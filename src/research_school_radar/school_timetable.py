@@ -8,7 +8,7 @@ from urllib.parse import urljoin
 
 from .affiliate_fees import verified_tariff
 from .date_extraction import _all_deadlines, _date_ranges, _jsonld_events, _MONTH_NAME, _safe_parse_date, _WEEKDAYS
-from .edition_links import _words, visible_programme_html
+from .edition_links import _links, _words, visible_programme_html
 from .evidence import record_origin
 from .models import Candidate, Page
 from .utils import clean_space
@@ -141,3 +141,63 @@ def school_timetable(root: Page, application: Page, schedule: Page, row: Candida
     record_origin(candidate, "mode", schedule.url)
     record_origin(candidate, "location", root.url)
     return candidate
+
+
+def registration_calendar(root: Page, registration: Page, row: Candidate) -> Candidate | None:
+    """Match a date-first announcement to the numeric cutoff on its registration page."""
+    from .extract import _applications_closed, _applications_not_open, _deadline_status
+    from .run_date import current_date
+
+    if (row.sessions or row.source_conflicts or not row.start_date or not row.end_date
+            or row.deadline or row.deadline_status == "closed" or row.fee_eur != 0
+            or row.funding_available or registration.url not in {url for url, _ in _links(root)}):
+        return None
+    main, form = map(visible_programme_html, (root, registration))
+    text, details = (clean_space(doc.get_text(" ")) for doc in (main, form))
+    combined = text + " " + details
+    if (_applications_closed(combined) or _applications_not_open(combined)
+            or re.search(r"\b(?:cancelled|postponed|closed|fully booked|waitlist|online.only|"
+                         r"hybrid|virtual|non.refundable|tuition fee)\b", combined, re.I)
+            or _jsonld_events(root.html) or _jsonld_events(registration.html)
+            or _date_ranges(details) or len(_date_ranges(text)) != 1):
+        return None
+    named = rf"{_MONTH_NAME} \d{{1,2}}, 20\d\d"
+    openings = list(re.finditer(rf"\b({named})\s*:\s*Applications for registration are officially open!", text))
+    cutoffs = list(re.finditer(rf"\b({named})\s*:\s*Application for registration deadline"
+                              r"(?: \(or before due to limited availability\))?", text))
+    if len(openings) != 1 or len(cutoffs) != 1 or combined.count("Application for registration deadline") != 2:
+        return None
+    opening, deadline = _safe_parse_date(openings[0][1]), _safe_parse_date(cutoffs[0][1])
+    if (not opening or not deadline or not opening < deadline < row.start_date
+            or f"Application for registration deadline {deadline:%d/%m/%Y}" not in details
+            or [d for d, _ in _all_deadlines(details)] != [deadline]
+            or any(d != deadline for d, _ in _all_deadlines(text))):
+        return None
+    # Require the live application control, not a cancellation or survey link.
+    links = [a for a in form.select("a[href]") if clean_space(a.get_text(" ")).lower() == "google form"]
+    if (len(links) != 1 or links[0].has_attr("disabled") or links[0].get("aria-disabled") == "true"
+            or not re.fullmatch(r"https://docs\.google\.com/forms/d/e/[\w-]+/viewform(?:\?[^# ]*)?", links[0]["href"])):
+        return None
+    period = re.escape(row.duration_evidence)
+    event = re.search(rf"\bThe (\d+(?:st|nd|rd|th) [\w -]{{2,65}} School) \({period}\)", text)
+    venue = re.search(rf"{period} ([A-Z][\w'-]+) about In {_MONTH_NAME} (20\d\d), "
+                      r"the (University of \1) will host\b", text)
+    fees = re.search(r"the registration is free of charge\. It includes [^.]{1,160}\. "
+                     r"It does not include: [^.]{1,220}\.", text)
+    audience = re.search(r"Attendees from all countries are welcome\. Master degree is a basic requirement\.", details)
+    mode = re.search(r"\bforward to meeting you in person[!.]", details)
+    closing = re.search(r"Participants who also attend the closing lecture on the (\d+)(?:st|nd|rd|th) "
+                        rf"({_MONTH_NAME}), receive \d+ additional Credits?", text)
+    if (not event or not venue or int(venue[2]) != row.start_date.year or not audience or not mode
+            or not fees or fees[0] not in details or not closing or closing[0] not in details
+            or _safe_parse_date(f"{closing[1]} {closing[2]} {row.end_date.year}") != row.end_date):
+        return None
+    result = replace(row, title=event[1], organizer=venue[3], location=venue[1], mode="in-person",
+                     mode_evidence=mode[0], deadline=deadline, deadline_evidence=cutoffs[0][0],
+                     application_opens=opening, opening_evidence=openings[0][0],
+                     deadline_status="not_open" if opening > current_date(date.today) else _deadline_status(deadline),
+                     application_link=registration.url, eligibility=audience[0], fee_evidence=fees[0],
+                     summary=f"{row.summary} {closing[0]}.", evidence_excerpts={"location": venue[0]})
+    for field in ("mode", "eligibility", "application_link"):
+        record_origin(result, field, registration.url)
+    return result

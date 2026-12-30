@@ -2401,3 +2401,23 @@ describe the same respective editions, verified against dates and deadline.
 Including these aliases left the five-round search totals unchanged.
 Three other programmes shared the solar REU dates without sharing its
 identity. Matching dates alone would have given a false positive.
+
+### 2026-12-30 — Following up 44 unmatched calls
+
+Eight recurring official entry points passed a local replay with all three
+reference dates matching. Four had direct support, two required separate
+funding applications, one had free registration and one had partner
+exemptions. These inspected cases are regressions. Keep them separate from
+the blind sample. Count actual new listings after a full scan and audit.
+
+Waterloo accepts references after applications close. Leuven distinguishes
+the on-site school from online meetings. Washington publishes several terms
+in separate panels. Tokyo distinguishes the active undergraduate programme
+from subsequent graduate funding. Two US REUs needed the matching NSF
+portal. Florence has an earlier cancellation cutoff. Vienna's grants are
+limited and need-based.
+
+Four field schools exposed a shared error. A USD 45 application charge
+hid bills of USD 6,345 to 7,320. Reconcile the full amount before selecting
+a price. Padova's EUR 750 package is a temporary check within the normal
+discovery budget. Three HTTP 403s remained blocked.

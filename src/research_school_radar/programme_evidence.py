@@ -57,6 +57,10 @@ def _documented_intake(root: Page, pages: dict[str, Page], primary: Candidate | 
     if primary and set(roles) == {"application"} and "F2F" in root.text:
         from .hybrid_application import hybrid_application
         row = hybrid_application(root, application, primary)
+    elif (primary and set(roles) == {"application"} and not primary.deadline
+          and "Application for registration deadline" in root.text):
+        from .school_timetable import registration_calendar
+        row = registration_calendar(root, application, primary)
     elif primary and primary.type == "summer school" and set(roles) == {"application", "programme"}:
         from .school_timetable import school_timetable
         row = school_timetable(root, application, details, primary)
@@ -73,6 +77,10 @@ def _documented_intake(root: Page, pages: dict[str, Page], primary: Candidate | 
           and set(roles) == {"application", "programme"} and root.source.name.endswith(" Fellowship")):
         from .fellowship_documents import fellowship_documents
         row = fellowship_documents(root, application, details, profile)
+    elif (reasons == ["programme_type_unconfirmed"] and set(roles) == {"application", "programme"}
+          and "Summer Internship Program in " in root.title):
+        from .cohort_documents import campus_internship
+        row = campus_internship(root, application, details, profile)
     elif reasons == ["missing_schedule_and_deadline"] and set(roles) == {"application"}:
         from .linked_placement import fellowship_application
         row = fellowship_application(root, application, profile)
