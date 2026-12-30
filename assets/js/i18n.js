@@ -60,6 +60,7 @@
       "detail.participant_costs.evidence": {en:"Costs paid by participants", zh:"参加者自付费用依据"},
       "detail.eligibility.evidence": {en:"Eligibility evidence", zh:"申请资格依据"},
       "detail.scope.evidence": {en:"Additional applicant requirements", zh:"补充申请条件依据"},
+      "detail.track.scope.evidence": {en:"Country eligibility for this track", zh:"该申请渠道的国家和地区要求"},
       "detail.materials.evidence": {en:"Application materials", zh:"申请材料依据"},
       "detail.references.evidence": {en:"Reference requirements", zh:"推荐要求依据"},
       "detail.track.application": {en:"How to apply for this track", zh:"该方向的申请步骤"},

@@ -783,7 +783,9 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-31",
       "application_status": "open",
-      "access_flags": [],
+      "access_flags": [
+        "university_exclusion"
+      ],
       "application_checks": [
         "study",
         "english",
@@ -791,6 +793,14 @@
         "references"
       ],
       "application_brief": [
+        {
+          "key": "access",
+          "en": "Students enrolled at universities in Russia or Belarus cannot apply, regardless of citizenship.",
+          "zh": "在俄罗斯或白俄罗斯高校注册的学生不可申请。这项限制取决于就读院校，与国籍无关。",
+          "url": "https://summerstudents.desy.de/conditions/",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
         {
           "key": "study",
           "en": "Stay enrolled throughout · Ineligible if you hold a master’s by that summer",
@@ -5324,9 +5334,9 @@
         },
         {
           "key": "meals",
-          "en": "Meals provided for successful applicants",
-          "zh": "录取者可获餐食",
-          "url": "https://perimeterinstitute.ca/undergraduate-summer-programs",
+          "en": "Meal credit at Black Hole Bistro excludes weekends and holidays.",
+          "zh": "餐补限在 Black Hole Bistro 使用，周末和节假日不适用。",
+          "url": "https://perimeterinstitute.ca/training/undergraduate-summer-programs/frequently-asked-questions",
           "label": "Meals",
           "label_zh": "餐食"
         },
@@ -9408,12 +9418,12 @@
       },
       "official_url": "https://academicjobsonline.org/ajo/jobs/33699",
       "title": "Center for Astrophysics Harvard & Smithsonian AstroAI Summer Program",
-      "title_zh": "Center for Astrophysics Harvard & Smithsonian AstroAI 暑期项目",
+      "title_zh": "AstroAI 2027 年人工智能与天体物理暑期研究项目",
       "type": "summer_research_programme",
       "organizer": "Center for Astrophysics | Harvard & Smithsonian",
       "organizer_zh": "Center for Astrophysics | Harvard & Smithsonian",
       "location": "Cambridge, Massachusetts",
-      "location_zh": "马萨诸塞州剑桥",
+      "location_zh": "美国马萨诸塞州剑桥市",
       "mode": "in-person",
       "start_date": "2027-06-07",
       "end_date": "2027-08-13",
@@ -9500,7 +9510,7 @@
         "cosmology"
       ],
       "summary": "AstroAI’s summer program brings emerging researchers together with scientists at the Center for Astrophysics | Harvard & Smithsonian to explore ambitious questions across artificial intelligence and astrophysics.",
-      "summary_zh": "AstroAI 暑期项目汇聚新兴研究人员与 Center for Astrophysics | Harvard & Smithsonian 的科学家，共同探索人工智能与天体物理学领域的宏大问题。",
+      "summary_zh": "学员将在哈佛与史密森天体物理中心加入 AstroAI 课题组，开展为期十周的研究。往届课题包括用生成模型分析观测与模拟数据，研究宇宙学、系外行星和高能天体物理问题。具体研究内容以本届课题组安排为准。",
       "eligibility": "",
       "eligibility_zh": "",
       "sessions": []
@@ -13065,12 +13075,12 @@
       },
       "official_url": "https://uc-isee.org/astrotech/",
       "title": "Announcing 2027 AstroTech Summer School - NASA Science",
-      "title_zh": "宣布2027年AstroTech暑期学校 - NASA Science",
+      "title_zh": "AstroTech 2027 年天文仪器暑期学校",
       "type": "summer school",
       "organizer": "Institute for Scientist & Engineer Educators (ISEE) at University of California Observatories and the University of California, Berkeley",
       "organizer_zh": "Institute for Scientist & Engineer Educators (ISEE) at University of California Observatories and the University of California, Berkeley",
       "location": "UC Berkeley campus",
-      "location_zh": "UC Berkeley校园",
+      "location_zh": "美国加州大学伯克利分校",
       "mode": "in-person",
       "start_date": "2027-06-21",
       "end_date": "2027-06-25",
@@ -13078,11 +13088,23 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-05",
       "application_status": "open",
-      "access_flags": [],
+      "access_flags": [
+        "us_study_or_work"
+      ],
       "application_checks": [
-        "study"
+        "study",
+        "documents",
+        "references"
       ],
       "application_brief": [
+        {
+          "key": "access",
+          "en": "Applicants must currently study or work in the US or its territories. US citizenship is not required.",
+          "zh": "目前须在美国或其属地学习或工作，无须美国公民身份。",
+          "url": "https://uc-isee.org/how-to-apply/",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
         {
           "key": "study",
           "en": "Intended for upper-level undergraduates and early-stage graduate students",
@@ -13090,6 +13112,22 @@
           "url": "https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/announcing-2027-astrotech-summer-school/",
           "label": "Age and enrolment",
           "label_zh": "年龄与学籍"
+        },
+        {
+          "key": "documents",
+          "en": "Complete the online application and upload unofficial transcripts by February 5, 2027.",
+          "zh": "请在 2027 年 2 月 5 日截止前提交在线申请并上传非正式成绩单。",
+          "url": "https://uc-isee.org/how-to-apply/",
+          "label": "Documents",
+          "label_zh": "申请材料"
+        },
+        {
+          "key": "references",
+          "en": "New participants only · At least one referee must complete a questionnaire by February 5. Letters are not accepted.",
+          "zh": "仅首次参加者需要推荐人。至少 1 位推荐人须在 2 月 5 日截止前完成问卷，项目不接收推荐信。",
+          "url": "https://uc-isee.org/how-to-apply/",
+          "label": "References",
+          "label_zh": "推荐要求"
         },
         {
           "key": "accommodation",
@@ -13147,7 +13185,7 @@
       ],
       "secondary_topics": [],
       "summary": "The Institute for Scientist & Engineer Educators (ISEE) at University of California Observatories and the University of California, Berkeley is pleased to announce the 2027 AstroTech Summer School to be held on the UC Berkeley campus June 21-25, 2027 . The AstroTech Summer School is designed for upper-level undergraduate students and early graduate students interested in pursuing a career in astronomical instrumentation and with a demonstrated interest in creating communities of practice where all students are welcome.",
-      "summary_zh": "The Institute for Scientist & Engineer Educators (ISEE) at University of California Observatories and the University of California, Berkeley is pleased to announce the 2027 AstroTech Summer School to be held on the UC Berkeley campus June 21-25, 2027 . The AstroTech Summer School is designed for upper-level undergraduate students and early graduate students interested in pursuing a career in astronomical instrumentation and with a demonstrated interest in creating communities of practice where all students are welcome.",
+      "summary_zh": "在加州大学伯克利分校，学员将用五天时间与队友一起设计、搭建并测试一台光学仪器。项目面向对天文仪器研发有兴趣的学生，强调团队沟通与动手实践。",
       "eligibility": "The AstroTech Summer School is designed for upper-level undergraduate students and early graduate students interested in pursuing a career in astronomical instrumentation and with a demonstrated interest in creating communities of practice where all students are welcome. Individuals studying astronomy, engineering, physics, or computer science are invited to apply. Applicants should have some knowledge of astronomy/astrophysics.",
       "eligibility_zh": "AstroTech暑期学校面向有意从事天文仪器职业、并明确有兴趣创建欢迎所有学生的实践社群的高年级本科生和早期研究生。学习天文学、工程学、物理学或计算机科学的个人均可申请。申请者应具备一定的天文学/天体物理学知识。",
       "sessions": []
