@@ -2241,6 +2241,13 @@ campus location, matching project dates, arranged housing and travel evidence.
 An arrangement alone establishes no fee waiver. The NSF application link
 must identify the correct cycle unambiguously.
 
+Future selection announcements cannot establish a completed decision.
+Past cutoffs and explicit closures still take precedence. Agenda column
+headings do not supply the venue. For a registered application offering
+separate on-site and remote tracks, the dates, title, physical venue, form
+options and eligibility must agree. Retain the original conditions on
+housing and travel. An unverified form cannot confirm the on-site track.
+
 The economics school index has one
 registered edition page. Its unique open link, dates, reciprocal link, venue,
 application form and repeated deadline must agree. All facts come from that

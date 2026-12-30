@@ -2384,3 +2384,20 @@ BMCC lists three summers of plant chemical biology research. The live page
 provided a New York venue, a dated mentored project and a cycle-specific
 NSF link. Keep the stipend separate from arranged housing and capped
 travel. The real scan and audit remain responsible for publication.
+
+### 2026-12-30 — Future selection notices and physical attendance
+
+Five scanner records had a future cutoff and closed status. Two had already
+started. In three, a planned result announcement matched the completion
+pattern. Replay keeps past cutoffs and explicit closures. The two EMBL pages
+now use the event location instead of an agenda cell and preserve all three
+fee categories, mandatory payment and limited grants. The TBAE call needs
+its registered form to establish a matching venue and two usable attendance
+choices. Keep the physical seat limit, transcript, housing conditions and
+international travel exclusion together. The form was read without submitting.
+
+The WSL German and English listings and the alternate TBAE call URLs
+describe the same respective editions, verified against dates and deadline.
+Including these aliases left the five-round search totals unchanged.
+Three other programmes shared the solar REU dates without sharing its
+identity. Matching dates alone would have given a false positive.

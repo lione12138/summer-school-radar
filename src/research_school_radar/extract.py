@@ -158,7 +158,8 @@ ONLINE_ONLY_PATTERNS = [r"online-only", r"fully online", r"online course", r"web
 # A paper title followed by journal, volume and year is not an attendance
 # statement. Skip only that occurrence so a separate hybrid notice survives.
 _HYBRID_SIGNAL = (
-    r"hybrid(?!(?-i:(?: [A-Z][\w-]*){1,6}\s*, [A-Z][\w.-]*(?: [\w.-]+){0,6}, "
+    r"(?<!delete this tab if course is not )hybrid"
+    r"(?!(?-i:(?: [A-Z][\w-]*){1,6}\s*, [A-Z][\w.-]*(?: [\w.-]+){0,6}, "
     r"\d{1,4} \((?:19|20)\d{2}\)))"
 )
 
@@ -169,7 +170,12 @@ _HYBRID_SIGNAL = (
 # registration is still open).
 _STRONG_CLOSED_PATTERNS = [
     r"no\s+longer\s+accepting\s+applications",
-    r"selection\s+(?:notifications?|results?)[^.]{0,30}(?:released|sent|announced|out)",
+    # A timetable can describe future decisions while applications are open.
+    # Exclude only that occurrence, retaining any separate completion notice.
+    r"\bselection\s+(?:notifications?|results?)\b"
+    r"(?!\s+(?:will|(?:are|is)\s+expected\s+to)\s+be\s+(?:released|sent|announced)\b)"
+    r"[^.]{0,30}\b(?:released|sent|announced|out)\b",
+    r"(?:^|[.!?]\s+)applications?\s+(?:are|is)\s+(?:now\s+)?closed\b",
     r"application(?:s)?\s+(?:period|window)[^.]{0,20}(?:closed|ended|over)",
     r"(?<!early\s)registration\s+is\s+closed",
 ]
@@ -757,9 +763,11 @@ def _funding_offer_evidence(text: str) -> str:
     # award ceiling. Keep both together instead of presenting a universal offer.
     limited = re.search(
         r"\b(?:Financial assistance is available to a limited number of participants|"
+        r"Limited financial assistance is provided by [^.\n]{1,120} in the form of travel grants?|"
         r"A limited number of [^.\n]{0,65}(?:registration grants?|travel grants?|scholarships?|bursaries)"
         r" (?:is|are) available)"
-        r"[^.\n]{0,170}\.?(?:\s+(?:For full details|These funds)[^.\n]{0,220}\.?)?", text, re.I,
+        r"[^.\n]{0,170}\.?(?:\s+(?:For full details|These funds|Your place in the meeting is only confirmed)"
+        r"[^.\n]{0,220}\.?)?", text, re.I,
     )
     if limited:
         return clean_space(limited[0])
@@ -1054,6 +1062,12 @@ def _clean_title(value: str) -> str:
 
 
 def _mode_evidence(text: str) -> str:
+    places = re.findall(
+        r"\bLocation: [^:.;]{2,70} Venue: [^:.;]{2,90}(?= Deadline(?:\(s\)|s)?:)", text, re.I,
+    )
+    if len(places) == 1 and _extract_mode(text) == "in-person" and not re.search(
+            r"\b(?:virtual|online|remote)\b", places[0], re.I):
+        return places[0]
     # Prefer a labelled venue and address over an incidental "venue" in a
     # meal or transport clause. Do not change the attendance classification.
     venue = re.search(

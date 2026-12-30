@@ -122,6 +122,14 @@ def _html_label_value(html: str, labels: list[str]) -> str:
     soup = BeautifulSoup(html, "html.parser")
     for element in soup(["script", "style", "noscript"]):
         element.decompose()
+    # In a timetable, the next cell after the last column heading belongs
+    # to the first talk. Keep vertical key/value tables intact.
+    for row in soup.select("tr"):
+        columns = [clean_space(cell.get_text(" ")).rstrip(":").casefold()
+                   for cell in row.find_all("th", recursive=False)]
+        if (len(columns) >= 2 and any(re.match(r"^time\b", col) for col in columns)
+                and {"location", "venue", "place"}.intersection(columns)):
+            row.decompose()
     lines = [clean_space(line) for line in soup.get_text("\n").splitlines()]
     lines = [line for line in lines if line]
     normalized_labels = {label.lower() for label in labels}
@@ -170,7 +178,7 @@ def _html_label_value(html: str, labels: list[str]) -> str:
         values: list[str] = []
         for candidate in lines[index + 1 : index + 4]:
             candidate_lower = candidate.rstrip(":").lower()
-            if candidate_lower in stop_labels:
+            if candidate_lower in stop_labels or candidate_lower in normalized_labels:
                 break
             values.append(candidate)
             if len(" ".join(values)) >= 8:

@@ -42,6 +42,7 @@ _COUNTRY_TIERS = re.compile(
 _ACADEMIC_PRICES = re.compile(
     rf"\b(?:(?P<student>students?\s*/\s*post-?docs?)\s*:?\s*(?P<student_price>{_PRICE})\s+)?"
     rf"(?P<academic>academia|academic)\s*:?\s*(?P<academic_price>{_PRICE})\s+"
+    rf"(?:(?P<doctoral>PhD students?)\s*:?\s*(?P<doctoral_price>{_PRICE})\s+)?"
     rf"industry\*?\s*:?\s*(?P<industry_price>{_PRICE})", re.I,
 )
 _EDUCATIONAL_PRICES = re.compile(
@@ -206,6 +207,8 @@ def _labelled_prices(text: str) -> tuple[str, list[tuple[str, str]]] | None:
     match = _ACADEMIC_PRICES.search(text)
     if match:
         prices = [(match["academic"], match["academic_price"]), ("industry", match["industry_price"])]
+        if match["doctoral"]:
+            prices.insert(1, (match["doctoral"], match["doctoral_price"]))
         if match["student"]:
             prices.insert(0, (match["student"], match["student_price"]))
         return match[0], prices
@@ -359,6 +362,9 @@ def _extract_fee(text: str) -> str:
         r"^(?:(?:tuition|registration|course|participation) fees? )?(?:and payment )?"
         r"(?:application|registration) deadline\b", paid, re.I,
     ):
+        return ""
+    if paid and not _fee_currency(paid) and re.fullmatch(r"for the [^.;]{2,70} School", paid, re.I):
+        # A year in the school name following a fee disclaimer is not an amount.
         return ""
     if paid and not re.search(r"\d", paid):
         return ""

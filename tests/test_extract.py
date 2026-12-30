@@ -1018,6 +1018,39 @@ def test_closed_applications_phrase_marks_opportunity_past() -> None:
     assert candidate.is_past is True
 
 
+def test_future_selection_notices_do_not_close_a_dated_call() -> None:
+    from research_school_radar.extract import _deadline_status_from_text
+
+    today = date(2026, 12, 30)
+    for notice in (
+        "The selection results will be announced by email to all applicants.",
+        "Selection results are expected to be announced on 12 January 2027.",
+        "Selection notifications will be sent in February.",
+    ):
+        assert _deadline_status_from_text(notice, date(2027, 1, 7), as_of=today) == "open"
+        assert _deadline_status_from_text(notice, None, as_of=today) == "uncertain"
+        assert _deadline_status_from_text(notice, date(2026, 12, 29), as_of=today) == "closed"
+        assert _deadline_status_from_text(
+            "Applications will open tomorrow. " + notice, date(2027, 1, 7), as_of=today,
+        ) == "not_open"
+
+
+def test_planned_notifications_never_cancel_actual_closures() -> None:
+    from research_school_radar.extract import _deadline_status_from_text
+
+    notice = "Selection results will be announced by email."
+    assert _deadline_status_from_text("Apply now. Applications are closed. " + notice,
+                                      date(2027, 1, 7), as_of=date(2026, 12, 30)) == "closed"
+    for closure in (
+        "Selection results are out.", "Selection notifications were sent.",
+        "Selection results have already been released.", "Selection results announced.",
+        "No longer accepting applications.", "On-site registration is now closed.",
+        "Registration is closed.", "The application period has ended.", "Applications are closed.",
+    ):
+        for text in (notice + " " + closure, closure + " " + notice):
+            assert _deadline_status_from_text(text, date(2027, 1, 7), as_of=date(2026, 12, 30)) == "closed"
+
+
 def test_early_bird_deadline_passed_does_not_close_school() -> None:
     from research_school_radar.extract import _applications_closed
 

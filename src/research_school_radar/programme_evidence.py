@@ -54,7 +54,10 @@ def _documented_intake(root: Page, pages: dict[str, Page], primary: Candidate | 
     details = pages.get(roles.get("programme"))
     application = pages.get(roles.get("application"))
     support = pages.get(roles.get("support"))
-    if primary and primary.type == "summer school" and set(roles) == {"application", "programme"}:
+    if primary and set(roles) == {"application"} and "F2F" in root.text:
+        from .hybrid_application import hybrid_application
+        row = hybrid_application(root, application, primary)
+    elif primary and primary.type == "summer school" and set(roles) == {"application", "programme"}:
         from .school_timetable import school_timetable
         row = school_timetable(root, application, details, primary)
     elif primary is not None:
@@ -179,6 +182,13 @@ def extract_with_programme_evidence(pages: list[Page], profile: dict,
             edition = int(next(iter(years)))
         primary.programme_key = key
         primary.identity_key = f"{key}:{edition}"
+        if (set(root.source.evidence_urls) == {"application"}
+                and "either face-to-face (F2F) or online participation" in root.text):
+            # A generic form donor cannot establish that the physical track
+            # accepts applications or that its benefits extend to remote users.
+            primary.source_conflicts.append("Unverified on-site application or attendance terms.")
+            output.append(primary)
+            continue
         # Root excerpts (including the materials list) are not model attributes.
         # Preserve their verified origins when attributing the regular fields.
         primary.evidence_sources.update({

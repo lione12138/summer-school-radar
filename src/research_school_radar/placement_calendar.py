@@ -69,7 +69,9 @@ def _university(main, text: str, page: Page, prior: Candidate) -> dict:
 
     spans = [m for p in main.select("p") if (m := _RESEARCH.match(_text(p)))]
     calls = [m for p in main.select("p") if (m := _CALL.fullmatch(_text(p)))]
-    if len(spans) != 1 or len(calls) != 1 or prior.deadline_status != "closed":
+    # The opening notice is resolved below using its absolute date. Future
+    # selection emails no longer mark a call closed. Leave real closures alone.
+    if len(spans) != 1 or len(calls) != 1 or prior.deadline_status != "not_open":
         return {}
     span, call = spans[0], calls[0]
     host = span[4]
