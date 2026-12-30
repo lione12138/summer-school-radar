@@ -1229,12 +1229,22 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-12",
       "application_status": "open",
-      "access_flags": [],
+      "access_flags": [
+        "us_status"
+      ],
       "application_checks": [
         "documents",
         "references"
       ],
       "application_brief": [
+        {
+          "key": "access",
+          "en": "The department lists US citizens and permanent residents and excludes international students · NSF ETAP also lists US nationals. Confirm with the department if this applies to you",
+          "zh": "院系限美国公民或永久居民，不接受国际学生。NSF ETAP 另列美国国民，非公民国民请向院系确认",
+          "url": "https://www.kent.edu/math/research-experiences-undergraduates",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
         {
           "key": "documents",
           "en": "CV · Unofficial transcript",
@@ -1498,8 +1508,18 @@
       "application_deadline": "2027-01-04",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "study"
+      ],
       "application_brief": [
+        {
+          "key": "study",
+          "en": "Interest in life sciences · Penultimate year at application, including year 1 of a 2-year master’s · PhD students ineligible · Those considering a PhD at NIG are encouraged to apply",
+          "zh": "对生命科学感兴趣，申请时须为毕业前一年（含两年制硕士一年级）。在读博士不可申请，鼓励有意在 NIG 读博者申请",
+          "url": "https://www.nig.ac.jp/en/students/nig-intern/",
+          "label": "Age and enrolment",
+          "label_zh": "年龄与学籍"
+        },
         {
           "key": "accommodation",
           "en": "Guest house about 70,000 JPY per person for 39 nights · You pay for lodging, living and incidental expenses",
@@ -2666,7 +2686,9 @@
       "access_flags": [
         "worldwide"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "study"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -2675,6 +2697,14 @@
           "url": "https://www.hzdr.de/db/Cms?pNid=2519",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "study",
+          "en": "Upper-level students studying natural sciences, life sciences, medicine, engineering or related fields",
+          "zh": "面向自然科学、生命科学、医学、工程或相关专业的高年级在读学生",
+          "url": "https://www.hzdr.de/db/Cms?pNid=2519",
+          "label": "Age and enrolment",
+          "label_zh": "年龄与学籍"
         }
       ],
       "directory_tier": "funded-or-low-fee",
@@ -2774,7 +2804,9 @@
       "access_flags": [
         "partner_institution"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "study"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -2783,6 +2815,14 @@
           "url": "https://dia.t.u-tokyo.ac.jp/esep-g/",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "study",
+          "en": "Full-time at a partner university · Complete at least 2 undergraduate years before the start · Stay at that university for at least 1 semester afterwards",
+          "zh": "合作院校全日制在读，开始前须已读完至少两年本科，结束后须在原校继续就读至少 1 个学期",
+          "url": "https://dia.t.u-tokyo.ac.jp/esep-g/",
+          "label": "Age and enrolment",
+          "label_zh": "年龄与学籍"
         },
         {
           "key": "fee",
@@ -5245,9 +5285,19 @@
       "application_status": "open",
       "access_flags": [],
       "application_checks": [
-        "documents"
+        "study",
+        "documents",
+        "references"
       ],
       "application_brief": [
+        {
+          "key": "study",
+          "en": "Applicants should plan to begin graduate study in physics in 2028 or later and know classical and quantum mechanics before the school starts",
+          "zh": "申请者应计划在 2028 年或之后开始攻读物理学研究生学位，并在开课前掌握经典力学与量子力学",
+          "url": "https://perimeterinstitute.ca/training/undergraduate-summer-programs/undergraduate-summer-school",
+          "label": "Age and enrolment",
+          "label_zh": "年龄与学籍"
+        },
         {
           "key": "documents",
           "en": "CV · Statement of interest (up to 2 pages) · Transcript",
@@ -5255,6 +5305,14 @@
           "url": "https://academicjobsonline.org/ajo/jobs/33186",
           "label": "Documents",
           "label_zh": "申请材料"
+        },
+        {
+          "key": "references",
+          "en": "2 or 3 referees submit letters via the application portal",
+          "zh": "请 2 至 3 位推荐人通过申请系统直接提交推荐信",
+          "url": "https://academicjobsonline.org/ajo/jobs/33186",
+          "label": "References",
+          "label_zh": "推荐要求"
         },
         {
           "key": "accommodation",
@@ -8314,11 +8372,21 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-08",
       "application_status": "open",
-      "access_flags": [],
+      "access_flags": [
+        "medical_school_invitation"
+      ],
       "application_checks": [
         "study"
       ],
       "application_brief": [
+        {
+          "key": "access",
+          "en": "The VCU School of Medicine encourages its own students to apply",
+          "zh": "项目鼓励 VCU 医学院的在读学生申请",
+          "url": "https://www.masseycancercenter.org/education-and-training/graduate-and-md-programs/popp/",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
         {
           "key": "study",
           "en": "VCU medical students entering year 2 with an oncology research interest, a mentor and a lab are encouraged to apply",
@@ -10284,8 +10352,18 @@
       "application_deadline": "2027-02-04",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "study"
+      ],
       "application_brief": [
+        {
+          "key": "study",
+          "en": "Undergraduates from a range of fields are encouraged to apply, including biology, chemistry, engineering, environmental science, marine science and materials science",
+          "zh": "鼓励不同专业的本科生申请，包括生物、化学、工程、环境科学、海洋科学及材料科学等",
+          "url": "https://web.uri.edu/plastics-reu/apply/",
+          "label": "Age and enrolment",
+          "label_zh": "年龄与学籍"
+        },
         {
           "key": "pay",
           "en": "$7,000 for 10 weeks",
@@ -10418,8 +10496,18 @@
       "application_deadline": "2027-02-05",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "aid"
+      ],
       "application_brief": [
+        {
+          "key": "aid",
+          "en": "Limited scholarships may cover travel in cases of financial hardship",
+          "zh": "经济困难者可争取差旅奖学金，名额有限",
+          "url": "https://www.lhlt.mpg.de/4831986/summer-academy-2027",
+          "label": "Funding eligibility",
+          "label_zh": "资助资格"
+        },
         {
           "key": "fee",
           "en": "No participation fee",
@@ -10949,8 +11037,8 @@
       "application_brief": [
         {
           "key": "study",
-          "en": "Complete at least 2 years at university before 30 June 2027 · Still enrolled at the start",
-          "zh": "2027 年 6 月 30 日前（不含当日）须已完成至少 2 年大学学业，项目开始时仍须在读",
+          "en": "Complete at least 2 years at university before 30 June 2027 · Still enrolled at the start · Life sciences or directly related degree · Open Program requires at least 3 months of lab or research project experience before applying",
+          "zh": "2027 年 6 月 30 日前（不含当日）须已完成至少 2 年大学学业，项目开始时仍须在读 · 生命科学或直接相关专业 · Open Program 要求申请前已有至少 3 个月的实验室或科研项目经历",
           "url": "https://training.vbc.ac.at/how-to-apply/",
           "label": "Age and enrolment",
           "label_zh": "年龄与学籍"
@@ -12377,9 +12465,18 @@
       "application_status": "open",
       "access_flags": [],
       "application_checks": [
+        "aid",
         "documents"
       ],
       "application_brief": [
+        {
+          "key": "aid",
+          "en": "Early-career participants receive refreshments, lunches and four nights with breakfast · Travel self-paid",
+          "zh": "为职业早期参与者提供茶点、午餐和 4 晚含早餐的住宿，差旅自理",
+          "url": "https://www.lwc-recoment.de/en/events/international-summer-school-programme/summer-school-trier-2027",
+          "label": "Funding eligibility",
+          "label_zh": "资助资格"
+        },
         {
           "key": "documents",
           "en": "Research abstract (500–800 words) linking the topic to a school theme",
@@ -13108,8 +13205,18 @@
       "application_deadline": "2027-01-15",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "aid"
+      ],
       "application_brief": [
+        {
+          "key": "aid",
+          "en": "EMBO travel grants and registration fee waivers depend on abstract quality · Request consideration when registering, no separate application",
+          "zh": "EMBO 差旅补助和注册费减免均按摘要质量评选，需在注册表中注明意向，无需另行申请",
+          "url": "https://meetings.embo.org/event/27-biomacromolecules",
+          "label": "Funding eligibility",
+          "label_zh": "资助资格"
+        },
         {
           "key": "fee",
           "en": "Students and postdocs €200 · Academic €300 · Industry €1500",
@@ -13753,13 +13860,23 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-01-29",
       "application_status": "open",
-      "access_flags": [],
+      "access_flags": [
+        "us_ab540"
+      ],
       "application_checks": [
         "study",
         "documents",
         "references"
       ],
       "application_brief": [
+        {
+          "key": "access",
+          "en": "US citizens, permanent residents or AB 540 eligible students",
+          "zh": "美国公民、永久居民或符合 AB 540 条件的学生",
+          "url": "https://grad.uci.edu/prospective-students/graduate-preparation-programs/summer-undergraduate-research-fellowship/",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        },
         {
           "key": "study",
           "en": "At least 18 · Juniors, seniors or master’s students",
@@ -17545,9 +17662,27 @@
       "application_status": "open",
       "access_flags": [],
       "application_checks": [
+        "study",
+        "aid",
         "english"
       ],
       "application_brief": [
+        {
+          "key": "study",
+          "en": "For PhD students whose thesis covers food studies · Second-year master’s students planning a doctorate may also apply",
+          "zh": "面向论文涉及食物研究的博士生，计划继续读博的硕士二年级学生也可申请",
+          "url": "https://summerschool.iehca.univ-tours.fr/english/2027-edition",
+          "label": "Age and enrolment",
+          "label_zh": "年龄与学籍"
+        },
+        {
+          "key": "aid",
+          "en": "IEHCA full or partial registration grants depend on scientific quality and proposal potential",
+          "zh": "IEHCA 按申请的学术质量和潜力评选，可补助全部或部分注册费",
+          "url": "https://summerschool.iehca.univ-tours.fr/english/2027-edition",
+          "label": "Funding eligibility",
+          "label_zh": "资助资格"
+        },
         {
           "key": "english",
           "en": "Discussions in English",
@@ -21667,8 +21802,18 @@
       "application_deadline": "2027-03-31",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "aid"
+      ],
       "application_brief": [
+        {
+          "key": "aid",
+          "en": "EMBO travel grants and registration fee waivers depend on abstract quality · Request consideration when registering, no separate application",
+          "zh": "EMBO 差旅补助和注册费减免均按摘要质量评选，需在注册表中注明意向，无需另行申请",
+          "url": "https://meetings.embo.org/event/27-lsm",
+          "label": "Funding eligibility",
+          "label_zh": "资助资格"
+        },
         {
           "key": "fee",
           "en": "Students and postdocs €550 · Academic €550 · Industry €1100",
@@ -22565,8 +22710,18 @@
       "application_deadline": "2027-04-01",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "aid"
+      ],
       "application_brief": [
+        {
+          "key": "aid",
+          "en": "EMBO travel grants and registration fee waivers depend on abstract quality · Request consideration when registering, no separate application",
+          "zh": "EMBO 差旅补助和注册费减免均按摘要质量评选，需在注册表中注明意向，无需另行申请",
+          "url": "https://meetings.embo.org/event/27-spinal-cord",
+          "label": "Funding eligibility",
+          "label_zh": "资助资格"
+        },
         {
           "key": "fee",
           "en": "Students and postdocs €550 · Academic €550 · Industry €1100",
@@ -23250,8 +23405,18 @@
       "application_deadline": "2027-01-29",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "aid"
+      ],
       "application_brief": [
+        {
+          "key": "aid",
+          "en": "EMBO travel grants and registration fee waivers depend on abstract quality · Request consideration when registering, no separate application",
+          "zh": "EMBO 差旅补助和注册费减免均按摘要质量评选，需在注册表中注明意向，无需另行申请",
+          "url": "https://meetings.embo.org/event/27-pop-gen",
+          "label": "Funding eligibility",
+          "label_zh": "资助资格"
+        },
         {
           "key": "fee",
           "en": "Students and postdocs €550 · Academic €550 · Industry €1100",
@@ -23605,10 +23770,19 @@
       "application_status": "open",
       "access_flags": [],
       "application_checks": [
+        "aid",
         "documents",
         "references"
       ],
       "application_brief": [
+        {
+          "key": "aid",
+          "en": "EMBO travel grants and registration fee waivers depend on abstract quality · Request consideration when registering, no separate application",
+          "zh": "EMBO 差旅补助和注册费减免均按摘要质量评选，需在注册表中注明意向，无需另行申请",
+          "url": "https://meetings.embo.org/event/27-cancer-neuroscience",
+          "label": "Funding eligibility",
+          "label_zh": "资助资格"
+        },
         {
           "key": "documents",
           "en": "Motivation letter · CV",
@@ -24363,8 +24537,18 @@
       "application_deadline": "2027-06-30",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "aid"
+      ],
       "application_brief": [
+        {
+          "key": "aid",
+          "en": "Accommodation funding gives particular consideration to underrepresented groups and gender equality",
+          "zh": "住宿资助评选特别关注代表性不足的群体和性别平等",
+          "url": "https://www.uni-muenster.de/MathematicsMuenster/events/2027/su_sc_calculus_variations.shtml",
+          "label": "Funding eligibility",
+          "label_zh": "资助资格"
+        },
         {
           "key": "accommodation",
           "en": "Subject to conditions, check eligibility",
@@ -25149,8 +25333,18 @@
       "application_deadline": "2027-01-15",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "aid"
+      ],
       "application_brief": [
+        {
+          "key": "aid",
+          "en": "EMBO travel grants and registration fee waivers depend on abstract quality · Request consideration when registering, no separate application",
+          "zh": "EMBO 差旅补助和注册费减免均按摘要质量评选，需在注册表中注明意向，无需另行申请",
+          "url": "https://meetings.embo.org/event/27-flow-cytometry",
+          "label": "Funding eligibility",
+          "label_zh": "资助资格"
+        },
         {
           "key": "fee",
           "en": "Students and postdocs €500 · Academic €500 · Industry €1200",
@@ -28879,6 +29073,7 @@
         "worldwide"
       ],
       "application_checks": [
+        "study",
         "documents",
         "references"
       ],
@@ -28890,6 +29085,14 @@
           "url": "https://gfd.whoi.edu/gfd-fellowships/",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "study",
+          "en": "Graduate students studying rotating, stratified fluids · Fellows must attend all 8 weeks, 40 hours a week",
+          "zh": "面向研究旋转分层流体的研究生 · 获选学员须参加全部 8 周，每周 40 小时",
+          "url": "https://gfd.whoi.edu/gfd-fellowships/",
+          "label": "Age and enrolment",
+          "label_zh": "年龄与学籍"
         },
         {
           "key": "documents",
@@ -29023,9 +29226,18 @@
       "application_status": "open",
       "access_flags": [],
       "application_checks": [
+        "study",
         "documents"
       ],
       "application_brief": [
+        {
+          "key": "study",
+          "en": "All disciplines and career stages, from high school students to senior faculty",
+          "zh": "各学科、各学习和职业阶段均可申请，从高中生到资深教师均可",
+          "url": "https://qstr2027.qstr.workers.dev/",
+          "label": "Age and enrolment",
+          "label_zh": "年龄与学籍"
+        },
         {
           "key": "documents",
           "en": "Statement (up to 300 words) · CV (up to 2 pages) · Tutorial preferences · 3–5 minute video",

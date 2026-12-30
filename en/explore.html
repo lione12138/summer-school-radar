@@ -150,7 +150,7 @@
   }
 ]</script>
 <link href="https://summamap.com/en/explore.html" hreflang="x-default" rel="alternate"/><link href="https://summamap.com/en/explore.html" hreflang="en" rel="alternate"/><link href="https://summamap.com/zh/explore.html" hreflang="zh-Hans" rel="alternate"/></head>
-<body class="home-page" data-chunks='{"en": ["explore-en-5f73095379da07fa.json", "explore-en-101e7252ad8cb96c.json", "explore-en-0104a5322c64ec06.json", "explore-en-b8e37aada4b419cb.json", "explore-en-b835d2055393dc3e.json", "explore-en-77baf134e11d1be3.json", "explore-en-3a22add49c537584.json", "explore-en-3511c8670645a543.json", "explore-en-5636783dbd5f0785.json", "explore-en-1b27e84e9f0a8607.json", "explore-en-1eb0903f9ab0b216.json", "explore-en-5d282800dc73457f.json", "explore-en-e4878a27aff2ce42.json", "explore-en-9e0a10d9b6341304.json", "explore-en-09f54fa5d8847cf6.json"], "zh": ["explore-zh-0c80a050028c7019.json", "explore-zh-9950bb81cc0679bf.json", "explore-zh-a533dd9f17a6d6b1.json", "explore-zh-436ec7f8ec80756a.json", "explore-zh-cb5a1a7975596b7c.json", "explore-zh-479578a667e430b6.json", "explore-zh-3705d191a2f25d47.json", "explore-zh-ca6df5318f82116d.json", "explore-zh-9b1505069080be4c.json", "explore-zh-4ae9aacb86d1de97.json", "explore-zh-ba8fba7d02d28a2a.json", "explore-zh-9a5183983e7933ef.json", "explore-zh-ab38472b2caaa1bb.json", "explore-zh-1f102c8fac34b387.json", "explore-zh-4b02437027626650.json"]}' data-directory="explore" data-index="explore-4a6d8232ef8ef6ad.json" data-language="en" data-page="1" data-text="explore-search-777db01f7f05f3e7.json">
+<body class="home-page" data-chunks='{"en": ["explore-en-0b530d6f977c071c.json", "explore-en-af2aae8d65ce7359.json", "explore-en-0104a5322c64ec06.json", "explore-en-db6b1096fbc322f9.json", "explore-en-bdfb3c13f5ba83ac.json", "explore-en-77baf134e11d1be3.json", "explore-en-e1057076728a8617.json", "explore-en-3511c8670645a543.json", "explore-en-40bcd6427a191661.json", "explore-en-a4f6e9cd885ad563.json", "explore-en-4cd374f9a0c217d6.json", "explore-en-5d282800dc73457f.json", "explore-en-e4878a27aff2ce42.json", "explore-en-9e0a10d9b6341304.json", "explore-en-09f54fa5d8847cf6.json"], "zh": ["explore-zh-6eca53b55d8b1466.json", "explore-zh-465ea7b07c43927f.json", "explore-zh-a533dd9f17a6d6b1.json", "explore-zh-03028f31acfa3296.json", "explore-zh-6969bb99d99f16f0.json", "explore-zh-479578a667e430b6.json", "explore-zh-613678287558d783.json", "explore-zh-ca6df5318f82116d.json", "explore-zh-caeccf315812087c.json", "explore-zh-466a451ddedc30dc.json", "explore-zh-d6c693b80e57af49.json", "explore-zh-9a5183983e7933ef.json", "explore-zh-ab38472b2caaa1bb.json", "explore-zh-1f102c8fac34b387.json", "explore-zh-4b02437027626650.json"]}' data-directory="explore" data-index="explore-1ab3281efc6b114c.json" data-language="en" data-page="1" data-text="explore-search-b1f8eccda275ee3d.json">
 <a class="skip-link" data-i18n="nav.skip" href="#main-content">Skip to content</a>
 <nav aria-label="Main navigation" class="topbar" data-i18n-aria-label="nav.primary">
 <div class="wrap bar">
@@ -382,14 +382,15 @@
 </div>
 <div class="filter-group filter-eligibility">
 <label for="filter-access">Who can apply</label>
-<select aria-describedby="eligibility-hint" data-international="worldwide|international_invited|international_conditional|us_f1|us_visa|us_limited|us_accreditation|us_citizenship_open|us_study_routes" id="filter-access">
+<select aria-describedby="eligibility-hint" data-international="worldwide|international_invited|international_conditional|us_f1|us_visa|outside_japan_residence|international_no_visa_docs|outside_europe_invited|us_limited|us_accreditation|us_citizenship_open|us_study_routes" id="filter-access">
 <option value="">All</option>
 <optgroup label="Application scope">
 <option data-total="14" value="international">International applicants</option>
 <option data-total="7" value="worldwide">Worldwide</option>
 <option data-total="1" value="international_invited">International students invited</option>
 <option data-total="0" value="international_conditional">International with conditions</option>
-<option data-total="104" value="unconfirmed">Scope unconfirmed</option>
+<option data-total="0" value="international_no_visa_docs">International without visa letters</option>
+<option data-total="101" value="unconfirmed">Scope unconfirmed</option>
 </optgroup>
 <optgroup label="Region or country of study">
 <option data-total="3" value="asia_enrolment">Study in Asia required</option>
@@ -397,6 +398,7 @@
 <option data-total="1" value="asia_pacific_audience">Asia-Pacific applicants</option>
 <option data-total="1" value="outside_japan_enrolment">Study outside Japan</option>
 <option data-total="2" value="europe_enrolment">Study in Europe required</option>
+<option data-total="0" value="outside_europe_invited">Outside Europe welcome</option>
 <option data-total="8" value="us_enrolment">US study required</option>
 <option data-total="1" value="africa_audience">African researchers</option>
 <option data-total="15" value="developing_country_priority">IMU developing countries first</option>
@@ -411,14 +413,18 @@
 <option data-total="1" value="us_accreditation">US accreditation required</option>
 <option data-total="11" value="nomination">Nomination required</option>
 <option data-total="1" value="visiting_undergraduates">Undergraduates from other institutions</option>
+<option data-total="1" value="medical_school_invitation">Medical school invitation</option>
+<option data-total="0" value="ecsr_priority">ECSR institutions first</option>
 </optgroup>
 <optgroup label="Citizenship, residence or visa">
 <option data-total="1" value="non_chinese">Non-Chinese nationals</option>
 <option data-total="3" value="nationality_or_residence">Other citizenship rules</option>
 <option data-total="3" value="nationality_priority">Geographic preference</option>
-<option data-total="35" value="us_status">US status required</option>
+<option data-total="36" value="us_status">US status required</option>
 <option data-total="1" value="us_status_or_study">US status or US study</option>
 <option data-total="1" value="us_study_routes">US study, US status or NCA route</option>
+<option data-total="1" value="us_ab540">US status or AB 540</option>
+<option data-total="0" value="outside_japan_residence">Must live outside Japan</option>
 <option data-total="1" value="us_limited">Limited international places</option>
 <option data-total="1" value="us_exception">Possible US status exception</option>
 <option data-total="1" value="us_citizenship_open">US citizenship not required</option>
@@ -432,10 +438,10 @@
 <label for="filter-condition">Application details</label>
 <select aria-describedby="eligibility-hint" id="filter-condition">
 <option value="">All</option>
-<option data-total="43" value="study">Age or enrolment</option>
-<option data-total="24" value="aid">Funding eligibility</option>
+<option data-total="51" value="study">Age or enrolment</option>
+<option data-total="34" value="aid">Funding eligibility</option>
 <option data-total="32" value="documents">Application materials</option>
-<option data-total="15" value="references">Referee details or letters</option>
+<option data-total="16" value="references">Referee details or letters</option>
 <option data-total="17" value="english">English language information</option>
 </select>
 <small data-i18n="filter.eligibility" id="eligibility-hint">Choose a detail to see calls that describe it. Check funding eligibility separately from admission.</small>
@@ -644,7 +650,7 @@ history
 </svg></a>
 </td>
 </tr>
-<tr data-access="unconfirmed" data-benefit="travel" data-condition="" data-confidence="1.0" data-country="" data-date="2027-01-04" data-deadline="open" data-edition="nig-intern:2027" data-funding="funded" data-level="undergraduate|graduate" data-month="2027-01" data-new="true" data-programme-kind="summer-research" data-status="funded" data-topics="">
+<tr data-access="unconfirmed" data-benefit="travel" data-condition="study" data-confidence="1.0" data-country="" data-date="2027-01-04" data-deadline="open" data-edition="nig-intern:2027" data-funding="funded" data-level="undergraduate|graduate" data-month="2027-01" data-new="true" data-programme-kind="summer-research" data-status="funded" data-topics="">
 <td class="row-number">2</td>
 <td class="call-title">
 <a href="opportunities/nig-intern-2027-4821784d.html">Summer Internship(NIG-INTERN)
@@ -680,7 +686,8 @@ history
 </span>
 </td>
 <td class="call-topics">
-<a class="call-checks" hidden="" href="opportunities/nig-intern-2027-4821784d.html#application-check">
+<a class="call-checks" href="opportunities/nig-intern-2027-4821784d.html#application-check">
+<span data-check="study"><strong>Age and enrolment</strong> Interest in life sciences · Penultimate year at application, including year 1 of a 2-year master’s · PhD students ineligible · Those considering a PhD at NIG are encouraged to apply</span>
 <template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Round-trip flights from your place of study to Japan at actual cost up to 200,000 JPY · Travel insurance included · You pay any excess and domestic travel</span><span class="lang-zh"><strong>差旅</strong> 就学地与日本间的往返机票按实报销，最高 200,000 JPY · 含旅行保险 · 超额部分和境内交通自理</span></span></template>
 </a>
 Research training
@@ -855,7 +862,7 @@ machine learning, physics, astronomy, condensed matter
 </svg></a>
 </td>
 </tr>
-<tr data-access="unconfirmed" data-benefit="salary" data-condition="study" data-confidence="1.0" data-country="United States" data-date="2027-01-08" data-deadline="open" data-edition="vcu-massey-popp:2027" data-funding="funded" data-level="" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="oncology">
+<tr data-access="medical_school_invitation" data-benefit="salary" data-condition="study" data-confidence="1.0" data-country="United States" data-date="2027-01-08" data-deadline="open" data-edition="vcu-massey-popp:2027" data-funding="funded" data-level="" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="oncology">
 <td class="row-number">6</td>
 <td class="call-title">
 <a href="opportunities/vcu-massey-popp-2027-08918e56.html">James D. Popp Student Research Fellowship
@@ -892,6 +899,7 @@ machine learning, physics, astronomy, condensed matter
 </td>
 <td class="call-topics">
 <a class="call-checks" href="opportunities/vcu-massey-popp-2027-08918e56.html#application-check">
+<span data-check="access"><strong>Who can apply</strong> The VCU School of Medicine encourages its own students to apply</span>
 <span data-check="study"><strong>Age and enrolment</strong> VCU medical students entering year 2 with an oncology research interest, a mentor and a lab are encouraged to apply</span>
 <template data-support="salary"><span><span class="lang-en"><strong>Stipend or pay</strong> $4,000 summer living stipend</span><span class="lang-zh"><strong>津贴与报酬</strong> 暑期生活津贴 $4,000</span></span></template>
 </a>
@@ -1103,7 +1111,7 @@ materials science, artificial intelligence, high performance computing, physics
 </td>
 <td class="call-topics">
 <a class="call-checks" href="opportunities/discovery-track-c1f0c180f5182702dc0a2288d97d41af01392dcb6f3131eb44f078-43339e4d.html#application-check">
-<span data-check="study"><strong>Age and enrolment</strong> Complete at least 2 years at university before 30 June 2027 · Still enrolled at the start</span>
+<span data-check="study"><strong>Age and enrolment</strong> Complete at least 2 years at university before 30 June 2027 · Still enrolled at the start · Life sciences or directly related degree · Open Program requires at least 3 months of lab or research project experience before applying</span>
 <template data-support="salary"><span><span class="lang-en"><strong>Stipend or pay</strong> Net stipend of about €820 per month</span><span class="lang-zh"><strong>津贴与报酬</strong> 每月税后津贴约 €820</span></span></template>
 <template data-support="lodging"><span><span class="lang-en"><strong>Accommodation</strong> Support provided, check what is covered</span><span class="lang-zh"><strong>住宿</strong> 提供支持，需核对覆盖范围</span></span></template>
 <template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Selected fellows · Round-trip reimbursement and a Vienna public transport card</span><span class="lang-zh"><strong>差旅</strong> 入选者可报销往返 Vienna 的差旅费，并获当地公交卡</span></span></template>
@@ -1281,7 +1289,7 @@ mathematics
 </svg></a>
 </td>
 </tr>
-<tr data-access="unconfirmed" data-benefit="lodging" data-condition="documents" data-confidence="0.0" data-country="Japan" data-date="2027-01-14" data-deadline="open" data-edition="edition:029f090aea9d2551" data-funding="funded" data-level="undergraduate|master|phd|postdoc" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="funded" data-topics="neuroscience|psychology|philosophy|mathematics">
+<tr data-access="unconfirmed" data-benefit="lodging" data-condition="study|documents" data-confidence="0.0" data-country="Japan" data-date="2027-01-14" data-deadline="open" data-edition="edition:029f090aea9d2551" data-funding="funded" data-level="undergraduate|master|phd|postdoc" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="funded" data-topics="neuroscience|psychology|philosophy|mathematics">
 <td class="row-number">14</td>
 <td class="call-title">
 <a href="opportunities/qualia-structure-summer-school-2027-bcc73d1b.html">Qualia Structure Summer School 2027
@@ -1318,6 +1326,7 @@ mathematics
 </td>
 <td class="call-topics">
 <a class="call-checks" href="opportunities/qualia-structure-summer-school-2027-bcc73d1b.html#application-check">
+<span data-check="study"><strong>Age and enrolment</strong> All disciplines and career stages, from high school students to senior faculty</span>
 <span data-check="documents"><strong>Documents</strong> Statement (up to 300 words) · CV (up to 2 pages) · Tutorial preferences · 3–5 minute video</span>
 </a>
 neuroscience, psychology, philosophy, mathematics
@@ -1332,7 +1341,7 @@ neuroscience, psychology, philosophy, mathematics
 </svg></a>
 </td>
 </tr>
-<tr data-access="partner_institution" data-benefit="lodging" data-condition="" data-confidence="1.0" data-country="Japan" data-date="2027-01-15" data-deadline="open" data-edition="utokyo-esep-g:2027" data-funding="funded" data-level="undergraduate|graduate" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="engineering|architecture">
+<tr data-access="partner_institution" data-benefit="lodging" data-condition="study" data-confidence="1.0" data-country="Japan" data-date="2027-01-15" data-deadline="open" data-edition="utokyo-esep-g:2027" data-funding="funded" data-level="undergraduate|graduate" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="engineering|architecture">
 <td class="row-number">15</td>
 <td class="call-title">
 <a href="opportunities/utokyo-esep-g-2027-c4597152.html">ESEP-G Engineering Summer Education Program — School of Engineering, the University of Tokyo
@@ -1370,6 +1379,7 @@ neuroscience, psychology, philosophy, mathematics
 <td class="call-topics">
 <a class="call-checks" href="opportunities/utokyo-esep-g-2027-c4597152.html#application-check">
 <span data-check="access"><strong>Who can apply</strong> Check the list of participating institutions</span>
+<span data-check="study"><strong>Age and enrolment</strong> Full-time at a partner university · Complete at least 2 undergraduate years before the start · Stay at that university for at least 1 semester afterwards</span>
 <template data-support="lodging"><span><span class="lang-en"><strong>Accommodation</strong> Free accommodation provided</span><span class="lang-zh"><strong>住宿</strong> 提供免费住宿</span></span></template>
 </a>
 engineering, architecture

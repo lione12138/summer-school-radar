@@ -149,7 +149,7 @@
   }
 ]</script>
 <link href="https://summamap.com/en/explore-7.html" hreflang="x-default" rel="alternate"/><link href="https://summamap.com/en/explore-7.html" hreflang="en" rel="alternate"/><link href="https://summamap.com/zh/explore-7.html" hreflang="zh-Hans" rel="alternate"/></head>
-<body class="home-page" data-chunks='{"en": ["explore-en-5f73095379da07fa.json", "explore-en-101e7252ad8cb96c.json", "explore-en-0104a5322c64ec06.json", "explore-en-b8e37aada4b419cb.json", "explore-en-b835d2055393dc3e.json", "explore-en-77baf134e11d1be3.json", "explore-en-3a22add49c537584.json", "explore-en-3511c8670645a543.json", "explore-en-5636783dbd5f0785.json", "explore-en-1b27e84e9f0a8607.json", "explore-en-1eb0903f9ab0b216.json", "explore-en-5d282800dc73457f.json", "explore-en-e4878a27aff2ce42.json", "explore-en-9e0a10d9b6341304.json", "explore-en-09f54fa5d8847cf6.json"], "zh": ["explore-zh-0c80a050028c7019.json", "explore-zh-9950bb81cc0679bf.json", "explore-zh-a533dd9f17a6d6b1.json", "explore-zh-436ec7f8ec80756a.json", "explore-zh-cb5a1a7975596b7c.json", "explore-zh-479578a667e430b6.json", "explore-zh-3705d191a2f25d47.json", "explore-zh-ca6df5318f82116d.json", "explore-zh-9b1505069080be4c.json", "explore-zh-4ae9aacb86d1de97.json", "explore-zh-ba8fba7d02d28a2a.json", "explore-zh-9a5183983e7933ef.json", "explore-zh-ab38472b2caaa1bb.json", "explore-zh-1f102c8fac34b387.json", "explore-zh-4b02437027626650.json"]}' data-directory="explore" data-index="explore-4a6d8232ef8ef6ad.json" data-language="en" data-page="7" data-text="explore-search-777db01f7f05f3e7.json">
+<body class="home-page" data-chunks='{"en": ["explore-en-0b530d6f977c071c.json", "explore-en-af2aae8d65ce7359.json", "explore-en-0104a5322c64ec06.json", "explore-en-db6b1096fbc322f9.json", "explore-en-bdfb3c13f5ba83ac.json", "explore-en-77baf134e11d1be3.json", "explore-en-e1057076728a8617.json", "explore-en-3511c8670645a543.json", "explore-en-40bcd6427a191661.json", "explore-en-a4f6e9cd885ad563.json", "explore-en-4cd374f9a0c217d6.json", "explore-en-5d282800dc73457f.json", "explore-en-e4878a27aff2ce42.json", "explore-en-9e0a10d9b6341304.json", "explore-en-09f54fa5d8847cf6.json"], "zh": ["explore-zh-6eca53b55d8b1466.json", "explore-zh-465ea7b07c43927f.json", "explore-zh-a533dd9f17a6d6b1.json", "explore-zh-03028f31acfa3296.json", "explore-zh-6969bb99d99f16f0.json", "explore-zh-479578a667e430b6.json", "explore-zh-613678287558d783.json", "explore-zh-ca6df5318f82116d.json", "explore-zh-caeccf315812087c.json", "explore-zh-466a451ddedc30dc.json", "explore-zh-d6c693b80e57af49.json", "explore-zh-9a5183983e7933ef.json", "explore-zh-ab38472b2caaa1bb.json", "explore-zh-1f102c8fac34b387.json", "explore-zh-4b02437027626650.json"]}' data-directory="explore" data-index="explore-1ab3281efc6b114c.json" data-language="en" data-page="7" data-text="explore-search-b1f8eccda275ee3d.json">
 <a class="skip-link" data-i18n="nav.skip" href="#main-content">Skip to content</a>
 <nav aria-label="Main navigation" class="topbar" data-i18n-aria-label="nav.primary">
 <div class="wrap bar">
@@ -381,14 +381,15 @@
 </div>
 <div class="filter-group filter-eligibility">
 <label for="filter-access">Who can apply</label>
-<select aria-describedby="eligibility-hint" data-international="worldwide|international_invited|international_conditional|us_f1|us_visa|us_limited|us_accreditation|us_citizenship_open|us_study_routes" id="filter-access">
+<select aria-describedby="eligibility-hint" data-international="worldwide|international_invited|international_conditional|us_f1|us_visa|outside_japan_residence|international_no_visa_docs|outside_europe_invited|us_limited|us_accreditation|us_citizenship_open|us_study_routes" id="filter-access">
 <option value="">All</option>
 <optgroup label="Application scope">
 <option data-total="14" value="international">International applicants</option>
 <option data-total="7" value="worldwide">Worldwide</option>
 <option data-total="1" value="international_invited">International students invited</option>
 <option data-total="0" value="international_conditional">International with conditions</option>
-<option data-total="104" value="unconfirmed">Scope unconfirmed</option>
+<option data-total="0" value="international_no_visa_docs">International without visa letters</option>
+<option data-total="101" value="unconfirmed">Scope unconfirmed</option>
 </optgroup>
 <optgroup label="Region or country of study">
 <option data-total="3" value="asia_enrolment">Study in Asia required</option>
@@ -396,6 +397,7 @@
 <option data-total="1" value="asia_pacific_audience">Asia-Pacific applicants</option>
 <option data-total="1" value="outside_japan_enrolment">Study outside Japan</option>
 <option data-total="2" value="europe_enrolment">Study in Europe required</option>
+<option data-total="0" value="outside_europe_invited">Outside Europe welcome</option>
 <option data-total="8" value="us_enrolment">US study required</option>
 <option data-total="1" value="africa_audience">African researchers</option>
 <option data-total="15" value="developing_country_priority">IMU developing countries first</option>
@@ -410,14 +412,18 @@
 <option data-total="1" value="us_accreditation">US accreditation required</option>
 <option data-total="11" value="nomination">Nomination required</option>
 <option data-total="1" value="visiting_undergraduates">Undergraduates from other institutions</option>
+<option data-total="1" value="medical_school_invitation">Medical school invitation</option>
+<option data-total="0" value="ecsr_priority">ECSR institutions first</option>
 </optgroup>
 <optgroup label="Citizenship, residence or visa">
 <option data-total="1" value="non_chinese">Non-Chinese nationals</option>
 <option data-total="3" value="nationality_or_residence">Other citizenship rules</option>
 <option data-total="3" value="nationality_priority">Geographic preference</option>
-<option data-total="35" value="us_status">US status required</option>
+<option data-total="36" value="us_status">US status required</option>
 <option data-total="1" value="us_status_or_study">US status or US study</option>
 <option data-total="1" value="us_study_routes">US study, US status or NCA route</option>
+<option data-total="1" value="us_ab540">US status or AB 540</option>
+<option data-total="0" value="outside_japan_residence">Must live outside Japan</option>
 <option data-total="1" value="us_limited">Limited international places</option>
 <option data-total="1" value="us_exception">Possible US status exception</option>
 <option data-total="1" value="us_citizenship_open">US citizenship not required</option>
@@ -431,10 +437,10 @@
 <label for="filter-condition">Application details</label>
 <select aria-describedby="eligibility-hint" id="filter-condition">
 <option value="">All</option>
-<option data-total="43" value="study">Age or enrolment</option>
-<option data-total="24" value="aid">Funding eligibility</option>
+<option data-total="51" value="study">Age or enrolment</option>
+<option data-total="34" value="aid">Funding eligibility</option>
 <option data-total="32" value="documents">Application materials</option>
-<option data-total="15" value="references">Referee details or letters</option>
+<option data-total="16" value="references">Referee details or letters</option>
 <option data-total="17" value="english">English language information</option>
 </select>
 <small data-i18n="filter.eligibility" id="eligibility-hint">Choose a detail to see calls that describe it. Check funding eligibility separately from admission.</small>
@@ -589,7 +595,7 @@
 </tr>
 </thead>
 <tbody>
-<tr data-access="unconfirmed" data-benefit="travel|waiver" data-condition="" data-confidence="1.0" data-country="France" data-date="2027-01-15" data-deadline="open" data-edition="embo-small-angle-scattering:2027" data-funding="competitive" data-level="" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="neutron science|sustainability|data analysis|physics">
+<tr data-access="unconfirmed" data-benefit="travel|waiver" data-condition="aid" data-confidence="1.0" data-country="France" data-date="2027-01-15" data-deadline="open" data-edition="embo-small-angle-scattering:2027" data-funding="competitive" data-level="" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="neutron science|sustainability|data analysis|physics">
 <td class="call-title">
 <a href="opportunities/embo-small-angle-scattering-2027-27653097.html">EMBO Practical Course: Small angle neutron and X-ray scattering from biomacromolecules in solution
 </a>
@@ -624,7 +630,8 @@
 </span>
 </td>
 <td class="call-topics">
-<a class="call-checks" hidden="" href="opportunities/embo-small-angle-scattering-2027-27653097.html#application-check">
+<a class="call-checks" href="opportunities/embo-small-angle-scattering-2027-27653097.html#application-check">
+<span data-check="aid"><strong>Funding eligibility</strong> EMBO travel grants and registration fee waivers depend on abstract quality · Request consideration when registering, no separate application</span>
 <template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Travel grants awarded on abstract quality · Indicate interest on the registration form</span><span class="lang-zh"><strong>差旅</strong> 差旅补助按摘要质量评选 · 请在注册表中注明申请意向</span></span></template>
 </a>
 neutron science, sustainability, data analysis, physics
@@ -793,7 +800,7 @@ chemistry
 </svg></a>
 </td>
 </tr>
-<tr data-access="unconfirmed" data-benefit="travel|waiver" data-condition="" data-confidence="1.0" data-country="Netherlands" data-date="2027-01-15" data-deadline="open" data-edition="embo-spectral-flow-cytometry:2027" data-funding="competitive" data-level="" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="data analysis|sustainability|artificial intelligence|design">
+<tr data-access="unconfirmed" data-benefit="travel|waiver" data-condition="aid" data-confidence="1.0" data-country="Netherlands" data-date="2027-01-15" data-deadline="open" data-edition="embo-spectral-flow-cytometry:2027" data-funding="competitive" data-level="" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="data analysis|sustainability|artificial intelligence|design">
 <td class="call-title">
 <a href="opportunities/embo-spectral-flow-cytometry-2027-d1d838c6.html">EMBO Practical Course: Spectral flow cytometry: principles, hands on, and data analysis
 </a>
@@ -828,7 +835,8 @@ chemistry
 </span>
 </td>
 <td class="call-topics">
-<a class="call-checks" hidden="" href="opportunities/embo-spectral-flow-cytometry-2027-d1d838c6.html#application-check">
+<a class="call-checks" href="opportunities/embo-spectral-flow-cytometry-2027-d1d838c6.html#application-check">
+<span data-check="aid"><strong>Funding eligibility</strong> EMBO travel grants and registration fee waivers depend on abstract quality · Request consideration when registering, no separate application</span>
 <template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Travel grants awarded on abstract quality · Indicate interest on the registration form</span><span class="lang-zh"><strong>差旅</strong> 差旅补助按摘要质量评选 · 请在注册表中注明申请意向</span></span></template>
 </a>
 data analysis, sustainability, artificial intelligence, design
@@ -1201,7 +1209,7 @@ Research training
 </svg></a>
 </td>
 </tr>
-<tr data-access="unconfirmed" data-benefit="salary" data-condition="study|documents|references" data-confidence="1.0" data-country="United States" data-date="2027-01-29" data-deadline="open" data-edition="uci-surf:2027" data-funding="competitive" data-level="undergraduate|master" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-status="competitive" data-topics="ecology|engineering">
+<tr data-access="us_ab540" data-benefit="salary" data-condition="study|documents|references" data-confidence="1.0" data-country="United States" data-date="2027-01-29" data-deadline="open" data-edition="uci-surf:2027" data-funding="competitive" data-level="undergraduate|master" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-status="competitive" data-topics="ecology|engineering">
 <td class="call-title">
 <a href="opportunities/uci-surf-2027-28712c98.html">Summer Undergraduate Research Fellowship
 </a>
@@ -1237,6 +1245,7 @@ Research training
 </td>
 <td class="call-topics">
 <a class="call-checks" href="opportunities/uci-surf-2027-28712c98.html#application-check">
+<span data-check="access"><strong>Who can apply</strong> US citizens, permanent residents or AB 540 eligible students</span>
 <span data-check="study"><strong>Age and enrolment</strong> At least 18 · Juniors, seniors or master’s students</span>
 <span data-check="documents"><strong>Documents</strong> Personal history statement · Unofficial transcript</span>
 <span data-check="references"><strong>References</strong> 1 recommendation letter</span>
@@ -1253,7 +1262,7 @@ ecology, engineering
 </svg></a>
 </td>
 </tr>
-<tr data-access="unconfirmed" data-benefit="travel|waiver" data-condition="" data-confidence="1.0" data-country="Italy" data-date="2027-01-29" data-deadline="open" data-edition="embo-population-genomics:2027" data-funding="competitive" data-level="" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="sustainability|machine learning|bioinformatics|history">
+<tr data-access="unconfirmed" data-benefit="travel|waiver" data-condition="aid" data-confidence="1.0" data-country="Italy" data-date="2027-01-29" data-deadline="open" data-edition="embo-population-genomics:2027" data-funding="competitive" data-level="" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="sustainability|machine learning|bioinformatics|history">
 <td class="call-title">
 <a href="opportunities/embo-population-genomics-2027-0cbb9dbb.html">EMBO Practical Course: Population genomics: background and tools
 </a>
@@ -1288,7 +1297,8 @@ ecology, engineering
 </span>
 </td>
 <td class="call-topics">
-<a class="call-checks" hidden="" href="opportunities/embo-population-genomics-2027-0cbb9dbb.html#application-check">
+<a class="call-checks" href="opportunities/embo-population-genomics-2027-0cbb9dbb.html#application-check">
+<span data-check="aid"><strong>Funding eligibility</strong> EMBO travel grants and registration fee waivers depend on abstract quality · Request consideration when registering, no separate application</span>
 <template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Travel grants awarded on abstract quality · Indicate interest on the registration form</span><span class="lang-zh"><strong>差旅</strong> 差旅补助按摘要质量评选 · 请在注册表中注明申请意向</span></span></template>
 </a>
 sustainability, machine learning, bioinformatics, history
