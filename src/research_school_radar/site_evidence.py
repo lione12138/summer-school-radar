@@ -9,6 +9,7 @@ from .evidence import document_key, evidence_url, is_discovery_track, registered
 from .models import Candidate
 from .nomination_evidence import verified_nomination_source
 from .residential_costs import shared_airfare
+from .track_scope import validated_track_scope
 from .urls import safe_external_url
 
 
@@ -20,6 +21,7 @@ EVIDENCE_FIELDS = (
     ("funding_scope", "detail.participant_costs.evidence", "Costs paid by participants"),
     ("eligibility", "detail.eligibility.evidence", "Eligibility evidence"),
     (SCOPE, "detail.scope.evidence", "Additional applicant requirements"),
+    ("track_scope", "detail.track.scope.evidence", "Country eligibility for this track"),
     ("organizer", "detail.organizer.evidence", "Organizing team"),
     ("coordinator", "detail.coordinator.evidence", "Course coordinator"),
     ("application_link", "detail.application.evidence", "How to apply"),
@@ -82,6 +84,8 @@ def _official_evidence(candidate: Candidate) -> dict[str, dict[str, str]]:
                     or key == "organizer" and candidate.evidence_excerpts.get(key) != candidate.organizer
                     or key != "organizer" and "application_institution" not in candidate.evidence_excerpts):
                 continue
+        if key == "track_scope" and not validated_track_scope(candidate):
+            continue
         if key == SCOPE and not scope_origin(candidate):
             continue
         if key in (MATERIALS, REFERENCES) and not material_origin(candidate, key):

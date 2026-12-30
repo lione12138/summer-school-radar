@@ -11,6 +11,7 @@ from .application_pay import package_items, payment_note
 from .application_requirements import requirements
 from .application_support import ExpenseNote, current_award, labelled_support, matching_support
 from .application_travel import travel_note
+from .detail_content import reviewed_notes
 from .financial_normalization import financial_terms, stipend_and_travel_cap
 from .funding_edition import funding_evidence_problem
 from .models import Candidate
@@ -106,6 +107,11 @@ def application_checklist(
         en, zh, source = conditions.aid
         add("aid", (en, zh), source)
     rows.extend(requirements(candidate, evidence, eligibility))
+    notes = reviewed_notes(candidate)
+    for key in ("documents", "references"):
+        if key in notes and not any(row["key"] == key for row in rows):
+            en, zh, source = notes[key]
+            add(key, (en, zh), source)
 
     terms = financial_terms(candidate)
     fee = evidence.get("fee", {}).get("url", "")
@@ -166,5 +172,9 @@ def application_checklist(
                     note = ("Free accommodation provided", "提供免费住宿")
             add(key, note, url)
     for item in rows:
+        if (item["key"] == "meals" and "meal_credit" in notes and verified
+                and "meals" in benefits and not isinstance(benefits["meals"], ExpenseNote)
+                and terms.support_status == "offered" and terms.meals in {"covered", "unknown"}):
+            item["en"], item["zh"], item["url"] = notes["meal_credit"]
         item["label"], item["label_zh"] = _LABELS[item["key"]]
     return ApplicationChecklist(rows, matching_support(candidate, terms, benefits, verified=verified))

@@ -894,6 +894,18 @@ directory order for open editions and flag session-specific deadlines.
 The build compares the directory index with the public API for access,
 requirements and support. These filters never determine funding tiers.
 
+Within the discovery page budget, explicit exchange reposts, mailing
+list threads, forwarded calls and campus proxy copies fall behind stronger
+programme pages. They remain available to fill spare slots. Protected
+rechecks retain their place.
+
+On two-track application forms, `track_scope.py` can attribute a country
+exception to the other named track. It requires the complete, visible
+referral, an exact track match, and no conflicting restriction. Only that
+sentence joins the target's evidence packet. The audit reconstructs
+the two pages and requires the quotation from the application URL before
+the exception can reach the filters and the worldwide guide.
+
 Applicant scope preserves qualifications that affect a decision. For
 example, residence at the time of application and the country of enrolment
 are separate filters. A priority group may receive preference without
@@ -906,7 +918,21 @@ together when the same call confirms the dates. For search discoveries,
 single current page on a copy before audit. Both paths require the
 original evidence. Discovery still needs official-page verification.
 A daily status refresh may use the saved evidence but cannot supply
-missing quotations or approve a new discovery.
+missing quotations or approve a new discovery. An explicit
+`evidence_urls.applicant_faq` is read solely for audit. The registered
+page and FAQ must link to each other and show the same deadline and
+application link. The whole question and answer travel together. Missing
+or ambiguous evidence cannot add a worldwide invitation.
+
+A reviewed `detail_sections` entry may share its first bilingual
+paragraph with the checklist. Its `check` names a specific restriction,
+document or reference instruction, or a narrower meal-credit condition.
+The quoted ISO dates `starts` and `closes` and the `portal` URL must
+match the call. Instructions from a separate application host also
+require an exact `identity` and a registered link. A change of dates or
+portal drops the annotation from both places. Conflicting annotations
+do not create a filter. This mechanism cannot create an award, grant
+worldwide access or apply to discovery candidates.
 
 Open editions share an optional `application_brief` list across the public API,
 detail pages and saved comparisons. Each entry contains a stable key, a label

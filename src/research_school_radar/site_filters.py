@@ -19,14 +19,14 @@ from .venue_facets import COUNTRIES, venue_facets
 INTERNATIONAL_ROUTES = (
     "worldwide", "international_invited", "international_conditional", "us_f1", "us_visa",
     "outside_japan_residence", "international_no_visa_docs", "outside_europe_invited",
-    "us_limited", "us_accreditation", "us_citizenship_open", "us_study_routes",
+    "us_limited", "us_accreditation", "us_citizenship_open", "us_study_routes", "us_study_or_work",
 )
 ACCESS_GROUPS = (
     ("Application scope", "申请范围概览", ("international", "worldwide", "international_invited",
                                         "international_conditional", "international_no_visa_docs", "unconfirmed")),
     ("Region or country of study", "所在地区与就读地", (
         "asia_enrolment", "asia_invited", "asia_pacific_audience", "outside_japan_enrolment", "europe_enrolment",
-        "outside_europe_invited", "us_enrolment", "africa_audience", "developing_country_priority", "enrolment_list", "member_country_audience",
+        "outside_europe_invited", "us_enrolment", "us_study_or_work", "university_exclusion", "africa_audience", "developing_country_priority", "enrolment_list", "member_country_audience",
     )),
     ("University or affiliation", "院校与机构", (
         "partner_institution", "institution_audience", "institutional_affiliation", "alliance_priority",
@@ -60,6 +60,8 @@ ACCESS_LABELS = {
     "asia_enrolment": ("Study in Asia required", "须在亚洲院校就读"),
     "asia_invited": ("Asia students invited", "欢迎亚洲院校在读生"),
     "europe_enrolment": ("Study in Europe required", "须在欧洲院校就读"),
+    "university_exclusion": ("Excluded university locations", "部分就读地受限"),
+    "us_study_or_work": ("Study or work in the US", "在美国学习或工作"),
     "us_enrolment": ("US study required", "须在美国院校就读"),
     "us_f1": ("US F-1 student route", "在美 F-1 学生可申请"),
     "us_visa": ("US visa conditions", "美国签证条件"),

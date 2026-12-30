@@ -239,7 +239,8 @@ def run_scan(
             if looks_like_opportunity_page(page)
             or page.source.source_type == "research_training_provider"
         ]
-        candidate_pages.extend(linked_pages)
+        # A registered FAQ can corroborate the application scope only.
+        candidate_pages.extend(p for p in linked_pages if p.url != p.source.evidence_urls.get("applicant_faq"))
         extraction_skips: dict[str, list[str]] = {}
         candidates = extract_with_programme_evidence(candidate_pages, profile, extraction_skips)
 
@@ -480,7 +481,8 @@ def run_scan(
     ) else None
     # Multi-route pages are audited per track. A page-level extraction
     # could otherwise reintroduce a combined record after a failed join.
-    extraction_pages = [p for p in semantic_pages if p.source.layer != "discovery" or p.url not in linked.scoped_urls]
+    extraction_pages = [p for p in semantic_pages if p.url != p.source.evidence_urls.get("applicant_faq")
+                        and (p.source.layer != "discovery" or p.url not in linked.scoped_urls)]
     if enable_semantic:
         semantic_chunks, semantic_ok = _write_semantic_outputs(
             ai_config_path, extraction_pages, ranked, site_dir, reports_dir, cache=cache
@@ -525,13 +527,15 @@ def run_scan(
         enriched = rank_candidates([apply_hard_filters(c, profile) for c in enriched], profile=profile)
     if enable_llm_extraction and not offline_sample:
         from .discovery_eligibility import retain_discovery_eligibility
+        from .applicant_faq import retain_registered_faq
+        audit_pages = unique_pages([*semantic_pages, *linked.evidence])
+        retain_registered_faq(enriched, audit_pages)
         retain_discovery_eligibility(enriched, semantic_pages)
         audit_candidates = [row for row in enriched if needs_audit(row)]
         # An application destination must be fetched successfully before an
         # unregistered programme can pass the same final evidence audit.
         # A schedule or application fetched for one edition supplies audit
         # evidence only. Do not extract or recursively follow it as a new lead.
-        audit_pages = unique_pages([*semantic_pages, *linked.evidence])
         fetched_urls = {page.url for page in audit_pages}
         for candidate in audit_candidates:
             if (candidate.source_layer != "discovery" or candidate.application_link in fetched_urls

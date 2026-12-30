@@ -90,7 +90,12 @@ def select_guides(row: dict, evidence: dict, as_of: str) -> list[Guide]:
     countries = set(row["countries"])
     funding = evidence.get("funding", {})
     has_support = bool(funding.get("url") and funding.get("text", "").strip())
-    if "worldwide" in (row.get("access_flags") or ()) and "worldwide" in access_flags(eligibility):
+    track = evidence.get("track_scope") or {}
+    named_route = bool(track.get("text") and track.get("url") and track["url"] == row.get("official_url"))
+    faq = evidence.get("applicant_scope") or {}
+    faq_invitation = faq.get("url") and "worldwide" in access_flags(faq.get("text", ""))
+    if "worldwide" in (row.get("access_flags") or ()) and (
+            named_route or faq_invitation or "worldwide" in access_flags(eligibility)):
         matches.append(WORLDWIDE)
     if (row["type"] == "summer_research_programme" and "undergraduate" in row["levels"]
             and undergraduate_eligible_audience(row["eligibility"])):

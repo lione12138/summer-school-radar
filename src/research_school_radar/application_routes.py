@@ -11,6 +11,10 @@ RESIDENCE_FAQ = re.compile(
     r"Am I eligible to apply even if my university is not in the country of my citizenship\? "
     r"Yes, the only condition is that applicants must live outside Japan at the time of application\."
 )
+WORLDWIDE_FAQ = re.compile(
+    r"Can anyone in the world apply\? Which countries are eligible\? "
+    r"Students around the world who meet the eligibility criteria are welcome to apply\."
+)
 MEMBER_PRIORITY = re.compile(
     r"Priority in admission will be given to PhD students from [Ii]nstitutions that belong to the ECSR\."
 )
@@ -45,6 +49,7 @@ def qualified_route(text: str) -> str:
     ):
         return "outside_europe_invited"
     for name, pattern in (
+        ("worldwide", WORLDWIDE_FAQ),
         ("outside_japan_residence", RESIDENCE_FAQ),
         ("international_no_visa_docs", INTERNATIONAL_NOTICE),
         ("ecsr_priority", MEMBER_PRIORITY),

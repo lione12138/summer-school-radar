@@ -53,6 +53,8 @@ def _entry(row: dict, guide: Guide, evidence: dict, eligibility_url: str) -> dic
     funding = evidence.get("funding", {})
     funding_url = funding.get("url") if row["funding_tier"] in {"funded", "competitive"} else ""
     proof = eligibility_url if guide.anchor == "eligibility" else evidence[guide.anchor.removeprefix("evidence-")]["url"]
+    if guide.key == "worldwide-applications":
+        proof = next((note["url"] for note in row.get("application_brief", []) if note["key"] == "access"), proof)
     return {
         "item": row, "href": "../" + detail,
         "proof": proof, "funding_url": funding_url,

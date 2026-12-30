@@ -7,7 +7,7 @@ from .application_brief import application_brief
 from .guide_selection import Guide
 from .localization import attendance_label, date_zh, financial_summary_zh, mode_zh, status_zh, topics_label_zh
 from .models import Candidate
-from .detail_content import normalize_detail_sections
+from .detail_content import edition_sections
 from .publication import is_archive_candidate
 from .programme_catalog import edition_identity
 from .run_date import current_date
@@ -132,7 +132,7 @@ def render_opportunity_detail(
         evidence_items=evidence.values(),
         detail_sections=[dict(section, paragraphs=list(zip(section['text'].split('\n\n'),
                                                           section['text_zh'].split('\n\n'))))
-                         for section in normalize_detail_sections(candidate.detail_sections)],
+                         for section in edition_sections(candidate)],
         source_url=safe_external_url(candidate.source_url),
         official_url=official,
         financial_summary=bilingual(financial_summary_short(candidate), financial_summary_zh(candidate)),

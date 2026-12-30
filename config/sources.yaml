@@ -257,6 +257,8 @@ sources:
   - name: Perimeter Undergraduate Summer School
     health_id: perimeter-undergraduate-summer-school
     url: https://perimeterinstitute.ca/training/undergraduate-summer-programs/undergraduate-summer-school
+    evidence_urls:
+      applicant_faq: https://perimeterinstitute.ca/training/undergraduate-summer-programs/frequently-asked-questions
     layer: 1
     region: North America
     source_type: summer_school

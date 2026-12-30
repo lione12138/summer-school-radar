@@ -195,11 +195,39 @@ _SECONDARY_SECTIONS = {
 }
 
 
+def _relayed_notice(host: str, path: str, title: str) -> bool:
+    """Identify forwarding channels without demoting the publisher's whole domain."""
+    if re.match(r"^https?-[a-z0-9-]+-(?:443|80)\.webvpn\.", host):
+        return True
+    if re.search(r"/hyperkitty/list/[^/]+@[^/]+/(?:thread|message)/[a-z0-9]+/?$", path):
+        return True
+    if re.fullmatch(r"/discussion/call-for-applications-[^/]+/?", path):
+        return bool(_PROGRAMME_RE.search(title) and _PROGRAMME_RE.search(path.replace("-", " ")))
+
+    # International offices also run their own schools. Only defer dated,
+    # explicitly tagged exchange posts with a matching announcement slug.
+    if not re.match(r"^(?:oia|global|outbound|exchange)\.", host) or not _PROGRAMME_RE.search(title):
+        return False
+    article = re.fullmatch(r"/20\d\d/\d\d/\d\d/([^/]+)/?", path)
+    if not article:
+        return False
+    label = title.casefold()
+    if label.startswith("[exchange opportunity] "):
+        return article[1].startswith("exchange-opportunity-") and "-at-" in article[1]
+    partner = re.match(r"^\[([a-z]{3,})\] ([a-z]{3,}) university\b", label)
+    return bool(partner and partner[2] not in host and article[1].startswith(
+        f"{partner[1]}-{partner[2]}-university-"
+    ))
+
+
 def secondary_listing(hit: SearchResult) -> bool:
     parts = urlsplit(hit.url)
-    section = _SECONDARY_SECTIONS.get((parts.hostname or "").removeprefix("www."))
+    host = (parts.hostname or "").removeprefix("www.")
     path = unquote(parts.path).casefold()
     title = unescape(re.sub(r"<[^>]+>", "", hit.title)).strip()
+    if _relayed_notice(host, path, title):
+        return True
+    section = _SECONDARY_SECTIONS.get(host)
     # A newsletter issue and a jobs-board opportunity view can lead to
     # a real call. Leave them in backfill, unlike a dedicated application.
     if re.search(r"/newsletters?/\d+/[^/]+\.html?$", path):

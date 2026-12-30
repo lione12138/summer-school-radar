@@ -10,10 +10,11 @@ from .applicant_evidence import SCOPE, scope_origin
 from .application_aid import aid_restriction
 from .application_routes import MEDICAL_INVITATION
 from .application_study import study_requirements
-from .detail_content import normalize_detail_sections
+from .detail_content import SCOPE_CHECKS, edition_sections, reviewed_notes
 from .evidence import document_key
 from .models import Candidate
 from .site_evidence import _official_evidence, eligibility_source_url, verified_nomination_source
+from .track_scope import validated_track_scope
 from .urls import safe_external_url
 
 
@@ -125,7 +126,7 @@ def _department_status(candidate: Candidate, url: str) -> tuple[str, str] | None
     )
     if not end or str(candidate.start_date.year) != end[2]:
         return None
-    portal = [section["text"] for section in normalize_detail_sections(candidate.detail_sections)
+    portal = [section["text"] for section in edition_sections(candidate)
               if section["source_url"] == candidate.application_link]
     if len(portal) != 1 or not portal[0].startswith(
         "NSF ETAP lists US citizens, US nationals and permanent residents. "
@@ -211,6 +212,12 @@ def application_conditions(candidate: Candidate, evidence: dict | None = None) -
             access = ()
         if study and study != study_requirements(text):
             study = None
+        if (not access and (route := evidence.get("track_scope")) and route.get("url") == url
+                and route.get("text") == candidate.evidence_excerpts.get("track_scope")
+                and validated_track_scope(candidate) == url):
+            return ApplicationConditions(("worldwide",), study, aid, url, scope_url=url, study_url=url,
+                                         access_detail=("This track has no country restriction",
+                                                        "此申请渠道不限国家或地区"))
     extra = scope_origin(candidate) if not access else ""
     study_url = url
     access_detail = None
@@ -227,4 +234,11 @@ def application_conditions(candidate: Candidate, evidence: dict | None = None) -
         if not study and quote.startswith("Minimum qualifications:"):
             study = study_requirements(quote)
             study_url = extra
+    if not access and not extra and candidate.detail_sections:
+        reviewed = reviewed_notes(candidate)
+        for key in SCOPE_CHECKS:
+            if key in reviewed:
+                en, zh, extra = reviewed[key]
+                access, access_detail = (key,), (en, zh)
+                break
     return ApplicationConditions(access, study, aid, url, scope_url=extra, study_url=study_url, access_detail=access_detail)

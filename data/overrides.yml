@@ -232,6 +232,21 @@ overrides:
         text: The summer school runs from 14 to 25 June. A subset of participants may also take a paid PSI Start internship of up to 15 weeks. The placement is a separate part of the summer programme.
         text_zh: 暑校于 6 月 14 日至 25 日在滑铁卢举行。部分学生还有机会参加最长 15 周的 PSI Start 带薪实习。官网将两项安排放在同一个申请页面，获得暑校录取并不代表同时获得实习名额。
         source_url: https://academicjobsonline.org/ajo/jobs/33186
+      - heading: What the meal credit covers
+        heading_zh: 餐补使用范围
+        check: meal_credit
+        starts: "2027-06-14"
+        closes: "2027-01-17"
+        portal: https://academicjobsonline.org/ajo/jobs/33186
+        text: |-
+          Meal credit at Black Hole Bistro excludes weekends and holidays.
+
+          The FAQ lists travel support and accommodation for students attending only the school. Budget separately for days when the credit does not apply. Interns have their own housing arrangements.
+        text_zh: |-
+          餐补限在 Black Hole Bistro 使用，周末和节假日不适用。
+
+          仅参加暑校的学生可获得差旅支持和住宿。安排生活预算时，请另计周末和节假日的餐费。同时参加实习的学生适用另一套住宿安排。
+        source_url: https://perimeterinstitute.ca/training/undergraduate-summer-programs/frequently-asked-questions
       - heading: Final year and graduate study
         heading_zh: 本科毕业年级与研究生入学时间
         text: >-
@@ -898,6 +913,85 @@ overrides:
       - travel grant
       funding_evidence: Financial assistance is available to a limited number of participants attending this course.
       funding_scope: Limited fee waivers and travel grants, not guaranteed.
+  - url: https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/announcing-2027-astrotech-summer-school/
+    identity_key: uc-astrotech-school:2027
+    edition_year: 2027
+    fields:
+      title_zh: AstroTech 2027 年天文仪器暑期学校
+      location_zh: 美国加州大学伯克利分校
+      summary_zh: 在加州大学伯克利分校，学员将用五天时间与队友一起设计、搭建并测试一台光学仪器。项目面向对天文仪器研发有兴趣的学生，强调团队沟通与动手实践。
+      detail_sections:
+      - heading: Where applicants study or work
+        heading_zh: 就读地与工作地
+        check: us_study_or_work
+        identity: uc-astrotech-school:2027
+        starts: "2027-06-21"
+        closes: "2027-02-05"
+        portal: https://uc-isee.org/astrotech/
+        text: |-
+          Applicants must currently study or work in the US or its territories. US citizenship is not required.
+
+          Participants need to attend all five days at UC Berkeley. The organizers schedule arrival for June 20 and departure for June 26.
+        text_zh: |-
+          目前须在美国或其属地学习或工作，无须美国公民身份。
+
+          须全程参加加州大学伯克利分校的五天课程。主办方安排 6 月 20 日抵达、6 月 26 日离开，预订行程时请计入前后两天。
+        source_url: https://uc-isee.org/how-to-apply/
+      - heading: Application and transcripts
+        heading_zh: 提交申请与成绩单
+        check: documents
+        identity: uc-astrotech-school:2027
+        starts: "2027-06-21"
+        closes: "2027-02-05"
+        portal: https://uc-isee.org/astrotech/
+        text: |-
+          Complete the online application and upload unofficial transcripts by February 5, 2027.
+
+          First-time and returning participants use separate forms. Choose the one that matches your previous participation. Use your existing account if you have already registered.
+        text_zh: |-
+          请在 2027 年 2 月 5 日截止前提交在线申请并上传非正式成绩单。
+
+          首次参加者和往届学员使用不同的申请表，请按是否参加过 AstroTech 选择入口。已有申请系统账号的申请者直接登录即可。
+        source_url: https://uc-isee.org/how-to-apply/
+      - heading: Reference questionnaire
+        heading_zh: 推荐人问卷
+        check: references
+        identity: uc-astrotech-school:2027
+        starts: "2027-06-21"
+        closes: "2027-02-05"
+        portal: https://uc-isee.org/astrotech/
+        text: |-
+          New participants only · At least one referee must complete a questionnaire by February 5. Letters are not accepted.
+
+          Enter the referee’s name and contact details early so the email link arrives in time. The committee may read only the first submitted reference in your list.
+        text_zh: |-
+          仅首次参加者需要推荐人。至少 1 位推荐人须在 2 月 5 日截止前完成问卷，项目不接收推荐信。
+
+          尽早填写推荐人姓名和联系方式，系统会发邮件邀请对方填写问卷。如果列了多位推荐人，评委可能只看名单中第一位已提交的推荐人意见。
+        source_url: https://uc-isee.org/how-to-apply/
+  - url: https://astroai.cfa.harvard.edu/summer/index.html
+    identity_key: harvard-cfa-astroai:2027
+    edition_year: 2027
+    fields:
+      title_zh: AstroAI 2027 年人工智能与天体物理暑期研究项目
+      location_zh: 美国马萨诸塞州剑桥市
+      summary_zh: 学员将在哈佛与史密森天体物理中心加入 AstroAI 课题组，开展为期十周的研究。往届课题包括用生成模型分析观测与模拟数据，研究宇宙学、系外行星和高能天体物理问题。具体研究内容以本届课题组安排为准。
+      detail_sections:
+      - heading: Research in Cambridge
+        heading_zh: 在剑桥市开展研究
+        text: Students join the AstroAI group at the Center for Astrophysics in Cambridge, Massachusetts. The call describes a cohort from the US and abroad but does not specify immigration requirements or visa sponsorship.
+        text_zh: 学生将在美国马萨诸塞州剑桥市的天体物理中心加入 AstroAI 课题组。申请公告提到来自美国和海外的青年研究者，但未明确签证办理和担保条件，有需要的申请者请先向项目组确认。
+        source_url: https://academicjobsonline.org/ajo/jobs/33699
+      - heading: Arrival and housing
+        heading_zh: 报到与住宿
+        text: The planned move-in date is June 6, one day before research begins. Interns stay in Harvard graduate student housing and work on site throughout the ten weeks. Dates depend on room availability.
+        text_zh: 项目预计 6 月 6 日入住哈佛大学研究生宿舍，次日开始研究，十周内均须在天体物理中心现场工作。主办方说明日期可能因住宿安排调整，购买机票前请确认最终通知。
+        source_url: https://academicjobsonline.org/ajo/jobs/33699
+      - heading: Submitting recommendations
+        heading_zh: 推荐信提交方式
+        text: Apply through Academic Jobs Online. Check both referees’ email addresses before submitting your details. The portal uses those addresses to request the letters directly.
+        text_zh: 申请只通过 Academic Jobs Online 受理。请提前联系两位推荐人，确认对方有时间撰写推荐信，并在提交前核对邮箱。系统会按你填写的地址直接向推荐人发出邀请。
+        source_url: https://academicjobsonline.org/ajo/jobs/33699
   - url: https://summerstudents.desy.de/
     edition_year: 2027
     status: update
@@ -946,13 +1040,18 @@ overrides:
         source_url: https://summerstudents.desy.de/application/
       - heading: Participation conditions
         heading_zh: 参加条件与工作语言
-        text: >-
-          Good English and basic computing skills are expected. You must stay enrolled throughout the programme.
-          Previous DESY summer students should not reapply. DESY does not accept students enrolled at universities
-          in Russia or Belarus, regardless of citizenship.
-        text_zh: >-
-          须具备英语工作能力及基本计算机技能，项目全程须保持在校注册。往届 DESY 暑期学生不应重复申请。
-          DESY 不接受在俄罗斯或白俄罗斯高校注册的学生申请，这项限制取决于就读院校所在地，与国籍无关。
+        check: university_exclusion
+        starts: "2027-07-20"
+        closes: "2027-01-31"
+        portal: https://summerstudents.desy.de/application/
+        text: |-
+          Students enrolled at universities in Russia or Belarus cannot apply, regardless of citizenship.
+
+          You must stay enrolled throughout the programme. Good English and basic computing skills are expected. Previous DESY summer students should not reapply.
+        text_zh: |-
+          在俄罗斯或白俄罗斯高校注册的学生不可申请。这项限制取决于就读院校，与国籍无关。
+
+          项目全程须保持在校注册，须具备英语工作能力及基本计算机技能。往届 DESY 暑期学生不应重复申请。
         source_url: https://summerstudents.desy.de/conditions/
   - url: https://ellis.eu/events/ellis-winter-school-at-unit-trento-2027
     edition_year: 2027

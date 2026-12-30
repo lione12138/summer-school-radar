@@ -2313,3 +2313,29 @@ the Spring AI school pairs its international invitation with a visa
 document limitation, and EERA describes applications from outside Europe.
 The replay checks evidence delivery. These four additions are excluded
 from the published counts until the normal audit and publication gates pass.
+
+## 2026-12-30 · Programme pages and application instructions
+
+Replaying five discovery captures from December 25, 26, 27, 29 and 30
+with the same 40-page cap increased independent benchmark selections
+from 8 to 9, counting a programme once per capture. All seven existing
+published hits remained selected. On December 30, three forwarded notices
+gave way to programme leads, including CEMFI. This measures selection
+only. A new selection still needs fetching, extraction and audit.
+
+The Vienna BioCenter form directs people outside one track's country
+list to the Open Program. A two-page replay kept that sentence only with
+the named track. Neither its dates nor its admission conditions transfer
+to the other track. The next full audit must verify the new evidence.
+
+The same 211 open editions now have 623 checklist notes. Perimeter's
+FAQ explains the meal credit. Changing the eligibility field in a status
+refresh invalidated the record's approval in a trial build. We kept the
+approved field and linked the new FAQ evidence to the next full audit.
+The two pages have to agree on the date and portal before the worldwide
+invitation can be used. DESY's exclusion concerns the university of
+enrolment. AstroTech
+requires current US study or employment and uses a questionnaire for
+new participants. These changes leave 16 funded editions without a
+confirmed scope. AstroAI's description of an international cohort does
+not establish a visa policy or unconditional access.

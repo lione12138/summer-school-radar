@@ -23,7 +23,8 @@ from .models import Candidate, Page
 from .programme_scope import PROGRAMME_RE
 from .run_date import current_date
 from .topic_taxonomy import classify_topics
-from .utils import clean_space, content_hash
+from .track_scope import named_track_scope, track_key
+from .utils import clean_space
 
 
 _BANNER = re.compile(r"\b(?:call|applications?) (?:now )?open\s*[-–.:]?\s*closes?[: ]+"
@@ -146,7 +147,7 @@ def _route(base: Candidate, form: Page, track: ApplicationTrack, profile: dict) 
     name = re.sub(r" 20\d{2}$", "", base.title)
     year = track.start_date.year
     title = f"{name} {year} – {track.name}"
-    key = content_hash(f"{base.source_url.rstrip('/')}|{_words(name)}|{_words(track.name)}")
+    key = track_key(base.source_url, name, track.name)
     quotes = dict(base.evidence_excerpts, track_heading=track.heading, application_instructions=track.instructions,
                   deadline=track.deadline_evidence, duration=track.duration_evidence,
                   eligibility=track.eligibility_evidence[0], application_link=track.application_evidence)
@@ -185,7 +186,15 @@ def split_tracks(parent: Page, form: Page, profile: dict) -> list[Candidate]:
     tracks = _confirmed(parent, form, name)
     if not tracks or not (base := _common(parent, name, tracks, profile)):
         return []
-    return [_route(base, form, track, profile) for track in tracks]
+    scopes = named_track_scope(parent, form, tracks)
+    rows = []
+    for track in tracks:
+        row = _route(base, form, track, profile)
+        if track.name in scopes:
+            row.evidence_excerpts["track_scope"] = scopes[track.name]
+            record_origin(row, "track_scope", form.url)
+        rows.append(row)
+    return rows
 
 
 def track_windows(row: Candidate, pages: Sequence[Page], width: int) -> list[tuple[str, str]]:
@@ -222,11 +231,13 @@ def track_windows(row: Candidate, pages: Sequence[Page], width: int) -> list[tup
         pos = form.text.find(text, offset)
         if pos < 0:
             return []
-        if pos + len(text) - start > width:
+        if pos + len(text) - start > width or "If your country is not on this list" in form.text[offset:pos]:
             windows.append((form.url, form.text[start:offset]))
             start = pos
         offset = pos + len(text)
     windows.append((form.url, form.text[start:offset]))
+    if "track_scope" in quotes:
+        windows.append((form.url, quotes["track_scope"]))
     if any(not text or text not in (parent.text if url == parent.url else form.text) for url, text in windows):
         return []
     return windows
