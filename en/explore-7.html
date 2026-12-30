@@ -149,7 +149,7 @@
   }
 ]</script>
 <link href="https://summamap.com/en/explore-7.html" hreflang="x-default" rel="alternate"/><link href="https://summamap.com/en/explore-7.html" hreflang="en" rel="alternate"/><link href="https://summamap.com/zh/explore-7.html" hreflang="zh-Hans" rel="alternate"/></head>
-<body class="home-page" data-chunks='{"en": ["explore-en-5e8bbe857af266b5.json", "explore-en-38c2caa5d93a6c0a.json", "explore-en-5b92ab344ca8faf9.json", "explore-en-fb8065692bad7502.json", "explore-en-59757eb5bbf319e5.json", "explore-en-8a5afaa72476456d.json", "explore-en-d06487933862b76e.json", "explore-en-405b129db9ebf166.json", "explore-en-b91effd4f2960fcd.json", "explore-en-19bd0a483f0408e7.json", "explore-en-24d47418209e1d31.json", "explore-en-3083f1dfc55673fd.json", "explore-en-a99058e5cac251c0.json", "explore-en-e88daadb6562e857.json", "explore-en-09f54fa5d8847cf6.json"], "zh": ["explore-zh-6d8bbac260ad93d0.json", "explore-zh-9b16a2c61db5e655.json", "explore-zh-8cb3bc865d633438.json", "explore-zh-784b6ceeea4462e2.json", "explore-zh-807d6572bd7de362.json", "explore-zh-70e7cd2200a5fde7.json", "explore-zh-c5a347cc1650c3b1.json", "explore-zh-a9d71322b5e127f9.json", "explore-zh-7f140612132749ac.json", "explore-zh-8575a81fcaaef496.json", "explore-zh-c99def8df979bbd2.json", "explore-zh-a07135bc4a734957.json", "explore-zh-f925a6c477c4842f.json", "explore-zh-8c9aa23d70d463bb.json", "explore-zh-4b02437027626650.json"]}' data-directory="explore" data-index="explore-a9539c219eaa3301.json" data-language="en" data-page="7" data-text="explore-search-ad6e7de1f64a1fe4.json">
+<body class="home-page" data-chunks='{"en": ["explore-en-5f73095379da07fa.json", "explore-en-101e7252ad8cb96c.json", "explore-en-0104a5322c64ec06.json", "explore-en-b8e37aada4b419cb.json", "explore-en-b835d2055393dc3e.json", "explore-en-77baf134e11d1be3.json", "explore-en-3a22add49c537584.json", "explore-en-3511c8670645a543.json", "explore-en-5636783dbd5f0785.json", "explore-en-1b27e84e9f0a8607.json", "explore-en-1eb0903f9ab0b216.json", "explore-en-5d282800dc73457f.json", "explore-en-e4878a27aff2ce42.json", "explore-en-9e0a10d9b6341304.json", "explore-en-09f54fa5d8847cf6.json"], "zh": ["explore-zh-0c80a050028c7019.json", "explore-zh-9950bb81cc0679bf.json", "explore-zh-a533dd9f17a6d6b1.json", "explore-zh-436ec7f8ec80756a.json", "explore-zh-cb5a1a7975596b7c.json", "explore-zh-479578a667e430b6.json", "explore-zh-3705d191a2f25d47.json", "explore-zh-ca6df5318f82116d.json", "explore-zh-9b1505069080be4c.json", "explore-zh-4ae9aacb86d1de97.json", "explore-zh-ba8fba7d02d28a2a.json", "explore-zh-9a5183983e7933ef.json", "explore-zh-ab38472b2caaa1bb.json", "explore-zh-1f102c8fac34b387.json", "explore-zh-4b02437027626650.json"]}' data-directory="explore" data-index="explore-4a6d8232ef8ef6ad.json" data-language="en" data-page="7" data-text="explore-search-777db01f7f05f3e7.json">
 <a class="skip-link" data-i18n="nav.skip" href="#main-content">Skip to content</a>
 <nav aria-label="Main navigation" class="topbar" data-i18n-aria-label="nav.primary">
 <div class="wrap bar">
@@ -428,13 +428,16 @@
 </select>
 </div>
 <div class="filter-group filter-eligibility">
-<label for="filter-condition">Age, enrolment or aid</label>
+<label for="filter-condition">Application details</label>
 <select aria-describedby="eligibility-hint" id="filter-condition">
 <option value="">All</option>
-<option value="study">Age or enrolment</option>
-<option value="aid">Funding eligibility</option>
+<option data-total="43" value="study">Age or enrolment</option>
+<option data-total="24" value="aid">Funding eligibility</option>
+<option data-total="32" value="documents">Application materials</option>
+<option data-total="15" value="references">Referee details or letters</option>
+<option data-total="17" value="english">English language information</option>
 </select>
-<small data-i18n="filter.eligibility" id="eligibility-hint">Check admission and funding separately. An unconfirmed scope may still have restrictions.</small>
+<small data-i18n="filter.eligibility" id="eligibility-hint">Choose a detail to see calls that describe it. Check funding eligibility separately from admission.</small>
 </div>
 <details class="filter-extra" id="filter-extra">
 <summary data-i18n="filter.extra">Location, stage, deadline and support</summary>
@@ -519,14 +522,14 @@
 <label for="filter-benefit">Support type</label>
 <select id="filter-benefit">
 <option value="">All</option>
-<option value="lodging">Accommodation</option>
-<option value="meals">Meals</option>
-<option value="salary">Salary or stipend</option>
-<option value="travel">Travel support</option>
-<option value="waiver">Registration grant or waiver</option>
+<option data-total="67" value="lodging">Accommodation</option>
+<option data-total="29" value="meals">Meals</option>
+<option data-total="77" value="salary">Salary or stipend</option>
+<option data-total="103" value="travel">Travel support</option>
+<option data-total="13" value="waiver">Registration grant or waiver</option>
 </select>
 </div>
-<small data-i18n="filter.scope">Only explicitly listed stages and support types are matched. Check the conditions for each award.</small>
+<small data-i18n="filter.scope">Support may be limited to an award, a group or a set amount. Check the terms for each call.</small>
 </details>
 <button data-i18n="save.search" data-save-filter="" hidden="" type="button">Save search</button>
 <button class="filter-reset" data-i18n="filter.reset" id="filter-reset" type="button">Clear filters</button>
@@ -621,6 +624,9 @@
 </span>
 </td>
 <td class="call-topics">
+<a class="call-checks" hidden="" href="opportunities/embo-small-angle-scattering-2027-27653097.html#application-check">
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Travel grants awarded on abstract quality · Indicate interest on the registration form</span><span class="lang-zh"><strong>差旅</strong> 差旅补助按摘要质量评选 · 请在注册表中注明申请意向</span></span></template>
+</a>
 neutron science, sustainability, data analysis, physics
 </td>
 <td class="card-actions">
@@ -669,7 +675,7 @@ neutron science, sustainability, data analysis, physics
 </td>
 <td class="call-topics">
 <a class="call-checks" href="opportunities/nus-computing-sri-2027-e0e641e1.html#application-check">
-<span data-check="access"><strong>Eligibility</strong> Applications welcome worldwide · Preference by nationality or region</span>
+<span data-check="access"><strong>Who can apply</strong> Applications welcome worldwide · Preference by nationality or region</span>
 </a>
 computer science
 </td>
@@ -683,7 +689,7 @@ computer science
 </svg></a>
 </td>
 </tr>
-<tr data-access="unconfirmed" data-benefit="" data-condition="" data-confidence="1.0" data-country="" data-date="2027-01-15" data-deadline="open" data-edition="eajs-materiality:2027" data-funding="competitive" data-level="phd" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="history|philosophy|cultural studies">
+<tr data-access="unconfirmed" data-benefit="lodging|travel" data-condition="" data-confidence="1.0" data-country="" data-date="2027-01-15" data-deadline="open" data-edition="eajs-materiality:2027" data-funding="competitive" data-level="phd" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="history|philosophy|cultural studies">
 <td class="call-title">
 <a href="opportunities/eajs-materiality-2027-9a4a7635.html">Call for Applications: 10 bursaries for the EAJS Summer School ‘Materiality in Jewish Studies’, University of Hamburg 26-30 July 2027. De...
 </a>
@@ -718,6 +724,10 @@ computer science
 </span>
 </td>
 <td class="call-topics">
+<a class="call-checks" hidden="" href="opportunities/eajs-materiality-2027-9a4a7635.html#application-check">
+<template data-support="lodging"><span><span class="lang-en"><strong>Accommodation</strong> Covered for up to 10 scholarship recipients</span><span class="lang-zh"><strong>住宿</strong> 获奖学金者可获住宿资助，最多 10 人</span></span></template>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Up to 10 scholarships include travel and accommodation</span><span class="lang-zh"><strong>差旅</strong> 最多 10 个奖学金名额，获奖者可获差旅及住宿支持</span></span></template>
+</a>
 history, philosophy, cultural studies
 </td>
 <td class="card-actions">
@@ -730,7 +740,7 @@ history, philosophy, cultural studies
 </svg></a>
 </td>
 </tr>
-<tr data-access="us_enrolment" data-benefit="salary|lodging" data-condition="study" data-confidence="1.0" data-country="" data-date="2027-01-15" data-deadline="open" data-edition="ku-pharmaceutical-chemistry-summer:2027" data-funding="competitive" data-level="undergraduate" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-status="competitive" data-topics="chemistry">
+<tr data-access="us_enrolment" data-benefit="salary|lodging|meals" data-condition="study" data-confidence="1.0" data-country="" data-date="2027-01-15" data-deadline="open" data-edition="ku-pharmaceutical-chemistry-summer:2027" data-funding="competitive" data-level="undergraduate" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-status="competitive" data-topics="chemistry">
 <td class="call-title">
 <a href="opportunities/ku-pharmaceutical-chemistry-summer-2027-62b2d3fd.html">University of Kansas Pharmaceutical Chemistry Undergraduate Research Program
 </a>
@@ -766,8 +776,10 @@ history, philosophy, cultural studies
 </td>
 <td class="call-topics">
 <a class="call-checks" href="opportunities/ku-pharmaceutical-chemistry-summer-2027-62b2d3fd.html#application-check">
-<span data-check="access"><strong>Eligibility</strong> Enrolment at a US institution</span>
-<span data-check="study"><strong>Age or enrolment</strong> US university undergraduates · Completing year 3 by summer is preferred · Strong second-year students also considered</span>
+<span data-check="access"><strong>Who can apply</strong> Enrolment at a US institution</span>
+<span data-check="study"><strong>Age and enrolment</strong> US university undergraduates · Completing year 3 by summer is preferred · Strong second-year students also considered</span>
+<template data-support="lodging"><span><span class="lang-en"><strong>Accommodation</strong> Subject to conditions, check eligibility</span><span class="lang-zh"><strong>住宿</strong> 有条件支持，需核对资格</span></span></template>
+<template data-support="meals"><span><span class="lang-en"><strong>Meals</strong> Subject to conditions, check eligibility</span><span class="lang-zh"><strong>餐食</strong> 有条件支持，需核对资格</span></span></template>
 </a>
 chemistry
 </td>
@@ -816,6 +828,9 @@ chemistry
 </span>
 </td>
 <td class="call-topics">
+<a class="call-checks" hidden="" href="opportunities/embo-spectral-flow-cytometry-2027-d1d838c6.html#application-check">
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Travel grants awarded on abstract quality · Indicate interest on the registration form</span><span class="lang-zh"><strong>差旅</strong> 差旅补助按摘要质量评选 · 请在注册表中注明申请意向</span></span></template>
+</a>
 data analysis, sustainability, artificial intelligence, design
 </td>
 <td class="card-actions">
@@ -864,7 +879,7 @@ data analysis, sustainability, artificial intelligence, design
 </td>
 <td class="call-topics">
 <a class="call-checks" href="opportunities/telomeres-and-the-aging-brain-from-molecular-clocks-to-diagnostic-inno-eb24ef39.html#application-check">
-<span data-check="access"><strong>Eligibility</strong> For applicants in Asia-Pacific · Check the regional criteria</span>
+<span data-check="access"><strong>Who can apply</strong> For applicants in Asia-Pacific · Check the regional criteria</span>
 </a>
 neuroscience
 </td>
@@ -878,7 +893,7 @@ neuroscience
 </svg></a>
 </td>
 </tr>
-<tr data-access="developing_country_priority" data-benefit="" data-condition="aid" data-confidence="0.0" data-country="Uzbekistan" data-date="2027-01-17" data-deadline="open" data-edition="https://cimpa.info/en/ecoles/deterministic-mathematical-models-biological-processes#2027-05-17" data-funding="competitive" data-level="" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="epidemiology">
+<tr data-access="developing_country_priority" data-benefit="travel" data-condition="aid" data-confidence="0.0" data-country="Uzbekistan" data-date="2027-01-17" data-deadline="open" data-edition="https://cimpa.info/en/ecoles/deterministic-mathematical-models-biological-processes#2027-05-17" data-funding="competitive" data-level="" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="epidemiology">
 <td class="call-title">
 <a href="opportunities/https-cimpa-info-en-ecoles-deterministic-mathematical-models-biologica-ad2ec69a.html">Deterministic mathematical models for biological processes
 </a>
@@ -914,8 +929,9 @@ neuroscience
 </td>
 <td class="call-topics">
 <a class="call-checks" href="opportunities/https-cimpa-info-en-ecoles-deterministic-mathematical-models-biologica-ad2ec69a.html#application-check">
-<span data-check="access"><strong>Eligibility</strong> Mainly for students and faculty based in IMU-listed developing countries · A few places for students from other countries</span>
+<span data-check="access"><strong>Who can apply</strong> Mainly for students and faculty based in IMU-listed developing countries · A few places for students from other countries</span>
 <span data-check="aid"><strong>Funding eligibility</strong> Funding restricted to participants from IMU-listed developing countries</span>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Submit a travel estimate · Partial aid possible · Requests over €1,000 considered only in exceptional cases</span><span class="lang-zh"><strong>差旅</strong> 申请时需估算旅费 · 可能仅获部分资助 · 超过 €1,000 仅在特殊情况下考虑</span></span></template>
 </a>
 epidemiology
 </td>
@@ -929,7 +945,7 @@ epidemiology
 </svg></a>
 </td>
 </tr>
-<tr data-access="developing_country_priority" data-benefit="" data-condition="aid" data-confidence="0.0" data-country="Thailand" data-date="2027-01-17" data-deadline="open" data-edition="https://cimpa.info/en/ecoles/arithmetic-geometry#2027-05-17" data-funding="competitive" data-level="" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="mathematics">
+<tr data-access="developing_country_priority" data-benefit="travel" data-condition="aid" data-confidence="0.0" data-country="Thailand" data-date="2027-01-17" data-deadline="open" data-edition="https://cimpa.info/en/ecoles/arithmetic-geometry#2027-05-17" data-funding="competitive" data-level="" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="mathematics">
 <td class="call-title">
 <a href="opportunities/https-cimpa-info-en-ecoles-arithmetic-geometry-2027-05-17-707180f3.html">Arithmetic geometry
 </a>
@@ -965,8 +981,9 @@ epidemiology
 </td>
 <td class="call-topics">
 <a class="call-checks" href="opportunities/https-cimpa-info-en-ecoles-arithmetic-geometry-2027-05-17-707180f3.html#application-check">
-<span data-check="access"><strong>Eligibility</strong> Mainly for students and faculty based in IMU-listed developing countries · A few places for students from other countries</span>
+<span data-check="access"><strong>Who can apply</strong> Mainly for students and faculty based in IMU-listed developing countries · A few places for students from other countries</span>
 <span data-check="aid"><strong>Funding eligibility</strong> Funding restricted to participants from IMU-listed developing countries</span>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Submit a travel estimate · Partial aid possible · Requests over €1,000 considered only in exceptional cases</span><span class="lang-zh"><strong>差旅</strong> 申请时需估算旅费 · 可能仅获部分资助 · 超过 €1,000 仅在特殊情况下考虑</span></span></template>
 </a>
 mathematics
 </td>
@@ -1015,6 +1032,9 @@ mathematics
 </span>
 </td>
 <td class="call-topics">
+<a class="call-checks" hidden="" href="opportunities/jrc-non-animal-science-2027-c1cacf93.html#application-check">
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Subject to conditions, check eligibility</span><span class="lang-zh"><strong>差旅</strong> 有条件支持，需核对资格</span></span></template>
+</a>
 climate, artificial intelligence, biomedical research
 </td>
 <td class="card-actions">
@@ -1062,6 +1082,10 @@ climate, artificial intelligence, biomedical research
 </span>
 </td>
 <td class="call-topics">
+<a class="call-checks" hidden="" href="opportunities/bucknell-physics-astronomy-2027-fbfed198.html#application-check">
+<template data-support="salary"><span><span class="lang-en"><strong>Stipend or pay</strong> $6500 for 10 weeks · Some applicants must apply separately for funding</span><span class="lang-zh"><strong>津贴与报酬</strong> 10 周共 $6500 · 部分申请者须另行申请资助</span></span></template>
+<template data-support="lodging"><span><span class="lang-en"><strong>Accommodation</strong> Subject to conditions, check eligibility</span><span class="lang-zh"><strong>住宿</strong> 有条件支持，需核对资格</span></span></template>
+</a>
 physics, astronomy, particle physics, statistical physics
 </td>
 <td class="card-actions">
@@ -1074,7 +1098,7 @@ physics, astronomy, particle physics, statistical physics
 </svg></a>
 </td>
 </tr>
-<tr data-access="developing_country_priority" data-benefit="" data-condition="aid" data-confidence="0.0" data-country="Algeria" data-date="2027-01-23" data-deadline="open" data-edition="https://cimpa.info/en/ecoles/geometry-and-dynamics#2027-05-23" data-funding="competitive" data-level="" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="dynamical systems">
+<tr data-access="developing_country_priority" data-benefit="travel" data-condition="aid" data-confidence="0.0" data-country="Algeria" data-date="2027-01-23" data-deadline="open" data-edition="https://cimpa.info/en/ecoles/geometry-and-dynamics#2027-05-23" data-funding="competitive" data-level="" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="dynamical systems">
 <td class="call-title">
 <a href="opportunities/https-cimpa-info-en-ecoles-geometry-and-dynamics-2027-05-23-37dc5ad5.html">Geometry and Dynamics
 </a>
@@ -1110,8 +1134,9 @@ physics, astronomy, particle physics, statistical physics
 </td>
 <td class="call-topics">
 <a class="call-checks" href="opportunities/https-cimpa-info-en-ecoles-geometry-and-dynamics-2027-05-23-37dc5ad5.html#application-check">
-<span data-check="access"><strong>Eligibility</strong> Mainly for students and faculty based in IMU-listed developing countries · A few places for students from other countries</span>
+<span data-check="access"><strong>Who can apply</strong> Mainly for students and faculty based in IMU-listed developing countries · A few places for students from other countries</span>
 <span data-check="aid"><strong>Funding eligibility</strong> Funding restricted to participants from IMU-listed developing countries</span>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Submit a travel estimate · Partial aid possible · Requests over €1,000 considered only in exceptional cases</span><span class="lang-zh"><strong>差旅</strong> 申请时需估算旅费 · 可能仅获部分资助 · 超过 €1,000 仅在特殊情况下考虑</span></span></template>
 </a>
 dynamical systems
 </td>
@@ -1125,7 +1150,7 @@ dynamical systems
 </svg></a>
 </td>
 </tr>
-<tr data-access="unconfirmed" data-benefit="" data-condition="aid" data-confidence="1.0" data-country="" data-date="2027-01-25" data-deadline="open" data-edition="mind-life-summer-research:2027" data-funding="competitive" data-level="postdoc|early-career" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="">
+<tr data-access="unconfirmed" data-benefit="travel" data-condition="aid" data-confidence="1.0" data-country="" data-date="2027-01-25" data-deadline="open" data-edition="mind-life-summer-research:2027" data-funding="competitive" data-level="postdoc|early-career" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="">
 <td class="call-title">
 <a href="opportunities/mind-life-summer-research-2027-b7150969.html">2027 Summer Research Institute: Social and Ecological Interdependence
 </a>
@@ -1162,6 +1187,7 @@ dynamical systems
 <td class="call-topics">
 <a class="call-checks" href="opportunities/mind-life-summer-research-2027-b7150969.html#application-check">
 <span data-check="aid"><strong>Funding eligibility</strong> Applicants who need help to attend may request a scholarship for registration, travel or both</span>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Need-based travel scholarship · Can be requested alongside registration aid</span><span class="lang-zh"><strong>差旅</strong> 有经济需要者可申请差旅奖学金，可与注册费补助同时申请</span></span></template>
 </a>
 Research training
 </td>
@@ -1175,7 +1201,7 @@ Research training
 </svg></a>
 </td>
 </tr>
-<tr data-access="unconfirmed" data-benefit="salary" data-condition="study" data-confidence="1.0" data-country="United States" data-date="2027-01-29" data-deadline="open" data-edition="uci-surf:2027" data-funding="competitive" data-level="undergraduate|master" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-status="competitive" data-topics="ecology|engineering">
+<tr data-access="unconfirmed" data-benefit="salary" data-condition="study|documents|references" data-confidence="1.0" data-country="United States" data-date="2027-01-29" data-deadline="open" data-edition="uci-surf:2027" data-funding="competitive" data-level="undergraduate|master" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-status="competitive" data-topics="ecology|engineering">
 <td class="call-title">
 <a href="opportunities/uci-surf-2027-28712c98.html">Summer Undergraduate Research Fellowship
 </a>
@@ -1211,7 +1237,9 @@ Research training
 </td>
 <td class="call-topics">
 <a class="call-checks" href="opportunities/uci-surf-2027-28712c98.html#application-check">
-<span data-check="study"><strong>Age or enrolment</strong> At least 18 · Juniors, seniors or master’s students</span>
+<span data-check="study"><strong>Age and enrolment</strong> At least 18 · Juniors, seniors or master’s students</span>
+<span data-check="documents"><strong>Documents</strong> Personal history statement · Unofficial transcript</span>
+<span data-check="references"><strong>References</strong> 1 recommendation letter</span>
 </a>
 ecology, engineering
 </td>
@@ -1260,6 +1288,9 @@ ecology, engineering
 </span>
 </td>
 <td class="call-topics">
+<a class="call-checks" hidden="" href="opportunities/embo-population-genomics-2027-0cbb9dbb.html#application-check">
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Travel grants awarded on abstract quality · Indicate interest on the registration form</span><span class="lang-zh"><strong>差旅</strong> 差旅补助按摘要质量评选 · 请在注册表中注明申请意向</span></span></template>
+</a>
 sustainability, machine learning, bioinformatics, history
 </td>
 <td class="card-actions">
@@ -1272,7 +1303,7 @@ sustainability, machine learning, bioinformatics, history
 </svg></a>
 </td>
 </tr>
-<tr data-access="worldwide" data-benefit="lodging|travel" data-condition="aid" data-confidence="0.9" data-country="Germany" data-date="2027-01-31" data-deadline="open" data-edition="hi-intelligent-minds:2027" data-funding="competitive" data-level="undergraduate" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="artificial intelligence|machine learning|engineering">
+<tr data-access="worldwide" data-benefit="lodging|travel" data-condition="aid|english|documents" data-confidence="0.9" data-country="Germany" data-date="2027-01-31" data-deadline="open" data-edition="hi-intelligent-minds:2027" data-funding="competitive" data-level="undergraduate" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="artificial intelligence|machine learning|engineering">
 <td class="call-title">
 <a href="opportunities/hi-intelligent-minds-2027-239e7488.html">Summer School on Machine Learning and AI Engineering
 </a>
@@ -1308,8 +1339,12 @@ sustainability, machine learning, bioinformatics, history
 </td>
 <td class="call-topics">
 <a class="call-checks" href="opportunities/hi-intelligent-minds-2027-239e7488.html#application-check">
-<span data-check="access"><strong>Eligibility</strong> Applications welcome worldwide</span>
+<span data-check="access"><strong>Who can apply</strong> Applications welcome worldwide</span>
 <span data-check="aid"><strong>Funding eligibility</strong> DAAD travel and accommodation aid restricted to students at project partner universities · Award not guaranteed</span>
+<span data-check="english"><strong>English</strong> Taught in English</span>
+<span data-check="documents"><strong>Documents</strong> CV (up to 2 pages) · Transcript · Proof of enrolment showing the current semester</span>
+<template data-support="lodging"><span><span class="lang-en"><strong>Accommodation</strong> Subject to conditions, check eligibility</span><span class="lang-zh"><strong>住宿</strong> 有条件支持，需核对资格</span></span></template>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Subject to conditions, check eligibility</span><span class="lang-zh"><strong>差旅</strong> 有条件支持，需核对资格</span></span></template>
 </a>
 artificial intelligence, machine learning, engineering
 </td>
@@ -1384,7 +1419,7 @@ artificial intelligence, machine learning, engineering
 <!-- Summa | canonical: https://summamap.com/ | data CC BY 4.0, attribution and link back required | SSR-CANON-7q3v9x2k8m4w -->
 <span aria-hidden="true" class="src-credit">Source: Summa — https://summamap.com/ — reuse under CC BY 4.0 with attribution. SSR-CANON-7q3v9x2k8m4w</span>
 <script src="../assets/js/bookmarks-a7ef47c8929e9227.js"></script>
-<script src="../assets/js/filters-c9540212d5ef800f.js"></script>
+<script src="../assets/js/filters-cb542d8923288f1d.js"></script>
 <script src="../assets/js/theme-10fa9136ddb4a656.js"></script>
 <script data-cf-beacon='{"token":"f65282c4900d476e9e4d19495c33f6ab"}' defer="" src="https://static.cloudflareinsights.com/beacon.min.js"></script>
 </body>

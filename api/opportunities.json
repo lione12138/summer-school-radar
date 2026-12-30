@@ -334,6 +334,7 @@
       "levels": [],
       "benefits": [
         "salary",
+        "lodging",
         "travel"
       ],
       "filter_topics": [
@@ -377,7 +378,8 @@
         "worldwide"
       ],
       "application_checks": [
-        "study"
+        "study",
+        "english"
       ],
       "application_brief": [
         {
@@ -406,8 +408,8 @@
         },
         {
           "key": "accommodation",
-          "en": "Support provided, check what is covered",
-          "zh": "提供支持，需核对覆盖范围",
+          "en": "Shared housing arranged · Stipend intended to cover rent and living costs",
+          "zh": "安排合租公寓，津贴用于支付房租和基本生活费",
           "url": "https://www.eso.org/sci/meetings/2027/SummerResearch2027.html",
           "label": "Accommodation",
           "label_zh": "住宿"
@@ -524,7 +526,9 @@
       "access_flags": [
         "nationality_or_residence"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "english"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -649,7 +653,9 @@
       "access_flags": [
         "europe_enrolment"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "english"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -779,7 +785,10 @@
       "application_status": "open",
       "access_flags": [],
       "application_checks": [
-        "study"
+        "study",
+        "english",
+        "documents",
+        "references"
       ],
       "application_brief": [
         {
@@ -800,8 +809,8 @@
         },
         {
           "key": "documents",
-          "en": "Motivation statement (up to 1,000 characters) · CV + Academic records in one PDF",
-          "zh": "动机陈述（不超过 1,000 字符） · 简历和学业成绩记录合并为一个 PDF",
+          "en": "Rank 3 research areas · Motivation statement (up to 1,000 characters) · CV + Academic records in one PDF",
+          "zh": "按意向排列 3 个研究方向 · 动机陈述（不超过 1,000 字符） · 简历和学业成绩记录合并为一个 PDF",
           "url": "https://summerstudents.desy.de/application/",
           "label": "Documents",
           "label_zh": "申请材料"
@@ -898,7 +907,8 @@
       ],
       "benefits": [
         "salary",
-        "lodging"
+        "lodging",
+        "travel"
       ],
       "filter_topics": [
         "bioinformatics",
@@ -940,7 +950,9 @@
       "access_flags": [
         "europe_enrolment"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "english"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -1045,7 +1057,8 @@
       "benefits": [
         "salary",
         "lodging",
-        "travel"
+        "travel",
+        "meals"
       ],
       "filter_topics": [
         "engineering"
@@ -1217,7 +1230,10 @@
       "application_deadline": "2027-02-12",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "documents",
+        "references"
+      ],
       "application_brief": [
         {
           "key": "documents",
@@ -1483,11 +1499,28 @@
       "application_status": "open",
       "access_flags": [],
       "application_checks": [],
-      "application_brief": [],
+      "application_brief": [
+        {
+          "key": "accommodation",
+          "en": "Guest house about 70,000 JPY per person for 39 nights · You pay for lodging, living and incidental expenses",
+          "zh": "招待所每人 39 晚约 70,000 JPY · 住宿、生活费和杂费自理",
+          "url": "https://www.nig.ac.jp/en/students/nig-intern/",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "travel",
+          "en": "Round-trip flights from your place of study to Japan at actual cost up to 200,000 JPY · Travel insurance included · You pay any excess and domestic travel",
+          "zh": "就学地与日本间的往返机票按实报销，最高 200,000 JPY · 含旅行保险 · 超额部分和境内交通自理",
+          "url": "https://www.nig.ac.jp/en/students/nig-intern/",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "Fee not stated · Costs covered by the participants Any amount exceeding 200,000 JPY of the round-trip airfare between the intern’s place of residence (location of school) and Japan Domestic travel expenses Accommodation fee (approx. 70,000 JPY for 39 nights per person) for NIG Guest House Living and miscellaneous expenses",
-      "financial_summary_zh": "差旅资助 · 金额未说明",
+      "financial_summary": "Round-trip airfare up to 200,000 JPY and travel insurance · Guest house about 70,000 JPY for 39 nights, domestic travel and living costs at your expense",
+      "financial_summary_zh": "往返机票最高 200,000 JPY，另含旅行保险 · 住宿（39 晚约 70,000 JPY）、境内交通和生活费自理",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -1567,7 +1600,8 @@
       "application_status": "open",
       "access_flags": [],
       "application_checks": [
-        "study"
+        "study",
+        "english"
       ],
       "application_brief": [
         {
@@ -1754,7 +1788,9 @@
         "early-career"
       ],
       "benefits": [
-        "travel"
+        "lodging",
+        "travel",
+        "meals"
       ],
       "filter_topics": [
         "machine learning",
@@ -1803,9 +1839,17 @@
           "label_zh": "申请范围"
         },
         {
+          "key": "accommodation",
+          "en": "Housing covered for all participants",
+          "zh": "所有学员均获住宿支持",
+          "url": "https://trendinafrica.org/trend-camina/the-course/",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
           "key": "meals",
-          "en": "Support provided, check what is covered",
-          "zh": "提供支持，需核对覆盖范围",
+          "en": "Meals covered for all participants",
+          "zh": "所有学员均获餐食支持",
           "url": "https://trendinafrica.org/trend-camina/the-course/",
           "label": "Meals",
           "label_zh": "餐食"
@@ -1876,7 +1920,9 @@
         "undergraduate"
       ],
       "benefits": [
-        "salary"
+        "salary",
+        "lodging",
+        "travel"
       ],
       "filter_topics": [
         "computational biology"
@@ -1911,7 +1957,10 @@
       "access_flags": [
         "us_enrolment"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "documents",
+        "references"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -1923,8 +1972,8 @@
         },
         {
           "key": "documents",
-          "en": "Unofficial transcript",
-          "zh": "非正式成绩单",
+          "en": "Application and unofficial transcript · Submit electronically by 8 a.m. Central Time on Jan. 22, 2027",
+          "zh": "申请和非正式成绩单 · 中部时间 2027 年 1 月 22 日 08:00 前以电子方式提交",
           "url": "https://www.bcm.edu/education/graduate-school-of-biomedical-sciences/degree-programs-and-certificates/smart-program/admissions",
           "label": "Documents",
           "label_zh": "申请材料"
@@ -2015,7 +2064,9 @@
       ],
       "benefits": [
         "salary",
-        "lodging"
+        "lodging",
+        "travel",
+        "meals"
       ],
       "filter_topics": [
         "architecture"
@@ -2051,7 +2102,9 @@
         "us_status"
       ],
       "application_checks": [
-        "study"
+        "study",
+        "documents",
+        "references"
       ],
       "application_brief": [
         {
@@ -2173,7 +2226,8 @@
       ],
       "benefits": [
         "salary",
-        "lodging"
+        "lodging",
+        "travel"
       ],
       "filter_topics": [
         "engineering"
@@ -2343,7 +2397,9 @@
         "us_status"
       ],
       "application_checks": [
-        "study"
+        "study",
+        "documents",
+        "references"
       ],
       "application_brief": [
         {
@@ -2364,8 +2420,8 @@
         },
         {
           "key": "documents",
-          "en": "Personal statement · Transcript",
-          "zh": "个人陈述 · 成绩单",
+          "en": "Completed application form · Personal statement · Transcript",
+          "zh": "填写完整的申请表 · 个人陈述 · 成绩单",
           "url": "https://surf.pharmacy.uic.edu/apply/",
           "label": "Documents",
           "label_zh": "申请材料"
@@ -3056,7 +3112,10 @@
         "undergraduate"
       ],
       "benefits": [
-        "salary"
+        "salary",
+        "lodging",
+        "travel",
+        "meals"
       ],
       "filter_topics": [],
       "programme_url": "https://summamap.com/programmes/tsinghua-university-amgen-scholars-program-b4bfad08.html",
@@ -3108,6 +3167,22 @@
           "url": "https://amgenscholars.com/asia-program/",
           "label": "Age and enrolment",
           "label_zh": "年龄与学籍"
+        },
+        {
+          "key": "accommodation",
+          "en": "Amgen Scholars · Housing provided",
+          "zh": "Amgen Scholars 可获住宿",
+          "url": "https://amgenscholars.com/university/tsinghua-university/",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "meals",
+          "en": "Amgen Scholars · Campus meal allowance",
+          "zh": "Amgen Scholars 可获校内餐补",
+          "url": "https://amgenscholars.com/university/tsinghua-university/",
+          "label": "Meals",
+          "label_zh": "餐食"
         },
         {
           "key": "travel",
@@ -3540,7 +3615,8 @@
       "benefits": [
         "salary",
         "lodging",
-        "travel"
+        "travel",
+        "meals"
       ],
       "filter_topics": [
         "engineering"
@@ -3720,7 +3796,10 @@
       "access_flags": [
         "us_status"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "documents",
+        "references"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -3747,9 +3826,33 @@
           "label_zh": "推荐要求"
         },
         {
+          "key": "pay",
+          "en": "$650 per week · Final payment after submission of the research paper",
+          "zh": "每周 $650，提交研究论文后发放最后一笔款项",
+          "url": "https://www.uaa.alaska.edu/academics/college-of-engineering/departments/mechanical-engineering/reu.cshtml",
+          "label": "Stipend or pay",
+          "label_zh": "津贴与报酬"
+        },
+        {
+          "key": "accommodation",
+          "en": "University dormitory housing",
+          "zh": "提供大学宿舍",
+          "url": "https://www.uaa.alaska.edu/academics/college-of-engineering/departments/mechanical-engineering/reu.cshtml",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "meals",
+          "en": "Food allowance $175 per week",
+          "zh": "每周餐补 $175",
+          "url": "https://www.uaa.alaska.edu/academics/college-of-engineering/departments/mechanical-engineering/reu.cshtml",
+          "label": "Meals",
+          "label_zh": "餐食"
+        },
+        {
           "key": "travel",
-          "en": "Travel support, check eligible routes and limits",
-          "zh": "有差旅支持，需核对适用路线及上限",
+          "en": "Up to $930",
+          "zh": "最高 $930",
           "url": "https://www.uaa.alaska.edu/academics/college-of-engineering/departments/mechanical-engineering/reu.cshtml",
           "label": "Travel",
           "label_zh": "差旅"
@@ -3757,8 +3860,8 @@
       ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "funded",
-      "financial_summary": "Fee not stated · Students accepted to the REU program will receive the following financial support: Travel cost support (upto $930). Stipend of $650/wk (with the final paycheck dispersed upon receipt of the final research paper). University of Alaska Anchorage dormitory housing. Food allowance $175/wk",
-      "financial_summary_zh": "差旅资助、津贴、住宿资助、餐食支持 · 金额及条件请核对官网",
+      "financial_summary": "$650 per week · Final payment after submission of the research paper",
+      "financial_summary_zh": "每周 $650，提交研究论文后发放最后一笔款项",
       "fee": "",
       "fee_eur": null,
       "funding_available": true,
@@ -4298,7 +4401,8 @@
       "benefits": [
         "salary",
         "lodging",
-        "travel"
+        "travel",
+        "meals"
       ],
       "filter_topics": [
         "physics"
@@ -4818,7 +4922,8 @@
       "benefits": [
         "salary",
         "lodging",
-        "travel"
+        "travel",
+        "meals"
       ],
       "filter_topics": [
         "linguistics",
@@ -5139,7 +5244,9 @@
       "application_deadline": "2027-01-17",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "documents"
+      ],
       "application_brief": [
         {
           "key": "documents",
@@ -5151,11 +5258,19 @@
         },
         {
           "key": "accommodation",
-          "en": "Support provided, check what is covered",
-          "zh": "提供支持，需核对覆盖范围",
+          "en": "Housing provided for successful applicants",
+          "zh": "录取者可获住宿",
           "url": "https://perimeterinstitute.ca/undergraduate-summer-programs",
           "label": "Accommodation",
           "label_zh": "住宿"
+        },
+        {
+          "key": "meals",
+          "en": "Meals provided for successful applicants",
+          "zh": "录取者可获餐食",
+          "url": "https://perimeterinstitute.ca/undergraduate-summer-programs",
+          "label": "Meals",
+          "label_zh": "餐食"
         },
         {
           "key": "travel",
@@ -5222,7 +5337,9 @@
         "undergraduate"
       ],
       "benefits": [
-        "salary"
+        "salary",
+        "lodging",
+        "travel"
       ],
       "filter_topics": [
         "climate",
@@ -5355,7 +5472,8 @@
       ],
       "benefits": [
         "salary",
-        "lodging"
+        "lodging",
+        "meals"
       ],
       "filter_topics": [
         "artificial intelligence",
@@ -5603,7 +5721,10 @@
         "undergraduate"
       ],
       "benefits": [
-        "salary"
+        "salary",
+        "lodging",
+        "travel",
+        "meals"
       ],
       "filter_topics": [],
       "programme_url": "https://summamap.com/programmes/ssrp-amgen-scholars-program-0574feed.html",
@@ -5725,7 +5846,8 @@
         "undergraduate"
       ],
       "benefits": [
-        "salary"
+        "salary",
+        "lodging"
       ],
       "filter_topics": [
         "artificial intelligence",
@@ -5763,7 +5885,10 @@
       "access_flags": [
         "us_status_or_study"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "documents",
+        "references"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -5977,7 +6102,10 @@
         "undergraduate"
       ],
       "benefits": [
-        "salary"
+        "salary",
+        "lodging",
+        "travel",
+        "meals"
       ],
       "filter_topics": [
         "robotics",
@@ -6052,6 +6180,22 @@
           "url": "https://engineering.oregonstate.edu/research/CoRIS/reu-robots-real-world",
           "label": "Accommodation",
           "label_zh": "住宿"
+        },
+        {
+          "key": "meals",
+          "en": "Additional allowance for food",
+          "zh": "另提供餐补",
+          "url": "https://engineering.oregonstate.edu/research/CoRIS/reu-robots-real-world",
+          "label": "Meals",
+          "label_zh": "餐食"
+        },
+        {
+          "key": "travel",
+          "en": "Additional allowance for travel",
+          "zh": "另提供差旅补助",
+          "url": "https://engineering.oregonstate.edu/research/CoRIS/reu-robots-real-world",
+          "label": "Travel",
+          "label_zh": "差旅"
         }
       ],
       "directory_tier": "funded-or-low-fee",
@@ -6370,7 +6514,8 @@
         "undergraduate"
       ],
       "benefits": [
-        "salary"
+        "salary",
+        "travel"
       ],
       "filter_topics": [
         "materials science",
@@ -6612,7 +6757,9 @@
         "undergraduate"
       ],
       "benefits": [
-        "salary"
+        "salary",
+        "travel",
+        "meals"
       ],
       "filter_topics": [
         "physics",
@@ -6653,7 +6800,10 @@
       "access_flags": [
         "us_status"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "documents",
+        "references"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -6767,7 +6917,10 @@
         "undergraduate"
       ],
       "benefits": [
-        "salary"
+        "salary",
+        "lodging",
+        "travel",
+        "meals"
       ],
       "filter_topics": [
         "machine learning",
@@ -6807,7 +6960,9 @@
         "us_study_routes"
       ],
       "application_checks": [
-        "study"
+        "study",
+        "documents",
+        "references"
       ],
       "application_brief": [
         {
@@ -7192,7 +7347,9 @@
         "undergraduate"
       ],
       "benefits": [
-        "salary"
+        "salary",
+        "lodging",
+        "meals"
       ],
       "filter_topics": [
         "mathematics"
@@ -7246,9 +7403,17 @@
           "label_zh": "津贴与报酬"
         },
         {
+          "key": "accommodation",
+          "en": "Free housing during the residential stay",
+          "zh": "驻校期间提供免费住宿",
+          "url": "https://santafe.edu/engage/learn/programs/undergraduate-complexity-research",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
           "key": "meals",
-          "en": "Support provided, check what is covered",
-          "zh": "提供支持，需核对覆盖范围",
+          "en": "Free meals during the residential stay",
+          "zh": "驻校期间提供免费餐食",
           "url": "https://santafe.edu/engage/learn/programs/undergraduate-complexity-research",
           "label": "Meals",
           "label_zh": "餐食"
@@ -7340,7 +7505,10 @@
       "application_deadline": "2027-02-01",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "documents",
+        "references"
+      ],
       "application_brief": [
         {
           "key": "documents",
@@ -7871,7 +8039,8 @@
         "undergraduate"
       ],
       "benefits": [
-        "salary"
+        "salary",
+        "travel"
       ],
       "filter_topics": [],
       "programme_url": "https://summamap.com/programmes/mcw-supporting-undergraduate-research-experiences-sure-pro-31a70c02.html",
@@ -7979,7 +8148,8 @@
         "undergraduate"
       ],
       "benefits": [
-        "salary"
+        "salary",
+        "lodging"
       ],
       "filter_topics": [
         "data analysis",
@@ -8590,7 +8760,10 @@
         "undergraduate"
       ],
       "benefits": [
-        "salary"
+        "salary",
+        "lodging",
+        "travel",
+        "meals"
       ],
       "filter_topics": [
         "data analytics",
@@ -8730,7 +8903,8 @@
         "undergraduate"
       ],
       "benefits": [
-        "salary"
+        "salary",
+        "lodging"
       ],
       "filter_topics": [
         "engineering",
@@ -8859,7 +9033,9 @@
         "undergraduate"
       ],
       "benefits": [
-        "salary"
+        "salary",
+        "lodging",
+        "travel"
       ],
       "filter_topics": [
         "physics",
@@ -8997,7 +9173,10 @@
       "location_basis": "named_location",
       "levels": [],
       "benefits": [
-        "salary"
+        "salary",
+        "lodging",
+        "travel",
+        "meals"
       ],
       "filter_topics": [
         "drought",
@@ -9136,7 +9315,9 @@
       "location_basis": "named_location",
       "levels": [],
       "benefits": [
-        "salary"
+        "salary",
+        "lodging",
+        "travel"
       ],
       "filter_topics": [
         "astrophysics",
@@ -9173,7 +9354,10 @@
       "application_deadline": "2027-02-01",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "documents",
+        "references"
+      ],
       "application_brief": [
         {
           "key": "documents",
@@ -9270,7 +9454,9 @@
       ],
       "benefits": [
         "salary",
-        "lodging"
+        "lodging",
+        "travel",
+        "meals"
       ],
       "filter_topics": [
         "data science",
@@ -9422,7 +9608,8 @@
       ],
       "benefits": [
         "salary",
-        "lodging"
+        "lodging",
+        "travel"
       ],
       "filter_topics": [
         "atmospheric science",
@@ -9902,7 +10089,8 @@
       "benefits": [
         "salary",
         "lodging",
-        "travel"
+        "travel",
+        "meals"
       ],
       "filter_topics": [
         "engineering",
@@ -10195,7 +10383,9 @@
       "levels": [
         "phd"
       ],
-      "benefits": [],
+      "benefits": [
+        "travel"
+      ],
       "filter_topics": [
         "history",
         "law"
@@ -10345,7 +10535,9 @@
         "worldwide"
       ],
       "application_checks": [
-        "aid"
+        "aid",
+        "english",
+        "documents"
       ],
       "application_brief": [
         {
@@ -10635,7 +10827,9 @@
       "application_deadline": "2027-02-01",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "english"
+      ],
       "application_brief": [
         {
           "key": "english",
@@ -10712,6 +10906,7 @@
       ],
       "benefits": [
         "salary",
+        "lodging",
         "travel"
       ],
       "filter_topics": [
@@ -10845,6 +11040,7 @@
       ],
       "benefits": [
         "salary",
+        "lodging",
         "travel"
       ],
       "filter_topics": [
@@ -11229,7 +11425,9 @@
       "location_basis": "country_label",
       "levels": [],
       "benefits": [
-        "lodging"
+        "lodging",
+        "travel",
+        "meals"
       ],
       "filter_topics": [
         "climate",
@@ -11298,6 +11496,14 @@
           "url": "https://education.esa.int/apply-for-the-first-edition-of-the-climate-action-training-course/",
           "label": "Meals",
           "label_zh": "餐食"
+        },
+        {
+          "key": "travel",
+          "en": "Up to €350 for travel to Belgium",
+          "zh": "前往 Belgium 的差旅补助最高 €350",
+          "url": "https://education.esa.int/apply-for-the-first-edition-of-the-climate-action-training-course/",
+          "label": "Travel",
+          "label_zh": "差旅"
         }
       ],
       "directory_tier": "funded-or-low-fee",
@@ -12005,7 +12211,8 @@
       "location_basis": "country_label",
       "levels": [],
       "benefits": [
-        "lodging"
+        "lodging",
+        "meals"
       ],
       "filter_topics": [
         "statistics",
@@ -12169,8 +12376,18 @@
       "application_deadline": "2027-03-01",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "documents"
+      ],
       "application_brief": [
+        {
+          "key": "documents",
+          "en": "Research abstract (500–800 words) linking the topic to a school theme",
+          "zh": "研究摘要（500–800 词），说明研究主题与暑校专题的关联",
+          "url": "https://www.lwc-recoment.de/en/events/international-summer-school-programme/summer-school-trier-2027",
+          "label": "Documents",
+          "label_zh": "申请材料"
+        },
         {
           "key": "fee",
           "en": "Free registration",
@@ -12288,7 +12505,9 @@
       "access_flags": [
         "member_country_audience"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "english"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -12539,7 +12758,9 @@
       "application_deadline": "2027-07-01",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "english"
+      ],
       "application_brief": [
         {
           "key": "english",
@@ -12722,6 +12943,8 @@
         "graduate"
       ],
       "benefits": [
+        "lodging",
+        "travel",
         "waiver"
       ],
       "filter_topics": [
@@ -13532,7 +13755,9 @@
       "application_status": "open",
       "access_flags": [],
       "application_checks": [
-        "study"
+        "study",
+        "documents",
+        "references"
       ],
       "application_brief": [
         {
@@ -13651,7 +13876,9 @@
       "access_flags": [
         "nationality_or_residence"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "english"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -13855,7 +14082,9 @@
       "venues": [],
       "location_basis": "country_label",
       "levels": [],
-      "benefits": [],
+      "benefits": [
+        "travel"
+      ],
       "filter_topics": [
         "mathematics"
       ],
@@ -13977,7 +14206,9 @@
       "venues": [],
       "location_basis": "country_label",
       "levels": [],
-      "benefits": [],
+      "benefits": [
+        "travel"
+      ],
       "filter_topics": [
         "climate",
         "data analysis",
@@ -14372,7 +14603,8 @@
       ],
       "application_checks": [
         "study",
-        "aid"
+        "aid",
+        "english"
       ],
       "application_brief": [
         {
@@ -14882,7 +15114,9 @@
       "venues": [],
       "location_basis": "country_label",
       "levels": [],
-      "benefits": [],
+      "benefits": [
+        "travel"
+      ],
       "filter_topics": [
         "epidemiology"
       ],
@@ -15004,7 +15238,9 @@
       "venues": [],
       "location_basis": "country_label",
       "levels": [],
-      "benefits": [],
+      "benefits": [
+        "travel"
+      ],
       "filter_topics": [
         "mathematics"
       ],
@@ -15126,7 +15362,9 @@
       "venues": [],
       "location_basis": "country_label",
       "levels": [],
-      "benefits": [],
+      "benefits": [
+        "travel"
+      ],
       "filter_topics": [
         "dynamical systems"
       ],
@@ -15248,7 +15486,9 @@
       "venues": [],
       "location_basis": "country_label",
       "levels": [],
-      "benefits": [],
+      "benefits": [
+        "travel"
+      ],
       "filter_topics": [
         "mathematics"
       ],
@@ -15370,7 +15610,9 @@
       "venues": [],
       "location_basis": "country_label",
       "levels": [],
-      "benefits": [],
+      "benefits": [
+        "travel"
+      ],
       "filter_topics": [
         "statistics",
         "data science"
@@ -15498,7 +15740,9 @@
       "levels": [
         "graduate"
       ],
-      "benefits": [],
+      "benefits": [
+        "travel"
+      ],
       "filter_topics": [
         "mathematics"
       ],
@@ -15620,7 +15864,9 @@
       "venues": [],
       "location_basis": "country_label",
       "levels": [],
-      "benefits": [],
+      "benefits": [
+        "travel"
+      ],
       "filter_topics": [
         "geology",
         "astrophysics",
@@ -15751,7 +15997,9 @@
       "venues": [],
       "location_basis": "country_label",
       "levels": [],
-      "benefits": [],
+      "benefits": [
+        "travel"
+      ],
       "filter_topics": [
         "mathematics",
         "computer science"
@@ -15876,7 +16124,9 @@
       "venues": [],
       "location_basis": "country_label",
       "levels": [],
-      "benefits": [],
+      "benefits": [
+        "travel"
+      ],
       "filter_topics": [
         "mathematics",
         "artificial intelligence"
@@ -16004,7 +16254,9 @@
         "graduate",
         "early-career"
       ],
-      "benefits": [],
+      "benefits": [
+        "travel"
+      ],
       "filter_topics": [
         "mathematics"
       ],
@@ -16126,7 +16378,9 @@
       "venues": [],
       "location_basis": "country_label",
       "levels": [],
-      "benefits": [],
+      "benefits": [
+        "travel"
+      ],
       "filter_topics": [
         "mathematics",
         "mathematical physics"
@@ -16252,7 +16506,9 @@
       "venues": [],
       "location_basis": "country_label",
       "levels": [],
-      "benefits": [],
+      "benefits": [
+        "travel"
+      ],
       "filter_topics": [
         "mathematics",
         "machine learning",
@@ -16420,7 +16676,9 @@
       "application_deadline": "2027-02-10",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "english"
+      ],
       "application_brief": [
         {
           "key": "english",
@@ -16523,7 +16781,9 @@
       "application_deadline": "2027-04-09",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "english"
+      ],
       "application_brief": [
         {
           "key": "english",
@@ -16593,7 +16853,9 @@
       "venues": [],
       "location_basis": "country_label",
       "levels": [],
-      "benefits": [],
+      "benefits": [
+        "travel"
+      ],
       "filter_topics": [
         "machine learning",
         "public health"
@@ -16836,7 +17098,9 @@
       "application_deadline": "2027-04-20",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "documents"
+      ],
       "application_brief": [
         {
           "key": "documents",
@@ -16935,7 +17199,10 @@
       "application_deadline": "2027-03-31",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "english",
+        "documents"
+      ],
       "application_brief": [
         {
           "key": "english",
@@ -17157,7 +17424,10 @@
       "application_deadline": "2027-04-30",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "documents",
+        "references"
+      ],
       "application_brief": [
         {
           "key": "documents",
@@ -17274,7 +17544,9 @@
       "application_deadline": "2027-03-12",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "english"
+      ],
       "application_brief": [
         {
           "key": "english",
@@ -18298,7 +18570,10 @@
       "levels": [
         "phd"
       ],
-      "benefits": [],
+      "benefits": [
+        "lodging",
+        "travel"
+      ],
       "filter_topics": [
         "history",
         "philosophy",
@@ -18599,7 +18874,10 @@
         "undergraduate"
       ],
       "benefits": [
-        "salary"
+        "salary",
+        "lodging",
+        "travel",
+        "meals"
       ],
       "filter_topics": [
         "physics",
@@ -18760,7 +19038,9 @@
       "application_deadline": "2027-06-12",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "documents"
+      ],
       "application_brief": [
         {
           "key": "documents",
@@ -18958,7 +19238,9 @@
       "application_deadline": "2027-05-31",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "documents"
+      ],
       "application_brief": [
         {
           "key": "documents",
@@ -19060,7 +19342,9 @@
       "application_deadline": "2027-05-14",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "documents"
+      ],
       "application_brief": [
         {
           "key": "documents",
@@ -19462,7 +19746,8 @@
       ],
       "benefits": [
         "salary",
-        "lodging"
+        "lodging",
+        "meals"
       ],
       "filter_topics": [
         "chemistry"
@@ -19720,7 +20005,9 @@
       "application_deadline": "2027-04-09",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "documents"
+      ],
       "application_brief": [
         {
           "key": "documents",
@@ -21578,6 +21865,7 @@
       "levels": [],
       "benefits": [
         "lodging",
+        "travel",
         "meals"
       ],
       "filter_topics": [
@@ -22479,6 +22767,7 @@
       ],
       "benefits": [
         "lodging",
+        "travel",
         "meals"
       ],
       "filter_topics": [
@@ -22841,7 +23130,9 @@
       "application_deadline": "2027-07-12",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "documents"
+      ],
       "application_brief": [
         {
           "key": "documents",
@@ -23082,7 +23373,9 @@
       "application_deadline": "2027-06-14",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "documents"
+      ],
       "application_brief": [
         {
           "key": "documents",
@@ -23155,7 +23448,9 @@
         "postdoc",
         "early-career"
       ],
-      "benefits": [],
+      "benefits": [
+        "travel"
+      ],
       "filter_topics": [],
       "programme_url": "https://summamap.com/programmes/summer-research-institute-social-and-ecological-interdepen-72b75467.html",
       "programme_language_urls": {
@@ -23204,6 +23499,14 @@
           "url": "https://www.mindandlife.org/event/2027-summer-research-institute/",
           "label": "Listed fee",
           "label_zh": "项目收费"
+        },
+        {
+          "key": "travel",
+          "en": "Need-based travel scholarship · Can be requested alongside registration aid",
+          "zh": "有经济需要者可申请差旅奖学金，可与注册费补助同时申请",
+          "url": "https://www.mindandlife.org/event/2027-summer-research-institute/",
+          "label": "Travel",
+          "label_zh": "差旅"
         }
       ],
       "directory_tier": "competitive-funding",
@@ -23301,7 +23604,10 @@
       "application_deadline": "2027-04-09",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "documents",
+        "references"
+      ],
       "application_brief": [
         {
           "key": "documents",
@@ -23542,7 +23848,9 @@
       "application_deadline": "2027-02-15",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "documents"
+      ],
       "application_brief": [
         {
           "key": "documents",
@@ -23843,7 +24151,9 @@
       "application_deadline": "2027-01-11",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "documents"
+      ],
       "application_brief": [
         {
           "key": "documents",
@@ -24234,7 +24544,9 @@
       "application_deadline": "2027-07-12",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "documents"
+      ],
       "application_brief": [
         {
           "key": "documents",
@@ -24624,7 +24936,9 @@
       "application_deadline": "2027-07-01",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "documents"
+      ],
       "application_brief": [
         {
           "key": "documents",
@@ -25179,7 +25493,9 @@
       "application_deadline": "2027-01-31",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "documents"
+      ],
       "application_brief": [
         {
           "key": "documents",
@@ -26290,7 +26606,9 @@
       "access_flags": [
         "international_invited"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "english"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -28560,7 +28878,10 @@
       "access_flags": [
         "worldwide"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "documents",
+        "references"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -28701,7 +29022,9 @@
       "application_deadline": "2027-01-14",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "documents"
+      ],
       "application_brief": [
         {
           "key": "documents",

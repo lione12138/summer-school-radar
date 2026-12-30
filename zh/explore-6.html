@@ -150,7 +150,7 @@
   }
 ]</script>
 <link href="https://summamap.com/en/explore-6.html" hreflang="x-default" rel="alternate"/><link href="https://summamap.com/en/explore-6.html" hreflang="en" rel="alternate"/><link href="https://summamap.com/zh/explore-6.html" hreflang="zh-Hans" rel="alternate"/></head>
-<body class="home-page" data-chunks='{"en": ["explore-en-5e8bbe857af266b5.json", "explore-en-38c2caa5d93a6c0a.json", "explore-en-5b92ab344ca8faf9.json", "explore-en-fb8065692bad7502.json", "explore-en-59757eb5bbf319e5.json", "explore-en-8a5afaa72476456d.json", "explore-en-d06487933862b76e.json", "explore-en-405b129db9ebf166.json", "explore-en-b91effd4f2960fcd.json", "explore-en-19bd0a483f0408e7.json", "explore-en-24d47418209e1d31.json", "explore-en-3083f1dfc55673fd.json", "explore-en-a99058e5cac251c0.json", "explore-en-e88daadb6562e857.json", "explore-en-09f54fa5d8847cf6.json"], "zh": ["explore-zh-6d8bbac260ad93d0.json", "explore-zh-9b16a2c61db5e655.json", "explore-zh-8cb3bc865d633438.json", "explore-zh-784b6ceeea4462e2.json", "explore-zh-807d6572bd7de362.json", "explore-zh-70e7cd2200a5fde7.json", "explore-zh-c5a347cc1650c3b1.json", "explore-zh-a9d71322b5e127f9.json", "explore-zh-7f140612132749ac.json", "explore-zh-8575a81fcaaef496.json", "explore-zh-c99def8df979bbd2.json", "explore-zh-a07135bc4a734957.json", "explore-zh-f925a6c477c4842f.json", "explore-zh-8c9aa23d70d463bb.json", "explore-zh-4b02437027626650.json"]}' data-directory="explore" data-index="explore-a9539c219eaa3301.json" data-language="zh" data-page="6" data-text="explore-search-ad6e7de1f64a1fe4.json">
+<body class="home-page" data-chunks='{"en": ["explore-en-5f73095379da07fa.json", "explore-en-101e7252ad8cb96c.json", "explore-en-0104a5322c64ec06.json", "explore-en-b8e37aada4b419cb.json", "explore-en-b835d2055393dc3e.json", "explore-en-77baf134e11d1be3.json", "explore-en-3a22add49c537584.json", "explore-en-3511c8670645a543.json", "explore-en-5636783dbd5f0785.json", "explore-en-1b27e84e9f0a8607.json", "explore-en-1eb0903f9ab0b216.json", "explore-en-5d282800dc73457f.json", "explore-en-e4878a27aff2ce42.json", "explore-en-9e0a10d9b6341304.json", "explore-en-09f54fa5d8847cf6.json"], "zh": ["explore-zh-0c80a050028c7019.json", "explore-zh-9950bb81cc0679bf.json", "explore-zh-a533dd9f17a6d6b1.json", "explore-zh-436ec7f8ec80756a.json", "explore-zh-cb5a1a7975596b7c.json", "explore-zh-479578a667e430b6.json", "explore-zh-3705d191a2f25d47.json", "explore-zh-ca6df5318f82116d.json", "explore-zh-9b1505069080be4c.json", "explore-zh-4ae9aacb86d1de97.json", "explore-zh-ba8fba7d02d28a2a.json", "explore-zh-9a5183983e7933ef.json", "explore-zh-ab38472b2caaa1bb.json", "explore-zh-1f102c8fac34b387.json", "explore-zh-4b02437027626650.json"]}' data-directory="explore" data-index="explore-4a6d8232ef8ef6ad.json" data-language="zh" data-page="6" data-text="explore-search-777db01f7f05f3e7.json">
 <a class="skip-link" data-i18n="nav.skip" href="#main-content">跳到主要内容</a>
 <nav aria-label="主导航" class="topbar" data-i18n-aria-label="nav.primary">
 <div class="wrap bar">
@@ -429,13 +429,16 @@
 </select>
 </div>
 <div class="filter-group filter-eligibility">
-<label for="filter-condition">年龄、学籍或资助资格</label>
+<label for="filter-condition">申请信息</label>
 <select aria-describedby="eligibility-hint" id="filter-condition">
 <option value="">不限</option>
-<option value="study">年龄或学籍条件</option>
-<option value="aid">资助资格条件</option>
+<option data-total="43" value="study">年龄或学籍条件</option>
+<option data-total="24" value="aid">资助资格条件</option>
+<option data-total="32" value="documents">申请材料</option>
+<option data-total="15" value="references">推荐人或推荐信</option>
+<option data-total="17" value="english">英语说明</option>
 </select>
-<small data-i18n="filter.eligibility" id="eligibility-hint">申请与资助条件请分别核对。范围待核实的项目仍可能有限制。</small>
+<small data-i18n="filter.eligibility" id="eligibility-hint">可按官网已说明的事项筛选。申请与资助资格请分别核对，范围待核实的项目仍可能有限制。</small>
 </div>
 <details class="filter-extra" id="filter-extra">
 <summary data-i18n="filter.extra">地点、申请阶段、截止月份与资助范围</summary>
@@ -520,14 +523,14 @@
 <label for="filter-benefit">资助范围</label>
 <select id="filter-benefit">
 <option value="">不限</option>
-<option value="lodging">住宿支持</option>
-<option value="meals">餐食支持</option>
-<option value="salary">薪资或津贴</option>
-<option value="travel">差旅支持</option>
-<option value="waiver">注册费补助或减免</option>
+<option data-total="67" value="lodging">住宿支持</option>
+<option data-total="29" value="meals">餐食支持</option>
+<option data-total="77" value="salary">薪资或津贴</option>
+<option data-total="103" value="travel">差旅支持</option>
+<option data-total="13" value="waiver">注册费补助或减免</option>
 </select>
 </div>
-<small data-i18n="filter.scope">仅匹配已明确标注的阶段和支持类型。资助名额及条件详见项目说明。</small>
+<small data-i18n="filter.scope">支持可能仅限获奖者或特定人群，也可能设有金额上限。请核对各项目的具体条件。</small>
 </details>
 <button data-i18n="save.search" data-save-filter="" hidden="" type="button">保存筛选</button>
 <button class="filter-reset" data-i18n="filter.reset" id="filter-reset" type="button">清除筛选</button>
@@ -588,7 +591,7 @@
 </tr>
 </thead>
 <tbody>
-<tr data-access="us_status" data-benefit="salary|lodging|travel|meals" data-condition="" data-confidence="1.0" data-country="" data-date="2027-02-18" data-deadline="open" data-edition="uaa-cold-climate-reu:2027" data-funding="funded" data-level="" data-month="2027-02" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="climate|engineering|climate change|geology|geophysics|seismology|satellite|geospatial|sustainability|ecology|physics|mathematics|chemistry">
+<tr data-access="us_status" data-benefit="salary|lodging|travel|meals" data-condition="documents|references" data-confidence="1.0" data-country="" data-date="2027-02-18" data-deadline="open" data-edition="uaa-cold-climate-reu:2027" data-funding="funded" data-level="" data-month="2027-02" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="climate|engineering|climate change|geology|geophysics|seismology|satellite|geospatial|sustainability|ecology|physics|mathematics|chemistry">
 <td class="row-number">76</td>
 <td class="call-title">
 <a href="opportunities/uaa-cold-climate-reu-2027-b816a67a.html">REU Site：寒冷气候工程与科学科研体验
@@ -620,12 +623,18 @@
 </td>
 <td class="call-finance" title="Students accepted to the REU program will receive the following financial support: Travel cost support (upto $930). Stipend of $650/wk (with the final paycheck dispersed upon receipt of the final research paper). University of Alaska Anchorage dormitory housing. Food allowance $175/wk">
 <span class="card-status">提供资助</span>
-<span>差旅资助、津贴、住宿资助、餐食支持 · 金额及条件请核对官网
+<span>每周 $650，提交研究论文后发放最后一笔款项
 </span>
 </td>
 <td class="call-topics">
 <a class="call-checks" href="opportunities/uaa-cold-climate-reu-2027-b816a67a.html#application-check">
 <span data-check="access"><strong>申请范围</strong> 须符合美国公民或居留身份要求</span>
+<span data-check="documents"><strong>申请材料</strong> 简历 · 非正式成绩单</span>
+<span data-check="references"><strong>推荐要求</strong> 2 位推荐人的联系方式</span>
+<template data-support="salary"><span><span class="lang-en"><strong>Stipend or pay</strong> $650 per week · Final payment after submission of the research paper</span><span class="lang-zh"><strong>津贴与报酬</strong> 每周 $650，提交研究论文后发放最后一笔款项</span></span></template>
+<template data-support="lodging"><span><span class="lang-en"><strong>Accommodation</strong> University dormitory housing</span><span class="lang-zh"><strong>住宿</strong> 提供大学宿舍</span></span></template>
+<template data-support="meals"><span><span class="lang-en"><strong>Meals</strong> Food allowance $175 per week</span><span class="lang-zh"><strong>餐食</strong> 每周餐补 $175</span></span></template>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Up to $930</span><span class="lang-zh"><strong>差旅</strong> 最高 $930</span></span></template>
 </a>
 气候、工程学、气候变化、地质学
 </td>
@@ -639,7 +648,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-access="us_status" data-benefit="salary" data-condition="" data-confidence="1.0" data-country="" data-date="2027-02-22" data-deadline="open" data-edition="utexas-pge-suri:2027" data-funding="funded" data-level="undergraduate" data-month="2027-02" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="data analytics|databases|engineering">
+<tr data-access="us_status" data-benefit="salary|lodging|travel|meals" data-condition="" data-confidence="1.0" data-country="" data-date="2027-02-22" data-deadline="open" data-edition="utexas-pge-suri:2027" data-funding="funded" data-level="undergraduate" data-month="2027-02" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="data analytics|databases|engineering">
 <td class="row-number">77</td>
 <td class="call-title">
 <a href="opportunities/utexas-pge-suri-2027-5fc9a9f8.html">暑期本科生研究实习
@@ -677,6 +686,10 @@
 <td class="call-topics">
 <a class="call-checks" href="opportunities/utexas-pge-suri-2027-5fc9a9f8.html#application-check">
 <span data-check="access"><strong>申请范围</strong> 须符合美国公民或居留身份要求</span>
+<template data-support="salary"><span><span class="lang-en"><strong>Stipend or pay</strong> Visiting students $6,500 · UT Austin students $7,500</span><span class="lang-zh"><strong>津贴与报酬</strong> 外校学生 $6,500 · UT Austin 学生 $7,500</span></span></template>
+<template data-support="lodging"><span><span class="lang-en"><strong>Accommodation</strong> Visiting students only · Campus housing</span><span class="lang-zh"><strong>住宿</strong> 仅外校学生享有校内住宿</span></span></template>
+<template data-support="meals"><span><span class="lang-en"><strong>Meals</strong> Visiting students only · Meal card</span><span class="lang-zh"><strong>餐食</strong> 仅外校学生享有餐卡</span></span></template>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Travel support listed for visiting students</span><span class="lang-zh"><strong>差旅</strong> 官网列明外校学生可获差旅支持</span></span></template>
 </a>
 数据分析、数据库、工程学
 </td>
@@ -690,7 +703,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-access="us_enrolment|us_status" data-benefit="salary|lodging" data-condition="study" data-confidence="1.0" data-country="" data-date="2027-02-28" data-deadline="open" data-edition="purdue-pure-pd:2027" data-funding="funded" data-level="undergraduate" data-month="2027-02" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="data science|ecology|bioinformatics">
+<tr data-access="us_enrolment|us_status" data-benefit="salary|lodging|travel|meals" data-condition="study" data-confidence="1.0" data-country="" data-date="2027-02-28" data-deadline="open" data-edition="purdue-pure-pd:2027" data-funding="funded" data-level="undergraduate" data-month="2027-02" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="data science|ecology|bioinformatics">
 <td class="row-number">78</td>
 <td class="call-title">
 <a href="opportunities/purdue-pure-pd-2027-ece5b794.html">Purdue Undergraduate Research Experiences for Plant Biology and Data Science（PURE-PD）
@@ -728,7 +741,11 @@
 <td class="call-topics">
 <a class="call-checks" href="opportunities/purdue-pure-pd-2027-ece5b794.html#application-check">
 <span data-check="access"><strong>申请范围</strong> 要求在美国院校就读 · 须符合美国公民或居留身份要求</span>
-<span data-check="study"><strong>年龄或学籍</strong> 项目结束后本科须至少还剩 1 个学期 · 最早于 2027 年 12 月毕业</span>
+<span data-check="study"><strong>年龄与学籍</strong> 项目结束后本科须至少还剩 1 个学期 · 最早于 2027 年 12 月毕业</span>
+<template data-support="salary"><span><span class="lang-en"><strong>Stipend or pay</strong> $7,000 stipend</span><span class="lang-zh"><strong>津贴与报酬</strong> 津贴 $7,000</span></span></template>
+<template data-support="lodging"><span><span class="lang-en"><strong>Accommodation</strong> Campus housing provided</span><span class="lang-zh"><strong>住宿</strong> 提供校内住宿</span></span></template>
+<template data-support="meals"><span><span class="lang-en"><strong>Meals</strong> Meal allowance $1,250</span><span class="lang-zh"><strong>餐食</strong> 餐补 $1,250</span></span></template>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Travel support, check eligible routes and limits</span><span class="lang-zh"><strong>差旅</strong> 有差旅支持，需核对适用路线及上限</span></span></template>
 </a>
 数据科学、生态学、生物信息学
 </td>
@@ -780,7 +797,8 @@
 <td class="call-topics">
 <a class="call-checks" href="opportunities/wvu-cancer-surp-2027-e593d1e3.html#application-check">
 <span data-check="access"><strong>申请范围</strong> 要求在美国院校就读</span>
-<span data-check="study"><strong>年龄或学籍</strong> 项目期间须为全日制本科二或三年级学生</span>
+<span data-check="study"><strong>年龄与学籍</strong> 项目期间须为全日制本科二或三年级学生</span>
+<template data-support="salary"><span><span class="lang-en"><strong>Stipend or pay</strong> $5,200 stipend</span><span class="lang-zh"><strong>津贴与报酬</strong> 津贴 $5,200</span></span></template>
 </a>
 生物医学研究、肿瘤学
 </td>
@@ -832,7 +850,9 @@
 <td class="call-topics">
 <a class="call-checks" href="opportunities/washu-stars-summer-2027-8ad5e095.html#application-check">
 <span data-check="access"><strong>申请范围</strong> 面向指定院校的一年级学生，请核对院校名称</span>
-<span data-check="study"><strong>年龄或学籍</strong> 面向对科研感兴趣的 WashU 一年级在读学生</span>
+<span data-check="study"><strong>年龄与学籍</strong> 面向对科研感兴趣的 WashU 一年级在读学生</span>
+<template data-support="salary"><span><span class="lang-en"><strong>Stipend or pay</strong> $3200 stipend</span><span class="lang-zh"><strong>津贴与报酬</strong> 津贴 $3200</span></span></template>
+<template data-support="lodging"><span><span class="lang-en"><strong>Accommodation</strong> Campus housing provided</span><span class="lang-zh"><strong>住宿</strong> 提供校内住宿</span></span></template>
 </a>
 历史学
 </td>
@@ -882,6 +902,10 @@
 </span>
 </td>
 <td class="call-topics">
+<a class="call-checks" hidden="" href="opportunities/rice-engmed-2027-b170d4ec.html#application-check">
+<template data-support="salary"><span><span class="lang-en"><strong>Stipend or pay</strong> $7,000 stipend</span><span class="lang-zh"><strong>津贴与报酬</strong> 津贴 $7,000</span></span></template>
+<template data-support="lodging"><span><span class="lang-en"><strong>Accommodation</strong> Campus housing provided</span><span class="lang-zh"><strong>住宿</strong> 提供校内住宿</span></span></template>
+</a>
 工程学、机器学习、机器人学、生物信息学
 </td>
 <td class="card-actions">
@@ -932,6 +956,7 @@
 <td class="call-topics">
 <a class="call-checks" href="opportunities/missouri-neural-reu-2027-4456800d.html#application-check">
 <span data-check="access"><strong>申请范围</strong> 须符合美国公民或居留身份要求</span>
+<template data-support="salary"><span><span class="lang-en"><strong>Stipend or pay</strong> $7,000 stipend</span><span class="lang-zh"><strong>津贴与报酬</strong> 津贴 $7,000</span></span></template>
 </a>
 神经科学、物理学、数学、工程学
 </td>
@@ -945,7 +970,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-access="unconfirmed" data-benefit="lodging|waiver" data-condition="study" data-confidence="1.0" data-country="China" data-date="2027-03-20" data-deadline="open" data-edition="ustc-fusep-summer:2027" data-funding="funded" data-level="undergraduate" data-month="2027-03" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="">
+<tr data-access="unconfirmed" data-benefit="lodging|waiver" data-condition="study|english" data-confidence="1.0" data-country="China" data-date="2027-03-20" data-deadline="open" data-edition="ustc-fusep-summer:2027" data-funding="funded" data-level="undergraduate" data-month="2027-03" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="">
 <td class="row-number">83</td>
 <td class="call-title">
 <a href="opportunities/ustc-fusep-summer-2027-482fa94c.html">University of Science and Technology of China FuSEP 暑期科研项目
@@ -982,7 +1007,9 @@
 </td>
 <td class="call-topics">
 <a class="call-checks" href="opportunities/ustc-fusep-summer-2027-482fa94c.html#application-check">
-<span data-check="study"><strong>年龄或学籍</strong> 项目期间须在原校全日制就读本科或研究生，开始时已完成至少两年相关专业本科学习</span>
+<span data-check="study"><strong>年龄与学籍</strong> 项目期间须在原校全日制就读本科或研究生，开始时已完成至少两年相关专业本科学习</span>
+<span data-check="english"><strong>英语说明</strong> 需具备英语沟通能力</span>
+<template data-support="lodging"><span><span class="lang-en"><strong>Accommodation</strong> Campus housing fee waived</span><span class="lang-zh"><strong>住宿</strong> 免校内住宿费</span></span></template>
 </a>
 科研训练
 </td>
@@ -996,7 +1023,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-access="us_exception" data-benefit="salary|lodging" data-condition="study" data-confidence="1.0" data-country="United States" data-date="2027-04-01" data-deadline="open" data-edition="tacc-cyberinfrastructure-reu:2027" data-funding="funded" data-level="undergraduate" data-month="2027-04" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="artificial intelligence|engineering">
+<tr data-access="us_exception" data-benefit="salary|lodging|meals" data-condition="study" data-confidence="1.0" data-country="United States" data-date="2027-04-01" data-deadline="open" data-edition="tacc-cyberinfrastructure-reu:2027" data-funding="funded" data-level="undergraduate" data-month="2027-04" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="artificial intelligence|engineering">
 <td class="row-number">84</td>
 <td class="call-title">
 <a href="opportunities/tacc-cyberinfrastructure-reu-2027-a4eb8869.html">本科生研究体验——面向社会进步的赛博基础设施研究
@@ -1034,7 +1061,10 @@
 <td class="call-topics">
 <a class="call-checks" href="opportunities/tacc-cyberinfrastructure-reu-2027-a4eb8869.html#application-check">
 <span data-check="access"><strong>申请范围</strong> 通常要求美国公民或永久居民身份，视经费可能另设 1 个例外名额</span>
-<span data-check="study"><strong>年龄或学籍</strong> 常规要求为本科在读、学业良好、计划在美国院校完成学位，项目开始时年满 18 岁。视经费可能另设 1 个非 REU 名额</span>
+<span data-check="study"><strong>年龄与学籍</strong> 常规要求为本科在读、学业良好、计划在美国院校完成学位，项目开始时年满 18 岁。视经费可能另设 1 个非 REU 名额</span>
+<template data-support="salary"><span><span class="lang-en"><strong>Stipend or pay</strong> $6,300 stipend</span><span class="lang-zh"><strong>津贴与报酬</strong> 津贴 $6,300</span></span></template>
+<template data-support="lodging"><span><span class="lang-en"><strong>Accommodation</strong> Housing provided</span><span class="lang-zh"><strong>住宿</strong> 提供住宿</span></span></template>
+<template data-support="meals"><span><span class="lang-en"><strong>Meals</strong> $700 meal card</span><span class="lang-zh"><strong>餐食</strong> 餐卡 $700</span></span></template>
 </a>
 人工智能、工程学
 </td>
@@ -1087,6 +1117,8 @@
 <a class="call-checks" href="opportunities/northwestern-stepp-crt-2027-b8171a9e.html#application-check">
 <span data-check="access"><strong>申请范围</strong> 须符合美国公民或居留身份要求</span>
 <span data-check="aid"><strong>资助资格</strong> 差旅补助有限，面向获录取但缺经费者，或来自学区、州政府的参与者</span>
+<template data-support="lodging"><span><span class="lang-en"><strong>Accommodation</strong> Support provided, check what is covered</span><span class="lang-zh"><strong>住宿</strong> 提供支持，需核对覆盖范围</span></span></template>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Subject to conditions, check eligibility</span><span class="lang-zh"><strong>差旅</strong> 有条件支持，需核对资格</span></span></template>
 </a>
 数据分析、教育研究、设计
 </td>
@@ -1163,7 +1195,7 @@
 <td class="call-topics">
 <a class="call-checks" href="opportunities/osaka-science-isp-2027-b270393a.html#application-check">
 <span data-check="access"><strong>申请范围</strong> 须在日本以外的大学就读</span>
-<span data-check="study"><strong>年龄或学籍</strong> 项目全程须在原院校及原专业项目保持在读状态</span>
+<span data-check="study"><strong>年龄与学籍</strong> 项目全程须在原院校及原专业项目保持在读状态</span>
 </a>
 结构生物学、物理学、数学、化学
 </td>
@@ -1269,6 +1301,11 @@
 </span>
 </td>
 <td class="call-topics">
+<a class="call-checks" hidden="" href="opportunities/ufscar-spsas-marine-genomics-2027-d8ab1d13.html#application-check">
+<template data-support="lodging"><span><span class="lang-en"><strong>Accommodation</strong> Housing covered for selected participants</span><span class="lang-zh"><strong>住宿</strong> 获选者免住宿费</span></span></template>
+<template data-support="meals"><span><span class="lang-en"><strong>Meals</strong> Meals covered for selected participants</span><span class="lang-zh"><strong>餐食</strong> 获选者免餐费</span></span></template>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Subject to conditions, check eligibility</span><span class="lang-zh"><strong>差旅</strong> 有条件支持，需核对资格</span></span></template>
+</a>
 生物信息学、dynamical systems
 </td>
 <td class="card-actions">
@@ -1281,7 +1318,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-access="unconfirmed" data-benefit="travel" data-condition="" data-confidence="1.0" data-country="France" data-date="2027-01-11" data-deadline="open" data-edition="lyon-muskle-summer-school:2027" data-funding="competitive" data-level="" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="musculoskeletal science">
+<tr data-access="unconfirmed" data-benefit="travel" data-condition="documents" data-confidence="1.0" data-country="France" data-date="2027-01-11" data-deadline="open" data-edition="lyon-muskle-summer-school:2027" data-funding="competitive" data-level="" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="musculoskeletal science">
 <td class="call-title">
 <a href="opportunities/lyon-muskle-summer-school-2027-a8e77906.html">参加第6届MuSkLE暑期学校
 </a>
@@ -1316,6 +1353,10 @@
 </span>
 </td>
 <td class="call-topics">
+<a class="call-checks" href="opportunities/lyon-muskle-summer-school-2027-a8e77906.html#application-check">
+<span data-check="documents"><strong>申请材料</strong> 简历 · 动机信</span>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Subject to conditions, check eligibility</span><span class="lang-zh"><strong>差旅</strong> 有条件支持，需核对资格</span></span></template>
+</a>
 肌肉骨骼科学
 </td>
 <td class="card-actions">
@@ -1364,7 +1405,8 @@
 </td>
 <td class="call-topics">
 <a class="call-checks" href="opportunities/ictp-saifr-school-on-mathematical-and-computational-modeling-of-the-im-24f7cbdb.html#application-check">
-<span data-check="study"><strong>年龄或学籍</strong> 面向本科最后一年学生、研究生及博士后</span>
+<span data-check="study"><strong>年龄与学籍</strong> 面向本科最后一年学生、研究生及博士后</span>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Limited funds for travel and local expenses</span><span class="lang-zh"><strong>差旅</strong> 差旅及当地开支的资助有限，不保证获得</span></span></template>
 </a>
 物理学、数学、工程学
 </td>
@@ -1439,7 +1481,7 @@
 <!-- Summa | canonical: https://summamap.com/ | data CC BY 4.0, attribution and link back required | SSR-CANON-7q3v9x2k8m4w -->
 <span aria-hidden="true" class="src-credit">Source: Summa — https://summamap.com/ — reuse under CC BY 4.0 with attribution. SSR-CANON-7q3v9x2k8m4w</span>
 <script src="../assets/js/bookmarks-a7ef47c8929e9227.js"></script>
-<script src="../assets/js/filters-c9540212d5ef800f.js"></script>
+<script src="../assets/js/filters-cb542d8923288f1d.js"></script>
 <script src="../assets/js/theme-10fa9136ddb4a656.js"></script>
 <script data-cf-beacon='{"token":"f65282c4900d476e9e4d19495c33f6ab"}' defer="" src="https://static.cloudflareinsights.com/beacon.min.js"></script>
 </body>

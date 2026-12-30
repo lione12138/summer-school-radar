@@ -150,7 +150,7 @@
   }
 ]</script>
 <link href="https://summamap.com/en/explore-3.html" hreflang="x-default" rel="alternate"/><link href="https://summamap.com/en/explore-3.html" hreflang="en" rel="alternate"/><link href="https://summamap.com/zh/explore-3.html" hreflang="zh-Hans" rel="alternate"/></head>
-<body class="home-page" data-chunks='{"en": ["explore-en-5e8bbe857af266b5.json", "explore-en-38c2caa5d93a6c0a.json", "explore-en-5b92ab344ca8faf9.json", "explore-en-fb8065692bad7502.json", "explore-en-59757eb5bbf319e5.json", "explore-en-8a5afaa72476456d.json", "explore-en-d06487933862b76e.json", "explore-en-405b129db9ebf166.json", "explore-en-b91effd4f2960fcd.json", "explore-en-19bd0a483f0408e7.json", "explore-en-24d47418209e1d31.json", "explore-en-3083f1dfc55673fd.json", "explore-en-a99058e5cac251c0.json", "explore-en-e88daadb6562e857.json", "explore-en-09f54fa5d8847cf6.json"], "zh": ["explore-zh-6d8bbac260ad93d0.json", "explore-zh-9b16a2c61db5e655.json", "explore-zh-8cb3bc865d633438.json", "explore-zh-784b6ceeea4462e2.json", "explore-zh-807d6572bd7de362.json", "explore-zh-70e7cd2200a5fde7.json", "explore-zh-c5a347cc1650c3b1.json", "explore-zh-a9d71322b5e127f9.json", "explore-zh-7f140612132749ac.json", "explore-zh-8575a81fcaaef496.json", "explore-zh-c99def8df979bbd2.json", "explore-zh-a07135bc4a734957.json", "explore-zh-f925a6c477c4842f.json", "explore-zh-8c9aa23d70d463bb.json", "explore-zh-4b02437027626650.json"]}' data-directory="explore" data-index="explore-a9539c219eaa3301.json" data-language="en" data-page="3" data-text="explore-search-ad6e7de1f64a1fe4.json">
+<body class="home-page" data-chunks='{"en": ["explore-en-5f73095379da07fa.json", "explore-en-101e7252ad8cb96c.json", "explore-en-0104a5322c64ec06.json", "explore-en-b8e37aada4b419cb.json", "explore-en-b835d2055393dc3e.json", "explore-en-77baf134e11d1be3.json", "explore-en-3a22add49c537584.json", "explore-en-3511c8670645a543.json", "explore-en-5636783dbd5f0785.json", "explore-en-1b27e84e9f0a8607.json", "explore-en-1eb0903f9ab0b216.json", "explore-en-5d282800dc73457f.json", "explore-en-e4878a27aff2ce42.json", "explore-en-9e0a10d9b6341304.json", "explore-en-09f54fa5d8847cf6.json"], "zh": ["explore-zh-0c80a050028c7019.json", "explore-zh-9950bb81cc0679bf.json", "explore-zh-a533dd9f17a6d6b1.json", "explore-zh-436ec7f8ec80756a.json", "explore-zh-cb5a1a7975596b7c.json", "explore-zh-479578a667e430b6.json", "explore-zh-3705d191a2f25d47.json", "explore-zh-ca6df5318f82116d.json", "explore-zh-9b1505069080be4c.json", "explore-zh-4ae9aacb86d1de97.json", "explore-zh-ba8fba7d02d28a2a.json", "explore-zh-9a5183983e7933ef.json", "explore-zh-ab38472b2caaa1bb.json", "explore-zh-1f102c8fac34b387.json", "explore-zh-4b02437027626650.json"]}' data-directory="explore" data-index="explore-4a6d8232ef8ef6ad.json" data-language="en" data-page="3" data-text="explore-search-777db01f7f05f3e7.json">
 <a class="skip-link" data-i18n="nav.skip" href="#main-content">Skip to content</a>
 <nav aria-label="Main navigation" class="topbar" data-i18n-aria-label="nav.primary">
 <div class="wrap bar">
@@ -429,13 +429,16 @@
 </select>
 </div>
 <div class="filter-group filter-eligibility">
-<label for="filter-condition">Age, enrolment or aid</label>
+<label for="filter-condition">Application details</label>
 <select aria-describedby="eligibility-hint" id="filter-condition">
 <option value="">All</option>
-<option value="study">Age or enrolment</option>
-<option value="aid">Funding eligibility</option>
+<option data-total="43" value="study">Age or enrolment</option>
+<option data-total="24" value="aid">Funding eligibility</option>
+<option data-total="32" value="documents">Application materials</option>
+<option data-total="15" value="references">Referee details or letters</option>
+<option data-total="17" value="english">English language information</option>
 </select>
-<small data-i18n="filter.eligibility" id="eligibility-hint">Check admission and funding separately. An unconfirmed scope may still have restrictions.</small>
+<small data-i18n="filter.eligibility" id="eligibility-hint">Choose a detail to see calls that describe it. Check funding eligibility separately from admission.</small>
 </div>
 <details class="filter-extra" id="filter-extra">
 <summary data-i18n="filter.extra">Location, stage, deadline and support</summary>
@@ -520,14 +523,14 @@
 <label for="filter-benefit">Support type</label>
 <select id="filter-benefit">
 <option value="">All</option>
-<option value="lodging">Accommodation</option>
-<option value="meals">Meals</option>
-<option value="salary">Salary or stipend</option>
-<option value="travel">Travel support</option>
-<option value="waiver">Registration grant or waiver</option>
+<option data-total="67" value="lodging">Accommodation</option>
+<option data-total="29" value="meals">Meals</option>
+<option data-total="77" value="salary">Salary or stipend</option>
+<option data-total="103" value="travel">Travel support</option>
+<option data-total="13" value="waiver">Registration grant or waiver</option>
 </select>
 </div>
-<small data-i18n="filter.scope">Only explicitly listed stages and support types are matched. Check the conditions for each award.</small>
+<small data-i18n="filter.scope">Support may be limited to an award, a group or a set amount. Check the terms for each call.</small>
 </details>
 <button data-i18n="save.search" data-save-filter="" hidden="" type="button">Save search</button>
 <button class="filter-reset" data-i18n="filter.reset" id="filter-reset" type="button">Clear filters</button>
@@ -588,7 +591,7 @@
 </tr>
 </thead>
 <tbody>
-<tr data-access="unconfirmed" data-benefit="salary|lodging|travel" data-condition="study" data-confidence="1.0" data-country="Germany" data-date="2027-01-31" data-deadline="open" data-edition="edition:1ab0dbd29254c88d" data-funding="funded" data-level="undergraduate|master" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="physics|particle physics|data analysis|scientific computing">
+<tr data-access="unconfirmed" data-benefit="salary|lodging|travel" data-condition="study|english|documents|references" data-confidence="1.0" data-country="Germany" data-date="2027-01-31" data-deadline="open" data-edition="edition:1ab0dbd29254c88d" data-funding="funded" data-level="undergraduate|master" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="physics|particle physics|data analysis|scientific computing">
 <td class="row-number">31</td>
 <td class="call-title">
 <a href="opportunities/summer-student-programme-2027-b23e7976.html">Summer Student Programme 2027
@@ -625,7 +628,13 @@
 </td>
 <td class="call-topics">
 <a class="call-checks" href="opportunities/summer-student-programme-2027-b23e7976.html#application-check">
-<span data-check="study"><strong>Age or enrolment</strong> Stay enrolled throughout · Ineligible if you hold a master’s by that summer</span>
+<span data-check="study"><strong>Age and enrolment</strong> Stay enrolled throughout · Ineligible if you hold a master’s by that summer</span>
+<span data-check="english"><strong>English</strong> English proficiency expected</span>
+<span data-check="documents"><strong>Documents</strong> Rank 3 research areas · Motivation statement (up to 1,000 characters) · CV + Academic records in one PDF</span>
+<span data-check="references"><strong>References</strong> Get referee consent before sharing contact details</span>
+<template data-support="salary"><span><span class="lang-en"><strong>Stipend or pay</strong> Salary of €28.50 per day</span><span class="lang-zh"><strong>津贴与报酬</strong> 日薪 €28.50</span></span></template>
+<template data-support="lodging"><span><span class="lang-en"><strong>Accommodation</strong> Free accommodation provided</span><span class="lang-zh"><strong>住宿</strong> 提供免费住宿</span></span></template>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> At least partial reimbursement</span><span class="lang-zh"><strong>差旅</strong> 至少报销部分差旅费</span></span></template>
 </a>
 physics, particle physics, data analysis, scientific computing
 </td>
@@ -639,7 +648,7 @@ physics, particle physics, data analysis, scientific computing
 </svg></a>
 </td>
 </tr>
-<tr data-access="africa_audience" data-benefit="travel" data-condition="" data-confidence="1.0" data-country="Cameroon" data-date="2027-01-31" data-deadline="open" data-edition="trend-africa-camina:2027" data-funding="funded" data-level="early-career" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="funded" data-topics="machine learning|data analysis|computational neuroscience|neuroscience">
+<tr data-access="africa_audience" data-benefit="lodging|travel|meals" data-condition="" data-confidence="1.0" data-country="Cameroon" data-date="2027-01-31" data-deadline="open" data-edition="trend-africa-camina:2027" data-funding="funded" data-level="early-career" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="funded" data-topics="machine learning|data analysis|computational neuroscience|neuroscience">
 <td class="row-number">32</td>
 <td class="call-title">
 <a href="opportunities/trend-africa-camina-2027-4aff366d.html">TReND-CaMinA Summer School
@@ -676,7 +685,10 @@ physics, particle physics, data analysis, scientific computing
 </td>
 <td class="call-topics">
 <a class="call-checks" href="opportunities/trend-africa-camina-2027-4aff366d.html#application-check">
-<span data-check="access"><strong>Eligibility</strong> For early-career African researchers</span>
+<span data-check="access"><strong>Who can apply</strong> For early-career African researchers</span>
+<template data-support="lodging"><span><span class="lang-en"><strong>Accommodation</strong> Housing covered for all participants</span><span class="lang-zh"><strong>住宿</strong> 所有学员均获住宿支持</span></span></template>
+<template data-support="meals"><span><span class="lang-en"><strong>Meals</strong> Meals covered for all participants</span><span class="lang-zh"><strong>餐食</strong> 所有学员均获餐食支持</span></span></template>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Travel support, check eligible routes and limits</span><span class="lang-zh"><strong>差旅</strong> 有差旅支持，需核对适用路线及上限</span></span></template>
 </a>
 machine learning, data analysis, computational neuroscience, neuroscience
 </td>
@@ -728,6 +740,7 @@ machine learning, data analysis, computational neuroscience, neuroscience
 <td class="call-topics">
 <a class="call-checks" href="opportunities/fsu-applied-math-reu-2027-3492b2d5.html#application-check">
 <span data-check="aid"><strong>Funding eligibility</strong> NSF funding restricted to US citizens or permanent residents</span>
+<template data-support="salary"><span><span class="lang-en"><strong>Stipend or pay</strong> Stipend of $675 per week · $5,400 for 8 weeks</span><span class="lang-zh"><strong>津贴与报酬</strong> 每周 $675 · 8 周共 $5,400</span></span></template>
 </a>
 mathematics, applied mathematics, climate, geophysics
 </td>
@@ -741,7 +754,7 @@ mathematics, applied mathematics, climate, geophysics
 </svg></a>
 </td>
 </tr>
-<tr data-access="unconfirmed" data-benefit="lodging|meals" data-condition="" data-confidence="1.0" data-country="Czechia" data-date="2027-01-31" data-deadline="open" data-edition="edition:2227ce824bdf6735" data-funding="funded" data-level="" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="funded" data-topics="artificial intelligence">
+<tr data-access="unconfirmed" data-benefit="lodging|travel|meals" data-condition="" data-confidence="1.0" data-country="Czechia" data-date="2027-01-31" data-deadline="open" data-edition="edition:2227ce824bdf6735" data-funding="funded" data-level="" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="funded" data-topics="artificial intelligence">
 <td class="row-number">34</td>
 <td class="call-title">
 <a href="opportunities/spring-school-of-ai-2027-39e5d793.html">Spring School of AI 2027
@@ -777,6 +790,11 @@ mathematics, applied mathematics, climate, geophysics
 </span>
 </td>
 <td class="call-topics">
+<a class="call-checks" hidden="" href="opportunities/spring-school-of-ai-2027-39e5d793.html#application-check">
+<template data-support="lodging"><span><span class="lang-en"><strong>Accommodation</strong> No extra charge for housing</span><span class="lang-zh"><strong>住宿</strong> 住宿无需另付费</span></span></template>
+<template data-support="meals"><span><span class="lang-en"><strong>Meals</strong> No extra charge for meals</span><span class="lang-zh"><strong>餐食</strong> 餐食无需另付费</span></span></template>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Transport from Prague at no extra cost</span><span class="lang-zh"><strong>差旅</strong> 从 Prague 出发的交通无需另付费</span></span></template>
+</a>
 artificial intelligence
 </td>
 <td class="card-actions">
@@ -789,7 +807,7 @@ artificial intelligence
 </svg></a>
 </td>
 </tr>
-<tr data-access="europe_enrolment" data-benefit="salary|lodging|travel" data-condition="" data-confidence="1.0" data-country="" data-date="2027-02-01" data-deadline="open" data-edition="cambridge-amgen-scholars:2027" data-funding="funded" data-level="undergraduate" data-month="2027-02" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="">
+<tr data-access="europe_enrolment" data-benefit="salary|lodging|travel" data-condition="english" data-confidence="1.0" data-country="" data-date="2027-02-01" data-deadline="open" data-edition="cambridge-amgen-scholars:2027" data-funding="funded" data-level="undergraduate" data-month="2027-02" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="">
 <td class="row-number">35</td>
 <td class="call-title">
 <a href="opportunities/cambridge-amgen-scholars-2027-fcad7e94.html">University of Cambridge Amgen Scholars Programme
@@ -826,7 +844,10 @@ artificial intelligence
 </td>
 <td class="call-topics">
 <a class="call-checks" href="opportunities/cambridge-amgen-scholars-2027-fcad7e94.html#application-check">
-<span data-check="access"><strong>Eligibility</strong> Enrolment at a European institution</span>
+<span data-check="access"><strong>Who can apply</strong> Enrolment at a European institution</span>
+<span data-check="english"><strong>English</strong> English proficiency expected</span>
+<template data-support="lodging"><span><span class="lang-en"><strong>Accommodation</strong> Support provided, check what is covered</span><span class="lang-zh"><strong>住宿</strong> 提供支持，需核对覆盖范围</span></span></template>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Subject to conditions, check eligibility</span><span class="lang-zh"><strong>差旅</strong> 有条件支持，需核对资格</span></span></template>
 </a>
 Research training
 </td>
@@ -840,7 +861,7 @@ Research training
 </svg></a>
 </td>
 </tr>
-<tr data-access="europe_enrolment" data-benefit="salary|lodging" data-condition="" data-confidence="1.0" data-country="" data-date="2027-02-01" data-deadline="open" data-edition="pasteur-amgen-scholars:2027" data-funding="funded" data-level="undergraduate" data-month="2027-02" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="bioinformatics|structural biology|mathematics|applied mathematics|chemistry|engineering|epidemiology|public health">
+<tr data-access="europe_enrolment" data-benefit="salary|lodging|travel" data-condition="english" data-confidence="1.0" data-country="" data-date="2027-02-01" data-deadline="open" data-edition="pasteur-amgen-scholars:2027" data-funding="funded" data-level="undergraduate" data-month="2027-02" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="bioinformatics|structural biology|mathematics|applied mathematics|chemistry|engineering|epidemiology|public health">
 <td class="row-number">36</td>
 <td class="call-title">
 <a href="opportunities/pasteur-amgen-scholars-2027-4b05f596.html">Institut Pasteur Amgen Scholars Program
@@ -877,7 +898,10 @@ Research training
 </td>
 <td class="call-topics">
 <a class="call-checks" href="opportunities/pasteur-amgen-scholars-2027-4b05f596.html#application-check">
-<span data-check="access"><strong>Eligibility</strong> Enrolment at a European institution</span>
+<span data-check="access"><strong>Who can apply</strong> Enrolment at a European institution</span>
+<span data-check="english"><strong>English</strong> English may be assessed by phone</span>
+<template data-support="salary"><span><span class="lang-en"><strong>Stipend or pay</strong> € 1400 living stipend</span><span class="lang-zh"><strong>津贴与报酬</strong> 生活津贴共 € 1400</span></span></template>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Subject to conditions, check eligibility</span><span class="lang-zh"><strong>差旅</strong> 有条件支持，需核对资格</span></span></template>
 </a>
 bioinformatics, structural biology, mathematics, applied mathematics
 </td>
@@ -891,7 +915,7 @@ bioinformatics, structural biology, mathematics, applied mathematics
 </svg></a>
 </td>
 </tr>
-<tr data-access="us_enrolment" data-benefit="salary|lodging|travel" data-condition="" data-confidence="1.0" data-country="" data-date="2027-02-01" data-deadline="open" data-edition="stanford-engineering-surf:2027" data-funding="funded" data-level="undergraduate|master" data-month="2027-02" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="engineering">
+<tr data-access="us_enrolment" data-benefit="salary|lodging|travel|meals" data-condition="" data-confidence="1.0" data-country="" data-date="2027-02-01" data-deadline="open" data-edition="stanford-engineering-surf:2027" data-funding="funded" data-level="undergraduate|master" data-month="2027-02" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="engineering">
 <td class="row-number">37</td>
 <td class="call-title">
 <a href="opportunities/stanford-engineering-surf-2027-69c56884.html">Summer Undergraduate Research Fellowship (SURF)
@@ -928,7 +952,11 @@ bioinformatics, structural biology, mathematics, applied mathematics
 </td>
 <td class="call-topics">
 <a class="call-checks" href="opportunities/stanford-engineering-surf-2027-69c56884.html#application-check">
-<span data-check="access"><strong>Eligibility</strong> Enrolment at a US institution</span>
+<span data-check="access"><strong>Who can apply</strong> Enrolment at a US institution</span>
+<template data-support="salary"><span><span class="lang-en"><strong>Stipend or pay</strong> $6,000 on successful completion</span><span class="lang-zh"><strong>津贴与报酬</strong> 顺利完成项目后发放 $6,000</span></span></template>
+<template data-support="lodging"><span><span class="lang-en"><strong>Accommodation</strong> Housing costs covered</span><span class="lang-zh"><strong>住宿</strong> 承担住宿费</span></span></template>
+<template data-support="meals"><span><span class="lang-en"><strong>Meals</strong> Meals covered</span><span class="lang-zh"><strong>餐食</strong> 承担餐费</span></span></template>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Travel support, check eligible routes and limits</span><span class="lang-zh"><strong>差旅</strong> 有差旅支持，需核对适用路线及上限</span></span></template>
 </a>
 engineering
 </td>
@@ -979,8 +1007,11 @@ engineering
 </td>
 <td class="call-topics">
 <a class="call-checks" href="opportunities/utokyo-amgen-scholars-2027-7a531aa9.html#application-check">
-<span data-check="access"><strong>Eligibility</strong> Enrolment at an Asian institution</span>
-<span data-check="study"><strong>Age or enrolment</strong> Finish undergraduate year 1 by the start without graduating · Return for at least 1 semester or quarter afterwards</span>
+<span data-check="access"><strong>Who can apply</strong> Enrolment at an Asian institution</span>
+<span data-check="study"><strong>Age and enrolment</strong> Finish undergraduate year 1 by the start without graduating · Return for at least 1 semester or quarter afterwards</span>
+<template data-support="salary"><span><span class="lang-en"><strong>Stipend or pay</strong> JPY 280,000 · Can be used for meals and personal expenses</span><span class="lang-zh"><strong>津贴与报酬</strong> 津贴 JPY 280,000 · 可用于餐食及个人开支</span></span></template>
+<template data-support="lodging"><span><span class="lang-en"><strong>Accommodation</strong> Support provided, check what is covered</span><span class="lang-zh"><strong>住宿</strong> 提供支持，需核对覆盖范围</span></span></template>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Travel support, check eligible routes and limits</span><span class="lang-zh"><strong>差旅</strong> 有差旅支持，需核对适用路线及上限</span></span></template>
 </a>
 biomedical research
 </td>
@@ -1031,7 +1062,8 @@ biomedical research
 </td>
 <td class="call-topics">
 <a class="call-checks" href="opportunities/nus-amgen-scholars-2027-879bf211.html#application-check">
-<span data-check="access"><strong>Eligibility</strong> Students at Asian universities are encouraged to apply</span>
+<span data-check="access"><strong>Who can apply</strong> Students at Asian universities are encouraged to apply</span>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Travel support, check eligible routes and limits</span><span class="lang-zh"><strong>差旅</strong> 有差旅支持，需核对适用路线及上限</span></span></template>
 </a>
 design
 </td>
@@ -1045,7 +1077,7 @@ design
 </svg></a>
 </td>
 </tr>
-<tr data-access="us_status" data-benefit="salary|lodging" data-condition="study" data-confidence="1.0" data-country="" data-date="2027-02-01" data-deadline="open" data-edition="csu-molecular-biosciences-reu:2027" data-funding="funded" data-level="undergraduate" data-month="2027-02" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="architecture">
+<tr data-access="us_status" data-benefit="salary|lodging|travel|meals" data-condition="study|documents|references" data-confidence="1.0" data-country="" data-date="2027-02-01" data-deadline="open" data-edition="csu-molecular-biosciences-reu:2027" data-funding="funded" data-level="undergraduate" data-month="2027-02" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="architecture">
 <td class="row-number">40</td>
 <td class="call-title">
 <a href="opportunities/csu-molecular-biosciences-reu-2027-48e7fbd9.html">Summer Research Experience for Undergraduates (REU) in Molecular Biosciences
@@ -1082,8 +1114,14 @@ design
 </td>
 <td class="call-topics">
 <a class="call-checks" href="opportunities/csu-molecular-biosciences-reu-2027-48e7fbd9.html#application-check">
-<span data-check="access"><strong>Eligibility</strong> US citizenship or residency rules apply</span>
-<span data-check="study"><strong>Age or enrolment</strong> Students graduating at the end of spring term 2027 are ineligible</span>
+<span data-check="access"><strong>Who can apply</strong> US citizenship or residency rules apply</span>
+<span data-check="study"><strong>Age and enrolment</strong> Students graduating at the end of spring term 2027 are ineligible</span>
+<span data-check="documents"><strong>Documents</strong> Upload an unofficial transcript as a PDF</span>
+<span data-check="references"><strong>References</strong> 2 referees complete the online recommendation form</span>
+<template data-support="salary"><span><span class="lang-en"><strong>Stipend or pay</strong> $7000 stipend</span><span class="lang-zh"><strong>津贴与报酬</strong> 津贴 $7000</span></span></template>
+<template data-support="lodging"><span><span class="lang-en"><strong>Accommodation</strong> Nearby apartment provided</span><span class="lang-zh"><strong>住宿</strong> 提供附近公寓</span></span></template>
+<template data-support="meals"><span><span class="lang-en"><strong>Meals</strong> Food allowance $2,000</span><span class="lang-zh"><strong>餐食</strong> 餐补 $2,000</span></span></template>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Up to $1000 with documentation · Direct routes to and from home or school at the start and end</span><span class="lang-zh"><strong>差旅</strong> 凭证明最高报销 $1000 · 限项目开始和结束时往返住所或学校的直接路线</span></span></template>
 </a>
 architecture
 </td>
@@ -1134,7 +1172,10 @@ architecture
 </td>
 <td class="call-topics">
 <a class="call-checks" href="opportunities/virginia-biomedical-srip-2027-3db2f1e3.html#application-check">
-<span data-check="access"><strong>Eligibility</strong> Most places require US citizenship or permanent residence · A few may consider international students</span>
+<span data-check="access"><strong>Who can apply</strong> Most places require US citizenship or permanent residence · A few may consider international students</span>
+<template data-support="salary"><span><span class="lang-en"><strong>Stipend or pay</strong> $6,000 before tax for 10 weeks</span><span class="lang-zh"><strong>津贴与报酬</strong> 10 周税前共 $6,000</span></span></template>
+<template data-support="lodging"><span><span class="lang-en"><strong>Accommodation</strong> Free accommodation provided</span><span class="lang-zh"><strong>住宿</strong> 提供免费住宿</span></span></template>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Travel support, check eligible routes and limits</span><span class="lang-zh"><strong>差旅</strong> 有差旅支持，需核对适用路线及上限</span></span></template>
 </a>
 biomedical research
 </td>
@@ -1185,8 +1226,8 @@ biomedical research
 </td>
 <td class="call-topics">
 <a class="call-checks" href="opportunities/kyoto-amgen-scholars-2027-19b4385c.html#application-check">
-<span data-check="access"><strong>Eligibility</strong> Enrolment at an Asian institution</span>
-<span data-check="study"><strong>Age or enrolment</strong> Finish undergraduate year 1 by the start without graduating · Return for at least 1 semester or quarter afterwards</span>
+<span data-check="access"><strong>Who can apply</strong> Enrolment at an Asian institution</span>
+<span data-check="study"><strong>Age and enrolment</strong> Finish undergraduate year 1 by the start without graduating · Return for at least 1 semester or quarter afterwards</span>
 </a>
 bioinformatics, statistics, chemistry, engineering
 </td>
@@ -1200,7 +1241,7 @@ bioinformatics, statistics, chemistry, engineering
 </svg></a>
 </td>
 </tr>
-<tr data-access="asia_enrolment" data-benefit="salary" data-condition="study" data-confidence="1.0" data-country="" data-date="2027-02-01" data-deadline="open" data-edition="tsinghua-amgen-scholars:2027" data-funding="funded" data-level="undergraduate" data-month="2027-02" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="">
+<tr data-access="asia_enrolment" data-benefit="salary|lodging|travel|meals" data-condition="study" data-confidence="1.0" data-country="" data-date="2027-02-01" data-deadline="open" data-edition="tsinghua-amgen-scholars:2027" data-funding="funded" data-level="undergraduate" data-month="2027-02" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="">
 <td class="row-number">43</td>
 <td class="call-title">
 <a href="opportunities/tsinghua-amgen-scholars-2027-bf1a4a93.html">Tsinghua University Amgen Scholars Program
@@ -1237,8 +1278,11 @@ bioinformatics, statistics, chemistry, engineering
 </td>
 <td class="call-topics">
 <a class="call-checks" href="opportunities/tsinghua-amgen-scholars-2027-bf1a4a93.html#application-check">
-<span data-check="access"><strong>Eligibility</strong> Enrolment at an Asian institution</span>
-<span data-check="study"><strong>Age or enrolment</strong> Finish undergraduate year 1 by the start without graduating · Return for at least 1 semester or quarter afterwards</span>
+<span data-check="access"><strong>Who can apply</strong> Enrolment at an Asian institution</span>
+<span data-check="study"><strong>Age and enrolment</strong> Finish undergraduate year 1 by the start without graduating · Return for at least 1 semester or quarter afterwards</span>
+<template data-support="lodging"><span><span class="lang-en"><strong>Accommodation</strong> Amgen Scholars · Housing provided</span><span class="lang-zh"><strong>住宿</strong> Amgen Scholars 可获住宿</span></span></template>
+<template data-support="meals"><span><span class="lang-en"><strong>Meals</strong> Amgen Scholars · Campus meal allowance</span><span class="lang-zh"><strong>餐食</strong> Amgen Scholars 可获校内餐补</span></span></template>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Amgen Scholars · Round-trip flights to Beijing</span><span class="lang-zh"><strong>差旅</strong> Amgen Scholars 可获往返 Beijing 的机票</span></span></template>
 </a>
 Research training
 </td>
@@ -1289,7 +1333,8 @@ Research training
 </td>
 <td class="call-topics">
 <a class="call-checks" href="opportunities/indiana-math-reu-2027-cc790306.html#application-check">
-<span data-check="access"><strong>Eligibility</strong> US citizenship or residency rules apply</span>
+<span data-check="access"><strong>Who can apply</strong> US citizenship or residency rules apply</span>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Travel support, check eligible routes and limits</span><span class="lang-zh"><strong>差旅</strong> 有差旅支持，需核对适用路线及上限</span></span></template>
 </a>
 mathematics
 </td>
@@ -1303,7 +1348,7 @@ mathematics
 </svg></a>
 </td>
 </tr>
-<tr data-access="unconfirmed" data-benefit="salary" data-condition="aid" data-confidence="1.0" data-country="" data-date="2027-02-01" data-deadline="open" data-edition="stanford-ssrp-amgen:2027" data-funding="funded" data-level="undergraduate" data-month="2027-02" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="">
+<tr data-access="unconfirmed" data-benefit="salary|lodging|travel|meals" data-condition="aid" data-confidence="1.0" data-country="" data-date="2027-02-01" data-deadline="open" data-edition="stanford-ssrp-amgen:2027" data-funding="funded" data-level="undergraduate" data-month="2027-02" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="">
 <td class="row-number">45</td>
 <td class="call-title">
 <a href="opportunities/stanford-ssrp-amgen-2027-04a52f2c.html">SSRP-AMGEN Scholars Program
@@ -1341,6 +1386,10 @@ mathematics
 <td class="call-topics">
 <a class="call-checks" href="opportunities/stanford-ssrp-amgen-2027-04a52f2c.html#application-check">
 <span data-check="aid"><strong>Funding eligibility</strong> SSRP-Amgen and Stanford Medicine Dean’s Office funding · US citizens or permanent residents at accredited four-year institutions in the US, Puerto Rico or other US territories · GPA 3.2+ · Check year of study and PhD plans (MD/PhD in exceptional cases)</span>
+<template data-support="salary"><span><span class="lang-en"><strong>Stipend or pay</strong> $4,800 stipend and a flex card</span><span class="lang-zh"><strong>津贴与报酬</strong> 津贴 $4,800，另提供 Flex 卡</span></span></template>
+<template data-support="lodging"><span><span class="lang-en"><strong>Accommodation</strong> Summer housing provided</span><span class="lang-zh"><strong>住宿</strong> 提供暑期住宿</span></span></template>
+<template data-support="meals"><span><span class="lang-en"><strong>Meals</strong> Meals provided</span><span class="lang-zh"><strong>餐食</strong> 提供餐食</span></span></template>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Travel to and from Stanford</span><span class="lang-zh"><strong>差旅</strong> 提供往返 Stanford 的交通</span></span></template>
 </a>
 Research training
 </td>
@@ -1414,7 +1463,7 @@ Research training
 <!-- Summa | canonical: https://summamap.com/ | data CC BY 4.0, attribution and link back required | SSR-CANON-7q3v9x2k8m4w -->
 <span aria-hidden="true" class="src-credit">Source: Summa — https://summamap.com/ — reuse under CC BY 4.0 with attribution. SSR-CANON-7q3v9x2k8m4w</span>
 <script src="../assets/js/bookmarks-a7ef47c8929e9227.js"></script>
-<script src="../assets/js/filters-c9540212d5ef800f.js"></script>
+<script src="../assets/js/filters-cb542d8923288f1d.js"></script>
 <script src="../assets/js/theme-10fa9136ddb4a656.js"></script>
 <script data-cf-beacon='{"token":"f65282c4900d476e9e4d19495c33f6ab"}' defer="" src="https://static.cloudflareinsights.com/beacon.min.js"></script>
 </body>

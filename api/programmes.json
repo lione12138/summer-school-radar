@@ -9940,11 +9940,6 @@
         "computational chemistry",
         "design"
       ],
-      "primary_topics": [
-        "chemistry",
-        "computational chemistry",
-        "design"
-      ],
       "editions": [
         {
           "id": "pisa-wavefunction-electronic-structure:2027",
@@ -10017,7 +10012,12 @@
         "summary": "The Summer School “Modern Wavefunction Based Methods in Electronic Structure Theory” (MWM27) is directed towards highly motivated PhD students and postdocs who want to deepen their knowledge in the field of ab initio electronic structure theory. In the recent past, wavefunction based ab initio methods have received revived interest in the theoretical chemistry community. It is generally recognized that these methods provide a systematic, accurate and transparent route towards solving the molecular Schrödinger equation to high precision. For a long time the high computational cost that is characteristic of these methods has precluded their…",
         "summary_zh": "暑期学校“电子结构理论中的现代波函数方法”（MWM27）面向希望深化从头算电子结构理论知识的高积极性博士生和博士后。近年来，基于波函数的从头算方法在理论化学界重新受到关注。人们普遍认为，这些方法为高精度求解分子薛定谔方程提供了系统、准确且透明的途径。长期以来，这些方法固有的高计算成本阻碍了其……",
         "sessions": []
-      }
+      },
+      "primary_topics": [
+        "chemistry",
+        "computational chemistry",
+        "design"
+      ]
     },
     {
       "id": "programme:4fbd68466e104f15",
@@ -11768,10 +11768,6 @@
         "physics",
         "mathematics"
       ],
-      "primary_topics": [
-        "physics",
-        "mathematics"
-      ],
       "editions": [
         {
           "id": "kent-mathematical-sciences-reu:2027",
@@ -11840,7 +11836,11 @@
         "summary": "Apply through NSF ETAP by February 12, 2027 at 11:59 pm Eastern time. Kent State lists February 13, one day later than the portal closes. Nine undergraduates will work with faculty on projects in algebra, geometry or differential equations.",
         "summary_zh": "NSF ETAP 申请系统于美国东部时间 2027 年 2 月 12 日 23:59 关闭，比院系网页标注的 2 月 13 日早一天。 项目招收 9 名本科生，由教师指导开展代数、几何或微分方程方向的研究。",
         "sessions": []
-      }
+      },
+      "primary_topics": [
+        "physics",
+        "mathematics"
+      ]
     },
     {
       "id": "maglab-undergraduate-reu",
@@ -12624,10 +12624,6 @@
         "mathematics",
         "chemistry"
       ],
-      "primary_topics": [
-        "climate",
-        "engineering"
-      ],
       "editions": [
         {
           "id": "uaa-cold-climate-reu:2027",
@@ -12645,8 +12641,8 @@
           "deadline_status": "open",
           "duration_days": 68,
           "mode": "in-person",
-          "financial_summary": "Fee not stated · Students accepted to the REU program will receive the following financial support: Travel cost support (upto $930). Stipend of $650/wk (with the final paycheck dispersed upon receipt of the final research paper). University of Alaska Anchorage dormitory housing. Food allowance $175/wk",
-          "financial_summary_zh": "差旅资助、津贴、住宿资助、餐食支持 · 金额及条件请核对官网",
+          "financial_summary": "$650 per week · Final payment after submission of the research paper",
+          "financial_summary_zh": "每周 $650，提交研究论文后发放最后一笔款项",
           "funding_available": true,
           "fee_eur": null,
           "topics": [
@@ -12703,8 +12699,8 @@
         "deadline_status": "open",
         "duration_days": 68,
         "mode": "in-person",
-        "financial_summary": "Fee not stated · Students accepted to the REU program will receive the following financial support: Travel cost support (upto $930). Stipend of $650/wk (with the final paycheck dispersed upon receipt of the final research paper). University of Alaska Anchorage dormitory housing. Food allowance $175/wk",
-        "financial_summary_zh": "差旅资助、津贴、住宿资助、餐食支持 · 金额及条件请核对官网",
+        "financial_summary": "$650 per week · Final payment after submission of the research paper",
+        "financial_summary_zh": "每周 $650，提交研究论文后发放最后一笔款项",
         "funding_available": true,
         "fee_eur": null,
         "topics": [
@@ -12742,7 +12738,11 @@
         "summary": "This REU SITE aims to provide science and engineering undergraduate students with opportunities to participate in unique research available most likely only in Alaska. The University of Alaska Anchorage (UAA) is the largest university in Alaska, with roughly 15,000 students from all over the US and about 90 countries. UAA is in the heart of Alaska’s largest city, Anchorage, where culture, innovation, and adventure converge. Faculty at UAA conduct research in specialized fields, including environmental and natural science, cold climate engineering, renewable energy, biological field research to permafrost thawing and seismic hazards.",
         "summary_zh": "该REU SITE旨在为理工科本科生提供参与独特科研的机会，这类研究很可能仅在阿拉斯加才能开展。University of Alaska Anchorage (UAA)是阿拉斯加最大的大学，约有15,000名学生，来自美国各地及约90个国家。UAA位于阿拉斯加最大城市Anchorage的中心地带，这里汇聚了文化、创新与探险。UAA的教师开展多个专业领域的研究，包括环境与自然科学、寒冷气候工程、可再生能源、生物野外研究，以及多年冻土融化和地震灾害研究。",
         "sessions": []
-      }
+      },
+      "primary_topics": [
+        "climate",
+        "engineering"
+      ]
     },
     {
       "id": "fsu-applied-math-reu",
@@ -14461,7 +14461,6 @@
       "summary": "National Institute of Genetics (NIG) / Genetics Program, SOKENDAI offers a research internship program for undergraduate and postgraduate students who wish to gain research experience in genetics and related fields in life sciences. Interns will conduct independent research under the mentorship of a host investigator at NIG.",
       "summary_zh": "National Institute of Genetics（NIG）/ Genetics Program, SOKENDAI 为希望在遗传学及生命科学相关领域获得研究经验的本科生和研究生提供研究实习项目。实习生将在 NIG 一位导师的指导下开展独立研究。",
       "topics": [],
-      "primary_topics": [],
       "editions": [
         {
           "id": "nig-intern:2027",
@@ -14479,8 +14478,8 @@
           "deadline_status": "open",
           "duration_days": 40,
           "mode": "in-person",
-          "financial_summary": "Fee not stated · Costs covered by the participants Any amount exceeding 200,000 JPY of the round-trip airfare between the intern’s place of residence (location of school) and Japan Domestic travel expenses Accommodation fee (approx. 70,000 JPY for 39 nights per person) for NIG Guest House Living and miscellaneous expenses",
-          "financial_summary_zh": "差旅资助 · 金额未说明",
+          "financial_summary": "Round-trip airfare up to 200,000 JPY and travel insurance · Guest house about 70,000 JPY for 39 nights, domestic travel and living costs at your expense",
+          "financial_summary_zh": "往返机票最高 200,000 JPY，另含旅行保险 · 住宿（39 晚约 70,000 JPY）、境内交通和生活费自理",
           "funding_available": true,
           "fee_eur": null,
           "topics": [],
@@ -14508,8 +14507,8 @@
         "deadline_status": "open",
         "duration_days": 40,
         "mode": "in-person",
-        "financial_summary": "Fee not stated · Costs covered by the participants Any amount exceeding 200,000 JPY of the round-trip airfare between the intern’s place of residence (location of school) and Japan Domestic travel expenses Accommodation fee (approx. 70,000 JPY for 39 nights per person) for NIG Guest House Living and miscellaneous expenses",
-        "financial_summary_zh": "差旅资助 · 金额未说明",
+        "financial_summary": "Round-trip airfare up to 200,000 JPY and travel insurance · Guest house about 70,000 JPY for 39 nights, domestic travel and living costs at your expense",
+        "financial_summary_zh": "往返机票最高 200,000 JPY，另含旅行保险 · 住宿（39 晚约 70,000 JPY）、境内交通和生活费自理",
         "funding_available": true,
         "fee_eur": null,
         "topics": [],
@@ -14518,7 +14517,8 @@
         "summary": "National Institute of Genetics (NIG) / Genetics Program, SOKENDAI offers a research internship program for undergraduate and postgraduate students who wish to gain research experience in genetics and related fields in life sciences. Interns will conduct independent research under the mentorship of a host investigator at NIG.",
         "summary_zh": "National Institute of Genetics（NIG）/ Genetics Program, SOKENDAI 为希望在遗传学及生命科学相关领域获得研究经验的本科生和研究生提供研究实习项目。实习生将在 NIG 一位导师的指导下开展独立研究。",
         "sessions": []
-      }
+      },
+      "primary_topics": []
     },
     {
       "id": "mcw-spur",
@@ -16967,9 +16967,6 @@
       "topics": [
         "natural language processing"
       ],
-      "primary_topics": [
-        "natural language processing"
-      ],
       "editions": [
         {
           "id": "pisa-text-analysis-management:2027",
@@ -17034,7 +17031,10 @@
         "summary": "The Summer School “Text Analysis and Large Language Models for Management Research” offers an intensive four-day learning experience at the intersection of Natural Language Processing (NLP), Large Language Models (LLMs) and Management. The program is designed for PhD students, researchers, and scholars in Management, Business, Innovation, and Strategy Management, who wish to explore how text analysis can transform the way we analyse and interpret textual data from documents such as patents, scientific publications, and product reviews.",
         "summary_zh": "暑期学校“面向管理研究的文本分析与大语言模型”提供为期四天的强化学习体验，聚焦自然语言处理（NLP）、大语言模型（LLMs）与管理学的交叉领域。该项目面向管理学、商业、创新与战略管理领域的博士生、研究人员和学者，旨在探索文本分析如何改变我们分析和解读专利、科学出版物及产品评论等文档中文本数据的方式。",
         "sessions": []
-      }
+      },
+      "primary_topics": [
+        "natural language processing"
+      ]
     },
     {
       "id": "bsa-archaeology-topography",
@@ -17324,9 +17324,6 @@
         "data analysis",
         "design"
       ],
-      "primary_topics": [
-        "neuroscience"
-      ],
       "editions": [
         {
           "id": "edition:85b2d0a4129868dd",
@@ -17405,7 +17402,10 @@
         "summary": "The TNU Winter School offers a hands-on introduction to behavioural neuroscience in rodents, bringing together expertise from TNU researchers, NeurotechEU colleagues, and guest lecturers. Explore animal models and experimental design in behavioural neuroscience Gain practical experience with behavioural measurements, video tracking, and data analysis",
         "summary_zh": "TNU Winter School 提供啮齿动物行为神经科学的实践入门，汇集 TNU 研究人员、NeurotechEU 同事和特邀讲师的专长。探索行为神经科学中的动物模型和实验设计，获得行为测量、视频追踪和数据分析的实践经验",
         "sessions": []
-      }
+      },
+      "primary_topics": [
+        "neuroscience"
+      ]
     },
     {
       "id": "trend-africa-camina",

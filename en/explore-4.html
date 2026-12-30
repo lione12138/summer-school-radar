@@ -150,7 +150,7 @@
   }
 ]</script>
 <link href="https://summamap.com/en/explore-4.html" hreflang="x-default" rel="alternate"/><link href="https://summamap.com/en/explore-4.html" hreflang="en" rel="alternate"/><link href="https://summamap.com/zh/explore-4.html" hreflang="zh-Hans" rel="alternate"/></head>
-<body class="home-page" data-chunks='{"en": ["explore-en-5e8bbe857af266b5.json", "explore-en-38c2caa5d93a6c0a.json", "explore-en-5b92ab344ca8faf9.json", "explore-en-fb8065692bad7502.json", "explore-en-59757eb5bbf319e5.json", "explore-en-8a5afaa72476456d.json", "explore-en-d06487933862b76e.json", "explore-en-405b129db9ebf166.json", "explore-en-b91effd4f2960fcd.json", "explore-en-19bd0a483f0408e7.json", "explore-en-24d47418209e1d31.json", "explore-en-3083f1dfc55673fd.json", "explore-en-a99058e5cac251c0.json", "explore-en-e88daadb6562e857.json", "explore-en-09f54fa5d8847cf6.json"], "zh": ["explore-zh-6d8bbac260ad93d0.json", "explore-zh-9b16a2c61db5e655.json", "explore-zh-8cb3bc865d633438.json", "explore-zh-784b6ceeea4462e2.json", "explore-zh-807d6572bd7de362.json", "explore-zh-70e7cd2200a5fde7.json", "explore-zh-c5a347cc1650c3b1.json", "explore-zh-a9d71322b5e127f9.json", "explore-zh-7f140612132749ac.json", "explore-zh-8575a81fcaaef496.json", "explore-zh-c99def8df979bbd2.json", "explore-zh-a07135bc4a734957.json", "explore-zh-f925a6c477c4842f.json", "explore-zh-8c9aa23d70d463bb.json", "explore-zh-4b02437027626650.json"]}' data-directory="explore" data-index="explore-a9539c219eaa3301.json" data-language="en" data-page="4" data-text="explore-search-ad6e7de1f64a1fe4.json">
+<body class="home-page" data-chunks='{"en": ["explore-en-5f73095379da07fa.json", "explore-en-101e7252ad8cb96c.json", "explore-en-0104a5322c64ec06.json", "explore-en-b8e37aada4b419cb.json", "explore-en-b835d2055393dc3e.json", "explore-en-77baf134e11d1be3.json", "explore-en-3a22add49c537584.json", "explore-en-3511c8670645a543.json", "explore-en-5636783dbd5f0785.json", "explore-en-1b27e84e9f0a8607.json", "explore-en-1eb0903f9ab0b216.json", "explore-en-5d282800dc73457f.json", "explore-en-e4878a27aff2ce42.json", "explore-en-9e0a10d9b6341304.json", "explore-en-09f54fa5d8847cf6.json"], "zh": ["explore-zh-0c80a050028c7019.json", "explore-zh-9950bb81cc0679bf.json", "explore-zh-a533dd9f17a6d6b1.json", "explore-zh-436ec7f8ec80756a.json", "explore-zh-cb5a1a7975596b7c.json", "explore-zh-479578a667e430b6.json", "explore-zh-3705d191a2f25d47.json", "explore-zh-ca6df5318f82116d.json", "explore-zh-9b1505069080be4c.json", "explore-zh-4ae9aacb86d1de97.json", "explore-zh-ba8fba7d02d28a2a.json", "explore-zh-9a5183983e7933ef.json", "explore-zh-ab38472b2caaa1bb.json", "explore-zh-1f102c8fac34b387.json", "explore-zh-4b02437027626650.json"]}' data-directory="explore" data-index="explore-4a6d8232ef8ef6ad.json" data-language="en" data-page="4" data-text="explore-search-777db01f7f05f3e7.json">
 <a class="skip-link" data-i18n="nav.skip" href="#main-content">Skip to content</a>
 <nav aria-label="Main navigation" class="topbar" data-i18n-aria-label="nav.primary">
 <div class="wrap bar">
@@ -429,13 +429,16 @@
 </select>
 </div>
 <div class="filter-group filter-eligibility">
-<label for="filter-condition">Age, enrolment or aid</label>
+<label for="filter-condition">Application details</label>
 <select aria-describedby="eligibility-hint" id="filter-condition">
 <option value="">All</option>
-<option value="study">Age or enrolment</option>
-<option value="aid">Funding eligibility</option>
+<option data-total="43" value="study">Age or enrolment</option>
+<option data-total="24" value="aid">Funding eligibility</option>
+<option data-total="32" value="documents">Application materials</option>
+<option data-total="15" value="references">Referee details or letters</option>
+<option data-total="17" value="english">English language information</option>
 </select>
-<small data-i18n="filter.eligibility" id="eligibility-hint">Check admission and funding separately. An unconfirmed scope may still have restrictions.</small>
+<small data-i18n="filter.eligibility" id="eligibility-hint">Choose a detail to see calls that describe it. Check funding eligibility separately from admission.</small>
 </div>
 <details class="filter-extra" id="filter-extra">
 <summary data-i18n="filter.extra">Location, stage, deadline and support</summary>
@@ -520,14 +523,14 @@
 <label for="filter-benefit">Support type</label>
 <select id="filter-benefit">
 <option value="">All</option>
-<option value="lodging">Accommodation</option>
-<option value="meals">Meals</option>
-<option value="salary">Salary or stipend</option>
-<option value="travel">Travel support</option>
-<option value="waiver">Registration grant or waiver</option>
+<option data-total="67" value="lodging">Accommodation</option>
+<option data-total="29" value="meals">Meals</option>
+<option data-total="77" value="salary">Salary or stipend</option>
+<option data-total="103" value="travel">Travel support</option>
+<option data-total="13" value="waiver">Registration grant or waiver</option>
 </select>
 </div>
-<small data-i18n="filter.scope">Only explicitly listed stages and support types are matched. Check the conditions for each award.</small>
+<small data-i18n="filter.scope">Support may be limited to an award, a group or a set amount. Check the terms for each call.</small>
 </details>
 <button data-i18n="save.search" data-save-filter="" hidden="" type="button">Save search</button>
 <button class="filter-reset" data-i18n="filter.reset" id="filter-reset" type="button">Clear filters</button>
@@ -625,7 +628,8 @@
 </td>
 <td class="call-topics">
 <a class="call-checks" href="opportunities/mainehealth-surp-2027-04c6a20b.html#application-check">
-<span data-check="access"><strong>Eligibility</strong> US work eligibility required · No visa sponsorship for undergraduate research</span>
+<span data-check="access"><strong>Who can apply</strong> US work eligibility required · No visa sponsorship for undergraduate research</span>
+<template data-support="salary"><span><span class="lang-en"><strong>Stipend or pay</strong> Current rate $18.00 per hour</span><span class="lang-zh"><strong>津贴与报酬</strong> 当前时薪 $18.00</span></span></template>
 </a>
 biomedical research, public health
 </td>
@@ -676,7 +680,8 @@ biomedical research, public health
 </td>
 <td class="call-topics">
 <a class="call-checks" href="opportunities/northeastern-heart-reu-2027-2edde94c.html#application-check">
-<span data-check="access"><strong>Eligibility</strong> US citizenship or residency rules apply</span>
+<span data-check="access"><strong>Who can apply</strong> US citizenship or residency rules apply</span>
+<template data-support="salary"><span><span class="lang-en"><strong>Stipend or pay</strong> $7,000 stipend</span><span class="lang-zh"><strong>津贴与报酬</strong> 津贴 $7,000</span></span></template>
 </a>
 artificial intelligence
 </td>
@@ -690,7 +695,7 @@ artificial intelligence
 </svg></a>
 </td>
 </tr>
-<tr data-access="unconfirmed" data-benefit="salary|lodging|travel|meals" data-condition="" data-confidence="1.0" data-country="" data-date="2027-02-01" data-deadline="open" data-edition="montana-state-chemistry-reu:2027" data-funding="funded" data-level="undergraduate" data-month="2027-02" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="chemistry">
+<tr data-access="unconfirmed" data-benefit="salary|lodging|travel|meals" data-condition="documents|references" data-confidence="1.0" data-country="" data-date="2027-02-01" data-deadline="open" data-edition="montana-state-chemistry-reu:2027" data-funding="funded" data-level="undergraduate" data-month="2027-02" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="chemistry">
 <td class="row-number">48</td>
 <td class="call-title">
 <a href="opportunities/montana-state-chemistry-reu-2027-e1339fde.html">Research Experiences for Undergraduates (REU) Program
@@ -726,6 +731,14 @@ artificial intelligence
 </span>
 </td>
 <td class="call-topics">
+<a class="call-checks" href="opportunities/montana-state-chemistry-reu-2027-e1339fde.html#application-check">
+<span data-check="documents"><strong>Documents</strong> Online application form · Current unofficial transcript</span>
+<span data-check="references"><strong>References</strong> 2 recommendation letters submitted online by the application deadline</span>
+<template data-support="salary"><span><span class="lang-en"><strong>Stipend or pay</strong> $7000 stipend</span><span class="lang-zh"><strong>津贴与报酬</strong> 津贴 $7000</span></span></template>
+<template data-support="lodging"><span><span class="lang-en"><strong>Accommodation</strong> Campus housing provided</span><span class="lang-zh"><strong>住宿</strong> 提供校内住宿</span></span></template>
+<template data-support="meals"><span><span class="lang-en"><strong>Meals</strong> 100 campus meals in total</span><span class="lang-zh"><strong>餐食</strong> 校内供餐共 100 餐</span></span></template>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Travel allowance to and from Bozeman</span><span class="lang-zh"><strong>差旅</strong> 提供往返 Bozeman 的交通补助</span></span></template>
+</a>
 chemistry
 </td>
 <td class="card-actions">
@@ -775,7 +788,8 @@ chemistry
 </td>
 <td class="call-topics">
 <a class="call-checks" href="opportunities/mcw-spur-2027-3b45ce34.html#application-check">
-<span data-check="access"><strong>Eligibility</strong> International students studying in the US on an F-1 visa may apply</span>
+<span data-check="access"><strong>Who can apply</strong> International students studying in the US on an F-1 visa may apply</span>
+<template data-support="salary"><span><span class="lang-en"><strong>Stipend or pay</strong> $4,500 in two equal payments</span><span class="lang-zh"><strong>津贴与报酬</strong> 津贴共 $4,500，分两次等额发放</span></span></template>
 </a>
 Research training
 </td>
@@ -789,7 +803,7 @@ Research training
 </svg></a>
 </td>
 </tr>
-<tr data-access="us_visa" data-benefit="salary" data-condition="study" data-confidence="1.0" data-country="" data-date="2027-02-01" data-deadline="open" data-edition="mcw-sure:2027" data-funding="funded" data-level="undergraduate" data-month="2027-02" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="">
+<tr data-access="us_visa" data-benefit="salary|travel" data-condition="study" data-confidence="1.0" data-country="" data-date="2027-02-01" data-deadline="open" data-edition="mcw-sure:2027" data-funding="funded" data-level="undergraduate" data-month="2027-02" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="">
 <td class="row-number">50</td>
 <td class="call-title">
 <a href="opportunities/mcw-sure-2027-945ad389.html">MCW Supporting Undergraduate Research Experiences (SURE) Program
@@ -826,8 +840,9 @@ Research training
 </td>
 <td class="call-topics">
 <a class="call-checks" href="opportunities/mcw-sure-2027-945ad389.html#application-check">
-<span data-check="access"><strong>Eligibility</strong> Foreign nationals should check the visa and OPT or CPT requirements</span>
-<span data-check="study"><strong>Age or enrolment</strong> At least 18 by the start · Full-time, entering years 2–4 of undergraduate study</span>
+<span data-check="access"><strong>Who can apply</strong> Foreign nationals should check the visa and OPT or CPT requirements</span>
+<span data-check="study"><strong>Age and enrolment</strong> At least 18 by the start · Full-time, entering years 2–4 of undergraduate study</span>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> One round-trip airfare to Milwaukee airport for students over four hours away travelling from the US or its territories</span><span class="lang-zh"><strong>差旅</strong> 从美国或其属地出发、距 Milwaukee 超过 4 小时路程的学生可获一次往返当地机场的机票</span></span></template>
 </a>
 Research training
 </td>
@@ -841,7 +856,7 @@ Research training
 </svg></a>
 </td>
 </tr>
-<tr data-access="us_status" data-benefit="salary" data-condition="" data-confidence="1.0" data-country="" data-date="2027-02-01" data-deadline="open" data-edition="utah-physics-astronomy-reu:2027" data-funding="funded" data-level="undergraduate" data-month="2027-02" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="physics|astronomy|astrophysics|condensed matter|particle physics|education research">
+<tr data-access="us_status" data-benefit="salary|lodging|travel" data-condition="" data-confidence="1.0" data-country="" data-date="2027-02-01" data-deadline="open" data-edition="utah-physics-astronomy-reu:2027" data-funding="funded" data-level="undergraduate" data-month="2027-02" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="physics|astronomy|astrophysics|condensed matter|particle physics|education research">
 <td class="row-number">51</td>
 <td class="call-title">
 <a href="opportunities/utah-physics-astronomy-reu-2027-c5293f0b.html">University of Utah Physics and Astronomy REU
@@ -878,7 +893,10 @@ Research training
 </td>
 <td class="call-topics">
 <a class="call-checks" href="opportunities/utah-physics-astronomy-reu-2027-c5293f0b.html#application-check">
-<span data-check="access"><strong>Eligibility</strong> US citizenship or residency rules apply</span>
+<span data-check="access"><strong>Who can apply</strong> US citizenship or residency rules apply</span>
+<template data-support="salary"><span><span class="lang-en"><strong>Stipend or pay</strong> $7,000 stipend</span><span class="lang-zh"><strong>津贴与报酬</strong> 津贴 $7,000</span></span></template>
+<template data-support="lodging"><span><span class="lang-en"><strong>Accommodation</strong> Support provided, check what is covered</span><span class="lang-zh"><strong>住宿</strong> 提供支持，需核对覆盖范围</span></span></template>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Travel support, check eligible routes and limits</span><span class="lang-zh"><strong>差旅</strong> 有差旅支持，需核对适用路线及上限</span></span></template>
 </a>
 physics, astronomy, astrophysics, condensed matter
 </td>
@@ -892,7 +910,7 @@ physics, astronomy, astrophysics, condensed matter
 </svg></a>
 </td>
 </tr>
-<tr data-access="unconfirmed" data-benefit="salary" data-condition="" data-confidence="1.0" data-country="United States" data-date="2027-02-01" data-deadline="open" data-edition="harvard-cfa-astroai:2027" data-funding="funded" data-level="" data-month="2027-02" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="astrophysics|artificial intelligence|computer vision|astronomy|cosmology">
+<tr data-access="unconfirmed" data-benefit="salary|lodging|travel" data-condition="documents|references" data-confidence="1.0" data-country="United States" data-date="2027-02-01" data-deadline="open" data-edition="harvard-cfa-astroai:2027" data-funding="funded" data-level="" data-month="2027-02" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="astrophysics|artificial intelligence|computer vision|astronomy|cosmology">
 <td class="row-number">52</td>
 <td class="call-title">
 <a href="opportunities/harvard-cfa-astroai-2027-3ee9349b.html">Center for Astrophysics Harvard &amp; Smithsonian AstroAI Summer Program
@@ -928,6 +946,12 @@ physics, astronomy, astrophysics, condensed matter
 </span>
 </td>
 <td class="call-topics">
+<a class="call-checks" href="opportunities/harvard-cfa-astroai-2027-3ee9349b.html#application-check">
+<span data-check="documents"><strong>Documents</strong> Personal statement (up to 2 pages) · CV · Unofficial transcripts in one PDF</span>
+<span data-check="references"><strong>References</strong> 2 recommendation letters submitted directly by your recommenders</span>
+<template data-support="lodging"><span><span class="lang-en"><strong>Accommodation</strong> Support provided, check what is covered</span><span class="lang-zh"><strong>住宿</strong> 提供支持，需核对覆盖范围</span></span></template>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Travel support, check eligible routes and limits</span><span class="lang-zh"><strong>差旅</strong> 有差旅支持，需核对适用路线及上限</span></span></template>
+</a>
 astrophysics, artificial intelligence, computer vision, astronomy
 </td>
 <td class="card-actions">
@@ -940,7 +964,7 @@ astrophysics, artificial intelligence, computer vision, astronomy
 </svg></a>
 </td>
 </tr>
-<tr data-access="us_status" data-benefit="salary|lodging|travel" data-condition="study" data-confidence="1.0" data-country="" data-date="2027-02-01" data-deadline="open" data-edition="yale-peb-summer:2027" data-funding="funded" data-level="undergraduate" data-month="2027-02" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="engineering|physics|mathematics|chemistry">
+<tr data-access="us_status" data-benefit="salary|lodging|travel|meals" data-condition="study" data-confidence="1.0" data-country="" data-date="2027-02-01" data-deadline="open" data-edition="yale-peb-summer:2027" data-funding="funded" data-level="undergraduate" data-month="2027-02" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="engineering|physics|mathematics|chemistry">
 <td class="row-number">53</td>
 <td class="call-title">
 <a href="opportunities/yale-peb-summer-2027-41a1e083.html">Yale Summer Research in Physical and Engineering Biology
@@ -977,8 +1001,12 @@ astrophysics, artificial intelligence, computer vision, astronomy
 </td>
 <td class="call-topics">
 <a class="call-checks" href="opportunities/yale-peb-summer-2027-41a1e083.html#application-check">
-<span data-check="access"><strong>Eligibility</strong> US citizenship or residency rules apply</span>
-<span data-check="study"><strong>Age or enrolment</strong> Enrolled at an undergraduate institution during the internship summer</span>
+<span data-check="access"><strong>Who can apply</strong> US citizenship or residency rules apply</span>
+<span data-check="study"><strong>Age and enrolment</strong> Enrolled at an undergraduate institution during the internship summer</span>
+<template data-support="salary"><span><span class="lang-en"><strong>Stipend or pay</strong> $7000 for 10 weeks</span><span class="lang-zh"><strong>津贴与报酬</strong> 10 周共 $7000</span></span></template>
+<template data-support="lodging"><span><span class="lang-en"><strong>Accommodation</strong> Free campus housing</span><span class="lang-zh"><strong>住宿</strong> 免费校内住宿</span></span></template>
+<template data-support="meals"><span><span class="lang-en"><strong>Meals</strong> Campus meals and a food allowance</span><span class="lang-zh"><strong>餐食</strong> 提供校内餐食及餐补</span></span></template>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Travel support, check eligible routes and limits</span><span class="lang-zh"><strong>差旅</strong> 有差旅支持，需核对适用路线及上限</span></span></template>
 </a>
 engineering, physics, mathematics, chemistry
 </td>
@@ -1029,8 +1057,11 @@ engineering, physics, mathematics, chemistry
 </td>
 <td class="call-topics">
 <a class="call-checks" href="opportunities/nyu-langone-surp-2027-76a89a6f.html#application-check">
-<span data-check="access"><strong>Eligibility</strong> US citizenship or residency rules apply</span>
-<span data-check="study"><strong>Age or enrolment</strong> Applications welcomed from undergraduates who have completed year 2 or 3</span>
+<span data-check="access"><strong>Who can apply</strong> US citizenship or residency rules apply</span>
+<span data-check="study"><strong>Age and enrolment</strong> Applications welcomed from undergraduates who have completed year 2 or 3</span>
+<template data-support="salary"><span><span class="lang-en"><strong>Stipend or pay</strong> $5,000 payment · Food and living expenses at your expense</span><span class="lang-zh"><strong>津贴与报酬</strong> 补助 $5,000 · 餐食及其他生活开支自理</span></span></template>
+<template data-support="lodging"><span><span class="lang-en"><strong>Accommodation</strong> Free accommodation provided</span><span class="lang-zh"><strong>住宿</strong> 提供免费住宿</span></span></template>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Travel support, check eligible routes and limits</span><span class="lang-zh"><strong>差旅</strong> 有差旅支持，需核对适用路线及上限</span></span></template>
 </a>
 biomedical research, oncology, epidemiology, biostatistics
 </td>
@@ -1080,6 +1111,12 @@ biomedical research, oncology, epidemiology, biostatistics
 </span>
 </td>
 <td class="call-topics">
+<a class="call-checks" hidden="" href="opportunities/uri-plastics-reu-2027-1b4d8961.html#application-check">
+<template data-support="salary"><span><span class="lang-en"><strong>Stipend or pay</strong> $7,000 for 10 weeks</span><span class="lang-zh"><strong>津贴与报酬</strong> 10 周共 $7,000</span></span></template>
+<template data-support="lodging"><span><span class="lang-en"><strong>Accommodation</strong> Free campus housing</span><span class="lang-zh"><strong>住宿</strong> 免费校内住宿</span></span></template>
+<template data-support="meals"><span><span class="lang-en"><strong>Meals</strong> 15 meals per week</span><span class="lang-zh"><strong>餐食</strong> 每周 15 餐</span></span></template>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Travel support up to $500</span><span class="lang-zh"><strong>差旅</strong> 差旅支持最高 $500</span></span></template>
+</a>
 environmental science, sustainability, chemistry, materials science
 </td>
 <td class="card-actions">
@@ -1092,7 +1129,7 @@ environmental science, sustainability, chemistry, materials science
 </svg></a>
 </td>
 </tr>
-<tr data-access="us_status" data-benefit="salary|lodging" data-condition="study" data-confidence="1.0" data-country="" data-date="2027-02-05" data-deadline="open" data-edition="uri-biomaterials-reu:2027" data-funding="funded" data-level="undergraduate" data-month="2027-02" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="engineering">
+<tr data-access="us_status" data-benefit="salary|lodging|travel" data-condition="study" data-confidence="1.0" data-country="" data-date="2027-02-05" data-deadline="open" data-edition="uri-biomaterials-reu:2027" data-funding="funded" data-level="undergraduate" data-month="2027-02" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="engineering">
 <td class="row-number">56</td>
 <td class="call-title">
 <a href="opportunities/uri-biomaterials-reu-2027-3c617384.html">Biomaterials, Biomedical Engineering, and Biology REU
@@ -1129,8 +1166,11 @@ environmental science, sustainability, chemistry, materials science
 </td>
 <td class="call-topics">
 <a class="call-checks" href="opportunities/uri-biomaterials-reu-2027-3c617384.html#application-check">
-<span data-check="access"><strong>Eligibility</strong> US citizenship or residency rules apply</span>
-<span data-check="study"><strong>Age or enrolment</strong> Still enrolled as an undergraduate after summer 2027</span>
+<span data-check="access"><strong>Who can apply</strong> US citizenship or residency rules apply</span>
+<span data-check="study"><strong>Age and enrolment</strong> Still enrolled as an undergraduate after summer 2027</span>
+<template data-support="salary"><span><span class="lang-en"><strong>Stipend or pay</strong> $7,000 stipend</span><span class="lang-zh"><strong>津贴与报酬</strong> 津贴 $7,000</span></span></template>
+<template data-support="lodging"><span><span class="lang-en"><strong>Accommodation</strong> Campus housing provided</span><span class="lang-zh"><strong>住宿</strong> 提供校内住宿</span></span></template>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Up to $500</span><span class="lang-zh"><strong>差旅</strong> 最高 $500</span></span></template>
 </a>
 engineering
 </td>
@@ -1144,7 +1184,7 @@ engineering
 </svg></a>
 </td>
 </tr>
-<tr data-access="unconfirmed" data-benefit="waiver" data-condition="study" data-confidence="1.0" data-country="" data-date="2027-02-05" data-deadline="open" data-edition="uc-astrotech-school:2027" data-funding="funded" data-level="undergraduate|graduate" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="funded" data-topics="physics|astrophysics|astronomy|engineering|design">
+<tr data-access="unconfirmed" data-benefit="lodging|travel|waiver" data-condition="study" data-confidence="1.0" data-country="" data-date="2027-02-05" data-deadline="open" data-edition="uc-astrotech-school:2027" data-funding="funded" data-level="undergraduate|graduate" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="funded" data-topics="physics|astrophysics|astronomy|engineering|design">
 <td class="row-number">57</td>
 <td class="call-title">
 <a href="opportunities/uc-astrotech-school-2027-1c4a5603.html">Announcing 2027 AstroTech Summer School - NASA Science
@@ -1181,7 +1221,9 @@ engineering
 </td>
 <td class="call-topics">
 <a class="call-checks" href="opportunities/uc-astrotech-school-2027-1c4a5603.html#application-check">
-<span data-check="study"><strong>Age or enrolment</strong> Intended for upper-level undergraduates and early-stage graduate students</span>
+<span data-check="study"><strong>Age and enrolment</strong> Intended for upper-level undergraduates and early-stage graduate students</span>
+<template data-support="lodging"><span><span class="lang-en"><strong>Accommodation</strong> Housing aid for all admitted applicants · Amount unspecified</span><span class="lang-zh"><strong>住宿</strong> 所有录取者均获住宿补助，金额未说明</span></span></template>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Travel aid for all admitted applicants · Amount unspecified</span><span class="lang-zh"><strong>差旅</strong> 所有录取者均获差旅补助，金额未说明</span></span></template>
 </a>
 physics, astrophysics, astronomy, engineering
 </td>
@@ -1195,7 +1237,7 @@ physics, astrophysics, astronomy, engineering
 </svg></a>
 </td>
 </tr>
-<tr data-access="worldwide" data-benefit="salary|travel" data-condition="" data-confidence="0.0" data-country="United States" data-date="2027-02-05" data-deadline="open" data-edition="edition:4421b316169f314e" data-funding="funded" data-level="master|phd" data-month="2027-02" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="geophysical fluid dynamics|oceanography|applied mathematics">
+<tr data-access="worldwide" data-benefit="salary|travel" data-condition="documents|references" data-confidence="0.0" data-country="United States" data-date="2027-02-05" data-deadline="open" data-edition="edition:4421b316169f314e" data-funding="funded" data-level="master|phd" data-month="2027-02" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="geophysical fluid dynamics|oceanography|applied mathematics">
 <td class="row-number">58</td>
 <td class="call-title">
 <a href="opportunities/geophysical-fluid-dynamics-summer-program-fellowships-2027-68abe52f.html">Geophysical Fluid Dynamics Summer Program Fellowships 2027
@@ -1232,7 +1274,11 @@ physics, astrophysics, astronomy, engineering
 </td>
 <td class="call-topics">
 <a class="call-checks" href="opportunities/geophysical-fluid-dynamics-summer-program-fellowships-2027-68abe52f.html#application-check">
-<span data-check="access"><strong>Eligibility</strong> Applications welcome worldwide</span>
+<span data-check="access"><strong>Who can apply</strong> Applications welcome worldwide</span>
+<span data-check="documents"><strong>Documents</strong> CV · 2 statements (1 page each)</span>
+<span data-check="references"><strong>References</strong> At least 3 recommendations</span>
+<template data-support="salary"><span><span class="lang-en"><strong>Stipend or pay</strong> USD 9,500 stipend</span><span class="lang-zh"><strong>津贴与报酬</strong> 津贴 9,500 美元</span></span></template>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> US domestic travel allowance</span><span class="lang-zh"><strong>差旅</strong> 提供美国境内差旅补贴</span></span></template>
 </a>
 geophysical fluid dynamics, oceanography, applied mathematics
 </td>
@@ -1283,7 +1329,9 @@ geophysical fluid dynamics, oceanography, applied mathematics
 </td>
 <td class="call-topics">
 <a class="call-checks" href="opportunities/iaifi-summer-school-2027-44e9cfbd.html#application-check">
-<span data-check="study"><strong>Age or enrolment</strong> PhD students or early-career researchers working on physics and AI</span>
+<span data-check="study"><strong>Age and enrolment</strong> PhD students or early-career researchers working on physics and AI</span>
+<template data-support="lodging"><span><span class="lang-en"><strong>Accommodation</strong> Dorm costs reimbursed only with attendance</span><span class="lang-zh"><strong>住宿</strong> 实际出席后方可报销宿舍费</span></span></template>
+<template data-support="meals"><span><span class="lang-en"><strong>Meals</strong> Daily lunch, refreshments and at least one dinner</span><span class="lang-zh"><strong>餐食</strong> 每日午餐、茶歇及至少一次晚餐</span></span></template>
 </a>
 artificial intelligence, physics
 </td>
@@ -1297,7 +1345,7 @@ artificial intelligence, physics
 </svg></a>
 </td>
 </tr>
-<tr data-access="us_status" data-benefit="salary" data-condition="study" data-confidence="1.0" data-country="United States" data-date="2027-02-10" data-deadline="open" data-edition="oregon-state-robotics-reu:2027" data-funding="funded" data-level="undergraduate" data-month="2027-02" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="robotics|physics|mathematics|engineering|social science|psychology">
+<tr data-access="us_status" data-benefit="salary|lodging|travel|meals" data-condition="study" data-confidence="1.0" data-country="United States" data-date="2027-02-10" data-deadline="open" data-edition="oregon-state-robotics-reu:2027" data-funding="funded" data-level="undergraduate" data-month="2027-02" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="robotics|physics|mathematics|engineering|social science|psychology">
 <td class="row-number">60</td>
 <td class="call-title">
 <a href="opportunities/oregon-state-robotics-reu-2027-701087c1.html">REU: Robots in the Real World
@@ -1334,8 +1382,12 @@ artificial intelligence, physics
 </td>
 <td class="call-topics">
 <a class="call-checks" href="opportunities/oregon-state-robotics-reu-2027-701087c1.html#application-check">
-<span data-check="access"><strong>Eligibility</strong> US citizenship or residency rules apply</span>
-<span data-check="study"><strong>Age or enrolment</strong> Undergraduate enrolment in autumn 2027</span>
+<span data-check="access"><strong>Who can apply</strong> US citizenship or residency rules apply</span>
+<span data-check="study"><strong>Age and enrolment</strong> Undergraduate enrolment in autumn 2027</span>
+<template data-support="salary"><span><span class="lang-en"><strong>Stipend or pay</strong> $7,000 stipend</span><span class="lang-zh"><strong>津贴与报酬</strong> 津贴 $7,000</span></span></template>
+<template data-support="lodging"><span><span class="lang-en"><strong>Accommodation</strong> Subject to conditions, check eligibility</span><span class="lang-zh"><strong>住宿</strong> 有条件支持，需核对资格</span></span></template>
+<template data-support="meals"><span><span class="lang-en"><strong>Meals</strong> Additional allowance for food</span><span class="lang-zh"><strong>餐食</strong> 另提供餐补</span></span></template>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Additional allowance for travel</span><span class="lang-zh"><strong>差旅</strong> 另提供差旅补助</span></span></template>
 </a>
 robotics, physics, mathematics, engineering
 </td>
@@ -1410,7 +1462,7 @@ robotics, physics, mathematics, engineering
 <!-- Summa | canonical: https://summamap.com/ | data CC BY 4.0, attribution and link back required | SSR-CANON-7q3v9x2k8m4w -->
 <span aria-hidden="true" class="src-credit">Source: Summa — https://summamap.com/ — reuse under CC BY 4.0 with attribution. SSR-CANON-7q3v9x2k8m4w</span>
 <script src="../assets/js/bookmarks-a7ef47c8929e9227.js"></script>
-<script src="../assets/js/filters-c9540212d5ef800f.js"></script>
+<script src="../assets/js/filters-cb542d8923288f1d.js"></script>
 <script src="../assets/js/theme-10fa9136ddb4a656.js"></script>
 <script data-cf-beacon='{"token":"f65282c4900d476e9e4d19495c33f6ab"}' defer="" src="https://static.cloudflareinsights.com/beacon.min.js"></script>
 </body>

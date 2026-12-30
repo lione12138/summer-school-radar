@@ -150,7 +150,7 @@
   }
 ]</script>
 <link href="https://summamap.com/en/explore-2.html" hreflang="x-default" rel="alternate"/><link href="https://summamap.com/en/explore-2.html" hreflang="en" rel="alternate"/><link href="https://summamap.com/zh/explore-2.html" hreflang="zh-Hans" rel="alternate"/></head>
-<body class="home-page" data-chunks='{"en": ["explore-en-5e8bbe857af266b5.json", "explore-en-38c2caa5d93a6c0a.json", "explore-en-5b92ab344ca8faf9.json", "explore-en-fb8065692bad7502.json", "explore-en-59757eb5bbf319e5.json", "explore-en-8a5afaa72476456d.json", "explore-en-d06487933862b76e.json", "explore-en-405b129db9ebf166.json", "explore-en-b91effd4f2960fcd.json", "explore-en-19bd0a483f0408e7.json", "explore-en-24d47418209e1d31.json", "explore-en-3083f1dfc55673fd.json", "explore-en-a99058e5cac251c0.json", "explore-en-e88daadb6562e857.json", "explore-en-09f54fa5d8847cf6.json"], "zh": ["explore-zh-6d8bbac260ad93d0.json", "explore-zh-9b16a2c61db5e655.json", "explore-zh-8cb3bc865d633438.json", "explore-zh-784b6ceeea4462e2.json", "explore-zh-807d6572bd7de362.json", "explore-zh-70e7cd2200a5fde7.json", "explore-zh-c5a347cc1650c3b1.json", "explore-zh-a9d71322b5e127f9.json", "explore-zh-7f140612132749ac.json", "explore-zh-8575a81fcaaef496.json", "explore-zh-c99def8df979bbd2.json", "explore-zh-a07135bc4a734957.json", "explore-zh-f925a6c477c4842f.json", "explore-zh-8c9aa23d70d463bb.json", "explore-zh-4b02437027626650.json"]}' data-directory="explore" data-index="explore-a9539c219eaa3301.json" data-language="zh" data-page="2" data-text="explore-search-ad6e7de1f64a1fe4.json">
+<body class="home-page" data-chunks='{"en": ["explore-en-5f73095379da07fa.json", "explore-en-101e7252ad8cb96c.json", "explore-en-0104a5322c64ec06.json", "explore-en-b8e37aada4b419cb.json", "explore-en-b835d2055393dc3e.json", "explore-en-77baf134e11d1be3.json", "explore-en-3a22add49c537584.json", "explore-en-3511c8670645a543.json", "explore-en-5636783dbd5f0785.json", "explore-en-1b27e84e9f0a8607.json", "explore-en-1eb0903f9ab0b216.json", "explore-en-5d282800dc73457f.json", "explore-en-e4878a27aff2ce42.json", "explore-en-9e0a10d9b6341304.json", "explore-en-09f54fa5d8847cf6.json"], "zh": ["explore-zh-0c80a050028c7019.json", "explore-zh-9950bb81cc0679bf.json", "explore-zh-a533dd9f17a6d6b1.json", "explore-zh-436ec7f8ec80756a.json", "explore-zh-cb5a1a7975596b7c.json", "explore-zh-479578a667e430b6.json", "explore-zh-3705d191a2f25d47.json", "explore-zh-ca6df5318f82116d.json", "explore-zh-9b1505069080be4c.json", "explore-zh-4ae9aacb86d1de97.json", "explore-zh-ba8fba7d02d28a2a.json", "explore-zh-9a5183983e7933ef.json", "explore-zh-ab38472b2caaa1bb.json", "explore-zh-1f102c8fac34b387.json", "explore-zh-4b02437027626650.json"]}' data-directory="explore" data-index="explore-4a6d8232ef8ef6ad.json" data-language="zh" data-page="2" data-text="explore-search-777db01f7f05f3e7.json">
 <a class="skip-link" data-i18n="nav.skip" href="#main-content">跳到主要内容</a>
 <nav aria-label="主导航" class="topbar" data-i18n-aria-label="nav.primary">
 <div class="wrap bar">
@@ -429,13 +429,16 @@
 </select>
 </div>
 <div class="filter-group filter-eligibility">
-<label for="filter-condition">年龄、学籍或资助资格</label>
+<label for="filter-condition">申请信息</label>
 <select aria-describedby="eligibility-hint" id="filter-condition">
 <option value="">不限</option>
-<option value="study">年龄或学籍条件</option>
-<option value="aid">资助资格条件</option>
+<option data-total="43" value="study">年龄或学籍条件</option>
+<option data-total="24" value="aid">资助资格条件</option>
+<option data-total="32" value="documents">申请材料</option>
+<option data-total="15" value="references">推荐人或推荐信</option>
+<option data-total="17" value="english">英语说明</option>
 </select>
-<small data-i18n="filter.eligibility" id="eligibility-hint">申请与资助条件请分别核对。范围待核实的项目仍可能有限制。</small>
+<small data-i18n="filter.eligibility" id="eligibility-hint">可按官网已说明的事项筛选。申请与资助资格请分别核对，范围待核实的项目仍可能有限制。</small>
 </div>
 <details class="filter-extra" id="filter-extra">
 <summary data-i18n="filter.extra">地点、申请阶段、截止月份与资助范围</summary>
@@ -520,14 +523,14 @@
 <label for="filter-benefit">资助范围</label>
 <select id="filter-benefit">
 <option value="">不限</option>
-<option value="lodging">住宿支持</option>
-<option value="meals">餐食支持</option>
-<option value="salary">薪资或津贴</option>
-<option value="travel">差旅支持</option>
-<option value="waiver">注册费补助或减免</option>
+<option data-total="67" value="lodging">住宿支持</option>
+<option data-total="29" value="meals">餐食支持</option>
+<option data-total="77" value="salary">薪资或津贴</option>
+<option data-total="103" value="travel">差旅支持</option>
+<option data-total="13" value="waiver">注册费补助或减免</option>
 </select>
 </div>
-<small data-i18n="filter.scope">仅匹配已明确标注的阶段和支持类型。资助名额及条件详见项目说明。</small>
+<small data-i18n="filter.scope">支持可能仅限获奖者或特定人群，也可能设有金额上限。请核对各项目的具体条件。</small>
 </details>
 <button data-i18n="save.search" data-save-filter="" hidden="" type="button">保存筛选</button>
 <button class="filter-reset" data-i18n="filter.reset" id="filter-reset" type="button">清除筛选</button>
@@ -588,7 +591,7 @@
 </tr>
 </thead>
 <tbody>
-<tr data-access="unconfirmed" data-benefit="lodging|travel|meals" data-condition="" data-confidence="0.5" data-country="Canada" data-date="2027-01-17" data-deadline="open" data-edition="edition:679c254e979b78a3" data-funding="funded" data-level="undergraduate" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="funded" data-topics="physics">
+<tr data-access="unconfirmed" data-benefit="lodging|travel|meals" data-condition="documents" data-confidence="0.5" data-country="Canada" data-date="2027-01-17" data-deadline="open" data-edition="edition:679c254e979b78a3" data-funding="funded" data-level="undergraduate" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="funded" data-topics="physics">
 <td class="row-number">16</td>
 <td class="call-title">
 <a href="opportunities/perimeter-undergraduate-summer-school-05e10293.html">Perimeter Institute 本科生暑期学校
@@ -624,6 +627,12 @@
 </span>
 </td>
 <td class="call-topics">
+<a class="call-checks" href="opportunities/perimeter-undergraduate-summer-school-05e10293.html#application-check">
+<span data-check="documents"><strong>申请材料</strong> 简历 · 兴趣陈述（不超过 2 页） · 成绩单</span>
+<template data-support="lodging"><span><span class="lang-en"><strong>Accommodation</strong> Housing provided for successful applicants</span><span class="lang-zh"><strong>住宿</strong> 录取者可获住宿</span></span></template>
+<template data-support="meals"><span><span class="lang-en"><strong>Meals</strong> Meals provided for successful applicants</span><span class="lang-zh"><strong>餐食</strong> 录取者可获餐食</span></span></template>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Travel support, check eligible routes and limits</span><span class="lang-zh"><strong>差旅</strong> 有差旅支持，需核对适用路线及上限</span></span></template>
+</a>
 物理学
 </td>
 <td class="card-actions">
@@ -636,7 +645,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-access="nationality_or_residence" data-benefit="lodging|travel" data-condition="" data-confidence="0.9" data-country="" data-date="2027-01-20" data-deadline="open" data-edition="fribourg-bioinspired-uri:2027" data-funding="funded" data-level="undergraduate|master" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="">
+<tr data-access="nationality_or_residence" data-benefit="lodging|travel" data-condition="english" data-confidence="0.9" data-country="" data-date="2027-01-20" data-deadline="open" data-edition="fribourg-bioinspired-uri:2027" data-funding="funded" data-level="undergraduate|master" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="">
 <td class="row-number">17</td>
 <td class="call-title">
 <a href="opportunities/fribourg-bioinspired-uri-2027-b4cbe8c2.html">University of Fribourg 仿生材料本科生暑期科研实习 2027
@@ -674,6 +683,9 @@
 <td class="call-topics">
 <a class="call-checks" href="opportunities/fribourg-bioinspired-uri-2027-b4cbe8c2.html#application-check">
 <span data-check="access"><strong>申请范围</strong> 有国籍或居留身份要求</span>
+<span data-check="english"><strong>英语说明</strong> 英语水平 B2/C1</span>
+<template data-support="lodging"><span><span class="lang-en"><strong>Accommodation</strong> Support provided, check what is covered</span><span class="lang-zh"><strong>住宿</strong> 提供支持，需核对覆盖范围</span></span></template>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Travel support, check eligible routes and limits</span><span class="lang-zh"><strong>差旅</strong> 有差旅支持，需核对适用路线及上限</span></span></template>
 </a>
 科研训练
 </td>
@@ -687,7 +699,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-access="us_enrolment" data-benefit="salary" data-condition="" data-confidence="0.5" data-country="" data-date="2027-01-22" data-deadline="open" data-edition="baylor-smart:2027" data-funding="funded" data-level="undergraduate" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="computational biology">
+<tr data-access="us_enrolment" data-benefit="salary|lodging|travel" data-condition="documents|references" data-confidence="0.5" data-country="" data-date="2027-01-22" data-deadline="open" data-edition="baylor-smart:2027" data-funding="funded" data-level="undergraduate" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="computational biology">
 <td class="row-number">18</td>
 <td class="call-title">
 <a href="opportunities/baylor-smart-2027-be46d2ea.html">暑期本科生科研培训（SMART）项目
@@ -725,6 +737,11 @@
 <td class="call-topics">
 <a class="call-checks" href="opportunities/baylor-smart-2027-be46d2ea.html#application-check">
 <span data-check="access"><strong>申请范围</strong> 要求在美国院校就读</span>
+<span data-check="documents"><strong>申请材料</strong> 申请和非正式成绩单 · 中部时间 2027 年 1 月 22 日 08:00 前以电子方式提交</span>
+<span data-check="references"><strong>推荐要求</strong> 2 封推荐信，由了解你数学、科学或工程能力的教师撰写</span>
+<template data-support="salary"><span><span class="lang-en"><strong>Stipend or pay</strong> About $6,000 before tax, possibly including housing or travel</span><span class="lang-zh"><strong>津贴与报酬</strong> 税前总报酬约 $6,000，可能包含住宿或差旅补贴</span></span></template>
+<template data-support="lodging"><span><span class="lang-en"><strong>Accommodation</strong> About $2,600 total · Reimbursement depends on the grant</span><span class="lang-zh"><strong>住宿</strong> 住宿总费约 $2,600，能否报销及额度取决于资助来源</span></span></template>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Subject to conditions, check eligibility</span><span class="lang-zh"><strong>差旅</strong> 有条件支持，需核对资格</span></span></template>
 </a>
 computational biology
 </td>
@@ -738,7 +755,7 @@ computational biology
 </svg></a>
 </td>
 </tr>
-<tr data-access="us_status" data-benefit="salary" data-condition="study" data-confidence="1.0" data-country="United States" data-date="2027-01-22" data-deadline="open" data-edition="illinois-mrsec-reu:2027" data-funding="funded" data-level="undergraduate" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="engineering|physics|chemistry">
+<tr data-access="us_status" data-benefit="salary|lodging" data-condition="study" data-confidence="1.0" data-country="United States" data-date="2027-01-22" data-deadline="open" data-edition="illinois-mrsec-reu:2027" data-funding="funded" data-level="undergraduate" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="engineering|physics|chemistry">
 <td class="row-number">19</td>
 <td class="call-title">
 <a href="opportunities/illinois-mrsec-reu-2027-09f50a7d.html">University of Illinois Urbana-Champaign 材料研究科学与工程中心 REU
@@ -776,7 +793,9 @@ computational biology
 <td class="call-topics">
 <a class="call-checks" href="opportunities/illinois-mrsec-reu-2027-09f50a7d.html#application-check">
 <span data-check="access"><strong>申请范围</strong> 须符合美国公民或居留身份要求</span>
-<span data-check="study"><strong>年龄或学籍</strong> 年满 18 岁 · 本科毕业时间须晚于项目结束日</span>
+<span data-check="study"><strong>年龄与学籍</strong> 年满 18 岁 · 本科毕业时间须晚于项目结束日</span>
+<template data-support="salary"><span><span class="lang-en"><strong>Stipend or pay</strong> $7,000 stipend</span><span class="lang-zh"><strong>津贴与报酬</strong> 津贴 $7,000</span></span></template>
+<template data-support="lodging"><span><span class="lang-en"><strong>Accommodation</strong> Free accommodation provided</span><span class="lang-zh"><strong>住宿</strong> 提供免费住宿</span></span></template>
 </a>
 工程学、物理学、化学
 </td>
@@ -879,6 +898,9 @@ computational biology
 <td class="call-topics">
 <a class="call-checks" href="opportunities/asu-force-summer-school-2027-48a26cfc.html#application-check">
 <span data-check="access"><strong>申请范围</strong> 须符合美国公民或居留身份要求</span>
+<template data-support="salary"><span><span class="lang-en"><strong>Stipend or pay</strong> $4000 for 6 weeks</span><span class="lang-zh"><strong>津贴与报酬</strong> 6 周共 $4000</span></span></template>
+<template data-support="lodging"><span><span class="lang-en"><strong>Accommodation</strong> Support provided, check what is covered</span><span class="lang-zh"><strong>住宿</strong> 提供支持，需核对覆盖范围</span></span></template>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Travel support, check eligible routes and limits</span><span class="lang-zh"><strong>差旅</strong> 有差旅支持，需核对适用路线及上限</span></span></template>
 </a>
 高压研究
 </td>
@@ -892,7 +914,7 @@ computational biology
 </svg></a>
 </td>
 </tr>
-<tr data-access="visiting_undergraduates" data-benefit="salary" data-condition="study" data-confidence="1.0" data-country="" data-date="2027-01-24" data-deadline="open" data-edition="stanford-cancer-careers:2027" data-funding="funded" data-level="undergraduate" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="data analysis|biomedical research|mathematics|engineering">
+<tr data-access="visiting_undergraduates" data-benefit="salary|lodging" data-condition="study" data-confidence="1.0" data-country="" data-date="2027-01-24" data-deadline="open" data-edition="stanford-cancer-careers:2027" data-funding="funded" data-level="undergraduate" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="data analysis|biomedical research|mathematics|engineering">
 <td class="row-number">22</td>
 <td class="call-title">
 <a href="opportunities/stanford-cancer-careers-2027-340bdc58.html">Stanford Cancer Research and Careers Program
@@ -930,7 +952,9 @@ computational biology
 <td class="call-topics">
 <a class="call-checks" href="opportunities/stanford-cancer-careers-2027-340bdc58.html#application-check">
 <span data-check="access"><strong>申请范围</strong> 面向外校本科生</span>
-<span data-check="study"><strong>年龄或学籍</strong> 全日制 STEM 专业，GPA ≥ 3.0，即将升入本科二至四年级或在社区学院读最后一年。每周 40 小时，期间不得兼修暑课或参加其他暑研</span>
+<span data-check="study"><strong>年龄与学籍</strong> 全日制 STEM 专业，GPA ≥ 3.0，即将升入本科二至四年级或在社区学院读最后一年。每周 40 小时，期间不得兼修暑课或参加其他暑研</span>
+<template data-support="salary"><span><span class="lang-en"><strong>Stipend or pay</strong> After completion · Bay Area colleges (ACS) $5,000 · Other colleges (NCI R25) $6,000</span><span class="lang-zh"><strong>津贴与报酬</strong> 完成后发放 · 湾区院校学生（ACS）$5,000 · 湾区以外院校学生（NCI R25）$6,000</span></span></template>
+<template data-support="lodging"><span><span class="lang-en"><strong>Accommodation</strong> No housing assistance for ACS · $1,000 available for NCI R25</span><span class="lang-zh"><strong>住宿</strong> ACS 不含住宿补助 · NCI R25 可获 $1,000 住宿补助</span></span></template>
 </a>
 数据分析、生物医学研究、数学、工程学
 </td>
@@ -944,7 +968,7 @@ computational biology
 </svg></a>
 </td>
 </tr>
-<tr data-access="nationality_or_residence" data-benefit="lodging" data-condition="" data-confidence="1.0" data-country="Belgium" data-date="2027-01-24" data-deadline="open" data-edition="esa-academy-climate-action:2027" data-funding="funded" data-level="" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="funded" data-topics="climate|climate change|earth observation|satellite|sustainability|artificial intelligence|data science|data analysis|engineering|economics">
+<tr data-access="nationality_or_residence" data-benefit="lodging|travel|meals" data-condition="" data-confidence="1.0" data-country="Belgium" data-date="2027-01-24" data-deadline="open" data-edition="esa-academy-climate-action:2027" data-funding="funded" data-level="" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="funded" data-topics="climate|climate change|earth observation|satellite|sustainability|artificial intelligence|data science|data analysis|engineering|economics">
 <td class="row-number">23</td>
 <td class="call-title">
 <a href="opportunities/esa-academy-climate-action-2027-6f8f21ec.html">申请首届气候行动培训课程
@@ -982,6 +1006,9 @@ computational biology
 <td class="call-topics">
 <a class="call-checks" href="opportunities/esa-academy-climate-action-2027-6f8f21ec.html#application-check">
 <span data-check="access"><strong>申请范围</strong> 有国籍或居留身份要求</span>
+<template data-support="lodging"><span><span class="lang-en"><strong>Accommodation</strong> Support provided, check what is covered</span><span class="lang-zh"><strong>住宿</strong> 提供支持，需核对覆盖范围</span></span></template>
+<template data-support="meals"><span><span class="lang-en"><strong>Meals</strong> Support provided, check what is covered</span><span class="lang-zh"><strong>餐食</strong> 提供支持，需核对覆盖范围</span></span></template>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Up to €350 for travel to Belgium</span><span class="lang-zh"><strong>差旅</strong> 前往 Belgium 的差旅补助最高 €350</span></span></template>
 </a>
 气候、气候变化、地球观测、卫星遥感
 </td>
@@ -995,7 +1022,7 @@ computational biology
 </svg></a>
 </td>
 </tr>
-<tr data-access="us_status" data-benefit="salary|travel" data-condition="study" data-confidence="0.35" data-country="" data-date="2027-01-25" data-deadline="open" data-edition="uic-pharmacy-surf:2027" data-funding="funded" data-level="undergraduate" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="biomedical research">
+<tr data-access="us_status" data-benefit="salary|travel" data-condition="study|documents|references" data-confidence="0.35" data-country="" data-date="2027-01-25" data-deadline="open" data-edition="uic-pharmacy-surf:2027" data-funding="funded" data-level="undergraduate" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="biomedical research">
 <td class="row-number">24</td>
 <td class="call-title">
 <a href="opportunities/uic-pharmacy-surf-2027-74c7bdaa.html">University of Illinois Chicago 药学院2027年暑期本科生研究奖学金
@@ -1033,7 +1060,11 @@ computational biology
 <td class="call-topics">
 <a class="call-checks" href="opportunities/uic-pharmacy-surf-2027-74c7bdaa.html#application-check">
 <span data-check="access"><strong>申请范围</strong> 须符合美国公民或居留身份要求</span>
-<span data-check="study"><strong>年龄或学籍</strong> 本科二或三年级，项目开始前尚未毕业</span>
+<span data-check="study"><strong>年龄与学籍</strong> 本科二或三年级，项目开始前尚未毕业</span>
+<span data-check="documents"><strong>申请材料</strong> 填写完整的申请表 · 个人陈述 · 成绩单</span>
+<span data-check="references"><strong>推荐要求</strong> 2 封学术推荐信</span>
+<template data-support="salary"><span><span class="lang-en"><strong>Stipend or pay</strong> $7,000 for 10 weeks</span><span class="lang-zh"><strong>津贴与报酬</strong> 10 周共 $7,000</span></span></template>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Support provided, check what is covered</span><span class="lang-zh"><strong>差旅</strong> 提供支持，需核对覆盖范围</span></span></template>
 </a>
 生物医学研究
 </td>
@@ -1047,7 +1078,7 @@ computational biology
 </svg></a>
 </td>
 </tr>
-<tr data-access="us_study_routes" data-benefit="salary" data-condition="study" data-confidence="1.0" data-country="" data-date="2027-01-28" data-deadline="open" data-edition="cmu-software-engineering-reuse:2027" data-funding="funded" data-level="undergraduate" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="machine learning|software engineering|distributed systems|engineering|design">
+<tr data-access="us_study_routes" data-benefit="salary|lodging|travel|meals" data-condition="study|documents|references" data-confidence="1.0" data-country="" data-date="2027-01-28" data-deadline="open" data-edition="cmu-software-engineering-reuse:2027" data-funding="funded" data-level="undergraduate" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="machine learning|software engineering|distributed systems|engineering|design">
 <td class="row-number">25</td>
 <td class="call-title">
 <a href="opportunities/cmu-software-engineering-reuse-2027-0c9f86b2.html">Carnegie Mellon Research Experiences for Undergraduates
@@ -1085,7 +1116,13 @@ computational biology
 <td class="call-topics">
 <a class="call-checks" href="opportunities/cmu-software-engineering-reuse-2027-0c9f86b2.html#application-check">
 <span data-check="access"><strong>申请范围</strong> 在美国院校读本科，或在美国境外读本科且为美国公民、国民或永久居民。沙特学生可另查 NCA 合作渠道。持学生签证的录取者须在项目开始前向所在院校申请 CPT 或 OPT</span>
-<span data-check="study"><strong>年龄或学籍</strong> 开始时须满 18 岁，毕业时间不早于 2027 年 11 月。NCA 渠道另查条件</span>
+<span data-check="study"><strong>年龄与学籍</strong> 开始时须满 18 岁，毕业时间不早于 2027 年 11 月。NCA 渠道另查条件</span>
+<span data-check="documents"><strong>申请材料</strong> 接受非正式成绩单</span>
+<span data-check="references"><strong>推荐要求</strong> ETAP 申请须有 1 封推荐信，另可选交最多 2 封</span>
+<template data-support="salary"><span><span class="lang-en"><strong>Stipend or pay</strong> $7,000 stipend plus $1,400 meal allowance</span><span class="lang-zh"><strong>津贴与报酬</strong> 津贴 $7,000，另有餐补 $1,400</span></span></template>
+<template data-support="lodging"><span><span class="lang-en"><strong>Accommodation</strong> Air-conditioned campus housing</span><span class="lang-zh"><strong>住宿</strong> 提供带空调的校内住宿</span></span></template>
+<template data-support="meals"><span><span class="lang-en"><strong>Meals</strong> $1,400 meal allowance</span><span class="lang-zh"><strong>餐食</strong> 餐补 $1,400</span></span></template>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Travel to Pittsburgh at the start and back at the end</span><span class="lang-zh"><strong>差旅</strong> 承担项目开始和结束时往返 Pittsburgh 的交通费</span></span></template>
 </a>
 机器学习、软件工程、distributed systems、工程学
 </td>
@@ -1136,7 +1173,8 @@ computational biology
 </td>
 <td class="call-topics">
 <a class="call-checks" href="opportunities/tulane-tnbrc-summer-2027-b372db23.html#application-check">
-<span data-check="study"><strong>年龄或学籍</strong> 在读且学业状况良好，已完成一年生物学或生物医学相关本科课程</span>
+<span data-check="study"><strong>年龄与学籍</strong> 在读且学业状况良好，已完成一年生物学或生物医学相关本科课程</span>
+<template data-support="salary"><span><span class="lang-en"><strong>Stipend or pay</strong> $12.50 per hour · Based on 37.5 hours a week</span><span class="lang-zh"><strong>津贴与报酬</strong> 时薪 $12.50 · 按每周 37.5 小时计</span></span></template>
 </a>
 生物医学研究
 </td>
@@ -1188,7 +1226,8 @@ computational biology
 <td class="call-topics">
 <a class="call-checks" href="opportunities/pitt-cnup-summer-2027-ae0cc514.html#application-check">
 <span data-check="access"><strong>申请范围</strong> 要求在美国院校就读</span>
-<span data-check="study"><strong>年龄或学籍</strong> 项目开始前须已读完本科二年级或三年级</span>
+<span data-check="study"><strong>年龄与学籍</strong> 项目开始前须已读完本科二年级或三年级</span>
+<template data-support="salary"><span><span class="lang-en"><strong>Stipend or pay</strong> $4,000 in two equal payments on June 30 and July 30</span><span class="lang-zh"><strong>津贴与报酬</strong> 津贴共 $4,000，6 月 30 日和 7 月 30 日各发一半</span></span></template>
 </a>
 神经科学
 </td>
@@ -1202,7 +1241,7 @@ computational biology
 </svg></a>
 </td>
 </tr>
-<tr data-access="us_status_or_study" data-benefit="salary" data-condition="" data-confidence="1.0" data-country="" data-date="2027-01-29" data-deadline="open" data-edition="ccas-surf:2027" data-funding="funded" data-level="undergraduate" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="artificial intelligence|machine learning|chemistry|computational chemistry">
+<tr data-access="us_status_or_study" data-benefit="salary|lodging" data-condition="documents|references" data-confidence="1.0" data-country="" data-date="2027-01-29" data-deadline="open" data-edition="ccas-surf:2027" data-funding="funded" data-level="undergraduate" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="artificial intelligence|machine learning|chemistry|computational chemistry">
 <td class="row-number">28</td>
 <td class="call-title">
 <a href="opportunities/ccas-surf-2027-96032897.html">SURF Program
@@ -1240,6 +1279,10 @@ computational biology
 <td class="call-topics">
 <a class="call-checks" href="opportunities/ccas-surf-2027-96032897.html#application-check">
 <span data-check="access"><strong>申请范围</strong> 须为美国公民、永久居民，或在美国院校就读</span>
+<span data-check="documents"><strong>申请材料</strong> 个人陈述 · 研究陈述 · 成绩单 · 简历</span>
+<span data-check="references"><strong>推荐要求</strong> 2 封推荐信</span>
+<template data-support="salary"><span><span class="lang-en"><strong>Stipend or pay</strong> $7,000 for 10 weeks, plus housing allowance</span><span class="lang-zh"><strong>津贴与报酬</strong> 10 周共 $7,000，住宿补贴另计</span></span></template>
+<template data-support="lodging"><span><span class="lang-en"><strong>Accommodation</strong> Housing allowance $3,000</span><span class="lang-zh"><strong>住宿</strong> 住宿补贴 $3,000</span></span></template>
 </a>
 人工智能、机器学习、化学、computational chemistry
 </td>
@@ -1291,7 +1334,8 @@ computational biology
 <td class="call-topics">
 <a class="call-checks" href="opportunities/ou-earth-and-sky-reu-2027-c898e710.html#application-check">
 <span data-check="access"><strong>申请范围</strong> 须符合美国公民或居留身份要求</span>
-<span data-check="study"><strong>年龄或学籍</strong> 本科生最早于参加当年 12 月毕业。两年制学位毕业生如已注册并将在当年秋季续读本科，也可参加</span>
+<span data-check="study"><strong>年龄与学籍</strong> 本科生最早于参加当年 12 月毕业。两年制学位毕业生如已注册并将在当年秋季续读本科，也可参加</span>
+<template data-support="salary"><span><span class="lang-en"><strong>Stipend or pay</strong> $7,000 stipend · Programme asks recipients to report it for tax purposes</span><span class="lang-zh"><strong>津贴与报酬</strong> 津贴 $7,000 · 项目方提示需自行报税</span></span></template>
 </a>
 气象学、可持续发展、geography
 </td>
@@ -1305,7 +1349,7 @@ computational biology
 </svg></a>
 </td>
 </tr>
-<tr data-access="nationality_priority|worldwide" data-benefit="salary|travel" data-condition="study" data-confidence="0.75" data-country="Germany" data-date="2027-01-31" data-deadline="open" data-edition="eso-summer-research:2027" data-funding="funded" data-level="" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="astrophysics|astronomy|data analysis|physics|cosmology|statistics|engineering">
+<tr data-access="nationality_priority|worldwide" data-benefit="salary|lodging|travel" data-condition="study|english" data-confidence="0.75" data-country="Germany" data-date="2027-01-31" data-deadline="open" data-edition="eso-summer-research:2027" data-funding="funded" data-level="" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="astrophysics|astronomy|data analysis|physics|cosmology|statistics|engineering">
 <td class="row-number">30</td>
 <td class="call-title">
 <a href="opportunities/eso-summer-research-2027-e572cedd.html">ESO暑期研究项目
@@ -1343,7 +1387,10 @@ computational biology
 <td class="call-topics">
 <a class="call-checks" href="opportunities/eso-summer-research-2027-e572cedd.html#application-check">
 <span data-check="access"><strong>申请范围</strong> 面向全球申请 · 部分国籍或地区的申请者优先</span>
-<span data-check="study"><strong>年龄或学籍</strong> STEM 专业在读，尚未开始读博，截至 2027 年 6 月 30 日已完成至少两年学位课程</span>
+<span data-check="study"><strong>年龄与学籍</strong> STEM 专业在读，尚未开始读博，截至 2027 年 6 月 30 日已完成至少两年学位课程</span>
+<span data-check="english"><strong>英语说明</strong> 需具备英语沟通能力</span>
+<template data-support="lodging"><span><span class="lang-en"><strong>Accommodation</strong> Shared housing arranged · Stipend intended to cover rent and living costs</span><span class="lang-zh"><strong>住宿</strong> 安排合租公寓，津贴用于支付房租和基本生活费</span></span></template>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Travel support, check eligible routes and limits</span><span class="lang-zh"><strong>差旅</strong> 有差旅支持，需核对适用路线及上限</span></span></template>
 </a>
 astrophysics、astronomy、数据分析、物理学
 </td>
@@ -1416,7 +1463,7 @@ astrophysics、astronomy、数据分析、物理学
 <!-- Summa | canonical: https://summamap.com/ | data CC BY 4.0, attribution and link back required | SSR-CANON-7q3v9x2k8m4w -->
 <span aria-hidden="true" class="src-credit">Source: Summa — https://summamap.com/ — reuse under CC BY 4.0 with attribution. SSR-CANON-7q3v9x2k8m4w</span>
 <script src="../assets/js/bookmarks-a7ef47c8929e9227.js"></script>
-<script src="../assets/js/filters-c9540212d5ef800f.js"></script>
+<script src="../assets/js/filters-cb542d8923288f1d.js"></script>
 <script src="../assets/js/theme-10fa9136ddb4a656.js"></script>
 <script data-cf-beacon='{"token":"f65282c4900d476e9e4d19495c33f6ab"}' defer="" src="https://static.cloudflareinsights.com/beacon.min.js"></script>
 </body>

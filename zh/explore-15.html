@@ -52,7 +52,7 @@
   }
 ]</script>
 <link href="https://summamap.com/en/explore-15.html" hreflang="x-default" rel="alternate"/><link href="https://summamap.com/en/explore-15.html" hreflang="en" rel="alternate"/><link href="https://summamap.com/zh/explore-15.html" hreflang="zh-Hans" rel="alternate"/></head>
-<body class="home-page" data-chunks='{"en": ["explore-en-5e8bbe857af266b5.json", "explore-en-38c2caa5d93a6c0a.json", "explore-en-5b92ab344ca8faf9.json", "explore-en-fb8065692bad7502.json", "explore-en-59757eb5bbf319e5.json", "explore-en-8a5afaa72476456d.json", "explore-en-d06487933862b76e.json", "explore-en-405b129db9ebf166.json", "explore-en-b91effd4f2960fcd.json", "explore-en-19bd0a483f0408e7.json", "explore-en-24d47418209e1d31.json", "explore-en-3083f1dfc55673fd.json", "explore-en-a99058e5cac251c0.json", "explore-en-e88daadb6562e857.json", "explore-en-09f54fa5d8847cf6.json"], "zh": ["explore-zh-6d8bbac260ad93d0.json", "explore-zh-9b16a2c61db5e655.json", "explore-zh-8cb3bc865d633438.json", "explore-zh-784b6ceeea4462e2.json", "explore-zh-807d6572bd7de362.json", "explore-zh-70e7cd2200a5fde7.json", "explore-zh-c5a347cc1650c3b1.json", "explore-zh-a9d71322b5e127f9.json", "explore-zh-7f140612132749ac.json", "explore-zh-8575a81fcaaef496.json", "explore-zh-c99def8df979bbd2.json", "explore-zh-a07135bc4a734957.json", "explore-zh-f925a6c477c4842f.json", "explore-zh-8c9aa23d70d463bb.json", "explore-zh-4b02437027626650.json"]}' data-directory="explore" data-index="explore-a9539c219eaa3301.json" data-language="zh" data-page="15" data-text="explore-search-ad6e7de1f64a1fe4.json">
+<body class="home-page" data-chunks='{"en": ["explore-en-5f73095379da07fa.json", "explore-en-101e7252ad8cb96c.json", "explore-en-0104a5322c64ec06.json", "explore-en-b8e37aada4b419cb.json", "explore-en-b835d2055393dc3e.json", "explore-en-77baf134e11d1be3.json", "explore-en-3a22add49c537584.json", "explore-en-3511c8670645a543.json", "explore-en-5636783dbd5f0785.json", "explore-en-1b27e84e9f0a8607.json", "explore-en-1eb0903f9ab0b216.json", "explore-en-5d282800dc73457f.json", "explore-en-e4878a27aff2ce42.json", "explore-en-9e0a10d9b6341304.json", "explore-en-09f54fa5d8847cf6.json"], "zh": ["explore-zh-0c80a050028c7019.json", "explore-zh-9950bb81cc0679bf.json", "explore-zh-a533dd9f17a6d6b1.json", "explore-zh-436ec7f8ec80756a.json", "explore-zh-cb5a1a7975596b7c.json", "explore-zh-479578a667e430b6.json", "explore-zh-3705d191a2f25d47.json", "explore-zh-ca6df5318f82116d.json", "explore-zh-9b1505069080be4c.json", "explore-zh-4ae9aacb86d1de97.json", "explore-zh-ba8fba7d02d28a2a.json", "explore-zh-9a5183983e7933ef.json", "explore-zh-ab38472b2caaa1bb.json", "explore-zh-1f102c8fac34b387.json", "explore-zh-4b02437027626650.json"]}' data-directory="explore" data-index="explore-4a6d8232ef8ef6ad.json" data-language="zh" data-page="15" data-text="explore-search-777db01f7f05f3e7.json">
 <a class="skip-link" data-i18n="nav.skip" href="#main-content">跳到主要内容</a>
 <nav aria-label="主导航" class="topbar" data-i18n-aria-label="nav.primary">
 <div class="wrap bar">
@@ -331,13 +331,16 @@
 </select>
 </div>
 <div class="filter-group filter-eligibility">
-<label for="filter-condition">年龄、学籍或资助资格</label>
+<label for="filter-condition">申请信息</label>
 <select aria-describedby="eligibility-hint" id="filter-condition">
 <option value="">不限</option>
-<option value="study">年龄或学籍条件</option>
-<option value="aid">资助资格条件</option>
+<option data-total="43" value="study">年龄或学籍条件</option>
+<option data-total="24" value="aid">资助资格条件</option>
+<option data-total="32" value="documents">申请材料</option>
+<option data-total="15" value="references">推荐人或推荐信</option>
+<option data-total="17" value="english">英语说明</option>
 </select>
-<small data-i18n="filter.eligibility" id="eligibility-hint">申请与资助条件请分别核对。范围待核实的项目仍可能有限制。</small>
+<small data-i18n="filter.eligibility" id="eligibility-hint">可按官网已说明的事项筛选。申请与资助资格请分别核对，范围待核实的项目仍可能有限制。</small>
 </div>
 <details class="filter-extra" id="filter-extra">
 <summary data-i18n="filter.extra">地点、申请阶段、截止月份与资助范围</summary>
@@ -422,14 +425,14 @@
 <label for="filter-benefit">资助范围</label>
 <select id="filter-benefit">
 <option value="">不限</option>
-<option value="lodging">住宿支持</option>
-<option value="meals">餐食支持</option>
-<option value="salary">薪资或津贴</option>
-<option value="travel">差旅支持</option>
-<option value="waiver">注册费补助或减免</option>
+<option data-total="67" value="lodging">住宿支持</option>
+<option data-total="29" value="meals">餐食支持</option>
+<option data-total="77" value="salary">薪资或津贴</option>
+<option data-total="103" value="travel">差旅支持</option>
+<option data-total="13" value="waiver">注册费补助或减免</option>
 </select>
 </div>
-<small data-i18n="filter.scope">仅匹配已明确标注的阶段和支持类型。资助名额及条件详见项目说明。</small>
+<small data-i18n="filter.scope">支持可能仅限获奖者或特定人群，也可能设有金额上限。请核对各项目的具体条件。</small>
 </details>
 <button data-i18n="save.search" data-save-filter="" hidden="" type="button">保存筛选</button>
 <button class="filter-reset" data-i18n="filter.reset" id="filter-reset" type="button">清除筛选</button>
@@ -593,7 +596,7 @@
 <!-- Summa | canonical: https://summamap.com/ | data CC BY 4.0, attribution and link back required | SSR-CANON-7q3v9x2k8m4w -->
 <span aria-hidden="true" class="src-credit">Source: Summa — https://summamap.com/ — reuse under CC BY 4.0 with attribution. SSR-CANON-7q3v9x2k8m4w</span>
 <script src="../assets/js/bookmarks-a7ef47c8929e9227.js"></script>
-<script src="../assets/js/filters-c9540212d5ef800f.js"></script>
+<script src="../assets/js/filters-cb542d8923288f1d.js"></script>
 <script src="../assets/js/theme-10fa9136ddb4a656.js"></script>
 <script data-cf-beacon='{"token":"f65282c4900d476e9e4d19495c33f6ab"}' defer="" src="https://static.cloudflareinsights.com/beacon.min.js"></script>
 </body>

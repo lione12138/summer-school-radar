@@ -150,7 +150,7 @@
   }
 ]</script>
 <link href="https://summamap.com/en/explore-8.html" hreflang="x-default" rel="alternate"/><link href="https://summamap.com/en/explore-8.html" hreflang="en" rel="alternate"/><link href="https://summamap.com/zh/explore-8.html" hreflang="zh-Hans" rel="alternate"/></head>
-<body class="home-page" data-chunks='{"en": ["explore-en-5e8bbe857af266b5.json", "explore-en-38c2caa5d93a6c0a.json", "explore-en-5b92ab344ca8faf9.json", "explore-en-fb8065692bad7502.json", "explore-en-59757eb5bbf319e5.json", "explore-en-8a5afaa72476456d.json", "explore-en-d06487933862b76e.json", "explore-en-405b129db9ebf166.json", "explore-en-b91effd4f2960fcd.json", "explore-en-19bd0a483f0408e7.json", "explore-en-24d47418209e1d31.json", "explore-en-3083f1dfc55673fd.json", "explore-en-a99058e5cac251c0.json", "explore-en-e88daadb6562e857.json", "explore-en-09f54fa5d8847cf6.json"], "zh": ["explore-zh-6d8bbac260ad93d0.json", "explore-zh-9b16a2c61db5e655.json", "explore-zh-8cb3bc865d633438.json", "explore-zh-784b6ceeea4462e2.json", "explore-zh-807d6572bd7de362.json", "explore-zh-70e7cd2200a5fde7.json", "explore-zh-c5a347cc1650c3b1.json", "explore-zh-a9d71322b5e127f9.json", "explore-zh-7f140612132749ac.json", "explore-zh-8575a81fcaaef496.json", "explore-zh-c99def8df979bbd2.json", "explore-zh-a07135bc4a734957.json", "explore-zh-f925a6c477c4842f.json", "explore-zh-8c9aa23d70d463bb.json", "explore-zh-4b02437027626650.json"]}' data-directory="explore" data-index="explore-a9539c219eaa3301.json" data-language="en" data-page="8" data-text="explore-search-ad6e7de1f64a1fe4.json">
+<body class="home-page" data-chunks='{"en": ["explore-en-5f73095379da07fa.json", "explore-en-101e7252ad8cb96c.json", "explore-en-0104a5322c64ec06.json", "explore-en-b8e37aada4b419cb.json", "explore-en-b835d2055393dc3e.json", "explore-en-77baf134e11d1be3.json", "explore-en-3a22add49c537584.json", "explore-en-3511c8670645a543.json", "explore-en-5636783dbd5f0785.json", "explore-en-1b27e84e9f0a8607.json", "explore-en-1eb0903f9ab0b216.json", "explore-en-5d282800dc73457f.json", "explore-en-e4878a27aff2ce42.json", "explore-en-9e0a10d9b6341304.json", "explore-en-09f54fa5d8847cf6.json"], "zh": ["explore-zh-0c80a050028c7019.json", "explore-zh-9950bb81cc0679bf.json", "explore-zh-a533dd9f17a6d6b1.json", "explore-zh-436ec7f8ec80756a.json", "explore-zh-cb5a1a7975596b7c.json", "explore-zh-479578a667e430b6.json", "explore-zh-3705d191a2f25d47.json", "explore-zh-ca6df5318f82116d.json", "explore-zh-9b1505069080be4c.json", "explore-zh-4ae9aacb86d1de97.json", "explore-zh-ba8fba7d02d28a2a.json", "explore-zh-9a5183983e7933ef.json", "explore-zh-ab38472b2caaa1bb.json", "explore-zh-1f102c8fac34b387.json", "explore-zh-4b02437027626650.json"]}' data-directory="explore" data-index="explore-4a6d8232ef8ef6ad.json" data-language="en" data-page="8" data-text="explore-search-777db01f7f05f3e7.json">
 <a class="skip-link" data-i18n="nav.skip" href="#main-content">Skip to content</a>
 <nav aria-label="Main navigation" class="topbar" data-i18n-aria-label="nav.primary">
 <div class="wrap bar">
@@ -429,13 +429,16 @@
 </select>
 </div>
 <div class="filter-group filter-eligibility">
-<label for="filter-condition">Age, enrolment or aid</label>
+<label for="filter-condition">Application details</label>
 <select aria-describedby="eligibility-hint" id="filter-condition">
 <option value="">All</option>
-<option value="study">Age or enrolment</option>
-<option value="aid">Funding eligibility</option>
+<option data-total="43" value="study">Age or enrolment</option>
+<option data-total="24" value="aid">Funding eligibility</option>
+<option data-total="32" value="documents">Application materials</option>
+<option data-total="15" value="references">Referee details or letters</option>
+<option data-total="17" value="english">English language information</option>
 </select>
-<small data-i18n="filter.eligibility" id="eligibility-hint">Check admission and funding separately. An unconfirmed scope may still have restrictions.</small>
+<small data-i18n="filter.eligibility" id="eligibility-hint">Choose a detail to see calls that describe it. Check funding eligibility separately from admission.</small>
 </div>
 <details class="filter-extra" id="filter-extra">
 <summary data-i18n="filter.extra">Location, stage, deadline and support</summary>
@@ -520,14 +523,14 @@
 <label for="filter-benefit">Support type</label>
 <select id="filter-benefit">
 <option value="">All</option>
-<option value="lodging">Accommodation</option>
-<option value="meals">Meals</option>
-<option value="salary">Salary or stipend</option>
-<option value="travel">Travel support</option>
-<option value="waiver">Registration grant or waiver</option>
+<option data-total="67" value="lodging">Accommodation</option>
+<option data-total="29" value="meals">Meals</option>
+<option data-total="77" value="salary">Salary or stipend</option>
+<option data-total="103" value="travel">Travel support</option>
+<option data-total="13" value="waiver">Registration grant or waiver</option>
 </select>
 </div>
-<small data-i18n="filter.scope">Only explicitly listed stages and support types are matched. Check the conditions for each award.</small>
+<small data-i18n="filter.scope">Support may be limited to an award, a group or a set amount. Check the terms for each call.</small>
 </details>
 <button data-i18n="save.search" data-save-filter="" hidden="" type="button">Save search</button>
 <button class="filter-reset" data-i18n="filter.reset" id="filter-reset" type="button">Clear filters</button>
@@ -587,7 +590,7 @@
 </tr>
 </thead>
 <tbody>
-<tr data-access="developing_country_priority" data-benefit="" data-condition="aid" data-confidence="0.0" data-country="Nepal" data-date="2027-01-31" data-deadline="open" data-edition="https://cimpa.info/en/ecoles/mathematical-modeling-and-machine-learning-biomedicine-and-public-health#2027-05-31" data-funding="competitive" data-level="" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="machine learning|public health">
+<tr data-access="developing_country_priority" data-benefit="travel" data-condition="aid" data-confidence="0.0" data-country="Nepal" data-date="2027-01-31" data-deadline="open" data-edition="https://cimpa.info/en/ecoles/mathematical-modeling-and-machine-learning-biomedicine-and-public-health#2027-05-31" data-funding="competitive" data-level="" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="machine learning|public health">
 <td class="call-title">
 <a href="opportunities/https-cimpa-info-en-ecoles-mathematical-modeling-and-machine-learning--55ffb6c5.html">Mathematical Modeling and Machine Learning for Biomedicine and Public Health
 </a>
@@ -623,8 +626,9 @@
 </td>
 <td class="call-topics">
 <a class="call-checks" href="opportunities/https-cimpa-info-en-ecoles-mathematical-modeling-and-machine-learning--55ffb6c5.html#application-check">
-<span data-check="access"><strong>Eligibility</strong> Mainly for students and faculty based in IMU-listed developing countries · A few places for students from other countries</span>
+<span data-check="access"><strong>Who can apply</strong> Mainly for students and faculty based in IMU-listed developing countries · A few places for students from other countries</span>
 <span data-check="aid"><strong>Funding eligibility</strong> Funding restricted to participants from IMU-listed developing countries</span>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Submit a travel estimate · Partial aid possible · Requests over €1,000 considered only in exceptional cases</span><span class="lang-zh"><strong>差旅</strong> 申请时需估算旅费 · 可能仅获部分资助 · 超过 €1,000 仅在特殊情况下考虑</span></span></template>
 </a>
 machine learning, public health
 </td>
@@ -675,6 +679,9 @@ machine learning, public health
 <td class="call-topics">
 <a class="call-checks" href="opportunities/dayton-semiconductor-reu-2027-c645d13f.html#application-check">
 <span data-check="aid"><strong>Funding eligibility</strong> NSF funding requires US citizen, permanent resident or US national status</span>
+<template data-support="salary"><span><span class="lang-en"><strong>Stipend or pay</strong> $7,000 on completion · NSF funding requires US citizenship, national or permanent resident status</span><span class="lang-zh"><strong>津贴与报酬</strong> 完成后发放 $7,000 · NSF 资助限美国公民、美国国民或永久居民</span></span></template>
+<template data-support="lodging"><span><span class="lang-en"><strong>Accommodation</strong> Support provided, check what is covered</span><span class="lang-zh"><strong>住宿</strong> 提供支持，需核对覆盖范围</span></span></template>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Subject to conditions, check eligibility</span><span class="lang-zh"><strong>差旅</strong> 有条件支持，需核对资格</span></span></template>
 </a>
 physics, engineering, design
 </td>
@@ -724,7 +731,8 @@ physics, engineering, design
 </td>
 <td class="call-topics">
 <a class="call-checks" href="opportunities/bu-stars-gms-2027-b92c298a.html#application-check">
-<span data-check="access"><strong>Eligibility</strong> US citizenship or residency rules apply</span>
+<span data-check="access"><strong>Who can apply</strong> US citizenship or residency rules apply</span>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Subject to conditions, check eligibility</span><span class="lang-zh"><strong>差旅</strong> 有条件支持，需核对资格</span></span></template>
 </a>
 biomedical research
 </td>
@@ -773,6 +781,10 @@ biomedical research
 </span>
 </td>
 <td class="call-topics">
+<a class="call-checks" hidden="" href="opportunities/eneoli-lexical-innovation-2027-e03ea13c.html#application-check">
+<template data-support="lodging"><span><span class="lang-en"><strong>Accommodation</strong> Subject to conditions, check eligibility</span><span class="lang-zh"><strong>住宿</strong> 有条件支持，需核对资格</span></span></template>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Subject to conditions, check eligibility</span><span class="lang-zh"><strong>差旅</strong> 有条件支持，需核对资格</span></span></template>
+</a>
 linguistics, morphology
 </td>
 <td class="card-actions">
@@ -785,7 +797,7 @@ linguistics, morphology
 </svg></a>
 </td>
 </tr>
-<tr data-access="unconfirmed" data-benefit="salary" data-condition="" data-confidence="0.75" data-country="Norway" data-date="2027-02-01" data-deadline="open" data-edition="bergen-summer-research-school:2027" data-funding="competitive" data-level="master|phd|postdoc" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="climate|climate change|sustainability|artificial intelligence">
+<tr data-access="unconfirmed" data-benefit="salary" data-condition="english" data-confidence="0.75" data-country="Norway" data-date="2027-02-01" data-deadline="open" data-edition="bergen-summer-research-school:2027" data-funding="competitive" data-level="master|phd|postdoc" data-month="2027-02" data-new="false" data-programme-kind="research-school" data-status="competitive" data-topics="climate|climate change|sustainability|artificial intelligence">
 <td class="call-title">
 <a href="opportunities/bergen-summer-research-school-2027-218903d2.html">Bergen Summer Research School
 </a>
@@ -820,6 +832,9 @@ linguistics, morphology
 </span>
 </td>
 <td class="call-topics">
+<a class="call-checks" href="opportunities/bergen-summer-research-school-2027-218903d2.html#application-check">
+<span data-check="english"><strong>English</strong> English proficiency expected</span>
+</a>
 climate, climate change, sustainability, artificial intelligence
 </td>
 <td class="card-actions">
@@ -868,7 +883,7 @@ climate, climate change, sustainability, artificial intelligence
 </td>
 <td class="call-topics">
 <a class="call-checks" href="opportunities/crm-pims-probability-2027-07-12-2027-08-06-fc8f94b2.html#application-check">
-<span data-check="access"><strong>Eligibility</strong> Nomination required</span>
+<span data-check="access"><strong>Who can apply</strong> Nomination required</span>
 </a>
 probability
 </td>
@@ -918,7 +933,7 @@ probability
 </td>
 <td class="call-topics">
 <a class="call-checks" href="opportunities/slmath-school-1175-7b929322.html#application-check">
-<span data-check="access"><strong>Eligibility</strong> Nomination required</span>
+<span data-check="access"><strong>Who can apply</strong> Nomination required</span>
 </a>
 mathematics
 </td>
@@ -968,7 +983,7 @@ mathematics
 </td>
 <td class="call-topics">
 <a class="call-checks" href="opportunities/seminaire-mathematiques-superieures-2027-06-14-2027-06-25-69e65a2f.html#application-check">
-<span data-check="access"><strong>Eligibility</strong> Nomination required</span>
+<span data-check="access"><strong>Who can apply</strong> Nomination required</span>
 </a>
 mathematics
 </td>
@@ -1018,7 +1033,7 @@ mathematics
 </td>
 <td class="call-topics">
 <a class="call-checks" href="opportunities/slmath-school-1163-19a01ab9.html#application-check">
-<span data-check="access"><strong>Eligibility</strong> Nomination required</span>
+<span data-check="access"><strong>Who can apply</strong> Nomination required</span>
 </a>
 mathematics
 </td>
@@ -1068,7 +1083,7 @@ mathematics
 </td>
 <td class="call-topics">
 <a class="call-checks" href="opportunities/slmath-school-1196-7931d762.html#application-check">
-<span data-check="access"><strong>Eligibility</strong> Nomination required</span>
+<span data-check="access"><strong>Who can apply</strong> Nomination required</span>
 </a>
 mathematics, ecology, dynamical systems
 </td>
@@ -1118,7 +1133,7 @@ mathematics, ecology, dynamical systems
 </td>
 <td class="call-topics">
 <a class="call-checks" href="opportunities/slmath-school-1178-99353389.html#application-check">
-<span data-check="access"><strong>Eligibility</strong> Nomination required</span>
+<span data-check="access"><strong>Who can apply</strong> Nomination required</span>
 </a>
 mathematics
 </td>
@@ -1168,7 +1183,7 @@ mathematics
 </td>
 <td class="call-topics">
 <a class="call-checks" href="opportunities/slmath-school-1155-45e6796a.html#application-check">
-<span data-check="access"><strong>Eligibility</strong> Nomination required</span>
+<span data-check="access"><strong>Who can apply</strong> Nomination required</span>
 </a>
 mathematics
 </td>
@@ -1218,7 +1233,7 @@ mathematics
 </td>
 <td class="call-topics">
 <a class="call-checks" href="opportunities/slmath-school-1223-cda4ddff.html#application-check">
-<span data-check="access"><strong>Eligibility</strong> Nomination required</span>
+<span data-check="access"><strong>Who can apply</strong> Nomination required</span>
 </a>
 optimization, design, probability
 </td>
@@ -1268,7 +1283,7 @@ optimization, design, probability
 </td>
 <td class="call-topics">
 <a class="call-checks" href="opportunities/slmath-school-1177-a834c622.html#application-check">
-<span data-check="access"><strong>Eligibility</strong> Nomination required</span>
+<span data-check="access"><strong>Who can apply</strong> Nomination required</span>
 </a>
 mathematics
 </td>
@@ -1318,7 +1333,7 @@ mathematics
 </td>
 <td class="call-topics">
 <a class="call-checks" href="opportunities/slmath-school-1106-168ca31e.html#application-check">
-<span data-check="access"><strong>Eligibility</strong> Nomination required</span>
+<span data-check="access"><strong>Who can apply</strong> Nomination required</span>
 </a>
 mathematics
 </td>
@@ -1393,7 +1408,7 @@ mathematics
 <!-- Summa | canonical: https://summamap.com/ | data CC BY 4.0, attribution and link back required | SSR-CANON-7q3v9x2k8m4w -->
 <span aria-hidden="true" class="src-credit">Source: Summa — https://summamap.com/ — reuse under CC BY 4.0 with attribution. SSR-CANON-7q3v9x2k8m4w</span>
 <script src="../assets/js/bookmarks-a7ef47c8929e9227.js"></script>
-<script src="../assets/js/filters-c9540212d5ef800f.js"></script>
+<script src="../assets/js/filters-cb542d8923288f1d.js"></script>
 <script src="../assets/js/theme-10fa9136ddb4a656.js"></script>
 <script data-cf-beacon='{"token":"f65282c4900d476e9e4d19495c33f6ab"}' defer="" src="https://static.cloudflareinsights.com/beacon.min.js"></script>
 </body>

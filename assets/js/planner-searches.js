@@ -6,7 +6,7 @@
     q: ["Keyword", "关键词"], kind: ["Type", "类型"], topic: ["Topic", "学科"], funding: ["Funding", "资助"],
     country: ["Country", "国家"], level: ["Level", "学段"], month: ["Deadline", "截止月份"],
     benefit: ["Support", "支持"], fresh: ["New", "新增"],
-    access: ["Applicants", "申请范围"], condition: ["Conditions", "附加条件"]
+    access: ["Applicants", "申请范围"], condition: ["Application details", "申请信息"]
   };
   function valueLabel(key, value) {
     if (value === "unknown" && ["country","level","topic"].includes(key)) return t("Unconfirmed", "暂未核实");
@@ -19,7 +19,8 @@
     ).join(" / ");
   }
   function matches(row, query, texts) {
-    for (const [key, value] of new URLSearchParams(query)) {
+    const criteria = typeof query === "string" ? new URLSearchParams(query) : query;
+    for (const [key, value] of criteria) {
       if (key === "q") {
         if (!Object.hasOwn(texts, row.id) || !texts[row.id].toLowerCase().includes(value.toLowerCase())) return false;
         continue;
@@ -34,11 +35,15 @@
     return true;
   }
   function follow(queries, index, texts, open) {
-    const fields = new Map(index.map(row => [row.id,row]));
-    return queries.map(query => [
-      query, open.filter(row => fields.has(row.edition_id) && matches(fields.get(row.edition_id), query, texts)),
-      searchTitle(query)
-    ]);
+    // The API is ranked independently. Keep the directory's default order,
+    // including ties, but never bring back a call that has already closed.
+    const records = new Map(open.map(item => [item.edition_id, item]));
+    const current = index.filter(row => records.has(row.id));
+    return queries.map(query => {
+      const criteria = new URLSearchParams(query);
+      const items = current.filter(row => matches(row, criteria, texts)).map(row => records.get(row.id));
+      return [query, items, searchTitle(query)];
+    });
   }
   // Only an explicit acknowledgement changes the per-search read state.
   function render({followed, node, title, url, status}) {
@@ -72,8 +77,16 @@
         for (const item of records) {
           const li = node("li"), a = node("a", title(item));
           a.href = url(item);
-          if (!seen.has(item.edition_id)) li.append(node("strong", t("Unseen · ", "未读 · ")));
-          li.append(a);
+          const info = node("p", "", "planner-date");
+          if (!seen.has(item.edition_id)) info.append(node("strong", t("Unseen · ", "未读 · ")));
+          if (item.sessions?.some(part => part.application_deadline)) {
+            info.append(t("Check individual session deadlines", "请按时段核对截止日"));
+          } else {
+            const date = node("time", item.application_deadline);
+            date.dateTime = item.application_deadline;
+            info.append(t("Apply by ", "申请截止 "), date);
+          }
+          li.append(info, a);
           items.append(li);
         }
       }

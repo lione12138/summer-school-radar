@@ -150,7 +150,7 @@
   }
 ]</script>
 <link href="https://summamap.com/en/explore.html" hreflang="x-default" rel="alternate"/><link href="https://summamap.com/en/explore.html" hreflang="en" rel="alternate"/><link href="https://summamap.com/zh/explore.html" hreflang="zh-Hans" rel="alternate"/></head>
-<body class="home-page" data-chunks='{"en": ["explore-en-5e8bbe857af266b5.json", "explore-en-38c2caa5d93a6c0a.json", "explore-en-5b92ab344ca8faf9.json", "explore-en-fb8065692bad7502.json", "explore-en-59757eb5bbf319e5.json", "explore-en-8a5afaa72476456d.json", "explore-en-d06487933862b76e.json", "explore-en-405b129db9ebf166.json", "explore-en-b91effd4f2960fcd.json", "explore-en-19bd0a483f0408e7.json", "explore-en-24d47418209e1d31.json", "explore-en-3083f1dfc55673fd.json", "explore-en-a99058e5cac251c0.json", "explore-en-e88daadb6562e857.json", "explore-en-09f54fa5d8847cf6.json"], "zh": ["explore-zh-6d8bbac260ad93d0.json", "explore-zh-9b16a2c61db5e655.json", "explore-zh-8cb3bc865d633438.json", "explore-zh-784b6ceeea4462e2.json", "explore-zh-807d6572bd7de362.json", "explore-zh-70e7cd2200a5fde7.json", "explore-zh-c5a347cc1650c3b1.json", "explore-zh-a9d71322b5e127f9.json", "explore-zh-7f140612132749ac.json", "explore-zh-8575a81fcaaef496.json", "explore-zh-c99def8df979bbd2.json", "explore-zh-a07135bc4a734957.json", "explore-zh-f925a6c477c4842f.json", "explore-zh-8c9aa23d70d463bb.json", "explore-zh-4b02437027626650.json"]}' data-directory="explore" data-index="explore-a9539c219eaa3301.json" data-language="zh" data-page="1" data-text="explore-search-ad6e7de1f64a1fe4.json">
+<body class="home-page" data-chunks='{"en": ["explore-en-5f73095379da07fa.json", "explore-en-101e7252ad8cb96c.json", "explore-en-0104a5322c64ec06.json", "explore-en-b8e37aada4b419cb.json", "explore-en-b835d2055393dc3e.json", "explore-en-77baf134e11d1be3.json", "explore-en-3a22add49c537584.json", "explore-en-3511c8670645a543.json", "explore-en-5636783dbd5f0785.json", "explore-en-1b27e84e9f0a8607.json", "explore-en-1eb0903f9ab0b216.json", "explore-en-5d282800dc73457f.json", "explore-en-e4878a27aff2ce42.json", "explore-en-9e0a10d9b6341304.json", "explore-en-09f54fa5d8847cf6.json"], "zh": ["explore-zh-0c80a050028c7019.json", "explore-zh-9950bb81cc0679bf.json", "explore-zh-a533dd9f17a6d6b1.json", "explore-zh-436ec7f8ec80756a.json", "explore-zh-cb5a1a7975596b7c.json", "explore-zh-479578a667e430b6.json", "explore-zh-3705d191a2f25d47.json", "explore-zh-ca6df5318f82116d.json", "explore-zh-9b1505069080be4c.json", "explore-zh-4ae9aacb86d1de97.json", "explore-zh-ba8fba7d02d28a2a.json", "explore-zh-9a5183983e7933ef.json", "explore-zh-ab38472b2caaa1bb.json", "explore-zh-1f102c8fac34b387.json", "explore-zh-4b02437027626650.json"]}' data-directory="explore" data-index="explore-4a6d8232ef8ef6ad.json" data-language="zh" data-page="1" data-text="explore-search-777db01f7f05f3e7.json">
 <a class="skip-link" data-i18n="nav.skip" href="#main-content">跳到主要内容</a>
 <nav aria-label="主导航" class="topbar" data-i18n-aria-label="nav.primary">
 <div class="wrap bar">
@@ -429,13 +429,16 @@
 </select>
 </div>
 <div class="filter-group filter-eligibility">
-<label for="filter-condition">年龄、学籍或资助资格</label>
+<label for="filter-condition">申请信息</label>
 <select aria-describedby="eligibility-hint" id="filter-condition">
 <option value="">不限</option>
-<option value="study">年龄或学籍条件</option>
-<option value="aid">资助资格条件</option>
+<option data-total="43" value="study">年龄或学籍条件</option>
+<option data-total="24" value="aid">资助资格条件</option>
+<option data-total="32" value="documents">申请材料</option>
+<option data-total="15" value="references">推荐人或推荐信</option>
+<option data-total="17" value="english">英语说明</option>
 </select>
-<small data-i18n="filter.eligibility" id="eligibility-hint">申请与资助条件请分别核对。范围待核实的项目仍可能有限制。</small>
+<small data-i18n="filter.eligibility" id="eligibility-hint">可按官网已说明的事项筛选。申请与资助资格请分别核对，范围待核实的项目仍可能有限制。</small>
 </div>
 <details class="filter-extra" id="filter-extra">
 <summary data-i18n="filter.extra">地点、申请阶段、截止月份与资助范围</summary>
@@ -520,14 +523,14 @@
 <label for="filter-benefit">资助范围</label>
 <select id="filter-benefit">
 <option value="">不限</option>
-<option value="lodging">住宿支持</option>
-<option value="meals">餐食支持</option>
-<option value="salary">薪资或津贴</option>
-<option value="travel">差旅支持</option>
-<option value="waiver">注册费补助或减免</option>
+<option data-total="67" value="lodging">住宿支持</option>
+<option data-total="29" value="meals">餐食支持</option>
+<option data-total="77" value="salary">薪资或津贴</option>
+<option data-total="103" value="travel">差旅支持</option>
+<option data-total="13" value="waiver">注册费补助或减免</option>
 </select>
 </div>
-<small data-i18n="filter.scope">仅匹配已明确标注的阶段和支持类型。资助名额及条件详见项目说明。</small>
+<small data-i18n="filter.scope">支持可能仅限获奖者或特定人群，也可能设有金额上限。请核对各项目的具体条件。</small>
 </details>
 <button data-i18n="save.search" data-save-filter="" hidden="" type="button">保存筛选</button>
 <button class="filter-reset" data-i18n="filter.reset" id="filter-reset" type="button">清除筛选</button>
@@ -588,7 +591,7 @@
 </tr>
 </thead>
 <tbody>
-<tr data-access="unconfirmed" data-benefit="lodging|meals" data-condition="" data-confidence="1.0" data-country="Spain" data-date="2026-12-31" data-deadline="open" data-edition="edition:6942dd4dce397163" data-funding="funded" data-level="graduate" data-month="2026-12" data-new="false" data-programme-kind="research-school" data-status="funded" data-topics="history">
+<tr data-access="unconfirmed" data-benefit="lodging|travel|meals" data-condition="" data-confidence="1.0" data-country="Spain" data-date="2026-12-31" data-deadline="open" data-edition="edition:6942dd4dce397163" data-funding="funded" data-level="graduate" data-month="2026-12" data-new="false" data-programme-kind="research-school" data-status="funded" data-topics="history">
 <td class="row-number">1</td>
 <td class="call-title">
 <a href="opportunities/17th-history-of-education-doctoral-summer-school-hedss-72dd4b08.html">第17届教育史博士暑期学校（HEDSS）
@@ -624,6 +627,11 @@
 </span>
 </td>
 <td class="call-topics">
+<a class="call-checks" hidden="" href="opportunities/17th-history-of-education-doctoral-summer-school-hedss-72dd4b08.html#application-check">
+<template data-support="lodging"><span><span class="lang-en"><strong>Accommodation</strong> Support provided, check what is covered</span><span class="lang-zh"><strong>住宿</strong> 提供支持，需核对覆盖范围</span></span></template>
+<template data-support="meals"><span><span class="lang-en"><strong>Meals</strong> Support provided, check what is covered</span><span class="lang-zh"><strong>餐食</strong> 提供支持，需核对覆盖范围</span></span></template>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Subject to conditions, check eligibility</span><span class="lang-zh"><strong>差旅</strong> 有条件支持，需核对资格</span></span></template>
+</a>
 历史学
 </td>
 <td class="card-actions">
@@ -668,10 +676,13 @@
 </td>
 <td class="call-finance" title="The NIG-INTERN2027 is not a fully-funded program. The costs will be shared between NIG and participants as follows. Costs supported by NIG The round-trip airfare between the intern’s place of residence (location of school) and Japan (actual expenses up to 200,000 JPY) Travel insurance">
 <span class="card-status">提供资助</span>
-<span>差旅资助 · 金额未说明
+<span>往返机票最高 200,000 JPY，另含旅行保险 · 住宿（39 晚约 70,000 JPY）、境内交通和生活费自理
 </span>
 </td>
 <td class="call-topics">
+<a class="call-checks" hidden="" href="opportunities/nig-intern-2027-4821784d.html#application-check">
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Round-trip flights from your place of study to Japan at actual cost up to 200,000 JPY · Travel insurance included · You pay any excess and domestic travel</span><span class="lang-zh"><strong>差旅</strong> 就学地与日本间的往返机票按实报销，最高 200,000 JPY · 含旅行保险 · 超额部分和境内交通自理</span></span></template>
+</a>
 科研训练
 </td>
 <td class="card-actions">
@@ -722,6 +733,7 @@
 <td class="call-topics">
 <a class="call-checks" href="opportunities/fields-fusrp-2027-0b8d3da8.html#application-check">
 <span data-check="access"><strong>申请范围</strong> 面向全球申请</span>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Travel support, check eligible routes and limits</span><span class="lang-zh"><strong>差旅</strong> 有差旅支持，需核对适用路线及上限</span></span></template>
 </a>
 数学、气候、人工智能、机器学习
 </td>
@@ -735,7 +747,7 @@
 </svg></a>
 </td>
 </tr>
-<tr data-access="us_status" data-benefit="salary|lodging|travel" data-condition="study" data-confidence="1.0" data-country="United States" data-date="2027-01-06" data-deadline="open" data-edition="vermont-socks-summer:2027" data-funding="funded" data-level="undergraduate" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="linguistics|computational linguistics|natural language processing|social science|digital humanities">
+<tr data-access="us_status" data-benefit="salary|lodging|travel|meals" data-condition="study" data-confidence="1.0" data-country="United States" data-date="2027-01-06" data-deadline="open" data-edition="vermont-socks-summer:2027" data-funding="funded" data-level="undergraduate" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="linguistics|computational linguistics|natural language processing|social science|digital humanities">
 <td class="row-number">4</td>
 <td class="call-title">
 <a href="opportunities/vermont-socks-summer-2027-d3541297.html">Vermont EPSCoR SOCKS 本科生研究实习
@@ -773,7 +785,11 @@
 <td class="call-topics">
 <a class="call-checks" href="opportunities/vermont-socks-summer-2027-d3541297.html#application-check">
 <span data-check="access"><strong>申请范围</strong> 须符合美国公民或居留身份要求</span>
-<span data-check="study"><strong>年龄或学籍</strong> 实习开始前已毕业者不可申请</span>
+<span data-check="study"><strong>年龄与学籍</strong> 实习开始前已毕业者不可申请</span>
+<template data-support="salary"><span><span class="lang-en"><strong>Stipend or pay</strong> $5,200 stipend</span><span class="lang-zh"><strong>津贴与报酬</strong> 津贴 $5,200</span></span></template>
+<template data-support="lodging"><span><span class="lang-en"><strong>Accommodation</strong> Free campus housing</span><span class="lang-zh"><strong>住宿</strong> 免费校内住宿</span></span></template>
+<template data-support="meals"><span><span class="lang-en"><strong>Meals</strong> Daily food allowance</span><span class="lang-zh"><strong>餐食</strong> 提供每日餐补</span></span></template>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Up to $1500</span><span class="lang-zh"><strong>差旅</strong> 最高 $1500</span></span></template>
 </a>
 语言学、计算语言学、自然语言处理、社会科学
 </td>
@@ -825,6 +841,7 @@
 <td class="call-topics">
 <a class="call-checks" href="opportunities/maglab-undergraduate-reu-2027-7fc76e03.html#application-check">
 <span data-check="access"><strong>申请范围</strong> 须符合美国公民或居留身份要求</span>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Up to $800</span><span class="lang-zh"><strong>差旅</strong> 最高 $800</span></span></template>
 </a>
 机器学习、物理学、astronomy、凝聚态物理
 </td>
@@ -875,7 +892,8 @@
 </td>
 <td class="call-topics">
 <a class="call-checks" href="opportunities/vcu-massey-popp-2027-08918e56.html#application-check">
-<span data-check="study"><strong>年龄或学籍</strong> 鼓励 VCU 医学院即将升入二年级、有志从事肿瘤研究且已确定主导师和实验室的学生申请</span>
+<span data-check="study"><strong>年龄与学籍</strong> 鼓励 VCU 医学院即将升入二年级、有志从事肿瘤研究且已确定主导师和实验室的学生申请</span>
+<template data-support="salary"><span><span class="lang-en"><strong>Stipend or pay</strong> $4,000 summer living stipend</span><span class="lang-zh"><strong>津贴与报酬</strong> 暑期生活津贴 $4,000</span></span></template>
 </a>
 肿瘤学
 </td>
@@ -927,7 +945,8 @@
 <td class="call-topics">
 <a class="call-checks" href="opportunities/seattle-childrens-sparq-2027-e1be9c3f.html#application-check">
 <span data-check="access"><strong>申请范围</strong> 须符合美国公民或居留身份要求</span>
-<span data-check="study"><strong>年龄或学籍</strong> 开始时须满 18 岁，在大西雅图地区本科、社区或技术学院就读，学业良好且将升入二至四年级。研究生、医学生和本科毕业后进修生不符合条件</span>
+<span data-check="study"><strong>年龄与学籍</strong> 开始时须满 18 岁，在大西雅图地区本科、社区或技术学院就读，学业良好且将升入二至四年级。研究生、医学生和本科毕业后进修生不符合条件</span>
+<template data-support="salary"><span><span class="lang-en"><strong>Stipend or pay</strong> $7,500 stipend</span><span class="lang-zh"><strong>津贴与报酬</strong> 津贴 $7,500</span></span></template>
 </a>
 epidemiology
 </td>
@@ -979,6 +998,9 @@ epidemiology
 <td class="call-topics">
 <a class="call-checks" href="opportunities/ohio-heritage-surf-2027-c5d28f18.html#application-check">
 <span data-check="access"><strong>申请范围</strong> 须符合美国公民或居留身份要求</span>
+<template data-support="salary"><span><span class="lang-en"><strong>Stipend or pay</strong> Living allowance of $2,240 in two payments</span><span class="lang-zh"><strong>津贴与报酬</strong> 生活津贴共 $2,240，分两次发放</span></span></template>
+<template data-support="lodging"><span><span class="lang-en"><strong>Accommodation</strong> Single room in university housing</span><span class="lang-zh"><strong>住宿</strong> 提供学校宿舍单人间</span></span></template>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Reimbursement up to $350 for flights or $250 for driving a personal vehicle to Athens</span><span class="lang-zh"><strong>差旅</strong> 乘机报销上限 $350 · 驾驶私家车前往 Athens 的报销上限 $250</span></span></template>
 </a>
 数据分析、物理学、化学、工程学
 </td>
@@ -1030,6 +1052,7 @@ epidemiology
 <td class="call-topics">
 <a class="call-checks" href="opportunities/lanl-computational-materials-school-2027-223a7bf1.html#application-check">
 <span data-check="access"><strong>申请范围</strong> 不要求美国国籍，其他条件仍须核对</span>
+<template data-support="salary"><span><span class="lang-en"><strong>Stipend or pay</strong> $15,000–$20,000 for living expenses and travel</span><span class="lang-zh"><strong>津贴与报酬</strong> 津贴 $15,000–$20,000，用于生活和差旅</span></span></template>
 </a>
 materials science、人工智能、high performance computing、物理学
 </td>
@@ -1043,7 +1066,7 @@ materials science、人工智能、high performance computing、物理学
 </svg></a>
 </td>
 </tr>
-<tr data-access="unconfirmed" data-benefit="salary|travel" data-condition="study" data-confidence="1.0" data-country="" data-date="2027-01-11" data-deadline="open" data-edition="discovery-track:c1f0c180f5182702dc0a2288d97d41af01392dcb6f3131eb44f078a5d8989f71:2027" data-funding="funded" data-level="undergraduate|master" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="funded" data-topics="artificial intelligence|bioinformatics|structural biology|neuroscience">
+<tr data-access="unconfirmed" data-benefit="salary|lodging|travel" data-condition="study" data-confidence="1.0" data-country="" data-date="2027-01-11" data-deadline="open" data-edition="discovery-track:c1f0c180f5182702dc0a2288d97d41af01392dcb6f3131eb44f078a5d8989f71:2027" data-funding="funded" data-level="undergraduate|master" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="funded" data-topics="artificial intelligence|bioinformatics|structural biology|neuroscience">
 <td class="row-number">10</td>
 <td class="call-title">
 <a href="opportunities/discovery-track-c1f0c180f5182702dc0a2288d97d41af01392dcb6f3131eb44f078-43339e4d.html">Vienna BioCenter Summer School 2027 – 开放项目
@@ -1080,7 +1103,10 @@ materials science、人工智能、high performance computing、物理学
 </td>
 <td class="call-topics">
 <a class="call-checks" href="opportunities/discovery-track-c1f0c180f5182702dc0a2288d97d41af01392dcb6f3131eb44f078-43339e4d.html#application-check">
-<span data-check="study"><strong>年龄或学籍</strong> 2027 年 6 月 30 日前（不含当日）须已完成至少 2 年大学学业，项目开始时仍须在读</span>
+<span data-check="study"><strong>年龄与学籍</strong> 2027 年 6 月 30 日前（不含当日）须已完成至少 2 年大学学业，项目开始时仍须在读</span>
+<template data-support="salary"><span><span class="lang-en"><strong>Stipend or pay</strong> Net stipend of about €820 per month</span><span class="lang-zh"><strong>津贴与报酬</strong> 每月税后津贴约 €820</span></span></template>
+<template data-support="lodging"><span><span class="lang-en"><strong>Accommodation</strong> Support provided, check what is covered</span><span class="lang-zh"><strong>住宿</strong> 提供支持，需核对覆盖范围</span></span></template>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Selected fellows · Round-trip reimbursement and a Vienna public transport card</span><span class="lang-zh"><strong>差旅</strong> 入选者可报销往返 Vienna 的差旅费，并获当地公交卡</span></span></template>
 </a>
 人工智能、生物信息学、结构生物学、神经科学
 </td>
@@ -1094,7 +1120,7 @@ materials science、人工智能、high performance computing、物理学
 </svg></a>
 </td>
 </tr>
-<tr data-access="enrolment_list" data-benefit="salary|travel" data-condition="study" data-confidence="1.0" data-country="" data-date="2027-01-11" data-deadline="open" data-edition="discovery-track:026b304e438f16ba3cf5d1d4e3bd8cb3341950609b8ed3634e0ee1928f387de3:2027" data-funding="funded" data-level="undergraduate|master" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="funded" data-topics="artificial intelligence|bioinformatics|structural biology|neuroscience">
+<tr data-access="enrolment_list" data-benefit="salary|lodging|travel" data-condition="study" data-confidence="1.0" data-country="" data-date="2027-01-11" data-deadline="open" data-edition="discovery-track:026b304e438f16ba3cf5d1d4e3bd8cb3341950609b8ed3634e0ee1928f387de3:2027" data-funding="funded" data-level="undergraduate|master" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="funded" data-topics="artificial intelligence|bioinformatics|structural biology|neuroscience">
 <td class="row-number">11</td>
 <td class="call-title">
 <a href="opportunities/discovery-track-026b304e438f16ba3cf5d1d4e3bd8cb3341950609b8ed3634e0ee1-520f4746.html">Vienna BioCenter Summer School 2027 – Talents for Future
@@ -1132,7 +1158,10 @@ materials science、人工智能、high performance computing、物理学
 <td class="call-topics">
 <a class="call-checks" href="opportunities/discovery-track-026b304e438f16ba3cf5d1d4e3bd8cb3341950609b8ed3634e0ee1-520f4746.html#application-check">
 <span data-check="access"><strong>申请范围</strong> 请核对就读国家名单</span>
-<span data-check="study"><strong>年龄或学籍</strong> 截至 2027 年 5 月 31 日须已完成至少 2 年大学学业，项目开始时仍须在读</span>
+<span data-check="study"><strong>年龄与学籍</strong> 截至 2027 年 5 月 31 日须已完成至少 2 年大学学业，项目开始时仍须在读</span>
+<template data-support="salary"><span><span class="lang-en"><strong>Stipend or pay</strong> Net stipend of about €820 per month</span><span class="lang-zh"><strong>津贴与报酬</strong> 每月税后津贴约 €820</span></span></template>
+<template data-support="lodging"><span><span class="lang-en"><strong>Accommodation</strong> Support provided, check what is covered</span><span class="lang-zh"><strong>住宿</strong> 提供支持，需核对覆盖范围</span></span></template>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Selected fellows · Round-trip reimbursement and a Vienna public transport card</span><span class="lang-zh"><strong>差旅</strong> 入选者可报销往返 Vienna 的差旅费，并获当地公交卡</span></span></template>
 </a>
 人工智能、生物信息学、结构生物学、神经科学
 </td>
@@ -1184,6 +1213,7 @@ materials science、人工智能、high performance computing、物理学
 <td class="call-topics">
 <a class="call-checks" href="opportunities/cuahsi-water-prediction-institute-2027-95c2ea93.html#application-check">
 <span data-check="access"><strong>申请范围</strong> 要求在美国院校就读 · 部分国籍或地区的申请者优先</span>
+<template data-support="travel"><span><span class="lang-en"><strong>Travel</strong> Approved round-trip expenses reimbursed</span><span class="lang-zh"><strong>差旅</strong> 报销经批准的往返差旅费</span></span></template>
 </a>
 水文学、地下水、洪水、地理空间
 </td>
@@ -1197,7 +1227,7 @@ materials science、人工智能、high performance computing、物理学
 </svg></a>
 </td>
 </tr>
-<tr data-access="us_work_authorization" data-benefit="salary" data-condition="" data-confidence="1.0" data-country="" data-date="2027-01-13" data-deadline="open" data-edition="sfi-undergraduate-complexity-research:2027" data-funding="funded" data-level="undergraduate" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="mathematics">
+<tr data-access="us_work_authorization" data-benefit="salary|lodging|meals" data-condition="" data-confidence="1.0" data-country="" data-date="2027-01-13" data-deadline="open" data-edition="sfi-undergraduate-complexity-research:2027" data-funding="funded" data-level="undergraduate" data-month="2027-01" data-new="false" data-programme-kind="summer-research" data-status="funded" data-topics="mathematics">
 <td class="row-number">13</td>
 <td class="call-title">
 <a href="opportunities/sfi-undergraduate-complexity-research-2027-08714c73.html">本科生科研体验项目
@@ -1235,6 +1265,9 @@ materials science、人工智能、high performance computing、物理学
 <td class="call-topics">
 <a class="call-checks" href="opportunities/sfi-undergraduate-complexity-research-2027-08714c73.html#application-check">
 <span data-check="access"><strong>申请范围</strong> 须具备在美国工作的资格，在美国境外就读且符合条件的学生可能获得短期 J-1 签证协助</span>
+<template data-support="salary"><span><span class="lang-en"><strong>Stipend or pay</strong> $7,000 stipend</span><span class="lang-zh"><strong>津贴与报酬</strong> 津贴 $7,000</span></span></template>
+<template data-support="lodging"><span><span class="lang-en"><strong>Accommodation</strong> Free housing during the residential stay</span><span class="lang-zh"><strong>住宿</strong> 驻校期间提供免费住宿</span></span></template>
+<template data-support="meals"><span><span class="lang-en"><strong>Meals</strong> Free meals during the residential stay</span><span class="lang-zh"><strong>餐食</strong> 驻校期间提供免费餐食</span></span></template>
 </a>
 数学
 </td>
@@ -1248,7 +1281,7 @@ materials science、人工智能、high performance computing、物理学
 </svg></a>
 </td>
 </tr>
-<tr data-access="unconfirmed" data-benefit="lodging" data-condition="" data-confidence="0.0" data-country="Japan" data-date="2027-01-14" data-deadline="open" data-edition="edition:029f090aea9d2551" data-funding="funded" data-level="undergraduate|master|phd|postdoc" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="funded" data-topics="neuroscience|psychology|philosophy|mathematics">
+<tr data-access="unconfirmed" data-benefit="lodging" data-condition="documents" data-confidence="0.0" data-country="Japan" data-date="2027-01-14" data-deadline="open" data-edition="edition:029f090aea9d2551" data-funding="funded" data-level="undergraduate|master|phd|postdoc" data-month="2027-01" data-new="false" data-programme-kind="research-school" data-status="funded" data-topics="neuroscience|psychology|philosophy|mathematics">
 <td class="row-number">14</td>
 <td class="call-title">
 <a href="opportunities/qualia-structure-summer-school-2027-bcc73d1b.html">OIST 主观体验结构暑期学校（Qualia Structure，2027）
@@ -1284,6 +1317,9 @@ materials science、人工智能、high performance computing、物理学
 </span>
 </td>
 <td class="call-topics">
+<a class="call-checks" href="opportunities/qualia-structure-summer-school-2027-bcc73d1b.html#application-check">
+<span data-check="documents"><strong>申请材料</strong> 陈述（不超过 300 词） · 简历（不超过 2 页） · 辅导课志愿 · 3–5 分钟视频</span>
+</a>
 神经科学、心理学、哲学、数学
 </td>
 <td class="card-actions">
@@ -1334,6 +1370,7 @@ materials science、人工智能、high performance computing、物理学
 <td class="call-topics">
 <a class="call-checks" href="opportunities/utokyo-esep-g-2027-c4597152.html#application-check">
 <span data-check="access"><strong>申请范围</strong> 请核对参与院校名单</span>
+<template data-support="lodging"><span><span class="lang-en"><strong>Accommodation</strong> Free accommodation provided</span><span class="lang-zh"><strong>住宿</strong> 提供免费住宿</span></span></template>
 </a>
 工程学、建筑学
 </td>
@@ -1404,7 +1441,7 @@ materials science、人工智能、high performance computing、物理学
 <!-- Summa | canonical: https://summamap.com/ | data CC BY 4.0, attribution and link back required | SSR-CANON-7q3v9x2k8m4w -->
 <span aria-hidden="true" class="src-credit">Source: Summa — https://summamap.com/ — reuse under CC BY 4.0 with attribution. SSR-CANON-7q3v9x2k8m4w</span>
 <script src="../assets/js/bookmarks-a7ef47c8929e9227.js"></script>
-<script src="../assets/js/filters-c9540212d5ef800f.js"></script>
+<script src="../assets/js/filters-cb542d8923288f1d.js"></script>
 <script src="../assets/js/theme-10fa9136ddb4a656.js"></script>
 <script data-cf-beacon='{"token":"f65282c4900d476e9e4d19495c33f6ab"}' defer="" src="https://static.cloudflareinsights.com/beacon.min.js"></script>
 </body>
