@@ -1008,7 +1008,22 @@ actual rendered detail paths for the same edition. A detail page exposes
 only where the corresponding field is available. Numbered legacy fragments
 still work. The optional browser check follows citations with scripts disabled.
 
-Rows with a known application deadline include an `Add to calendar` link in the deadline column. The link downloads a standard `.ics` all-day calendar event for the application deadline, so users can import it into Apple Calendar, Google Calendar, Outlook, or another calendar client.
+The deadline column offers Google Calendar, Outlook and ICS. For open
+editions without sessions, `site_cutoff.py` may derive an optional API
+`application_cutoff` from a cited deadline. The quote must give a matching
+day and year, time and unambiguous zone. Cards, details and the planner
+show `official` with `utc` in English or `beijing` in Chinese. Integrity
+checks compare both detail pages to the API and require a citation.
+Single and bulk exports mark one minute starting at the cutoff. Ambiguous
+times, missing zone data and multi-session schedules keep all-day events.
+Status and sorting still use the official date.
+
+Run `python -m research_school_radar.discovery_replay --fail-on-loss`
+with private `*.discovery.json` paths to compare queue selection within
+the original seat budgets. Check the caveats about missing ranking inputs.
+The report separates programmes from repeated observations and excludes
+labels added after each run. Replay runs offline without snapshot
+writes and cannot establish publication yield.
 
 The generator also writes `site/sources.html` and `site/sources.json` from
 `config/sources.yaml`. Full-scan health from `latest_scan_manifest.json` is

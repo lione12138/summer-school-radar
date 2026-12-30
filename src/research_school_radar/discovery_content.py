@@ -6,6 +6,7 @@ import re
 
 from bs4 import BeautifulSoup
 
+from .discovery_body import outside_announcement, timeline_announcement
 from .discovery_catalogue import catalogue_links
 from .eligibility import programme_audience
 from .evidence_snippets import sentence_ends
@@ -22,7 +23,7 @@ _BOILERPLATE = """
     .breadcrumbs, .breadcrumb, .related-events, .related-posts, .related-news, .other-news,
     .site-header, .site-footer, .footer-banner, .privacy-layer-container, .cookie-banner,
     .dpir-region__secondary, .dpir-news-share, .person-carousel, #marginal-section,
-    [hidden], [aria-hidden="true"], del, s
+    [hidden], del, s
 """
 _ORGANIZER = re.compile(
     r"(?i:\b(?:organi[sz]ed by|hosted by|organi[sz]ers?\s*:|is an? (?:annual )?initiative of)\s+(?:the )?)"
@@ -118,21 +119,17 @@ def prepare_discovery_page(page: Page) -> Page:
     title = clean_space(soup.title.get_text(" ")) if soup.title else ""
     for node in soup.select(_BOILERPLATE):
         node.decompose()
+    landmark = soup.select_one("main, [role=main]")
+    timeline = timeline_announcement(landmark, title)
+    for node in soup.select('[aria-hidden="true"]'):
+        node.decompose()
     main = soup.select_one("main, [role=main]")
-    # Some two-column templates leave the main landmark empty. Only use
-    # a single named programme section outside it, never the entire layout.
-    if main and not clean_space(main.get_text(" ")) and soup.body:
-        for node in soup.body.select("footer, aside, body > header, [role=contentinfo]"):
-            node.decompose()
-        for node in soup.body.find_all(style=re.compile(r"display\s*:\s*none|visibility\s*:\s*hidden", re.I)):
-            node.decompose()
-        headings = [h for h in soup.body.select("h1") if PROGRAMME_RE.search(h.get_text(" ", strip=True))]
-        if len(headings) == 1:
-            block = headings[0].find_parent(["article", "section", "div"])
-            if (block and len(block.select("h1")) == 1 and block.select_one("h2")
-                    and not block.select_one("article, [hidden]")):
-                main = block
-    main = main or soup.body or soup
+    alternate = timeline if main is landmark else None
+    if main and not alternate:
+        alternate = outside_announcement(soup, main)
+    # Empty-shell portals keep their application link in the original navigation.
+    scoped = alternate is not None and bool(timeline or main.get_text(strip=True))
+    main = alternate or main or soup.body or soup
     if main is soup.body or main is soup:
         for node in main.select("body > header, body > footer, head"):
             node.decompose()
@@ -141,7 +138,7 @@ def prepare_discovery_page(page: Page) -> Page:
     # A news article can share a page with several other announcements. Avoid
     # treating an arbitrary first card on a multi-article listing as the call.
     article = heading.find_parent("article") if heading else None
-    root = article or main.select_one("#content-section, [itemprop=articleBody]") or main
+    root = alternate or article or main.select_one("#content-section, [itemprop=articleBody]") or main
     # Some catalogues embed a second navigation tree inside the main article.
     # Only remove dense, menu-labelled link lists, never ordinary syllabus lists.
     for menu in root.select("ul"):
@@ -177,7 +174,7 @@ def prepare_discovery_page(page: Page) -> Page:
         # Limit structured dates, application URLs and later audit evidence too.
         title, content, html = isolated
     else:
-        html = page.html
+        html = str(root) if scoped else page.html
         content = clean_space(root.get_text(" "))
         if heading_text and heading_text not in content:
             content = clean_space(f"{heading_text} {content}")

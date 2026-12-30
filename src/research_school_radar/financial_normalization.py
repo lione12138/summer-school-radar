@@ -322,7 +322,8 @@ def residential_summary(candidate: Candidate) -> tuple[str, str] | None:
                 f"Housing covered · Travel to {award['country']} reimbursed · Meals, local transport and insurance at your expense",
                 "提供住宿并报销前往项目所在国的交通费 · 餐食、当地交通及保险自理",
             )
-    return None
+    from .award_summary import award_summary
+    return award_summary(candidate)
 
 
 def recommendation_funding(candidate: Candidate) -> bool:

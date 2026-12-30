@@ -1,4 +1,5 @@
 {% if show_date %}<span class="lang-en" lang="en">{{ deadline_en }}</span><span class="lang-zh" lang="zh">{{ deadline_zh or deadline_en }}</span>{% endif %}
+{% if show_date and cutoff %}{% include "components/cutoff.html" %}{% endif %}
 {% from "components/icons.html" import icon %}
 <details class="cal">
   <summary>{{ icon("calendar") }}<span data-i18n="calendar.add">Add to calendar</span></summary>

@@ -63,7 +63,10 @@ def test_same_payment_on_card_api_and_linked_checklist(school, quote, en, zh):
     assert en in item.financial_summary and zh in financial_summary_zh(item)
     record, = public_api_payload([item])["opportunities"]
     row, = [r for r in record["application_brief"] if r["key"] == "pay"]
-    assert row["en"] == record["financial_summary"] and row["zh"] == record["financial_summary_zh"]
+    assert (row["en"], row["zh"]) == payment_note(item)
+    # The card starts with the complete pay terms. Housing, meals or travel can follow.
+    for lang, key in (("en", "financial_summary"), ("zh", "financial_summary_zh")):
+        assert record[key] == row[lang] or record[key].startswith(row[lang] + " · ")
     assert row["url"] == AWARD
     doc = BeautifulSoup(render_opportunity_detail(item), "html.parser")
     assert doc.select_one('[data-check="pay"] a')["href"] == AWARD

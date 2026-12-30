@@ -259,6 +259,23 @@ def test_calendar_excludes_closed_and_stale_windows_and_keeps_sessions_separate(
     """)
 
 
+def test_calendar_includes_a_verified_clock_only_for_its_own_edition():
+    _run_script(r"""
+      const record = {application_status:'open', application_deadline:'2027-01-11',
+        application_cutoff:{utc:'2027-01-11T22:00:00Z',official:'23:00 CET',beijing:'2027-01-12 06:00'}};
+      const event = {record,date:record.application_deadline,id:'winter',index:0,title:'School',url:'https://example.edu'};
+      const result = cal.calendarFile([event],1);
+      assert.ok(result.includes('DTSTART:20270111T220000Z\r\nDTEND:20270111T220100Z'));
+      assert.ok(result.includes('TRIGGER:-P1D'));
+      assert.match(cal.timeLabel(record), /23:00 CET/);
+      for (const edit of [{sessions:[{}]}, {application_status:'closed'},
+        {application_cutoff:{...record.application_cutoff, utc:'2027-02-29T22:00:00Z'}}]) {
+        assert.equal(cal.timeLabel({...record,...edit}), '');
+        assert.match(cal.calendarFile([{...event,record:{...record,...edit}}],0), /DTSTART;VALUE=DATE:/);
+      }
+    """)
+
+
 def test_calendar_export_escapes_folds_and_obeys_reminder_setting():
     text = _run_script(r"""
       const event = {date:'2028-02-29',id:'一\r\nBAD:input',index:0,

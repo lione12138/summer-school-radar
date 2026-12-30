@@ -468,7 +468,9 @@ Pages 发布按上海时间计算日期，构建前恢复上一版的详情、�
 
 推送后，只读任务 `verify-pages` 对照构建端提供的 SHA-256 核验线上发布清单，再核对根目录、英文和中文首页，以及项目、目录和搜索三个 JSON 文件。缓存更新延迟时最多重试七次，所有文件须在同一轮匹配。检查失败可单独重试该任务，无需重新扫描或发布。手动复核时运行 `python -m research_school_radar.site_verify --release-sha256 DIGEST`，将 `DIGEST` 换成构建时保存的 `site/api/release.json` 摘要。
 
-已知 deadline 的行会生成 `Add to calendar` `.ics` 下载链接，方便导入 Apple Calendar、Google Calendar、Outlook 等日历。
+截止日期栏支持 Google Calendar、Outlook 和 ICS。对仍开放且没有分时段安排的项目，`site_cutoff.py` 从带出处的截止原文提取时刻，要求年月日与记录相符，时间和时区明确。公开 API 的可选字段 `application_cutoff` 含 `official`、`utc` 和 `beijing`。卡片、详情和申请日历保留主办方时间，英文页同时显示 UTC，中文页同时显示北京时间。发布前对照 API 校验双语详情及截止证据。单项和批量导出均从实际截止时刻开始，事件占一分钟。时刻有歧义、缺少时区数据或涉及多个时段时，保留全天提醒。开放状态和排序继续按官网日期计算。
+
+在 `python -m research_school_radar.discovery_replay --fail-on-loss` 后传入私有 `*.discovery.json` 路径，按原有名额离线比较搜索结果入选情况。比较前请查看报告标出的排序信息缺口。分别统计去重项目与跨轮观察次数，每轮排除当时尚未建档的样本。回放不写入快照，不能据此推断最终发布数。
 
 ### 自定义域名与收藏迁移
 

@@ -15,6 +15,7 @@ from .programme_sessions import (
 )
 from .site_assets import render_template
 from .site_calendar import calendar_data_url, calendar_filename, google_calendar_url, outlook_calendar_url
+from .site_cutoff import application_cutoff
 from .urls import safe_external_url
 from .utils import format_duration, sanitize_location
 
@@ -81,23 +82,28 @@ def candidate_deadline_cell(candidate: Candidate) -> str:
         candidate.deadline,
         candidate.title,
         candidate.source_url,
+        cutoff=application_cutoff(candidate),
         latest_session=any(session.application_deadline for session in candidate.sessions),
     )
 
 
-def deadline_cell(deadline: date | None, title: str, url: str, *, latest_session: bool = False, show_date: bool = True) -> str:
+def deadline_cell(
+    deadline: date | None, title: str, url: str, *, latest_session: bool = False, show_date: bool = True,
+    cutoff: dict[str, str] | None = None,
+) -> str:
     if deadline is None:
         return bilingual("uncertain", "待确认")
     safe_url = safe_external_url(url)
-    google = google_calendar_url(deadline, title, safe_url)
-    outlook = outlook_calendar_url(deadline, title, safe_url)
-    ics = calendar_data_url(deadline, title, safe_url)
+    google = google_calendar_url(deadline, title, safe_url, cutoff=cutoff)
+    outlook = outlook_calendar_url(deadline, title, safe_url, cutoff=cutoff)
+    ics = calendar_data_url(deadline, title, safe_url, cutoff=cutoff)
     filename = calendar_filename(title)
     deadline_en = f"Latest: {deadline.isoformat()}" if latest_session else deadline.isoformat()
     deadline_cn = f"最晚时段截止：{date_zh(deadline)}" if latest_session else date_zh(deadline)
     return render_template(
         "components/deadline.html",
         show_date=show_date,
+        cutoff=cutoff,
         deadline_en=deadline_en,
         deadline_zh=deadline_cn,
         google=google,

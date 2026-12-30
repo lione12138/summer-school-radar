@@ -22,6 +22,150 @@
 # corrections and exclusions may match a recurring URL without a cohort.
 require_edition_scope: true
 overrides:
+  - url: https://www.nig.ac.jp/en/students/nig-intern/
+    identity_key: nig-intern:2027
+    edition_year: 2027
+    fields:
+      detail_sections:
+      - heading: Motivation, CV and transcript
+        heading_zh: 动机陈述、简历和成绩单
+        check: documents
+        identity: nig-intern:2027
+        starts: "2027-06-14"
+        closes: "2027-01-04"
+        portal: https://www.nig.ac.jp/en/students/application-guideline/
+        text: |-
+          Write up to 500 words in English on your motivation. Upload an English CV and a scan of your latest university transcript.
+
+          Include your education from high school onward and your current year of study in the CV. If the transcript is not in English, combine it with an English or Japanese translation in one file.
+        text_zh: |-
+          用英文写一份不超过 500 词的动机陈述，并上传英文简历和最新的本科或研究生成绩单扫描件。
+
+          简历从高中教育经历写起，注明目前就读的年级。成绩单如果不是英文，须附英文或日文译本，原件和译本合并成一个文件上传。
+        source_url: https://www.nig.ac.jp/en/students/application-guideline/
+      - heading: Two letters through the NIG system
+        heading_zh: 两位老师在线提交推荐信
+        check: references
+        identity: nig-intern:2027
+        starts: "2027-06-14"
+        closes: "2027-01-04"
+        portal: https://www.nig.ac.jp/en/students/application-guideline/
+        text: |-
+          Ask two teachers before registering. Enter their names and email addresses so NIG can send each a link. Both letters are due by noon JST on January 4, 2027.
+
+          Each teacher submits a letter through the recommendation portal. NIG only accepts materials sent through its system. Check with both teachers before the cutoff.
+        text_zh: |-
+          注册前先征得两位老师同意，填写姓名和邮箱后，系统会向两人发送邀请。两封信均须在 2027 年 1 月 4 日日本时间中午 12 点前提交。
+
+          老师各自在推荐人入口提交。NIG 只接收通过系统递交的材料，不接受邮件补交。请在截止前与两位老师确认提交状态。
+        source_url: https://www.nig.ac.jp/en/students/application-guideline/
+      - heading: Passport and return flight records
+        heading_zh: 护照与返程凭证
+        text: |-
+          NIG expects to announce results by the end of February. Successful applicants will need a copy of a valid passport by early March for flight arrangements.
+
+          Keep your return boarding pass. By July 30, 2027, send NIG a copy or the stub along with the essay and questionnaire.
+        text_zh: |-
+          NIG 计划于 2 月底前公布结果。录取者需要在 3 月上旬前准备好有效护照的复印件，以便主办方安排航班。
+
+          请留存返程登机牌。2027 年 7 月 30 日前还须提交短文、问卷以及返程登机牌存根或其扫描件、照片。
+        source_url: https://www.nig.ac.jp/en/students/application-guideline/
+  - url: https://tnbrc.tulane.edu/summer-research-program
+    identity_key: tulane-tnbrc-summer:2027
+    edition_year: 2027
+    fields:
+      detail_sections:
+      - heading: Upload and arrange two kinds of transcript
+        heading_zh: 正式与非正式成绩单分开提交
+        check: documents
+        identity: tulane-tnbrc-summer:2027
+        starts: "2027-05-28"
+        closes: "2027-01-28"
+        portal: https://tnbrc.tulane.edu/summer-research-program
+        text: |-
+          Upload a cover letter, résumé and unofficial transcripts as PDFs. Ask your college to email official transcripts directly to the programme.
+
+          Address the documents to the Program Coordinator. Include your career goals, email and phone number in the letter, and list awards, accomplishments and involvement in organizations on the résumé.
+        text_zh: |-
+          在申请系统上传 PDF 版求职信、简历和非正式成绩单。另请所在学校将正式成绩单直接发到项目邮箱。
+
+          材料抬头写 Program Coordinator。信中说明职业目标，留下常用邮箱和手机号。简历中列出所获奖项、主要成果和参与组织活动的经历。
+        source_url: https://tnbrc.tulane.edu/summer-research-program
+      - heading: Two letters sent directly by email
+        heading_zh: 两封推荐信由推荐人直接发送
+        check: references
+        identity: tulane-tnbrc-summer:2027
+        starts: "2027-05-28"
+        closes: "2027-01-28"
+        portal: https://tnbrc.tulane.edu/summer-research-program
+        text: |-
+          Ask two referees to email their letters directly to summerprog_tnbrc@tulane.edu. Referees may include employers, professors or peers.
+
+          Use the same mailbox for the official transcript sent by your college. The programme asks for PDFs addressed to the Program Coordinator.
+        text_zh: |-
+          请两位推荐人各自把推荐信发至 summerprog_tnbrc@tulane.edu。推荐人可以是雇主、教授或同辈。
+
+          学校寄送正式成绩单也使用这个邮箱。项目要求提交 PDF 文件，收件人写 Program Coordinator。请尽早联系学校和推荐人。
+        source_url: https://tnbrc.tulane.edu/summer-research-program
+      - heading: Housing and daily transport in Covington
+        heading_zh: 科文顿的住宿与通勤
+        text: |-
+          Arrange your own accommodation and transport. The centre is in Covington, about 39 miles north of New Orleans.
+
+          There is no public transport around the site, and nearby roads lack sidewalks and bike paths. Check the commute to the centre before choosing where to live.
+        text_zh: |-
+          参加者须自行安排住宿和交通。研究中心位于科文顿，距新奥尔良以北约 39 英里。
+
+          中心周边没有公共交通，也缺少人行道和自行车道。确定住处之前，请先确认每天往返研究中心的交通方式。
+        source_url: https://tnbrc.tulane.edu/summer-research-program
+  - url: https://biosciences.stanford.edu/pathways/ssrp-amgen-scholars-program/
+    identity_key: stanford-ssrp-amgen:2027
+    edition_year: 2027
+    fields:
+      detail_sections:
+      - heading: Written responses, CV and transcripts
+        heading_zh: 短文、简历和成绩单
+        check: documents
+        identity: stanford-ssrp-amgen:2027
+        starts: "2027-06-19"
+        closes: "2027-02-01"
+        portal: https://biosciences.stanford.edu/pathways/ssrp-amgen-scholars-program/
+        text: |-
+          Complete the essay responses and upload your résumé or CV and unofficial college transcripts in the online application by February 1.
+
+          List your preferred research areas on the form. Stanford uses these preferences to help match students to laboratories.
+        text_zh: |-
+          请在 2 月 1 日截止前完成申请短文，在网申系统上传简历和非正式大学成绩单。
+
+          表中还要填写最感兴趣的研究方向。斯坦福会参考这些选择，为学生匹配研究兴趣相近的实验室。
+        source_url: https://biosciences.stanford.edu/pathways/ssrp-amgen-scholars-program/criteria-and-application-requirements/
+      - heading: Two letters for a complete file
+        heading_zh: 两封推荐信与申请完整性
+        check: references
+        identity: stanford-ssrp-amgen:2027
+        starts: "2027-06-19"
+        closes: "2027-02-01"
+        portal: https://biosciences.stanford.edu/pathways/ssrp-amgen-scholars-program/
+        text: |-
+          The online application must include two letters of recommendation. Check that both are in the application by the February 1 deadline.
+
+          Stanford only considers the file complete when all required items have been submitted online. Applicants can expect a status update in March.
+        text_zh: |-
+          网申材料包括两封推荐信。请在 2 月 1 日截止前确认两封信都已提交。
+
+          斯坦福要求所有申请材料在线提交齐全，申请才算完整。项目方预计在 3 月告知申请结果。
+        source_url: https://biosciences.stanford.edu/pathways/ssrp-amgen-scholars-program/criteria-and-application-requirements/
+      - heading: Funding and lab placement
+        heading_zh: 资助渠道与实验室匹配
+        text: |-
+          Use the same SSRP application for the Amgen Scholars and Stanford Medicine Dean’s Office funding routes. Stanford tells admitted students which funding source applies to them.
+
+          Both routes lead to the same programme and participation requirements. The research interests you enter help Stanford identify potential lab placements.
+        text_zh: |-
+          Amgen Scholars 和斯坦福医学院院长办公室两种资助渠道共用一份 SSRP 申请表。录取后，项目方会告知具体资助来源。
+
+          两个渠道的学员共同参加项目，须满足相同的参与要求。申请时可列出优先考虑的研究方向，供校方匹配实验室时参考。
+        source_url: https://biosciences.stanford.edu/pathways/ssrp-amgen-scholars-program/criteria-and-application-requirements/
   # The linked NSF portal closes a day before the date on the department page.
   # The only occurrence of "hybrid" is in a paper title in the bibliography.
   - identity_key: kent-mathematical-sciences-reu:2027

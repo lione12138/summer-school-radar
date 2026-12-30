@@ -2339,3 +2339,26 @@ requires current US study or employment and uses a questionnaire for
 new participants. These changes leave 16 funded editions without a
 confirmed scope. AstroAI's description of an international cohort does
 not establish a visa policy or unconditional access.
+
+## 2026-12-30 — Deadline clocks and search replay
+
+Ten of 211 open editions supplied unambiguous clocks. We kept date-based
+status and added checks for daylight saving transitions, day rollover,
+missing citations and multi-session schedules. NIG, Tulane and Stanford
+SSRP each gained two edition-bound checklist entries. The resulting 629
+entries retain every earlier check. Funding summaries for 27 editions now
+include other evidenced benefits alongside stipends.
+
+Five private captures from December 25, 26, 27, 29 and 30 contained 370
+eligible programme observations based on labels available each day.
+Twelve appeared in results, three were known and nine competed for seats.
+Current ranking selected eight versus seven originally, seven versus six
+after deduplication. A later SFU label would have inflated both totals.
+All seven published entry points survived. The earliest three captures
+lack some historical ranking hints.
+
+The EnergyEconLab timeline exposed only one milestone. The Rome announcement
+sat outside a navigation-only main element. Both pages now yield candidates
+in isolated replay. Home-institution selection dates and daily living costs
+cannot supply personal deadlines or tuition. The EAN cross-year application
+period is separate from the May event. Replayed leads still require audit.

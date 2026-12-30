@@ -66,6 +66,15 @@ _PARTICIPATION_CHARGE = re.compile(
     rf"(?:\b(?:course|registration|participation|tuition|programme) |^|[.;!]\s*)"
     rf"fees?\s*(?:is|of|:|-)?\s*(?P<price>{_COUNTRY_PRICE})", re.I,
 )
+# Flattened factsheets can run a daily living estimate into a programme
+# heading and its year. Neither that rate nor a concession for a selected
+# group establishes the ordinary course price.
+_NONSTANDARD_PRICE = re.compile(
+    r"\b(?:(?:estimated )?(?:accommodation|housing|lodging|living)(?: and living)? costs?\s*:\s*"
+    rf"(?:about |approximately )?{_COUNTRY_PRICE}\s*(?:per\s+|/)(?:day|night|week|month)\b"
+    rf"|selected (?:participants|students|applicants) pay a reduced (?:registration |participation )?fee of "
+    rf"{_COUNTRY_PRICE}(?!\w))", re.I,
+)
 _STUDENT_LABEL = (
     r"\b(?:registration|participation) fees?\b\s*[:–—-]?\s*"
     r"(?P<group>(?:(?:master['’]?s|doctoral|undergraduate|phd) )?students)\b\s*[:–—-]?\s*"
@@ -212,6 +221,9 @@ def _non_fee_payment(text: str) -> bool:
 
 
 def _without_other_payments(text: str) -> str:
+    # Keep a separator so a genuine fee on either side cannot absorb the
+    # next section's dates. Do not remove the whole unpunctuated paragraph.
+    text = _NONSTANDARD_PRICE.sub("; ", text)
     if not _OTHER_PAYMENT.search(text):
         return text
     # Remove whole non-price clauses before the looser table and student
@@ -224,7 +236,11 @@ def fee_conflicts_with_evidence(fee: str, evidence: str) -> bool:
     """Reject a bare amount taken only from a non-tuition clause by the model."""
     if _non_fee_payment(fee) or _non_fee_payment(evidence):
         return True
-    if not _OTHER_PAYMENT.search(evidence):
+    if _NONSTANDARD_PRICE.search(evidence):
+        # Require prices in the remainder, not merely a matching year.
+        retained = re.sub(r"\beuros?\b", "EUR", _without_other_payments(evidence), flags=re.I)
+        evidence = " ".join(re.findall(_COUNTRY_PRICE, retained, re.I))
+    elif not _OTHER_PAYMENT.search(evidence):
         return False
     retained = _without_other_payments(evidence)
     numbers = re.findall(r"\d+(?:[.,]\d+)*", fee)

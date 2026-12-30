@@ -67,7 +67,7 @@
     const sessions = item.sessions?.filter(s => s.application_deadline) || [];
     const dates = sessions.length ?
       sessions.map(s => [s.name, s.application_deadline].filter(Boolean).join(" · ")).join(" / ") :
-      item.application_deadline;
+      [item.application_deadline, window.SummaCalendar?.timeLabel?.(item)].filter(Boolean).join(" · ");
     return isOpen(item) ? dates : t("Closed", "已截止");
   }
   function compareTable(items) {

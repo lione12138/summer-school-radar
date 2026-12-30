@@ -23,6 +23,7 @@ from .site_components import (
     public_location_zh,
     session_details,
 )
+from .site_cutoff import application_cutoff
 from .site_evidence import (
     EVIDENCE_FIELDS as EVIDENCE_FIELDS,
     _official_evidence,
@@ -80,8 +81,9 @@ def render_opportunity_detail(
     archived = is_archive_candidate(candidate)
     unconfirmed = not archived and (candidate.is_past or candidate.deadline_status != "open")
     calendar = ""
+    cutoff = None if archived or unconfirmed else application_cutoff(candidate, evidence)
     if not archived and not unconfirmed and candidate.deadline:
-        calendar = deadline_cell(candidate.deadline, candidate.title, official, show_date=False)
+        calendar = deadline_cell(candidate.deadline, candidate.title, official, show_date=False, cutoff=cutoff)
     meta_description = seo_description(
         f"{candidate.title}. {summary} Dates: {duration}; location: {location}; "
         f"funding or fee: {financial_summary_short(candidate)}."
@@ -106,6 +108,7 @@ def render_opportunity_detail(
         programme_href=programme_href,
         edition_id=edition_identity(candidate),
         archived=archived,
+        cutoff=cutoff,
         unconfirmed=unconfirmed,
         status_class=status_class,
         status=badge,

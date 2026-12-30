@@ -102,9 +102,10 @@ _NAMED_DATE = rf"(?:{_RANGE_DAY}\s+{_MONTH_NAME}\s+20\d{{2}}|{_MONTH_NAME}\s+{_R
 _SEASON = r"(?:summer|winter|spring|autumn|fall)"
 _SCHOOL_WINDOW = re.compile(
     rf"\bapplications for (?:the )?(?:(?:(20\d{{2}}) )?{_SEASON} school (?:are|will be) accepted"
-    rf"|{_SEASON} (20\d{{2}}) (?:are|will be) open) "
-    rf"(?:from )?{_OPTIONAL_WEEKDAY}({_MONTH_NAME}\s+{_RANGE_DAY}(?:,?\s+20\d{{2}})?),?\s*{_SEP}\s*"
-    rf"{_OPTIONAL_WEEKDAY}({_MONTH_NAME}\s+{_RANGE_DAY},?\s+20\d{{2}})\b", re.I,
+    rf"|{_SEASON} (20\d{{2}}) (?:are|will be) open"
+    rf"|{_SEASON} school (20\d{{2}}) can be submitted) "
+    rf"(?:from )?{_OPTIONAL_WEEKDAY}({_NAMED_DATE}|{_MONTH_NAME}\s+{_RANGE_DAY}),?\s*{_SEP}\s*"
+    rf"{_OPTIONAL_WEEKDAY}({_NAMED_DATE})\b", re.I,
 )
 _ACCEPTED_REGISTRATION = re.compile(
     rf"\bregistration for accepted (?:applicants|students|participants) (?:will be|is) open from "
@@ -452,8 +453,8 @@ def school_application_period(text: str, event_start: date | None = None) -> tup
                  r"travel|funding|abstract|proposal|poster|faculty|teaching|late)\s+$",
                  text[max(0, match.start() - 40):match.start()], re.I):
         return None
-    named_year, season_year, first, last = match.groups()
-    edition = named_year or season_year
+    named_year, season_year, school_year, first, last = match.groups()
+    edition = named_year or season_year or school_year
     closes = _safe_parse_date(last)
     if not closes or (event_start and closes > event_start):
         return None
@@ -546,6 +547,14 @@ _PAYMENT_MILESTONE = re.compile(
     rf"(?:\s+(?:is|set|for|on|before|by|until|the|fees?|extended)){{0,5}}\s*[:–—-]?\s*"
     rf"{_OPTIONAL_WEEKDAY}(?:{_SINGLE_DATE}|{_NO_YEAR_DATE})\b", re.I,
 )
+_DECISION_MILESTONE = re.compile(
+    r"\b(?:(?:selection|decision|notification) deadline|deadline for (?:selection|decisions?|notification))\b"
+    rf"\s*(?:is\s+)?[:–—-]?\s*{_OPTIONAL_WEEKDAY}(?:{_SINGLE_DATE}|{_NO_YEAR_DATE})\b", re.I,
+)
+_ORDINAL_APPLICATION = re.compile(
+    rf"\bapplication deadline\s*:\s*(\d{{1,2}})\s?(?:st|nd|rd|th) of ({_MONTH_NAME})\b"
+    r"(?![,\s]+(?:\d|to\b|until\b)|\s*[-–—/])", re.I,
+)
 _TEACHING_PROPOSAL = re.compile(r"\b(?:course|tutorial|workshop|lecture) proposals?\b", re.I)
 _TWO_STEP_START = re.compile(r"\b(?:you )?apply(?: (?:to|for) [^.!?:;]{1,100})? in two steps\s*:", re.I)
 _TWO_STEP_END = re.compile(rf"\bboth steps must be completed by\s+({_NAMED_DATE})(?=\s*(?:[.!?]|$))", re.I)
@@ -618,6 +627,7 @@ def _all_deadlines(text: str, event_start: date | None = None) -> list[tuple[dat
     # application window. Mask it for both forward and date-first matches,
     # including yearless dates in flattened milestone lists.
     text = _PAYMENT_MILESTONE.sub(lambda match: "." * len(match[0]), text)
+    text = _DECISION_MILESTONE.sub(lambda match: "." * len(match[0]), text)
     for match in re.finditer(
         rf"\b(?:applications for summer (20\d{{2}}) are due|applications? will close on|application materials due:|"
         rf"applications must be submitted (?:before|no later than))\s+{_OPTIONAL_WEEKDAY}({_NAMED_DATE})\b",
@@ -644,6 +654,9 @@ def _all_deadlines(text: str, event_start: date | None = None) -> list[tuple[dat
             seen.add(parsed)
             found.append((parsed, clean_space(match[0])))
     for match in re.finditer(_DEADLINE_PATTERN, text, flags=re.IGNORECASE):
+        if _ORDINAL_APPLICATION.match(text, match.start()):
+            # An intervening yearless day cannot label a later full date.
+            continue
         if (period and re.match(r"applications?\s+closes?\b", match[0], re.I)
                 and re.search(rf"\b{_NAMED_DATE}\s*$", text[max(0, match.start()-32):match.start()], re.I)
                 and re.match(r"\s+applicants are notified\b", text[match.end():], re.I)):
@@ -661,6 +674,19 @@ def _all_deadlines(text: str, event_start: date | None = None) -> list[tuple[dat
             seen.add(parsed)
             found.append((parsed, clean_space(match.group(0))))
     if event_start is not None:
+        # A day written as "15th of March" needs a single dated edition.
+        # Don't map priority rounds, other cohorts or a conflicting year.
+        if (ordinal := _ORDINAL_APPLICATION.search(text)) and not re.search(
+            r"\b(?:priority|grant|funding|scholarship|early|visa|housing|travel|support)\s+$",
+            text[max(0, ordinal.start() - 28):ordinal.start()], re.I,
+        ):
+            ranges = _date_ranges(text)
+            if (len(ranges) == 1 and ranges[0][0] == event_start
+                    and not _ORDINAL_APPLICATION.search(text, ordinal.end())):
+                parsed = _infer_no_year_date(f"{ordinal[1]} {ordinal[2]}", event_start)
+                if parsed and parsed not in seen and 0 < (event_start - parsed).days <= 180:
+                    seen.add(parsed)
+                    found.append((parsed, clean_space(ordinal[0])))
         for parsed, evidence in _no_year_deadlines(text, event_start):
             if parsed and parsed not in seen:
                 seen.add(parsed)
@@ -684,6 +710,8 @@ def _no_year_deadlines(text: str, event_start: date) -> list[tuple[date, str]]:
         if parsed:
             found.append((parsed, clean_space(match.group(0))))
     for match in re.finditer(_DEADLINE_NO_YEAR_PATTERN, text, flags=re.IGNORECASE):
+        if _ORDINAL_APPLICATION.match(text, match.start()):
+            continue
         if _TEACHING_PROPOSAL.search(match[0]):
             continue
         # If the deadline phrase belongs to a date immediately before it, do

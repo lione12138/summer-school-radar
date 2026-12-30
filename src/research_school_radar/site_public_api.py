@@ -19,6 +19,7 @@ from .publication import (
     is_upcoming_candidate,
 )
 from .site_components import financial_summary_short, public_location
+from .site_cutoff import application_cutoff
 from .site_filters import support_types
 from .site_freshness import site_freshness
 from .site_paths import candidate_detail_href
@@ -109,6 +110,7 @@ def _public_record(candidate: Candidate, programme: dict[str, Any] | None) -> di
     candidate = browse_candidate(candidate)
     archived = is_archive_candidate(candidate)
     current = public_tier(candidate)
+    cutoff = None if archived else application_cutoff(candidate)
     conditions = ApplicationConditions() if archived else application_conditions(candidate)
     checklist = (ApplicationChecklist([], support_types(candidate)) if archived
                  else application_checklist(candidate, conditions=conditions))
@@ -141,6 +143,7 @@ def _public_record(candidate: Candidate, programme: dict[str, Any] | None) -> di
         **duration_bounds_fields(candidate),
         "flexible_research_dates": candidate.flexible_research_dates,
         "application_deadline": _iso(candidate.deadline),
+        **({"application_cutoff": cutoff} if cutoff else {}),
         "application_status": "closed" if archived else candidate.deadline_status,
         "access_flags": list(conditions.access),
         "application_checks": checklist.checks,

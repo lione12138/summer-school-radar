@@ -72,7 +72,7 @@
           </dd>
           {% if has_session_deadlines %}<dt data-i18n="detail.session.deadline">Latest session deadline</dt>
           {% else %}<dt data-i18n="detail.deadline">Application deadline</dt>{% endif %}
-          <dd class="deadline-value">{% if deadline_iso %}<time datetime="{{ deadline_iso }}">{{ deadline|safe }}</time>{% else %}{{ deadline|safe }}{% endif %}</dd>
+          <dd class="deadline-value">{% if deadline_iso %}<time datetime="{{ deadline_iso }}">{{ deadline|safe }}</time>{% else %}{{ deadline|safe }}{% endif %}{% if cutoff %}{% include "components/cutoff.html" %}{% endif %}</dd>
           <dt data-i18n="detail.funding">Funding / fee</dt>
           <dd class="decision-value">{{ financial_summary|safe }}</dd>
           <dt data-i18n="table.location">Location</dt>

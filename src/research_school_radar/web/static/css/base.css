@@ -147,6 +147,15 @@ nav.topbar { position: sticky; top: 0; z-index: 50; background: var(--panel); bo
 .button.primary:hover { background: var(--accent-ink); color: var(--on-accent); }
 .button.tonal { border-color: var(--control-line); color: var(--accent-ink); background: var(--panel); }
 .button.tonal:hover { border-color: var(--accent); background: var(--accent-soft); }
+.deadline-clock {
+  display: block;
+  font-size: .875rem;
+  line-height: 1.5;
+  font-weight: 600;
+  letter-spacing: normal;
+  font-variant-numeric: tabular-nums;
+}
+.deadline-clock small { display: block; font-size: .8125rem; color: var(--muted); font-weight: 500; }
 .cal { display: inline-block; position: relative; }
 .cal > summary {
   display: inline-flex; align-items: center; gap: 6px; min-height: 36px;

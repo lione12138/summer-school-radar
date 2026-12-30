@@ -20,6 +20,7 @@ class GuideChecks:
         self.evidence = {}
         self.related = {}
         self.checklists = {}
+        self.cutoffs = {}
 
     def observe(self, relative: str, doc: BeautifulSoup) -> None:
         if relative.startswith(("guides/", "en/guides/", "zh/guides/")):
@@ -35,6 +36,11 @@ class GuideChecks:
                 source = eligibility.select_one("a.eligibility-source[href]")
                 evidence["eligibility_link"] = source["href"] if source else ""
             self.evidence[relative] = evidence
+            clock = doc.select_one(".deadline-value time.deadline-clock")
+            if clock:
+                self.cutoffs[relative] = (clock.get("datetime"), clock.get_text(" ", strip=True))
+            else:
+                self.cutoffs.pop(relative, None)
             self.checklists[relative] = [
                 (row["data-check"], row.dt.get_text(strip=True) if row.dt else "",
                  value.get_text(strip=True) if (value := row.select_one("dd > span")) else "",
@@ -61,6 +67,18 @@ class GuideChecks:
                         if translated != self.checklists.get(unquote(url.removeprefix(SITE_URL)), []):
                             errors.append(f"application checklist mismatch: {url}")
                     evidence = self.evidence.get(unquote(url.removeprefix(SITE_URL)), {})
+                    if prefix:
+                        cutoff = item.get("application_cutoff")
+                        rendered = self.cutoffs.get(unquote(url.removeprefix(SITE_URL)))
+                        if cutoff:
+                            utc = cutoff["utc"]
+                            label = ("北京时间 " + cutoff["beijing"][5:] if tag == "zh-Hans"
+                                     else utc[5:16].replace("T", " ") + " UTC")
+                            if (rendered != (utc, cutoff["official"] + " " + label)
+                                    or item.get("sessions") or not evidence.get("deadline", {}).get("url")):
+                                errors.append(f"application cutoff mismatch: {url}")
+                        elif rendered or "application_cutoff" in item:
+                            errors.append(f"unexpected application cutoff: {url}")
                     for guide in select_guides(item, evidence, api["deadline_refresh_date"]):
                         if guide.anchor == "eligibility":
                             if "eligibility_link" not in evidence:
