@@ -45,6 +45,16 @@ def test_current_detail_enrichments_are_bilingual_sourced_and_edition_scoped():
         c.source_url = override['url']
         c.identity_key = override.get('identity_key', c.identity_key)
         c.start_date = date(2027, 7, 23)
+        first = override['fields']['detail_sections'][0]
+        if first.get('starts', '').startswith(('undated ', 'flexible ')):
+            binding, _, c.duration_evidence = first['starts'].partition(': ')
+            c.flexible_research_dates = binding.startswith('flexible ')
+            c.duration_days = int(binding.split()[1])
+            c.start_date = c.end_date = None
+            c.source_layer, c.registry_id = '1', c.source_url
+            c.application_link = first['portal']
+            c.evidence_sources['application_link'] = c.application_link
+            c.deadline = date.fromisoformat(first['closes'])
         result, = apply_overrides([c], [override])
         assert len(result.detail_sections) >= 3
         for section in result.detail_sections:

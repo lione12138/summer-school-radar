@@ -2,11 +2,42 @@
 from __future__ import annotations
 
 import re
+from datetime import date
 
 from .fee_extraction import _fee_currency, _parse_amount, country_tier_fee, registration_tier_fee
 from .financial_normalization import FinancialTerms, paid_room_and_board, student_exemption, student_prices
 from .localization import _tiered_fee_zh
 from .models import Candidate
+from .date_extraction import _MONTH_NAME, _safe_parse_date
+from .edition_links import _usable
+from .run_date import current_date
+
+
+def registration_window(candidate: Candidate, evidence: dict) -> tuple[str, str] | None:
+    """Use an on-site rate only when the exact fee and deadline cite the same portal."""
+    fee, deadline = evidence.get("fee", {}), evidence.get("deadline", {})
+    url = candidate.application_link
+    if (candidate.source_layer != "1" or candidate.deadline_status != "open"
+            or not candidate.registry_id or candidate.source_conflicts
+            or candidate.sessions or candidate.mode != "in-person" or not candidate.start_date
+            or not candidate.deadline or candidate.deadline >= candidate.start_date or not _usable(url)
+            or fee.get("url") != url or deadline.get("url") != url
+            or fee.get("text") != candidate.fee_evidence or deadline.get("text") != candidate.deadline_evidence
+            or any(candidate.evidence_sources.get(k) != url for k in ("fee_evidence", "deadline_evidence"))):
+        return None
+    amount = re.fullmatch(r"Late registration €([1-9]\d{0,4})", candidate.fee_evidence)
+    if not amount or candidate.fee != f"EUR {amount[1]}" or candidate.fee_eur != int(amount[1]):
+        return None
+    day = rf"({_MONTH_NAME} \d{{1,2}}, 20\d\d)"
+    period = re.fullmatch(rf"{re.escape(amount[0])} {day} [–-] {day}", candidate.deadline_evidence)
+    if not period or _safe_parse_date(period[2]) != candidate.deadline:
+        return None
+    start = _safe_parse_date(period[1])
+    if not start or not start <= current_date(date.today) <= candidate.deadline:
+        return None
+    return (f"Late in-person registration costs €{amount[1]} through {period[2]}.",
+            f"本阶段线下注册费为 {amount[1]} 欧元，截止日为 {candidate.deadline.year} 年 "
+            f"{candidate.deadline.month} 月 {candidate.deadline.day} 日。")
 
 
 def _free(fee: str, quote: str) -> tuple[str, str] | None:

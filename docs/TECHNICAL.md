@@ -1029,6 +1029,20 @@ They do not supply evidence to the checklist, overwrite approved fields or
 change the funding tier. Documents and referee instructions use separate
 checks, so a name, a letter and a certificate can carry distinct instructions.
 
+When the official listing points to a separate application guide, an editor
+can pin its exact HTTPS URL in `reviewed_form` on the matching edition rule.
+Only documents and references may use this citation. The approval is rebuilt
+from the current rule and never accepted from the saved candidate. Form IDs
+in query strings must match the registered URL exactly. For a research stay
+without fixed dates, the year, deadline, identity, timing type, duration in
+days and original duration text must match before editorial notes are used.
+This exception cannot update fees or other reviewed fields.
+
+For a time-limited in-person rate, both the amount and the closing date
+must agree with the same cited registration page. A verified future
+`registration_notice` can postpone an open listing while the corrected
+opening date awaits the normal publication audit. It cannot reopen a call.
+
 Run `python -m research_school_radar.discovery_replay --fail-on-loss`
 with private `*.discovery.json` paths to compare queue selection within
 the original seat budgets. Check the caveats about missing ranking inputs.

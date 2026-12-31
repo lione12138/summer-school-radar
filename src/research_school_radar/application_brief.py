@@ -6,7 +6,7 @@ import re
 
 from .application_board import board_notes
 from .application_conditions import ApplicationConditions, active_call, application_conditions, same_host_source
-from .application_fees import fee_note
+from .application_fees import fee_note, registration_window
 from .application_pay import package_items, payment_note
 from .application_requirements import requirements
 from .application_support import ExpenseNote, current_award, labelled_support, matching_support
@@ -117,6 +117,8 @@ def application_checklist(
     fee = evidence.get("fee", {}).get("url", "")
     funding = evidence.get("funding", {}).get("url", "")
     if same_host_source(candidate, fee) and (amount := fee_note(candidate, terms, evidence["fee"]["text"])):
+        add("fee", amount, fee)
+    elif amount := registration_window(candidate, evidence):
         add("fee", amount, fee)
     benefits = {}
     verified = False

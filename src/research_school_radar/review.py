@@ -176,14 +176,23 @@ def with_current_normalization_review(payload: dict[str, Any], candidates: list[
 
 
 def _matches(candidate: Candidate, override: dict[str, Any]) -> bool:
-    if "edition_year" in override:
-        if candidate.start_date is None or str(candidate.start_date.year) != str(override["edition_year"]):
-            return False
     identity_key = str(override.get("identity_key", "")).strip()
+    if identity_key and identity_key != candidate.identity_key:
+        return False
+    if "edition_year" in override:
+        fields = override.get("fields")
+        sections = fields.get("detail_sections") if isinstance(fields, dict) else None
+        if candidate.start_date is None or (isinstance(sections, list) and any(
+                isinstance(s, dict) and str(s.get("starts", "")).startswith(("undated ", "flexible "))
+                for s in sections)):
+            from .detail_content import matches_undated_notes
+            return matches_undated_notes(candidate, override)
+        if str(candidate.start_date.year) != str(override["edition_year"]):
+            return False
     if identity_key:
         # A URL or title can be reused by later editions and must not weaken
         # a more specific identity selector.
-        return identity_key == candidate.identity_key
+        return True
     url = str(override.get("url", "")).strip()
     if url:
         return document_key(url) == document_key(candidate.source_url)
@@ -196,8 +205,18 @@ def _matches(candidate: Candidate, override: dict[str, Any]) -> bool:
 
 def _apply_override(candidate: Candidate, override: dict[str, Any]) -> None:
     fields = override.get("fields", {})
+    if isinstance(fields, dict) and "detail_sections" in fields:
+        form = override.get("reviewed_form")
+        candidate.reviewed_form = None
+        if (isinstance(form, str) and candidate.start_date and candidate.identity_key
+                and override.get("identity_key") == candidate.identity_key
+                and override.get("edition_year") == candidate.start_date.year
+                and override.get("url") == candidate.source_url):
+            candidate.reviewed_form = (candidate.source_url, form)
     if not isinstance(fields, dict):
         fields = {key: value for key, value in override.items() if key in FIELD_NAMES}
+    if override.get("registration_notice"):
+        _apply_registration_notice(candidate, override)
     before = {key: getattr(candidate, key) for key in fields if key in FIELD_NAMES and hasattr(candidate, key)}
     for key, value in fields.items():
         if key not in FIELD_NAMES:
@@ -233,6 +252,27 @@ def _apply_override(candidate: Candidate, override: dict[str, Any]) -> None:
             candidate.summary = f"{candidate.summary} {annotation}".strip()
             if "summary_zh" not in fields:
                 candidate.summary_zh = ""
+
+
+def _apply_registration_notice(c: Candidate, rule: dict[str, Any]) -> None:
+    """An edition-specific opening can postpone a call, never reopen it or replace other evidence."""
+    import re
+    from .date_extraction import _MONTH_NAME, _safe_parse_date
+
+    quote = rule["registration_notice"]
+    if (not isinstance(quote, str) or c.source_conflicts or c.sessions or not c.deadline
+            or c.source_layer != "1" or not c.identity_key or not c.start_date
+            or c.source_url != rule.get("url") or c.registry_id != c.source_url
+            or rule.get("identity_key") != c.identity_key or rule.get("edition_year") != c.start_date.year
+            or rule.get("registration_closes") != c.deadline.isoformat()
+            or c.application_opens or c.opening_evidence or c.deadline_status != "open"):
+        return
+    match = re.fullmatch(rf"Registration opens on (\d{{1,2}} {_MONTH_NAME} 20\d\d)\.", quote)
+    opens = _safe_parse_date(match[1]) if match else None
+    if not opens or not current_date(date.today) < opens <= c.deadline < c.start_date:
+        return
+    c.application_opens, c.opening_evidence, c.deadline_status = opens, quote, "not_open"
+    c.evidence_sources["opening_evidence"] = c.source_url
 
 
 def _coerce_value(key: str, value: Any) -> Any:

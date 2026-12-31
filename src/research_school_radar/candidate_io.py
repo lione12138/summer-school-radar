@@ -14,6 +14,7 @@ _RICH_TEXT_FIELDS = {"summary", "eligibility", "summary_zh", "eligibility_zh"}
 
 def candidate_to_dict(candidate: Candidate) -> dict[str, Any]:
     raw = asdict(candidate)
+    raw.pop("reviewed_form", None)
     for key in _RICH_TEXT_FIELDS:
         raw[key] = html_to_text(str(raw.get(key, "")))
     for key in ["start_date", "end_date", "deadline", "first_seen", "application_opens"]:
@@ -39,6 +40,8 @@ def candidate_to_dict(candidate: Candidate) -> dict[str, Any]:
 def candidate_from_mapping(item: dict[str, Any]) -> Candidate:
     kwargs: dict[str, Any] = {}
     for field in fields(Candidate):
+        if field.name == "reviewed_form":
+            continue
         if field.name in item:
             value = item[field.name]
         elif field.default is not MISSING:

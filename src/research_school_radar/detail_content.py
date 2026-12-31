@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import re
 from typing import TYPE_CHECKING
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 from .edition_links import _usable
 from .urls import safe_external_url
@@ -61,14 +61,60 @@ def _host(url: str) -> str:
     return (urlsplit(url).hostname or '') if _usable(url) else ''
 
 
+def _call_host(c: Candidate, url: str) -> str:
+    """Keep exact audited form IDs and language selectors, never a redirect URL."""
+    if host := _host(url):
+        return host
+    if (c.source_layer != "1" or not c.identity_key or c.registry_id != c.source_url
+            or url not in (c.source_url, c.application_link) or not safe_external_url(url)
+            or c.evidence_sources.get("application_link") not in (c.source_url, c.application_link)):
+        return ""
+    parts = urlsplit(url)
+    if (parts.fragment or not re.fullmatch(
+            r"(?:pNid=\d+|id=[A-Za-z0-9_-]+(?:&route=shorturl)?|lang=[a-z]{2}|RF=[A-Z]+)", parts.query)):
+        return ""
+    # A university slug may include a percent-encoded non-ASCII character.
+    path = unquote(parts.path)
+    if not re.fullmatch(r"[\w./-]+", path) or path.count("/") != parts.path.count("/"):
+        return ""
+    return _host(parts._replace(path=path, query="").geturl())
+
+
+def duration_binding(c: Candidate) -> str:
+    timing = "flexible" if c.flexible_research_dates else "undated"
+    return f"{timing} {c.duration_days} days: {c.duration_evidence}"
+
+
+def matches_undated_notes(c: Candidate, rule: dict) -> bool:
+    """Without a fixed start, bind only editorial copy to the exact duration quote."""
+    fields = rule.get("fields")
+    year = rule.get("edition_year")
+    if (not isinstance(fields, dict) or not fields.keys() <= {"title_zh", "detail_sections"}
+            or rule.get("note") or rule.get("status", "update") != "update" or c.start_date or c.end_date
+            or not c.deadline or year != c.deadline.year or not c.identity_key.endswith(f":{year}")
+            or rule.get("identity_key") != c.identity_key or rule.get("url") != c.source_url):
+        return False
+    items = normalize_detail_sections(fields.get("detail_sections"))
+    return bool(items and len(items) == len(fields["detail_sections"])
+                and all(s.get("check") and _matches_call(c, s) for s in items))
+
+
 def _matches_call(c: Candidate, section: dict[str, str]) -> bool:
     if (c.source_layer not in {'1', '1.5', '2'} or c.source_conflicts or c.sessions
-            or not c.start_date or not c.deadline or c.deadline >= c.start_date
-            or c.start_date.isoformat() != section['starts'] or c.deadline.isoformat() != section['closes']
+            or not c.deadline or c.deadline.isoformat() != section['closes']
             or c.application_link != section['portal']):
         return False
-    origin, portal = _host(c.source_url), _host(c.application_link)
-    source = _host(section['source_url'])
+    if c.start_date:
+        if c.deadline >= c.start_date or c.start_date.isoformat() != section['starts']:
+            return False
+    elif (c.end_date or c.source_layer != "1" or c.registry_id != c.source_url
+          or not c.duration_days or not c.duration_evidence.strip()
+          or not c.identity_key.endswith(f":{c.deadline.year}") or section['identity'] != c.identity_key
+          or section['starts'] != duration_binding(c)
+          or section['check'] not in NARRATIVE_CHECKS | {"documents", "references"}):
+        return False
+    origin, portal = _call_host(c, c.source_url), _call_host(c, c.application_link)
+    source = _call_host(c, section['source_url'])
     if not (source and origin and portal):
         return False
     if section['identity'] and section['identity'] != c.identity_key:
@@ -77,6 +123,12 @@ def _matches_call(c: Candidate, section: dict[str, str]) -> bool:
         return bool(section['identity']) and source == origin
     if source == origin:
         return True
+    if (c.reviewed_form == (c.source_url, section["source_url"])
+            and section["check"] in {"documents", "references"}
+            and c.source_layer == "1" and c.registry_id == c.source_url == c.application_link
+            and c.evidence_sources.get("application_link") == c.source_url
+            and c.start_date and c.identity_key and section["identity"] == c.identity_key):
+        return True
     # Cross-host instructions must belong to this exact registered call.
     # A different posting on a shared application platform cannot qualify.
     return (c.source_layer == '1' and c.registry_id == c.source_url and bool(c.identity_key)
@@ -84,7 +136,7 @@ def _matches_call(c: Candidate, section: dict[str, str]) -> bool:
             and source == portal and section['check'] != 'meal_credit'
             and section['identity'] == c.identity_key
             and (section['source_url'] == c.application_link
-                 or section['source_url'] == f'https://{portal}/how-to-apply/'))
+                 or (_usable(c.application_link) and section['source_url'] == f'https://{portal}/how-to-apply/')))
 
 
 def edition_sections(c: Candidate) -> list[dict[str, str]]:

@@ -2428,6 +2428,7 @@ overrides:
   - url: https://www.ihes.fr/indico_plugin_event/2027-ihes-summer-school-local-systems-in-algebraic-geometry/
     identity_key: ihes-algebraic-geometry-local-systems:2027
     edition_year: 2027
+    reviewed_form: https://indico.math.cnrs.fr/event/17679/registrations/1712/
     fields:
       title_zh: IHES 代数几何中的局部系统暑期学校
       detail_sections:
@@ -2465,17 +2466,27 @@ overrides:
         source_url: https://www.ihes.fr/indico_plugin_event/2027-ihes-summer-school-local-systems-in-algebraic-geometry/
       - heading: CV, travel budget and scientific interests
         heading_zh: 简历、差旅预算和学术动机
+        check: documents
+        identity: ihes-algebraic-geometry-local-systems:2027
+        starts: "2027-07-05"
+        closes: "2027-02-28"
+        portal: https://www.ihes.fr/indico_plugin_event/2027-ihes-summer-school-local-systems-in-algebraic-geometry/
         text: |-
-          The IHES application form asks for your institution, PhD year and supervisor’s name on a current CV. Include an estimate of your travel costs and say how much support you have secured or been promised.
+          Submit a CV with your institution, PhD year and supervisor’s name, a statement of scientific interest and a travel budget showing any funding already secured or promised.
 
           Explain which scientific questions bring you to the school and how the training will help your career. IHES lists no registration charge. Travel support is a separate question on the application.
         text_zh: |-
-          IHES 报名表要求在最新简历中列明所在机构、博士学位年份和博士生导师姓名。还需估算差旅总费用，并注明已经落实或获得承诺的资助金额。
+          提交简历、学术兴趣陈述和差旅预算。简历需列明所在机构、博士学位年份和博士生导师姓名，预算中请注明已经落实或获得承诺的资助金额。
 
           请说明哪些学术问题吸引你参加暑校，以及课程如何帮助你今后的研究。报名页明确免注册费，差旅资助需在表中另行说明。
         source_url: https://indico.math.cnrs.fr/event/17679/registrations/1712/
       - heading: Separate email for student references
         heading_zh: 硕士生和博士生如何提交推荐信
+        check: references
+        identity: ihes-algebraic-geometry-local-systems:2027
+        starts: "2027-07-05"
+        closes: "2027-02-28"
+        portal: https://www.ihes.fr/indico_plugin_event/2027-ihes-summer-school-local-systems-in-algebraic-geometry/
         text: |-
           Master’s and doctoral students should ask one referee to email a short recommendation directly to summer-school2027@ihes.fr by 28 February 2027.
 
@@ -2593,3 +2604,2068 @@ overrides:
 
           学校列出的差旅支持对象为日本国内 J-PEAKS 合作机构的学生和博士后。其他机构的申请人暂时无法从公告确认能否获得交通补贴。
         source_url: https://www.oist.jp/conference/OCNC-2027
+  - url: https://dia.t.u-tokyo.ac.jp/esep-g/
+    identity_key: utokyo-esep-g:2027
+    edition_year: 2027
+    fields:
+      title_zh: 东京大学 2027 工学部暑期研究项目（ESEP-G）
+      detail_sections:
+      - heading: Partner universities and remaining study time
+        heading_zh: 合作院校与剩余学期要求
+        check: audience
+        identity: utokyo-esep-g:2027
+        starts: '2027-06-21'
+        closes: '2027-01-15'
+        portal: https://application.t.u-tokyo.ac.jp/esep-g/
+        text: |-
+          Only full-time students at listed partner universities may apply. By 21 June 2027 you must have completed two years of undergraduate study. You must return to your current university for at least one semester.
+
+          Check the 2027 partner list before selecting a host laboratory. A separate list gives each lab’s research topics and any extra academic requirements. Some labs interview applicants online in February.
+        text_zh: |-
+          仅限合作院校名单内的全日制学生。到 6 月 21 日开课时须已完成至少两年本科学习，项目结束后还须在当前学校继续就读至少一个学期。
+
+          先在 2027 年合作院校名单中确认本校，再查看接收实验室清单。后者分列课题及各实验室的额外学术要求，部分实验室会在 2 月安排线上面试。
+        source_url: https://dia.t.u-tokyo.ac.jp/esep-g/
+      - heading: Registration and PDF uploads
+        heading_zh: 注册、上传材料与最终确认
+        check: documents
+        identity: utokyo-esep-g:2027
+        starts: '2027-06-21'
+        closes: '2027-01-15'
+        portal: https://application.t.u-tokyo.ac.jp/esep-g/
+        text: |-
+          Choose a lab, register with a photo and retain your receipt number. Upload PDFs under My Page and click Confirm by 3 pm Japan time on 15 January 2027. Use the ESEP-G statement template.
+
+          Include official proof of enrolment, official English transcripts covering all undergraduate semesters and any graduate studies, and the passport photo page or official ID if you have no passport. Final-year students need an expected graduation date on the enrolment certificate. Include an English test report unless you meet a listed exemption.
+        text_zh: |-
+          选定实验室后备好照片并注册，保存受理编号。用 ESEP-G 指定模板填写个人陈述，在 My Page 上传 PDF，最迟于 2027 年 1 月 15 日日本时间 15 时点击 Confirm。
+
+          附正式在读证明、本科全部学期的正式英文成绩单和护照照片页。研究生还须提交研究生阶段各学期的正式英文成绩单，毕业年级的在读证明须注明预计毕业日期。暂无护照可用官方身份证件。除官网列明的豁免情形外，还需提交英语成绩。
+        source_url: https://dia.t.u-tokyo.ac.jp/esep-g/
+      - heading: One letter from your supervisor
+        heading_zh: 一封导师推荐信
+        check: references
+        identity: utokyo-esep-g:2027
+        starts: '2027-06-21'
+        closes: '2027-01-15'
+        portal: https://application.t.u-tokyo.ac.jp/esep-g/
+        text: |-
+          Register your supervisor in the separate recommendation system. Your supervisor must upload one signed letter on university letterhead by 3 pm Japan time on 20 January 2027.
+
+          The system emails the upload link to your supervisor. Both of you receive confirmation after the upload. Contact the programme immediately if the link fails. The later deadline covers the letter only.
+        text_zh: |-
+          在单独的推荐信系统中登记导师信息。导师须在 2027 年 1 月 20 日日本时间 15 时前上传一封使用学校抬头信纸并由导师签名的推荐信。
+
+          系统会将上传链接发给导师，上传成功后学生和导师都会收到确认邮件。若导师无法上传，请立即联系项目方。晚五天的截止时间仅适用于推荐信。
+        source_url: https://dia.t.u-tokyo.ac.jp/esep-g/
+      - heading: Scholarship conditions and insurance costs
+        heading_zh: 奖学金条件与保险自付费用
+        check: context
+        identity: utokyo-esep-g:2027
+        starts: '2027-06-21'
+        closes: '2027-01-15'
+        portal: https://application.t.u-tokyo.ac.jp/esep-g/
+        text: |-
+          The ¥100,000 ESEP scholarship requires full attendance, residence in the designated shared house, all required activities, a final presentation and a report. FUTI recipients cannot also claim it.
+
+          The programme provides accommodation. Budget separately for overseas travel insurance and the required liability policy. The latter costs about ¥5,000, payable on the first day.
+        text_zh: |-
+          领取 10 万日元 ESEP 奖学金须全程参加项目，入住指定合住房屋，出席所有必修活动，完成结题展示并提交报告。已获 FUTI 奖学金者不可同时领取这笔款项。
+
+          项目方提供免费住宿。境外旅行保险与指定责任保险都须自费，后者约为 5,000 日元，在项目第一天缴纳。
+        source_url: https://dia.t.u-tokyo.ac.jp/esep-g/
+  - url: https://amgenscholars.bio.cam.ac.uk/cambridge-programme/guide-applying
+    identity_key: cambridge-amgen-scholars:2027
+    edition_year: 2027
+    fields:
+      title_zh: 剑桥大学 2027 安进学者暑期研究项目
+      detail_sections:
+      - heading: Degree stage at application
+        heading_zh: 申请时的学位与年级
+        check: audience
+        identity: cambridge-amgen-scholars:2027
+        starts: '2027-07-05'
+        closes: '2027-02-01'
+        portal: https://amgenscholars.bio.cam.ac.uk/cambridge-programme/guide-applying
+        text: |-
+          Cambridge accepts second-year students in three-year bachelor’s degrees and second- or third-year students in four-year integrated courses at eligible European universities.
+
+          Applicants must be pursuing their first degree. Medical students who have yet to complete their fourth year may be considered if they meet the other criteria. The programme looks for interest in doctoral study and does not require previous research experience.
+        text_zh: |-
+          申请人须在符合条件的欧洲高校就读。三年制本科限大二学生，四年制一体化课程限第二或第三学年的学生。
+
+          申请人应在攻读首个学位。尚未读完第四学年的医学生，如符合其余条件也可获考虑。项目重视攻读博士学位的意愿，没有科研经历也可申请。
+        source_url: https://amgenscholars.bio.cam.ac.uk/cambridge-programme/eligibility
+      - heading: Securing a Cambridge supervisor
+        heading_zh: 先取得剑桥接收导师的同意
+        check: context
+        identity: cambridge-amgen-scholars:2027
+        starts: '2027-07-05'
+        closes: '2027-02-01'
+        portal: https://amgenscholars.bio.cam.ac.uk/cambridge-programme/guide-applying
+        text: |-
+          Use Find a Supervisor to identify academics accepting summer students. Write to a potential host about your interests or project idea. A CV can help introduce your background.
+
+          A Cambridge academic must agree to host you and support your project before you list them. Send only one application. Submitting several with different supervisors can put all of them at risk of rejection.
+        text_zh: |-
+          通过 Find a Supervisor 查找明确接收暑期学生的教师。联系时可以介绍自己的研究兴趣或构想，并附上简历，让对方了解你的背景。
+
+          填报导师姓名前，必须先取得这位剑桥教师同意，确认对方愿意接收你并支持拟议课题。每人只交一份申请，用不同导师分别递交多份可能导致所有申请一起被拒。
+        source_url: https://amgenscholars.bio.cam.ac.uk/cambridge-programme/guide-applying
+      - heading: Student form and attachments
+        heading_zh: 学生申请表与附件
+        check: documents
+        identity: cambridge-amgen-scholars:2027
+        starts: '2027-07-05'
+        closes: '2027-02-01'
+        portal: https://amgenscholars.bio.cam.ac.uk/cambridge-programme/guide-applying
+        text: |-
+          Submit by 11.59 pm GMT on 1 February 2027. Prepare a personal statement of up to 500 words, a one-page CV and an official transcript. Include a translation alongside any non-English original.
+
+          Explain your choice of research area, what you hope to accomplish and how this would prepare you for a research career. The transcript should identify the university and course and show marks for each module.
+        text_zh: |-
+          学生申请于 2027 年 2 月 1 日格林尼治时间 23 时 59 分截止。准备不超过 500 个英文单词的个人陈述、一页简历和正式成绩单。非英文成绩单须连同译文一起提交。
+
+          陈述中说明选择该研究方向的原因、希望在暑期完成的目标，以及这些经历如何帮助自己走上科研道路。成绩单应列明大学、在读课程名称和各门课的成绩。
+        source_url: https://amgenscholars.bio.cam.ac.uk/cambridge-programme/guide-applying
+      - heading: Two forms with different purposes
+        heading_zh: 推荐人和接收导师分别填表
+        check: references
+        identity: cambridge-amgen-scholars:2027
+        starts: '2027-07-05'
+        closes: '2027-02-01'
+        portal: https://amgenscholars.bio.cam.ac.uk/cambridge-programme/guide-applying
+        text: |-
+          Name one academic referee and your Cambridge project supervisor. The system emails each a different form after submission. Both forms are due on 5 February 2027.
+
+          The referee should know your academic work, ideally through teaching you. The Cambridge supervisor confirms support for the proposed project. Check that both received the links. Additional letters or extra referees may jeopardise your application.
+        text_zh: |-
+          填写一位学术推荐人和一位剑桥接收导师的信息。交表后，系统会分别向两人发送不同的表格，两份均须在 2027 年 2 月 5 日截止前交回。
+
+          学术推荐人应了解你的学习表现，最好是教过你的老师。剑桥接收导师则确认愿意支持该课题。提交后请确认两人均已收到链接，额外提交推荐信或增加推荐人可能影响申请。
+        source_url: https://amgenscholars.bio.cam.ac.uk/cambridge-programme/guide-applying
+  - url: https://www.pasteur.fr/en/about-us/our-missions/education/training-programs/internships-and-research-immersion/amgen-scholars-program
+    identity_key: pasteur-amgen-scholars:2027
+    edition_year: 2027
+    fields:
+      title_zh: 法国巴斯德研究所 2027 安进学者暑期研究项目
+      detail_sections:
+      - heading: Eligible years of study in Europe
+        heading_zh: 欧洲高校在读年级限制
+        check: audience
+        identity: pasteur-amgen-scholars:2027
+        starts: '2027-07-01'
+        closes: '2027-02-01'
+        portal: https://www.pasteur.fr/en/about-us/our-missions/education/training-programs/internships-and-research-immersion/amgen-scholars-program
+        text: |-
+          Applicants at eligible European universities must be in year two of a three-year bachelor’s degree or year two or three of a four-year integrated programme. Medical students must be in year three or four.
+
+          Students who can start a PhD in autumn 2027 are ineligible. You must be available for the entire programme, including the Cambridge symposium from 1 to 3 September. Prior research experience is optional.
+        text_zh: |-
+          在符合条件的欧洲高校就读时，三年制本科申请人须为二年级，四年制一体化课程申请人须为二或三年级。医学生限三年级或四年级。
+
+          已具备在 2027 年秋季入读博士课程资格的学生不符合条件。申请人须能全程参加，包括 9 月 1 日至 3 日在剑桥举行的研讨会。项目不要求已有科研经历。
+        source_url: https://www.pasteur.fr/en/about-us/our-missions/education/training-programs/internships-and-research-immersion/amgen-scholars-program
+      - heading: One topic and one application
+        heading_zh: 只选一个研究方向
+        check: documents
+        identity: pasteur-amgen-scholars:2027
+        starts: '2027-07-01'
+        closes: '2027-02-01'
+        portal: https://www.pasteur.fr/en/about-us/our-missions/education/training-programs/internships-and-research-immersion/amgen-scholars-program
+        text: |-
+          Choose one topic and submit one online application by 1 February 2027. Upload a motivation letter, a one-page CV, grades combined in one file, 2026–27 enrolment proof and ID, all as PDFs.
+
+          Explain why you want to join Institut Pasteur and what draws you to your chosen topic. Use the passport page showing your full name and nationality. EU nationals can use their national ID instead.
+        text_zh: |-
+          只选一个方向，在 2027 年 2 月 1 日截止前在线提交一份申请。上传 PDF 版动机信、一页简历、合并为单个文件的大学成绩记录、2026–27 学年在读证明和身份证明。
+
+          动机信需要说明为什么希望到巴斯德研究所学习，以及所选方向具体吸引你的地方。身份证明可用列有全名和国籍的护照页，欧盟成员国公民也可使用本国身份证。
+        source_url: https://www.pasteur.fr/en/about-us/our-missions/education/training-programs/internships-and-research-immersion/amgen-scholars-program
+      - heading: Signed letter for the application file
+        heading_zh: 随申请上传的签名推荐信
+        check: references
+        identity: pasteur-amgen-scholars:2027
+        starts: '2027-07-01'
+        closes: '2027-02-01'
+        portal: https://www.pasteur.fr/en/about-us/our-missions/education/training-programs/internships-and-research-immersion/amgen-scholars-program
+        text: |-
+          Enter one referee’s name and email on the questionnaire. Prepare one signed letter on official letterhead in PDF format. A professor or a previous internship supervisor can write it.
+
+          The application page offers an optional template. If your referee uses their own format, check that the signed copy still shows the institutional heading before including it in your upload.
+        text_zh: |-
+          在网申问卷中填写一位推荐人的姓名和邮箱。准备一封 PDF 版推荐信，须使用机构抬头信纸并由推荐人签名。可请自己的教授或以往实习期间的指导老师撰写。
+
+          官网提供了可选的推荐信模板。推荐人如使用自己的格式，上传之前请确认拿到的是带有单位抬头和推荐人签名的版本。
+        source_url: https://www.pasteur.fr/en/about-us/our-missions/education/training-programs/internships-and-research-immersion/amgen-scholars-program
+  - url: https://www.u-tokyo.ac.jp/en/prospective-students/amgen_program.html
+    identity_key: utokyo-amgen-scholars:2027
+    edition_year: 2027
+    fields:
+      title_zh: 东京大学 2027 安进学者暑期研究项目
+      detail_sections:
+      - heading: First degree and return to university
+        heading_zh: 首个学位与返校要求
+        check: audience
+        identity: utokyo-amgen-scholars:2027
+        starts: '2027-06-03'
+        closes: '2027-02-01'
+        portal: https://www.u-tokyo.ac.jp/en/prospective-students/amgen_program.html
+        text: |-
+          UTokyo accepts students pursuing their first bachelor’s degree or equivalent at an eligible institution in Asia. Complete year one before the start and return for at least a semester or quarter afterwards.
+
+          Plan for both parts of the programme. The Tokyo placement runs from 3 June to 30 July. Students travel to Kyoto on 2 August for the Asia Symposium on 3–5 August. Attendance at the symposium is required.
+        text_zh: |-
+          申请人须在符合条件的亚洲院校攻读首个学士学位或同等学历，项目开始前至少完成大一，结束后还须返校继续读至少一个学期或一个学季。
+
+          安排行程时请预留两个阶段的时间。东京的研究项目为 6 月 3 日至 7 月 30 日，8 月 2 日前往京都，8 月 3 日至 5 日参加必须出席的亚洲研讨会。
+        source_url: https://www.u-tokyo.ac.jp/en/prospective-students/amgen_program.html
+      - heading: Opening a TAO application
+        heading_zh: TAO 申请表与证明文件
+        check: documents
+        identity: utokyo-amgen-scholars:2027
+        starts: '2027-06-03'
+        closes: '2027-02-01'
+        portal: https://www.u-tokyo.ac.jp/en/prospective-students/amgen_program.html
+        text: |-
+          Use TAO with your name as it appears in your travel document. Complete the purpose statement and questionnaire. Upload unlocked PDFs of your transcript, enrolment proof, one-page CV and any English evidence.
+
+          Scan every transcript page, including notes on the back. A non-English original needs an English translation from the issuing university. If an official copy is unavailable by the deadline, UTokyo allows an unofficial record and may request an official update after shortlisting.
+        text_zh: |-
+          用旅行证件上的拼音或拉丁字母姓名注册 TAO。填写申请目的陈述和问卷，上传未加密的 PDF 版成绩单、在读证明、一页简历及适用的英语证明。
+
+          成绩单要扫描全部页面，包括背面的说明。非英文成绩单须同时附上出具学校提供的英文翻译。如截止前无法拿到正式版，东京大学允许先用非正式记录，入围后可能要求补交最新正式版。
+        source_url: https://www.u-tokyo.ac.jp/en/prospective-students/amgen_program.html
+      - heading: Two letters must arrive before you can submit
+        heading_zh: 收到两封推荐信后才能交表
+        check: references
+        identity: utokyo-amgen-scholars:2027
+        starts: '2027-06-03'
+        closes: '2027-02-01'
+        portal: https://www.u-tokyo.ac.jp/en/prospective-students/amgen_program.html
+        text: |-
+          Request two letters through TAO. At least one must come from a faculty member at your current university. Both must arrive before you submit your form by 3 pm Japan time on 1 February 2027.
+
+          Use Request in item 7 and check that both letters show Submitted. Each writer needs to save and then submit the letter. The letter should name you and carry a date and signature. Faculty should use departmental or university letterhead.
+        text_zh: |-
+          通过 TAO 邀请两位推荐人，至少一位须为在读院校教师。两封推荐信都到齐后学生才能提交申请，最终截止时间为 2027 年 2 月 1 日日本时间 15 时。
+
+          在申请表第 7 项点击 Request 发出邀请，并确认两封信都显示 Submitted。推荐人保存文件后还要点击提交。信中应写明申请人全名，由推荐人签名并注明日期，教师应使用院系或学校抬头信纸。
+        source_url: https://www.u-tokyo.ac.jp/en/prospective-students/amgen_program.html
+      - heading: When English-medium study counts
+        heading_zh: 何时可以用英文授课证明
+        check: context
+        identity: utokyo-amgen-scholars:2027
+        starts: '2027-06-03'
+        closes: '2027-02-01'
+        portal: https://www.u-tokyo.ac.jp/en/prospective-students/amgen_program.html
+        text: |-
+          If English is not your first language but your degree is taught mainly in English, UTokyo accepts a university letter, another official document or a university webpage confirming the teaching language.
+
+          You may also provide an accepted test score. For applicants whose first language is not English and whose course is not primarily taught in English, one of the listed test scores is required.
+        text_zh: |-
+          母语非英语、学位课程主要用英语授课的申请人，可用学校证明信、其他正式文件或学校官网页面说明授课语言。
+
+          这类申请人也可以选择提交东京大学认可的英语考试成绩。若母语非英语，且就读的学位课程并非主要用英语授课，则须按官网清单提交相应考试成绩。
+        source_url: https://www.u-tokyo.ac.jp/en/prospective-students/amgen_program.html
+  - url: https://www.kugd.k.kyoto-u.ac.jp/en/amgenscholars
+    identity_key: kyoto-amgen-scholars:2027
+    edition_year: 2027
+    fields:
+      title_zh: 京都大学 2027 安进学者暑期研究项目
+      detail_sections:
+      - heading: Eligibility and host laboratory choice
+        heading_zh: 在读要求与实验室选择
+        check: audience
+        identity: kyoto-amgen-scholars:2027
+        starts: '2027-06-04'
+        closes: '2027-02-01'
+        portal: https://www.kugd.k.kyoto-u.ac.jp/en/amgenscholars
+        text: |-
+          Applicants must study at a degree-granting institution in an eligible Asian location, finish at least one undergraduate year before the programme and return for a semester or quarter afterwards.
+
+          Check the Host Laboratories list for requirements specific to your preferred group. Kyoto expressly prohibits contacting prospective host faculty directly. Use the online application to explain your choice.
+        text_zh: |-
+          申请人须在符合地区要求的亚洲学位授予院校就读，项目开始前至少完成一年本科学习，结束后继续读至少一个学期或一个学季。
+
+          先在接收实验室名单中核实意向课题组的额外要求。京都大学明确禁止申请人直接联系拟接收的教师，实验室选择理由应填在网申系统中。
+        source_url: https://www.kugd.k.kyoto-u.ac.jp/wp-content/themes/kyoto_un/images/ASP2027_Application_Guidelines.pdf
+      - heading: Two statement fields and PDF evidence
+        heading_zh: 两栏申请陈述与证明材料
+        check: documents
+        identity: kyoto-amgen-scholars:2027
+        starts: '2027-06-04'
+        closes: '2027-02-01'
+        portal: https://www.kugd.k.kyoto-u.ac.jp/en/amgenscholars
+        text: |-
+          Each of the two statement fields allows 3,000 characters including spaces. Explain your lab choice, learning goals and proposed project. Upload an official transcript and English proficiency evidence as PDFs.
+
+          Add an official English translation to any non-English transcript. The guidelines list TOEFL iBT, IELTS or TOEIC results from the last two years, Cambridge English FCE or a certificate of the language of instruction. Check your entries before submitting because the form then locks.
+        text_zh: |-
+          申请陈述分为两栏，每栏最多 3,000 个字符，空格也计入。说明选择实验室的理由、学习目标和拟研究的课题。正式成绩单和英语证明须以 PDF 提交。
+
+          非英文成绩单须另附正式英文译本。指南列出的英语证明包括近两年的托福网考、雅思或托业成绩，以及剑桥英语 FCE 或授课语言证明。交表后不能修改，请先核对各栏内容。
+        source_url: https://www.kugd.k.kyoto-u.ac.jp/wp-content/themes/kyoto_un/images/ASP2027_Application_Guidelines.pdf
+      - heading: Submission triggers both letter requests
+        heading_zh: 交表后才会发出两封推荐邀请
+        check: references
+        identity: kyoto-amgen-scholars:2027
+        starts: '2027-06-04'
+        closes: '2027-02-01'
+        portal: https://www.kugd.k.kyoto-u.ac.jp/en/amgenscholars
+        text: |-
+          Get consent from two referees first. Kyoto emails their upload links only after you submit the student form. Both letters and your application must arrive by 3 pm Japan time on 1 February 2027.
+
+          Enter the two addresses carefully and leave time for each referee to upload a letter. Once the form has been submitted, you can no longer change the information you entered.
+        text_zh: |-
+          先征得两位推荐人的同意。京都大学在学生交表后才发出推荐信上传链接，两封信和学生申请须在 2027 年 2 月 1 日日本时间 15 时前全部交齐。
+
+          请先核对两位推荐人的邮箱，并提前交表，给每位推荐人留出上传时间。提交后学生无法再自行更改已填的信息。
+        source_url: https://www.kugd.k.kyoto-u.ac.jp/en/amgenscholars
+      - heading: Video for applicants who pass the first review
+        heading_zh: 通过初选后的短视频
+        check: context
+        identity: kyoto-amgen-scholars:2027
+        starts: '2027-06-04'
+        closes: '2027-02-01'
+        portal: https://www.kugd.k.kyoto-u.ac.jp/en/amgenscholars
+        text: |-
+          Kyoto expects to notify applicants who pass the first review by mid-February 2027. Those applicants must then provide a short video by the deadline in the follow-up instructions.
+
+          Use the video to introduce your strengths, explain why you chose the programme and discuss your interest in research and future career plans. Wait for the second-stage instructions before submitting it.
+        text_zh: |-
+          京都大学预计在 2027 年 2 月中旬前通知通过初选的申请人。获通知者须按后续指引，在指定期限内提交短视频。
+
+          视频需要简要介绍个人优势、申请原因、对科研的兴趣和未来职业目标。该项材料在通过初选后提交，请按第二阶段的通知操作。
+        source_url: https://www.kugd.k.kyoto-u.ac.jp/en/amgenscholars
+  - url: https://amgenscholars.com/university/national-university-of-singapore/
+    identity_key: nus-amgen-scholars:2027
+    edition_year: 2027
+    reviewed_form: https://www.dbs.nus.edu.sg/outreach/amgen-scholars-program/
+    fields:
+      title_zh: 新加坡国立大学 2027 安进学者亚洲暑期研究项目
+      detail_sections:
+      - heading: Who can apply and when projects are assigned
+        heading_zh: 在读条件与课题分配时间
+        check: audience
+        identity: nus-amgen-scholars:2027
+        starts: '2027-05-31'
+        closes: '2027-02-01'
+        portal: https://amgenscholars.com/university/national-university-of-singapore/
+        text: |-
+          NUS accepts undergraduates at eligible Asian universities who have completed a year of study by the start and will return for at least one semester or quarter. Previous research experience is optional.
+
+          NUS shares the project pool after shortlisting. Applicants rank the options, and a first choice is not guaranteed. NUS asks students to wait for this process and avoid approaching potential supervisors directly.
+        text_zh: |-
+          申请人须在符合条件的亚洲高校读本科，在开课前至少完成一年学业，项目结束后继续读至少一个学期或一个学季。没有研究经历也可以申请。
+
+          新加坡国立大学在初选后向入围者公布可选课题。学生给志愿排序，最终未必能分到第一志愿。校方要求学生等待统一分配，不要自行联系意向导师。
+        source_url: https://amgenscholars.com/university/national-university-of-singapore/
+      - heading: One ZIP upload after the NUS form
+        heading_zh: 填表后一次上传压缩包
+        check: documents
+        identity: nus-amgen-scholars:2027
+        starts: '2027-05-31'
+        closes: '2027-02-01'
+        portal: https://amgenscholars.com/university/national-university-of-singapore/
+        text: |-
+          Follow the NUS link. Prepare PDFs of your status letter, English transcript, one-page CV, personal statement and English evidence. Upload one ZIP named with your full name as instructed by email.
+
+          Use the file names in the 2027 NUS checklist. The status letter should show your degree and expected study dates. NUS recommends uploading within three days of applying and requires the documents by 1 February 2027. Separate file uploads are not accepted.
+        text_zh: |-
+          从安进学者官网进入新加坡国立大学申请页。备好在读证明、英文成绩单、一页简历、个人陈述和英语证明的 PDF。填表后按邮件指引，将文件合并为一个以本人全名命名的 ZIP 压缩包上传。
+
+          各文件按校方 2027 年清单的规则命名，在读证明要列出学位课程与预计就读起止时间。校方建议填表后三天内上传，材料最晚于 2027 年 2 月 1 日交齐，不接受分开上传的文件。
+        source_url: https://www.dbs.nus.edu.sg/outreach/amgen-scholars-program/
+      - heading: Faculty referees and their individual deadlines
+        heading_zh: 教师推荐人与各自的提交期限
+        check: references
+        identity: nus-amgen-scholars:2027
+        starts: '2027-05-31'
+        closes: '2027-02-01'
+        portal: https://amgenscholars.com/university/national-university-of-singapore/
+        text: |-
+          Nominate two faculty members who teach you or supervise your research. Use their institutional email addresses. Each receives a two-week submission window with the exact deadline in their invitation.
+
+          Each referee sends a signed letter on departmental or university letterhead independently. NUS does not notify you when a letter arrives. Check directly with both writers that they completed the upload.
+        text_zh: |-
+          请两位正在教授你所修课程或指导你研究的教师推荐，填写他们的单位邮箱。推荐人有两周提交时间，具体截止时间以各自收到的邀请邮件为准。
+
+          每位推荐人独立递交一封使用院系或学校抬头信纸并带有本人签名的推荐信。新加坡国立大学收到信后不会通知申请人，需分别向两位推荐人确认是否已交。
+        source_url: https://www.dbs.nus.edu.sg/outreach/amgen-scholars-program/
+  - url: https://amgenscholars.com/university/tsinghua-university/
+    identity_key: tsinghua-amgen-scholars:2027
+    edition_year: 2027
+    reviewed_form: https://tsinghuaamgenscholars.com/Application.html
+    fields:
+      title_zh: 清华大学 2027 安进学者暑期研究项目
+      detail_sections:
+      - heading: Two published dates for the same call
+        heading_zh: 两份官方公告的截止日期有出入
+        check: context
+        identity: tsinghua-amgen-scholars:2027
+        starts: '2027-06-04'
+        closes: '2027-02-01'
+        portal: https://amgenscholars.com/university/tsinghua-university/
+        text: |-
+          Amgen Scholars lists 1 February 2027. Tsinghua’s 2027 application notice lists 1 March. Aim to submit by the earlier date and confirm any later deadline with the programme office.
+
+          The link here opens the Amgen listing. The document and reference sections link directly to Tsinghua’s instructions. Look near the bottom of that page for the 2027 notice. An earlier paragraph still refers to 2026.
+        text_zh: |-
+          安进学者官网列出的截止日期为 2027 年 2 月 1 日，清华项目网站的 2027 年公告则写为 3 月 1 日。建议按较早的 2 月 1 日准备并递交，若要晚于该日提交，请先向项目办公室确认。
+
+          本节链接指向安进学者官网，申请材料和推荐信两栏则直接链接到清华项目网站。请查看清华页面靠近页尾的 2027 年公告，同页上方还保留着 2026 年的旧日期。
+        source_url: https://amgenscholars.com/university/tsinghua-university/
+      - heading: One email for the student file
+        heading_zh: 学生材料一次发齐
+        check: documents
+        identity: tsinghua-amgen-scholars:2027
+        starts: '2027-06-04'
+        closes: '2027-02-01'
+        portal: https://amgenscholars.com/university/tsinghua-university/
+        text: |-
+          Send all student attachments together to amgenscholars@tsinghua.edu.cn. Use your name and university location in the subject. Aim for 1 February 2027, the earlier of the two published dates.
+
+          Download the templates for personal information, open questions and the purpose statement. Include a current signed and stamped transcript listing courses and marks by year, plus any required English evidence. Check the package before sending. Tsinghua says additions and corrections by later email will not reach admissions.
+        text_zh: |-
+          学生材料一次性发至 amgenscholars@tsinghua.edu.cn，主题写姓名和当前大学所在地。两份官方公告日期不同，建议按较早的 2027 年 2 月 1 日递交。
+
+          在清华申请页下载个人信息、开放问题和申请目的陈述三个模板，附上最新的签字盖章成绩单，按学年列明课程及成绩，并按需提供英语证明。发送前核对所有附件，校方说明后续邮件补交或更正的内容不会转交招生办公室。
+        source_url: https://tsinghuaamgenscholars.com/Application.html
+      - heading: Separate address for the two referees
+        heading_zh: 两封推荐信的专用邮箱
+        check: references
+        identity: tsinghua-amgen-scholars:2027
+        starts: '2027-06-04'
+        closes: '2027-02-01'
+        portal: https://amgenscholars.com/university/tsinghua-university/
+        text: |-
+          Two referees must each send a signed letter on professional letterhead from their institutional account to aspreference@tsinghua.edu.cn. The subject should include the referee’s name and yours.
+
+          Each letter should identify you by your full name. Ask each referee to include their full name, title, institution, postal address, telephone number and email address at the end. The programme sends the letter status to the writers.
+        text_zh: |-
+          两位推荐人分别用单位邮箱将带机构抬头及本人签名的推荐信发送到 aspreference@tsinghua.edu.cn，邮件主题依次写推荐人和申请人的姓名。
+
+          推荐信正文须写明申请人全名。信末要列出推荐人全名、职务、所在机构、通信地址、电话和电子邮箱。项目方会将提交状态通知推荐人。
+        source_url: https://tsinghuaamgenscholars.com/Application.html
+  - url: https://socks.w3.uvm.edu/socks/undergrad
+    identity_key: vermont-socks-summer:2027
+    edition_year: 2027
+    fields:
+      title_zh: 佛蒙特大学 2027 SOCKS 本科生暑期科研实习
+      detail_sections:
+      - heading: Enrolment and graduation date
+        heading_zh: 在读身份与毕业时间
+        check: audience
+        identity: vermont-socks-summer:2027
+        starts: '2027-05-24'
+        closes: '2027-01-06'
+        portal: https://uvm.edu/socks/node/81
+        text: |-
+          Applicants must be US citizens or permanent residents enrolled at a college or university. Graduating before the internship starts on 24 May 2027 rules out participation.
+
+          The team looks for students interested in a STEM or social science career. Check the 2027 project and mentor list for current choices. The examples on the main page describe past research.
+        text_zh: |-
+          申请人须为在高校就读的美国公民或永久居民。若在 2027 年 5 月 24 日实习开始前已毕业，则不符合申请条件。
+
+          项目面向有意从事理工科或社会科学工作的学生。选题时请查看官网所附的 2027 年课题与导师名单，页面列举的往届研究仅供参考。
+        source_url: https://socks.w3.uvm.edu/socks/undergrad
+      - heading: Two short essays and a transcript
+        heading_zh: 两篇短文与成绩单
+        check: documents
+        identity: vermont-socks-summer:2027
+        starts: '2027-05-24'
+        closes: '2027-01-06'
+        portal: https://uvm.edu/socks/node/81
+        text: |-
+          Submit an unofficial transcript and two short essays by 11:59 pm Eastern Time on 6 January 2027. One essay describes your research interests. The other explains what you hope to gain.
+
+          SOCKS teams use text and other data to study stories across society, economics and health. Use the two essays to distinguish the question you want to investigate from the skills you would like to develop.
+        text_zh: |-
+          申请于 2027 年 1 月 6 日美国东部时间 23 时 59 分截止。准备一份非正式成绩单和两篇短文，分别介绍研究兴趣和希望从实习中学到什么。
+
+          SOCKS 团队利用文本等数据研究社会、经济和健康领域中的叙事。写作时可在第一篇说明想研究的问题，在第二篇说明希望通过实习掌握的技能。
+        source_url: https://socks.w3.uvm.edu/socks/undergrad
+      - heading: Faculty letter and interview schedule
+        heading_zh: 教师推荐信与面试安排
+        check: references
+        identity: vermont-socks-summer:2027
+        starts: '2027-05-24'
+        closes: '2027-01-06'
+        portal: https://uvm.edu/socks/node/81
+        text: |-
+          Ask a faculty member for one recommendation letter. The programme lists it with the application materials and gives no separate, later deadline for letters.
+
+          Interview invitations go out in early February, with interviews in mid-February. Applicants can expect placement decisions or notices that no place was available in late February or March.
+        text_zh: |-
+          申请需要一封高校教师推荐信。官网将推荐信列入申请材料，未另列较晚的收信日期，请提前联系老师。
+
+          项目组计划在 2 月上旬发出面试邀请，2 月中旬面试。2 月下旬至 3 月通知课题分配结果，未获安排的申请人也将在这一阶段收到通知。
+        source_url: https://socks.w3.uvm.edu/socks/undergrad
+      - heading: Living in Burlington for ten weeks
+        heading_zh: 伯灵顿十周实习的生活安排
+        check: context
+        identity: vermont-socks-summer:2027
+        starts: '2027-05-24'
+        closes: '2027-01-06'
+        portal: https://uvm.edu/socks/node/81
+        text: |-
+          Interns receive $5,200 over ten weeks, free campus housing and a daily food allowance. The travel grant covers up to $1,500, and the team helps plan travel to Vermont and back.
+
+          The full-time placement takes place at the University of Vermont in Burlington. Interns present their results at the student symposium and submit a paper by 30 July, the last day.
+        text_zh: |-
+          十周实习津贴共 5,200 美元，另有免费校内住宿和每日餐补。往返差旅补助上限为 1,500 美元，团队会协助规划行程。
+
+          学生在伯灵顿的佛蒙特大学校园全职参加研究。实习后期须在学生研究研讨会上报告成果，并最迟在实习最后一天 7 月 30 日提交论文。
+        source_url: https://socks.w3.uvm.edu/socks/undergrad
+  - url: https://www.masseycancercenter.org/education-and-training/graduate-and-md-programs/popp/
+    identity_key: vcu-massey-popp:2027
+    edition_year: 2027
+    fields:
+      title_zh: 弗吉尼亚联邦大学 2027 James D. Popp 医学生癌症研究项目
+      detail_sections:
+      - heading: The summer after the first year of medical school
+        heading_zh: 医学院一年级结束后的暑假
+        check: audience
+        identity: vcu-massey-popp:2027
+        starts: '2027-06-07'
+        closes: '2027-01-08'
+        portal: https://masseycrtec.vcu.edu/
+        text: |-
+          This fellowship is for Virginia Commonwealth University (VCU) medical students taking part in the summer after their first year.
+
+          Massey welcomes students who are new to research. The programme focuses on how cancer research can address problems that medical students encounter in clinical care.
+        text_zh: |-
+          项目面向弗吉尼亚联邦大学（VCU）的医学生，参加时间是完成医学院第一学年后的暑假。
+
+          Massey 癌症中心也欢迎尚无科研经历的医学生。项目关注如何通过癌症研究解决临床问题，适合想从临床观察出发接触科研的同学。
+        source_url: https://www.masseycancercenter.org/education-and-training/graduate-and-md-programs/popp/
+      - heading: Accessing the Massey application portal
+        heading_zh: 如何进入 Massey 申请系统
+        check: documents
+        identity: vcu-massey-popp:2027
+        starts: '2027-06-07'
+        closes: '2027-01-08'
+        portal: https://masseycrtec.vcu.edu/
+        text: |-
+          Register for a CRTEC account or sign in with an existing account to access the application portal. The public sign-in page does not list the documents required for individual fellowships.
+
+          Check the programme-specific instructions after signing in. If you have trouble accessing the application, email the cancer research training team at mcccrtec@vcu.edu.
+        text_zh: |-
+          首次申请须注册 CRTEC 账号，已有账号可直接登录。公开的登录页没有列出各个研究项目所需的申请材料。
+
+          登录后请核对 James D. Popp 项目的具体申请要求。如无法进入申请系统，可发邮件至 mcccrtec@vcu.edu 联系癌症研究培训团队。
+        source_url: https://masseycrtec.vcu.edu/
+      - heading: Application window and time in Richmond
+        heading_zh: 申请窗口与里士满研究日程
+        check: context
+        identity: vcu-massey-popp:2027
+        starts: '2027-06-07'
+        closes: '2027-01-08'
+        portal: https://masseycrtec.vcu.edu/
+        text: |-
+          Massey accepts applications from 16 November 2026 through 8 January 2027. The research period in Richmond, Virginia runs from 7 June to 30 July 2027.
+
+          The fellowship announcement lists the city and dates but gives no stipend amount or housing terms. Ask MCCCRTEC@vcu.edu about these costs before arranging your summer stay.
+        text_zh: |-
+          申请窗口为 2026 年 11 月 16 日至 2027 年 1 月 8 日。研究活动在美国弗吉尼亚州里士满进行，时间为 6 月 7 日至 7 月 30 日。
+
+          项目公告列出了地点和日程，未注明津贴金额或住宿安排。计划暑期住宿前，可通过 MCCCRTEC@vcu.edu 向项目组确认生活开支及支持情况。
+        source_url: https://www.masseycancercenter.org/education-and-training/graduate-and-md-programs/popp/
+  - url: https://www.seattlechildrens.org/research/centers-programs/child-health-behavior-and-development/sparq/
+    identity_key: seattle-childrens-sparq:2027
+    edition_year: 2027
+    fields:
+      title_zh: 西雅图儿童医院 2027 SPARQ 本科生疼痛与神经健康研究实习
+      detail_sections:
+      - heading: Greater Seattle enrolment is required
+        heading_zh: 须在大西雅图地区就读
+        check: audience
+        identity: seattle-childrens-sparq:2027
+        starts: '2027-06-14'
+        closes: '2027-01-08'
+        portal: https://www.seattlechildrens.org/research/centers-programs/child-health-behavior-and-development/sparq/application-guidelines/
+        text: |-
+          Applicants must attend a greater Seattle college or university in good standing and be entering year two, three or four. Living locally only for the summer does not qualify.
+
+          Community and technical colleges count. You must be a US citizen or permanent resident, at least 18 by 14 June and able to commute throughout. Graduate, medical and post-baccalaureate students are ineligible.
+        text_zh: |-
+          申请人须在大西雅图地区的高校正常就读，即将升入二、三或四年级。仅暑期在当地居住不符合条件。
+
+          社区学院和技术学院学生也可申请。申请人须为美国公民或永久居民，到 6 月 14 日已满 18 岁，且全程能到场。研究生、医学院学生和本科毕业后进修的学生不符合条件。
+        source_url: https://www.seattlechildrens.org/research/centers-programs/child-health-behavior-and-development/sparq/application-guidelines/
+      - heading: Page limits and three mentor choices
+        heading_zh: 材料页数与三位导师志愿
+        check: documents
+        identity: seattle-childrens-sparq:2027
+        starts: '2027-06-14'
+        closes: '2027-01-08'
+        portal: https://www.seattlechildrens.org/research/centers-programs/child-health-behavior-and-development/sparq/application-guidelines/
+        text: |-
+          Prepare a résumé of up to two pages and a single-spaced personal statement of up to one page. Explain your interest in SPARQ and your plans for advanced study.
+
+          Describe your research background and how your work could improve community health. Select your research interests and three prospective mentors. SPARQ will try to match you with one of them.
+        text_zh: |-
+          简历最多两页，个人陈述最多一页，采用单倍行距。请说明为什么想参加 SPARQ，以及未来的深造计划。
+
+          陈述中还要介绍自己的研究背景，以及希望怎样通过研究改善社区健康。申请时选出感兴趣的方向和三位导师，项目组会尽力按志愿匹配。
+        source_url: https://www.seattlechildrens.org/research/centers-programs/child-health-behavior-and-development/sparq/application-guidelines/
+      - heading: Upload one professional letter with the form
+        heading_zh: 随申请表上传一封专业推荐信
+        check: references
+        identity: seattle-childrens-sparq:2027
+        starts: '2027-06-14'
+        closes: '2027-01-08'
+        portal: https://www.seattlechildrens.org/research/centers-programs/child-health-behavior-and-development/sparq/application-guidelines/
+        text: |-
+          Upload the letter yourself with your application. Both are due by 11:59 pm Pacific time on 8 January 2027. Late applications are excluded.
+
+          Give the referee several weeks. Suitable choices include a science professor, supervisor, coach or other mentor. The programme advises against asking relatives or friends.
+        text_zh: |-
+          推荐信由申请人随申请表一并上传。两者都须在 2027 年 1 月 8 日美国太平洋时间 23 时 59 分前提交，逾期不受理。
+
+          请提前数周联系推荐人。可请理科教授、工作主管、教练或其他导师撰写，项目方不建议请亲属或朋友担任推荐人。
+        source_url: https://www.seattlechildrens.org/research/centers-programs/child-health-behavior-and-development/sparq/application-guidelines/
+      - heading: Seattle transport and the research symposium
+        heading_zh: 西雅图通勤与研究成果展示
+        check: context
+        identity: seattle-childrens-sparq:2027
+        starts: '2027-06-14'
+        closes: '2027-01-08'
+        portal: https://www.seattlechildrens.org/research/centers-programs/child-health-behavior-and-development/sparq/application-guidelines/
+        text: |-
+          Students receive $7,500 and an ORCA public transport card for local trips. You arrange your own travel and attend activities in person.
+
+          Over nine weeks, a mentor at Seattle Children’s or the University of Washington guides the project. A clinical observation day is optional. Students present their findings at the summer poster session.
+        text_zh: |-
+          学生可获得 7,500 美元津贴和一张用于西雅图地区公共交通的 ORCA 卡。出行由本人安排，须到场参加项目活动。
+
+          九周内，学生跟随西雅图儿童医院或华盛顿大学的导师开展课题研究，可以选择参加临床跟诊观摩，并在暑期结题研讨会上通过海报展示研究结果。
+        source_url: https://www.seattlechildrens.org/research/centers-programs/child-health-behavior-and-development/sparq/
+  - url: https://www.ohio.edu/medicine/med-education/pre-med-education/summer-programs/surf
+    identity_key: ohio-heritage-surf:2027
+    edition_year: 2027
+    fields:
+      title_zh: 俄亥俄大学 Heritage 医学院 2027 本科生暑期科研项目（SURF）
+      detail_sections:
+      - heading: Science coursework and MCAT policy
+        heading_zh: 理科先修课程与 MCAT 要求
+        check: audience
+        identity: ohio-heritage-surf:2027
+        starts: '2027-06-01'
+        closes: '2027-01-10'
+        portal: https://www.ohio.edu/medicine/med-education/pre-med-education/summer-programs/surf
+        text: |-
+          Applicants must be US citizens or permanent residents with a science GPA of at least 3.0. College coursework must include a year each of general chemistry, organic chemistry, biology and physics.
+
+          SURF favours rising seniors and recent graduates. Promising juniors may apply. The programme encourages a semester of research experience. An MCAT score is optional for SURF, with preference at 500 or above.
+        text_zh: |-
+          申请人须为美国公民或永久居民，理科课程 GPA 至少为 3.0。大学阶段的普通化学、有机化学、生物和物理各须修满一年。
+
+          项目优先考虑即将升入本科最后一年的学生和应届毕业生，优秀的大三学生也可申请。学校鼓励有一学期研究经历者报名。参加 SURF 无须提供 MCAT 成绩，达到 500 分者优先。
+        source_url: https://www.ohio.edu/medicine/med-education/pre-med-education/summer-programs/surf
+      - heading: Official records and mentor preferences
+        heading_zh: 正式成绩单与导师志愿
+        check: documents
+        identity: ohio-heritage-surf:2027
+        starts: '2027-06-01'
+        closes: '2027-01-10'
+        portal: https://www.ohio.edu/medicine/med-education/pre-med-education/summer-programs/surf
+        text: |-
+          Arrange official transcripts from every postsecondary institution you attended. Rank up to five faculty mentors in the application portal.
+
+          Heritage College accepts transcripts and letters by US mail, Interfolio, VirtualEvals or direct email to ou-hcom@ohio.edu. Apply by 10 January 2027. Decisions arrive by email by 1 February.
+        text_zh: |-
+          须请高中毕业后就读过的每所院校提供正式成绩单。申请系统中最多可选择五位导师，并按意向排序。
+
+          成绩单与推荐信可通过美国邮政、Interfolio、VirtualEvals 提交，或直接发至 ou-hcom@ohio.edu。申请截止日为 2027 年 1 月 10 日，学校最迟于 2 月 1 日通过电子邮件通知结果。
+        source_url: https://www.ohio.edu/medicine/med-education/pre-med-education/summer-programs/surf
+      - heading: Who can provide a recommendation
+        heading_zh: 推荐人的选择
+        check: references
+        identity: ohio-heritage-surf:2027
+        starts: '2027-06-01'
+        closes: '2027-01-10'
+        portal: https://www.ohio.edu/medicine/med-education/pre-med-education/summer-programs/surf
+        text: |-
+          The recommendation instructions list a premedical committee or a natural science faculty member who taught you. Ask instructors to name the courses they taught you.
+
+          For the second letter, the college accepts a professor in any discipline, a licensed DO or MD, a supervisor or another qualified professional.
+        text_zh: |-
+          推荐要求列出了医学预科委员会和曾经教过你的自然科学教师两种选择。若请任课教师推荐，请提醒对方在信中写明所授课程。
+
+          学校列出的第二封信推荐人范围更广，可选择任何学科的教授、持照医师（DO 或 MD）、工作主管或其他符合资质的专业人士。
+        source_url: https://www.ohio.edu/medicine/med-education/pre-med-education/summer-programs/surf
+      - heading: Room, allowance and travel caps
+        heading_zh: 单人宿舍、生活补助与交通报销上限
+        check: context
+        identity: ohio-heritage-surf:2027
+        starts: '2027-06-01'
+        closes: '2027-01-10'
+        portal: https://www.ohio.edu/medicine/med-education/pre-med-education/summer-programs/surf
+        text: |-
+          The university provides a single room in a residence hall and pays the $2,240 living allowance in two instalments over eight weeks.
+
+          Travel reimbursement depends on how you reach Athens, Ohio. Flights qualify for up to $350 and driving a personal vehicle for up to $250. Students present posters at the summer research expo.
+        text_zh: |-
+          学校提供校内单人宿舍，八周生活补助合计 2,240 美元，分两次发放。
+
+          前往俄亥俄州雅典市的交通费按出行方式报销。乘飞机最高报销 350 美元，驾驶私家车最高报销 250 美元。学生还会在暑期研究成果展上展示海报。
+        source_url: https://www.ohio.edu/medicine/med-education/pre-med-education/summer-programs/surf
+  - url: https://laccmss.github.io/2027/
+    identity_key: lanl-computational-materials-school:2027
+    edition_year: 2027
+    fields:
+      title_zh: 洛斯阿拉莫斯国家实验室 2027 计算材料科学暑校
+      detail_sections:
+      - heading: Graduate training and physics background
+        heading_zh: 研究生阶段与物理基础要求
+        check: audience
+        identity: lanl-computational-materials-school:2027
+        starts: '2027-06-07'
+        closes: '2027-01-11'
+        portal: https://laccmss.github.io/2027/
+        text: |-
+          Students in theoretical, computational or experimental science must have completed at least one year of graduate studies and know advanced quantum mechanics and statistical mechanics.
+
+          Both US and non-US citizens may apply. Lectures build on quantum mechanics and many-body theory before introducing materials informatics, machine learning and experimental methods.
+        text_zh: |-
+          暑校面向理论、计算或实验科学方向的研究生，要求完成至少一年的研究生学习，熟悉高等量子力学与统计力学。
+
+          美国公民和非美国公民均可申请。课程从量子力学与多体理论出发，进一步介绍材料信息学、机器学习和实验方法。
+        source_url: https://laccmss.github.io/2027/
+      - heading: Which registration route to use
+        heading_zh: 如何报名与现场旁听
+        check: documents
+        identity: lanl-computational-materials-school:2027
+        starts: '2027-06-07'
+        closes: '2027-01-11'
+        portal: https://laccmss.github.io/2027/
+        text: |-
+          Select Apply on the 2027 school website and complete the embedded Google Form to apply for a place.
+
+          The registration exception is for LANL students, postdocs and staff already on site. They may attend the full programme or individual lectures without registering.
+        text_zh: |-
+          希望申请暑校名额的学生请从 2027 年官网进入 Apply 页面，填写其中的 Google 表单。
+
+          官网所说的免注册安排适用于已在洛斯阿拉莫斯国家实验室现场的学生、博士后和工作人员。这些人员可参加完整课程，也可以只听感兴趣的讲座。
+        source_url: https://laccmss.github.io/2027/apply/
+      - heading: Check-in and the summer research project
+        heading_zh: 报到时间与暑期研究课题
+        check: context
+        identity: lanl-computational-materials-school:2027
+        starts: '2027-06-07'
+        closes: '2027-01-11'
+        portal: https://laccmss.github.io/2027/
+        text: |-
+          Apply by 11 January 2027. Poster titles and lightning talk slides are due on 25 May. Check-in is 6 June, one day before teaching starts.
+
+          The $15,000 to $20,000 stipend is intended for living costs and travel. Over ten weeks, students work with a LANL mentor using the lab’s high-performance computers and can present their results at the closing talks.
+        text_zh: |-
+          2027 年 1 月 11 日截止申请，5 月 25 日提交海报题目与闪电报告幻灯片。6 月 6 日报到，次日开课。
+
+          项目津贴为 15,000 至 20,000 美元，用于生活和差旅开支。学生在十周内跟随实验室导师，利用高性能计算设施完成研究课题，并有机会在结课时报告成果。
+        source_url: https://laccmss.github.io/2027/
+  - url: https://www.cuahsi.org/summer-institute/student-fellow-applications
+    identity_key: cuahsi-water-prediction-institute:2027
+    edition_year: 2027
+    fields:
+      title_zh: CUAHSI 2027 水文预报创新暑期研究项目
+      detail_sections:
+      - heading: US graduate enrolment and work authorisation
+        heading_zh: 美国高校学籍与工作许可
+        check: audience
+        identity: cuahsi-water-prediction-institute:2027
+        starts: '2027-06-07'
+        closes: '2027-01-12'
+        portal: https://www.cuahsi.org/summer-institute/student-fellow-applications
+        text: |-
+          Current and incoming MS and PhD students at US institutions may apply. Some places may favour US citizens or permanent residents. International students need appropriate work authorisation.
+
+          CUAHSI advises F-1 students to ask their university before the deadline whether CPT is necessary. If required, obtain approval before arrival. Final participation also depends on University of Alabama security clearance.
+        text_zh: |-
+          在美国高校攻读或即将入读硕士（MS）、博士（PhD）项目的学生均可申请。部分名额可能优先考虑美国公民或永久居民，国际学生须有相应的工作许可。
+
+          项目方建议持 F-1 签证的学生在申请截止前向本校国际学生办公室确认是否需要课程实习训练许可（CPT）。如有需要，应在抵达前获批。最终参加项目还须通过阿拉巴马大学的安全审查。
+        source_url: https://www.cuahsi.org/summer-institute/student-fellow-applications
+      - heading: Written answers and a short interview
+        heading_zh: 书面申请与线上面试
+        check: documents
+        identity: cuahsi-water-prediction-institute:2027
+        starts: '2027-06-07'
+        closes: '2027-01-12'
+        portal: https://www.cuahsi.org/summer-institute/student-fellow-applications
+        text: |-
+          By 12 January 2027, complete the written questions and submit your unofficial transcript, advisor endorsement and one- or two-page CV detailing your education, experience and research focus.
+
+          You can save the form and return to it. Shortlisted applicants receive an email invitation for an online interview lasting about ten minutes between mid-January and early February.
+        text_zh: |-
+          请于 2027 年 1 月 12 日前填写申请表中的开放题，提交非正式成绩单、导师支持信和一至两页简历。简历应说明教育背景、个人经历与当前研究方向。
+
+          申请表可先保存再继续填写。入围者会收到电子邮件邀请，在 1 月中旬至 2 月上旬参加约十分钟的线上面试。
+        source_url: https://www.cuahsi.org/summer-institute/student-fellow-applications
+      - heading: Two ways to submit the advisor letter
+        heading_zh: 导师支持信的两种提交方式
+        check: references
+        identity: cuahsi-water-prediction-institute:2027
+        starts: '2027-06-07'
+        closes: '2027-01-12'
+        portal: https://www.cuahsi.org/summer-institute/student-fellow-applications
+        text: |-
+          Ask your faculty advisor to endorse your participation, explain what qualifies you and describe how the summer research would benefit you.
+
+          Upload the signed letter as a PDF with your application, or ask your advisor to send it directly through the separate advisor submission form linked on the programme page.
+        text_zh: |-
+          请导师写信明确支持你参加项目，并说明你具备哪些相关能力和经验，以及这段暑期研究会为你带来哪些帮助。
+
+          可以把导师签字后的支持信制成 PDF 随申请上传，也可以请导师通过官网单列的导师提交表直接递交。
+        source_url: https://www.cuahsi.org/summer-institute/student-fellow-applications
+      - heading: Accommodation, travel and insurance in Tuscaloosa
+        heading_zh: 塔斯卡卢萨的住宿、交通与保险
+        check: context
+        identity: cuahsi-water-prediction-institute:2027
+        starts: '2027-06-07'
+        closes: '2027-01-12'
+        portal: https://www.cuahsi.org/summer-institute/student-fellow-applications
+        text: |-
+          Fellows travelling to Tuscaloosa receive reimbursement for approved round trips and a private bedroom in a shared campus suite. Arrange your own health insurance.
+
+          Plan for 40 hours a week on site, including the opening two weeks of training and the 21 July final presentation. Bring a laptop or arrange a loan with the organisers.
+        text_zh: |-
+          赴塔斯卡卢萨参加项目的外地学员可报销获批的往返交通费，住宿为校内共用套间，每人一间卧室。医疗保险须自行安排。
+
+          项目要求每周现场投入 40 小时，前两周集中培训，7 月 21 日作结题报告。应自带笔记本电脑，或提前联系项目组安排借用。
+        source_url: https://www.cuahsi.org/summer-institute/student-fellow-applications
+  - url: https://force.asu.edu/high-pressure-summer-school/
+    identity_key: asu-force-summer-school:2027
+    edition_year: 2027
+    fields:
+      title_zh: 亚利桑那州立大学 2027 FORCE 高压研究暑校
+      detail_sections:
+      - heading: Undergraduate status and introductory courses
+        heading_zh: 本科在读要求与先修课程
+        check: audience
+        identity: asu-force-summer-school:2027
+        starts: '2027-06-01'
+        closes: '2027-01-24'
+        portal: https://force.asu.edu/high-pressure-summer-school/
+        text: |-
+          Applicants must be US citizens or permanent residents pursuing an undergraduate degree. Graduating seniors are ineligible. Students from any major may apply.
+
+          FORCE expects introductory chemistry and physics coursework. Previous research experience is unnecessary. Students at institutions without high-pressure research programmes receive preference.
+        text_zh: |-
+          申请人须为正在攻读本科学位的美国公民或永久居民。即将毕业的本科高年级学生不符合条件，其他在读本科生不限专业。
+
+          申请者应已修过化学和物理入门课，无须有科研经历。所在学校没有开设高压研究项目的学生将获优先考虑。
+        source_url: https://force.asu.edu/high-pressure-summer-school/
+      - heading: Online form and March decisions
+        heading_zh: 在线申请表与录取通知
+        check: documents
+        identity: asu-force-summer-school:2027
+        starts: '2027-06-01'
+        closes: '2027-01-24'
+        portal: https://force.asu.edu/high-pressure-summer-school/
+        text: |-
+          Use the Application Form link in the Application section of the FORCE page. Submit by 11:59 pm Mountain Standard Time on 24 January 2027.
+
+          The school will send acceptance notices in March and notify everyone when selection ends. For summer school questions, use the contact links for Thomas Sharp or Maxwell Queener on the page.
+        text_zh: |-
+          请从 FORCE 官网的 Application 栏进入 Application Form，最迟于 2027 年 1 月 24 日美国山地标准时间 23 时 59 分提交。
+
+          学校将在 3 月向录取者发出通知，选拔结束时会通知所有申请人。有关暑校的问题，可通过官网列出的联系方式咨询 Thomas Sharp 或 Maxwell Queener。
+        source_url: https://force.asu.edu/high-pressure-summer-school/
+      - heading: Travel to Tempe and practical training
+        heading_zh: 坦佩交通住宿与实验训练
+        check: context
+        identity: asu-force-summer-school:2027
+        starts: '2027-06-01'
+        closes: '2027-01-24'
+        portal: https://force.asu.edu/high-pressure-summer-school/
+        text: |-
+          Selected students receive paid round-trip travel to Tempe, Arizona, campus housing and a $4,000 stipend for the six weeks. The in-person dates are 1 June to 15 July 2027.
+
+          Classes combine high-pressure experiments and instrument demonstrations with phase diagrams, thermodynamics and science communication. Students also take weekly field trips in Arizona.
+        text_zh: |-
+          录取者可获得前往亚利桑那州坦佩市的往返交通、校内住宿及六周共 4,000 美元的津贴。线下课程为 2027 年 6 月 1 日至 7 月 15 日。
+
+          学生将学习高压实验与分析仪器操作，结合相图、热力学和科学传播课程理解并介绍实验结果。暑校每周还会安排亚利桑那州内的实地考察。
+        source_url: https://force.asu.edu/high-pressure-summer-school/
+  - url: https://mrsec.illinois.edu/reu-program
+    identity_key: illinois-mrsec-reu:2027
+    edition_year: 2027
+    fields:
+      title_zh: 伊利诺伊大学厄巴纳-香槟分校 2027 MRSEC 本科生材料研究项目
+      detail_sections:
+      - heading: Eligibility for students at other institutions
+        heading_zh: 面向其他院校的在读学生
+        check: audience
+        identity: illinois-mrsec-reu:2027
+        starts: '2027-05-25'
+        closes: '2027-01-22'
+        portal: https://my.mrl.illinois.edu/submit/go.asp?id=2062
+        text: |-
+          Current University of Illinois Urbana-Champaign students cannot apply. Applicants must be US citizens or permanent residents aged 18 or over and enrolled in a two- or four-year undergraduate programme.
+
+          Eligible fields include engineering, physics, chemistry and materials. Complete at least one year of study before the start on 25 May. Your bachelor’s degree must come after the programme ends on 30 July.
+        text_zh: |-
+          伊利诺伊大学厄巴纳-香槟分校本校在读学生不能申请。申请人须为年满 18 岁的美国公民或永久居民，正在攻读两年制或四年制本科阶段课程。
+
+          专业范围包括工程、物理、化学、材料及相关领域。5 月 25 日项目开始时须已完成至少一年学业，且取得学士学位的时间须晚于项目结束日 7 月 30 日。
+        source_url: https://mrsec.illinois.edu/reu-program
+      - heading: One-page statement and insurance dates
+        heading_zh: 一页研究兴趣陈述与保险期限
+        check: documents
+        identity: illinois-mrsec-reu:2027
+        starts: '2027-05-25'
+        closes: '2027-01-22'
+        portal: https://my.mrl.illinois.edu/submit/go.asp?id=2062
+        text: |-
+          Prepare a résumé, an unofficial transcript, proof of US citizenship or permanent residence and evidence of health insurance covering May through August 2027.
+
+          In one page, describe how your interest in materials developed, what you have done to pursue it and how the REU fits your goals. Discuss your research interests and any preference for experiments or computation.
+        text_zh: |-
+          请准备简历、非正式成绩单、美国公民或永久居民身份证明，以及覆盖 2027 年 5 月至 8 月的医疗保险证明。
+
+          另用一页说明对材料研究产生兴趣的契机、已做过的探索，以及这次科研经历如何帮助你实现学业与职业目标。写清研究方向和对实验或计算类课题的偏好。
+        source_url: https://mrsec.illinois.edu/reu-program
+      - heading: Two electronic recommendation letters
+        heading_zh: 两封电子推荐信
+        check: references
+        identity: illinois-mrsec-reu:2027
+        starts: '2027-05-25'
+        closes: '2027-01-22'
+        portal: https://my.mrl.illinois.edu/submit/go.asp?id=2062
+        text: |-
+          Arrange two letters. At least one recommender should be a faculty member in a scientific field. Enter each person’s name and email address in the application.
+
+          The system emails each referee a submission link as you enter their details. Contact them early so they can watch for the invitation before the 22 January 2027 application deadline.
+        text_zh: |-
+          请安排两封推荐信，至少一位推荐人应为科学领域的高校教师。在申请系统里逐一填写推荐人的姓名和电子邮箱。
+
+          每录入一位推荐人的信息，系统就会向其发送包含提交链接的邮件。学生申请于 2027 年 1 月 22 日截止，建议尽早联系推荐人，请他们留意邀请邮件。
+        source_url: https://mrsec.illinois.edu/reu-program
+      - heading: Ten weeks of research in Urbana
+        heading_zh: 厄巴纳的十周研究安排
+        check: context
+        identity: illinois-mrsec-reu:2027
+        starts: '2027-05-25'
+        closes: '2027-01-22'
+        portal: https://my.mrl.illinois.edu/submit/go.asp?id=2062
+        text: |-
+          Students receive a $7,000 summer stipend, free accommodation and travel to and from the research site in Urbana, Illinois.
+
+          Faculty mentors guide interdisciplinary materials projects. Workshops, facility visits and symposium presentations help students explain their findings to audiences beyond their own research groups.
+        text_zh: |-
+          项目在伊利诺伊州厄巴纳市举行。学生可获得 7,000 美元暑期津贴、免费住宿和往返研究地点的交通支持。
+
+          学生跟随导师开展跨学科材料研究，还将参加职业发展工作坊、参观科研设施并在研讨会上展示成果，练习如何向研究小组之外的听众介绍自己的发现。
+        source_url: https://mrsec.illinois.edu/reu-program
+  - url: https://criticaltheoryinberlin.de/en/summer_school/international-summer-school-in-critical-theory-2027-expropriation-and-socialization/
+    identity_key: berlin-critical-theory-summer-school:2027
+    edition_year: 2027
+    fields:
+      title_zh: 柏林洪堡大学 2027 年国际批判理论暑校「征收与社会化」
+      detail_sections:
+      - heading: Which Berlin form to use
+        heading_zh: 按就读院校与学位选择入口
+        check: audience
+        identity: berlin-critical-theory-summer-school:2027
+        starts: '2027-07-05'
+        closes: '2027-01-10'
+        portal: https://criticaltheoryinberlin.de/en/summer_school/international-summer-school-in-critical-theory-2027-expropriation-and-socialization/
+        text: |-
+          Graduate students and early-career scholars can apply. The general form closes at 23:59 CET on 10 January 2027. Doctoral students in Berlin use this form too.
+
+          The general route covers applicants at universities outside Germany and German institutions outside Berlin and Brandenburg. The separate 19 April deadline is for MA students at universities in Berlin and Brandenburg.
+        text_zh: |-
+          项目面向研究生和青年学者。常规申请表于 2027 年 1 月 10 日中欧时间 23:59 关闭。在柏林读博的同学也要赶上这一轮。
+
+          在德国以外高校就读，或就读于柏林和勃兰登堡两地以外的德国高校，均走常规通道。4 月 19 日截止的另一张表专供柏林和勃兰登堡高校的硕士生使用。
+        source_url: https://criticaltheoryinberlin.de/en/summer_school/international-summer-school-in-critical-theory-2027-expropriation-and-socialization/
+      - heading: A two-page PDF and the text box
+        heading_zh: 两页 PDF 与在线论点栏
+        check: documents
+        identity: berlin-critical-theory-summer-school:2027
+        starts: '2027-07-05'
+        closes: '2027-01-10'
+        portal: https://criticaltheoryinberlin.de/en/summer_school/international-summer-school-in-critical-theory-2027-expropriation-and-socialization/
+        text: |-
+          Write a one-page argument on expropriation and socialization. Give it a title that captures your position. Combine it with a one-page CV in one PDF.
+
+          Explain what knowledge and perspective you would bring to the discussion. Paste your argument into the form as well as uploading the file. Check for the automatic receipt, including in spam. If missing, check required fields and retry.
+        text_zh: |-
+          用一页篇幅阐明你对征收与社会化的看法，标题要能概括核心观点。将这份短文与一页简历合并成一个 PDF。
+
+          说明你的知识背景和理论立场可以给讨论带来什么。除了上传文件，还需把短文正文粘贴到表格中。提交后查看自动回执和垃圾邮件，若未收到，核对必填项后重新提交。
+        source_url: https://criticaltheoryinberlin.de/en/summer_school/international-summer-school-in-critical-theory-2027-expropriation-and-socialization/
+      - heading: Reading groups and costs in Berlin
+        heading_zh: 柏林读书小组与食宿安排
+        check: context
+        identity: berlin-critical-theory-summer-school:2027
+        starts: '2027-07-05'
+        closes: '2027-01-10'
+        portal: https://criticaltheoryinberlin.de/en/summer_school/international-summer-school-in-critical-theory-2027-expropriation-and-socialization/
+        text: |-
+          Humboldt University hosts the school from 5 to 9 July. Participation is free. Arrange your own journey and accommodation in Berlin.
+
+          The reading groups connect earlier debates over ownership of mines and housing with present questions about who controls electricity grids and AI. Plenary discussions and a public panel complement the readings.
+        text_zh: |-
+          暑校于 7 月 5 日至 9 日在柏林洪堡大学举办，免参加费。赴柏林的交通和当地住宿由学员自行安排。
+
+          读书小组从矿业和住房所有权的历史争论入手，讨论今天谁有权决定电网改造与人工智能的发展方向。除小组阅读外，课程还安排全体讨论和面向公众的圆桌辩论。
+        source_url: https://criticaltheoryinberlin.de/en/summer_school/international-summer-school-in-critical-theory-2027-expropriation-and-socialization/
+  - url: https://www.eurojewishstudies.org/homepage-announcements/call-for-applications-10-bursaries-for-the-eajs-summer-school-materiality-in-jewish-studies-university-of-hamburg-26-30-july-2027-deadline-15-january-2027/
+    identity_key: eajs-materiality:2027
+    edition_year: 2027
+    fields:
+      title_zh: 汉堡大学 2027 年 EAJS 犹太研究暑校「物质性研究」
+      detail_sections:
+      - heading: Research backgrounds and ten bursaries
+        heading_zh: 研究背景与十个资助名额
+        check: audience
+        identity: eajs-materiality:2027
+        starts: '2027-07-26'
+        closes: '2027-01-15'
+        portal: https://www.eurojewishstudies.org/homepage-announcements/call-for-applications-10-bursaries-for-the-eajs-summer-school-materiality-in-jewish-studies-university-of-hamburg-26-30-july-2027-deadline-15-january-2027/
+        text: |-
+          The main audience is doctoral and advanced master’s students in Jewish studies, history, cultural studies, manuscript studies or a related field.
+
+          Outstanding students nearing the end of a bachelor’s degree and applicants from other backgrounds may also apply. Up to ten bursaries cover travel and accommodation. Check your award before booking either.
+        text_zh: |-
+          主要招收犹太研究、历史、文化研究、手稿研究等相关领域的博士生及已进入学业后期的硕士生。
+
+          表现突出的高年级本科生及其他学术背景的申请者也可以报名。资助名额最多十个，覆盖交通和住宿。预订车票、机票或住处前，先确认自己是否获得资助。
+        source_url: https://www.eurojewishstudies.org/homepage-announcements/call-for-applications-10-bursaries-for-the-eajs-summer-school-materiality-in-jewish-studies-university-of-hamburg-26-30-july-2027-deadline-15-january-2027/
+      - heading: Email submission to Hamburg
+        heading_zh: 邮件提交与个人陈述
+        check: documents
+        identity: eajs-materiality:2027
+        starts: '2027-07-26'
+        closes: '2027-01-15'
+        portal: https://www.eurojewishstudies.org/homepage-announcements/call-for-applications-10-bursaries-for-the-eajs-summer-school-materiality-in-jewish-studies-university-of-hamburg-26-30-july-2027-deadline-15-january-2027/
+        text: |-
+          Send a single PDF to hanna.gentili@uni-hamburg.de by 15 January 2027. Include your CV, a personal statement and one recommendation letter.
+
+          Keep the statement to two pages at most. Describe your academic background and why you want to study material evidence. The organisers expect to send acceptance letters by 15 February.
+        text_zh: |-
+          请在 2027 年 1 月 15 日前将简历、个人陈述和一封推荐信合并为一份 PDF，发送到 hanna.gentili@uni-hamburg.de。
+
+          个人陈述最多两页，需交代学术背景和申请动机。可以结合自己的研究，说明为什么希望学习如何分析实物资料。主办方计划在 2 月 15 日前发出录取信。
+        source_url: https://www.eurojewishstudies.org/homepage-announcements/call-for-applications-10-bursaries-for-the-eajs-summer-school-materiality-in-jewish-studies-university-of-hamburg-26-30-july-2027-deadline-15-january-2027/
+      - heading: When to request the letter
+        heading_zh: 推荐信需随申请一起交
+        check: references
+        identity: eajs-materiality:2027
+        starts: '2027-07-26'
+        closes: '2027-01-15'
+        portal: https://www.eurojewishstudies.org/homepage-announcements/call-for-applications-10-bursaries-for-the-eajs-summer-school-materiality-in-jewish-studies-university-of-hamburg-26-30-july-2027-deadline-15-january-2027/
+        text: |-
+          Ask for one recommendation letter early enough to include it in your PDF. The EAJS call gives one submission deadline for the complete file.
+
+          If your referee can only provide a confidential letter, ask the organiser how to proceed before the January deadline. The call lists no separate upload link or later deadline for referees.
+        text_zh: |-
+          需要一封推荐信。EAJS 要求整份文件统一提交，联系推荐人时要为接收信件、合并文件和邮件投递留出时间。
+
+          如果推荐人只能提交保密信件，请在 1 月截止日前向项目联系人确认可接受的处理方式。公告没有给出单独的推荐人上传入口，也没有公布补交推荐信的日期。
+        source_url: https://www.eurojewishstudies.org/homepage-announcements/call-for-applications-10-bursaries-for-the-eajs-summer-school-materiality-in-jewish-studies-university-of-hamburg-26-30-july-2027-deadline-15-january-2027/
+      - heading: From manuscripts to cemetery inscriptions
+        heading_zh: 从手稿到墓碑铭文
+        check: context
+        identity: eajs-materiality:2027
+        starts: '2027-07-26'
+        closes: '2027-01-15'
+        portal: https://www.eurojewishstudies.org/homepage-announcements/call-for-applications-10-bursaries-for-the-eajs-summer-school-materiality-in-jewish-studies-university-of-hamburg-26-30-july-2027-deadline-15-january-2027/
+        text: |-
+          An online workshop lets students introduce their research before the Hamburg sessions on 26–30 July. Each participant also gets feedback from the teaching team.
+
+          Visit laboratories to see how imaging and material analysis can inform textual research. Fieldwork at the Altona Jewish cemetery pairs inscription studies with digital recording. Successful participants can earn up to five ECTS credits.
+        text_zh: |-
+          7 月 26 日至 30 日在汉堡上课，出发前先在线上工作坊介绍自己的课题。每位学员都有机会展示研究并获得教师反馈。
+
+          实验室参访展示怎样借助成像和材料分析研究文本。在阿尔托纳犹太公墓的田野课上，学员会把铭文研究与数字记录方法结合起来。顺利完成课程最多可获 5 个欧洲学分。
+        source_url: https://www.eurojewishstudies.org/homepage-announcements/call-for-applications-10-bursaries-for-the-eajs-summer-school-materiality-in-jewish-studies-university-of-hamburg-26-30-july-2027-deadline-15-january-2027/
+  - url: https://www.aalto.fi/en/events/oqs2027
+    identity_key: aalto-open-quantum-systems:2027
+    edition_year: 2027
+    fields:
+      title_zh: 阿尔托大学 2027 年开放量子系统与介观物理春季学校
+      detail_sections:
+      - heading: A three-minute talk and a one-page letter
+        heading_zh: 三分钟短讲与一页动机信
+        check: documents
+        identity: aalto-open-quantum-systems:2027
+        starts: '2027-05-10'
+        closes: '2027-01-15'
+        portal: https://www.aalto.fi/en/events/oqs2027
+        text: |-
+          Apply by 15 January 2027 with your contact details, CV, proposed title for a three-minute flash talk and a motivation letter of no more than one page.
+
+          Selection considers how closely your research fits the programme and whether you can benefit from advanced training. Use the letter to identify a question from your work that a tutorial could help you tackle.
+        text_zh: |-
+          在 2027 年 1 月 15 日前提交联系方式、简历、三分钟学术短讲的拟定题目和动机信。动机信最多一页。
+
+          评审关注研究方向与课程的契合程度，也会考虑申请人能否跟上进阶训练。可以在信中提出自己研究里遇到的一个具体问题，说明希望借助哪部分课程找到解决办法。
+        source_url: https://www.aalto.fi/en/events/oqs2027
+      - heading: Research level and physics topics
+        heading_zh: 哪些研究阶段和方向适合参加
+        check: audience
+        identity: aalto-open-quantum-systems:2027
+        starts: '2027-05-10'
+        closes: '2027-01-15'
+        portal: https://www.aalto.fi/en/events/oqs2027
+        text: |-
+          Aalto welcomes early- and mid-career researchers in quantum physics, including advanced doctoral students and postdocs. Teaching is in English.
+
+          The programme brings together theory and experiments on energy exchange in quantum devices. Topics range from dissipation in transport and superconducting circuits to sensing and many-body systems. Expect tutorials, posters and group seminars.
+        text_zh: |-
+          课程使用英语授课，面向职业生涯早期和中期的量子物理研究人员，包括已进入研究后期的博士生及博士后。
+
+          课程从量子器件中的能量交换出发，将理论分析和实验研究结合起来，涉及量子输运与耗散、超导电路、量子传感及多体系统。除专题辅导外，还会安排海报交流和分组研讨。
+        source_url: https://www.aalto.fi/en/events/oqs2027
+      - heading: What the €450 island fee includes
+        heading_zh: 450 欧元包含哪些上岛费用
+        check: context
+        identity: aalto-open-quantum-systems:2027
+        starts: '2027-05-10'
+        closes: '2027-01-15'
+        portal: https://www.aalto.fi/en/events/oqs2027
+        text: |-
+          There is no payment at application. Aalto plans to announce decisions by 1 February. Accepted participants must complete registration by 1 March.
+
+          The €450 fee includes accommodation, meals and transport from Turku to Seili Island. Budget separately for reaching Turku. The timetable lists a ferry leaving Turku at 11:00 on 10 May.
+        text_zh: |-
+          申请时不用缴费。阿尔托大学计划在 2 月 1 日前通知结果，录取者须在 3 月 1 日前完成注册。
+
+          450 欧元包含住宿、餐食和从图尔库前往塞利岛的接驳。出发地到图尔库的交通需要另做预算。课表列出的渡轮于 5 月 10 日上午 11 时离开图尔库，安排行程时记得留出换乘时间。
+        source_url: https://www.aalto.fi/en/events/oqs2027
+  - url: https://www.ofi.ca/training/good-oars-summer-school-2027
+    identity_key: ofi-good-oars:2027
+    edition_year: 2027
+    fields:
+      title_zh: GOOD-OARS 2027 年海洋脱氧与酸化暑校
+      detail_sections:
+      - heading: When to submit the online form
+        heading_zh: 网申时间与个人陈述
+        check: documents
+        identity: ofi-good-oars:2027
+        starts: '2027-08-10'
+        closes: '2027-01-15'
+        portal: https://www.ofi.ca/training/good-oars-summer-school-2027
+        text: |-
+          Read the GOOD and OARS programme pages, then follow the online form in the OFI call. The instructions say to submit before 15 January 2027, so plan to finish by 14 January.
+
+          At least three reviewers consider each application. The personal statement should show how your training and research interests relate to the two programmes. Successful applicants should hear by 15 February.
+        text_zh: |-
+          先阅读 GOOD 和 OARS 两个计划的介绍，再从 OFI 公告进入在线申请表。正文要求在 2027 年 1 月 15 日之前提交，建议最迟于 1 月 14 日完成。
+
+          每份申请由至少三位评审阅读。个人陈述可以把自己的训练经历、研究兴趣与两个计划的具体研究问题联系起来。主办方计划在 2 月 15 日前通知获选者。
+        source_url: https://www.ofi.ca/training/good-oars-summer-school-2027
+      - heading: Who joins the ocean field course
+        heading_zh: 适合哪些海洋研究者
+        check: audience
+        identity: ofi-good-oars:2027
+        starts: '2027-08-10'
+        closes: '2027-01-15'
+        portal: https://www.ofi.ca/training/good-oars-summer-school-2027
+        text: |-
+          Graduate students, doctoral candidates and early-career scientists interested in oxygen loss and ocean acidification can apply. Teaching runs from 10 to 19 August.
+
+          The programme spans Dalhousie University in Halifax and Iona on Cape Breton Island. Researchers examine how ocean and atmospheric processes interact and how changes in water chemistry affect marine habitats.
+        text_zh: |-
+          面向关注海洋溶解氧下降及海洋酸化的硕士生、博士生和青年科学家。教学时间为 8 月 10 日至 19 日。
+
+          上课地点包括哈利法克斯的达尔豪斯大学和布雷顿角岛的艾奥纳。学员将研究海洋与大气过程怎样相互影响，进一步分析海水化学环境的变化会给海洋生物栖息地带来哪些风险。
+        source_url: https://www.ofi.ca/training/good-oars-summer-school-2027
+      - heading: Registration and travel to Halifax
+        heading_zh: 注册费与往返哈利法克斯的交通
+        check: context
+        identity: ofi-good-oars:2027
+        starts: '2027-08-10'
+        closes: '2027-01-15'
+        portal: https://www.ofi.ca/training/good-oars-summer-school-2027
+        text: |-
+          The US$800 registration fee covers lodging, meals, instruction, field trips and course activities. Travel to and from Halifax is a separate expense.
+
+          Funding status does not affect admission. Assistance may be available but is uncertain. Graduate students in Transforming Climate Action can apply separately to its Training and Connectivity Support Fund for registration and travel.
+        text_zh: |-
+          800 美元注册费涵盖住宿、餐食、授课、野外考察和课程活动。往返哈利法克斯的交通费用另计。
+
+          已有经费与否不影响录取。主办方提示可能会有资助机会，申请人仍需预先安排预算。参加 Transforming Climate Action 研究计划的研究生可另向该计划的培训与交流基金申请注册费和交通支持。
+        source_url: https://www.ofi.ca/training/good-oars-summer-school-2027
+  - url: https://education.esa.int/apply-for-the-first-edition-of-the-climate-action-training-course/
+    identity_key: esa-academy-climate-action:2027
+    edition_year: 2027
+    fields:
+      title_zh: 欧洲航天局学院 2027 年首届气候行动培训班
+      detail_sections:
+      - heading: Nationality and enrolment in 2026–27
+        heading_zh: 国籍与 2026 至 2027 学年学籍
+        check: audience
+        identity: esa-academy-climate-action:2027
+        starts: '2027-04-12'
+        closes: '2027-01-24'
+        portal: https://education.esa.int/apply-for-the-first-edition-of-the-climate-action-training-course/
+        text: |-
+          Applicants must be at least 18 and hold citizenship of an ESA member or associate member state, or Canada. Check nationality separately from where you attend university.
+
+          You must be studying for a bachelor’s, master’s or doctorate in a relevant field in 2026–27. Environmental science, engineering, data science, business and economics qualify. ESA considers students with little or no relevant professional experience.
+        text_zh: |-
+          申请时须年满 18 岁，且拥有欧洲航天局成员国、联系成员国或加拿大国籍。即使在符合条件的国家读书，也需要单独核对国籍要求。
+
+          申请人须在 2026 至 2027 学年就读相关专业的本科、硕士或博士课程。环境科学、工程、数据科学、工商管理和经济学等均在范围内。项目面向相关领域职业经验很少或尚无职业经验的学生。
+        source_url: https://education.esa.int/apply-for-the-first-edition-of-the-climate-action-training-course/
+      - heading: ESA Learn uploads and language rules
+        heading_zh: ESA Learn 文件与语言要求
+        check: documents
+        identity: esa-academy-climate-action:2027
+        starts: '2027-04-12'
+        closes: '2027-01-24'
+        portal: https://education.esa.int/apply-for-the-first-edition-of-the-climate-action-training-course/
+        text: |-
+          Submit through ESA Learn by 23:55 CET on 24 January 2027. Prepare a one-page motivation letter and a Europass CV of up to two pages, both in English PDF format without images.
+
+          Include a PDF transcript for the previous two semesters. If unavailable, use the last academic year with grades. Only the transcript may be in the university’s language if an English copy is unavailable. Write all answers in English.
+        text_zh: |-
+          申请于 2027 年 1 月 24 日中欧时间 23:55 截止。在 ESA Learn 提交英文动机信和 Europass 格式的英文简历。动机信最多一页，简历最多两页，均须为无图片的 PDF。
+
+          另附前两个学期的成绩单 PDF。若无法提供，可以使用最近一个已有成绩的学年记录。只有成绩单在拿不到英文版时可以使用学校原文，其他材料和表格回答均须用英语。
+        source_url: https://education.esa.int/apply-for-the-first-edition-of-the-climate-action-training-course/
+      - heading: Signature and direct delivery
+        heading_zh: 推荐信签字与直接递交
+        check: references
+        identity: esa-academy-climate-action:2027
+        starts: '2027-04-12'
+        closes: '2027-01-24'
+        portal: https://education.esa.int/apply-for-the-first-edition-of-the-climate-action-training-course/
+        text: |-
+          Ask a university professor or academic supervisor for one signed recommendation in English. The PDF may be at most one page and should contain no images.
+
+          Normally you upload this letter with your application. If your referee cannot give it to you, ask them to email academy.training@esa.int directly before the application deadline.
+        text_zh: |-
+          请大学教授或学术导师出具一封正式英文推荐信。信件须有签名，保存为不含图片的 PDF，全文最多一页。
+
+          通常由申请人在线上传。如果推荐人无法把信件交给你，请提前安排对方在申请截止前直接发邮件至 academy.training@esa.int。
+        source_url: https://education.esa.int/apply-for-the-first-edition-of-the-climate-action-training-course/
+      - heading: What ESA covers for the five days
+        heading_zh: 五天课程的资助与考核
+        check: context
+        identity: esa-academy-climate-action:2027
+        starts: '2027-04-12'
+        closes: '2027-01-24'
+        portal: https://education.esa.int/apply-for-the-first-edition-of-the-climate-action-training-course/
+        text: |-
+          ESA covers accommodation and meals for selected students and contributes up to €350 towards travel to Belgium. Attendance at ESA ESEC is required throughout 12–16 April.
+
+          Teams use satellite data to develop a business proposal for a climate problem and pitch it to experts. The course transcript supports a credit request at your university, which decides whether to award credit.
+        text_zh: |-
+          录取者的住宿和餐食由欧洲航天局承担，赴比利时交通补助上限为 350 欧元。4 月 12 日至 16 日必须全程在 ESA ESEC 参加培训。
+
+          小组用卫星数据为现实气候问题设计商业方案，并向专家评委演示。结课成绩单可以用来向本校申请学分认定，最终是否计入学分由本校决定。
+        source_url: https://education.esa.int/apply-for-the-first-edition-of-the-climate-action-training-course/
+  - url: https://www.cwm.pw.edu.pl/index.php/en/News/Important-information/CALL-FOR-APPLICATIONS-ENHANCE-Summer-School-on-Climate-Change-Climate-Technology-Future-at-WUT-Erasmus-BlP-4-ECTS-DEADLINE-13.01.2027
+    identity_key: warsaw-enhance-climate:2027
+    edition_year: 2027
+    fields:
+      title_zh: 华沙理工大学 2027 年 ENHANCE 气候变化暑校「气候、技术与未来」
+      detail_sections:
+      - heading: Registration and the September visit
+        heading_zh: 报名入口与赴华沙时间
+        check: documents
+        identity: warsaw-enhance-climate:2027
+        starts: '2027-09-06'
+        closes: '2027-01-13'
+        portal: https://forms.cloud.microsoft/pages/responsepage.aspx?id=nCJQO3jNiEWbz5e3Yp4vD9dTNhvVbo5EneEk-4z868pUNFBCOUkyQlowMFg5UjVHWjg5SldVSzJTNy4u&route=shorturl
+        text: |-
+          Use the Microsoft registration form linked by Warsaw University of Technology. The application deadline is 13 January 2027. The in-person week in Warsaw runs from 6 to 10 September.
+
+          Before submitting, check that you can also join the online sessions on both sides of the visit. WUT identifies this as an Erasmus+ blended intensive programme. Its call gives no fee or travel allowance figure.
+        text_zh: |-
+          从华沙理工大学公告中的微软表单报名，申请截止日为 2027 年 1 月 13 日。需要赴华沙参加的线下课程安排在 9 月 6 日至 10 日。
+
+          提交前还要核对赴波兰前后的线上学习时间。这是 Erasmus+ 混合式密集课程，华沙理工大学这份通知没有列出学费或差旅补助金额，做预算时需要另行确认。
+        source_url: https://www.cwm.pw.edu.pl/index.php/en/News/Important-information/CALL-FOR-APPLICATIONS-ENHANCE-Summer-School-on-Climate-Change-Climate-Technology-Future-at-WUT-Erasmus-BlP-4-ECTS-DEADLINE-13.01.2027
+      - heading: What each discipline can bring
+        heading_zh: 哪些专业可以参与
+        check: audience
+        identity: warsaw-enhance-climate:2027
+        starts: '2027-09-06'
+        closes: '2027-01-13'
+        portal: https://forms.cloud.microsoft/pages/responsepage.aspx?id=nCJQO3jNiEWbz5e3Yp4vD9dTNhvVbo5EneEk-4z868pUNFBCOUkyQlowMFg5UjVHWjg5SldVSzJTNy4u&route=shorturl
+        text: |-
+          The school welcomes bachelor’s and master’s students across disciplines. WUT particularly encourages applicants in architecture, design, computing and sustainable development.
+
+          Teams work across countries and fields. A useful starting point is a climate problem on your campus or in a residential district. Consider what data you could bring to the team and how you would explain it to classmates in other fields.
+        text_zh: |-
+          暑校接受不同专业的本科生和硕士生申请，特别鼓励建筑、设计、计算机、信息技术和可持续发展方向的学生参加。
+
+          课程要求跨国、跨专业协作。可以先从校园或居住区找一个具体的气候问题，想想自己能带来哪些数据，又该如何向其他专业的队友解释这些数据的用途。
+        source_url: https://www.cwm.pw.edu.pl/index.php/en/News/Important-information/CALL-FOR-APPLICATIONS-ENHANCE-Summer-School-on-Climate-Change-Climate-Technology-Future-at-WUT-Erasmus-BlP-4-ECTS-DEADLINE-13.01.2027
+      - heading: How the 120 hours are divided
+        heading_zh: 四个学分覆盖哪些学习阶段
+        check: context
+        identity: warsaw-enhance-climate:2027
+        starts: '2027-09-06'
+        closes: '2027-01-13'
+        portal: https://forms.cloud.microsoft/pages/responsepage.aspx?id=nCJQO3jNiEWbz5e3Yp4vD9dTNhvVbo5EneEk-4z868pUNFBCOUkyQlowMFg5UjVHWjg5SldVSzJTNy4u&route=shorturl
+        text: |-
+          Online preparation runs from 31 August to 2 September. After the Warsaw week, teams meet online from 13 to 17 September for consultations and to finish their projects.
+
+          The four ECTS credits represent 120 hours across lectures, workshops, site visits, independent study and mentoring. Teams develop a climate action plan and examine the environmental and social costs of their proposed technology.
+        text_zh: |-
+          8 月 31 日至 9 月 2 日线上预习，随后赴华沙上课。返程后还要在 9 月 13 日至 17 日线上接受指导，并与队友完成项目。
+
+          课程共计 4 个欧洲学分，120 小时的学习量包含讲座、工作坊、实地考察、自主学习及导师指导。小组要提出可实施的气候行动方案，还要评估所选技术会带来哪些环境与社会代价。
+        source_url: https://www.cwm.pw.edu.pl/index.php/en/News/Important-information/CALL-FOR-APPLICATIONS-ENHANCE-Summer-School-on-Climate-Change-Climate-Technology-Future-at-WUT-Erasmus-BlP-4-ECTS-DEADLINE-13.01.2027
+  - url: https://www.bioinspired-materials.ch/en/education/summerschool/uri-application-process/
+    identity_key: fribourg-bioinspired-uri:2027
+    edition_year: 2027
+    fields:
+      title_zh: 弗里堡大学 2027 年仿生材料本科生暑期科研实习
+      detail_sections:
+      - heading: Passport, degree and return enrolment
+        heading_zh: 国籍、本科年级与返校学籍
+        check: audience
+        identity: fribourg-bioinspired-uri:2027
+        starts: 'flexible 56 days: Research stays last at least 8 weeks and have a maximum duration of 11 weeks in the period from June 15 to August 31, 2027. However, the minimum duration depends on the specific projects offered each year.'
+        closes: '2027-01-20'
+        portal: https://www.bioinspired-materials.ch/en/education/summerschool/uri-application-process/
+        text: |-
+          Applicants must be Swiss, EU nationals or citizens of a country covered by the Swiss visa exemption specified for stays of up to 89 days. Check this before choosing projects.
+
+          You need two completed years of full-time undergraduate science study by arrival. Four-year students and second-year students on three-year degrees must retain undergraduate status on return. Third-year students on three-year degrees can document current enrolment. Graduates, master’s students and Fribourg undergraduates are ineligible.
+        text_zh: |-
+          先核对护照。申请人须具有瑞士、欧盟成员国或项目所列与瑞士有最长 89 天免签停留协议国家的国籍，需要签证的申请人不符合条件。
+
+          到岗前须在相关自然科学专业完成至少两年全日制本科学习。四年制本科生和三年制大二学生需证明返校后仍保留本科学籍，三年制大三学生可证明本学年在读。开始实习前已获学位者、硕士生及弗里堡大学本校本科生不符合条件。
+        source_url: https://www.bioinspired-materials.ch/en/education/summerschool/
+      - heading: Three projects and the upload limits
+        heading_zh: 三个课题志愿与文件限制
+        check: documents
+        identity: fribourg-bioinspired-uri:2027
+        starts: 'flexible 56 days: Research stays last at least 8 weeks and have a maximum duration of 11 weeks in the period from June 15 to August 31, 2027. However, the minimum duration depends on the specific projects offered each year.'
+        closes: '2027-01-20'
+        portal: https://www.bioinspired-materials.ch/en/education/summerschool/uri-application-process/
+        text: |-
+          Apply online by 20 January 2027. Check project dates before choosing three options. Explain each in one or two sentences and keep your career motivation within 1,000 characters.
+
+          Provide your grades and grading scale. Upload a one-page CV of up to 1 MB, official transcripts and enrolment proof as separate PDFs, the last two up to 3 MB each. Non-native English speakers from outside Switzerland and the EU need English evidence. A university letter confirming English instruction can qualify.
+        text_zh: |-
+          请在 2027 年 1 月 20 日前完成网申，不接受邮件申请。按自己能到岗的时间选三个课题，每个用一两句话说明理由，另用不超过 1,000 个字符说明实习与职业规划的关系。
+
+          填写成绩并解释评分制度。分开上传三份 PDF，一页简历最多 1 MB，正式成绩单与在读证明各最多 3 MB。英语非母语且不具有瑞士或欧盟国籍的学生需提供英语能力证明，英语授课者可提交学校出具的授课语言证明。
+        source_url: https://www.bioinspired-materials.ch/en/education/summerschool/uri-application-process/
+      - heading: When the file becomes complete
+        heading_zh: 推荐信到达才算申请完整
+        check: references
+        identity: fribourg-bioinspired-uri:2027
+        starts: 'flexible 56 days: Research stays last at least 8 weeks and have a maximum duration of 11 weeks in the period from June 15 to August 31, 2027. However, the minimum duration depends on the specific projects offered each year.'
+        closes: '2027-01-20'
+        portal: https://www.bioinspired-materials.ch/en/education/summerschool/uri-application-process/
+        text: |-
+          Enter one referee’s contact details. Choose a professor or scientist with a doctorate in a relevant field. The centre sends the request directly.
+
+          Check the email address before submitting and alert your referee to the deadline in the invitation. The centre needs the letter before it considers your application complete. Decisions normally arrive by email about six weeks after the application deadline.
+        text_zh: |-
+          填写一位推荐人的联系方式，可选择相关领域的教授或具有博士学位的科研人员。研究中心会直接向推荐人发出邀请。
+
+          提交前核对邮箱，并提醒对方按照邀请中注明的期限交信。研究中心收到推荐信后才视为材料齐全，通常会在申请截止约六周后通过邮件通知结果。
+        source_url: https://www.bioinspired-materials.ch/en/education/summerschool/uri-application-process/
+      - heading: Research dates and living costs
+        heading_zh: 实习时段与在瑞士的生活开支
+        check: context
+        identity: fribourg-bioinspired-uri:2027
+        starts: 'flexible 56 days: Research stays last at least 8 weeks and have a maximum duration of 11 weeks in the period from June 15 to August 31, 2027. However, the minimum duration depends on the specific projects offered each year.'
+        closes: '2027-01-20'
+        portal: https://www.bioinspired-materials.ch/en/education/summerschool/uri-application-process/
+        text: |-
+          Plan for 8–11 weeks between 15 June and 31 August. Check the minimum stay for each project and keep the afternoon of 18 August free for the required poster session.
+
+          The research group covers housing and reimburses travel to Switzerland. Budget for meals and local transport. Arrange health and accident insurance valid in Switzerland throughout the placement at your own expense.
+        text_zh: |-
+          实习在 6 月 15 日至 8 月 31 日之间安排，持续 8 至 11 周。不同课题有各自的最短到岗要求，8 月 18 日下午还须参加海报展示。
+
+          接收课题组承担住宿费并报销前往瑞士的交通费用。餐饮和当地交通由学生自理，还要自行购买在瑞士有效且覆盖整个实习期的医疗与意外保险。
+        source_url: https://www.bioinspired-materials.ch/en/education/summerschool/
+  - url: https://www.hzdr.de/db/Cms?pNid=2519
+    identity_key: hzdr-summer-student:2027
+    edition_year: 2027
+    fields:
+      title_zh: HZDR 德累斯顿罗森多夫中心 2027 年暑期学生科研项目
+      detail_sections:
+      - heading: The student form and enrolment records
+        heading_zh: 学生申请表与学籍文件
+        check: documents
+        identity: hzdr-summer-student:2027
+        starts: 'flexible 56 days: Every summer, for eight weeks between July and September, the HZDR welcomes international students to join our research teams'
+        closes: '2027-01-24'
+        portal: https://www.hzdr.de/db/Cms?pNid=2914
+        text: |-
+          Prepare an English CV, student ID and all university transcripts before opening the upload step. Include the originals, English translations and your bachelor’s certificate if available.
+
+          Combine proof of when undergraduate study began and enrolment through 30 September 2027 in one PDF. Admission to further study after the summer term can document continuation. Explain missing certificates in the file. Review entries before moving on and complete registration by 24 January 2027.
+        text_zh: |-
+          进入上传步骤前备好英文简历、学生证和大学阶段所有成绩单，附原件及英文翻译。已取得本科学位证书的同学也请一并上传。
+
+          将本科入学时间证明和至少在读至 2027 年 9 月 30 日的证明合并为一份 PDF。暑期学期结束后继续升学的同学可提供录取证明。若有证明尚未出具，请在文件中说明。进入下一步前核对信息，并在 2027 年 1 月 24 日前完成报名。
+        source_url: https://www.hzdr.de/db/Cms?pNid=2914
+      - heading: Save the referee upload link
+        heading_zh: 保留推荐人上传链接
+        check: references
+        identity: hzdr-summer-student:2027
+        starts: 'flexible 56 days: Every summer, for eight weeks between July and September, the HZDR welcomes international students to join our research teams'
+        closes: '2027-01-24'
+        portal: https://www.hzdr.de/db/Cms?pNid=2914
+        text: |-
+          Name your recommending professor or group leader in the form. After uploading the documents, press Finish to get the link for a professor or senior scientist to submit a recommendation.
+
+          Share the referee link and keep the separate editing link for yourself. Make corrections before finalising registration and before the deadline. HZDR says there is no submission confirmation email.
+        text_zh: |-
+          在表格中填写推荐教授或课题组负责人的姓名。上传文件后点击 Finish，系统才会生成供教授或资深研究人员提交推荐信的链接。
+
+          把推荐信链接转交对方，另一个修改申请的链接留给自己。需要修改时，务必在最终确认报名和申请截止之前完成。HZDR 明确说明提交后不会发确认邮件。
+        source_url: https://www.hzdr.de/db/Cms?pNid=2914
+      - heading: Eight weeks and compulsory lecture dates
+        heading_zh: 八周到岗时间与必到授课周
+        check: context
+        identity: hzdr-summer-student:2027
+        starts: 'flexible 56 days: Every summer, for eight weeks between July and September, the HZDR welcomes international students to join our research teams'
+        closes: '2027-01-24'
+        portal: https://www.hzdr.de/db/Cms?pNid=2914
+        text: |-
+          Enter your earliest arrival and latest departure between 1 July and 30 September. Allow at least eight weeks and include calendar weeks 30 to 34, when attendance is compulsory.
+
+          HZDR places you for eight weeks within that window. Rank the research fields in the form and indicate whether you prefer experimental or theoretical work. Both often involve programming. Excluding many fields limits possible placements.
+        text_zh: |-
+          在 7 月 1 日至 9 月 30 日之间填写最早到岗日与最晚离开日，至少留出八周。全年日历第 30 至第 34 周是必须在场的授课期。
+
+          HZDR 在所填时段内安排八周研究。按兴趣排列研究方向，再选偏好实验还是理论工作，两种方向通常都会用到编程。排除的方向越多，能匹配的研究岗位越少。
+        source_url: https://www.hzdr.de/db/Cms?pNid=2914
+  - url: https://www.comp.nus.edu.sg/programmes/pg/events/res-internship/
+    identity_key: nus-computing-sri:2027
+    edition_year: 2027
+    fields:
+      title_zh: 新加坡国立大学计算机学院 2027 暑期科研实习（SRI）
+      detail_sections:
+      - heading: Application and rolling interviews
+        heading_zh: 在线申请与滚动面试
+        check: documents
+        identity: nus-computing-sri:2027
+        starts: 'undated 70 days: programme runs for 10 weeks'
+        closes: '2027-01-15'
+        portal: https://www.comp.nus.edu.sg/programmes/pg/events/res-internship/
+        text: |-
+          Use the 2027 SRI application form linked by NUS Computing. Indicate research preferences for faculty matching and submit by 15 January 2027. Shortlisted applicants interview on a rolling basis.
+
+          NUS schedules shortlisted applicants into the next available interview slot following submission. Acceptance notices are planned for the final week of February. Faculty assignments follow before the programme begins, with no guarantee of a particular adviser.
+        text_zh: |-
+          通过新加坡国立大学计算机学院官网链接进入 2027 年 SRI 申请表，填写研究方向偏好供匹配导师，并在 2027 年 1 月 15 日截止前交表。入围者滚动面试。
+
+          校方会根据提交后的安排，将入围者编入下一个可用的面试时段，计划于 2 月最后一周发出录取通知。导师在项目开始前分配，校方不保证一定能匹配到首选导师。
+        source_url: https://www.comp.nus.edu.sg/programmes/pg/events/res-internship/
+      - heading: Location, duration and financial planning
+        heading_zh: 申请地区、时长与在新加坡的预算
+        check: context
+        identity: nus-computing-sri:2027
+        starts: 'undated 70 days: programme runs for 10 weeks'
+        closes: '2027-01-15'
+        portal: https://www.comp.nus.edu.sg/programmes/pg/events/res-internship/
+        text: |-
+          Students from all countries may apply. The school gives priority to applicants from countries underrepresented in its graduate programmes. The ten-week internship begins in May, with no exact start day listed.
+
+          Selected students receive S$500 per week, up to S$5,000 for all ten weeks, subject to programme requirements. Interns arrange their own accommodation. NUS suggests checking availability and minimum stays with serviced apartments and co-living providers.
+        text_zh: |-
+          各国学生均可申请，学院会优先考虑来自其研究生项目中生源较少国家的申请人。实习共十周，官网仅写明 5 月开始，未列具体首日。
+
+          满足项目要求的入选者每周可获 500 新元，十周合计 5,000 新元。住宿由学生自行安排，校方建议考虑服务式公寓或共享居住服务，并提前核实空房与最短租期。
+        source_url: https://www.comp.nus.edu.sg/programmes/pg/events/res-internship/
+      - heading: Workshop attendance and the final report
+        heading_zh: 必到研讨会与结题报告
+        check: context
+        identity: nus-computing-sri:2027
+        starts: 'undated 70 days: programme runs for 10 weeks'
+        closes: '2027-01-15'
+        portal: https://www.comp.nus.edu.sg/programmes/pg/events/res-internship/
+        text: |-
+          All interns must attend the one-day research workshop. Missing it ends any remaining scholarship support and makes an intern ineligible for a completion certificate.
+
+          Submit the short technical report through DSpace within two weeks of the last internship day. Obtain your adviser’s endorsement first. NUS provides a LaTeX template and a Word alternative.
+        text_zh: |-
+          所有实习生都须参加为期一天的研究研讨会。缺席者将失去剩余奖学金，也无法获得项目结业证书。
+
+          实习结束后两周内必须通过 DSpace 提交简短的技术报告。提交前先取得导师认可。新加坡国立大学提供 LaTeX 报告模板，也可选择 Word 版本。
+        source_url: https://www.comp.nus.edu.sg/programmes/pg/events/res-internship/
+  - url: https://indico.cfnssbu.physics.sunysb.edu/event/736/
+    identity_key: stonybrook-cfns-eic:2027
+    reviewed_form: https://academicjobsonline.org/ajo/jobs/33260
+    edition_year: 2027
+    fields:
+      title_zh: 石溪大学 CFNS 电子–离子对撞机物理暑期学校
+      detail_sections:
+      - heading: Who the tutorials are for
+        heading_zh: 哪些人适合参加
+        check: audience
+        identity: stonybrook-cfns-eic:2027
+        starts: '2027-06-07'
+        closes: '2027-01-20'
+        portal: https://indico.cfnssbu.physics.sunysb.edu/event/736/
+        text: |-
+          The school is aimed at advanced graduate students and postdoctoral researchers in nuclear or particle physics. The lectures connect theory with experiments at the Electron-Ion Collider.
+
+          Tutorials explore the scientific questions that drive the project and the practical challenges of building a collider and its detectors. Leave time for hands-on work as well as lectures.
+        text_zh: |-
+          课程面向核物理或粒子物理方向的高年级研究生和博士后，重点讨论电子–离子对撞机的实验如何检验理论预期。
+
+          专题辅导从研究团队希望回答的科学问题出发，讨论对撞机和探测器设计中的实际难题。除了听课，还要参加动手练习。
+        source_url: https://indico.cfnssbu.physics.sunysb.edu/event/736/
+      - heading: Finding the correct application
+        heading_zh: 如何找到本届申请表
+        check: documents
+        identity: stonybrook-cfns-eic:2027
+        starts: '2027-06-07'
+        closes: '2027-01-20'
+        portal: https://indico.cfnssbu.physics.sunysb.edu/event/736/
+        text: |-
+          Use AcademicJobsOnline posting 33260. Upload a short résumé describing your research background and projects. The listing identifies the 2027 CFNS school at Stony Brook despite the SMU department heading.
+
+          The organizers begin reviewing applications on 20 January. They may continue until places fill. Aim to complete the file before that first review, including the separate letter from your referee.
+        text_zh: |-
+          在 AcademicJobsOnline 查找编号 33260，上传简短简历，介绍自己的研究背景与参与的项目。页面顶部显示南卫理公会大学物理系，申请项目名称中写有石溪大学和 2027 CFNS。
+
+          主办方从 1 月 20 日起评审申请，满额即止。建议在首轮评审前就备齐全部材料，包括由推荐人单独提交的信件。
+        source_url: https://academicjobsonline.org/ajo/jobs/33260
+      - heading: One short letter before review
+        heading_zh: 推荐人需在评审开始前交信
+        check: references
+        identity: stonybrook-cfns-eic:2027
+        starts: '2027-06-07'
+        closes: '2027-01-20'
+        portal: https://indico.cfnssbu.physics.sunysb.edu/event/736/
+        text: |-
+          Arrange one short recommendation before 20 January 2027. Add the writer to your AcademicJobsOnline coversheet and ask the system to email the upload instructions.
+
+          The writer submits directly through AcademicJobsOnline. Ask them to describe the courses you have taken and the part of your research experience that best prepares you for the school.
+        text_zh: |-
+          请在 2027 年 1 月 20 日前安排一封简短推荐信。在 AcademicJobsOnline 的申请信息页添加推荐人，并通过系统发出上传邀请。
+
+          推荐人须自行登录平台提交。信中可简要介绍申请人学过的相关课程，以及哪些研究经历为参加本次暑校打下了基础。
+        source_url: https://academicjobsonline.org/ajo/jobs/33260
+      - heading: Dormitory dates and fees
+        heading_zh: 宿舍入住和离校时间
+        check: context
+        identity: stonybrook-cfns-eic:2027
+        starts: '2027-06-07'
+        closes: '2027-01-20'
+        portal: https://indico.cfnssbu.physics.sunysb.edu/event/736/
+        text: |-
+          There is no registration fee. The school offers lodging support during the workshop. Its standard arrival time is the evening of Sunday 6 June, with departure on Saturday morning 19 June.
+
+          Teaching takes place on campus from 7 to 18 June. The extra nights are for travel. Check any plans to arrive earlier or leave later with the organizers before booking.
+        text_zh: |-
+          项目免注册费，并为参加者提供活动期间的住宿支持。按常规安排，6 月 6 日星期日晚入住，6 月 19 日星期六上午离开。
+
+          石溪大学校内课程从 6 月 7 日持续至 18 日，住宿日期前后各多出一个晚上。如果行程需要提前到达或延后离开，订票前应先向主办方确认。
+        source_url: https://indico.cfnssbu.physics.sunysb.edu/event/736/
+  - url: https://indico.ictp.it/event/11424/
+    identity_key: ictp-ccq-correlated-systems:2027
+    edition_year: 2027
+    fields:
+      title_zh: ICTP 与 CCQ 计算方法和强关联系统研习班
+      detail_sections:
+      - heading: Background and teaching format
+        heading_zh: 适合的研究方向和授课方式
+        check: audience
+        identity: ictp-ccq-correlated-systems:2027
+        starts: '2027-05-03'
+        closes: '2027-02-03'
+        portal: https://e-applications.ictp.it/applicant/login/4350
+        text: |-
+          The school introduces doctoral students and early-career postdocs to computational condensed matter theory. Introductory lectures and tutorials lead into seminars on recent work.
+
+          Topics include tensor networks, neural quantum states, dynamical mean-field theory and quantum Monte Carlo methods. The course brings these approaches together around the study of quantum many-body systems.
+        text_zh: |-
+          课程面向希望学习计算凝聚态理论的博士生和博士后初期研究人员。先通过讲授和习题课学习基本方法，再在研讨课上了解近期研究成果。
+
+          课程围绕量子多体系统，介绍张量网络、神经网络量子态、动力学平均场理论和量子蒙特卡洛方法，方便学员比较不同方法所处理的问题。
+        source_url: https://indico.ictp.it/event/11424/
+      - heading: Which February deadline applies
+        heading_zh: 按支持需求选择截止日
+        check: documents
+        identity: ictp-ccq-correlated-systems:2027
+        starts: '2027-05-03'
+        closes: '2027-02-03'
+        portal: https://e-applications.ictp.it/applicant/login/4350
+        text: |-
+          Apply by 3 February 2027 if you need financial assistance or visa support. For applicants requesting neither, ICTP lists 28 February. Submit through the Apply here link on the school page.
+
+          Poster abstracts are encouraged. If you would like to present your research, download the school’s template from the abstract section and use it to format your submission.
+        text_zh: |-
+          申请经费或签证支持者须在 2027 年 2 月 3 日前提交。两项都不需要的申请人可按官网列出的 2 月 28 日截止日安排。从项目页的 Apply here 链接进入系统。
+
+          主办方鼓励提交海报摘要。有意展示自己研究的申请者，可在官网摘要说明处下载模板，按模板准备内容。
+        source_url: https://indico.ictp.it/event/11424/
+      - heading: Registration and attendance grants
+        heading_zh: 注册费与参会补助
+        check: context
+        identity: ictp-ccq-correlated-systems:2027
+        starts: '2027-05-03'
+        closes: '2027-02-03'
+        portal: https://e-applications.ictp.it/applicant/login/4350
+        text: |-
+          The school charges no registration fee. A limited number of attendance grants are available, and applicants from developing countries receive priority.
+
+          If your ability to attend depends on this support, use the earlier application date. Wait for the award terms before counting travel or accommodation as covered expenses.
+        text_zh: |-
+          研习班免注册费。另设数量有限的参会补助，来自发展中国家的申请人可获优先考虑，录取后并不自动获得补助。
+
+          如果需要补助才能参加，请按较早的截止日期申请。在收到写明资助范围的通知前，做预算时仍应单独考虑交通和住宿支出。
+        source_url: https://indico.ictp.it/event/11424/
+  - url: https://eneoli.eu/event/3rd-eneoli-training-school-on-lexical-innovation/
+    identity_key: eneoli-lexical-innovation:2027
+    edition_year: 2027
+    fields:
+      title_zh: ENEOLI 第三届词汇创新研习班
+      detail_sections:
+      - heading: Research stage and selection
+        heading_zh: 研究阶段与评选依据
+        check: audience
+        identity: eneoli-lexical-innovation:2027
+        starts: '2027-06-22'
+        closes: '2027-01-31'
+        portal: https://eneoli.eu/event/3rd-eneoli-training-school-on-lexical-innovation/
+        text: |-
+          The Mannheim school is for doctoral students, postdocs and early-career researchers within five years of their doctorate. It focuses on new words in public debate and times of crisis.
+
+          The panel looks at how your project advances research on new vocabulary. Applicants who have not previously received reimbursement for an ENEOLI training school receive preference.
+        text_zh: |-
+          曼海姆研习班面向博士生、博士后和取得博士学位不超过五年的青年研究人员，讨论公共议题与社会危机中的新词及其作用。
+
+          评审会看你的课题能为词汇创新和新词研究带来什么。以往未获得过 ENEOLI 研习班费用报销的申请人享有优先权。
+        source_url: https://eneoli.eu/event/3rd-eneoli-training-school-on-lexical-innovation/
+      - heading: What to put in the one-page letter
+        heading_zh: 一页动机信写什么
+        check: documents
+        identity: eneoli-lexical-innovation:2027
+        starts: '2027-06-22'
+        closes: '2027-01-31'
+        portal: https://eneoli.eu/event/3rd-eneoli-training-school-on-lexical-innovation/
+        text: |-
+          Upload a short CV with your degree dates and a one-page motivation letter by 31 January 2027. Use the application form linked from the call.
+
+          Explain the question about new words that interests you and how the training could change the way you investigate it. ENEOLI plans to notify applicants by 25 February.
+        text_zh: |-
+          请在 2027 年 1 月 31 日截止前通过公告中的报名表上传简历和一页动机信。简历应写明各个学位的取得日期。
+
+          动机信可以从一个具体的新词研究问题出发，说明参加培训能怎样改进你的研究方法。主办方计划最晚于 2 月 25 日通知结果。
+        source_url: https://eneoli.eu/event/3rd-eneoli-training-school-on-lexical-innovation/
+      - heading: Budgeting for reimbursement
+        heading_zh: 先垫付，再按规定报销
+        check: context
+        identity: eneoli-lexical-innovation:2027
+        starts: '2027-06-22'
+        closes: '2027-01-31'
+        portal: https://eneoli.eu/event/3rd-eneoli-training-school-on-lexical-innovation/
+        text: |-
+          Eligible trainees may receive a €160 daily allowance towards accommodation and living costs, plus reimbursement of eligible travel. Participants need to pay these expenses up front.
+
+          Reimbursement follows the COST rules linked from the bursaries section. Check the eligible journeys and the calculation for travel days before estimating how much you will receive.
+        text_zh: |-
+          符合条件的学员可按规定申请每日 160 欧元的住宿和生活补贴，以及符合要求的交通费报销。参加者需要先自行垫付这些费用。
+
+          报销遵循公告资助部分链接的 COST 规则。估算实际可领取的金额时，应先核对哪些行程可以报销，以及往返途中如何计算补贴天数。
+        source_url: https://eneoli.eu/event/3rd-eneoli-training-school-on-lexical-innovation/
+  - url: https://lyon-est.univ-lyon1.fr/participez-a-la-6%E1%B5%89-edition-de-lecole-dete-muskle-musculo-skeletal-system-locomotion-exercise?RF=LYONEST
+    identity_key: lyon-muskle-summer-school:2027
+    edition_year: 2027
+    fields:
+      title_zh: 里昂第一大学 MuSkLE 肌肉骨骼系统暑期学校
+      detail_sections:
+      - heading: Degree level and fields
+        heading_zh: 年级与专业偏好
+        check: audience
+        identity: lyon-muskle-summer-school:2027
+        starts: '2027-05-30'
+        closes: '2027-01-11'
+        portal: https://lyon-est.univ-lyon1.fr/participez-a-la-6%E1%B5%89-edition-de-lecole-dete-muskle-musculo-skeletal-system-locomotion-exercise?RF=LYONEST
+        text: |-
+          The school has 18 places. It welcomes bachelor’s and master’s students interested in musculoskeletal research and gives priority to undergraduates.
+
+          Relevant backgrounds include medicine, physiotherapy, exercise science, physiology, molecular biology, developmental biology and cell biology. The course connects these fields through the study of movement.
+        text_zh: |-
+          项目限 18 人，面向对肌肉骨骼系统研究感兴趣的本科生和硕士生，优先录取本科生。
+
+          相关专业包括医学、物理治疗、运动科学、生理学、分子生物学、发育生物学及细胞生物学。课程从人体运动这一共同问题出发，介绍不同专业的研究视角。
+        source_url: https://lyon-est.univ-lyon1.fr/participez-a-la-6%E1%B5%89-edition-de-lecole-dete-muskle-musculo-skeletal-system-locomotion-exercise?RF=LYONEST
+      - heading: Registration and selection
+        heading_zh: 申请材料与选拔时间
+        check: documents
+        identity: lyon-muskle-summer-school:2027
+        starts: '2027-05-30'
+        closes: '2027-01-11'
+        portal: https://lyon-est.univ-lyon1.fr/participez-a-la-6%E1%B5%89-edition-de-lecole-dete-muskle-musculo-skeletal-system-locomotion-exercise?RF=LYONEST
+        text: |-
+          Submit a CV and motivation letter through the registration link by 11 January 2027. The organizers use both documents to select participants and plan to announce results on 20 January.
+
+          Complete the application in English. The form asks about your academic background and experience before the document upload step. Prepare your files before opening the form.
+        text_zh: |-
+          请在 2027 年 1 月 11 日截止前从报名链接上传简历和动机信。主办方根据这两份材料选拔，计划在 1 月 20 日通知结果。
+
+          申请表需用英文填写。先填写个人及学业信息、相关经历和成果，之后进入附件上传环节。建议在开始填表前就备好文件。
+        source_url: https://lyon-est.univ-lyon1.fr/participez-a-la-6%E1%B5%89-edition-de-lecole-dete-muskle-musculo-skeletal-system-locomotion-exercise?RF=LYONEST
+      - heading: Registration and the travel grant
+        heading_zh: 注册与差旅补助覆盖范围
+        check: context
+        identity: lyon-muskle-summer-school:2027
+        starts: '2027-05-30'
+        closes: '2027-01-11'
+        portal: https://lyon-est.univ-lyon1.fr/participez-a-la-6%E1%B5%89-edition-de-lecole-dete-muskle-musculo-skeletal-system-locomotion-exercise?RF=LYONEST
+        text: |-
+          Registration is mandatory and carries no fee. The university says the travel grant covers travel and accommodation for the Lyon school.
+
+          The announcement gives no amount or payment schedule. Check with the school about eligible fares and whether you need to pay in advance before committing to non-refundable tickets.
+        text_zh: |-
+          学校要求完成注册，免收注册费。里昂第一大学的通知说明，差旅补助覆盖交通和住宿。
+
+          公告未列明具体金额或发放时间。需要购买不可退改的车票或机票时，建议先向校方确认可报销的票种，以及是否需要自行垫付。
+        source_url: https://lyon-est.univ-lyon1.fr/participez-a-la-6%E1%B5%89-edition-de-lecole-dete-muskle-musculo-skeletal-system-locomotion-exercise?RF=LYONEST
+  - url: https://www.uni-muenster.de/MathematicsMuenster/events/2027/su_sc_calculus_variations.shtml
+    identity_key: munster-calculus-variations:2027
+    edition_year: 2027
+    fields:
+      title_zh: 明斯特大学变分法暑期学校
+      detail_sections:
+      - heading: Mathematical background and format
+        heading_zh: 课程对象与学术安排
+        check: audience
+        identity: munster-calculus-variations:2027
+        starts: '2027-07-19'
+        closes: '2027-06-30'
+        portal: https://www.uni-muenster.de/MathematicsMuenster/events/2027/su_sc_calculus_variations.shtml
+        text: |-
+          The school is for doctoral students and early-career postdocs in applied mathematics. Four courses of about six hours each focus on the calculus of variations and partial differential equations.
+
+          Topics include interactions across distances, pattern formation and stochastic homogenization. A closing poster session gives participants time to discuss their own problems with lecturers and peers.
+        text_zh: |-
+          课程面向应用数学方向的博士生和博士后初期研究人员。四门短课每门约六小时，核心内容为变分法与偏微分方程。
+
+          具体主题包括非局部相互作用、图样形成和随机均匀化。课程结束前安排海报交流，学员可以向授课教师和同行介绍自己正在研究的问题。
+        source_url: https://www.uni-muenster.de/MathematicsMuenster/events/2027/su_sc_calculus_variations.shtml
+      - heading: Two different registration deadlines
+        heading_zh: 海报、资助与普通报名的不同期限
+        check: documents
+        identity: munster-calculus-variations:2027
+        starts: '2027-07-19'
+        closes: '2027-06-30'
+        portal: https://www.uni-muenster.de/MathematicsMuenster/events/2027/su_sc_calculus_variations.shtml
+        text: |-
+          Apply for financial support or a poster presentation by 16 May 2027. General registration stays open until 30 June. Use the registration link on the Münster page.
+
+          Decide early whether to present your work. Waiting until the June registration deadline would put a poster request or a request for accommodation support past its deadline.
+        text_zh: |-
+          申请资助或海报展示的截止日是 2027 年 5 月 16 日，普通参会报名截止日为 6 月 30 日。请从明斯特大学的课程页面进入报名系统。
+
+          如有意展示研究成果，建议先按五月的期限准备。等到六月普通报名截止前再提交海报或申请住宿支持，将错过这两项申请的时间。
+        source_url: https://www.uni-muenster.de/MathematicsMuenster/events/2027/su_sc_calculus_variations.shtml
+      - heading: Accommodation and childcare
+        heading_zh: 住宿资助和托育安排
+        check: context
+        identity: munster-calculus-variations:2027
+        starts: '2027-07-19'
+        closes: '2027-06-30'
+        portal: https://www.uni-muenster.de/MathematicsMuenster/events/2027/su_sc_calculus_variations.shtml
+        text: |-
+          Funding is available towards accommodation. The organizers highlight representation and gender equality when describing how they will allocate this support.
+
+          The university also offers free childcare for participants. The registration page lists a separate childcare section, so check the arrangements there when planning your stay in Münster.
+        text_zh: |-
+          项目设有住宿资助，主办方说明分配时会关注代表性不足的群体与性别平等。不能据此认定所有报名者均获免费住宿。
+
+          学校还向参加者提供免费托育。若计划携子女前往明斯特，可以查看官网单列的托育说明，提前确认服务安排。
+        source_url: https://www.uni-muenster.de/MathematicsMuenster/events/2027/su_sc_calculus_variations.shtml
+  - url: https://indico.nbi.ku.dk/event/2335/
+    identity_key: nbi-neutrinos-phd:2027
+    edition_year: 2027
+    fields:
+      title_zh: 尼尔斯·玻尔研究所中微子物理博士暑期学校
+      detail_sections:
+      - heading: Who the Copenhagen school is for
+        heading_zh: 哪些学生适合参加
+        check: audience
+        identity: nbi-neutrinos-phd:2027
+        starts: '2027-07-05'
+        closes: '2027-03-31'
+        portal: https://indico.nbi.ku.dk/event/2335/
+        text: |-
+          The Niels Bohr Institute welcomes PhD students and advanced master’s students. The school connects neutrino theory and experimental results with questions in astrophysics and cosmology.
+
+          Lectures start with introductions to each area before addressing open questions. The programme includes neutrino phenomenology, the role of neutrinos in cosmology and their use in astronomy.
+        text_zh: |-
+          尼尔斯·玻尔研究所邀请博士生和高年级硕士生参加，在一周内学习中微子理论、实验进展及其在天体物理和宇宙学中的应用。
+
+          各专题先介绍背景，再讨论尚未解决的问题。课程包括中微子现象学、中微子对宇宙演化的影响，以及研究人员如何借助中微子观察天体。
+        source_url: https://indico.nbi.ku.dk/event/2335/
+      - heading: How to secure an in-person place
+        heading_zh: 怎样确认线下名额
+        check: documents
+        identity: nbi-neutrinos-phd:2027
+        starts: '2027-07-05'
+        closes: '2027-03-31'
+        portal: https://indico.nbi.ku.dk/event/2335/
+        text: |-
+          Apply for an in-person place by 31 March 2027. Registration records your interest. Wait for an admission decision from the organizers before treating your place as confirmed.
+
+          After 31 March the form accepts online requests only. An automatic email merely confirms receipt. Inform the team promptly if your plans change after you submit the form.
+        text_zh: |-
+          请在 2027 年 3 月 31 日截止前申请线下名额。提交报名表只代表登记意向，收到主办方的录取决定后才能确认席位。
+
+          3 月 31 日后表格只受理线上申请。系统自动邮件仅确认已收件。如果提交后行程发生变化，主办方希望申请人尽快告知。
+        source_url: https://indico.nbi.ku.dk/event/2335/registrations/1170/
+      - heading: Places, food and travel
+        heading_zh: 线下人数、餐饮和交通
+        check: context
+        identity: nbi-neutrinos-phd:2027
+        starts: '2027-07-05'
+        closes: '2027-03-31'
+        portal: https://indico.nbi.ku.dk/event/2335/
+        text: |-
+          The school has up to 50 in-person places. The €130 participation fee covers coffee breaks, lunches, the reception and the school dinner. Students arrange their own travel and local expenses.
+
+          Admitted participants receive payment instructions. The organizers prioritize the in-person class and say a remote option depends on available resources.
+        text_zh: |-
+          线下最多接收 50 人，参加费为 130 欧元，包含茶歇、午餐、欢迎招待会和课程晚宴。往返交通和其他当地开支需自行承担。
+
+          主办方会向获录取者发送缴费说明。课程优先安排线下教学，能否提供远程参加的选项取决于可用资源。
+        source_url: https://indico.nbi.ku.dk/event/2335/
+  - url: https://www.rug.nl/education/summer-winter-schools/arts-in-health/?lang=en
+    identity_key: groningen-arts-in-health:2027
+    edition_year: 2027
+    fields:
+      title_zh: 格罗宁根大学艺术与健康暑期学校
+      detail_sections:
+      - heading: Students and practitioners
+        heading_zh: 学生和从业者的参与要求
+        check: audience
+        identity: groningen-arts-in-health:2027
+        starts: '2027-06-28'
+        closes: '2027-04-18'
+        portal: https://www.rug.nl/education/summer-winter-schools/arts-in-health/?lang=en
+        text: |-
+          Current students, prospective students and working professionals may apply. Participants should be ready to discuss readings and present their own work in English.
+
+          Set aside all five days for lectures, discussions and practical arts workshops. The team supplies background reading in advance and expects attendance at every activity.
+        text_zh: |-
+          在读学生、准备入学的申请人和在职人士都可以报名。参加者需能用英语参与讨论并介绍自己的工作。
+
+          课程为期五天，要求全程参加讲座、讨论和艺术实践工作坊。主办方会提前发放背景阅读材料，建议在出发前为预习预留时间。
+        source_url: https://www.rug.nl/education/summer-winter-schools/arts-in-health/?lang=en
+      - heading: The two application files
+        heading_zh: 两份申请文件的篇幅
+        check: documents
+        identity: groningen-arts-in-health:2027
+        starts: '2027-06-28'
+        closes: '2027-04-18'
+        portal: https://www.rug.nl/education/summer-winter-schools/arts-in-health/?lang=en
+        text: |-
+          Upload a CV of up to two pages and a motivation letter of up to one page through the online form. Applications close on 18 April 2027. Decisions are due by 22 April.
+
+          Use the letter to explain why you want to attend, what you can contribute to the group and what you hope to learn. The scholarship request follows a separate email process.
+        text_zh: |-
+          在线上传不超过两页的简历和不超过一页的动机信。申请于 2027 年 4 月 18 日截止，校方计划最晚在 4 月 22 日通知结果。
+
+          动机信需要回答三个问题。你为什么希望参加，能给其他学员带来哪些经验，想通过课程学到什么。需要奖学金的申请人还要另发邮件。
+        source_url: https://www.rug.nl/education/summer-winter-schools/arts-in-health/?lang=en
+      - heading: What €650 covers
+        heading_zh: 650 欧元包含哪些开支
+        check: context
+        identity: groningen-arts-in-health:2027
+        starts: '2027-06-28'
+        closes: '2027-04-18'
+        portal: https://www.rug.nl/education/summer-winter-schools/arts-in-health/?lang=en
+        text: |-
+          Tuition covers teaching, workshops, lunches, refreshments, welcome and farewell drinks and one restaurant dinner. You need to book and pay for accommodation separately.
+
+          A limited number of scholarships cover up to half the tuition. Before the 18 April deadline, email artsinhealth@rug.nl with the subject “scholarship application” and explain why you need financial help.
+        text_zh: |-
+          650 欧元包含课程与工作坊、午餐、茶歇、欢迎及告别酒会和一次餐厅晚餐。住宿由学员自行预订并付费。
+
+          奖学金名额有限，最多可减免一半学费。如因经济困难无法参加，请在 4 月 18 日截止前向 artsinhealth@rug.nl 发邮件，主题写 scholarship application，并说明实际需要。
+        source_url: https://www.rug.nl/education/summer-winter-schools/arts-in-health/?lang=en
+  - url: https://www.rewi.europa-uni.de/en/studium/summer-school/index.html
+    identity_key: viadrina-european-human-rights:2027
+    edition_year: 2027
+    fields:
+      title_zh: 维亚德里纳欧洲大学欧洲人权保护体系暑期课程
+      detail_sections:
+      - heading: Who the course is designed for
+        heading_zh: 课程对象与学分
+        check: audience
+        identity: viadrina-european-human-rights:2027
+        starts: '2027-07-05'
+        closes: '2027-04-30'
+        portal: https://www.rewi.europa-uni.de/en/studium/summer-school/index.html
+        text: |-
+          The main audience is advanced undergraduates and recent graduates interested in the European system of human rights protection. Sessions examine legal and policy questions across national borders.
+
+          The university lists ten ECTS credits and a certificate of participation. If you need these credits for your degree, check with your own university how the course would count.
+        text_zh: |-
+          课程主要面向希望了解欧洲人权保护体系的高年级本科生和近期毕业生，讨论跨国情境下的人权法律与政策问题。
+
+          校方列出的学习成果包括参加证明和 10 个欧洲学分（ECTS）。如果希望用于本校学位要求，建议事先确认学分能否转换。
+        source_url: https://www.rewi.europa-uni.de/en/studium/summer-school/index.html
+      - heading: Choose the right application route
+        heading_zh: 校内与校外申请路径
+        check: documents
+        identity: viadrina-european-human-rights:2027
+        starts: '2027-07-05'
+        closes: '2027-04-30'
+        portal: https://www.rewi.europa-uni.de/en/studium/summer-school/index.html
+        text: |-
+          External applicants should upload a one-page CV, a motivation letter of up to one page, proof of English and a teacher’s recommendation. The deadline is 30 April 2027.
+
+          Viadrina students and affiliated Erasmus students have a separate form. Use the Word file under the heading for those students on the university page.
+        text_zh: |-
+          外校申请人需上传简历和动机信各一份，每份最多一页，另附英语能力证明与教师推荐信。外校申请截止日为 2027 年 4 月 30 日。
+
+          Viadrina 本校学生和在该校交流的 Erasmus 学生另有报名表。请在官网对应栏目下载 Word 文件，按校内通道办理。
+        source_url: https://www.rewi.europa-uni.de/en/studium/summer-school/index.html
+      - heading: Whom to ask for a recommendation
+        heading_zh: 推荐人应具备什么背景
+        check: references
+        identity: viadrina-european-human-rights:2027
+        starts: '2027-07-05'
+        closes: '2027-04-30'
+        portal: https://www.rewi.europa-uni.de/en/studium/summer-school/index.html
+        text: |-
+          External applicants need a recommendation from a university teacher. The organizers prefer someone who teaches public international law.
+
+          The recommendation is among the attachments to the external online application. Arrange it before completing the form so you have it ready to upload with the other documents.
+        text_zh: |-
+          外校申请者须提供一位高校教师的推荐信，校方优先考虑国际公法教师的推荐。
+
+          外校网申把推荐信列入申请人上传的材料清单。建议提前向老师说明需要取得可随表提交的文件，留出时间与其他附件一起上传。
+        source_url: https://www.rewi.europa-uni.de/en/studium/summer-school/index.html
+      - heading: Studying in Germany and staying in Poland
+        heading_zh: 德国上课与波兰住宿
+        check: context
+        identity: viadrina-european-human-rights:2027
+        starts: '2027-07-05'
+        closes: '2027-04-30'
+        portal: https://www.rewi.europa-uni.de/en/studium/summer-school/index.html
+        text: |-
+          The €590 programme fee includes teaching and meals. Travel and accommodation are separate. Classes take place in Frankfurt an der Oder in Germany.
+
+          A limited number of rooms are available in Słubice, Poland, across the border. The university quotes €80 to €110 for the entire stay. Indicate your interest when you apply.
+        text_zh: |-
+          590 欧元的项目费包含教学和餐食，交通与住宿另付。上课地点在德国奥得河畔法兰克福。
+
+          校方在边境另一侧的波兰斯武比采提供少量学生宿舍房间，全程房费为 80 至 110 欧元。有住宿需求的申请人须在报名时注明。
+        source_url: https://www.rewi.europa-uni.de/en/studium/summer-school/index.html
+  - url: https://www.nasp.eu/training/other-training-activities/spring-summer-schools/2027-ecsr-cca-nasp-spring-school-cfa.html
+    identity_key: ecsr-cca-nasp-spring:2027
+    edition_year: 2027
+    fields:
+      title_zh: ECSR、Collegio Carlo Alberto 与 NASP 就业与社会不平等春校
+      detail_sections:
+      - heading: Who will present research in Turin
+        heading_zh: 适合哪些申请人
+        check: audience
+        identity: ecsr-cca-nasp-spring:2027
+        starts: '2027-03-15'
+        closes: '2027-02-12'
+        portal: https://www.nasp.eu/training/other-training-activities/spring-summer-schools/2027-ecsr-cca-nasp-spring-school-cfa.html
+        text: |-
+          The school invites doctoral students and early-career researchers to present their work in Turin. PhD students at institutions in the ECSR network receive priority.
+
+          The lectures examine how changes in occupations and workplaces affect inequality. Examples include geographical mobility, insecurity after job loss and the relationship between parental employment and children’s well-being.
+        text_zh: |-
+          课程面向博士生和青年研究人员，优先录取就读于 ECSR 成员机构的博士生。学员将在都灵介绍自己的研究并听取学者评议。
+
+          课程讨论职业和工作场所的变化如何影响社会不平等。案例涉及跨地区流动、失业后的经济压力，以及父母就业状况与子女福祉之间的关系。
+        source_url: https://www.nasp.eu/training/other-training-activities/spring-summer-schools/2027-ecsr-cca-nasp-spring-school-cfa.html
+      - heading: Three length limits for the email application
+        heading_zh: 邮件申请的三项篇幅限制
+        check: documents
+        identity: ecsr-cca-nasp-spring:2027
+        starts: '2027-03-15'
+        closes: '2027-02-12'
+        portal: https://www.nasp.eu/training/other-training-activities/spring-summer-schools/2027-ecsr-cca-nasp-spring-school-cfa.html
+        text: |-
+          Email the address in the NASP call by 12 February 2027. Attach an abstract of up to 500 words, a research summary of up to three pages and a one-page CV.
+
+          The abstract should cover the paper you intend to present at the school. Use the longer summary for your doctoral project or current research. Check the address in the official call before sending.
+        text_zh: |-
+          请在 2027 年 2 月 12 日截止前向 NASP 公告中的邮箱发信。需附不超过 500 词的论文摘要、最多三页的研究概述和一页简历。
+
+          短摘要介绍你打算在春校报告的论文，较长的概述则介绍整个博士课题或当前开展的研究。请从官方申请通知中核对收件地址。
+        source_url: https://www.nasp.eu/training/other-training-activities/spring-summer-schools/2027-ecsr-cca-nasp-spring-school-cfa.html
+      - heading: Which costs to budget for
+        heading_zh: 都灵期间哪些费用需自理
+        check: context
+        identity: ecsr-cca-nasp-spring:2027
+        starts: '2027-03-15'
+        closes: '2027-02-12'
+        portal: https://www.nasp.eu/training/other-training-activities/spring-summer-schools/2027-ecsr-cca-nasp-spring-school-cfa.html
+        text: |-
+          Admitted students attend without a tuition charge. The organizers provide hotel accommodation, all lunches and one group dinner.
+
+          Set aside money for travel to and from Turin and the remaining dinners. The school meets at Collegio Carlo Alberto, Piazza Arbarello 8, from 15 to 18 March.
+        text_zh: |-
+          获录取者免学费，主办方提供酒店住宿、全部午餐和一次集体晚餐。
+
+          往返都灵的交通和其余晚餐由参加者自行承担。课程于 3 月 15 日至 18 日在 Collegio Carlo Alberto 举行，地点为 Piazza Arbarello 8。
+        source_url: https://www.nasp.eu/training/other-training-activities/spring-summer-schools/2027-ecsr-cca-nasp-spring-school-cfa.html
+  - url: https://www.crm.cat/6th-barcelona-summer-school-of-stochastic-analysis-and-quantitative-finance/
+    identity_key: crm-stochastic-finance:2027
+    registration_notice: Registration opens on 7 January 2027.
+    registration_closes: '2027-06-06'
+    edition_year: 2027
+    fields:
+      title_zh: 巴塞罗那第六届随机分析与量化金融暑期学校
+      detail_sections:
+      - heading: Research background and format
+        heading_zh: 研究背景与课程安排
+        check: audience
+        identity: crm-stochastic-finance:2027
+        starts: '2027-06-28'
+        closes: '2027-06-06'
+        portal: https://www.crm.cat/6th-barcelona-summer-school-of-stochastic-analysis-and-quantitative-finance/
+        text: |-
+          The school is intended for doctoral students, postdocs and researchers in stochastic analysis and quantitative finance. The programme combines three short courses with contributed talks and posters.
+
+          One course examines how Volterra processes capture memory in financial models. Another explores how neural and signature-based stochastic differential equations can model financial dynamics.
+        text_zh: |-
+          课程面向随机分析和量化金融方向的博士生、博士后与研究人员，由三门短课、学员报告和海报展示组成。
+
+          其中一门课讨论如何用沃尔泰拉过程刻画金融模型的记忆效应。另一门课介绍神经随机微分方程和基于路径签名的模型如何描述金融动态。
+        source_url: https://www.crm.cat/6th-barcelona-summer-school-of-stochastic-analysis-and-quantitative-finance/
+      - heading: Registration and the earlier abstract deadline
+        heading_zh: 普通报名和摘要提交分开截止
+        check: documents
+        identity: crm-stochastic-finance:2027
+        starts: '2027-06-28'
+        closes: '2027-06-06'
+        portal: https://www.crm.cat/6th-barcelona-summer-school-of-stochastic-analysis-and-quantitative-finance/
+        text: |-
+          Registration opens on 7 January 2027 and closes on 6 June or when all 45 seats fill. To propose a talk or poster, submit your abstract by 25 April.
+
+          Select a talk, a poster or both on the registration form. Upload a PDF named surname_name.pdf with a title and a 300–600 word abstract. The organizers plan to send decisions during the week of 3 May.
+        text_zh: |-
+          2027 年 1 月 7 日开放报名，最晚 6 月 6 日截止，45 个名额满后可能提前关闭。申请短报告或海报展示需在 4 月 25 日前提交摘要。
+
+          报名表中可以选择短报告、海报或两者都选。摘要为 300 至 600 词，需附标题，PDF 按姓和名命名为 surname_name.pdf。主办方计划在 5 月 3 日当周通知结果。
+        source_url: https://www.crm.cat/6th-barcelona-summer-school-of-stochastic-analysis-and-quantitative-finance/
+      - heading: Card payment and invoices
+        heading_zh: 刷卡缴费与发票申请
+        check: context
+        identity: crm-stochastic-finance:2027
+        starts: '2027-06-28'
+        closes: '2027-06-06'
+        portal: https://www.crm.cat/6th-barcelona-summer-school-of-stochastic-analysis-and-quantitative-finance/
+        text: |-
+          The €300 fee covers lectures, morning coffee breaks, a dinner and a guided walk through Barcelona’s old town. Complete registration by paying by card.
+
+          If you need an invoice for reimbursement, request it as you register. After payment, send your receipt to comptabilitat@crm.cat so the centre can verify payment and issue the invoice.
+        text_zh: |-
+          300 欧元费用包括课程、上午茶歇、一次晚餐和一次巴塞罗那老城区导览。需使用银行卡完成缴费。
+
+          如需向所在机构报销，请在报名时提出开票申请。付款后把缴费凭证发至 comptabilitat@crm.cat，中心核对到账情况后开具发票。
+        source_url: https://www.crm.cat/6th-barcelona-summer-school-of-stochastic-analysis-and-quantitative-finance/
