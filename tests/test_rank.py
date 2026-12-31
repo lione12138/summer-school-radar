@@ -66,7 +66,8 @@ def test_dedupe_keeps_distinct_events_with_similar_titles() -> None:
     # Same series, different editions: similar title but different start dates.
     second.source_url = "https://example.org/unit-graz"
     second.title = first.title.replace("Winter", "Winter Unit Graz")
-    second.start_date = date(second.start_date.year, second.start_date.month, second.start_date.day + 1)
+    second.start_date = first.start_date + timedelta(days=1)
+    second.end_date = first.end_date + timedelta(days=1)
     ranked = rank_candidates([first, second])
     assert len(ranked) == 2
 
