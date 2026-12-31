@@ -15,7 +15,8 @@ if TYPE_CHECKING:
 # Reviewed restrictions and instructions can refine an existing edition.
 # No section can grant funding or worldwide access.
 SCOPE_CHECKS = frozenset({"us_study_or_work", "university_exclusion"})
-_SECTION_CHECKS = SCOPE_CHECKS | {"references", "documents", "meal_credit"}
+NARRATIVE_CHECKS = frozenset({"overview", "audience", "context"})
+_SECTION_CHECKS = SCOPE_CHECKS | NARRATIVE_CHECKS | {"references", "documents", "meal_credit"}
 
 
 def has_navigation(text: str) -> bool:
@@ -72,6 +73,8 @@ def _matches_call(c: Candidate, section: dict[str, str]) -> bool:
         return False
     if section['identity'] and section['identity'] != c.identity_key:
         return False
+    if section['check'] in NARRATIVE_CHECKS:
+        return bool(section['identity']) and source == origin
     if source == origin:
         return True
     # Cross-host instructions must belong to this exact registered call.
@@ -95,7 +98,7 @@ def reviewed_notes(c: Candidate) -> dict[str, tuple[str, str, str]]:
     notes = {}
     ambiguous = set()
     for section in edition_sections(c):
-        if key := section.get('check'):
+        if (key := section.get('check')) and key not in NARRATIVE_CHECKS:
             group = 'access' if key in SCOPE_CHECKS else key
             if group in notes:
                 ambiguous.add(group)

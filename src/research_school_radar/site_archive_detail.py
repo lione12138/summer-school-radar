@@ -44,6 +44,18 @@ def _url(tag: Tag | None, key: str = "href") -> str:
     return safe_external_url(str(tag.get(key) or "")) if tag else ""
 
 
+def _editorial_panels(doc: BeautifulSoup) -> dict[str, dict]:
+    """Retain all paragraphs and the citation on an archived edition."""
+    panels = {}
+    for section_id, key in (("overview", "overview"), ("eligibility", "audience")):
+        panel = doc.select_one(f"#{section_id}")
+        if panel and (url := _url(panel.select_one('a[data-i18n="detail.content.source"]'))):
+            paragraphs = [_pair(p) for p in panel.select("p") if p.get_text(strip=True)]
+            if paragraphs:
+                panels[key] = {"source_url": url, "paragraphs": paragraphs}
+    return panels
+
+
 def _evidence(doc: BeautifulSoup) -> list[dict[str, str]]:
     items = []
     # Reconstruct named fragments from the original field, never its old position.
@@ -183,6 +195,7 @@ def refresh_archive_detail(
         summary=bilingual(*summary), eligibility=bilingual(*eligibility),
         eligibility_source=eligibility_reference(source, _url(doc.select_one("#eligibility a.eligibility-source"))),
         evidence_items=_evidence(doc), detail_sections=_sections(doc, source), source_url=source,
+        editorial_panels=_editorial_panels(doc),
         financial_summary=bilingual(*_pair(doc.select_one(".decision-value"), (
             edition.get("financial_summary") or "Fee not stated", edition.get("financial_summary_zh") or ""))),
         session_schedule=_schedule(doc), location=bilingual(location, location_zh),

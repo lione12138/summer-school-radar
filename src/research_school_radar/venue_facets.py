@@ -52,6 +52,18 @@ _SITES = {
     "Kraków": ("Poland", ("Kraków",)),
     "Krakow": ("Poland", ("Kraków",)),
     "UC Berkeley": ("United States", ("Berkeley",)),
+    "UC San Diego campus": ("United States", ("San Diego",)),
+    "Stanford's campus": ("United States", ()),
+    "UIC's West Campus": ("United States", ("Chicago",)),
+    "Purdue University West Lafayette campus": ("United States", ("West Lafayette",)),
+    "Medical College of Wisconsin Milwaukee Campus": ("United States", ("Milwaukee",)),
+    "Northwestern University in Evanston": ("United States", ("Evanston",)),
+    "Carnegie Mellon University in Pittsburgh": ("United States", ("Pittsburgh",)),
+    "Garrison Institute, New York": ("United States", ("Garrison",)),
+    "Colorado State University": ("United States", ()),
+    "University of Rhode Island": ("United States", ()),
+    "Rice University": ("United States", ()),
+    "University of Dayton": ("United States", ("Dayton",)),
     "SLMath": ("United States", ("Berkeley",)),  # venue, not the organizer of all SLMath schools
     "Columbia University": ("United States", ()),
     "Georgia Tech campus": ("United States", ()),
@@ -62,6 +74,13 @@ _SITES = {
     "West Los Angeles": ("United States", ("Los Angeles",)),
     "University of Tokyo": ("Japan", ()),
     "Uppsala University campus": ("Sweden", ()),
+    "University of Fribourg": ("Switzerland", ("Fribourg",)),
+    "University of Lucerne": ("Switzerland", ("Lucerne",)),
+    "EMBL Heidelberg": ("Germany", ("Heidelberg",)),
+    "NIOZ on Texel": ("Netherlands", ()),
+    "Coimbra (POR)": ("Portugal", ("Coimbra",)),
+    "RIKEN Wako Campus, Saitama, Japan": ("Japan", ("Wako",)),
+    "Torre del Greco, Naples, Italy": ("Italy", ("Torre del Greco",)),
     "Centre de Recerca Matemàtica": ("Spain", ()),  # https://www.crm.cat/contact/
     "Institut des Hautes Études Scientifiques (IHES)": ("France", ()),  # https://www.ihes.fr/plan-acces/
     "Tay Nguyen University": ("Vietnam", ()),
@@ -71,10 +90,24 @@ _SITES = {
     "Centro Congressi Le Benedettine (next to the Le Benedettine Residence)": ("Italy", ("Pisa",)),
     "Pisa, Parco di San Rossore, Casale la Sterpaia": ("Italy", ("Pisa",)),
 }
+# A city alone is insufficient. Match the city and teaching address in
+# the attendance statement. Never read a postal address from the footer.
+_CAMPUS_STREETS = {
+    "Pisa": ("Italy", {
+        "via alessandro volta, 4", "piazza san paolo a ripa d'arno, 16", "via filippo buonarroti, 3",
+        "via santa maria, 53", "via moruzzi, 13", "via curtatone e montanara, 15",
+    }),
+}
+_STREET_VENUE = re.compile(
+    r"\b(?:[Tt]he (?:Summer |Winter |Spring |Autumn )?School|[Ll]essons|[Tt]he course) will be held "
+    r"(?:on campus,? )?in (?P<city>[\w' -]{2,34}), (?:in (?P=city), )?at [^.,;]{3,95}, "
+    r"(?P<street>[\w'’ -]{3,55}, \d{1,4})(?= *\.|$)"
+)
 _CITY_COUNTRIES = {
     "Hildesheim, Lower Saxony, DE": ("Germany", "Hildesheim"),
     "in Frankfurt am Main": ("Germany", "Frankfurt am Main"),
     "at Stony Brook University": ("United States", "Stony Brook"),
+    "DK-2100 Copenhagen": ("Denmark", "Copenhagen"),
 }
 # A postal abbreviation alone can also identify a country (DE, IL, IN, etc.).
 # Keep abbreviated city/state pairs explicit. Full state names are handled below.
@@ -86,7 +119,7 @@ _US_POSTAL_CITIES = {
 _REGIONS = {"Europe", "North America", "Asia", "Africa", "Latin America", "Global", "Oceania"}
 _VENUE = re.compile(
     r"\b(?:campus|university|universität|college|institute|institut|building|centre|center|centro|auditorium|venue|"
-    r"SLMath|ICISE|VIASM|OIST|DESY|bouda)\b", re.I,
+    r"SLMath|ICISE|VIASM|OIST|DESY|EMBL|NIOZ|bouda)\b", re.I,
 )
 _CITY = re.compile(r"[^\W\d_]+(?:[ ’'-][^\W\d_]+){0,4}")
 _SPLIT = re.compile(r"\s*(?:[;/|]|\s+&\s+)\s*")
@@ -100,9 +133,10 @@ _REGION_LABELS = {
         "South Carolina", "South Dakota", "Tennessee", "Texas", "Utah", "Vermont", "Virginia",
         "Washington", "West Virginia", "Wisconsin", "Wyoming",
     },
-    "Canada": {"Ontario", "British Columbia", "Québec", "Quebec", "Alberta"},
+    "Canada": {"Ontario", "British Columbia", "Québec", "Quebec", "Alberta", "Manitoba", "New Brunswick",
+               "Newfoundland and Labrador", "Nova Scotia", "Prince Edward Island", "Saskatchewan"},
     "Greece": {"Attica"},
-    "Japan": {"Chiba", "Okinawa"},
+    "Japan": {"Chiba", "Okinawa", "Saitama"},
     "India": {"Meghalaya"},
     "Czechia": {"Krkonoše"},
 }
@@ -134,11 +168,18 @@ def _cities(parts: list[str], country: str) -> list[str]:
     if not parts:
         return []
     name = parts[-1]
-    if name in _REGION_LABELS.get(country, ()) or re.fullmatch(r"[A-Z]{2}", name):
+    if (name in _REGION_LABELS.get(country, ()) or re.fullmatch(r"[A-Z]{2}", name)
+            or re.fullmatch(r"(?:North|South|East|West) Coast of [\w -]+", name)):
         if len(parts) < 2:
             return []
         name = parts[-2]
     name = name.rsplit(" campus in ", 1)[-1]
+    # "Dalhousie University in Halifax, Nova Scotia, Canada".
+    venue, _, city = name.rpartition(" in ")
+    if _VENUE.search(venue):
+        name = city
+    if country == "Italy":
+        name = re.sub(r"^\d{1,4} I *- *\d{5} ", "", name)
     if country == "United States" and name == "College Station":
         return [name]
     if _VENUE.search(name) or name.casefold() in _ALIASES or re.search(r"\b[A-Z]{3,}\b", name):
@@ -172,14 +213,17 @@ def _country_label(part: str) -> str | None:
 
 
 def _from_location(place: str) -> VenueFacets:
-    if not place or place in _REGIONS:
+    if (not place or place in _REGIONS
+            or re.search(r"\b(?:funding from|funded by|sponsored by|participants from|applicants from)\b", place, re.I)):
         return VenueFacets()
     venues = (place,) if _VENUE.search(place) else ()
-    if place in _SITES:
-        country, cities = _SITES[place]
-        return VenueFacets((country,), cities, venues, "named_location")
     countries, cities = [], []
     explicit_country = False
+    # A compact city/country pair differs from a slash-separated itinerary.
+    town, separator, label = place.partition("/")
+    if (separator and _CITY.fullmatch(town) and _country_label(label) and not _country_label(town)
+            and not _VENUE.search(town) and not re.search(r"\b(?:and|or)\b", town, re.I)):
+        place = f"{town}, {label}"
     # Split "Berlin, Germany and Lyon, France" after the first country,
     # but preserve "Boston and Cambridge, Massachusetts, USA".
     place = re.sub(
@@ -188,6 +232,15 @@ def _from_location(place: str) -> VenueFacets:
         place,
     )
     for segment in _SPLIT.split(place):
+        key = segment.replace("’", "'")
+        if site_data := _SITES.get(key) or _SITES.get(key.removesuffix(" campus")):
+            countries.append(site_data[0])
+            cities.extend(site_data[1])
+            continue
+        # A French street address can end in a postcode and locality with no comma.
+        if address := re.search(r"\b\d{1,4} (?:avenue|rue|boulevard) [\w’' -]{2,70} \d{5} "
+                                r"([A-ZÀ-Þ][\w’' -]{1,48}) France$", segment):
+            segment = f"{address[1]}, France"
         parts = [part.strip().rstrip(".") for part in re.split(r"[(),]", segment) if part.strip()]
         if parts and parts[-1].endswith(" USA") and parts[-1][:-4] in _REGION_LABELS["United States"]:
             parts[-1:] = [parts[-1][:-4], "USA"]
@@ -214,14 +267,31 @@ def _from_location(place: str) -> VenueFacets:
     return VenueFacets(venues=venues)
 
 
+def _campus_country(place: str, text: str) -> str:
+    if place not in _CAMPUS_STREETS:
+        return ""
+    country, addresses = _CAMPUS_STREETS[place]
+    match = _STREET_VENUE.search(text)
+    if (not match or match["city"] != place or match["street"].casefold().replace("’", "'") not in addresses
+            or re.search(r"\b(?:not|never|previous(?:ly)?|last year|formerly|tentative|optional|"
+                         r"moved|cancell?ed|instead|remote|virtual|online only)\b", text, re.I)
+            or len(re.findall(r"\b(?:held|takes place|located|hosted)\b", text, re.I)) != 1):
+        return ""
+    return country
+
+
 def venue_facets(candidate: Candidate) -> VenueFacets:
     """Do not use applicant nationality, grant geography or host affiliation."""
     place = public_location(candidate.location)
     result = _from_location(place)
-    if place and place not in _REGIONS:
+    if result.countries:
         return result
     text = candidate.mode_evidence
     if not text or candidate.is_online_only:
+        return result
+    if country := _campus_country(place, text):
+        return VenueFacets((country,), (place,), basis="attendance_text")
+    if place and place not in _REGIONS and not _CITY.fullmatch(place):
         return result
     named = text.strip().rstrip(".")
     if named in _SITES and re.search(r"\b(?:sites?|campus)\b", named, re.I):
@@ -243,6 +313,10 @@ def venue_facets(candidate: Candidate) -> VenueFacets:
         evidence = _from_location(location)
     if len(evidence.countries) != 1:
         return result
-    if place not in {"", "Global"} and evidence.countries[0] not in _REGION_COUNTRIES.get(place, ()):
-        return result
+    if place not in {"", "Global"}:
+        if place in _REGIONS:
+            if evidence.countries[0] not in _REGION_COUNTRIES.get(place, ()):
+                return result
+        elif evidence.cities != (place,):
+            return result
     return VenueFacets(evidence.countries, evidence.cities, evidence.venues, basis="attendance_text")

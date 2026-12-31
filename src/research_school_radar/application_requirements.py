@@ -6,7 +6,7 @@ from urllib.parse import urlsplit
 
 from .application_documents import MATERIALS, _cutoff, document_notes
 from .application_material_notes import material_notes
-from .detail_content import edition_sections, has_navigation
+from .detail_content import NARRATIVE_CHECKS, edition_sections, has_navigation
 from .evidence import document_key, evidence_url
 from .models import Candidate
 from .urls import safe_external_url
@@ -23,7 +23,7 @@ def _sources(candidate: Candidate, evidence: dict, eligibility_url: str):
         yield key, item.get("text", ""), item.get("url", "")
     if candidate.source_layer != "discovery":
         for section in edition_sections(candidate):
-            if section.get("check") not in {"documents", "references"}:
+            if section.get("check") not in NARRATIVE_CHECKS | {"documents", "references"}:
                 yield "section", section["text"], section["source_url"]
         # An unsafe or unrelated eligibility page must not be credited to a fallback page.
         original = candidate.evidence_sources.get("eligibility", primary)

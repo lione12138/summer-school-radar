@@ -8,6 +8,7 @@ from urllib.parse import unquote
 from bs4 import BeautifulSoup
 
 from .guide_selection import GUIDES, select_guides
+from .site_cutoff import shared_session_clock
 from .site_funding_guide import TIERS
 from .site_seo import SITE_URL
 
@@ -75,7 +76,8 @@ class GuideChecks:
                             label = ("北京时间 " + cutoff["beijing"][5:] if tag == "zh-Hans"
                                      else utc[5:16].replace("T", " ") + " UTC")
                             if (rendered != (utc, cutoff["official"] + " " + label)
-                                    or item.get("sessions") or not evidence.get("deadline", {}).get("url")):
+                                    or not evidence.get("deadline", {}).get("url")
+                                    or item.get("sessions") and not shared_session_clock(item, evidence["deadline"])):
                                 errors.append(f"application cutoff mismatch: {url}")
                         elif rendered or "application_cutoff" in item:
                             errors.append(f"unexpected application cutoff: {url}")

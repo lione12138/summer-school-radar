@@ -1303,3 +1303,1293 @@ overrides:
   - identity_key: aalto-asci-summer-research:2027
     fields:
       title_zh: 阿尔托大学国际暑期研究项目（2027）
+  - url: https://engineering.tamu.edu/admissions-and-aid/undergraduate-summer-research-grants/index.html
+    identity_key: tamu-engineering-summer-reu:2027
+    edition_year: 2027
+    fields:
+      title_zh: 得克萨斯 A&M 大学工程学院本科生暑期科研项目
+      detail_sections:
+      - heading: Academic and graduation requirements
+        heading_zh: 专业、成绩与毕业时间
+        check: audience
+        identity: tamu-engineering-summer-reu:2027
+        starts: "2027-06-01"
+        closes: "2027-01-03"
+        portal: https://engineering.tamu.edu/admissions-and-aid/undergraduate-summer-research-grants/index.html
+        text: |-
+          Applicants must be US citizens or permanent residents majoring in engineering or another STEM field. The minimum cumulative GPA is 3.00, with preference given to applicants at 3.25 or above.
+
+          By the end of the spring semester you must have completed at least your first year, equivalent to 30 credits. Your graduation date must be December 2027 or later.
+        text_zh: |-
+          申请人须为美国公民或永久居民，就读工程或其他理工科专业。累计 GPA 最低为 3.00，达到 3.25 的申请人会获优先考虑。
+
+          截至春季学期结束，至少应完成大一课程，修满 30 学分。预计毕业时间最早为 2027 年 12 月。
+        source_url: https://engineering.tamu.edu/admissions-and-aid/undergraduate-summer-research-grants/application.html
+      - heading: What to put in the personal statement
+        heading_zh: 个人陈述怎么写
+        check: documents
+        identity: tamu-engineering-summer-reu:2027
+        starts: "2027-06-01"
+        closes: "2027-01-03"
+        portal: https://engineering.tamu.edu/admissions-and-aid/undergraduate-summer-research-grants/index.html
+        text: |-
+          Upload a CV or résumé, unofficial college transcripts showing grades through summer 2026 and a personal statement of at least 500 words. Put your preferred department at the top.
+
+          Describe the research questions that interest you, any research you have done and what you want to learn over the summer. Explain how the experience fits your plans after graduation.
+        text_zh: |-
+          上传简历、包含截至 2026 年夏季成绩的非正式大学成绩单，以及至少 500 词的个人陈述。请在陈述开头写明希望申请的院系。
+
+          正文说明你感兴趣的研究问题、已有的研究经历和希望在暑期学到的技能，再把这些目标与本科毕业后的计划联系起来。
+        source_url: https://engineering.tamu.edu/admissions-and-aid/undergraduate-summer-research-grants/application.html
+      - heading: Who should write the letter
+        heading_zh: 谁来写推荐信
+        check: references
+        identity: tamu-engineering-summer-reu:2027
+        starts: "2027-06-01"
+        closes: "2027-01-03"
+        portal: https://engineering.tamu.edu/admissions-and-aid/undergraduate-summer-research-grants/index.html
+        text: |-
+          One letter must arrive by the application deadline on 3 January. Students at Texas A&M’s College Station campus must first find an engineering faculty mentor and ask that mentor to write it.
+
+          Students from other universities may ask a professor or supervisor familiar with their studies, work or research. They can apply before securing a host mentor. The available labs change each year.
+        text_zh: |-
+          一封推荐信须在 1 月 3 日申请截止前送达。得克萨斯 A&M 大学 College Station 校区的在读生须先确定工程学院的接收导师，并由该导师写信。
+
+          外校学生可请熟悉自己课业、工作或科研表现的教授或主管写信，申请前可以暂未确定接收导师。每年可接收学生的实验室会有变化。
+        source_url: https://engineering.tamu.edu/admissions-and-aid/undergraduate-summer-research-grants/application.html
+      - heading: One deadline for all materials
+        heading_zh: 推荐信和申请共用一个截止时间
+        check: context
+        identity: tamu-engineering-summer-reu:2027
+        starts: "2027-06-01"
+        closes: "2027-01-03"
+        portal: https://engineering.tamu.edu/admissions-and-aid/undergraduate-summer-research-grants/index.html
+        text: |-
+          Texas A&M closes applications at 5 pm US Central Standard Time on 3 January 2027. This is 7 am on 4 January in Beijing. The same cutoff applies to the recommendation letter.
+
+          An incomplete file will not be reviewed. Confirm that your referee can meet the same deadline before sending the request, particularly if their university is closed for the holidays.
+        text_zh: |-
+          申请于美国中部标准时间 2027 年 1 月 3 日 17 时截止，换算成北京时间为 1 月 4 日早上 7 时。推荐信也必须在这一时刻前送达。
+
+          材料缺失的申请不会进入评审。若推荐人所在学校正在放假，建议提前确认对方有时间完成推荐信。
+        source_url: https://engineering.tamu.edu/admissions-and-aid/undergraduate-summer-research-grants/index.html
+  - url: https://www.mskcc.org/hcp-education-training/medical-student-opportunities/summer-fellowship/medical-students-faqs
+    identity_key: msk-medical-student-summer:2027
+    edition_year: 2027
+    fields:
+      title_zh: 纪念斯隆凯特琳癌症中心（MSK）医学生暑期科研项目
+      detail_sections:
+      - heading: Year of study and required attendance
+        heading_zh: 年级与全程到岗要求
+        check: audience
+        identity: msk-medical-student-summer:2027
+        starts: "2027-06-14"
+        closes: "2027-01-29"
+        portal: https://www.mskcc.org/hcp-education-training/medical-student-opportunities/summer-fellowship/medical-students-faqs
+        text: |-
+          You must be a first- or second-year student enrolled full time at an accredited US medical school and in good academic standing. Students repeating a course or required to repeat one this summer are ineligible.
+
+          Plan to attend orientation on 14 June and stay in New York for all eight weeks through 6 August. On acceptance you must document your eligibility to work in the US.
+        text_zh: |-
+          申请时须为美国经认证医学院的全日制一年级或二年级学生，学业状况良好。正在重修课程或暑期须重修者不符合条件。
+
+          6 月 14 日首日的入职说明会必须参加，之后需在纽约连续参加满八周，直至 8 月 6 日。获录取后还需提供在美国工作的资格证明。
+        source_url: https://www.mskcc.org/hcp-education-training/medical-student-opportunities/summer-fellowship
+      - heading: Two writing limits to check
+        heading_zh: 两份陈述的篇幅要求
+        check: documents
+        identity: msk-medical-student-summer:2027
+        starts: "2027-06-14"
+        closes: "2027-01-29"
+        portal: https://www.mskcc.org/hcp-education-training/medical-student-opportunities/summer-fellowship/medical-students-faqs
+        text: |-
+          The oncology personal statement allows 3,000 characters including spaces. Use one research preference statement of up to 250 words for all your chosen projects combined.
+
+          The 2027 projects appear after you fill in the demographic questions in the application. Use the first statement to explain your interest in oncology and the second to explain your preferences among those projects.
+        text_zh: |-
+          个人陈述最多 3,000 个字符，空格也计入。所有志愿共用一份研究偏好说明，总共不超过 250 个英文单词。
+
+          在申请系统填完个人基本信息后，才能看到 2027 年的具体课题。个人陈述重点说明为什么想学肿瘤学，研究偏好说明则逐项解释选择这些课题的理由。
+        source_url: https://www.mskcc.org/hcp-education-training/medical-student-opportunities/summer-fellowship/medical-students-faqs
+      - heading: What the medical school must certify
+        heading_zh: 需要医学院出具什么证明
+        check: references
+        identity: msk-medical-student-summer:2027
+        starts: "2027-06-14"
+        closes: "2027-01-29"
+        portal: https://www.mskcc.org/hcp-education-training/medical-student-opportunities/summer-fellowship/medical-students-faqs
+        text: |-
+          Upload a Letter of Good Standing from your medical school. MSK does not require a recommendation. Both the application and the school letter are due by 11:59 pm EST on 29 January 2027.
+
+          Ask the school to confirm your current year, academic standing and expected graduation date. It should also confirm that you are not repeating a course and will not need to do so over the summer.
+        text_zh: |-
+          请上传医学院出具的学业状况证明（Letter of Good Standing），无需推荐信。申请和证明均须在美国东部标准时间 2027 年 1 月 29 日 23 时 59 分前送达。
+
+          请学校注明你的在读年级、学业状况和预计毕业日期，同时确认你目前没有重修课程，暑期也无须重修。
+        source_url: https://www.mskcc.org/hcp-education-training/medical-student-opportunities/summer-fellowship/medical-students-faqs
+  - url: https://scor-int.org/2026/12/03/summer-school-on-salt-intrusion-in-estuaries/
+    identity_key: scor-estuaries-salt-intrusion:2027
+    edition_year: 2027
+    fields:
+      title_zh: 河口盐水入侵暑期学校
+      detail_sections:
+      - heading: From salinity measurements to forecasts
+        heading_zh: 从盐度观测到入侵预测
+        check: audience
+        identity: scor-estuaries-salt-intrusion:2027
+        starts: "2027-06-22"
+        closes: "2027-01-10"
+        portal: https://scor-int.org/2026/12/03/summer-school-on-salt-intrusion-in-estuaries/
+        text: |-
+          The school invites master’s and doctoral students and early-career postdocs to Granada to study how seawater moves up an estuary and how researchers can predict that movement.
+
+          Lectures on the physics of salinity lead into observation and modelling exercises. Participants work on short projects and visit a desalination plant to see where forecasts of salt intrusion matter in practice.
+        text_zh: |-
+          课程面向硕士生、博士生和博士后初期研究人员，在西班牙格拉纳达探讨海水沿河口向上游推进的机制，以及如何预测入侵范围。
+
+          学员先学习影响盐度变化的物理过程，再开展观测与建模练习。课程还安排短期研究项目和海水淡化厂参访，了解供水设施为何需要盐水入侵预报。
+        source_url: https://scor-int.org/2026/12/03/summer-school-on-salt-intrusion-in-estuaries/
+      - heading: Where to send your application
+        heading_zh: 申请邮件发到哪里
+        check: documents
+        identity: scor-estuaries-salt-intrusion:2027
+        starts: "2027-06-22"
+        closes: "2027-01-10"
+        portal: https://scor-int.org/2026/12/03/summer-school-on-salt-intrusion-in-estuaries/
+        text: |-
+          Email an expression of interest and a short CV to saltwater.school@ugr.es by 10 January 2027. Include the name of one referee in the same submission.
+
+          The call gives no template for the statement. One way to focus it is to describe a question from your work on rivers or coastal waters and the measurement or modelling skill you hope to develop.
+        text_zh: |-
+          请在 2027 年 1 月 10 日前将参与意向说明、简短简历和一位推荐人的姓名一并发送至 saltwater.school@ugr.es。
+
+          公告没有指定意向说明模板。写作时可以从自己在河流或近岸水域研究中遇到的一个问题出发，说明希望通过课程掌握哪种观测或建模方法。
+        source_url: https://scor-int.org/2026/12/03/summer-school-on-salt-intrusion-in-estuaries/
+      - heading: What to ask your referee for
+        heading_zh: 申请时要交推荐信吗
+        check: references
+        identity: scor-estuaries-salt-intrusion:2027
+        starts: "2027-06-22"
+        closes: "2027-01-10"
+        portal: https://scor-int.org/2026/12/03/summer-school-on-salt-intrusion-in-estuaries/
+        text: |-
+          The call asks for one referee’s name. It does not ask for a signed letter or for your referee to send a separate application email.
+
+          Ask the person for permission to name them and check the spelling of their name. The invitation gives one deadline for the email submission and lists no separate deadline for a reference letter.
+        text_zh: |-
+          公告要求提供一位推荐人的姓名，没有要求随信附上签字推荐信，也未要求推荐人另发邮件。
+
+          建议提前征得对方同意，核对姓名拼写，再将姓名写入申请邮件。公告只列出了提交申请邮件的截止日期，未另设推荐信截止日期。
+        source_url: https://scor-int.org/2026/12/03/summer-school-on-salt-intrusion-in-estuaries/
+  - url: https://nairs.mufaculty.umsystem.edu/research/nsf-neural-reu-project
+    identity_key: missouri-neural-reu:2027
+    edition_year: 2027
+    fields:
+      title_zh: 密苏里大学神经科学本科生暑期科研项目
+      detail_sections:
+      - heading: Computational neuroscience in the lab
+        heading_zh: 计算神经科学与实验室研究
+        check: overview
+        identity: missouri-neural-reu:2027
+        starts: "2027-05-24"
+        closes: "2027-03-15"
+        portal: https://nairs.mufaculty.umsystem.edu/research/nsf-neural-reu-project
+        text: |-
+          Students spend their first week learning computational neuroscience, then join a mentor’s lab on 1 June. Bring a laptop for the intensive first week.
+
+          Researchers from four colleges supervise projects that combine computation with neuroscience. The ten weeks of research run from 24 May to 30 July. Set aside 23 May for arrival and 31 July for departure.
+        text_zh: |-
+          项目以一周的计算神经科学集训开场，需要自带笔记本电脑。6 月 1 日起，学生进入导师实验室，参与课题研究。
+
+          导师来自四个学院，研究项目都包含计算分析。十周的科研安排从 5 月 24 日持续到 7 月 30 日，另需预留 5 月 23 日抵达、7 月 31 日返程。
+        source_url: https://nairs.mufaculty.umsystem.edu/research/nsf-neural-reu-project
+      - heading: Choosing mentors in NSF ETAP
+        heading_zh: 在 NSF ETAP 填报导师志愿
+        check: documents
+        identity: missouri-neural-reu:2027
+        starts: "2027-05-24"
+        closes: "2027-03-15"
+        portal: https://nairs.mufaculty.umsystem.edu/research/nsf-neural-reu-project
+        text: |-
+          Read the Sample Mentors list on the programme page. Follow the Apply link to NSF ETAP and rank your top three mentors in the application by 15 March 2027.
+
+          Compare the research questions and methods that interest you before ranking your choices. The published list gives examples, so treat your ranking as a set of preferences.
+        text_zh: |-
+          先在项目页阅读 Sample Mentors 导师示例名单，再从 Apply 进入 NSF ETAP 系统，按偏好依次填报三位导师，申请于 2027 年 3 月 15 日截止。
+
+          排序前可以先比较各组的研究问题与方法，考虑自己想研究什么、想练习哪些技能。官方提供的是示例名单，填报志愿并不保证分到某一组。
+        source_url: https://nairs.mufaculty.umsystem.edu/research/nsf-neural-reu-project
+      - heading: What you will present
+        heading_zh: 暑期结束时展示什么
+        check: context
+        identity: missouri-neural-reu:2027
+        starts: "2027-05-24"
+        closes: "2027-03-15"
+        portal: https://nairs.mufaculty.umsystem.edu/research/nsf-neural-reu-project
+        text: |-
+          At the undergraduate research symposium each participant prepares a poster and a one-page abstract. The abstract appears in the symposium handbook.
+
+          Lunch discussions and evening workshops bring students together across research groups to discuss scientific ethics, career options and preparation for the next stage of training.
+        text_zh: |-
+          本科生科研报告会要求每位学员制作一张研究海报，并撰写一页摘要，供主办方收入报告会手册。
+
+          除了实验室里的课题工作，学生还会在午间讨论和晚间工作坊与其他研究组的同学交流。话题包括科研伦理、职业方向，以及如何为下一阶段的研究训练做准备。
+        source_url: https://nairs.mufaculty.umsystem.edu/research/nsf-neural-reu-project
+  - url: https://santafe.edu/engage/learn/programs/undergraduate-complexity-research
+    identity_key: sfi-undergraduate-complexity-research:2027
+    edition_year: 2027
+    fields:
+      title_zh: 圣塔菲研究所本科生复杂性科学研究项目
+      detail_sections:
+      - heading: Enrolment after the summer
+        heading_zh: 暑期结束后还需要在读吗
+        check: audience
+        identity: sfi-undergraduate-complexity-research:2027
+        starts: "2027-05-30"
+        closes: "2027-01-13"
+        portal: https://santafe.edu/engage/learn/programs/undergraduate-complexity-research
+        text: |-
+          You must return to an associate’s or bachelor’s degree for at least one term after the summer. Part-time students can apply. Integrated degree students must still be in the undergraduate stage.
+
+          You must be eligible to work in the US. SFI advises international students already studying there to discuss CPT with their university. Eligible students enrolled abroad may receive short-term J-1 sponsorship from SFI.
+        text_zh: |-
+          暑期结束后须继续攻读副学士或学士学位至少一个学期。非全日制学生也可申请，本硕连读学生须仍处于本科阶段。
+
+          申请人还须符合在美工作的条件。已在美国高校就读的国际学生可向本校国际学生办公室咨询 CPT。对于在美国以外高校就读且符合条件者，圣塔菲研究所可能提供短期 J-1 签证支持。
+        source_url: https://santafe.edu/engage/learn/programs/undergraduate-complexity-research/applying
+      - heading: Project proposal and academic records
+        heading_zh: 研究设想与各校成绩单
+        check: documents
+        identity: sfi-undergraduate-complexity-research:2027
+        starts: "2027-05-30"
+        closes: "2027-01-13"
+        portal: https://santafe.edu/engage/learn/programs/undergraduate-complexity-research
+        text: |-
+          Submit a current CV, responses to both research questions including a short project proposal, and one unofficial transcript from each college or university you have attended.
+
+          Include courses in progress as well as completed courses and grades. For a transcript in another language, add an English translation on a cover page. SFI will not add updated grades after the deadline.
+        text_zh: |-
+          准备最新简历，回答两道研究问题，其中一项是简短的课题计划。每所曾就读的高校都要提供一份成绩单，可用非正式版本。
+
+          成绩单应列明正在修读和已经完成的课程及成绩。非英文成绩单需在首页附英文翻译。申请截止后，主办方不再接收更新的成绩。
+        source_url: https://santafe.edu/engage/learn/programs/undergraduate-complexity-research/applying
+      - heading: Request the letter early
+        heading_zh: 何时联系推荐人
+        check: references
+        identity: sfi-undergraduate-complexity-research:2027
+        starts: "2027-05-30"
+        closes: "2027-01-13"
+        portal: https://santafe.edu/engage/learn/programs/undergraduate-complexity-research
+        text: |-
+          Arrange one letter from a professor, mentor or adviser who knows your work. Start the request when you open your SurveyMonkey Apply application so the letter arrives by 13 January.
+
+          SFI reviews complete submissions only. Allow time for your referee to respond and check that the portal shows all parts of the application as submitted before the deadline.
+        text_zh: |-
+          请一位熟悉你学习或研究表现的教授、导师或指导老师写推荐信。建议一开始填写 SurveyMonkey Apply 申请表就联系对方，确保推荐信在 1 月 13 日截止前送达。
+
+          圣塔菲研究所只评审材料齐全的申请。请为推荐人预留时间，并在截止前进入系统，逐项检查申请材料是否已经提交。
+        source_url: https://santafe.edu/engage/learn/programs/undergraduate-complexity-research/applying
+  - url: https://www.sci.osaka-u.ac.jp/en/international-summer-program-isp/
+    identity_key: osaka-science-isp:2027
+    edition_year: 2027
+    fields:
+      title_zh: 大阪大学理学研究科国际暑期科研项目
+      detail_sections:
+      - heading: PDF checklist and size limit
+        heading_zh: PDF 材料清单与大小限制
+        check: documents
+        identity: osaka-science-isp:2027
+        starts: "2027-07-13"
+        closes: "2027-01-08"
+        portal: https://www.sci.osaka-u.ac.jp/en/international-summer-program-isp/
+        text: |-
+          Upload the 2027 motivation and nomination/declaration forms, one recommendation, the previous academic year’s transcript and proof of English. Add Japanese proficiency evidence if applicable.
+
+          Upload each item yourself as a PDF smaller than 2 MB. Use the official transcript or a copy. Examples of accepted English tests include TOEFL, IELTS and TOEIC.
+        text_zh: |-
+          上传 2027 年动机信表格、提名与声明表、一封推荐信、上一学年的成绩单和英语能力证明。如适用，还需提供日语能力证明。
+
+          所有材料均由申请人本人上传，每个 PDF 文件须小于 2 MB。成绩单可以是正式版本或其复印件。英语成绩可用托福、雅思、托业等。
+        source_url: https://www.sci.osaka-u.ac.jp/en/international-summer-program-isp/
+      - heading: How the lab is chosen
+        heading_zh: 推荐信如何用于实验室分配
+        check: references
+        identity: osaka-science-isp:2027
+        starts: "2027-07-13"
+        closes: "2027-01-08"
+        portal: https://www.sci.osaka-u.ac.jp/en/international-summer-program-isp/
+        text: |-
+          Ask for one letter of recommendation and include it in your own upload. The graduate school uses it together with your motivation letter to choose a host lab and supervisor.
+
+          Before drafting, check the groups listed under your department. A useful way to explain your choice is to name a method you have used in class or research and relate it to the lab’s work.
+        text_zh: |-
+          推荐信共一封，取得信件后由申请人本人上传。理学研究科会结合推荐信与动机信，为申请人匹配接收实验室和指导老师。
+
+          动笔前可先查阅意向系所列出的课题组。写动机信时，可以举出在课上或研究中用过的一种方法，再具体说明它与意向实验室的工作有什么联系。
+        source_url: https://www.sci.osaka-u.ac.jp/en/international-summer-program-isp/
+      - heading: GPA conversion and confirmation email
+        heading_zh: 绩点换算与提交回执
+        check: context
+        identity: osaka-science-isp:2027
+        starts: "2027-07-13"
+        closes: "2027-01-08"
+        portal: https://www.sci.osaka-u.ac.jp/en/international-summer-program-isp/
+        text: |-
+          Use the school’s GPA conversion sheet and enter the cumulative result to two decimal places. The minimum is 2.10 on the 3.00 scale. The form closes at 5 pm in Japan on 8 January 2027.
+
+          Look for a confirmation email within five business days of submission. If it has not arrived by then, the school asks you to contact sci-international@office.osaka-u.ac.jp.
+        text_zh: |-
+          请按校方提供的换算表计算累计 GPA，保留两位小数。按满分 3.00 计算须达到 2.10。网申于 2027 年 1 月 8 日日本时间 17 时截止。
+
+          提交后五个工作日内应收到确认邮件。届时如果仍没有收到回执，校方建议联系理学研究科国际事务办公室，邮箱为 sci-international@office.osaka-u.ac.jp。
+        source_url: https://www.sci.osaka-u.ac.jp/en/international-summer-program-isp/
+  - url: https://www.cs.princeton.edu/diversity-and-outreach/princeton-research-experience-undergraduate-students
+    identity_key: princeton-computer-science-reu:2027
+    edition_year: 2027
+    fields:
+      title_zh: 普林斯顿大学计算机科学本科生暑期科研项目
+      detail_sections:
+      - heading: Who can join the research programme
+        heading_zh: 哪些学生可以申请
+        check: audience
+        identity: princeton-computer-science-reu:2027
+        starts: "2027-05-30"
+        closes: "2027-02-15"
+        portal: https://www.cs.princeton.edu/diversity-and-outreach/princeton-research-experience-undergraduate-students
+        text: |-
+          You must attend an accredited two- or four-year state or community college or university in New Jersey. You need 60 completed college credits and cannot earn your bachelor’s degree before the programme ends.
+
+          Applicants must be US citizens or permanent residents and at least 18 years old. Students in any major can apply. Some computing background helps, but prior research experience is optional.
+        text_zh: |-
+          申请人须就读于新泽西州经认证的两年制或四年制州立院校或社区学院，已修满 60 个大学学分，且在项目结束前尚未获得学士学位。
+
+          还须年满 18 岁，具有美国公民或永久居民身份。项目接受各专业申请，有计算机科学基础会有帮助，无科研经历也可申请。
+        source_url: https://www.cs.princeton.edu/diversity-and-outreach/princeton-research-experience-undergraduate-students
+      - heading: Which campus is the host
+        heading_zh: 就读学校与暑期研究地点
+        check: university_exclusion
+        identity: princeton-computer-science-reu:2027
+        starts: "2027-05-30"
+        closes: "2027-02-15"
+        portal: https://www.cs.princeton.edu/diversity-and-outreach/princeton-research-experience-undergraduate-students
+        text: |-
+          Current Princeton students cannot apply. This call is for students enrolled at eligible New Jersey state or community institutions who will spend the summer on Princeton’s campus.
+
+          The programme runs in person from 30 May to 1 August. Each participant works closely with a Princeton faculty member on a computer science research project.
+        text_zh: |-
+          普林斯顿大学本校在读生不能申请。项目面向就读于新泽西州符合条件的州立院校或社区学院、暑期能到普林斯顿校园参加研究的学生。
+
+          项目从 5 月 30 日持续到 8 月 1 日，全程线下开展。每位学生都会在普林斯顿大学教师指导下，参与一项计算机科学研究。
+        source_url: https://www.cs.princeton.edu/diversity-and-outreach/princeton-research-experience-undergraduate-students
+      - heading: Application and notification dates
+        heading_zh: 提交申请与等待结果
+        check: context
+        identity: princeton-computer-science-reu:2027
+        starts: "2027-05-30"
+        closes: "2027-02-15"
+        portal: https://www.cs.princeton.edu/diversity-and-outreach/princeton-research-experience-undergraduate-students
+        text: |-
+          Use the application link under Important Dates. The form closes at 4 pm US Eastern time on 15 February 2027. The department plans to send decisions during the week of 8 March.
+
+          Check your institution’s academic calendar against the residential dates before applying, especially if your final exams run into the last week of May.
+        text_zh: |-
+          从官网 Important Dates 栏进入申请表，截止时间为美国东部时间 2027 年 2 月 15 日 16 时。计算机科学系计划在 3 月 8 日当周发出结果通知。
+
+          建议申请前对照本校校历，确认能按期到校。如果期末考试延续到 5 月最后一周，尤其要核对考试时间与项目报到安排是否冲突。
+        source_url: https://www.cs.princeton.edu/diversity-and-outreach/princeton-research-experience-undergraduate-students
+  - url: https://www.icisequynhon.com/conferences/2027/3S27/index.html
+    identity_key: icise-sagi-summer:2027
+    edition_year: 2027
+    fields:
+      title_zh: SAGI 2027 天文仪器实验暑校
+      detail_sections:
+      - heading: Choosing an experimental track
+        heading_zh: 如何选择实验方向
+        text: |-
+          The school welcomes advanced undergraduates and graduate students in astronomy, physics, engineering and related fields.
+
+          Optical systems covers instrument design and testing. Microwave measurement focuses on producing and detecting signals. Quantum optics examines how to measure the quantum properties of light.
+        text_zh: |-
+          课程面向天文学、物理学、工程学及相关专业的高年级本科生和研究生。
+
+          想了解光学仪器如何设计和测试，可以关注光学系统方向。微波测量侧重信号的产生、探测和表征，量子光学则通过实验研究光的量子性质。
+        source_url: https://www.icisequynhon.com/conferences/2027/3S27/index.html
+        identity: icise-sagi-summer:2027
+        starts: '2027-07-26'
+        closes: '2027-02-28'
+        portal: https://www.icisequynhon.com/conferences/2027/3S27/index.html
+        check: context
+      - heading: Preparing the English application
+        heading_zh: 英文申请表和附件
+        check: documents
+        identity: icise-sagi-summer:2027
+        starts: '2027-07-26'
+        closes: '2027-02-28'
+        portal: https://www.icisequynhon.com/conferences/2027/3S27/index.html
+        text: |-
+          Complete the form in English. Upload a CV of up to two pages, preferably as a PDF. A transcript is optional. Each file must be 10 MB or smaller.
+
+          List relevant coursework and explain your contribution to an experiment, observation or data project. If you have no research experience, use a class assignment or lab exercise. Rate your interest in each track and indicate your first choice or select no preference.
+        text_zh: |-
+          用英文填写申请表，上传不超过两页的简历，优先使用 PDF。成绩单选交，单个文件不得超过 10 MB。
+
+          列出修过的相关课程，再选一项实验、观测或数据分析任务，说明自己做了什么、学到了什么。没有科研经历也可写实验课或课程作业。三个方向需要分别填写兴趣程度，首选方向也可以选“无特别偏好”。
+        source_url: https://www.icisequynhon.com/conferences/2027/3S27/registration.html
+      - heading: Referee details and requests for help with costs
+        heading_zh: 推荐人信息与资助申请
+        check: references
+        identity: icise-sagi-summer:2027
+        starts: '2027-07-26'
+        closes: '2027-02-28'
+        portal: https://www.icisequynhon.com/conferences/2027/3S27/index.html
+        text: |-
+          Give contact details for one academic referee. No letter is needed with the initial application. The committee may contact the referee later.
+
+          Provide the referee’s name, academic title, institution, email and relationship to you. A separate question asks whether you need help with accommodation, travel or both. You can explain your circumstances there. A request does not guarantee funding.
+        text_zh: |-
+          填写一位学术推荐人的联系方式。初次申请无需提交推荐信，遴选委员会可能另行联系推荐人。
+
+          表格要求填写推荐人的姓名、职称、所在机构、电子邮箱以及与你的关系。另有一栏可选择申请住宿补助、差旅补助或两者兼有，也可以简述经济情况。勾选资助需求不代表一定能获得补助。
+        source_url: https://www.icisequynhon.com/conferences/2027/3S27/registration.html
+  - url: https://www.eansnursing.eu/news/13556218
+    identity_key: eans-nursing-science:2027
+    edition_year: 2027
+    fields:
+      title_zh: EANS 2027 护理科学暑校（三年制）
+      detail_sections:
+      - heading: A three-summer commitment
+        heading_zh: 参加前需预留三个暑期
+        text: |-
+          The 2027 call invites nurses and midwives in the first half of a doctorate at a European university.
+
+          The first session runs from 28 June to 9 July in Coimbra. Applicants must also commit to a week in 2028 and a week in 2029. The host cities for those later sessions will be announced separately.
+        text_zh: |-
+          2027 年招生公告邀请在欧洲高校攻读博士、学业尚处于前半程的护士和助产士申请。
+
+          科英布拉的首期课程从 6 月 28 日持续至 7 月 9 日。申请时还需确认能在 2028 和 2029 年各参加一周，后两年的举办地点另行通知。
+        source_url: https://www.eansnursing.eu/news/13556218
+        identity: eans-nursing-science:2027
+        starts: '2027-06-28'
+        closes: '2027-01-31'
+        portal: https://www.eansnursing.eu/news/13556218
+        check: audience
+      - heading: Applying with your supervisor’s endorsement
+        heading_zh: 导师签字与申请人上传
+        check: references
+        identity: eans-nursing-science:2027
+        starts: '2027-06-28'
+        closes: '2027-01-31'
+        portal: https://www.eansnursing.eu/news/13556218
+        text: |-
+          Ask your doctoral supervisor to complete the 2027 reference form in block capitals, print it and sign by hand. Upload the signed scan with your application by 31 January.
+
+          Download the supervisor form attached to the call. The supervisor must type the reference, then return a scan of the signed copy to you. Use the application link in the call to submit it yourself. The form asks the supervisor to confirm your eligibility and ability to attend all three summers.
+        text_zh: |-
+          请博士生导师用电脑以大写字母填写 2027 年推荐表，打印后亲笔签名。由申请人本人在 1 月 31 日前上传签字扫描件。
+
+          导师推荐表附在招生公告末尾。推荐内容须用电脑填写，签字后由导师扫描并发回给你。请通过公告中的申请入口自行上传。导师还须确认你符合申请条件，并能参加连续三年的暑校。
+        source_url: https://www.eansnursing.eu/news/13556218
+      - heading: Planning the annual costs
+        heading_zh: 每年需另作预算的支出
+        text: |-
+          EANS asks participants to budget for travel, accommodation and living costs each summer.
+
+          Its programme guide lists an attendance fee of about €125 a year and a separate annual student membership of about €35. Budget for both charges each year, in addition to the cost of the stay.
+        text_zh: |-
+          EANS 要求学员自行准备每年往返交通、住宿和生活费。
+
+          项目说明列出的年度课程费约为 125 欧元，另有每年约 35 欧元的学生会员费。这两项按年收取，估算三个暑期的总支出时还需分别计入各地的食宿和交通费用。
+        source_url: https://www.eansnursing.eu/page/summer-school-program
+        identity: eans-nursing-science:2027
+        starts: '2027-06-28'
+        closes: '2027-01-31'
+        portal: https://www.eansnursing.eu/news/13556218
+        check: context
+  - url: https://hef.northwestern.edu/institutes/northwestern/application-information.html
+    identity_key: northwestern-hef-summer-institute:2027
+    edition_year: 2027
+    fields:
+      title_zh: 西北大学 2027 犹太人大屠杀研究暑期研修班
+      detail_sections:
+      - heading: Who can apply for a fellowship
+        heading_zh: 申请人范围和研修资助
+        text: |-
+          Faculty, academic staff and doctoral students may apply whether full time or part time. Independent scholars and educators from institutions such as museums and archives are also welcome.
+
+          Fellowship recipients receive tuition, room and board. Travel and assigned readings are separate. If your institution cannot pay for travel, ask the organizers about support.
+        text_zh: |-
+          全职或兼职的高校教师、学术工作人员和博士生均可申请研修资助，独立学者及博物馆、档案馆等机构的教育工作者也可申请。
+
+          获得资助者的学费、食宿费由项目承担，差旅与指定读物费用另计。若所在单位无法报销差旅，可向主办方咨询。
+        source_url: https://hef.northwestern.edu/institutes/northwestern/application-information.html
+        identity: northwestern-hef-summer-institute:2027
+        starts: '2027-06-20'
+        closes: '2027-02-14'
+        portal: https://hef.northwestern.edu/institutes/northwestern/application-information.html
+        check: audience
+      - heading: One PDF in the required order
+        heading_zh: 按指定顺序合并 PDF
+        check: documents
+        identity: northwestern-hef-summer-institute:2027
+        starts: '2027-06-20'
+        closes: '2027-02-14'
+        portal: https://hef.northwestern.edu/institutes/northwestern/application-information.html
+        text: |-
+          Combine a statement of up to 500 words and a one- or two-page CV in one PDF. You may append a sample syllabus or exhibition plan.
+
+          Use the statement to describe your background in Holocaust studies and the course you intend to teach. Start each document on a new page and put your name in the top right header on every page. Applications close at 11:59 pm Pacific Standard Time on 14 February 2027.
+        text_zh: |-
+          把不超过 500 词的个人陈述和一至两页的简历依次合成一份 PDF，最后可选附课程大纲或展览方案。
+
+          个人陈述应说明你在犹太人大屠杀研究方面的经历，以及准备如何开设相关课程。每份材料另起一页，所有页面的页眉右上角标注姓名。申请于 2027 年 2 月 14 日美国太平洋标准时间 23 时 59 分截止。
+        source_url: https://hef.northwestern.edu/institutes/northwestern/application-information.html
+      - heading: When a recommendation is required
+        heading_zh: 哪些人需要推荐信
+        check: references
+        identity: northwestern-hef-summer-institute:2027
+        starts: '2027-06-20'
+        closes: '2027-02-14'
+        portal: https://hef.northwestern.edu/institutes/northwestern/application-information.html
+        text: |-
+          Graduate students and anyone who earned a doctorate within five years of the deadline need one recommendation. The referee emails it directly to HEFNU.
+
+          Ask the referee to send up to 500 words within two pages to hef@northwestern.edu. The official application page gives the subject line. Replace its placeholder with your name so the organizers can match the email to your submission.
+        text_zh: |-
+          在读研究生及在申请截止日前五年内获得博士学位者，须提交一封推荐信。推荐人直接发邮件给主办方。
+
+          请推荐人把信件控制在 500 词、两页以内，发送至 hef@northwestern.edu。申请说明页列出了邮件主题格式，需在指定位置填入申请人姓名，便于主办方将推荐信与申请材料对应。
+        source_url: https://hef.northwestern.edu/institutes/northwestern/application-information.html
+  - url: https://www.fields.utoronto.ca/activities/26-27/FUSRP
+    identity_key: fields-fusrp:2027
+    edition_year: 2027
+    fields:
+      title_zh: Fields Institute 2027 本科生暑期数学研究项目（FUSRP）
+      detail_sections:
+      - heading: Four project choices and the student deadline
+        heading_zh: 四项课题志愿与学生申请截止时间
+        check: documents
+        identity: fields-fusrp:2027
+        starts: '2027-06-01'
+        closes: '2027-01-04'
+        portal: https://www.fields.utoronto.ca/activities/26-27/FUSRP
+        text: |-
+          Submit the student form by 1 pm EST on 4 January 2027. Choose four projects and prepare a CV, a cover letter addressing all four choices and an official or unofficial transcript.
+
+          Open the student application on the Fields page. Check the host city and supervision arrangements in each project description before writing your letter. Complete all three pages covering personal details, university information and referees. The confirmation email includes a link for edits up to the student deadline.
+        text_zh: |-
+          学生申请表须在 2027 年 1 月 4 日北美东部标准时间 13 时前提交。选出四项课题，准备简历、逐项说明兴趣的申请信，以及正式或非正式成绩单。
+
+          从 Fields 官网进入学生申请表。写申请信前，先从每项课题的说明中核对研究地点和导师的指导方式。个人资料、就读院校和推荐人信息三页都要填完。提交后，申请人可通过确认邮件中的链接修改内容，直至学生申请截止。
+        source_url: https://www.fields.utoronto.ca/activities/26-27/FUSRP
+      - heading: When referees receive their links
+        heading_zh: 推荐人何时收到提交链接
+        check: references
+        identity: fields-fusrp:2027
+        starts: '2027-06-01'
+        closes: '2027-01-04'
+        portal: https://www.fields.utoronto.ca/activities/26-27/FUSRP
+        text: |-
+          List two or three referees. Each receives a submission link after you submit your form. Letters are due by 1 pm EST on 11 January 2027.
+
+          The extra week applies only to letters. Give referees advance notice, then check with each person after submitting. The student form makes you responsible for confirming that each invitation arrived and each letter was submitted.
+        text_zh: |-
+          填写两至三名推荐人。学生提交申请后，推荐人才会收到上传链接。推荐信须在 2027 年 1 月 11 日北美东部标准时间 13 时前提交。
+
+          比学生申请多出的一周仅供推荐人提交信件。可以先与推荐人确认时间安排，交表后再逐一跟进。学生申请表明确要求申请人确认每位推荐人都收到了邀请，并已提交推荐信。
+        source_url: https://www.fields.utoronto.ca/activities/26-27/FUSRP
+      - heading: Research teams and final presentations
+        heading_zh: 研究小组与结题报告
+        check: context
+        identity: fields-fusrp:2027
+        starts: '2027-06-01'
+        closes: '2027-01-04'
+        portal: https://www.fields.utoronto.ca/activities/26-27/FUSRP
+        text: |-
+          Up to four students tackle a mathematics project together. A team may work with a university researcher, a visiting scientist or an industry researcher.
+
+          The programme starts with arrival on 1 June and orientation on 2 June. Teams are based at the Fields Institute in Toronto or at Western University in London, Ontario. Students headed to Western travel there on 6 June. A presentation clinic on 23 July precedes the final talks on 30 July.
+        text_zh: |-
+          每个数学课题组最多四名学生。成员共同推进研究，导师可能来自高校、企业，也可能是访问学者。
+
+          6 月 1 日报到入住，次日参加迎新活动。研究地点分为多伦多的 Fields Institute 和加拿大安大略省伦敦市的 Western University，参与后者课题的学生于 6 月 6 日前往伦敦市。7 月 23 日有报告技巧辅导，7 月 30 日作结题报告。
+        source_url: https://www.fields.utoronto.ca/activities/26-27/FUSRP
+  - url: https://maglabweb.magnet.fsu.edu/education/college-students/reu/
+    identity_key: maglab-undergraduate-reu:2027
+    edition_year: 2027
+    fields:
+      title_zh: 美国国家强磁场实验室（MagLab）2027 本科生科研体验项目
+      detail_sections:
+      - heading: Résumé and transcripts from every institution
+        heading_zh: 简历与各就读院校的成绩单
+        check: documents
+        identity: maglab-undergraduate-reu:2027
+        starts: '2027-05-24'
+        closes: '2027-01-08'
+        portal: https://maglabweb.magnet.fsu.edu/education/college-students/reu/
+        text: |-
+          Upload a current résumé in the application form. Supply an unofficial transcript from every college or university you have attended, either in the form or by email to reu@magnet.fsu.edu.
+
+          The 2027 application closes on 8 January. If you transferred institutions, include records from your previous college as well. The email option applies to transcripts. Use the upload field in the form for your résumé.
+        text_zh: |-
+          申请表中须上传最新简历。为每一所曾就读的高校准备非正式成绩单，可随表上传，也可发至 reu@magnet.fsu.edu。
+
+          2027 年项目于 1 月 8 日截止申请。有转学经历的同学也要准备转学前所在学校的成绩单。主办方允许通过邮件提交的是成绩单，简历仍须在申请表内上传。
+        source_url: https://maglabweb.magnet.fsu.edu/education/college-students/reu/
+      - heading: Professional references and eligibility
+        heading_zh: 推荐人联系方式与申请资格
+        check: references
+        identity: maglab-undergraduate-reu:2027
+        starts: '2027-05-24'
+        closes: '2027-01-08'
+        portal: https://maglabweb.magnet.fsu.edu/education/college-students/reu/
+        text: |-
+          Give the names and email addresses of one or two professional references. The published materials list asks for contact details.
+
+          Check your eligibility before contacting referees. Applicants must be US citizens or permanent residents and must be at least 18 by the first day of the programme, 24 May 2027.
+        text_zh: |-
+          填写一至两位专业推荐人的姓名和电子邮箱。官网材料清单在推荐一项中列出的是联系方式。
+
+          联系推荐人前，先核对申请资格。申请人须为美国公民或美国永久居民，并且到项目开始当天，即 2027 年 5 月 24 日，已满 18 周岁。
+        source_url: https://maglabweb.magnet.fsu.edu/education/college-students/reu/
+      - heading: Two Florida research sites
+        heading_zh: 佛罗里达州的两个研究地点
+        check: context
+        identity: maglab-undergraduate-reu:2027
+        starts: '2027-05-24'
+        closes: '2027-01-08'
+        portal: https://maglabweb.magnet.fsu.edu/education/college-students/reu/
+        text: |-
+          Mentors select students at Florida State University in Tallahassee or the University of Florida in Gainesville. Both sites host MagLab research.
+
+          Students pursue a project with a mentor in areas ranging from physics and chemistry to biology, geochemistry, materials or magnet engineering. Weekly talks introduce other lab research and possible careers. Use the past projects on the programme page as examples of the work students have done.
+        text_zh: |-
+          导师分别在两个实验室所在地选拔学生，一处是塔拉哈西的佛罗里达州立大学，另一处是盖恩斯维尔的佛罗里达大学。
+
+          学生跟随导师开展课题研究，方向涵盖物理、化学、生物科学、地球化学、材料和磁体工程等。每周的研讨会还会介绍实验室的其他研究及职业发展方向。官网列举的是往届课题，可用来了解学生实际参与的工作。
+        source_url: https://maglabweb.magnet.fsu.edu/education/college-students/reu/
+      - heading: Stipend, housing and travel arrangements
+        heading_zh: 津贴发放、住宿安排与交通补助
+        check: context
+        identity: maglab-undergraduate-reu:2027
+        starts: '2027-05-24'
+        closes: '2027-01-08'
+        portal: https://maglabweb.magnet.fsu.edu/education/college-students/reu/
+        text: |-
+          MagLab pays the US$6,500 stipend in two instalments over the summer. Students who need housing can arrange it through the programme. MagLab will not reimburse privately booked accommodation.
+
+          Travel support is capped at US$800 for the trip to the laboratory on the first day and the journey home on the last day. Check the dates before booking travel for the 24 May to 30 July session.
+        text_zh: |-
+          6,500 美元津贴在暑期分两次发放。有住宿需求的学生可由项目方安排住处，自行预订的住宿费用无法报销。
+
+          交通补助上限为 800 美元，适用于项目首日到达实验室和末日返家的行程。2027 年项目从 5 月 24 日持续到 7 月 30 日，购票前请核对这两天的安排。
+        source_url: https://maglabweb.magnet.fsu.edu/education/college-students/reu/
+  - url: https://math.indiana.edu/undergraduate/reu-summer-research-program/index.html
+    identity_key: indiana-math-reu:2027
+    edition_year: 2027
+    fields:
+      title_zh: 印第安纳大学伯明顿分校 2027 数学本科生科研体验项目（REU）
+      detail_sections:
+      - heading: Preparing the MathPrograms application
+        heading_zh: MathPrograms 申请材料与字数限制
+        check: documents
+        identity: indiana-math-reu:2027
+        starts: '2027-05-31'
+        closes: '2027-02-01'
+        portal: https://www.mathprograms.org/db/programs/2003
+        text: |-
+          Prepare a cover letter, unofficial transcript and list of relevant mathematics courses. MathPrograms also asks about your mathematical interests, career plans and computing experience.
+
+          Use the 5,000-character statement to explain your goals and preparation for graduate study in mathematics. Describe mathematical software and programming experience in up to 1,000 characters. Rate each project on the five-point interest scale and indicate whether you have done an REU or a similar programme before.
+        text_zh: |-
+          准备申请信、非正式成绩单及相关数学课程清单。MathPrograms 还要求说明数学兴趣、职业规划和计算经验。
+
+          数学兴趣与职业目标陈述的篇幅为 5,000 个字符，需写明对攻读数学研究生学位的兴趣及已有准备。数学软件和编程经验另写，限 1,000 个字符。逐项按五级量表标明对各课题的兴趣，并回答此前是否参加过 REU 或同类项目。
+        source_url: https://www.mathprograms.org/db/programs/2003
+      - heading: Sending both letter requests
+        heading_zh: 如何向两位推荐人发出邀请
+        check: references
+        identity: indiana-math-reu:2027
+        starts: '2027-05-31'
+        closes: '2027-02-01'
+        portal: https://www.mathprograms.org/db/programs/2003
+        text: |-
+          Two letters are required. Add both referees to your standard MathPrograms Coversheet and tell the system to email the requests. Each referee uploads their own letter.
+
+          Saving contact details alone leaves the invitation unsent. The portal explains that the writers need the request email to access the submission page. Check that both have received it while there is still time to upload.
+        text_zh: |-
+          须提交两封推荐信。在 MathPrograms 的标准信息页（Coversheet）中添加两位推荐人，选择让系统发出邀请邮件。每封信由推荐人本人在线提交。
+
+          只保存推荐人的联系信息还不够。平台说明，推荐人需要收到系统发出的邮件才能登录并递交推荐信。发出请求后请逐一确认对方收到了邮件，给两位推荐人留出上传时间。
+        source_url: https://www.mathprograms.org/db/programs/2003
+      - heading: Who can apply and when to submit
+        heading_zh: 适合的申请人及审议时间
+        check: audience
+        identity: indiana-math-reu:2027
+        starts: '2027-05-31'
+        closes: '2027-02-01'
+        portal: https://www.mathprograms.org/db/programs/2003
+        text: |-
+          The mathematics department sets 1 February 2027 as the deadline for full consideration. It welcomes advanced undergraduates, including students already enrolled at Indiana University.
+
+          The eight-week programme runs from 31 May to 22 July in Bloomington. Each student takes on an individual research project with a faculty mentor and joins the cohort for group activities.
+        text_zh: |-
+          数学系将 2027 年 2 月 1 日列为申请获得充分审议的截止日期。项目面向已有较好数学基础的高年级本科生，印第安纳大学本校学生也可申请。
+
+          项目于 5 月 31 日至 7 月 22 日在伯明顿举行，历时约八周。每名学生在教师指导下完成个人研究课题，同时与其他学员一起参加集体活动。
+        source_url: https://math.indiana.edu/undergraduate/reu-summer-research-program/index.html
+      - heading: Weekly seminars and final reports
+        heading_zh: 每周研讨与结题要求
+        check: context
+        identity: indiana-math-reu:2027
+        starts: '2027-05-31'
+        closes: '2027-02-01'
+        portal: https://www.mathprograms.org/db/programs/2003
+        text: |-
+          Students meet with their faculty advisers several times each week. Faculty also give at least one group lecture a week on a current topic in mathematics.
+
+          A graduate student introduces LaTeX and helps with typesetting. Reserve the final two weeks for a written report and a talk in the last week. The programme collects all required reports into a volume for participants and mentors. Submitting a paper for publication is optional.
+        text_zh: |-
+          学员每周与导师讨论课题数次，教师还会每周至少安排一次面向全体学员的讲座，介绍当前数学研究中的问题。
+
+          研究生会讲授 LaTeX 并协助排版。最后两周用于撰写研究报告和准备口头汇报，最后一周登台报告。每位学员都须提交书面报告，项目组会将其汇编成册，分发给学生与导师。是否进一步投稿发表由学生自行决定。
+        source_url: https://math.indiana.edu/undergraduate/reu-summer-research-program/math-reu-program.html
+  - url: https://www.euniwell.eu/education/course-catalogue/eu-external-action-bip-2627
+    identity_key: euniwell-eu-external-action:2027
+    edition_year: 2027
+    fields:
+      title_zh: EUniWell 2027 欧盟对外行动暑校（巴黎混合式密集课程）
+      detail_sections:
+      - heading: Selection and English level
+        heading_zh: 选拔偏好与英语水平
+        check: audience
+        identity: euniwell-eu-external-action:2027
+        starts: '2027-06-07'
+        closes: '2027-01-17'
+        portal: https://www.euniwell.eu/education/course-catalogue/eu-external-action-bip-2627
+        text: |-
+          Inalco offers 20 places for EUniWell participants. The school targets third-year undergraduates, master’s students and doctoral candidates. English at B2 or above is required.
+
+          Selection depends on motivation and English skills. Students who do not specialise in EU international relations receive priority. The study guide lists no prerequisite courses in the subject.
+        text_zh: |-
+          Inalco 为 EUniWell 学员提供 20 个名额，主要面向本科三年级学生、硕士生和博士生。英语水平须达到 B2 或以上。
+
+          选拔时会评估申请动机和英语能力，并优先考虑未专攻欧盟国际关系的学生。课程指南没有规定申请者必须修过哪些专业课。
+        source_url: https://www.euniwell.eu/fileadmin/user_upload/Courses-StudyGuide/2627/Study_guide_Inalco_EUexternalAction_B32627.pdf
+      - heading: Motivation letter and permission to attend
+        heading_zh: 动机信与参加课程的许可
+        check: documents
+        identity: euniwell-eu-external-action:2027
+        starts: '2027-06-07'
+        closes: '2027-01-17'
+        portal: https://www.euniwell.eu/education/course-catalogue/eu-external-action-bip-2627
+        text: |-
+          Write a motivation letter in English (1,500 characters maximum) and give your CEFR level. Read the study guide and obtain your director of studies’ or supervisor’s permission before applying.
+
+          Open the application form from the EUniWell course page. It asks about earlier short-term mobility and whether you have discussed credit recognition with your department’s Erasmus+ coordinator. Confirm you can attend if selected. Applications close on 17 January 2027.
+        text_zh: |-
+          准备一封不超过 1,500 个字符的英文动机信，按欧洲语言共同参考框架（CEFR）填写英语等级。提交前须读完课程指南，并征得教学负责人或导师同意。
+
+          从 EUniWell 课程页打开申请表。表中会询问以往的短期交流经历，以及是否已与院系 Erasmus+ 协调员讨论并确认学分认可。提交时还须承诺获选后按时参加。申请截止日为 2027 年 1 月 17 日。
+        source_url: https://www.euniwell.eu/education/course-catalogue/eu-external-action-bip-2627
+      - heading: Online preparation and the week in Paris
+        heading_zh: 线上预习与巴黎面授周
+        check: context
+        identity: euniwell-eu-external-action:2027
+        starts: '2027-06-07'
+        closes: '2027-01-17'
+        portal: https://www.euniwell.eu/education/course-catalogue/eu-external-action-bip-2627
+        text: |-
+          Two online sessions run between mid-May and early June. In Paris from 7 to 11 June, students discuss EU responses to geopolitical crises, including enlargement and neighbourhood policies.
+
+          The 3 ECTS course includes 25 hours of classes in person and 15 hours of individual work. Quizzes and presentations take place during the Paris week. EUniWell issues a completion certificate.
+        text_zh: |-
+          5 月中旬至 6 月初先上两次线上预备课，6 月 7 日至 11 日在巴黎面授。学员将分组讨论欧盟扩员和睦邻政策等案例，分析欧盟如何应对地缘政治危机。
+
+          课程计 3 个欧洲学分（ECTS），包括 25 小时面授和 15 小时个人学习。测验和课堂展示都安排在巴黎面授周，完成课程后由 EUniWell 颁发结业证书。
+        source_url: https://www.euniwell.eu/fileadmin/user_upload/Courses-StudyGuide/2627/Study_guide_Inalco_EUexternalAction_B32627.pdf
+  - url: https://www.uib.no/en/research/research-schools/chemschool-norwegian-graduate-school-in-chemistry/featured/chemschool-will-offer-10-places-at-summer-school-in-helsinki-2027
+    identity_key: chemschool-helsinki-ai:2027
+    edition_year: 2027
+    fields:
+      title_zh: 赫尔辛基 2027 合成化学中的机器学习与人工智能暑校（ChemSchool 会员名额）
+      detail_sections:
+      - heading: Who can use the ChemSchool route
+        heading_zh: 哪些人可以通过 ChemSchool 报名
+        check: audience
+        identity: chemschool-helsinki-ai:2027
+        starts: '2027-05-31'
+        closes: '2027-04-30'
+        portal: https://www.uib.no/en/research/research-schools/chemschool-norwegian-graduate-school-in-chemistry/featured/chemschool-will-offer-10-places-at-summer-school-in-helsinki-2027
+        text: |-
+          ChemSchool has ten places for its members at the Helsinki summer school. The call covers this allocation only. It does not give the total capacity of the course.
+
+          If you are considering membership, check ChemSchool’s doctoral admission rules separately. The research school reviews membership applications throughout the year and advises allowing two to three weeks for processing.
+        text_zh: |-
+          赫尔辛基暑校为 ChemSchool 会员提供 10 个名额。这则通知只涉及会员渠道，暑校整体招生人数未在通知中公布。
+
+          如果还没有加入 ChemSchool，请先核对其博士生入会条件。ChemSchool 全年滚动受理入会申请，建议为审核预留两至三周。
+        source_url: https://www.uib.no/en/research/research-schools/chemschool-norwegian-graduate-school-in-chemistry
+      - heading: Applying and confirming your place
+        heading_zh: 申请名额与正式确认
+        check: documents
+        identity: chemschool-helsinki-ai:2027
+        starts: '2027-05-31'
+        closes: '2027-04-30'
+        portal: https://www.uib.no/en/research/research-schools/chemschool-norwegian-graduate-school-in-chemistry/featured/chemschool-will-offer-10-places-at-summer-school-in-helsinki-2027
+        text: |-
+          Use the application link in the ChemSchool Helsinki announcement by 30 April 2027. If offered a place, follow the instructions ChemSchool sends to complete binding registration.
+
+          The first form requests a place in the course. The separate confirmation comes after selection. Check that you can be in Helsinki for all five days, from 31 May to 4 June, before making that commitment.
+        text_zh: |-
+          请在 2027 年 4 月 30 日报名截止前，通过 ChemSchool 赫尔辛基暑校通知中的申请链接提交申请。获选后，按 ChemSchool 发来的指引完成有约束力的正式注册。
+
+          首次填表是申请名额，正式确认安排在获选之后。确认前请核对行程，确保能在 5 月 31 日至 6 月 4 日这五天到赫尔辛基参加课程。
+        source_url: https://www.uib.no/en/research/research-schools/chemschool-norwegian-graduate-school-in-chemistry/featured/chemschool-will-offer-10-places-at-summer-school-in-helsinki-2027
+      - heading: What the 2027 announcement confirms
+        heading_zh: 2027 年课程与往届课表的区别
+        check: context
+        identity: chemschool-helsinki-ai:2027
+        starts: '2027-05-31'
+        closes: '2027-04-30'
+        portal: https://www.uib.no/en/research/research-schools/chemschool-norwegian-graduate-school-in-chemistry/featured/chemschool-will-offer-10-places-at-summer-school-in-helsinki-2027
+        text: |-
+          The University of Helsinki and the Finnish Society for Synthetic Chemistry pair lectures with practical exercises on using machine learning and AI in synthetic chemistry. The course carries 3 ECTS.
+
+          The ChemSchool notice links to the 2025 timetable for background. It leaves the detailed 2027 schedule for a later announcement, so individual sessions and speakers from that earlier programme are examples only.
+        text_zh: |-
+          赫尔辛基大学与芬兰合成化学学会共同开设这门 3 个欧洲学分（ECTS）的暑期课程。学员通过讲座和实操练习，学习在合成化学中应用机器学习与人工智能。
+
+          ChemSchool 通知中链接的详细课表来自 2025 年。主办方说明 2027 年的日程会另行公布，因此往届的具体讲题和讲者只能作为参考。
+        source_url: https://www.uib.no/en/research/research-schools/chemschool-norwegian-graduate-school-in-chemistry/featured/chemschool-will-offer-10-places-at-summer-school-in-helsinki-2027
+  - url: https://eelisa.eu/events/eelisa-seasonal-school-pyda/
+    identity_key: eelisa-pyda-fluid-dynamics:2027
+    edition_year: 2027
+    fields:
+      title_zh: EELISA 2027 比萨流体动力学建模课程（物理与数据驱动方法，PYDA-FDM）
+      detail_sections:
+      - heading: Who the Pisa course is for
+        heading_zh: 适合哪些学生
+        check: audience
+        identity: eelisa-pyda-fluid-dynamics:2027
+        starts: '2027-05-10'
+        closes: '2027-03-03'
+        portal: https://eelisa.eu/events/eelisa-seasonal-school-pyda/
+        text: |-
+          PYDA-FDM welcomes undergraduates, postgraduate students and doctoral researchers interested in developing or applying AI methods for fluid dynamics.
+
+          Engineering, physics, mathematics and data science are examples of relevant backgrounds. Students from these fields work together to connect modelling concepts to environmental, industrial and aerospace problems.
+        text_zh: |-
+          课程面向对流体动力学中人工智能方法的开发或应用感兴趣的本科生、硕士生和博士生。
+
+          官网列举的相关背景包括工程、物理、数学和数据科学。来自不同学科的学生将一起讨论建模思路，分析环境、工业和航空航天领域的流动问题。
+        source_url: https://eelisa.eu/events/eelisa-seasonal-school-pyda/
+      - heading: Registering on the EELISA Digital Campus
+        heading_zh: 通过 EELISA Digital Campus 报名
+        check: documents
+        identity: eelisa-pyda-fluid-dynamics:2027
+        starts: '2027-05-10'
+        closes: '2027-03-03'
+        portal: https://eelisa.eu/events/eelisa-seasonal-school-pyda/
+        text: |-
+          Follow the Digital Campus registration link on the EELISA event page and submit your PYDA-FDM application before 3 March 2027. Check the activity’s enrolment conditions there before applying.
+
+          The public announcement does not list required attachments. Use the requirements shown for this activity on Digital Campus and check any follow-up instructions there. The course takes place in person in Pisa from 10 to 14 May.
+        text_zh: |-
+          从 EELISA 活动页进入 Digital Campus，在平台上查看 PYDA-FDM 的报名条件，并于 2027 年 3 月 3 日前提交申请。
+
+          公开通知没有逐项列出必交附件，请以 Digital Campus 上该课程的具体要求为准，提交后也要留意平台上的后续操作提示。课程于 5 月 10 日至 14 日在意大利比萨线下举行。
+        source_url: https://eelisa.eu/events/eelisa-seasonal-school-pyda/
+      - heading: Comparing flow models in case studies
+        heading_zh: 如何在案例中比较流动模型
+        check: context
+        identity: eelisa-pyda-fluid-dynamics:2027
+        starts: '2027-05-10'
+        closes: '2027-03-03'
+        portal: https://eelisa.eu/events/eelisa-seasonal-school-pyda/
+        text: |-
+          The course compares three ways to model and predict flows. Students examine what can be learned from data, how to reduce model complexity and how to incorporate physical constraints.
+
+          Lectures introduce the methods. In group discussions, students examine case studies with the teaching team to identify where each approach works and what can limit its usefulness in practice.
+        text_zh: |-
+          课程比较三类流动建模与预测方法。学员将讨论如何从数据中学习流动规律，如何用降阶模型降低复杂度，以及如何把物理约束纳入模型。
+
+          讲座介绍各类方法的基本原理，随后学员分组分析实际案例，与教师一起讨论每种方法适合解决哪些问题，以及在实际应用中有哪些局限。
+        source_url: https://eelisa.eu/events/eelisa-seasonal-school-pyda/
+  - url: https://www.bsa.ac.uk/2026/12/22/the-archaeology-and-topography-of-greece-summer-school-2027/
+    identity_key: bsa-archaeology-topography:2027
+    edition_year: 2027
+    fields:
+      title_zh: British School at Athens 2027 希腊考古与地形学暑校
+      detail_sections:
+      - heading: UK university enrolment and course credit
+        heading_zh: 在读院校要求与学分安排
+        check: audience
+        identity: bsa-archaeology-topography:2027
+        starts: '2027-08-17'
+        closes: '2027-03-15'
+        portal: https://www.bsa.ac.uk/2026/12/22/the-archaeology-and-topography-of-greece-summer-school-2027/
+        text: |-
+          The British School at Athens (BSA) offers up to 30 places for undergraduates studying at UK universities.
+
+          The course draws on Greek archaeology, history and classics. If you want it to count towards your degree, download the Undergraduate Course Module document from the BSA course page.
+        text_zh: |-
+          British School at Athens（BSA）面向在英国高校就读的本科生招生，最多录取 30 人。
+
+          课程涉及希腊考古、历史和古典学。希望将暑校作为学位课程的一部分修读，可在学院的课程页下载 Undergraduate Course Module 文件，查阅课程说明。
+        source_url: https://www.bsa.ac.uk/courses/undergraduate-course/
+      - heading: One referee and a choice of two courses
+        heading_zh: 一名推荐人与两门课程的志愿顺序
+        check: references
+        identity: bsa-archaeology-topography:2027
+        starts: '2027-08-17'
+        closes: '2027-03-15'
+        portal: https://www.bsa.ac.uk/2026/12/22/the-archaeology-and-topography-of-greece-summer-school-2027/
+        text: |-
+          Ask one referee to endorse your application and notify them before submitting. The application deadline is 15 March 2027.
+
+          You can also apply for Crete, the Land of Minos, but may attend only one course. Unless you specify a preference, BSA considers you for this summer school first and for Crete if unsuccessful.
+        text_zh: |-
+          申请须有一名推荐人支持。请在提交申请前联系推荐人。暑校申请于 2027 年 3 月 15 日截止。
+
+          可同时申请克里特岛课程 Crete, the Land of Minos，但只能参加其中一门。若未在申请中另行说明志愿顺序，学院会先审理本暑校的申请，未获录取时再考虑克里特岛课程。
+        source_url: https://www.bsa.ac.uk/courses/undergraduate-course/
+      - heading: What the £975 fee covers
+        heading_zh: 975 英镑包括哪些费用
+        check: context
+        identity: bsa-archaeology-topography:2027
+        starts: '2027-08-17'
+        closes: '2027-03-15'
+        portal: https://www.bsa.ac.uk/2026/12/22/the-archaeology-and-topography-of-greece-summer-school-2027/
+        text: |-
+          The £975 fee covers accommodation, breakfast, specified meals, required travel within Greece and site and museum entry. Budget separately for flights, other meals and personal expenses.
+
+          BSA offers partial and full bursaries for travel and living costs. Selection takes account of access barriers, financial need and academic merit. Aid is competitive.
+        text_zh: |-
+          975 英镑的课程费包含住宿、早餐、行程指定的其他餐食、希腊境内课程所需交通，以及遗址和博物馆门票。往返希腊的国际机票、其余餐食和个人开销自理。
+
+          学院另设部分和全额助学金，支持交通与生活开支。评选会综合考虑参与课程面临的障碍、经济需要和学业表现，录取后并不保证获得资助。
+        source_url: https://www.bsa.ac.uk/courses/undergraduate-course/
+      - heading: Field classes from Athens to the Peloponnese
+        heading_zh: 从雅典到伯罗奔尼撒的现场教学
+        check: context
+        identity: bsa-archaeology-topography:2027
+        starts: '2027-08-17'
+        closes: '2027-03-15'
+        portal: https://www.bsa.ac.uk/2026/12/22/the-archaeology-and-topography-of-greece-summer-school-2027/
+        text: |-
+          After introductory lectures, students visit sites and museums in Athens, Attica and central Greece. Six days of the course take place in the Peloponnese.
+
+          Examine the interior of the Parthenon, study the sanctuaries at Delphi and Olympia, and attend classes in the stadium at Nemea and the theatre at Epidauros. The Fitch Laboratory also teaches an archaeological science masterclass.
+        text_zh: |-
+          导论讲座结束后，学员走访雅典、阿提卡和希腊中部的考古遗址与博物馆，随后前往伯罗奔尼撒半岛，开展为期六天的实地学习。
+
+          学员将进入帕特农神庙内部，考察德尔斐和奥林匹亚的圣地，并在尼米亚的体育场和埃皮达鲁斯的剧场上课。Fitch 实验室还会开设考古科学专题课。
+        source_url: https://www.bsa.ac.uk/2026/12/22/the-archaeology-and-topography-of-greece-summer-school-2027/
+  - url: https://www.anthropology.uga.edu/archaeology-field-school
+    identity_key: uga-wormsloe-archaeology:2027
+    edition_year: 2027
+    fields:
+      title_zh: 佐治亚大学 2027 Wormsloe 考古田野学校
+      detail_sections:
+      - heading: Where to apply and whom to contact
+        heading_zh: 申请入口与课程联系人
+        check: documents
+        identity: uga-wormsloe-archaeology:2027
+        starts: '2027-05-17'
+        closes: '2027-02-01'
+        portal: https://www.anthropology.uga.edu/archaeology-field-school
+        text: |-
+          Apply by 1 February 2027 through the Application & Details link on the University of Georgia anthropology page. The field school runs from 17 May to 28 June 2027.
+
+          The department lists Dr Carey Garland as programme director. For questions about the field school or the move back to campus, contact carey.garland@uga.edu.
+        text_zh: |-
+          在佐治亚大学人类学系项目页点击 Application & Details 进入申请入口。申请于 2027 年 2 月 1 日截止，课程为 5 月 17 日至 6 月 28 日。
+
+          系里列出的项目主任是 Carey Garland 博士。若对田野实习或返回校园的安排有疑问，可发邮件至 carey.garland@uga.edu。
+        source_url: https://www.anthropology.uga.edu/archaeology-field-school
+      - heading: Two required courses and a joint presentation
+        heading_zh: 两门必修课与小组研究汇报
+        check: audience
+        identity: uga-wormsloe-archaeology:2027
+        starts: '2027-05-17'
+        closes: '2027-02-01'
+        portal: https://www.anthropology.uga.edu/archaeology-field-school
+        text: |-
+          Students enrol in ANTH 4200 for field methods and ANTH 4240 for laboratory methods. Each course carries six credits, for a total of 12.
+
+          Field training covers survey, test excavations, remote sensing and drone LiDAR. Students record and process finds, analyse material in the lab and present their research together.
+        text_zh: |-
+          学生须同时修读田野方法课 ANTH 4200 和实验室方法课 ANTH 4240。每门课 6 学分，共 12 学分。
+
+          田野训练包括考古调查、试掘、遥感和无人机激光雷达测绘。学生将记录、整理出土材料，在实验室开展分析，最后以小组形式汇报研究成果。
+        source_url: https://www.anthropology.uga.edu/archaeology-field-school
+      - heading: Who decides where to excavate at Wormsloe
+        heading_zh: 谁来决定 Wormsloe 遗址的发掘地点
+        check: context
+        identity: uga-wormsloe-archaeology:2027
+        starts: '2027-05-17'
+        closes: '2027-02-01'
+        portal: https://www.anthropology.uga.edu/archaeology-field-school
+        text: |-
+          At Wormsloe, south of Savannah, students learn how local communities and researchers chose excavation areas and framed the questions that guide the fieldwork.
+
+          The university worked with the Muscogee (Creek) Nation, descendants of families enslaved at Wormsloe and the Georgia Department of Natural Resources. Students consider how interpretations of the past affect people today.
+        text_zh: |-
+          在萨凡纳市以南的 Wormsloe 遗址，学生将了解当地社群与研究人员如何共同选定发掘区域，提出田野调查要回答的问题。
+
+          佐治亚大学与马斯科吉（克里克）族、曾在 Wormsloe 遭奴役的家庭后代及佐治亚州自然资源部门合作。学生还会讨论，考古学家对遗址历史的诠释会怎样影响今天的社群。
+        source_url: https://www.anthropology.uga.edu/archaeology-field-school
+      - heading: Where to budget for meals and housing
+        heading_zh: 哪些阶段需要自付食宿
+        check: context
+        identity: uga-wormsloe-archaeology:2027
+        starts: '2027-05-17'
+        closes: '2027-02-01'
+        portal: https://www.anthropology.uga.edu/archaeology-field-school
+        text: |-
+          The programme price includes housing and meals during the fieldwork at Wormsloe. Students share dormitory accommodation and take turns cooking dinner.
+
+          Students pay for food and lodging when they return to the university archaeology lab in Athens, Georgia. The course description allows one week there, while the housing section says a week and a half. Confirm the dates before booking.
+        text_zh: |-
+          在 Wormsloe 进行田野工作期间，项目费已包含食宿。学生住集体宿舍，轮流为大家准备晚餐。
+
+          返回美国佐治亚州雅典市的大学考古实验室后，食宿由学生自理。课程介绍说返校阶段为最后一周，食宿说明则写最后一周半。预订住宿前，请先向项目主任确认具体日期。
+        source_url: https://www.anthropology.uga.edu/archaeology-field-school
+  - url: https://ias-quantum.com/itass-2027/
+    identity_key: ias-tnu-astronomy-school:2027
+    edition_year: 2027
+    fields:
+      title_zh: IAS 与西原大学实验天文学暑期学校
+      detail_sections:
+      - heading: Academic background on the registration form
+        heading_zh: 报名表中的学业阶段
+        check: audience
+        identity: ias-tnu-astronomy-school:2027
+        starts: "2027-07-24"
+        closes: "2027-04-30"
+        portal: https://ias-quantum.com/itass-2027/
+        text: |-
+          The registration form lists undergraduates, master’s students, doctoral students and postdoctoral researchers. It also lets you enter a different academic position.
+
+          The call gives no minimum degree or programming threshold. Describe what you can already do and what you hope to learn. The form asks about both your motivation and your skills.
+        text_zh: |-
+          报名表列出本科生、硕士生、博士生和博士后四类身份，也可以选择其他并填写自己的情况。
+
+          公告没有列出最低学位或编程水平门槛。表中会分别询问参加动机与技能，建议说明自己已能完成哪些任务，以及希望在暑校学习什么。
+        source_url: https://ias-quantum.com/itass-2027/
+      - heading: What the registration form asks for
+        heading_zh: 报名前准备哪些信息
+        check: documents
+        identity: ias-tnu-astronomy-school:2027
+        starts: "2027-07-24"
+        closes: "2027-04-30"
+        portal: https://ias-quantum.com/itass-2027/
+        text: |-
+          Open the 2027 registration form from the IAS page and submit by 30 April. Prepare a short explanation of why you want to join and describe your skills, including programming.
+
+          The form asks for a mobile number for the group chat, an emergency contact, an email address, an identity card or passport number and dietary needs. Use the official form for these details.
+        text_zh: |-
+          请从 IAS 官网进入 2027 年报名表，在 4 月 30 日截止前提交。先想好参加暑校的理由，再简述自己掌握的技能，包括编程经验。
+
+          表格还会询问用于群聊的手机号、紧急联系人、电子邮箱、身份证或护照号码，以及饮食需求。请直接在主办方提供的表格内填写。
+        source_url: https://ias-quantum.com/itass-2027/
+      - heading: Observatories and example projects
+        heading_zh: 观测设备和往届课题
+        check: context
+        identity: ias-tnu-astronomy-school:2027
+        starts: "2027-07-24"
+        closes: "2027-04-30"
+        portal: https://ias-quantum.com/itass-2027/
+        text: |-
+          The school uses Tay Nguyen University Observatory in Buon Ma Thuot and a network of three observatories in central Vietnam. The campus equipment includes a CDK400 telescope.
+
+          Earlier projects on the website include optical observations of the Sun and data analysis of asteroid orbits. They illustrate the difference between using a telescope and working with observations. The 2027 schedule is pending.
+        text_zh: |-
+          学校使用越南邦美蜀的西原大学天文台及越南中部三个天文台组成的观测网络。校内设备包括一台 CDK400 望远镜。
+
+          往届项目既有用光学望远镜观测太阳的实验，也有根据观测数据分析小行星轨道的课题。可以据此了解观测与数据分析两种训练方式。2027 年的详细课表尚待公布。
+        source_url: https://ias-quantum.com/itass-2027/
+      - heading: Accommodation and meals to confirm
+        heading_zh: 食宿安排和待确认的费用
+        check: context
+        identity: ias-tnu-astronomy-school:2027
+        starts: "2027-07-24"
+        closes: "2027-04-30"
+        portal: https://ias-quantum.com/itass-2027/
+        text: |-
+          The organizers plan shared rooms in a dormitory or local hotel, with meals and coffee breaks. The registration fee and exactly what it covers have yet to be confirmed.
+
+          Check the arrangements with the organizers before booking onward travel to Buon Ma Thuot. Mention allergies or other dietary requirements in the registration form and complete the separate arrival form on your first day.
+        text_zh: |-
+          主办方计划安排学生合住学校宿舍或当地酒店，并提供三餐和茶歇。注册费及其包含的具体项目仍待确认，暂时无法据此计算自付金额。
+
+          预订前往邦美蜀的后续行程前，可先与主办方核对食宿安排。报名表里请注明过敏情况或其他饮食需求，到校首日还需另填抵达登记表。
+        source_url: https://ias-quantum.com/itass-2027/
+  - url: https://www.ihes.fr/indico_plugin_event/2027-ihes-summer-school-local-systems-in-algebraic-geometry/
+    identity_key: ihes-algebraic-geometry-local-systems:2027
+    edition_year: 2027
+    fields:
+      title_zh: IHES 代数几何中的局部系统暑期学校
+      detail_sections:
+      - heading: Who the lectures are for
+        heading_zh: 课程面向哪些人
+        check: audience
+        identity: ihes-algebraic-geometry-local-systems:2027
+        starts: "2027-07-05"
+        closes: "2027-02-28"
+        portal: https://www.ihes.fr/indico_plugin_event/2027-ihes-summer-school-local-systems-in-algebraic-geometry/
+        text: |-
+          IHES welcomes applicants at any career stage. The lectures are designed especially for researchers early in their careers, including doctoral students and postdoctoral fellows.
+
+          The school runs for two weeks at IHES in Bures-sur-Yvette. The institute is south of Paris and estimates the journey by train from Paris at about 40 minutes.
+        text_zh: |-
+          IHES 接受不同职业阶段的申请者，课程尤其面向刚开始独立开展研究的青年学者，包括博士生和博士后。
+
+          课程为期两周，在巴黎以南的伊薇特河畔比尔（Bures-sur-Yvette）举行。研究所估计从巴黎坐火车约需 40 分钟，安排住宿时可以把通勤时间考虑在内。
+        source_url: https://www.ihes.fr/indico_plugin_event/2027-ihes-summer-school-local-systems-in-algebraic-geometry/
+      - heading: Topics and lecture format
+        heading_zh: 短课与研究报告
+        check: context
+        identity: ihes-algebraic-geometry-local-systems:2027
+        starts: "2027-07-05"
+        closes: "2027-02-28"
+        portal: https://www.ihes.fr/indico_plugin_event/2027-ihes-summer-school-local-systems-in-algebraic-geometry/
+        text: |-
+          The school connects three areas of current research, covering the topology of Hitchin systems, rigid local systems and non-abelian p-adic Hodge theory.
+
+          The mini-courses introduce central questions and techniques. Research talks complement them with recent results. The programme lists Hélène Esnault and Alexander Petrov among the mini-course lecturers.
+        text_zh: |-
+          课程围绕三个相互关联的方向展开，分别为 Hitchin 系统的拓扑、刚性局部系统，以及 p 进非阿贝尔霍奇理论。
+
+          系列短课介绍各方向的基础概念与核心问题，专题研究报告则介绍近期成果。官网公布的短课讲师包括 Hélène Esnault 和 Alexander Petrov。
+        source_url: https://www.ihes.fr/indico_plugin_event/2027-ihes-summer-school-local-systems-in-algebraic-geometry/
+      - heading: CV, travel budget and scientific interests
+        heading_zh: 简历、差旅预算和学术动机
+        text: |-
+          The IHES application form asks for your institution, PhD year and supervisor’s name on a current CV. Include an estimate of your travel costs and say how much support you have secured or been promised.
+
+          Explain which scientific questions bring you to the school and how the training will help your career. IHES lists no registration charge. Travel support is a separate question on the application.
+        text_zh: |-
+          IHES 报名表要求在最新简历中列明所在机构、博士学位年份和博士生导师姓名。还需估算差旅总费用，并注明已经落实或获得承诺的资助金额。
+
+          请说明哪些学术问题吸引你参加暑校，以及课程如何帮助你今后的研究。报名页明确免注册费，差旅资助需在表中另行说明。
+        source_url: https://indico.math.cnrs.fr/event/17679/registrations/1712/
+      - heading: Separate email for student references
+        heading_zh: 硕士生和博士生如何提交推荐信
+        text: |-
+          Master’s and doctoral students should ask one referee to email a short recommendation directly to summer-school2027@ihes.fr by 28 February 2027.
+
+          The form and letter have the same deadline. Allow time for the referee to send the email independently. The organizers review applications before confirming places.
+        text_zh: |-
+          在读硕士生和博士生须请一位推荐人撰写简短推荐信，由推荐人在 2027 年 2 月 28 日截止前直接发送至 summer-school2027@ihes.fr。
+
+          推荐信和申请表同一天截止。填表时请为推荐人另发邮件预留时间，提交后还需等待主办方审核并确认名额。
+        source_url: https://indico.math.cnrs.fr/event/17679/registrations/1712/
+  - url: https://www.uah.edu/cspar/reu
+    identity_key: uah-cspar-reu:2027
+    edition_year: 2027
+    fields:
+      title_zh: 阿拉巴马大学亨茨维尔分校与 NASA 太阳物理本科生暑期科研项目
+      detail_sections:
+      - heading: Preparing your NSF ETAP submission
+        heading_zh: 在 NSF ETAP 提交哪些材料
+        check: documents
+        identity: uah-cspar-reu:2027
+        starts: "2027-05-24"
+        closes: "2027-03-08"
+        portal: https://etap.nsf.gov/award/8580/opportunity/12155
+        text: |-
+          Complete the NSF ETAP profile and registration form, then answer the programme’s essay questions. Upload a résumé of up to two pages and your academic records as PDFs.
+
+          English-language unofficial transcripts are acceptable if they show your name, institution, completed courses and grades. Those selected will need official transcripts. UAH suggests drafting essays outside the portal first.
+        text_zh: |-
+          请先在 NSF ETAP 建立个人档案并填写注册表，再回答项目的几道短文题。简历最多两页，简历和学业记录都要以 PDF 格式上传。
+
+          申请时可用英文非正式成绩单，需列明姓名、学校、已修课程和成绩。入选后需要提供正式成绩单。校方建议先在单独文档里写好短文，再粘贴进系统。
+        source_url: https://www.uah.edu/cspar/reu
+      - heading: Two letters by the same deadline
+        heading_zh: 两封推荐信也须按时送达
+        check: references
+        identity: uah-cspar-reu:2027
+        starts: "2027-05-24"
+        closes: "2027-03-08"
+        portal: https://etap.nsf.gov/award/8580/opportunity/12155
+        text: |-
+          Ask two people in advance whether they can provide letters. The application and both letters must reach the programme by 11:59 pm US Eastern time on 8 March 2027.
+
+          Check that both referees know the deadline. A missing letter leaves the submission incomplete. Direct questions about the application to heliophysicsreu@uah.edu.
+        text_zh: |-
+          先联系两位推荐人，确认能否按时写信。申请和两封推荐信都必须在美国东部时间 2027 年 3 月 8 日 23 时 59 分前送达。
+
+          请分别与两位推荐人确认截止时间。任何一封信缺失都会导致申请材料不齐。如对提交流程有疑问，可联系 heliophysicsreu@uah.edu。
+        source_url: https://www.uah.edu/cspar/reu
+      - heading: Ten weeks in Huntsville
+        heading_zh: 十周科研安排与住宿准备
+        check: context
+        identity: uah-cspar-reu:2027
+        starts: "2027-05-24"
+        closes: "2027-03-08"
+        portal: https://etap.nsf.gov/award/8580/opportunity/12155
+        text: |-
+          Nine students work with mentors from UAH or NASA Marshall on projects ranging from simulation and data analysis to instrument design. Each student presents their research at the end.
+
+          The proposed dates are 24 May to 30 July and students must attend all ten weeks. UAH provides shared rooms on campus. Bring sheets and towels and budget for food from the summer stipend.
+        text_zh: |-
+          项目计划招收九名学生，导师来自校方或 NASA 马歇尔太空飞行中心。研究方法包括数值模拟、数据分析和仪器设计，每人都须在结项时汇报自己的研究。
+
+          项目暂定 5 月 24 日至 7 月 30 日，要求十周全程参加。校方提供校内合住房间，床单和毛巾需自备，餐费要从暑期津贴中安排。
+        source_url: https://www.uah.edu/cspar/reu
+  - url: https://www.oist.jp/conference/OCNC-2027
+    identity_key: oist-ocnc:2027
+    edition_year: 2027
+    fields:
+      title_zh: 冲绳科学技术大学院大学计算神经科学课程（OCNC 2027）
+      detail_sections:
+      - heading: Choosing a project
+        heading_zh: 怎样判断课程是否适合自己
+        check: audience
+        identity: oist-ocnc:2027
+        starts: "2027-07-05"
+        closes: "2027-01-31"
+        portal: https://www.oist.jp/conference/OCNC-2027
+        text: |-
+          Participants propose their own modelling or data analysis projects. The call describes the work in detail but does not specify a minimum degree for general applicants.
+
+          The first week introduces modelling methods. Practical tutorials and individual guidance support work with tools such as STEPS, NEURON, Brian, DeepLabCut and Python. Consider a question you could explore with one of these tools.
+        text_zh: |-
+          课程要求学员自行提出建模或数据分析课题。官网介绍了研究任务，但没有为普通申请人列出最低学位要求。
+
+          第一周介绍建模方法，之后有软件实操和个别指导，涉及 STEPS、NEURON、Brian、DeepLabCut 和 Python。申请前可想一想，自己希望用这些工具研究哪个具体问题。
+        source_url: https://www.oist.jp/conference/OCNC-2027
+      - heading: Teaching dates and travel days
+        heading_zh: 把抵达和离开日期单独留出来
+        check: context
+        identity: oist-ocnc:2027
+        starts: "2027-07-05"
+        closes: "2027-01-31"
+        portal: https://www.oist.jp/conference/OCNC-2027
+        text: |-
+          Teaching runs from 5 to 22 July 2027 at OIST Seaside House. Plan to arrive on 4 July and depart on 23 July, one day either side of the course.
+
+          The application window runs from 1 to 31 January. Use the application form linked under Participation on the course page. Check that the travel days also fit your schedule.
+        text_zh: |-
+          课程于 2027 年 7 月 5 日至 22 日在 OIST Seaside House 举行。学校另安排 7 月 4 日抵达、7 月 23 日离开，订票时请把这两天也留出来。
+
+          申请窗口为 1 月 1 日至 31 日，官网 Participation 栏提供报名表入口。确认自己能参加全部课程后，还需核对抵达和离开日期是否与其他安排冲突。
+        source_url: https://www.oist.jp/conference/OCNC-2027
+      - heading: Meals, accommodation and travel
+        heading_zh: 食宿与差旅支持的适用范围
+        check: context
+        identity: oist-ocnc:2027
+        starts: "2027-07-05"
+        closes: "2027-01-31"
+        portal: https://www.oist.jp/conference/OCNC-2027
+        text: |-
+          The listed tuition of JPY 160,000 includes accommodation and full board. Keep the cost of travelling to Okinawa separate when estimating your budget.
+
+          OIST specifies travel support for students and postdocs from domestic J-PEAKS partner institutions. If you study elsewhere, the announcement gives no assurance that it will cover your trip.
+        text_zh: |-
+          课程费为 16 万日元，包含住宿和三餐。估算个人预算时，还要单独考虑往返冲绳的交通费用。
+
+          学校列出的差旅支持对象为日本国内 J-PEAKS 合作机构的学生和博士后。其他机构的申请人暂时无法从公告确认能否获得交通补贴。
+        source_url: https://www.oist.jp/conference/OCNC-2027

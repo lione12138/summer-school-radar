@@ -6,6 +6,7 @@ from datetime import date, timedelta
 from .run_date import current_date, evaluation_date
 from .adapters import resolve_overrides
 from .attendance import onsite_evidence
+from .deadline_clock import timed_deadline_evidence
 from .date_extraction import (
     _all_deadlines as _all_deadlines,
     _date_ranges as _date_ranges,
@@ -585,6 +586,9 @@ def _extract_candidate(page: Page, profile: dict, *, verified_intake: bool, as_o
         status = "closed"
     elif opening and opening > (as_of or current_date(date.today)) and status != "closed":
         status = "not_open"
+    if (status == "open" and deadline and len(deadlines) == 1 and deadlines[0][0] == deadline
+            and not (sessions or overrides.get("source_conflicts"))):
+        deadline_evidence = timed_deadline_evidence(page, deadline, deadline_evidence, opening)
     if (funding_available is None and not (funding_types or funding_evidence or funding_scope)
             and "funding_available" not in overrides and status == "open"
             and not (sessions or page.stale_if_error or overrides.get("source_conflicts"))

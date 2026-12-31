@@ -76,6 +76,16 @@ def render_opportunity_detail(
             credit_cn = f"由 {institution} 受理申请"
     mode, mode_cn = attendance_label(candidate) if "mode" in evidence else (candidate.mode, mode_zh(candidate.mode))
     eligibility = candidate.eligibility.strip() or evidence.get("eligibility", {}).get("text", "")
+    sections = [dict(s, paragraphs=list(zip(s['text'].split('\n\n'), s['text_zh'].split('\n\n'))))
+                for s in edition_sections(candidate)]
+    # Move a unique, edition-bound note into an otherwise empty panel. The
+    # reviewed record, evidence, search filters and API stay unchanged.
+    panels = {}
+    for key, existing in (("overview", candidate.summary), ("audience", eligibility)):
+        matches = [s for s in sections if s.get("check") == key]
+        if not existing.strip() and len(matches) == 1:
+            panels[key] = matches[0]
+            sections.remove(matches[0])
     qualification = candidate.recommendation_reason.strip() or financial_summary_short(candidate)
     canonical = SITE_URL + candidate_detail_href(candidate)
     archived = is_archive_candidate(candidate)
@@ -133,9 +143,8 @@ def render_opportunity_detail(
         ),
         qualification=bilingual(qualification, candidate.recommendation_reason_zh or financial_summary_zh(candidate)),
         evidence_items=evidence.values(),
-        detail_sections=[dict(section, paragraphs=list(zip(section['text'].split('\n\n'),
-                                                          section['text_zh'].split('\n\n'))))
-                         for section in edition_sections(candidate)],
+        detail_sections=sections,
+        editorial_panels=panels,
         source_url=safe_external_url(candidate.source_url),
         official_url=official,
         financial_summary=bilingual(financial_summary_short(candidate), financial_summary_zh(candidate)),

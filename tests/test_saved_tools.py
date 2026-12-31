@@ -276,6 +276,23 @@ def test_calendar_includes_a_verified_clock_only_for_its_own_edition():
     """)
 
 
+def test_calendar_uses_the_shared_window_only_when_all_sessions_agree():
+    _run_script(r"""
+      const day = '2027-01-08';
+      const lab = {name:'Lab',application_deadline:day}, talk = {name:'Talk',application_deadline:day};
+      const record = {application_status:'open',application_deadline:day,sessions:[lab,talk],
+        application_cutoff:{utc:'2027-01-08T00:00:00Z',official:'09:00 JST',beijing:'2027-01-08 08:00'}};
+      const file = r => cal.calendarFile(cal.deadlines([r],'2027-01-01').map(event => ({
+        ...event,id:'summer',title:event.session,url:'https://example.org'})),0);
+      assert.match(cal.timeLabel(record), /09:00 JST/);
+      assert.equal(file(record).split('DTSTART:20270108T000000Z').length, 3);
+      for (const sessions of [[lab], [lab,{}], [lab,{...talk,application_deadline:'2027-01-07'}]]) {
+        assert.equal(cal.timeLabel({...record,sessions}), '');
+        assert.doesNotMatch(file({...record,sessions}), /DTSTART:/);
+      }
+    """)
+
+
 def test_calendar_export_escapes_folds_and_obeys_reminder_setting():
     text = _run_script(r"""
       const event = {date:'2028-02-29',id:'一\r\nBAD:input',index:0,

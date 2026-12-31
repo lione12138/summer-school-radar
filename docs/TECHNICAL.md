@@ -1009,14 +1009,25 @@ only where the corresponding field is available. Numbered legacy fragments
 still work. The optional browser check follows citations with scripts disabled.
 
 The deadline column offers Google Calendar, Outlook and ICS. For open
-editions without sessions, `site_cutoff.py` may derive an optional API
+editions, `site_cutoff.py` may derive an optional API
 `application_cutoff` from a cited deadline. The quote must give a matching
 day and year, time and unambiguous zone. Cards, details and the planner
 show `official` with `utc` in English or `beijing` in Chinese. Integrity
 checks compare both detail pages to the API and require a citation.
 Single and bulk exports mark one minute starting at the cutoff. Ambiguous
-times, missing zone data and multi-session schedules keep all-day events.
-Status and sorting still use the official date.
+times and missing zone data keep all-day events. Sessions also default to
+all-day events unless every session shares one verified application window
+with matching dates, times and cited official page. `deadline_clock.py`
+can preserve a more complete quotation for a date already selected during
+extraction. Status and sorting still use the official date.
+
+Edition-specific notes in `detail_sections` can supply a bilingual overview
+or applicant profile on the detail page if the corresponding text is absent.
+These notes and additional context require the official host, identity,
+start date, deadline and application URL to match. Their links stay visible.
+They do not supply evidence to the checklist, overwrite approved fields or
+change the funding tier. Documents and referee instructions use separate
+checks, so a name, a letter and a certificate can carry distinct instructions.
 
 Run `python -m research_school_radar.discovery_replay --fail-on-loss`
 with private `*.discovery.json` paths to compare queue selection within

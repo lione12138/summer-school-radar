@@ -104,12 +104,22 @@
         {% endif %}
       </aside>
       <div class="detail-stack">
-        <section class="detail-panel anchor" id="overview" tabindex="-1"><h2 data-i18n="detail.overview">Overview</h2><p>{{ summary|safe }}</p></section>
+        {% macro editorial_copy(section) %}
+          {% for english, chinese in section.paragraphs %}<p><span class="lang-en">{{ english }}</span><span class="lang-zh">{{ chinese }}</span></p>{% endfor %}
+          <a class="source-link" href="{{ section.source_url }}" target="_blank" rel="noopener" data-i18n="detail.content.source">Read the official details ↗</a>
+        {% endmacro %}
+        <section class="detail-panel anchor" id="overview" tabindex="-1">
+          <h2 data-i18n="detail.overview">Overview</h2>
+          {% if editorial_panels.overview %}{{ editorial_copy(editorial_panels.overview) }}
+          {% else %}<p>{{ summary|safe }}</p>{% endif %}
+        </section>
         <section class="detail-panel anchor" id="eligibility" tabindex="-1">
           <h2 data-i18n="detail.eligibility">Who should apply</h2>
-          <p>{{ eligibility|safe }}</p>
+          {% if editorial_panels.audience %}{{ editorial_copy(editorial_panels.audience) }}
+          {% else %}<p>{{ eligibility|safe }}</p>
           {% if eligibility_source and eligibility_source != source_url %}
           <a class="source-link eligibility-source" href="{{ eligibility_source }}" target="_blank" rel="noopener">{{ text("Check the official eligibility requirements", "查看官网申请资格说明") }} ↗</a>
+          {% endif %}
           {% endif %}
         </section>
         {% if brief %}
@@ -132,8 +142,7 @@
         {% for section in detail_sections %}
         <section class="detail-panel programme-content" id="programme-content-{{ loop.index }}" tabindex="-1">
           <h2><span class="lang-en">{{ section.heading }}</span><span class="lang-zh">{{ section.heading_zh }}</span></h2>
-          {% for english, chinese in section.paragraphs %}<p><span class="lang-en">{{ english }}</span><span class="lang-zh">{{ chinese }}</span></p>{% endfor %}
-          <a class="source-link" href="{{ section.source_url }}" target="_blank" rel="noopener" data-i18n="detail.content.source">Read the official details ↗</a>
+          {{ editorial_copy(section) }}
         </section>
         {% endfor %}
         {% if qualification and not archived and not unconfirmed %}
