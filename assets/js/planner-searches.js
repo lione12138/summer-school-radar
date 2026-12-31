@@ -79,13 +79,13 @@
           a.href = url(item);
           const info = node("p", "", "planner-date");
           if (!seen.has(item.edition_id)) info.append(node("strong", t("Unseen · ", "未读 · ")));
-          if (item.sessions?.some(part => part.application_deadline)) {
+          const clock = window.SummaCalendar?.timeLabel?.(item);
+          if (!clock && item.sessions?.some(part => part.application_deadline)) {
             info.append(t("Check individual session deadlines", "请按时段核对截止日"));
           } else {
             const date = node("time", item.application_deadline);
             date.dateTime = item.application_deadline;
             info.append(t("Apply by ", "申请截止 "), date);
-            const clock = window.SummaCalendar?.timeLabel?.(item);
             if (clock) info.append(" · " + clock);
           }
           li.append(info, a);

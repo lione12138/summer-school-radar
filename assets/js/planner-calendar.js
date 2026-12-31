@@ -21,7 +21,9 @@
   }
   function cutoff(record) {
     const clock = record?.application_cutoff;
-    if (!clock || record.application_status !== "open" || record.sessions?.length ||
+    if (!clock || record.application_status !== "open" ||
+        (record.sessions?.length && (record.sessions.length < 2 || !dateString(record.application_deadline) ||
+          record.sessions.some(s => s.application_deadline !== record.application_deadline))) ||
         !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:00Z$/.test(clock.utc) ||
         !Number.isFinite(Date.parse(clock.utc)) || new Date(clock.utc).toISOString() !== clock.utc.slice(0, -1) + ".000Z" ||
         !/^[0-2]\d:[0-5]\d [A-Za-z ]+$/.test(clock.official) ||
@@ -35,7 +37,7 @@
       "北京时间 " + clock.beijing.slice(5));
   }
   function interval(event) {
-    const clock = !event.session && cutoff(event.record);
+    const clock = (!event.session || event.record?.sessions?.length) && cutoff(event.record);
     if (clock && event.record.application_deadline === event.date) {
       const start = Date.parse(clock.utc);
       const stamp = ms => new Date(ms).toISOString().replace(/[-:]/g, "").replace(".000Z", "Z");

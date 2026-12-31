@@ -3,9 +3,9 @@
   "_license_url": "https://creativecommons.org/licenses/by/4.0/",
   "_attribution": "Summa",
   "_canonical": "https://summamap.com/",
-  "generated": "2026-12-30",
+  "generated": "2027-01-01",
   "source_scan_date": "2026-12-30",
-  "deadline_refresh_date": "2026-12-30",
+  "deadline_refresh_date": "2027-01-01",
   "_citation": {
     "detail": {
       "en": "language_urls.en",
@@ -126,43 +126,6 @@
       "opening_evidence": "Applications open and are only accessible through the NSF ETAP Portal (see below) January 11, 2027"
     },
     {
-      "id": "uah-cspar-reu:2027",
-      "edition_id": "uah-cspar-reu:2027",
-      "programme_id": "uah-cspar-reu",
-      "source_url": "https://www.uah.edu/cspar/reu",
-      "application_url": "https://etap.nsf.gov/award/8580/opportunity/12155",
-      "countries": [
-        "United States"
-      ],
-      "cities": [
-        "Huntsville"
-      ],
-      "venues": [],
-      "location_basis": "country_label",
-      "levels": [
-        "undergraduate"
-      ],
-      "benefits": [
-        "salary"
-      ],
-      "filter_topics": [
-        "data analysis",
-        "mathematics",
-        "engineering",
-        "design"
-      ],
-      "title": "Research Experience for Undergraduates",
-      "title_zh": "本科生科研体验项目",
-      "type": "summer_research_programme",
-      "application_status": "not_open",
-      "application_opens": "2027-01-01",
-      "application_deadline": "2027-03-08",
-      "duration_days": 68,
-      "flexible_research_dates": false,
-      "official_url": "https://www.uah.edu/cspar/reu",
-      "opening_evidence": "applications will open on January 1st, 2027"
-    },
-    {
       "id": "tartu-interdisciplinary-materials:2027",
       "edition_id": "tartu-interdisciplinary-materials:2027",
       "programme_id": "tartu-interdisciplinary-materials",
@@ -192,40 +155,6 @@
       "flexible_research_dates": false,
       "official_url": "https://ut.ee/en/content/intersection-materials-science-physics-and-chemistry",
       "opening_evidence": "Applications open 15 March – 20 April 2027"
-    },
-    {
-      "id": "oist-ocnc:2027",
-      "edition_id": "oist-ocnc:2027",
-      "programme_id": "oist-ocnc",
-      "source_url": "https://www.oist.jp/conference/OCNC-2027",
-      "application_url": "https://www.oist.jp/conference/OCNC-2027",
-      "countries": [
-        "Japan"
-      ],
-      "cities": [],
-      "venues": [
-        "OIST Seaside House, Okinawa, Japan"
-      ],
-      "location_basis": "country_label",
-      "levels": [],
-      "benefits": [
-        "travel"
-      ],
-      "filter_topics": [
-        "computational neuroscience",
-        "neuroscience",
-        "data analysis"
-      ],
-      "title": "OIST Computational Neuroscience Course (OCNC 2027)",
-      "title_zh": "OIST 计算神经科学课程（OCNC 2027）",
-      "type": "research training",
-      "application_status": "not_open",
-      "application_opens": "2027-01-01",
-      "application_deadline": "2027-01-31",
-      "duration_days": 18,
-      "flexible_research_dates": false,
-      "official_url": "https://www.oist.jp/conference/OCNC-2027",
-      "opening_evidence": "January 1 - 31, 2027"
     },
     {
       "id": "tartu-ai-educational-technology:2027",
@@ -479,12 +408,16 @@
       "programme_id": "fribourg-bioinspired-uri",
       "source_url": "https://www.bioinspired-materials.ch/en/education/summerschool/uri-application-process/",
       "application_url": "https://www.bioinspired-materials.ch/en/education/summerschool/uri-application-process/",
-      "countries": [],
-      "cities": [],
+      "countries": [
+        "Switzerland"
+      ],
+      "cities": [
+        "Fribourg"
+      ],
       "venues": [
         "University of Fribourg"
       ],
-      "location_basis": "unknown",
+      "location_basis": "named_location",
       "levels": [
         "undergraduate",
         "master"
@@ -1059,12 +992,14 @@
       "programme_id": "stanford-engineering-surf",
       "source_url": "https://engineering.stanford.edu/SURF",
       "application_url": "https://engineering.stanford.edu/SURF",
-      "countries": [],
+      "countries": [
+        "United States"
+      ],
       "cities": [],
       "venues": [
         "Stanford's campus"
       ],
-      "location_basis": "unknown",
+      "location_basis": "named_location",
       "levels": [
         "undergraduate",
         "master"
@@ -1248,6 +1183,11 @@
       "duration_days": 53,
       "flexible_research_dates": false,
       "application_deadline": "2027-02-12",
+      "application_cutoff": {
+        "utc": "2027-02-13T04:59:00Z",
+        "official": "23:59 ET",
+        "beijing": "2027-02-13 12:59"
+      },
       "application_status": "open",
       "access_flags": [
         "us_status"
@@ -2126,12 +2066,14 @@
       "programme_id": "csu-molecular-biosciences-reu",
       "source_url": "https://www.bmb.colostate.edu/reu-program-description/",
       "application_url": "https://www.bmb.colostate.edu/reu-how-to-apply/",
-      "countries": [],
+      "countries": [
+        "United States"
+      ],
       "cities": [],
       "venues": [
         "Colorado State University"
       ],
-      "location_basis": "unknown",
+      "location_basis": "named_location",
       "levels": [
         "undergraduate"
       ],
@@ -2288,12 +2230,14 @@
       "programme_id": "uri-biomaterials-reu",
       "source_url": "https://web.uri.edu/bbb-reu/",
       "application_url": "https://web.uri.edu/bbb-reu/",
-      "countries": [],
+      "countries": [
+        "United States"
+      ],
       "cities": [],
       "venues": [
         "University of Rhode Island"
       ],
-      "location_basis": "unknown",
+      "location_basis": "named_location",
       "levels": [
         "undergraduate"
       ],
@@ -2423,12 +2367,16 @@
       "programme_id": "uic-pharmacy-surf",
       "source_url": "https://surf.pharmacy.uic.edu/",
       "application_url": "https://surf.pharmacy.uic.edu/apply/",
-      "countries": [],
-      "cities": [],
+      "countries": [
+        "United States"
+      ],
+      "cities": [
+        "Chicago"
+      ],
       "venues": [
         "UIC’s West Campus"
       ],
-      "location_basis": "unknown",
+      "location_basis": "named_location",
       "levels": [
         "undergraduate"
       ],
@@ -3097,7 +3045,7 @@
       },
       "official_url": "https://www.sci.osaka-u.ac.jp/en/international-summer-program-isp/",
       "title": "The University of Osaka International Summer Program in Science",
-      "title_zh": "The University of Osaka International Summer Program in Science",
+      "title_zh": "大阪大学理学研究科国际暑期科研项目",
       "type": "summer_research_programme",
       "organizer": "THE UNIVERSITY OF OSAKA School of Science",
       "organizer_zh": "THE UNIVERSITY OF OSAKA School of Science",
@@ -3114,7 +3062,9 @@
         "outside_japan_enrolment"
       ],
       "application_checks": [
-        "study"
+        "study",
+        "documents",
+        "references"
       ],
       "application_brief": [
         {
@@ -3132,6 +3082,22 @@
           "url": "https://www.sci.osaka-u.ac.jp/en/international-summer-program-isp/",
           "label": "Age and enrolment",
           "label_zh": "年龄与学籍"
+        },
+        {
+          "key": "documents",
+          "en": "Upload the 2027 motivation and nomination/declaration forms, one recommendation, the previous academic year’s transcript and proof of English. Add Japanese proficiency evidence if applicable.",
+          "zh": "上传 2027 年动机信表格、提名与声明表、一封推荐信、上一学年的成绩单和英语能力证明。如适用，还需提供日语能力证明。",
+          "url": "https://www.sci.osaka-u.ac.jp/en/international-summer-program-isp/",
+          "label": "Documents",
+          "label_zh": "申请材料"
+        },
+        {
+          "key": "references",
+          "en": "Ask for one letter of recommendation and include it in your own upload. The graduate school uses it together with your motivation letter to choose a host lab and supervisor.",
+          "zh": "推荐信共一封，取得信件后由申请人本人上传。理学研究科会结合推荐信与动机信，为申请人匹配接收实验室和指导老师。",
+          "url": "https://www.sci.osaka-u.ac.jp/en/international-summer-program-isp/",
+          "label": "References",
+          "label_zh": "推荐要求"
         },
         {
           "key": "fee",
@@ -3352,7 +3318,7 @@
       },
       "official_url": "https://www.mathprograms.org/db/programs/2003",
       "title": "Research Experience for Undergraduates (REU)",
-      "title_zh": "本科生研究体验项目（REU）",
+      "title_zh": "印第安纳大学伯明顿分校 2027 数学本科生科研体验项目（REU）",
       "type": "summer_research_programme",
       "organizer": "Department of Mathematics",
       "organizer_zh": "Department of Mathematics",
@@ -3368,7 +3334,10 @@
       "access_flags": [
         "us_status"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "documents",
+        "references"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -3377,6 +3346,22 @@
           "url": "https://math.indiana.edu/undergraduate/reu-summer-research-program/faqs.html",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "documents",
+          "en": "Prepare a cover letter, unofficial transcript and list of relevant mathematics courses. MathPrograms also asks about your mathematical interests, career plans and computing experience.",
+          "zh": "准备申请信、非正式成绩单及相关数学课程清单。MathPrograms 还要求说明数学兴趣、职业规划和计算经验。",
+          "url": "https://www.mathprograms.org/db/programs/2003",
+          "label": "Documents",
+          "label_zh": "申请材料"
+        },
+        {
+          "key": "references",
+          "en": "Two letters are required. Add both referees to your standard MathPrograms Coversheet and tell the system to email the requests. Each referee uploads their own letter.",
+          "zh": "须提交两封推荐信。在 MathPrograms 的标准信息页（Coversheet）中添加两位推荐人，选择让系统发出邀请邮件。每封信由推荐人本人在线提交。",
+          "url": "https://www.mathprograms.org/db/programs/2003",
+          "label": "References",
+          "label_zh": "推荐要求"
         },
         {
           "key": "travel",
@@ -4367,7 +4352,7 @@
       },
       "official_url": "https://www.fields.utoronto.ca/activities/26-27/FUSRP",
       "title": "2027 Fields Undergraduate Summer Research Program",
-      "title_zh": "2027 Fields Undergraduate Summer Research Program",
+      "title_zh": "Fields Institute 2027 本科生暑期数学研究项目（FUSRP）",
       "type": "summer_research_programme",
       "organizer": "Fields Institute for Research in Mathematical Sciences",
       "organizer_zh": "Fields Institute for Research in Mathematical Sciences",
@@ -4383,7 +4368,10 @@
       "access_flags": [
         "worldwide"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "documents",
+        "references"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -4392,6 +4380,22 @@
           "url": "https://www.fields.utoronto.ca/activities/26-27/FUSRP",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "documents",
+          "en": "Submit the student form by 1 pm EST on 4 January 2027. Choose four projects and prepare a CV, a cover letter addressing all four choices and an official or unofficial transcript.",
+          "zh": "学生申请表须在 2027 年 1 月 4 日北美东部标准时间 13 时前提交。选出四项课题，准备简历、逐项说明兴趣的申请信，以及正式或非正式成绩单。",
+          "url": "https://www.fields.utoronto.ca/activities/26-27/FUSRP",
+          "label": "Documents",
+          "label_zh": "申请材料"
+        },
+        {
+          "key": "references",
+          "en": "List two or three referees. Each receives a submission link after you submit your form. Letters are due by 1 pm EST on 11 January 2027.",
+          "zh": "填写两至三名推荐人。学生提交申请后，推荐人才会收到上传链接。推荐信须在 2027 年 1 月 11 日北美东部标准时间 13 时前提交。",
+          "url": "https://www.fields.utoronto.ca/activities/26-27/FUSRP",
+          "label": "References",
+          "label_zh": "推荐要求"
         },
         {
           "key": "travel",
@@ -4658,7 +4662,7 @@
       },
       "official_url": "https://maglabweb.magnet.fsu.edu/education/college-students/reu/",
       "title": "Research Experiences for Undergraduates (REU)",
-      "title_zh": "本科生科研体验项目（REU）",
+      "title_zh": "美国国家强磁场实验室（MagLab）2027 本科生科研体验项目",
       "type": "summer_research_programme",
       "organizer": "National High Magnetic Field Laboratory Undergraduate REU",
       "organizer_zh": "National High Magnetic Field Laboratory Undergraduate REU",
@@ -4674,7 +4678,10 @@
       "access_flags": [
         "us_status"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "documents",
+        "references"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -4683,6 +4690,22 @@
           "url": "https://maglabweb.magnet.fsu.edu/education/college-students/reu/",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "documents",
+          "en": "Upload a current résumé in the application form. Supply an unofficial transcript from every college or university you have attended, either in the form or by email to reu@magnet.fsu.edu.",
+          "zh": "申请表中须上传最新简历。为每一所曾就读的高校准备非正式成绩单，可随表上传，也可发至 reu@magnet.fsu.edu。",
+          "url": "https://maglabweb.magnet.fsu.edu/education/college-students/reu/",
+          "label": "Documents",
+          "label_zh": "申请材料"
+        },
+        {
+          "key": "references",
+          "en": "Give the names and email addresses of one or two professional references. The published materials list asks for contact details.",
+          "zh": "填写一至两位专业推荐人的姓名和电子邮箱。官网材料清单在推荐一项中列出的是联系方式。",
+          "url": "https://maglabweb.magnet.fsu.edu/education/college-students/reu/",
+          "label": "References",
+          "label_zh": "推荐要求"
         },
         {
           "key": "travel",
@@ -5165,12 +5188,16 @@
       "programme_id": "northwestern-stepp-crt",
       "source_url": "https://steppcenter.northwestern.edu/education-training/research-training-institute-on-cluster-randomized-trials.html",
       "application_url": "https://steppcenter.northwestern.edu/education-training/research-training-institute-on-cluster-randomized-trials.html",
-      "countries": [],
-      "cities": [],
+      "countries": [
+        "United States"
+      ],
+      "cities": [
+        "Evanston"
+      ],
       "venues": [
         "Northwestern University in Evanston"
       ],
-      "location_basis": "unknown",
+      "location_basis": "named_location",
       "levels": [],
       "benefits": [
         "lodging",
@@ -6275,6 +6302,11 @@
       "duration_days": 68,
       "flexible_research_dates": false,
       "application_deadline": "2027-02-10",
+      "application_cutoff": {
+        "utc": "2027-02-11T04:59:00Z",
+        "official": "23:59 Eastern Time",
+        "beijing": "2027-02-11 12:59"
+      },
       "application_status": "open",
       "access_flags": [
         "us_status"
@@ -7502,7 +7534,7 @@
       },
       "official_url": "https://santafe.edu/engage/learn/programs/undergraduate-complexity-research",
       "title": "A Research Experience for Undergraduate Students",
-      "title_zh": "本科生科研体验项目",
+      "title_zh": "圣塔菲研究所本科生复杂性科学研究项目",
       "type": "summer_research_programme",
       "organizer": "Santa Fe Institute Undergraduate Complexity Research",
       "organizer_zh": "Santa Fe Institute Undergraduate Complexity Research",
@@ -7518,7 +7550,10 @@
       "access_flags": [
         "us_work_authorization"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "documents",
+        "references"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -7527,6 +7562,22 @@
           "url": "https://santafe.edu/engage/learn/programs/undergraduate-complexity-research/applying",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "documents",
+          "en": "Submit a current CV, responses to both research questions including a short project proposal, and one unofficial transcript from each college or university you have attended.",
+          "zh": "准备最新简历，回答两道研究问题，其中一项是简短的课题计划。每所曾就读的高校都要提供一份成绩单，可用非正式版本。",
+          "url": "https://santafe.edu/engage/learn/programs/undergraduate-complexity-research/applying",
+          "label": "Documents",
+          "label_zh": "申请材料"
+        },
+        {
+          "key": "references",
+          "en": "Arrange one letter from a professor, mentor or adviser who knows your work. Start the request when you open your SurveyMonkey Apply application so the letter arrives by 13 January.",
+          "zh": "请一位熟悉你学习或研究表现的教授、导师或指导老师写推荐信。建议一开始填写 SurveyMonkey Apply 申请表就联系对方，确保推荐信在 1 月 13 日截止前送达。",
+          "url": "https://santafe.edu/engage/learn/programs/undergraduate-complexity-research/applying",
+          "label": "References",
+          "label_zh": "推荐要求"
         },
         {
           "key": "pay",
@@ -8181,12 +8232,16 @@
       "programme_id": "mcw-sure",
       "source_url": "https://www.mcw.edu/departments/cardiovascular-research-center/education/supporting-undergraduate-research-experiences-sure-program",
       "application_url": "https://www.mcw.edu/departments/cardiovascular-research-center/education/supporting-undergraduate-research-experiences-sure-program",
-      "countries": [],
-      "cities": [],
+      "countries": [
+        "United States"
+      ],
+      "cities": [
+        "Milwaukee"
+      ],
       "venues": [
         "Medical College of Wisconsin Milwaukee Campus"
       ],
-      "location_basis": "unknown",
+      "location_basis": "named_location",
       "levels": [
         "undergraduate"
       ],
@@ -8693,7 +8748,7 @@
       },
       "official_url": "https://nairs.mufaculty.umsystem.edu/research/nsf-neural-reu-project",
       "title": "Summer Research Experiences for Undergraduates in Neuroscience",
-      "title_zh": "神经科学本科生暑期科研体验项目",
+      "title_zh": "密苏里大学神经科学本科生暑期科研项目",
       "type": "summer_research_programme",
       "organizer": "University of Missouri Neural REU",
       "organizer_zh": "University of Missouri Neural REU",
@@ -8709,7 +8764,9 @@
       "access_flags": [
         "us_status"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "documents"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -8718,6 +8775,14 @@
           "url": "https://nairs.mufaculty.umsystem.edu/research/nsf-neural-reu-project",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "documents",
+          "en": "Read the Sample Mentors list on the programme page. Follow the Apply link to NSF ETAP and rank your top three mentors in the application by 15 March 2027.",
+          "zh": "先在项目页阅读 Sample Mentors 导师示例名单，再从 Apply 进入 NSF ETAP 系统，按偏好依次填报三位导师，申请于 2027 年 3 月 15 日截止。",
+          "url": "https://nairs.mufaculty.umsystem.edu/research/nsf-neural-reu-project",
+          "label": "Documents",
+          "label_zh": "申请材料"
         },
         {
           "key": "pay",
@@ -9605,12 +9670,16 @@
       "programme_id": "purdue-pure-pd",
       "source_url": "https://ag.purdue.edu/cpb/intern-applications.html",
       "application_url": "https://etap.nsf.gov/award/8268/opportunity/12343",
-      "countries": [],
-      "cities": [],
+      "countries": [
+        "United States"
+      ],
+      "cities": [
+        "West Lafayette"
+      ],
       "venues": [
         "Purdue University West Lafayette campus"
       ],
-      "location_basis": "unknown",
+      "location_basis": "named_location",
       "levels": [
         "undergraduate"
       ],
@@ -10029,12 +10098,14 @@
       "programme_id": "rice-engmed",
       "source_url": "https://reu.rice.edu/engmed",
       "application_url": "https://reuapply.rice.edu/",
-      "countries": [],
+      "countries": [
+        "United States"
+      ],
       "cities": [],
       "venues": [
         "Rice University"
       ],
-      "location_basis": "unknown",
+      "location_basis": "named_location",
       "levels": [],
       "benefits": [
         "salary",
@@ -10539,6 +10610,124 @@
       "sessions": []
     },
     {
+      "id": "uah-cspar-reu:2027",
+      "edition_id": "uah-cspar-reu:2027",
+      "programme_id": "uah-cspar-reu",
+      "source_url": "https://www.uah.edu/cspar/reu",
+      "application_url": "https://etap.nsf.gov/award/8580/opportunity/12155",
+      "countries": [
+        "United States"
+      ],
+      "cities": [
+        "Huntsville"
+      ],
+      "venues": [],
+      "location_basis": "country_label",
+      "levels": [
+        "undergraduate"
+      ],
+      "benefits": [
+        "salary"
+      ],
+      "filter_topics": [
+        "data analysis",
+        "mathematics",
+        "engineering",
+        "design"
+      ],
+      "programme_url": "https://summamap.com/programmes/research-experience-for-undergraduates-68f1f74f.html",
+      "programme_language_urls": {
+        "x-default": "https://summamap.com/programmes/research-experience-for-undergraduates-68f1f74f.html",
+        "en": "https://summamap.com/en/programmes/research-experience-for-undergraduates-68f1f74f.html",
+        "zh-Hans": "https://summamap.com/zh/programmes/research-experience-for-undergraduates-68f1f74f.html"
+      },
+      "url": "https://summamap.com/opportunities/uah-cspar-reu-2027-375ce473.html",
+      "language_urls": {
+        "x-default": "https://summamap.com/opportunities/uah-cspar-reu-2027-375ce473.html",
+        "en": "https://summamap.com/en/opportunities/uah-cspar-reu-2027-375ce473.html",
+        "zh-Hans": "https://summamap.com/zh/opportunities/uah-cspar-reu-2027-375ce473.html"
+      },
+      "official_url": "https://etap.nsf.gov/award/8580/opportunity/12155",
+      "title": "Research Experience for Undergraduates",
+      "title_zh": "阿拉巴马大学亨茨维尔分校与 NASA 太阳物理本科生暑期科研项目",
+      "type": "summer_research_programme",
+      "organizer": "UAH homepage",
+      "organizer_zh": "UAH homepage",
+      "location": "Huntsville, Alabama, USA",
+      "location_zh": "美国阿拉巴马州亨茨维尔",
+      "mode": "in-person",
+      "start_date": "2027-05-24",
+      "end_date": "2027-07-30",
+      "duration_days": 68,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-03-08",
+      "application_status": "open",
+      "access_flags": [],
+      "application_checks": [
+        "documents",
+        "references"
+      ],
+      "application_brief": [
+        {
+          "key": "documents",
+          "en": "Complete the NSF ETAP profile and registration form, then answer the programme’s essay questions. Upload a résumé of up to two pages and your academic records as PDFs.",
+          "zh": "请先在 NSF ETAP 建立个人档案并填写注册表，再回答项目的几道短文题。简历最多两页，简历和学业记录都要以 PDF 格式上传。",
+          "url": "https://www.uah.edu/cspar/reu",
+          "label": "Documents",
+          "label_zh": "申请材料"
+        },
+        {
+          "key": "references",
+          "en": "Ask two people in advance whether they can provide letters. The application and both letters must reach the programme by 11:59 pm US Eastern time on 8 March 2027.",
+          "zh": "先联系两位推荐人，确认能否按时写信。申请和两封推荐信都必须在美国东部时间 2027 年 3 月 8 日 23 时 59 分前送达。",
+          "url": "https://www.uah.edu/cspar/reu",
+          "label": "References",
+          "label_zh": "推荐要求"
+        }
+      ],
+      "directory_tier": "funded-or-low-fee",
+      "funding_tier": "funded",
+      "financial_summary": "stipend · Check award terms",
+      "financial_summary_zh": "津贴 · 金额及条件请核对官网",
+      "fee": "",
+      "fee_eur": null,
+      "funding_available": true,
+      "funding_type": [
+        "stipend"
+      ],
+      "funding_scope": "",
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "offered",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "topics": [
+        "data analysis",
+        "mathematics",
+        "engineering",
+        "design"
+      ],
+      "primary_topics": [
+        "data analysis",
+        "mathematics",
+        "engineering",
+        "design"
+      ],
+      "secondary_topics": [],
+      "summary": "The University of Alabama in Huntsville (UAH) and NASA Marshall Space Flight Center (MSFC) will host a Research Experience for Undergraduates in the summer of 2027. Nine undergraduate students will be invited to Huntsville, Alabama for 10 weeks to engage in cutting edge heliophysics research with astrophysicists from UAH or NASA. Students in this program will be paired with mentors specializing in heliophysics research from the solar interior to the heliopause: including theory, modeling, computer simulations, data analysis, and instrument design. At the end of the 10-week program, participants will be required to present their research… Override note: The invitation specifies ten weeks in Huntsville. Keep the tourism description out of the address.",
+      "summary_zh": "The University of Alabama in Huntsville (UAH) 与 NASA Marshall Space Flight Center (MSFC) 将于2027年夏季举办本科生科研体验项目。九名本科生将受邀前往阿拉巴马州亨茨维尔，参加为期10周的项目，与来自 UAH 或 NASA 的天体物理学家一起开展前沿太阳物理学研究。参与学生将与专攻太阳物理学研究的导师配对，研究范围从太阳内部到日球层顶，涵盖理论、建模、计算机模拟、数据分析和仪器设计。10周项目结束时，参与者须展示其研究成果。覆盖说明：邀请函明确为在亨茨维尔进行十周。地址中不要包含旅游描述。",
+      "eligibility": "Applicants should be full-time, undergraduate students with a GPA of 2.75 or better and majoring in science, technology, engineering, or mathematics (STEM) fields. Students must be U.S citizens, U.S. nationals, or permanent residents of the United States in order to be considered for the program. Students must be at least 18 years of age at the beginning of the program in order to be eligible.",
+      "eligibility_zh": "申请人应为全日制本科生，GPA 不低于2.75，主修科学、技术、工程或数学（STEM）领域。学生须为美国公民、美国国民或美国永久居民，方可获得考虑。项目开始时学生须年满18岁。",
+      "sessions": []
+    },
+    {
       "id": "mpilhlt-summer-academy:2027",
       "edition_id": "mpilhlt-summer-academy:2027",
       "programme_id": "mpilhlt-summer-academy",
@@ -10547,7 +10736,9 @@
       "countries": [
         "Germany"
       ],
-      "cities": [],
+      "cities": [
+        "Frankfurt am Main"
+      ],
       "venues": [
         "Max Planck Institute for Legal History and Legal Theory in Frankfurt am Main, Germany"
       ],
@@ -12811,7 +13002,9 @@
       "countries": [
         "Italy"
       ],
-      "cities": [],
+      "cities": [
+        "Trieste"
+      ],
       "venues": [],
       "location_basis": "country_label",
       "levels": [
@@ -13143,12 +13336,16 @@
       "programme_id": "uc-astrotech-school",
       "source_url": "https://science.nasa.gov/astrophysics/programs/cosmic-origins/community/announcing-2027-astrotech-summer-school/",
       "application_url": "https://uc-isee.org/astrotech/",
-      "countries": [],
-      "cities": [],
+      "countries": [
+        "United States"
+      ],
+      "cities": [
+        "Berkeley"
+      ],
       "venues": [
         "UC Berkeley campus"
       ],
-      "location_basis": "unknown",
+      "location_basis": "named_location",
       "levels": [
         "undergraduate",
         "graduate"
@@ -14088,10 +14285,14 @@
       "programme_id": "nioz-marine-masters",
       "source_url": "https://www.nioz.nl/en/about-nioz/education/marine-masters-summer-course",
       "application_url": "https://forms.cloud.microsoft/e/j0Nsc3NRyi",
-      "countries": [],
+      "countries": [
+        "Netherlands"
+      ],
       "cities": [],
-      "venues": [],
-      "location_basis": "unknown",
+      "venues": [
+        "NIOZ on Texel"
+      ],
+      "location_basis": "named_location",
       "levels": [
         "undergraduate",
         "master"
@@ -15067,12 +15268,12 @@
         "Japan"
       ],
       "cities": [
-        "Saitama"
+        "Wako"
       ],
       "venues": [
         "RIKEN Wako Campus, Saitama, Japan"
       ],
-      "location_basis": "country_label",
+      "location_basis": "named_location",
       "levels": [
         "graduate",
         "postdoc"
@@ -15108,6 +15309,11 @@
       "duration_days": 59,
       "flexible_research_dates": false,
       "application_deadline": "2027-01-08",
+      "application_cutoff": {
+        "utc": "2027-01-08T00:00:00Z",
+        "official": "09:00 JST",
+        "beijing": "2027-01-08 08:00"
+      },
       "application_status": "open",
       "access_flags": [
         "institutional_affiliation"
@@ -15225,7 +15431,7 @@
       },
       "official_url": "https://www.bsa.ac.uk/2026/12/22/the-archaeology-and-topography-of-greece-summer-school-2027/",
       "title": "The Archaeology and Topography of Greece – Summer School 2027 – British School at Athens",
-      "title_zh": "希腊考古与地形学——2027年暑期学校——British School at Athens",
+      "title_zh": "British School at Athens 2027 希腊考古与地形学暑校",
       "type": "summer school",
       "organizer": "British School at Athens Archaeology and Topography of Greece",
       "organizer_zh": "British School at Athens Archaeology and Topography of Greece",
@@ -15239,8 +15445,19 @@
       "application_deadline": "2027-03-15",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
-      "application_brief": [],
+      "application_checks": [
+        "references"
+      ],
+      "application_brief": [
+        {
+          "key": "references",
+          "en": "Ask one referee to endorse your application and notify them before submitting. The application deadline is 15 March 2027.",
+          "zh": "申请须有一名推荐人支持。请在提交申请前联系推荐人。暑校申请于 2027 年 3 月 15 日截止。",
+          "url": "https://www.bsa.ac.uk/courses/undergraduate-course/",
+          "label": "References",
+          "label_zh": "推荐要求"
+        }
+      ],
       "directory_tier": "official-listing",
       "funding_tier": "unresolved",
       "financial_summary": "Funding or fee not stated",
@@ -16890,7 +17107,9 @@
       "countries": [
         "Austria"
       ],
-      "cities": [],
+      "cities": [
+        "Vienna"
+      ],
       "venues": [],
       "location_basis": "country_label",
       "levels": [
@@ -17225,6 +17444,131 @@
       "sessions": []
     },
     {
+      "id": "oist-ocnc:2027",
+      "edition_id": "oist-ocnc:2027",
+      "programme_id": "oist-ocnc",
+      "source_url": "https://www.oist.jp/conference/OCNC-2027",
+      "application_url": "https://www.oist.jp/conference/OCNC-2027",
+      "countries": [
+        "Japan"
+      ],
+      "cities": [],
+      "venues": [
+        "OIST Seaside House, Okinawa, Japan"
+      ],
+      "location_basis": "country_label",
+      "levels": [],
+      "benefits": [
+        "travel"
+      ],
+      "filter_topics": [
+        "computational neuroscience",
+        "neuroscience",
+        "data analysis"
+      ],
+      "programme_url": "https://summamap.com/programmes/oist-computational-neuroscience-course-ocnc-35ffc95f.html",
+      "programme_language_urls": {
+        "x-default": "https://summamap.com/programmes/oist-computational-neuroscience-course-ocnc-35ffc95f.html",
+        "en": "https://summamap.com/en/programmes/oist-computational-neuroscience-course-ocnc-35ffc95f.html",
+        "zh-Hans": "https://summamap.com/zh/programmes/oist-computational-neuroscience-course-ocnc-35ffc95f.html"
+      },
+      "url": "https://summamap.com/opportunities/oist-ocnc-2027-132ec7ae.html",
+      "language_urls": {
+        "x-default": "https://summamap.com/opportunities/oist-ocnc-2027-132ec7ae.html",
+        "en": "https://summamap.com/en/opportunities/oist-ocnc-2027-132ec7ae.html",
+        "zh-Hans": "https://summamap.com/zh/opportunities/oist-ocnc-2027-132ec7ae.html"
+      },
+      "official_url": "https://www.oist.jp/conference/OCNC-2027",
+      "title": "OIST Computational Neuroscience Course (OCNC 2027)",
+      "title_zh": "冲绳科学技术大学院大学计算神经科学课程（OCNC 2027）",
+      "type": "research training",
+      "organizer": "Okinawa Institute of Science and Technology (OIST)",
+      "organizer_zh": "Okinawa Institute of Science and Technology (OIST)",
+      "location": "OIST Seaside House, Okinawa, Japan",
+      "location_zh": "OIST Seaside House，日本冲绳",
+      "mode": "in-person",
+      "start_date": "2027-07-05",
+      "end_date": "2027-07-22",
+      "duration_days": 18,
+      "flexible_research_dates": false,
+      "application_deadline": "2027-01-31",
+      "application_status": "open",
+      "access_flags": [],
+      "application_checks": [],
+      "application_brief": [
+        {
+          "key": "accommodation",
+          "en": "Included in the fee",
+          "zh": "费用已含",
+          "url": "https://www.oist.jp/conference/OCNC-2027",
+          "label": "Accommodation",
+          "label_zh": "住宿"
+        },
+        {
+          "key": "meals",
+          "en": "Included in the fee",
+          "zh": "费用已含",
+          "url": "https://www.oist.jp/conference/OCNC-2027",
+          "label": "Meals",
+          "label_zh": "餐食"
+        },
+        {
+          "key": "travel",
+          "en": "Subject to conditions, check eligibility",
+          "zh": "有条件支持，需核对资格",
+          "url": "https://www.oist.jp/conference/OCNC-2027",
+          "label": "Travel",
+          "label_zh": "差旅"
+        }
+      ],
+      "directory_tier": "competitive-funding",
+      "funding_tier": "competitive",
+      "financial_summary": "JPY 160000 includes full board accommodation · Only students and postdocs at eligible Japanese J-PEAKS partners can receive travel support.",
+      "financial_summary_zh": "费用：JPY 160000 includes full board accommodation · 差旅资助（有条件申请，不保证获得）",
+      "fee": "JPY 160000 includes full board accommodation",
+      "fee_eur": 960.0,
+      "funding_available": true,
+      "funding_type": [
+        "travel support"
+      ],
+      "funding_scope": "Only students and postdocs at eligible Japanese J-PEAKS partners can receive travel support.",
+      "financial_terms": {
+        "participation_fee": "JPY 160000 includes full board accommodation",
+        "fee_eur": 960.0,
+        "fee_status": "stated",
+        "support_status": "conditional",
+        "support_scope": "Only students and postdocs at eligible Japanese J-PEAKS partners can receive travel support.",
+        "accommodation": "included",
+        "meals": "included",
+        "travel_support": "conditional",
+        "cost_status": "paid",
+        "fee_options": [
+          {
+            "amount": 160000.0,
+            "currency": "JPY",
+            "conditions": "includes full board accommodation"
+          }
+        ]
+      },
+      "topics": [
+        "computational neuroscience",
+        "neuroscience",
+        "data analysis"
+      ],
+      "primary_topics": [
+        "computational neuroscience",
+        "neuroscience"
+      ],
+      "secondary_topics": [
+        "data analysis"
+      ],
+      "summary": "A project-oriented course designed to teach computational neuroscience based on the STEPS, NEURON, Brian, DeepLabCut and Python software packages. 160,000JPY includes full board accommodation. Students and postdocs from domestic J-PEAKS partner institutions can receive travel support. (OIST members are welcome to attend all scientific sessions.)",
+      "summary_zh": "一门以项目为导向的课程，旨在基于 STEPS、NEURON、Brian、DeepLabCut 和 Python 软件包讲授计算神经科学。160,000JPY 包含全食宿。来自日本国内 J-PEAKS 合作机构的学生和博士后可获得差旅资助。（欢迎 OIST 成员参加所有科学环节。）",
+      "eligibility": "",
+      "eligibility_zh": "",
+      "sessions": []
+    },
+    {
       "id": "polito-iam-winter-school:2027",
       "edition_id": "polito-iam-winter-school:2027",
       "programme_id": "polito-iam-winter-school",
@@ -17318,10 +17662,14 @@
       "programme_id": "pisa-tissues-to-organelles",
       "source_url": "https://www.unipi.it/en/education/courses/summer-schools/from-tissues-to-organelles/",
       "application_url": "https://www.unipi.it/en/education/courses/summer-schools/from-tissues-to-organelles/",
-      "countries": [],
-      "cities": [],
+      "countries": [
+        "Italy"
+      ],
+      "cities": [
+        "Pisa"
+      ],
       "venues": [],
-      "location_basis": "unknown",
+      "location_basis": "attendance_text",
       "levels": [
         "undergraduate",
         "phd",
@@ -17414,10 +17762,14 @@
       "programme_id": "pisa-ecological-economics",
       "source_url": "https://www.unipi.it/en/education/courses/summer-schools/back-to-roots-of-ecological-economics/",
       "application_url": "https://www.unipi.it/en/education/courses/summer-schools/back-to-roots-of-ecological-economics/",
-      "countries": [],
-      "cities": [],
+      "countries": [
+        "Italy"
+      ],
+      "cities": [
+        "Pisa"
+      ],
       "venues": [],
-      "location_basis": "unknown",
+      "location_basis": "attendance_text",
       "levels": [
         "undergraduate",
         "master",
@@ -17640,10 +17992,14 @@
       "programme_id": "pisa-wavefunction-electronic-structure",
       "source_url": "https://www.unipi.it/en/education/courses/summer-schools/modern-wavefunction-based-methods-in-electronic-structure-theory/",
       "application_url": "https://www.unipi.it/en/education/courses/summer-schools/modern-wavefunction-based-methods-in-electronic-structure-theory/",
-      "countries": [],
-      "cities": [],
+      "countries": [
+        "Italy"
+      ],
+      "cities": [
+        "Pisa"
+      ],
       "venues": [],
-      "location_basis": "unknown",
+      "location_basis": "attendance_text",
       "levels": [
         "master",
         "phd",
@@ -18272,7 +18628,7 @@
       },
       "official_url": "https://www.cs.princeton.edu/diversity-and-outreach/princeton-research-experience-undergraduate-students",
       "title": "Princeton Research Experience for Undergraduate Students",
-      "title_zh": "Princeton Research Experience for Undergraduate Students",
+      "title_zh": "普林斯顿大学计算机科学本科生暑期科研项目",
       "type": "summer_research_programme",
       "organizer": "Princeton University Computer Science REU",
       "organizer_zh": "Princeton University Computer Science REU",
@@ -18285,9 +18641,20 @@
       "flexible_research_dates": false,
       "application_deadline": "2027-02-15",
       "application_status": "open",
-      "access_flags": [],
+      "access_flags": [
+        "university_exclusion"
+      ],
       "application_checks": [],
-      "application_brief": [],
+      "application_brief": [
+        {
+          "key": "access",
+          "en": "Current Princeton students cannot apply. This call is for students enrolled at eligible New Jersey state or community institutions who will spend the summer on Princeton’s campus.",
+          "zh": "普林斯顿大学本校在读生不能申请。项目面向就读于新泽西州符合条件的州立院校或社区学院、暑期能到普林斯顿校园参加研究的学生。",
+          "url": "https://www.cs.princeton.edu/diversity-and-outreach/princeton-research-experience-undergraduate-students",
+          "label": "Who can apply",
+          "label_zh": "申请范围"
+        }
+      ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
       "financial_summary": "stipend · Check award terms",
@@ -18369,7 +18736,7 @@
       },
       "official_url": "https://www.mskcc.org/hcp-education-training/medical-student-opportunities/summer-fellowship/medical-students-faqs",
       "title": "MSK 2027 Medical Student Summer Research Fellowship",
-      "title_zh": "MSK 2027 医学生暑期研究奖学金",
+      "title_zh": "纪念斯隆凯特琳癌症中心（MSK）医学生暑期科研项目",
       "type": "summer_research_programme",
       "organizer": "Memorial Sloan Kettering Medical Student Fellowship",
       "organizer_zh": "Memorial Sloan Kettering Medical Student Fellowship",
@@ -18383,8 +18750,28 @@
       "application_deadline": "2027-01-29",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
-      "application_brief": [],
+      "application_checks": [
+        "documents",
+        "references"
+      ],
+      "application_brief": [
+        {
+          "key": "documents",
+          "en": "The oncology personal statement allows 3,000 characters including spaces. Use one research preference statement of up to 250 words for all your chosen projects combined.",
+          "zh": "个人陈述最多 3,000 个字符，空格也计入。所有志愿共用一份研究偏好说明，总共不超过 250 个英文单词。",
+          "url": "https://www.mskcc.org/hcp-education-training/medical-student-opportunities/summer-fellowship/medical-students-faqs",
+          "label": "Documents",
+          "label_zh": "申请材料"
+        },
+        {
+          "key": "references",
+          "en": "Upload a Letter of Good Standing from your medical school. MSK does not require a recommendation. Both the application and the school letter are due by 11:59 pm EST on 29 January 2027.",
+          "zh": "请上传医学院出具的学业状况证明（Letter of Good Standing），无需推荐信。申请和证明均须在美国东部标准时间 2027 年 1 月 29 日 23 时 59 分前送达。",
+          "url": "https://www.mskcc.org/hcp-education-training/medical-student-opportunities/summer-fellowship/medical-students-faqs",
+          "label": "References",
+          "label_zh": "推荐要求"
+        }
+      ],
       "directory_tier": "official-listing",
       "funding_tier": "unresolved",
       "financial_summary": "Funding or fee not stated",
@@ -18451,7 +18838,7 @@
       },
       "official_url": "https://www.anthropology.uga.edu/archaeology-field-school",
       "title": "Archaeology Field School",
-      "title_zh": "考古田野学校",
+      "title_zh": "佐治亚大学 2027 Wormsloe 考古田野学校",
       "type": "field school",
       "organizer": "University of Georgia Enfulletv-Mocvse in Archaeology Field School",
       "organizer_zh": "University of Georgia Enfulletv-Mocvse in Archaeology Field School",
@@ -18465,8 +18852,19 @@
       "application_deadline": "2027-02-01",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
-      "application_brief": [],
+      "application_checks": [
+        "documents"
+      ],
+      "application_brief": [
+        {
+          "key": "documents",
+          "en": "Apply by 1 February 2027 through the Application & Details link on the University of Georgia anthropology page. The field school runs from 17 May to 28 June 2027.",
+          "zh": "在佐治亚大学人类学系项目页点击 Application & Details 进入申请入口。申请于 2027 年 2 月 1 日截止，课程为 5 月 17 日至 6 月 28 日。",
+          "url": "https://www.anthropology.uga.edu/archaeology-field-school",
+          "label": "Documents",
+          "label_zh": "申请材料"
+        }
+      ],
       "directory_tier": "official-listing",
       "funding_tier": "unresolved",
       "financial_summary": "Funding or fee not stated",
@@ -18741,12 +19139,16 @@
       "programme_id": "lucerne-law-and-the-popular",
       "source_url": "https://www.unilu.ch/en/faculties/faculty-of-law/institutes-academies-research-centres/institute-for-interdisciplinary-legal-studies-lucernaiuris/critical-times/2027-law-and-the-popular/",
       "application_url": "https://www.unilu.ch/en/faculties/faculty-of-law/institutes-academies-research-centres/institute-for-interdisciplinary-legal-studies-lucernaiuris/critical-times/2027-law-and-the-popular/",
-      "countries": [],
-      "cities": [],
+      "countries": [
+        "Switzerland"
+      ],
+      "cities": [
+        "Lucerne"
+      ],
       "venues": [
         "University of Lucerne"
       ],
-      "location_basis": "unknown",
+      "location_basis": "named_location",
       "levels": [
         "graduate",
         "postdoc"
@@ -19035,12 +19437,16 @@
       "programme_id": "ucsd-engineers-exploration",
       "source_url": "https://e4e.ucsd.edu/news-and-updates/2027-summer-reu",
       "application_url": "https://e4e.ucsd.edu/news-and-updates/2027-summer-reu",
-      "countries": [],
-      "cities": [],
+      "countries": [
+        "United States"
+      ],
+      "cities": [
+        "San Diego"
+      ],
       "venues": [
         "UC San Diego campus"
       ],
-      "location_basis": "unknown",
+      "location_basis": "named_location",
       "levels": [
         "undergraduate"
       ],
@@ -19272,10 +19678,14 @@
       "programme_id": "pisa-computer-aided-drug-design",
       "source_url": "https://www.unipi.it/en/education/courses/summer-schools/computer-aided-drug-design/",
       "application_url": "https://www.unipi.it/en/education/courses/summer-schools/computer-aided-drug-design/",
-      "countries": [],
-      "cities": [],
+      "countries": [
+        "Italy"
+      ],
+      "cities": [
+        "Pisa"
+      ],
       "venues": [],
-      "location_basis": "unknown",
+      "location_basis": "attendance_text",
       "levels": [
         "undergraduate",
         "phd",
@@ -19474,10 +19884,14 @@
       "programme_id": "pisa-cardiovascular-school",
       "source_url": "https://www.unipi.it/en/education/courses/summer-schools/cardiovascular-summer-school-clinical-and-experimental/",
       "application_url": "https://www.unipi.it/en/education/courses/summer-schools/cardiovascular-summer-school-clinical-and-experimental/",
-      "countries": [],
-      "cities": [],
+      "countries": [
+        "Italy"
+      ],
+      "cities": [
+        "Pisa"
+      ],
       "venues": [],
-      "location_basis": "unknown",
+      "location_basis": "attendance_text",
       "levels": [
         "undergraduate",
         "phd",
@@ -19576,10 +19990,14 @@
       "programme_id": "pisa-python-geoscience",
       "source_url": "https://www.unipi.it/en/education/courses/summer-schools/introduction-to-python-for-geoscience-applications/",
       "application_url": "https://www.unipi.it/en/education/courses/summer-schools/introduction-to-python-for-geoscience-applications/",
-      "countries": [],
-      "cities": [],
+      "countries": [
+        "Italy"
+      ],
+      "cities": [
+        "Pisa"
+      ],
       "venues": [],
-      "location_basis": "unknown",
+      "location_basis": "attendance_text",
       "levels": [
         "phd"
       ],
@@ -19689,12 +20107,16 @@
       "programme_id": "dayton-semiconductor-reu",
       "source_url": "https://udayton.edu/engineering/research/reu-semiconductor.php",
       "application_url": "https://forms.gle/J8oH2U149TBmnADo8",
-      "countries": [],
-      "cities": [],
+      "countries": [
+        "United States"
+      ],
+      "cities": [
+        "Dayton"
+      ],
       "venues": [
         "University of Dayton"
       ],
-      "location_basis": "unknown",
+      "location_basis": "named_location",
       "levels": [
         "undergraduate"
       ],
@@ -19958,7 +20380,7 @@
       },
       "official_url": "https://engineering.tamu.edu/admissions-and-aid/undergraduate-summer-research-grants/index.html",
       "title": "Texas A&M University Engineering Undergraduate Summer Research Program",
-      "title_zh": "Texas A&M University 工程本科生暑期研究项目",
+      "title_zh": "得克萨斯 A&M 大学工程学院本科生暑期科研项目",
       "type": "summer_research_programme",
       "organizer": "Texas A&M University",
       "organizer_zh": "Texas A&M University",
@@ -19972,8 +20394,28 @@
       "application_deadline": "2027-01-03",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
-      "application_brief": [],
+      "application_checks": [
+        "documents",
+        "references"
+      ],
+      "application_brief": [
+        {
+          "key": "documents",
+          "en": "Upload a CV or résumé, unofficial college transcripts showing grades through summer 2026 and a personal statement of at least 500 words. Put your preferred department at the top.",
+          "zh": "上传简历、包含截至 2026 年夏季成绩的非正式大学成绩单，以及至少 500 词的个人陈述。请在陈述开头写明希望申请的院系。",
+          "url": "https://engineering.tamu.edu/admissions-and-aid/undergraduate-summer-research-grants/application.html",
+          "label": "Documents",
+          "label_zh": "申请材料"
+        },
+        {
+          "key": "references",
+          "en": "One letter must arrive by the application deadline on 3 January. Students at Texas A&M’s College Station campus must first find an engineering faculty mentor and ask that mentor to write it.",
+          "zh": "一封推荐信须在 1 月 3 日申请截止前送达。得克萨斯 A&M 大学 College Station 校区的在读生须先确定工程学院的接收导师，并由该导师写信。",
+          "url": "https://engineering.tamu.edu/admissions-and-aid/undergraduate-summer-research-grants/application.html",
+          "label": "References",
+          "label_zh": "推荐要求"
+        }
+      ],
       "directory_tier": "official-listing",
       "funding_tier": "unresolved",
       "financial_summary": "Funding or fee not stated",
@@ -20242,10 +20684,14 @@
       "programme_id": "pisa-heritage-science",
       "source_url": "https://www.unipi.it/en/education/courses/summer-schools/diagnosis-in-heritage-science/",
       "application_url": "https://www.unipi.it/en/education/courses/summer-schools/diagnosis-in-heritage-science/",
-      "countries": [],
-      "cities": [],
+      "countries": [
+        "Italy"
+      ],
+      "cities": [
+        "Pisa"
+      ],
       "venues": [],
-      "location_basis": "unknown",
+      "location_basis": "attendance_text",
       "levels": [
         "master",
         "phd"
@@ -21411,7 +21857,7 @@
       },
       "official_url": "https://www.icisequynhon.com/conferences/2027/3S27/index.html",
       "title": "SAGI Summer School 2027",
-      "title_zh": "SAGI Summer School 2027",
+      "title_zh": "SAGI 2027 天文仪器实验暑校",
       "type": "summer school",
       "organizer": "ICISE SAGI Summer School",
       "organizer_zh": "ICISE SAGI Summer School",
@@ -21425,8 +21871,28 @@
       "application_deadline": "2027-02-28",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
-      "application_brief": [],
+      "application_checks": [
+        "documents",
+        "references"
+      ],
+      "application_brief": [
+        {
+          "key": "documents",
+          "en": "Complete the form in English. Upload a CV of up to two pages, preferably as a PDF. A transcript is optional. Each file must be 10 MB or smaller.",
+          "zh": "用英文填写申请表，上传不超过两页的简历，优先使用 PDF。成绩单选交，单个文件不得超过 10 MB。",
+          "url": "https://www.icisequynhon.com/conferences/2027/3S27/registration.html",
+          "label": "Documents",
+          "label_zh": "申请材料"
+        },
+        {
+          "key": "references",
+          "en": "Give contact details for one academic referee. No letter is needed with the initial application. The committee may contact the referee later.",
+          "zh": "填写一位学术推荐人的联系方式。初次申请无需提交推荐信，遴选委员会可能另行联系推荐人。",
+          "url": "https://www.icisequynhon.com/conferences/2027/3S27/registration.html",
+          "label": "References",
+          "label_zh": "推荐要求"
+        }
+      ],
       "directory_tier": "official-listing",
       "funding_tier": "unresolved",
       "financial_summary": "Funding or fee not stated",
@@ -21597,7 +22063,7 @@
       },
       "official_url": "https://ias-quantum.com/itass-2027/",
       "title": "IAS/TNU Experimental Astronomy Summer School 2027 – IAS",
-      "title_zh": "IAS/TNU 2027年实验天文学暑期学校 – IAS",
+      "title_zh": "IAS 与西原大学实验天文学暑期学校",
       "type": "summer school",
       "organizer": "Institute for Astronomy and Space Quantum Communications and Tay Nguyen University Astronomy Summer School",
       "organizer_zh": "Institute for Astronomy and Space Quantum Communications and Tay Nguyen University Astronomy Summer School",
@@ -21611,8 +22077,19 @@
       "application_deadline": "2027-04-30",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
-      "application_brief": [],
+      "application_checks": [
+        "documents"
+      ],
+      "application_brief": [
+        {
+          "key": "documents",
+          "en": "Open the 2027 registration form from the IAS page and submit by 30 April. Prepare a short explanation of why you want to join and describe your skills, including programming.",
+          "zh": "请从 IAS 官网进入 2027 年报名表，在 4 月 30 日截止前提交。先想好参加暑校的理由，再简述自己掌握的技能，包括编程经验。",
+          "url": "https://ias-quantum.com/itass-2027/",
+          "label": "Documents",
+          "label_zh": "申请材料"
+        }
+      ],
       "directory_tier": "official-listing",
       "funding_tier": "unresolved",
       "financial_summary": "Funding or fee not stated",
@@ -21680,7 +22157,7 @@
       },
       "official_url": "https://www.ihes.fr/indico_plugin_event/2027-ihes-summer-school-local-systems-in-algebraic-geometry/",
       "title": "2027 IHES Summer School - Local Systems in Algebraic Geometry - IHES",
-      "title_zh": "2027 IHES暑期学校——代数几何中的局部系统——IHES",
+      "title_zh": "IHES 代数几何中的局部系统暑期学校",
       "type": "summer school",
       "organizer": "IHES",
       "organizer_zh": "IHES",
@@ -21736,10 +22213,14 @@
       "programme_id": "pisa-text-analysis-management",
       "source_url": "https://www.unipi.it/en/education/courses/summer-schools/text-analysis-large-language-models-for-management-research/",
       "application_url": "https://www.unipi.it/en/education/courses/summer-schools/text-analysis-large-language-models-for-management-research/",
-      "countries": [],
-      "cities": [],
+      "countries": [
+        "Italy"
+      ],
+      "cities": [
+        "Pisa"
+      ],
       "venues": [],
-      "location_basis": "unknown",
+      "location_basis": "attendance_text",
       "levels": [
         "phd"
       ],
@@ -21826,10 +22307,14 @@
       "programme_id": "eans-nursing-science",
       "source_url": "https://www.eansnursing.eu/news/13556218",
       "application_url": "https://www.eansnursing.eu/news/13556218",
-      "countries": [],
-      "cities": [],
+      "countries": [
+        "Portugal"
+      ],
+      "cities": [
+        "Coimbra"
+      ],
       "venues": [],
-      "location_basis": "unknown",
+      "location_basis": "named_location",
       "levels": [],
       "benefits": [],
       "filter_topics": [],
@@ -21847,7 +22332,7 @@
       },
       "official_url": "https://www.eansnursing.eu/news/13556218",
       "title": "EANS Summer School 2027: call for applications",
-      "title_zh": "EANS Summer School 2027：申请征集",
+      "title_zh": "EANS 2027 护理科学暑校（三年制）",
       "type": "summer school",
       "organizer": "European Academy for Nursing Science",
       "organizer_zh": "European Academy for Nursing Science",
@@ -21861,8 +22346,19 @@
       "application_deadline": "2027-01-31",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
-      "application_brief": [],
+      "application_checks": [
+        "references"
+      ],
+      "application_brief": [
+        {
+          "key": "references",
+          "en": "Ask your doctoral supervisor to complete the 2027 reference form in block capitals, print it and sign by hand. Upload the signed scan with your application by 31 January.",
+          "zh": "请博士生导师用电脑以大写字母填写 2027 年推荐表，打印后亲笔签名。由申请人本人在 1 月 31 日前上传签字扫描件。",
+          "url": "https://www.eansnursing.eu/news/13556218",
+          "label": "References",
+          "label_zh": "推荐要求"
+        }
+      ],
       "directory_tier": "official-listing",
       "funding_tier": "unresolved",
       "financial_summary": "Funding or fee not stated",
@@ -22268,7 +22764,7 @@
         "Canada"
       ],
       "cities": [
-        "Nova Scotia"
+        "Halifax"
       ],
       "venues": [
         "Dalhousie University in Halifax, Nova Scotia, Canada"
@@ -22377,7 +22873,7 @@
         "Brazil"
       ],
       "cities": [
-        "North Coast of São Paulo"
+        "Ubatuba"
       ],
       "venues": [],
       "location_basis": "country_label",
@@ -22536,8 +23032,28 @@
       "application_deadline": "2027-01-10",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
-      "application_brief": [],
+      "application_checks": [
+        "documents",
+        "references"
+      ],
+      "application_brief": [
+        {
+          "key": "documents",
+          "en": "Email an expression of interest and a short CV to saltwater.school@ugr.es by 10 January 2027. Include the name of one referee in the same submission.",
+          "zh": "请在 2027 年 1 月 10 日前将参与意向说明、简短简历和一位推荐人的姓名一并发送至 saltwater.school@ugr.es。",
+          "url": "https://scor-int.org/2026/12/03/summer-school-on-salt-intrusion-in-estuaries/",
+          "label": "Documents",
+          "label_zh": "申请材料"
+        },
+        {
+          "key": "references",
+          "en": "The call asks for one referee’s name. It does not ask for a signed letter or for your referee to send a separate application email.",
+          "zh": "公告要求提供一位推荐人的姓名，没有要求随信附上签字推荐信，也未要求推荐人另发邮件。",
+          "url": "https://scor-int.org/2026/12/03/summer-school-on-salt-intrusion-in-estuaries/",
+          "label": "References",
+          "label_zh": "推荐要求"
+        }
+      ],
       "directory_tier": "official-listing",
       "funding_tier": "unresolved",
       "financial_summary": "Funding or fee not stated",
@@ -23044,134 +23560,6 @@
       "sessions": []
     },
     {
-      "id": "opportunities/17th-history-of-education-doctoral-summer-school-hedss-72dd4b08",
-      "edition_id": "edition:6942dd4dce397163",
-      "programme_id": "programme:f0511884e41483f6",
-      "source_url": "https://eera-ecer.de/seasonschools/2027-histories-of-education-doctoral-summer-school",
-      "application_url": "https://eera-ecer.de/seasonschools/2027-histories-of-education-doctoral-summer-school",
-      "countries": [
-        "Spain"
-      ],
-      "cities": [
-        "Mallorca"
-      ],
-      "venues": [
-        "University of the Balearic Islands, Palma (Mallorca), Spain"
-      ],
-      "location_basis": "country_label",
-      "levels": [
-        "graduate"
-      ],
-      "benefits": [
-        "lodging",
-        "travel",
-        "meals"
-      ],
-      "filter_topics": [
-        "history"
-      ],
-      "programme_url": "https://summamap.com/programmes/17th-history-of-education-doctoral-summer-school-hedss-bed0e1a0.html",
-      "programme_language_urls": {
-        "x-default": "https://summamap.com/programmes/17th-history-of-education-doctoral-summer-school-hedss-bed0e1a0.html",
-        "en": "https://summamap.com/en/programmes/17th-history-of-education-doctoral-summer-school-hedss-bed0e1a0.html",
-        "zh-Hans": "https://summamap.com/zh/programmes/17th-history-of-education-doctoral-summer-school-hedss-bed0e1a0.html"
-      },
-      "url": "https://summamap.com/opportunities/17th-history-of-education-doctoral-summer-school-hedss-72dd4b08.html",
-      "language_urls": {
-        "x-default": "https://summamap.com/opportunities/17th-history-of-education-doctoral-summer-school-hedss-72dd4b08.html",
-        "en": "https://summamap.com/en/opportunities/17th-history-of-education-doctoral-summer-school-hedss-72dd4b08.html",
-        "zh-Hans": "https://summamap.com/zh/opportunities/17th-history-of-education-doctoral-summer-school-hedss-72dd4b08.html"
-      },
-      "official_url": "https://eera-ecer.de/seasonschools/2027-histories-of-education-doctoral-summer-school",
-      "title": "17th HISTORY OF EDUCATION DOCTORAL SUMMER SCHOOL (HEDSS)",
-      "title_zh": "第17届教育史博士暑期学校（HEDSS）",
-      "type": "summer school",
-      "organizer": "Local organisers: Francisca Comas Rubí, Gabriel Barceló Bauzà, Sara González Gómez, Carlos Menguiano Rodríguez, Avelina Miquel Lara, Sergi Moll Bagur.",
-      "organizer_zh": "Local organisers: Francisca Comas Rubí, Gabriel Barceló Bauzà, Sara González Gómez, Carlos Menguiano Rodríguez, Avelina Miquel Lara, Sergi Moll Bagur.",
-      "location": "University of the Balearic Islands, Palma (Mallorca), Spain",
-      "location_zh": "University of the Balearic Islands，西班牙帕尔马（马略卡岛）",
-      "mode": "in-person",
-      "start_date": "2027-06-30",
-      "end_date": "2027-07-03",
-      "duration_days": 4,
-      "flexible_research_dates": false,
-      "application_deadline": "2026-12-31",
-      "application_status": "open",
-      "access_flags": [],
-      "application_checks": [],
-      "application_brief": [
-        {
-          "key": "fee",
-          "en": "No participation fee",
-          "zh": "免参与费",
-          "url": "https://eera-ecer.de/seasonschools/2027-histories-of-education-doctoral-summer-school",
-          "label": "Listed fee",
-          "label_zh": "项目收费"
-        },
-        {
-          "key": "accommodation",
-          "en": "Support provided, check what is covered",
-          "zh": "提供支持，需核对覆盖范围",
-          "url": "https://eera-ecer.de/seasonschools/2027-histories-of-education-doctoral-summer-school",
-          "label": "Accommodation",
-          "label_zh": "住宿"
-        },
-        {
-          "key": "meals",
-          "en": "Support provided, check what is covered",
-          "zh": "提供支持，需核对覆盖范围",
-          "url": "https://eera-ecer.de/seasonschools/2027-histories-of-education-doctoral-summer-school",
-          "label": "Meals",
-          "label_zh": "餐食"
-        },
-        {
-          "key": "travel",
-          "en": "Subject to conditions, check eligibility",
-          "zh": "有条件支持，需核对资格",
-          "url": "https://eera-ecer.de/seasonschools/2027-histories-of-education-doctoral-summer-school",
-          "label": "Travel",
-          "label_zh": "差旅"
-        }
-      ],
-      "directory_tier": "funded-or-low-fee",
-      "funding_tier": "funded",
-      "financial_summary": "No participation fee · Accommodation and meals provided · Participants pay for travel · Students from low-GDP countries may qualify for ISCHE travel bursaries",
-      "financial_summary_zh": "免参加费 · 提供食宿 · 差旅自理 · 来自低 GDP 国家的学生有机会获得 ISCHE 差旅补助",
-      "fee": "free of charge",
-      "fee_eur": 0.0,
-      "funding_available": true,
-      "funding_type": [
-        "accommodation support",
-        "meals",
-        "bursary"
-      ],
-      "funding_scope": "Accommodation and meals will be provided, but delegates will have to cover the cost for their travel to Palma. ISCHE travel bursaries are available to students from low-GDP countries.",
-      "financial_terms": {
-        "participation_fee": "free of charge",
-        "fee_eur": 0.0,
-        "fee_status": "stated",
-        "support_status": "offered",
-        "support_scope": "Accommodation and meals will be provided, but delegates will have to cover the cost for their travel to Palma. ISCHE travel bursaries are available to students from low-GDP countries.",
-        "accommodation": "covered",
-        "meals": "covered",
-        "travel_support": "conditional",
-        "cost_status": "free",
-        "fee_options": []
-      },
-      "topics": [
-        "history"
-      ],
-      "primary_topics": [
-        "history"
-      ],
-      "secondary_topics": [],
-      "summary": "Leading international historians of education will give lectures and workshops, and offer advice concerning the research process. There will be opportunities for students to discuss their dissertation projects with fellow doctoral candidates and receive comments from prominent scholars in the field.",
-      "summary_zh": "国际知名教育史学者将举办讲座和工作坊，并就研究过程提供建议。学生将有机会与其他博士候选人讨论自己的学位论文项目，并获得该领域知名学者的意见。",
-      "eligibility": "postgraduate students in the history of education with an interest in the histories of educational spaces and discourses and new ways of working with images, artefacts, and archives",
-      "eligibility_zh": "教育史专业研究生，对教育空间与话语的历史以及运用图像、文物和档案的新方法感兴趣",
-      "sessions": []
-    },
-    {
       "id": "opportunities/computational-linguistics-fall-school-2026-50903ddb",
       "edition_id": "edition:be59b18304848f3b",
       "programme_id": "programme:21ea41829cac43f3",
@@ -23504,10 +23892,10 @@
         "Italy"
       ],
       "cities": [
-        "Naples"
+        "Torre del Greco"
       ],
       "venues": [],
-      "location_basis": "country_label",
+      "location_basis": "named_location",
       "levels": [],
       "benefits": [
         "travel",
@@ -23641,10 +24029,14 @@
       "programme_id": "pisa-industrial-iot",
       "source_url": "https://www.unipi.it/en/education/courses/summer-schools/enabling-technologies-for-industrial-internet-of-things/",
       "application_url": "https://www.unipi.it/en/education/courses/summer-schools/enabling-technologies-for-industrial-internet-of-things/",
-      "countries": [],
-      "cities": [],
+      "countries": [
+        "Italy"
+      ],
+      "cities": [
+        "Pisa"
+      ],
       "venues": [],
-      "location_basis": "unknown",
+      "location_basis": "attendance_text",
       "levels": [],
       "benefits": [],
       "filter_topics": [
@@ -23745,12 +24137,16 @@
       "programme_id": "mind-life-summer-research",
       "source_url": "https://www.mindandlife.org/event/2027-summer-research-institute/",
       "application_url": "https://www.mindandlife.org/events/summer-research-institute/sri-application-process/",
-      "countries": [],
-      "cities": [],
+      "countries": [
+        "United States"
+      ],
+      "cities": [
+        "Garrison"
+      ],
       "venues": [
         "Garrison Institute, New York"
       ],
-      "location_basis": "unknown",
+      "location_basis": "named_location",
       "levels": [
         "postdoc",
         "early-career"
@@ -24368,7 +24764,7 @@
       },
       "official_url": "https://hef.northwestern.edu/institutes/northwestern/application-information.html",
       "title": "Holocaust Studies Institutes",
-      "title_zh": "大屠杀研究学院",
+      "title_zh": "西北大学 2027 犹太人大屠杀研究暑期研修班",
       "type": "summer institute",
       "organizer": "Northwestern University Holocaust Educational Foundation Summer Institute",
       "organizer_zh": "Northwestern University Holocaust Educational Foundation Summer Institute",
@@ -24382,8 +24778,28 @@
       "application_deadline": "2027-02-14",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
-      "application_brief": [],
+      "application_checks": [
+        "documents",
+        "references"
+      ],
+      "application_brief": [
+        {
+          "key": "documents",
+          "en": "Combine a statement of up to 500 words and a one- or two-page CV in one PDF. You may append a sample syllabus or exhibition plan.",
+          "zh": "把不超过 500 词的个人陈述和一至两页的简历依次合成一份 PDF，最后可选附课程大纲或展览方案。",
+          "url": "https://hef.northwestern.edu/institutes/northwestern/application-information.html",
+          "label": "Documents",
+          "label_zh": "申请材料"
+        },
+        {
+          "key": "references",
+          "en": "Graduate students and anyone who earned a doctorate within five years of the deadline need one recommendation. The referee emails it directly to HEFNU.",
+          "zh": "在读研究生及在申请截止日前五年内获得博士学位者，须提交一封推荐信。推荐人直接发邮件给主办方。",
+          "url": "https://hef.northwestern.edu/institutes/northwestern/application-information.html",
+          "label": "References",
+          "label_zh": "推荐要求"
+        }
+      ],
       "directory_tier": "official-listing",
       "funding_tier": "unresolved",
       "financial_summary": "Funding or fee not stated",
@@ -24771,7 +25187,7 @@
       },
       "official_url": "https://www.euniwell.eu/education/course-catalogue/eu-external-action-bip-2627",
       "title": "EU External action [BIP]",
-      "title_zh": "欧盟对外行动 [BIP]",
+      "title_zh": "EUniWell 2027 欧盟对外行动暑校（巴黎混合式密集课程）",
       "type": "summer school",
       "organizer": "European University for Well-Being EU External Action Summer School",
       "organizer_zh": "European University for Well-Being EU External Action Summer School",
@@ -24785,8 +25201,19 @@
       "application_deadline": "2027-01-17",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
-      "application_brief": [],
+      "application_checks": [
+        "documents"
+      ],
+      "application_brief": [
+        {
+          "key": "documents",
+          "en": "Write a motivation letter in English (1,500 characters maximum) and give your CEFR level. Read the study guide and obtain your director of studies’ or supervisor’s permission before applying.",
+          "zh": "准备一封不超过 1,500 个字符的英文动机信，按欧洲语言共同参考框架（CEFR）填写英语等级。提交前须读完课程指南，并征得教学负责人或导师同意。",
+          "url": "https://www.euniwell.eu/education/course-catalogue/eu-external-action-bip-2627",
+          "label": "Documents",
+          "label_zh": "申请材料"
+        }
+      ],
       "directory_tier": "official-listing",
       "funding_tier": "unresolved",
       "financial_summary": "Funding or fee not stated",
@@ -24965,7 +25392,7 @@
       },
       "official_url": "https://www.uib.no/en/research/research-schools/chemschool-norwegian-graduate-school-in-chemistry/featured/chemschool-will-offer-10-places-at-summer-school-in-helsinki-2027",
       "title": "ChemSchool will offer 10 places at Summer School in Helsinki 2027",
-      "title_zh": "ChemSchool 将在 2027 年赫尔辛基暑期学校提供 10 个名额",
+      "title_zh": "赫尔辛基 2027 合成化学中的机器学习与人工智能暑校（ChemSchool 会员名额）",
       "type": "summer school",
       "organizer": "University of Bergen ChemSchool Helsinki Summer School on AI in Synthetic Chemistry",
       "organizer_zh": "University of Bergen ChemSchool Helsinki Summer School on AI in Synthetic Chemistry",
@@ -24979,8 +25406,19 @@
       "application_deadline": "2027-04-30",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
-      "application_brief": [],
+      "application_checks": [
+        "documents"
+      ],
+      "application_brief": [
+        {
+          "key": "documents",
+          "en": "Use the application link in the ChemSchool Helsinki announcement by 30 April 2027. If offered a place, follow the instructions ChemSchool sends to complete binding registration.",
+          "zh": "请在 2027 年 4 月 30 日报名截止前，通过 ChemSchool 赫尔辛基暑校通知中的申请链接提交申请。获选后，按 ChemSchool 发来的指引完成有约束力的正式注册。",
+          "url": "https://www.uib.no/en/research/research-schools/chemschool-norwegian-graduate-school-in-chemistry/featured/chemschool-will-offer-10-places-at-summer-school-in-helsinki-2027",
+          "label": "Documents",
+          "label_zh": "申请材料"
+        }
+      ],
       "directory_tier": "official-listing",
       "funding_tier": "unresolved",
       "financial_summary": "Funding or fee not stated",
@@ -25025,10 +25463,14 @@
       "programme_id": "nbi-neutrinos-phd",
       "source_url": "https://indico.nbi.ku.dk/event/2335/",
       "application_url": "https://indico.nbi.ku.dk/event/2335/",
-      "countries": [],
-      "cities": [],
+      "countries": [
+        "Denmark"
+      ],
+      "cities": [
+        "Copenhagen"
+      ],
       "venues": [],
-      "location_basis": "unknown",
+      "location_basis": "named_location",
       "levels": [],
       "benefits": [],
       "filter_topics": [
@@ -25219,10 +25661,14 @@
       "programme_id": "pisa-fiber-optic-sensing",
       "source_url": "https://www.unipi.it/en/education/courses/summer-schools/fiber-optic-sensing-for-geological-geophysical-environmental-applications/",
       "application_url": "https://www.unipi.it/en/education/courses/summer-schools/fiber-optic-sensing-for-geological-geophysical-environmental-applications/",
-      "countries": [],
-      "cities": [],
+      "countries": [
+        "Italy"
+      ],
+      "cities": [
+        "Pisa"
+      ],
       "venues": [],
-      "location_basis": "unknown",
+      "location_basis": "attendance_text",
       "levels": [
         "graduate"
       ],
@@ -25331,10 +25777,16 @@
       "programme_id": "embl-fluorescence-imaging",
       "source_url": "https://www.embl.org/about/info/course-and-conference-office/events/lef27-01/",
       "application_url": "https://embl.ungerboeck.com/PROD/emc00/register.aspx?aat=6e794b48313970493742344a7450394962654c747930695853677951322b374f344f7a307a77354239796b3d",
-      "countries": [],
-      "cities": [],
-      "venues": [],
-      "location_basis": "unknown",
+      "countries": [
+        "Germany"
+      ],
+      "cities": [
+        "Heidelberg"
+      ],
+      "venues": [
+        "EMBL Heidelberg"
+      ],
+      "location_basis": "named_location",
       "levels": [],
       "benefits": [
         "travel",
@@ -25603,7 +26055,7 @@
       },
       "official_url": "https://eelisa.eu/events/eelisa-seasonal-school-pyda/",
       "title": "EELISA Seasonal School – PYDA-FDM Physical and data-driven fluid dynamics modelling",
-      "title_zh": "EELISA Seasonal School – PYDA-FDM 物理与数据驱动流体动力学建模",
+      "title_zh": "EELISA 2027 比萨流体动力学建模课程（物理与数据驱动方法，PYDA-FDM）",
       "type": "seasonal school",
       "organizer": "EELISA",
       "organizer_zh": "EELISA",
@@ -25617,8 +26069,19 @@
       "application_deadline": "2027-03-03",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
-      "application_brief": [],
+      "application_checks": [
+        "documents"
+      ],
+      "application_brief": [
+        {
+          "key": "documents",
+          "en": "Follow the Digital Campus registration link on the EELISA event page and submit your PYDA-FDM application before 3 March 2027. Check the activity’s enrolment conditions there before applying.",
+          "zh": "从 EELISA 活动页进入 Digital Campus，在平台上查看 PYDA-FDM 的报名条件，并于 2027 年 3 月 3 日前提交申请。",
+          "url": "https://eelisa.eu/events/eelisa-seasonal-school-pyda/",
+          "label": "Documents",
+          "label_zh": "申请材料"
+        }
+      ],
       "directory_tier": "official-listing",
       "funding_tier": "unresolved",
       "financial_summary": "Funding or fee not stated",
@@ -25897,10 +26360,14 @@
       "programme_id": "pisa-flow-cytometry",
       "source_url": "https://www.unipi.it/en/education/courses/summer-schools/flow-cytometry-fundamentals-cell-viability-assays/",
       "application_url": "https://www.unipi.it/en/education/courses/summer-schools/flow-cytometry-fundamentals-cell-viability-assays/",
-      "countries": [],
-      "cities": [],
+      "countries": [
+        "Italy"
+      ],
+      "cities": [
+        "Pisa"
+      ],
       "venues": [],
-      "location_basis": "unknown",
+      "location_basis": "attendance_text",
       "levels": [
         "graduate"
       ],
@@ -28005,10 +28472,14 @@
       "programme_id": "programme:35a8d91713704c12",
       "source_url": "https://ps-econ-summerschool.fr/",
       "application_url": "https://ps-econ-summerschool.fr/applications/",
-      "countries": [],
-      "cities": [],
+      "countries": [
+        "France"
+      ],
+      "cities": [
+        "Gif-sur-Yvette"
+      ],
       "venues": [],
-      "location_basis": "unknown",
+      "location_basis": "country_label",
       "levels": [
         "master",
         "phd"

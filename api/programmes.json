@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated": "2026-12-30",
+  "generated": "2027-01-01",
   "programmes": [
     {
       "id": "ktu-doctoral-summer-school",
@@ -151,87 +151,6 @@
         "sessions": []
       },
       "primary_topics": []
-    },
-    {
-      "id": "programme:f0511884e41483f6",
-      "slug": "17th-history-of-education-doctoral-summer-school-hedss-bed0e1a0",
-      "title": "17th HISTORY OF EDUCATION DOCTORAL SUMMER SCHOOL (HEDSS)",
-      "title_zh": "教育史博士暑期学校（HEDSS）",
-      "organizer": "Local organisers: Francisca Comas Rubí, Gabriel Barceló Bauzà, Sara González Gómez, Carlos Menguiano Rodríguez, Avelina Miquel Lara, Sergi Moll Bagur.",
-      "organizer_zh": "Local organisers: Francisca Comas Rubí, Gabriel Barceló Bauzà, Sara González Gómez, Carlos Menguiano Rodríguez, Avelina Miquel Lara, Sergi Moll Bagur.",
-      "summary": "Leading international historians of education will give lectures and workshops, and offer advice concerning the research process. There will be opportunities for students to discuss their dissertation projects with fellow doctoral candidates and receive comments from prominent scholars in the field.",
-      "summary_zh": "国际知名教育史学者将举办讲座和工作坊，并就研究过程提供建议。学生将有机会与其他博士候选人讨论自己的学位论文项目，并获得该领域知名学者的意见。",
-      "topics": [
-        "history"
-      ],
-      "editions": [
-        {
-          "id": "edition:6942dd4dce397163",
-          "title": "17th HISTORY OF EDUCATION DOCTORAL SUMMER SCHOOL (HEDSS)",
-          "title_zh": "第17届教育史博士暑期学校（HEDSS）",
-          "detail_path": "opportunities/17th-history-of-education-doctoral-summer-school-hedss-72dd4b08.html",
-          "official_url": "https://eera-ecer.de/seasonschools/2027-histories-of-education-doctoral-summer-school",
-          "source_url": "https://eera-ecer.de/seasonschools/2027-histories-of-education-doctoral-summer-school",
-          "application_url": "https://eera-ecer.de/seasonschools/2027-histories-of-education-doctoral-summer-school",
-          "location": "University of the Balearic Islands, Palma (Mallorca), Spain",
-          "location_zh": "University of the Balearic Islands，西班牙帕尔马（马略卡岛）",
-          "start_date": "2027-06-30",
-          "end_date": "2027-07-03",
-          "deadline": "2026-12-31",
-          "deadline_status": "open",
-          "duration_days": 4,
-          "mode": "in-person",
-          "financial_summary": "No participation fee · Accommodation and meals provided · Participants pay for travel · Students from low-GDP countries may qualify for ISCHE travel bursaries",
-          "financial_summary_zh": "免参加费 · 提供食宿 · 差旅自理 · 来自低 GDP 国家的学生有机会获得 ISCHE 差旅补助",
-          "funding_available": true,
-          "fee_eur": 0.0,
-          "topics": [
-            "history"
-          ],
-          "primary_topics": [
-            "history"
-          ],
-          "secondary_topics": [],
-          "summary": "Leading international historians of education will give lectures and workshops, and offer advice concerning the research process. There will be opportunities for students to discuss their dissertation projects with fellow doctoral candidates and receive comments from prominent scholars in the field.",
-          "summary_zh": "国际知名教育史学者将举办讲座和工作坊，并就研究过程提供建议。学生将有机会与其他博士候选人讨论自己的学位论文项目，并获得该领域知名学者的意见。",
-          "sessions": []
-        }
-      ],
-      "edition_count": 1,
-      "latest_edition": {
-        "id": "edition:6942dd4dce397163",
-        "title": "17th HISTORY OF EDUCATION DOCTORAL SUMMER SCHOOL (HEDSS)",
-        "title_zh": "第17届教育史博士暑期学校（HEDSS）",
-        "detail_path": "opportunities/17th-history-of-education-doctoral-summer-school-hedss-72dd4b08.html",
-        "official_url": "https://eera-ecer.de/seasonschools/2027-histories-of-education-doctoral-summer-school",
-        "source_url": "https://eera-ecer.de/seasonschools/2027-histories-of-education-doctoral-summer-school",
-        "application_url": "https://eera-ecer.de/seasonschools/2027-histories-of-education-doctoral-summer-school",
-        "location": "University of the Balearic Islands, Palma (Mallorca), Spain",
-        "location_zh": "University of the Balearic Islands，西班牙帕尔马（马略卡岛）",
-        "start_date": "2027-06-30",
-        "end_date": "2027-07-03",
-        "deadline": "2026-12-31",
-        "deadline_status": "open",
-        "duration_days": 4,
-        "mode": "in-person",
-        "financial_summary": "No participation fee · Accommodation and meals provided · Participants pay for travel · Students from low-GDP countries may qualify for ISCHE travel bursaries",
-        "financial_summary_zh": "免参加费 · 提供食宿 · 差旅自理 · 来自低 GDP 国家的学生有机会获得 ISCHE 差旅补助",
-        "funding_available": true,
-        "fee_eur": 0.0,
-        "topics": [
-          "history"
-        ],
-        "primary_topics": [
-          "history"
-        ],
-        "secondary_topics": [],
-        "summary": "Leading international historians of education will give lectures and workshops, and offer advice concerning the research process. There will be opportunities for students to discuss their dissertation projects with fellow doctoral candidates and receive comments from prominent scholars in the field.",
-        "summary_zh": "国际知名教育史学者将举办讲座和工作坊，并就研究过程提供建议。学生将有机会与其他博士候选人讨论自己的学位论文项目，并获得该领域知名学者的意见。",
-        "sessions": []
-      },
-      "primary_topics": [
-        "history"
-      ]
     },
     {
       "id": "tours-iehca-food-studies",
@@ -611,7 +530,7 @@
       "id": "sfi-undergraduate-complexity-research",
       "slug": "a-research-experience-for-undergraduate-students-6d1ef53d",
       "title": "A Research Experience for Undergraduate Students",
-      "title_zh": "本科生科研体验项目",
+      "title_zh": "圣塔菲研究所本科生复杂性科学研究项目",
       "organizer": "Santa Fe Institute Undergraduate Complexity Research",
       "organizer_zh": "Santa Fe Institute Undergraduate Complexity Research",
       "summary": "Are you interested in using mathematical, computational, and interdisciplinary approaches to explore questions that don't fit neatly within one field? Do you want to discover new theories for systems that adapt, evolve, and have complex interactions? The SFI Undergraduate Complexity Research (UCR) program is an immersive 10-week experience in complexity science research. Each student works closely with one or more SFI researchers to develop and pursue an original research project. During the first weeks of the program, students explore potential research directions, meet with researchers, and refine their ideas into projects that can make…",
@@ -623,7 +542,7 @@
         {
           "id": "sfi-undergraduate-complexity-research:2027",
           "title": "A Research Experience for Undergraduate Students",
-          "title_zh": "本科生科研体验项目",
+          "title_zh": "圣塔菲研究所本科生复杂性科学研究项目",
           "detail_path": "opportunities/sfi-undergraduate-complexity-research-2027-08714c73.html",
           "official_url": "https://santafe.edu/engage/learn/programs/undergraduate-complexity-research",
           "source_url": "https://santafe.edu/engage/learn/programs/undergraduate-complexity-research",
@@ -656,7 +575,7 @@
       "latest_edition": {
         "id": "sfi-undergraduate-complexity-research:2027",
         "title": "A Research Experience for Undergraduate Students",
-        "title_zh": "本科生科研体验项目",
+        "title_zh": "圣塔菲研究所本科生复杂性科学研究项目",
         "detail_path": "opportunities/sfi-undergraduate-complexity-research-2027-08714c73.html",
         "official_url": "https://santafe.edu/engage/learn/programs/undergraduate-complexity-research",
         "source_url": "https://santafe.edu/engage/learn/programs/undergraduate-complexity-research",
@@ -1670,7 +1589,7 @@
       "id": "uga-wormsloe-archaeology",
       "slug": "archaeology-field-school-70f9f9a9",
       "title": "Archaeology Field School",
-      "title_zh": "考古田野学校",
+      "title_zh": "佐治亚大学 Wormsloe 考古田野学校",
       "organizer": "University of Georgia Enfulletv-Mocvse in Archaeology Field School",
       "organizer_zh": "University of Georgia Enfulletv-Mocvse in Archaeology Field School",
       "summary": "Come explore the history of the Georgia Coast at the Wormsloe Historic Site this summer. Located just south of Savannah, Georgia, Wormsloe has a rich history that extends from the Plantation and Colonial eras and back until Ancestral Muskogean groups first began to occupy the Georgia coast some 4500 years ago. The Enfulletv-Mocvse in Archaeology Field School (Muskogean for \"new ways of doing\" archaeology) is a collaborative field school between UGA's Department of Anthropology, the Muscogee (Creek) Nation, whose ancestral homelands cover most of Georgia, descendants of the enslaved families who lived at Wormsloe, the Department of Natural…",
@@ -1685,7 +1604,7 @@
         {
           "id": "uga-wormsloe-archaeology:2027",
           "title": "Archaeology Field School",
-          "title_zh": "考古田野学校",
+          "title_zh": "佐治亚大学 2027 Wormsloe 考古田野学校",
           "detail_path": "opportunities/uga-wormsloe-archaeology-2027-90959324.html",
           "official_url": "https://www.anthropology.uga.edu/archaeology-field-school",
           "source_url": "https://www.anthropology.uga.edu/archaeology-field-school",
@@ -1725,7 +1644,7 @@
       "latest_edition": {
         "id": "uga-wormsloe-archaeology:2027",
         "title": "Archaeology Field School",
-        "title_zh": "考古田野学校",
+        "title_zh": "佐治亚大学 2027 Wormsloe 考古田野学校",
         "detail_path": "opportunities/uga-wormsloe-archaeology-2027-90959324.html",
         "official_url": "https://www.anthropology.uga.edu/archaeology-field-school",
         "source_url": "https://www.anthropology.uga.edu/archaeology-field-school",
@@ -3390,7 +3309,7 @@
       "id": "chemschool-helsinki-ai",
       "slug": "chemschool-will-offer-10-places-at-summer-school-in-helsin-a1a6beb6",
       "title": "ChemSchool will offer 10 places at Summer School in Helsinki",
-      "title_zh": "ChemSchool 将在 赫尔辛基暑期学校提供 10 个名额",
+      "title_zh": "赫尔辛基 合成化学中的机器学习与人工智能暑校（ChemSchool 会员名额）",
       "organizer": "University of Bergen ChemSchool Helsinki Summer School on AI in Synthetic Chemistry",
       "organizer_zh": "University of Bergen ChemSchool Helsinki Summer School on AI in Synthetic Chemistry",
       "summary": "ChemSchool is pleased to announce that 10 places are available for ChemSchool members at the 2027 Summer School on Machine Learning and Artificial Intelligence in Synthetic Chemistry in Helsinki, Finland. The summer school is to take place from the 31st of May to the 4th of June. Organized by the University of Helsinki and the Finnish Society for Synthetic Chemistry, the summer school focuses on the application of machine learning and artificial intelligence in synthetic chemistry. The course combines lectures and hands-on exercises, offering participants an opportunity to develop new skills and connect with fellow researchers.",
@@ -3404,7 +3323,7 @@
         {
           "id": "chemschool-helsinki-ai:2027",
           "title": "ChemSchool will offer 10 places at Summer School in Helsinki 2027",
-          "title_zh": "ChemSchool 将在 2027 年赫尔辛基暑期学校提供 10 个名额",
+          "title_zh": "赫尔辛基 2027 合成化学中的机器学习与人工智能暑校（ChemSchool 会员名额）",
           "detail_path": "opportunities/chemschool-helsinki-ai-2027-fbb0e3a4.html",
           "official_url": "https://www.uib.no/en/research/research-schools/chemschool-norwegian-graduate-school-in-chemistry/featured/chemschool-will-offer-10-places-at-summer-school-in-helsinki-2027",
           "source_url": "https://www.uib.no/en/research/research-schools/chemschool-norwegian-graduate-school-in-chemistry/featured/chemschool-will-offer-10-places-at-summer-school-in-helsinki-2027",
@@ -3441,7 +3360,7 @@
       "latest_edition": {
         "id": "chemschool-helsinki-ai:2027",
         "title": "ChemSchool will offer 10 places at Summer School in Helsinki 2027",
-        "title_zh": "ChemSchool 将在 2027 年赫尔辛基暑期学校提供 10 个名额",
+        "title_zh": "赫尔辛基 2027 合成化学中的机器学习与人工智能暑校（ChemSchool 会员名额）",
         "detail_path": "opportunities/chemschool-helsinki-ai-2027-fbb0e3a4.html",
         "official_url": "https://www.uib.no/en/research/research-schools/chemschool-norwegian-graduate-school-in-chemistry/featured/chemschool-will-offer-10-places-at-summer-school-in-helsinki-2027",
         "source_url": "https://www.uib.no/en/research/research-schools/chemschool-norwegian-graduate-school-in-chemistry/featured/chemschool-will-offer-10-places-at-summer-school-in-helsinki-2027",
@@ -4233,7 +4152,7 @@
       "id": "eans-nursing-science",
       "slug": "eans-summer-school-call-for-applications-ba5ae859",
       "title": "EANS Summer School: call for applications",
-      "title_zh": "EANS Summer School ：申请征集",
+      "title_zh": "EANS 护理科学暑校（三年制）",
       "organizer": "European Academy for Nursing Science",
       "organizer_zh": "European Academy for Nursing Science",
       "summary": "We are happy to announce the next call for Summer School applications. The EANS Summer School 2027 will be held by the University of Coimbra , in Coimbra, Portugal , from June 28th, 2027, to July 9th, 2027 . Each year, a maximum of 35 PhD students from various European universities are accepted for participation in EANS’ three-year summer school programme, which includes two weeks of teaching in the first year and one week in each of the following years.",
@@ -4243,7 +4162,7 @@
         {
           "id": "eans-nursing-science:2027",
           "title": "EANS Summer School 2027: call for applications",
-          "title_zh": "EANS Summer School 2027：申请征集",
+          "title_zh": "EANS 2027 护理科学暑校（三年制）",
           "detail_path": "opportunities/eans-nursing-science-2027-79ac6f9c.html",
           "official_url": "https://www.eansnursing.eu/news/13556218",
           "source_url": "https://www.eansnursing.eu/news/13556218",
@@ -4272,7 +4191,7 @@
       "latest_edition": {
         "id": "eans-nursing-science:2027",
         "title": "EANS Summer School 2027: call for applications",
-        "title_zh": "EANS Summer School 2027：申请征集",
+        "title_zh": "EANS 2027 护理科学暑校（三年制）",
         "detail_path": "opportunities/eans-nursing-science-2027-79ac6f9c.html",
         "official_url": "https://www.eansnursing.eu/news/13556218",
         "source_url": "https://www.eansnursing.eu/news/13556218",
@@ -4488,7 +4407,7 @@
       "id": "eelisa-pyda-fluid-dynamics",
       "slug": "eelisa-seasonal-school-pyda-fdm-physical-and-data-driven-f-cb2db52c",
       "title": "EELISA Seasonal School – PYDA-FDM Physical and data-driven fluid dynamics modelling",
-      "title_zh": "EELISA Seasonal School – PYDA-FDM 物理与数据驱动流体动力学建模",
+      "title_zh": "EELISA 比萨流体动力学建模课程（物理与数据驱动方法，PYDA-FDM）",
       "organizer": "EELISA",
       "organizer_zh": "EELISA",
       "summary": "The Seasonal School will introduce participants to the advanced application of Artificial Intelligence and Machine Learning methods for fluid dynamics, a topic of growing relevance for addressing complex scientific and engineering challenges in atmospheric, environmental, aerospace and industrial contexts. The course will provide participants with a structured overview of data-driven, reduced-order and physics-informed approaches for modelling, simulation and prediction of fluid flows, highlighting both their potential and their limitations when applied to real-world problems.",
@@ -4506,7 +4425,7 @@
         {
           "id": "eelisa-pyda-fluid-dynamics:2027",
           "title": "EELISA Seasonal School – PYDA-FDM Physical and data-driven fluid dynamics modelling",
-          "title_zh": "EELISA Seasonal School – PYDA-FDM 物理与数据驱动流体动力学建模",
+          "title_zh": "EELISA 2027 比萨流体动力学建模课程（物理与数据驱动方法，PYDA-FDM）",
           "detail_path": "opportunities/eelisa-pyda-fluid-dynamics-2027-d1b219ba.html",
           "official_url": "https://eelisa.eu/events/eelisa-seasonal-school-pyda/",
           "source_url": "https://eelisa.eu/events/eelisa-seasonal-school-pyda/",
@@ -4552,7 +4471,7 @@
       "latest_edition": {
         "id": "eelisa-pyda-fluid-dynamics:2027",
         "title": "EELISA Seasonal School – PYDA-FDM Physical and data-driven fluid dynamics modelling",
-        "title_zh": "EELISA Seasonal School – PYDA-FDM 物理与数据驱动流体动力学建模",
+        "title_zh": "EELISA 2027 比萨流体动力学建模课程（物理与数据驱动方法，PYDA-FDM）",
         "detail_path": "opportunities/eelisa-pyda-fluid-dynamics-2027-d1b219ba.html",
         "official_url": "https://eelisa.eu/events/eelisa-seasonal-school-pyda/",
         "source_url": "https://eelisa.eu/events/eelisa-seasonal-school-pyda/",
@@ -5812,7 +5731,7 @@
       "id": "euniwell-eu-external-action",
       "slug": "eu-external-action-bip-b6d37fd7",
       "title": "EU External action [BIP]",
-      "title_zh": "欧盟对外行动 [BIP]",
+      "title_zh": "EUniWell 欧盟对外行动暑校（巴黎混合式密集课程）",
       "organizer": "European University for Well-Being EU External Action Summer School",
       "organizer_zh": "European University for Well-Being EU External Action Summer School",
       "summary": "Deepen your knowledge about EU external action and discover Paris in this unique Summer School. If your home institution is listed below, please check the funding requirements and selection criteria prior to applying: This Summer School aims to provide knowledge and analysis of the European Union's external action in the context of multiple geopolitical crises, marked by the war in Ukraine, the Israeli-Palestinian conflict, and information warfare. It will review the main features of the EU's external action, including its enlargement and neighbourhood policies, as well as initiatives implemented in various regions of the world. Override note: EUniWell lists two preparatory online sessions followed by five days on site.",
@@ -5824,7 +5743,7 @@
         {
           "id": "euniwell-eu-external-action:2027",
           "title": "EU External action [BIP]",
-          "title_zh": "欧盟对外行动 [BIP]",
+          "title_zh": "EUniWell 2027 欧盟对外行动暑校（巴黎混合式密集课程）",
           "detail_path": "opportunities/euniwell-eu-external-action-2027-8727959d.html",
           "official_url": "https://www.euniwell.eu/education/course-catalogue/eu-external-action-bip-2627",
           "source_url": "https://www.euniwell.eu/education/course-catalogue/eu-external-action-bip-2627",
@@ -5857,7 +5776,7 @@
       "latest_edition": {
         "id": "euniwell-eu-external-action:2027",
         "title": "EU External action [BIP]",
-        "title_zh": "欧盟对外行动 [BIP]",
+        "title_zh": "EUniWell 2027 欧盟对外行动暑校（巴黎混合式密集课程）",
         "detail_path": "opportunities/euniwell-eu-external-action-2027-8727959d.html",
         "official_url": "https://www.euniwell.eu/education/course-catalogue/eu-external-action-bip-2627",
         "source_url": "https://www.euniwell.eu/education/course-catalogue/eu-external-action-bip-2627",
@@ -6184,7 +6103,7 @@
       "id": "fields-fusrp",
       "slug": "fields-undergraduate-summer-research-program-1ca934de",
       "title": "Fields Undergraduate Summer Research Program",
-      "title_zh": "Fields Undergraduate Summer Research Program",
+      "title_zh": "Fields Institute 本科生暑期数学研究项目（FUSRP）",
       "organizer": "Fields Institute for Research in Mathematical Sciences",
       "organizer_zh": "Fields Institute for Research in Mathematical Sciences",
       "summary": "The Fields Undergraduate Summer Research Program (FUSRP) welcomes carefully selected undergraduate students from around the world for a rich mathematical research experience from June to July. This competitive initiative matches a group of up to four excellent students with faculty from Fields Principal Sponsoring or Affiliate Universities , visiting scientists, or researchers in industry.",
@@ -6216,7 +6135,7 @@
         {
           "id": "fields-fusrp:2027",
           "title": "2027 Fields Undergraduate Summer Research Program",
-          "title_zh": "2027 Fields Undergraduate Summer Research Program",
+          "title_zh": "Fields Institute 2027 本科生暑期数学研究项目（FUSRP）",
           "detail_path": "opportunities/fields-fusrp-2027-0b8d3da8.html",
           "official_url": "https://www.fields.utoronto.ca/activities/26-27/FUSRP",
           "source_url": "https://www.fields.utoronto.ca/activities/26-27/FUSRP",
@@ -6290,7 +6209,7 @@
       "latest_edition": {
         "id": "fields-fusrp:2027",
         "title": "2027 Fields Undergraduate Summer Research Program",
-        "title_zh": "2027 Fields Undergraduate Summer Research Program",
+        "title_zh": "Fields Institute 2027 本科生暑期数学研究项目（FUSRP）",
         "detail_path": "opportunities/fields-fusrp-2027-0b8d3da8.html",
         "official_url": "https://www.fields.utoronto.ca/activities/26-27/FUSRP",
         "source_url": "https://www.fields.utoronto.ca/activities/26-27/FUSRP",
@@ -7618,7 +7537,7 @@
       "id": "northwestern-hef-summer-institute",
       "slug": "holocaust-studies-institutes-4848c54e",
       "title": "Holocaust Studies Institutes",
-      "title_zh": "大屠杀研究学院",
+      "title_zh": "西北大学 犹太人大屠杀研究暑期研修班",
       "organizer": "Northwestern University Holocaust Educational Foundation Summer Institute",
       "organizer_zh": "Northwestern University Holocaust Educational Foundation Summer Institute",
       "summary": "Taught by experts in the field, HEFNU’s renowned Summer Institute is an intensive two-week residential course designed to support participants to broaden their interdisciplinary perspective and develop and refine Holocaust courses at their home institutions. HEFNU welcomes fellowship applications from full- or part-time academic faculty and staff, full- or part-time Ph.D. students, independent scholars, and educators at recognized institutions such as museums and archives.",
@@ -7630,7 +7549,7 @@
         {
           "id": "northwestern-hef-summer-institute:2027",
           "title": "Holocaust Studies Institutes",
-          "title_zh": "大屠杀研究学院",
+          "title_zh": "西北大学 2027 犹太人大屠杀研究暑期研修班",
           "detail_path": "opportunities/northwestern-hef-summer-institute-2027-00e92fd9.html",
           "official_url": "https://hef.northwestern.edu/institutes/northwestern/application-information.html",
           "source_url": "https://hef.northwestern.edu/institutes/northwestern/application-information.html",
@@ -7663,7 +7582,7 @@
       "latest_edition": {
         "id": "northwestern-hef-summer-institute:2027",
         "title": "Holocaust Studies Institutes",
-        "title_zh": "大屠杀研究学院",
+        "title_zh": "西北大学 2027 犹太人大屠杀研究暑期研修班",
         "detail_path": "opportunities/northwestern-hef-summer-institute-2027-00e92fd9.html",
         "official_url": "https://hef.northwestern.edu/institutes/northwestern/application-information.html",
         "source_url": "https://hef.northwestern.edu/institutes/northwestern/application-information.html",
@@ -7891,7 +7810,7 @@
       "id": "ias-tnu-astronomy-school",
       "slug": "ias-tnu-astronomy-summer-school-b77797ed",
       "title": "IAS/TNU Astronomy Summer School",
-      "title_zh": "IAS/TNU 实验天文学暑期学校 – IAS",
+      "title_zh": "IAS 与西原大学实验天文学暑期学校",
       "organizer": "Institute for Astronomy and Space Quantum Communications and Tay Nguyen University Astronomy Summer School",
       "organizer_zh": "Institute for Astronomy and Space Quantum Communications and Tay Nguyen University Astronomy Summer School",
       "summary": "Explore observational astronomy with Tay Nguyen University Observatory and the network of observatories in central Vietnam. IAS/TNU Astronomy Summer School 2027 (TASS 2027) takes place at Tay Nguyen University in Buon Ma Thuot. Programme updates, registration information, and practical details will be published here.",
@@ -7903,7 +7822,7 @@
         {
           "id": "ias-tnu-astronomy-school:2027",
           "title": "IAS/TNU Experimental Astronomy Summer School 2027 – IAS",
-          "title_zh": "IAS/TNU 2027年实验天文学暑期学校 – IAS",
+          "title_zh": "IAS 与西原大学实验天文学暑期学校",
           "detail_path": "opportunities/ias-tnu-astronomy-school-2027-b9d1d3d2.html",
           "official_url": "https://ias-quantum.com/itass-2027/",
           "source_url": "https://ias-quantum.com/itass-2027/",
@@ -7936,7 +7855,7 @@
       "latest_edition": {
         "id": "ias-tnu-astronomy-school:2027",
         "title": "IAS/TNU Experimental Astronomy Summer School 2027 – IAS",
-        "title_zh": "IAS/TNU 2027年实验天文学暑期学校 – IAS",
+        "title_zh": "IAS 与西原大学实验天文学暑期学校",
         "detail_path": "opportunities/ias-tnu-astronomy-school-2027-b9d1d3d2.html",
         "official_url": "https://ias-quantum.com/itass-2027/",
         "source_url": "https://ias-quantum.com/itass-2027/",
@@ -8158,7 +8077,7 @@
       "id": "ihes-algebraic-geometry-local-systems",
       "slug": "ihes-summer-school-local-systems-in-algebraic-geometry-4667eee8",
       "title": "IHES Summer School – Local Systems in Algebraic Geometry",
-      "title_zh": "IHES暑期学校——代数几何中的局部系统——IHES",
+      "title_zh": "IHES 代数几何中的局部系统暑期学校",
       "organizer": "IHES",
       "organizer_zh": "IHES",
       "summary": "Organizers: Gregorio Baldi (CNRS/IMJ-PRG), Anna Cadoret (IMJ-PRG), Joshua Lam (MPIM Bonn and University of Bonn), Daniel Litt (University of Toronto). Scientific Committee: Mark Kisin (Harvard University), Davesh Maulik (MIT), Carlos Simpson (Université Côte d’Azur). The Summer School will be held at the Institut des Hautes Études Scientifiques (IHES) from July 5 to 16, 2027. IHES is located in Bures-sur-Yvette, south of Paris (40 minutes by train from Paris) – Access map This school is open to everybody but intended primarily for young participants, including Ph.D. students and postdoctoral fellows. Deadline for applications: February 28,…",
@@ -8170,7 +8089,7 @@
         {
           "id": "ihes-algebraic-geometry-local-systems:2027",
           "title": "2027 IHES Summer School - Local Systems in Algebraic Geometry - IHES",
-          "title_zh": "2027 IHES暑期学校——代数几何中的局部系统——IHES",
+          "title_zh": "IHES 代数几何中的局部系统暑期学校",
           "detail_path": "opportunities/ihes-algebraic-geometry-local-systems-2027-701803f3.html",
           "official_url": "https://www.ihes.fr/indico_plugin_event/2027-ihes-summer-school-local-systems-in-algebraic-geometry/",
           "source_url": "https://www.ihes.fr/indico_plugin_event/2027-ihes-summer-school-local-systems-in-algebraic-geometry/",
@@ -8203,7 +8122,7 @@
       "latest_edition": {
         "id": "ihes-algebraic-geometry-local-systems:2027",
         "title": "2027 IHES Summer School - Local Systems in Algebraic Geometry - IHES",
-        "title_zh": "2027 IHES暑期学校——代数几何中的局部系统——IHES",
+        "title_zh": "IHES 代数几何中的局部系统暑期学校",
         "detail_path": "opportunities/ihes-algebraic-geometry-local-systems-2027-701803f3.html",
         "official_url": "https://www.ihes.fr/indico_plugin_event/2027-ihes-summer-school-local-systems-in-algebraic-geometry/",
         "source_url": "https://www.ihes.fr/indico_plugin_event/2027-ihes-summer-school-local-systems-in-algebraic-geometry/",
@@ -10266,7 +10185,7 @@
       "id": "msk-medical-student-summer",
       "slug": "msk-medical-student-summer-research-fellowship-2131007e",
       "title": "MSK Medical Student Summer Research Fellowship",
-      "title_zh": "MSK 医学生暑期研究奖学金",
+      "title_zh": "纪念斯隆凯特琳癌症中心（MSK）医学生暑期科研项目",
       "organizer": "Memorial Sloan Kettering Medical Student Fellowship",
       "organizer_zh": "Memorial Sloan Kettering Medical Student Fellowship",
       "summary": "The summer program includes mandatory lectures, events, and team-building activities at our main campus in NYC (1275 York Avenue, New York, NY 10065). A calendar of events will be distributed prior to the start of the program. Because hands-on research experience is a core requirement, students will have an assigned desk onsite for the duration of the summer. Daily schedules will be determined by the research department in which each student is placed. Students typically follow the schedule of their faculty sponsor or the schedule that best meets the needs of the lab.",
@@ -10278,7 +10197,7 @@
         {
           "id": "msk-medical-student-summer:2027",
           "title": "MSK 2027 Medical Student Summer Research Fellowship",
-          "title_zh": "MSK 2027 医学生暑期研究奖学金",
+          "title_zh": "纪念斯隆凯特琳癌症中心（MSK）医学生暑期科研项目",
           "detail_path": "opportunities/msk-medical-student-summer-2027-833fcbd4.html",
           "official_url": "https://www.mskcc.org/hcp-education-training/medical-student-opportunities/summer-fellowship/medical-students-faqs",
           "source_url": "https://www.mskcc.org/hcp-education-training/medical-student-opportunities/summer-fellowship/medical-students-faqs",
@@ -10311,7 +10230,7 @@
       "latest_edition": {
         "id": "msk-medical-student-summer:2027",
         "title": "MSK 2027 Medical Student Summer Research Fellowship",
-        "title_zh": "MSK 2027 医学生暑期研究奖学金",
+        "title_zh": "纪念斯隆凯特琳癌症中心（MSK）医学生暑期科研项目",
         "detail_path": "opportunities/msk-medical-student-summer-2027-833fcbd4.html",
         "official_url": "https://www.mskcc.org/hcp-education-training/medical-student-opportunities/summer-fellowship/medical-students-faqs",
         "source_url": "https://www.mskcc.org/hcp-education-training/medical-student-opportunities/summer-fellowship/medical-students-faqs",
@@ -10639,6 +10558,100 @@
         "materials science",
         "engineering"
       ]
+    },
+    {
+      "id": "oist-ocnc",
+      "slug": "oist-computational-neuroscience-course-ocnc-35ffc95f",
+      "title": "OIST Computational Neuroscience Course (OCNC)",
+      "title_zh": "冲绳科学技术大学院大学计算神经科学课程（OCNC ）",
+      "organizer": "Okinawa Institute of Science and Technology (OIST)",
+      "organizer_zh": "Okinawa Institute of Science and Technology (OIST)",
+      "summary": "A project-oriented course designed to teach computational neuroscience based on the STEPS, NEURON, Brian, DeepLabCut and Python software packages. 160,000JPY includes full board accommodation. Students and postdocs from domestic J-PEAKS partner institutions can receive travel support. (OIST members are welcome to attend all scientific sessions.)",
+      "summary_zh": "一门以项目为导向的课程，旨在基于 STEPS、NEURON、Brian、DeepLabCut 和 Python 软件包讲授计算神经科学。160,000JPY 包含全食宿。来自日本国内 J-PEAKS 合作机构的学生和博士后可获得差旅资助。（欢迎 OIST 成员参加所有科学环节。）",
+      "topics": [
+        "computational neuroscience",
+        "neuroscience",
+        "data analysis"
+      ],
+      "primary_topics": [
+        "computational neuroscience",
+        "neuroscience"
+      ],
+      "editions": [
+        {
+          "id": "oist-ocnc:2027",
+          "title": "OIST Computational Neuroscience Course (OCNC 2027)",
+          "title_zh": "冲绳科学技术大学院大学计算神经科学课程（OCNC 2027）",
+          "detail_path": "opportunities/oist-ocnc-2027-132ec7ae.html",
+          "official_url": "https://www.oist.jp/conference/OCNC-2027",
+          "source_url": "https://www.oist.jp/conference/OCNC-2027",
+          "application_url": "https://www.oist.jp/conference/OCNC-2027",
+          "location": "OIST Seaside House, Okinawa, Japan",
+          "location_zh": "OIST Seaside House，日本冲绳",
+          "start_date": "2027-07-05",
+          "end_date": "2027-07-22",
+          "deadline": "2027-01-31",
+          "deadline_status": "open",
+          "duration_days": 18,
+          "mode": "in-person",
+          "financial_summary": "JPY 160000 includes full board accommodation · Only students and postdocs at eligible Japanese J-PEAKS partners can receive travel support.",
+          "financial_summary_zh": "费用：JPY 160000 includes full board accommodation · 差旅资助（有条件申请，不保证获得）",
+          "funding_available": true,
+          "fee_eur": 960.0,
+          "topics": [
+            "computational neuroscience",
+            "neuroscience",
+            "data analysis"
+          ],
+          "primary_topics": [
+            "computational neuroscience",
+            "neuroscience"
+          ],
+          "secondary_topics": [
+            "data analysis"
+          ],
+          "summary": "A project-oriented course designed to teach computational neuroscience based on the STEPS, NEURON, Brian, DeepLabCut and Python software packages. 160,000JPY includes full board accommodation. Students and postdocs from domestic J-PEAKS partner institutions can receive travel support. (OIST members are welcome to attend all scientific sessions.)",
+          "summary_zh": "一门以项目为导向的课程，旨在基于 STEPS、NEURON、Brian、DeepLabCut 和 Python 软件包讲授计算神经科学。160,000JPY 包含全食宿。来自日本国内 J-PEAKS 合作机构的学生和博士后可获得差旅资助。（欢迎 OIST 成员参加所有科学环节。）",
+          "sessions": []
+        }
+      ],
+      "edition_count": 1,
+      "latest_edition": {
+        "id": "oist-ocnc:2027",
+        "title": "OIST Computational Neuroscience Course (OCNC 2027)",
+        "title_zh": "冲绳科学技术大学院大学计算神经科学课程（OCNC 2027）",
+        "detail_path": "opportunities/oist-ocnc-2027-132ec7ae.html",
+        "official_url": "https://www.oist.jp/conference/OCNC-2027",
+        "source_url": "https://www.oist.jp/conference/OCNC-2027",
+        "application_url": "https://www.oist.jp/conference/OCNC-2027",
+        "location": "OIST Seaside House, Okinawa, Japan",
+        "location_zh": "OIST Seaside House，日本冲绳",
+        "start_date": "2027-07-05",
+        "end_date": "2027-07-22",
+        "deadline": "2027-01-31",
+        "deadline_status": "open",
+        "duration_days": 18,
+        "mode": "in-person",
+        "financial_summary": "JPY 160000 includes full board accommodation · Only students and postdocs at eligible Japanese J-PEAKS partners can receive travel support.",
+        "financial_summary_zh": "费用：JPY 160000 includes full board accommodation · 差旅资助（有条件申请，不保证获得）",
+        "funding_available": true,
+        "fee_eur": 960.0,
+        "topics": [
+          "computational neuroscience",
+          "neuroscience",
+          "data analysis"
+        ],
+        "primary_topics": [
+          "computational neuroscience",
+          "neuroscience"
+        ],
+        "secondary_topics": [
+          "data analysis"
+        ],
+        "summary": "A project-oriented course designed to teach computational neuroscience based on the STEPS, NEURON, Brian, DeepLabCut and Python software packages. 160,000JPY includes full board accommodation. Students and postdocs from domestic J-PEAKS partner institutions can receive travel support. (OIST members are welcome to attend all scientific sessions.)",
+        "summary_zh": "一门以项目为导向的课程，旨在基于 STEPS、NEURON、Brian、DeepLabCut 和 Python 软件包讲授计算神经科学。160,000JPY 包含全食宿。来自日本国内 J-PEAKS 合作机构的学生和博士后可获得差旅资助。（欢迎 OIST 成员参加所有科学环节。）",
+        "sessions": []
+      }
     },
     {
       "id": "programme:35a8d91713704c12",
@@ -11173,7 +11186,7 @@
       "id": "princeton-computer-science-reu",
       "slug": "princeton-research-experience-for-undergraduate-students-86b29cc5",
       "title": "Princeton Research Experience for Undergraduate Students",
-      "title_zh": "Princeton Research Experience for Undergraduate Students",
+      "title_zh": "普林斯顿大学计算机科学本科生暑期科研项目",
       "organizer": "Princeton University Computer Science REU",
       "organizer_zh": "Princeton University Computer Science REU",
       "summary": "The Computer Science Department at Princeton University invites students to apply to participate in a Research Experience for Undergraduates (REU). This program is designed to broaden participation in computer science research and to challenge assumptions about who can become a computer scientist or engineer. Our goal is to foster a more inclusive and welcoming research community.",
@@ -11191,7 +11204,7 @@
         {
           "id": "princeton-computer-science-reu:2027",
           "title": "Princeton Research Experience for Undergraduate Students",
-          "title_zh": "Princeton Research Experience for Undergraduate Students",
+          "title_zh": "普林斯顿大学计算机科学本科生暑期科研项目",
           "detail_path": "opportunities/princeton-computer-science-reu-2027-1788fb8a.html",
           "official_url": "https://www.cs.princeton.edu/diversity-and-outreach/princeton-research-experience-undergraduate-students",
           "source_url": "https://www.cs.princeton.edu/diversity-and-outreach/princeton-research-experience-undergraduate-students",
@@ -11236,7 +11249,7 @@
       "latest_edition": {
         "id": "princeton-computer-science-reu:2027",
         "title": "Princeton Research Experience for Undergraduate Students",
-        "title_zh": "Princeton Research Experience for Undergraduate Students",
+        "title_zh": "普林斯顿大学计算机科学本科生暑期科研项目",
         "detail_path": "opportunities/princeton-computer-science-reu-2027-1788fb8a.html",
         "official_url": "https://www.cs.princeton.edu/diversity-and-outreach/princeton-research-experience-undergraduate-students",
         "source_url": "https://www.cs.princeton.edu/diversity-and-outreach/princeton-research-experience-undergraduate-students",
@@ -11479,10 +11492,109 @@
       ]
     },
     {
+      "id": "uah-cspar-reu",
+      "slug": "research-experience-for-undergraduates-68f1f74f",
+      "title": "Research Experience for Undergraduates",
+      "title_zh": "阿拉巴马大学亨茨维尔分校与 NASA 太阳物理本科生暑期科研项目",
+      "organizer": "UAH homepage",
+      "organizer_zh": "UAH homepage",
+      "summary": "The University of Alabama in Huntsville (UAH) and NASA Marshall Space Flight Center (MSFC) will host a Research Experience for Undergraduates in the summer of 2027. Nine undergraduate students will be invited to Huntsville, Alabama for 10 weeks to engage in cutting edge heliophysics research with astrophysicists from UAH or NASA. Students in this program will be paired with mentors specializing in heliophysics research from the solar interior to the heliopause: including theory, modeling, computer simulations, data analysis, and instrument design. At the end of the 10-week program, participants will be required to present their research… Override note: The invitation specifies ten weeks in Huntsville. Keep the tourism description out of the address.",
+      "summary_zh": "The University of Alabama in Huntsville (UAH) 与 NASA Marshall Space Flight Center (MSFC) 将于2027年夏季举办本科生科研体验项目。九名本科生将受邀前往阿拉巴马州亨茨维尔，参加为期10周的项目，与来自 UAH 或 NASA 的天体物理学家一起开展前沿太阳物理学研究。参与学生将与专攻太阳物理学研究的导师配对，研究范围从太阳内部到日球层顶，涵盖理论、建模、计算机模拟、数据分析和仪器设计。10周项目结束时，参与者须展示其研究成果。覆盖说明：邀请函明确为在亨茨维尔进行十周。地址中不要包含旅游描述。",
+      "topics": [
+        "data analysis",
+        "mathematics",
+        "engineering",
+        "design"
+      ],
+      "primary_topics": [
+        "data analysis",
+        "mathematics",
+        "engineering",
+        "design"
+      ],
+      "editions": [
+        {
+          "id": "uah-cspar-reu:2027",
+          "title": "Research Experience for Undergraduates",
+          "title_zh": "阿拉巴马大学亨茨维尔分校与 NASA 太阳物理本科生暑期科研项目",
+          "detail_path": "opportunities/uah-cspar-reu-2027-375ce473.html",
+          "official_url": "https://etap.nsf.gov/award/8580/opportunity/12155",
+          "source_url": "https://www.uah.edu/cspar/reu",
+          "application_url": "https://etap.nsf.gov/award/8580/opportunity/12155",
+          "location": "Huntsville, Alabama, USA",
+          "location_zh": "美国阿拉巴马州亨茨维尔",
+          "start_date": "2027-05-24",
+          "end_date": "2027-07-30",
+          "deadline": "2027-03-08",
+          "deadline_status": "open",
+          "duration_days": 68,
+          "mode": "in-person",
+          "financial_summary": "stipend · Check award terms",
+          "financial_summary_zh": "津贴 · 金额及条件请核对官网",
+          "funding_available": true,
+          "fee_eur": null,
+          "topics": [
+            "data analysis",
+            "mathematics",
+            "engineering",
+            "design"
+          ],
+          "primary_topics": [
+            "data analysis",
+            "mathematics",
+            "engineering",
+            "design"
+          ],
+          "secondary_topics": [],
+          "summary": "The University of Alabama in Huntsville (UAH) and NASA Marshall Space Flight Center (MSFC) will host a Research Experience for Undergraduates in the summer of 2027. Nine undergraduate students will be invited to Huntsville, Alabama for 10 weeks to engage in cutting edge heliophysics research with astrophysicists from UAH or NASA. Students in this program will be paired with mentors specializing in heliophysics research from the solar interior to the heliopause: including theory, modeling, computer simulations, data analysis, and instrument design. At the end of the 10-week program, participants will be required to present their research… Override note: The invitation specifies ten weeks in Huntsville. Keep the tourism description out of the address.",
+          "summary_zh": "The University of Alabama in Huntsville (UAH) 与 NASA Marshall Space Flight Center (MSFC) 将于2027年夏季举办本科生科研体验项目。九名本科生将受邀前往阿拉巴马州亨茨维尔，参加为期10周的项目，与来自 UAH 或 NASA 的天体物理学家一起开展前沿太阳物理学研究。参与学生将与专攻太阳物理学研究的导师配对，研究范围从太阳内部到日球层顶，涵盖理论、建模、计算机模拟、数据分析和仪器设计。10周项目结束时，参与者须展示其研究成果。覆盖说明：邀请函明确为在亨茨维尔进行十周。地址中不要包含旅游描述。",
+          "sessions": []
+        }
+      ],
+      "edition_count": 1,
+      "latest_edition": {
+        "id": "uah-cspar-reu:2027",
+        "title": "Research Experience for Undergraduates",
+        "title_zh": "阿拉巴马大学亨茨维尔分校与 NASA 太阳物理本科生暑期科研项目",
+        "detail_path": "opportunities/uah-cspar-reu-2027-375ce473.html",
+        "official_url": "https://etap.nsf.gov/award/8580/opportunity/12155",
+        "source_url": "https://www.uah.edu/cspar/reu",
+        "application_url": "https://etap.nsf.gov/award/8580/opportunity/12155",
+        "location": "Huntsville, Alabama, USA",
+        "location_zh": "美国阿拉巴马州亨茨维尔",
+        "start_date": "2027-05-24",
+        "end_date": "2027-07-30",
+        "deadline": "2027-03-08",
+        "deadline_status": "open",
+        "duration_days": 68,
+        "mode": "in-person",
+        "financial_summary": "stipend · Check award terms",
+        "financial_summary_zh": "津贴 · 金额及条件请核对官网",
+        "funding_available": true,
+        "fee_eur": null,
+        "topics": [
+          "data analysis",
+          "mathematics",
+          "engineering",
+          "design"
+        ],
+        "primary_topics": [
+          "data analysis",
+          "mathematics",
+          "engineering",
+          "design"
+        ],
+        "secondary_topics": [],
+        "summary": "The University of Alabama in Huntsville (UAH) and NASA Marshall Space Flight Center (MSFC) will host a Research Experience for Undergraduates in the summer of 2027. Nine undergraduate students will be invited to Huntsville, Alabama for 10 weeks to engage in cutting edge heliophysics research with astrophysicists from UAH or NASA. Students in this program will be paired with mentors specializing in heliophysics research from the solar interior to the heliopause: including theory, modeling, computer simulations, data analysis, and instrument design. At the end of the 10-week program, participants will be required to present their research… Override note: The invitation specifies ten weeks in Huntsville. Keep the tourism description out of the address.",
+        "summary_zh": "The University of Alabama in Huntsville (UAH) 与 NASA Marshall Space Flight Center (MSFC) 将于2027年夏季举办本科生科研体验项目。九名本科生将受邀前往阿拉巴马州亨茨维尔，参加为期10周的项目，与来自 UAH 或 NASA 的天体物理学家一起开展前沿太阳物理学研究。参与学生将与专攻太阳物理学研究的导师配对，研究范围从太阳内部到日球层顶，涵盖理论、建模、计算机模拟、数据分析和仪器设计。10周项目结束时，参与者须展示其研究成果。覆盖说明：邀请函明确为在亨茨维尔进行十周。地址中不要包含旅游描述。",
+        "sessions": []
+      }
+    },
+    {
       "id": "indiana-math-reu",
       "slug": "research-experience-for-undergraduates-reu-21926405",
       "title": "Research Experience for Undergraduates (REU)",
-      "title_zh": "本科生研究体验项目（REU）",
+      "title_zh": "印第安纳大学伯明顿分校 数学本科生科研体验项目（REU）",
       "organizer": "Department of Mathematics",
       "organizer_zh": "Department of Mathematics",
       "summary": "Our department has offered experiences in math research to undergraduates from all over the country for over four decades. Students are selected to participate in research projects during the summer with individual faculty mentors, investigating a wide variety of topics. The National Science Foundation supports the program via a Research Experiences for Undergraduates (REU) grant .",
@@ -11494,7 +11606,7 @@
         {
           "id": "indiana-math-reu:2027",
           "title": "Research Experience for Undergraduates (REU)",
-          "title_zh": "本科生研究体验项目（REU）",
+          "title_zh": "印第安纳大学伯明顿分校 2027 数学本科生科研体验项目（REU）",
           "detail_path": "opportunities/indiana-math-reu-2027-cc790306.html",
           "official_url": "https://www.mathprograms.org/db/programs/2003",
           "source_url": "https://math.indiana.edu/undergraduate/reu-summer-research-program/index.html",
@@ -11527,7 +11639,7 @@
       "latest_edition": {
         "id": "indiana-math-reu:2027",
         "title": "Research Experience for Undergraduates (REU)",
-        "title_zh": "本科生研究体验项目（REU）",
+        "title_zh": "印第安纳大学伯明顿分校 2027 数学本科生科研体验项目（REU）",
         "detail_path": "opportunities/indiana-math-reu-2027-cc790306.html",
         "official_url": "https://www.mathprograms.org/db/programs/2003",
         "source_url": "https://math.indiana.edu/undergraduate/reu-summer-research-program/index.html",
@@ -11846,7 +11958,7 @@
       "id": "maglab-undergraduate-reu",
       "slug": "research-experiences-for-undergraduates-reu-251e7e5b",
       "title": "Research Experiences for Undergraduates (REU)",
-      "title_zh": "本科生科研体验项目（REU）",
+      "title_zh": "美国国家强磁场实验室（MagLab） 本科生科研体验项目",
       "organizer": "National High Magnetic Field Laboratory Undergraduate REU",
       "organizer_zh": "National High Magnetic Field Laboratory Undergraduate REU",
       "summary": "The MagLab Research Experiences for Undergraduates (REU) program offers college students interested in science careers an immersive summer research experience working closely with MagLab scientists. This program is funded by the National Science Foundation. The MagLab REU program offers a wide range of research experiences in physics, chemistry, biological sciences, geochemistry, materials science and magnet science and engineering. Participants work closely with MagLab mentors on a research project. Students also participate in weekly seminars and colloquia that broaden their knowledge of MagLab research and future careers. Participants…",
@@ -11866,7 +11978,7 @@
         {
           "id": "maglab-undergraduate-reu:2027",
           "title": "Research Experiences for Undergraduates (REU)",
-          "title_zh": "本科生科研体验项目（REU）",
+          "title_zh": "美国国家强磁场实验室（MagLab）2027 本科生科研体验项目",
           "detail_path": "opportunities/maglab-undergraduate-reu-2027-7fc76e03.html",
           "official_url": "https://maglabweb.magnet.fsu.edu/education/college-students/reu/",
           "source_url": "https://maglabweb.magnet.fsu.edu/education/college-students/reu/",
@@ -11915,7 +12027,7 @@
       "latest_edition": {
         "id": "maglab-undergraduate-reu:2027",
         "title": "Research Experiences for Undergraduates (REU)",
-        "title_zh": "本科生科研体验项目（REU）",
+        "title_zh": "美国国家强磁场实验室（MagLab）2027 本科生科研体验项目",
         "detail_path": "opportunities/maglab-undergraduate-reu-2027-7fc76e03.html",
         "official_url": "https://maglabweb.magnet.fsu.edu/education/college-students/reu/",
         "source_url": "https://maglabweb.magnet.fsu.edu/education/college-students/reu/",
@@ -13275,7 +13387,7 @@
       "id": "icise-sagi-summer",
       "slug": "sagi-summer-school-b56d3623",
       "title": "SAGI Summer School",
-      "title_zh": "SAGI Summer School",
+      "title_zh": "SAGI 天文仪器实验暑校",
       "organizer": "ICISE SAGI Summer School",
       "organizer_zh": "ICISE SAGI Summer School",
       "summary": "F ounded in 1993 by Jean Tran Thanh Van, the association Rencontres du Vietnam, a non-profit organization and an official partner of UNESCO, has as its objective the promotion of international exchanges between Vietnam and the international community, particularly in the areas of science and education. It also aims at the encouragement and integration of Vietnamese scientists into the international scientific community and at supporting the role of education and science by encouraging scientific awareness and stimulating passion for science in the younger generation. The Rencontres du Vietnam lies within the scope of two series of scientific…",
@@ -13291,7 +13403,7 @@
         {
           "id": "icise-sagi-summer:2027",
           "title": "SAGI Summer School 2027",
-          "title_zh": "SAGI Summer School 2027",
+          "title_zh": "SAGI 2027 天文仪器实验暑校",
           "detail_path": "opportunities/icise-sagi-summer-2027-92be07f3.html",
           "official_url": "https://www.icisequynhon.com/conferences/2027/3S27/index.html",
           "source_url": "https://www.icisequynhon.com/conferences/2027/3S27/index.html",
@@ -13332,7 +13444,7 @@
       "latest_edition": {
         "id": "icise-sagi-summer:2027",
         "title": "SAGI Summer School 2027",
-        "title_zh": "SAGI Summer School 2027",
+        "title_zh": "SAGI 2027 天文仪器实验暑校",
         "detail_path": "opportunities/icise-sagi-summer-2027-92be07f3.html",
         "official_url": "https://www.icisequynhon.com/conferences/2027/3S27/index.html",
         "source_url": "https://www.icisequynhon.com/conferences/2027/3S27/index.html",
@@ -14761,7 +14873,7 @@
       "id": "missouri-neural-reu",
       "slug": "summer-research-experiences-for-undergraduates-in-neurosci-7a063d9f",
       "title": "Summer Research Experiences for Undergraduates in Neuroscience",
-      "title_zh": "神经科学本科生暑期科研体验项目",
+      "title_zh": "密苏里大学神经科学本科生暑期科研项目",
       "organizer": "University of Missouri Neural REU",
       "organizer_zh": "University of Missouri Neural REU",
       "summary": "",
@@ -14777,7 +14889,7 @@
         {
           "id": "missouri-neural-reu:2027",
           "title": "Summer Research Experiences for Undergraduates in Neuroscience",
-          "title_zh": "神经科学本科生暑期科研体验项目",
+          "title_zh": "密苏里大学神经科学本科生暑期科研项目",
           "detail_path": "opportunities/missouri-neural-reu-2027-4456800d.html",
           "official_url": "https://nairs.mufaculty.umsystem.edu/research/nsf-neural-reu-project",
           "source_url": "https://nairs.mufaculty.umsystem.edu/research/nsf-neural-reu-project",
@@ -14819,7 +14931,7 @@
       "latest_edition": {
         "id": "missouri-neural-reu:2027",
         "title": "Summer Research Experiences for Undergraduates in Neuroscience",
-        "title_zh": "神经科学本科生暑期科研体验项目",
+        "title_zh": "密苏里大学神经科学本科生暑期科研项目",
         "detail_path": "opportunities/missouri-neural-reu-2027-4456800d.html",
         "official_url": "https://nairs.mufaculty.umsystem.edu/research/nsf-neural-reu-project",
         "source_url": "https://nairs.mufaculty.umsystem.edu/research/nsf-neural-reu-project",
@@ -16878,7 +16990,7 @@
       "id": "tamu-engineering-summer-reu",
       "slug": "texas-a-m-university-engineering-undergraduate-summer-rese-4264b65f",
       "title": "Texas A&M University Engineering Undergraduate Summer Research Program",
-      "title_zh": "Texas A&M University 工程本科生暑期研究项目",
+      "title_zh": "得克萨斯 A&M 大学工程学院本科生暑期科研项目",
       "organizer": "Texas A&M University",
       "organizer_zh": "Texas A&M University",
       "summary": "From June 1 through August 5, you'll stay in College Station, Texas, and work in a research lab alongside faculty, postdoctoral fellows and advanced graduate students.",
@@ -16890,7 +17002,7 @@
         {
           "id": "tamu-engineering-summer-reu:2027",
           "title": "Texas A&M University Engineering Undergraduate Summer Research Program",
-          "title_zh": "Texas A&M University 工程本科生暑期研究项目",
+          "title_zh": "得克萨斯 A&M 大学工程学院本科生暑期科研项目",
           "detail_path": "opportunities/tamu-engineering-summer-reu-2027-6fe33e1b.html",
           "official_url": "https://engineering.tamu.edu/admissions-and-aid/undergraduate-summer-research-grants/index.html",
           "source_url": "https://engineering.tamu.edu/admissions-and-aid/undergraduate-summer-research-grants/index.html",
@@ -16923,7 +17035,7 @@
       "latest_edition": {
         "id": "tamu-engineering-summer-reu:2027",
         "title": "Texas A&M University Engineering Undergraduate Summer Research Program",
-        "title_zh": "Texas A&M University 工程本科生暑期研究项目",
+        "title_zh": "得克萨斯 A&M 大学工程学院本科生暑期科研项目",
         "detail_path": "opportunities/tamu-engineering-summer-reu-2027-6fe33e1b.html",
         "official_url": "https://engineering.tamu.edu/admissions-and-aid/undergraduate-summer-research-grants/index.html",
         "source_url": "https://engineering.tamu.edu/admissions-and-aid/undergraduate-summer-research-grants/index.html",
@@ -17040,7 +17152,7 @@
       "id": "bsa-archaeology-topography",
       "slug": "the-archaeology-and-topography-of-greece-summer-school-bri-f9a7c5df",
       "title": "The Archaeology and Topography of Greece – Summer School – British School at Athens",
-      "title_zh": "希腊考古与地形学——暑期学校——British School at Athens",
+      "title_zh": "British School at Athens 希腊考古与地形学暑校",
       "organizer": "British School at Athens Archaeology and Topography of Greece",
       "organizer_zh": "British School at Athens Archaeology and Topography of Greece",
       "summary": "Next summer, join the three-week residential course for UK-based undergraduates on ‘The Archaeology and Topography of Greece’. This introduces students to the physical landscape of Greece, and explores a variety of material evidence designed to complement university teaching and to expand the range of knowledge and skills which students can then bring to bear in the final years of their degrees. The programme begins with a series of lectures and continues with tours of the major archaeological sites and museums in Athens, Attica and Central Greece, before leaving Athens for six days of travel around the Peloponnese.",
@@ -17052,7 +17164,7 @@
         {
           "id": "bsa-archaeology-topography:2027",
           "title": "The Archaeology and Topography of Greece – Summer School 2027 – British School at Athens",
-          "title_zh": "希腊考古与地形学——2027年暑期学校——British School at Athens",
+          "title_zh": "British School at Athens 2027 希腊考古与地形学暑校",
           "detail_path": "opportunities/bsa-archaeology-topography-2027-fd2356f3.html",
           "official_url": "https://www.bsa.ac.uk/2026/12/22/the-archaeology-and-topography-of-greece-summer-school-2027/",
           "source_url": "https://www.bsa.ac.uk/2026/12/22/the-archaeology-and-topography-of-greece-summer-school-2027/",
@@ -17085,7 +17197,7 @@
       "latest_edition": {
         "id": "bsa-archaeology-topography:2027",
         "title": "The Archaeology and Topography of Greece – Summer School 2027 – British School at Athens",
-        "title_zh": "希腊考古与地形学——2027年暑期学校——British School at Athens",
+        "title_zh": "British School at Athens 2027 希腊考古与地形学暑校",
         "detail_path": "opportunities/bsa-archaeology-topography-2027-fd2356f3.html",
         "official_url": "https://www.bsa.ac.uk/2026/12/22/the-archaeology-and-topography-of-greece-summer-school-2027/",
         "source_url": "https://www.bsa.ac.uk/2026/12/22/the-archaeology-and-topography-of-greece-summer-school-2027/",
@@ -17214,7 +17326,7 @@
       "id": "osaka-science-isp",
       "slug": "the-university-of-osaka-international-summer-program-in-sc-0bdc3d8f",
       "title": "The University of Osaka International Summer Program in Science",
-      "title_zh": "The University of Osaka International Summer Program in Science",
+      "title_zh": "大阪大学理学研究科国际暑期科研项目",
       "organizer": "THE UNIVERSITY OF OSAKA School of Science",
       "organizer_zh": "THE UNIVERSITY OF OSAKA School of Science",
       "summary": "The Graduate School of Science is pleased to announce the International Summer Program in 2027. The ISP at the Graduate School of Science (GSS) is an intensive research internship for overseas students majoring in natural sciences and related fields in sciences. This program will provide students with an opportunity to acquire an experience of research-based studies in assigned research groups of the GSS. For the students who are interested in enrolling in the GSS international graduate programs (*), particularly, the ISP program is a good opportunity to experience research life prior to enrollment. Also, a limited number of participants…",
@@ -17229,7 +17341,7 @@
         {
           "id": "osaka-science-isp:2027",
           "title": "The University of Osaka International Summer Program in Science",
-          "title_zh": "The University of Osaka International Summer Program in Science",
+          "title_zh": "大阪大学理学研究科国际暑期科研项目",
           "detail_path": "opportunities/osaka-science-isp-2027-b270393a.html",
           "official_url": "https://www.sci.osaka-u.ac.jp/en/international-summer-program-isp/",
           "source_url": "https://www.sci.osaka-u.ac.jp/en/international-summer-program-isp/",
@@ -17268,7 +17380,7 @@
       "latest_edition": {
         "id": "osaka-science-isp:2027",
         "title": "The University of Osaka International Summer Program in Science",
-        "title_zh": "The University of Osaka International Summer Program in Science",
+        "title_zh": "大阪大学理学研究科国际暑期科研项目",
         "detail_path": "opportunities/osaka-science-isp-2027-b270393a.html",
         "official_url": "https://www.sci.osaka-u.ac.jp/en/international-summer-program-isp/",
         "source_url": "https://www.sci.osaka-u.ac.jp/en/international-summer-program-isp/",
