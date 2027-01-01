@@ -61,6 +61,44 @@ opportunities:
     status: confirmed
     notes: "Self-funded, USD 1,350. The fee includes campus accommodation, meals, local transport and field visits. AIT's official page links to the registration form. The course includes practical exercises and field demonstrations."
     notes_zh: "自费 1,350 美元，含校内住宿、餐食、当地交通和实地参访。面向研究生、研究人员、教师和农业从业者等，包含实践操作与田间演示。报名表见官网。"
+    detail_sections:
+      - heading: Individual and group registration
+        heading_zh: 个人与团队报名
+        check: documents
+        text: |-
+          Apply through Register Now on the AIT event page or scan the poster QR code by 15 February 2027. The course has 25 places and runs on campus from 15 to 26 March.
+
+          Decide whether to attend on your own or with colleagues before starting the form. The same registration link serves both individual and group applicants.
+        text_zh: |-
+          请在 2027 年 2 月 15 日前点击 AIT 活动页上的「Register Now」，或扫描海报二维码报名。课程限 25 人，3 月 15 日至 26 日在校内举行。
+
+          个人和团队共用一份报名表。与同事一起报名时，请先确认参加人员，便于一次填写团队信息。
+        source_url: https://ait.ac.th/event/3rd-international-training-on-climate-resilient-digital-agriculture-with-emerging-technologies/
+        starts: '2027-03-15'
+        closes: '2027-02-15'
+        portal: https://docs.google.com/forms/d/e/1FAIpQLScAw98EPuFxLiKFux_sWCeu5Q72l9kvQSn6jTJLi5P2T8iQ6Q/viewform
+      - heading: Information to collect before starting
+        heading_zh: 填表前收集哪些信息
+        text: |-
+          Prepare your contact details, institution, position and city. If applying as a group, collect the full name and contact email of every member.
+
+          The form asks what interests you most and how the training would help your work or studies. It also asks whether you need accommodation and about meals, including dietary restrictions.
+        text_zh: |-
+          请备好联系方式、单位、职务和所在城市。团队报名还要收集每位成员的全名和联系邮箱。
+
+          表格会询问你最感兴趣的内容，以及培训将怎样帮助工作或学习。还须填报是否需要住宿、餐食偏好或饮食限制。
+        source_url: https://docs.google.com/forms/d/e/1FAIpQLScAw98EPuFxLiKFux_sWCeu5Q72l9kvQSn6jTJLi5P2T8iQ6Q/viewform
+      - heading: Invitations, invoices and payment
+        heading_zh: 邀请函、发票与经费
+        text: |-
+          Indicate on the form if you need an invitation letter for a visa or an invoice with specific billing details. For payment arrangements, contact the course coordinator.
+
+          AIT states that it offers no scholarships or financial assistance for this training. Budget for the registration fee and any expenses outside the package before committing.
+        text_zh: |-
+          如需签证邀请函，或发票有特定的抬头与开票要求，请在表格中注明。付款事宜可联系课程协调人。
+
+          AIT 在报名表中明确说明本期没有奖学金或经济补助。报名之前，除了注册费，还需为套餐未包含的开支留出预算。
+        source_url: https://docs.google.com/forms/d/e/1FAIpQLScAw98EPuFxLiKFux_sWCeu5Q72l9kvQSn6jTJLi5P2T8iQ6Q/viewform
   - title: ACS Green and Sustainable Chemistry Summer School 2027
     first_seen: 2026-11-26
     programme_key: acs-green-chemistry-summer-school

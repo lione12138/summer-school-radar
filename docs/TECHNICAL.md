@@ -946,6 +946,24 @@ evidence or conflicting dates suppresses the note. On verified discovery
 tracks, account instructions require the named route and its matching
 link in the same audited quotation. This cannot establish eligibility.
 
+For a listing without a durable edition ID, an instruction can instead
+bind to the complete record. Such entries in `data/overrides.yml` have
+exactly four keys, `url`, `edition_year`, `reviewed_facts` and
+`application_notes`. After ordinary overrides, `call_notes.py` checks
+the exact URL, year and the existing record audit fingerprint. A discovery
+result still requires its own verified status. Cite the official host or
+an exact, independently evidenced application page. Login redirects and
+booking tokens cannot serve as evidence.
+
+Check both languages against the official call before recording a new
+fingerprint. Never refresh these values in bulk to clear a mismatch.
+Display checks use the same canonical topic labels as the directory,
+only after the original fingerprint matches. The review is transient and
+cannot be supplied by a scan snapshot. It has no effect on publication
+or fees. A form note may explain departmental nomination or how to access
+an application without listing files behind a login. SLMath's 2027
+instructions require the dated nomination notice and matching menu.
+
 For `project_costs`, the detail text and the short fee summary also require
 the reviewed end date and both official cost statements from the same
 registered page. A truncated excerpt must still include the full personal

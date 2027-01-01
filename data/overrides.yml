@@ -856,26 +856,50 @@ overrides:
       detail_sections:
       - heading: Courses and lecturers
         heading_zh: 课程内容与讲者
-        text: 'Four mini-courses are announced: Frédéric Faure on dynamical Laplacians and Anosov manifolds; Thierry
-          Lévy on determinantal methods; Satya Majumdar and Grégory Schehr on first-passage problems and stochastic
-          resetting; Oanh Nguyen on random functions and their geometric and statistical behaviour.'
-        text_zh: 官网公布四门短课：Frédéric Faure 讲授 Anosov 流形上的动力学拉普拉斯算子；Thierry Lévy 讲授行列式相关专题；Satya Majumdar 与 Grégory Schehr
-          讨论首达时间、随机重置及其统计物理方法；Oanh Nguyen 介绍随机函数的几何与统计性质。
+        text: |-
+          Four mini-courses are announced: Frédéric Faure on dynamical Laplacians and Anosov manifolds; Thierry Lévy on determinantal methods; Satya Majumdar and Grégory Schehr on first-passage problems and stochastic resetting; Oanh Nguyen on random functions and their geometric and statistical behaviour.
+        text_zh: |-
+          官网公布四门短课：Frédéric Faure 讲授 Anosov 流形上的动力学拉普拉斯算子；Thierry Lévy 讲授行列式相关专题；Satya Majumdar 与 Grégory Schehr 讨论首达时间、随机重置及其统计物理方法；Oanh Nguyen 介绍随机函数的几何与统计性质。
         source_url: https://www.viasm.edu.vn/en/hdkh/VIASM-IAMP-PMP-27
       - heading: Teaching and participation
         heading_zh: 授课与参与方式
-        text: The school is taught in English, on site in Hanoi. Alongside the mini-courses, ten contributed talks
-          are planned for young participants. The page does not specify how these speakers are selected or how to
-          submit a talk.
-        text_zh: 课程在河内线下进行，使用英语授课。除四门短课外，计划安排 10 场青年参与者报告，可用于介绍参与者自己的研究。官网尚未说明报告遴选方式或单独的投稿流程。
+        text: |-
+          The school is taught in English, on site in Hanoi. Alongside the mini-courses, ten contributed talks are planned for young participants. The page does not specify how these speakers are selected or how to submit a talk.
+        text_zh: |-
+          课程在河内线下进行，使用英语授课。除四门短课外，计划安排 10 场青年参与者报告，可用于介绍参与者自己的研究。官网尚未说明报告遴选方式或单独的投稿流程。
         source_url: https://www.viasm.edu.vn/en/hdkh/VIASM-IAMP-PMP-27
-      - heading: Registration and costs
-        heading_zh: 报名方式与费用边界
-        text: Registration is compulsory even though it is free; use the registration form linked from the official
-          page. No accommodation, meal or travel support is stated. General registration restrictions and a required-document
-          checklist are also not explicitly listed.
-        text_zh: 免注册费不等于无需报名：必须通过官网链接的报名表注册。页面没有承诺住宿、餐饮或差旅支持，申请预算中不能把这些项目视为已获资助。官网也未明确列出一般注册者的资格限制或申请材料清单。
+      - check: documents
+        heading: Contact details and invitation letters
+        heading_zh: 报名信息与正式邀请函
+        text: |-
+          Enter your name, email, academic status, current affiliation and phone number. Include the country code unless you use a Vietnamese mobile number. Indicate whether you need an official invitation letter.
+
+          VIASM sends a scanned invitation by email on request. The form asks separately whether you need a visa for Vietnam. Check both questions before submitting so your invitation request is clear.
+        text_zh: |-
+          请填写姓名、邮箱、学术身份、所在单位和电话。除越南本地手机号外，电话号码须加国际区号。表内还要选择是否需要正式邀请函。
+
+          如申请邀请函，VIASM 会通过邮件发送扫描件。表中另有一项询问是否需要赴越南签证，提交前请分别核对这两项。
+        source_url: https://forms.gle/crrFyDhCAWMpKNKm7
+        identity: viasm-iamp-probability-mathematical-physics:2027
+        starts: '2027-07-23'
+        closes: '2027-07-01'
+        portal: https://forms.gle/crrFyDhCAWMpKNKm7
+      - check: context
+        heading: What general registration covers
+        heading_zh: 一般注册的期限和费用
+        text: |-
+          Registration is compulsory and free. The general registration deadline is 1 July 2027. VIASM publishes no general eligibility restriction on the school page.
+
+          The registration notice makes no commitment to cover accommodation, meals or travel. Allow for all three when estimating the cost of the six days in Hanoi.
+        text_zh: |-
+          参加暑校须完成注册，注册费全免。一般注册于 2027 年 7 月 1 日截止。暑校官网没有明确列出一般注册者的资格限制。
+
+          官网没有承诺承担住宿、餐饮或往返差旅费。估算在河内参加六天暑校的总开支时，请把这三项分别计入预算。
         source_url: https://www.viasm.edu.vn/en/hdkh/VIASM-IAMP-PMP-27
+        identity: viasm-iamp-probability-mathematical-physics:2027
+        starts: '2027-07-23'
+        closes: '2027-07-01'
+        portal: https://forms.gle/crrFyDhCAWMpKNKm7
   - url: https://lig-alps.imag.fr/
     edition_year: 2027
     status: update
@@ -2258,22 +2282,38 @@ overrides:
 
           课程涉及希腊考古、历史和古典学。希望将暑校作为学位课程的一部分修读，可在学院的课程页下载 Undergraduate Course Module 文件，查阅课程说明。
         source_url: https://www.bsa.ac.uk/courses/undergraduate-course/
-      - heading: One referee and a choice of two courses
-        heading_zh: 一名推荐人与两门课程的志愿顺序
-        check: references
+      - check: documents
+        heading: The 550-word statement and bursary request
+        heading_zh: 550 词的申请陈述与助学金申请
+        text: |-
+          Explain in up to 550 words why you want to join. Enter one referee’s name, title and email. The application system emails the reference request to that person.
+
+          You could discuss a relevant course, a site on the itinerary or field experience. If you request a bursary, explain what would prevent you from attending and list other possible awards with approximate amounts.
+        text_zh: |-
+          申请陈述限 550 个英文单词，说明为什么想参加这门课。表格还要求填写推荐人的称谓、姓名和邮箱，系统会自动向对方发出推荐请求。
+
+          可以结合已修课程、行程中感兴趣的遗址或田野经历来写。若申请助学金，请说明参加课程面临的困难，并列出其他可能申请的资助及其大致金额。
+        source_url: https://apply.bsa.ac.uk/s/applications/page/the-archaeology-and-topography-of-greece-summer-school
         identity: bsa-archaeology-topography:2027
         starts: '2027-08-17'
         closes: '2027-03-15'
         portal: https://www.bsa.ac.uk/2026/12/22/the-archaeology-and-topography-of-greece-summer-school-2027/
+      - check: references
+        heading: One endorsement and two course preferences
+        heading_zh: 一名推荐人与两门课程的志愿顺序
         text: |-
-          Ask one referee to endorse your application and notify them before submitting. The application deadline is 15 March 2027.
+          One referee must endorse your application. Contact them before submitting. If you also apply for Crete, the Land of Minos, indicate which course you prefer. The summer school deadline is 15 March 2027.
 
-          You can also apply for Crete, the Land of Minos, but may attend only one course. Unless you specify a preference, BSA considers you for this summer school first and for Crete if unsuccessful.
+          You can attend only one of the two courses. If you leave the preference unspecified, BSA considers the summer school first and then the Crete course if you miss out on the summer school.
         text_zh: |-
-          申请须有一名推荐人支持。请在提交申请前联系推荐人。暑校申请于 2027 年 3 月 15 日截止。
+          申请须有一名推荐人支持，请在提交前联系对方。若同时申请克里特岛课程 Crete, the Land of Minos，可注明首选课程。本暑校的申请截止日为 2027 年 3 月 15 日。
 
-          可同时申请克里特岛课程 Crete, the Land of Minos，但只能参加其中一门。若未在申请中另行说明志愿顺序，学院会先审理本暑校的申请，未获录取时再考虑克里特岛课程。
+          两门课程最多只能参加一门。若未在申请中另行注明志愿顺序，学院会先审理本暑校的申请，未获录取时再考虑克里特岛课程。
         source_url: https://www.bsa.ac.uk/courses/undergraduate-course/
+        identity: bsa-archaeology-topography:2027
+        starts: '2027-08-17'
+        closes: '2027-03-15'
+        portal: https://www.bsa.ac.uk/2026/12/22/the-archaeology-and-topography-of-greece-summer-school-2027/
       - heading: What the £975 fee covers
         heading_zh: 975 英镑包括哪些费用
         check: context
@@ -2306,6 +2346,7 @@ overrides:
 
           学员将进入帕特农神庙内部，考察德尔斐和奥林匹亚的圣地，并在尼米亚的体育场和埃皮达鲁斯的剧场上课。Fitch 实验室还会开设考古科学专题课。
         source_url: https://www.bsa.ac.uk/2026/12/22/the-archaeology-and-topography-of-greece-summer-school-2027/
+    reviewed_form: https://apply.bsa.ac.uk/s/applications/page/the-archaeology-and-topography-of-greece-summer-school
   - url: https://www.anthropology.uga.edu/archaeology-field-school
     identity_key: uga-wormsloe-archaeology:2027
     edition_year: 2027
@@ -6662,54 +6703,70 @@ overrides:
     fields:
       title_zh: IAIFI 人工智能与物理学暑期学校
       detail_sections:
-      - heading: Research background and application link
-        heading_zh: 研究背景与报名入口
-        check: audience
+      - check: audience
+        heading: Working at the intersection of AI and physics
+        heading_zh: 谁适合参加这门课
+        text: |-
+          IAIFI welcomes PhD students and early-career researchers who work on both physics and AI. The school meets in Boston and Cambridge, Massachusetts, from 2 to 6 August 2027.
+
+          Lectures introduce research that connects the two fields. You then work through coding tutorials and collaborate on a hackathon project, applying the ideas from the lectures with other participants.
+        text_zh: |-
+          IAIFI 面向从事物理学与人工智能交叉研究的博士生和职业早期研究人员。课程于 2027 年 8 月 2 日至 6 日在美国马萨诸塞州波士顿和剑桥举行。
+
+          讲座介绍两个领域的交叉研究，随后安排编程课，让学员动手检验课堂上学到的思路。学员还会和同伴组队，在限时协作项目中共同解决问题。
+        source_url: https://iaifi.org/phd-summer-school
         identity: iaifi-summer-school:2027
         starts: '2027-08-02'
         closes: '2027-02-08'
         portal: https://app.smartsheet.com/b/form/01a2424bc24c71c5b55ab1d79fc6fe3c
+      - check: documents
+        heading: Where to apply and how to request childcare
+        heading_zh: 报名入口和托育需求
         text: |-
-          The school welcomes PhD students and early-career researchers whose work connects physics with AI. The Apply link on the school page leads to the form due on 8 February 2027.
+          Use the Smartsheet link under Apply by 8 February 2027. The form at the end of the FAQ is for questions. If you need childcare to attend, you can flag that on your application.
 
-          The programme runs in Boston and Cambridge, Massachusetts, from 2 to 6 August. Lectures introduce the ideas used in coding tutorials. Participants then collaborate on a hackathon project.
+          You can also write to iaifi-summer@mit.edu to discuss childcare. IAIFI offers help coordinating arrangements. Confirm the details with the team before relying on a place.
         text_zh: |-
-          面向研究方向横跨物理学和人工智能的博士生和职业早期研究人员。可从学校页面的 Apply 链接进入申请表，截止日为 2027 年 2 月 8 日。
+          请在 2027 年 2 月 8 日前，从官网「Apply」栏进入 Smartsheet 申请表。页面末尾的另一张表供提问使用。如需托育才能到场，可在申请表中注明。
 
-          8 月 2 日至 6 日在美国马萨诸塞州波士顿和剑桥举行。学员会在编程课上实践讲座中的方法，再组队完成一次限时协作项目。
+          也可以发邮件到 iaifi-summer@mit.edu 商量托育安排。主办方可以协助协调，出行前需要和团队确认具体安排。
         source_url: https://iaifi.org/phd-summer-school
-      - heading: Dorm reimbursement and travel
-        heading_zh: 宿舍费何时报销
-        check: context
         identity: iaifi-summer-school:2027
         starts: '2027-08-02'
         closes: '2027-02-08'
         portal: https://app.smartsheet.com/b/form/01a2424bc24c71c5b55ab1d79fc6fe3c
+      - check: context
+        heading: Dorm reimbursement and the separate workshop
+        heading_zh: 暑校宿舍报销和会后续住
         text: |-
-          IAIFI waives the registration fee and reimburses dorm costs on condition that you attend the school. Accepted students receive dorm booking instructions. Travel is at your own expense.
+          There is no registration fee. IAIFI sends dorm booking details to accepted students. You pay your own travel costs and must attend the school to receive reimbursement for the dorm.
 
-          Budget for the trip and any upfront dorm payment. The reimbursement statement covers the school dorms. Check with the organisers before booking alternative accommodation or extra nights.
+          If you stay for the separate IAIFI Summer Workshop, you may book the same room for the weekend and workshop at your own expense. Include those extra nights when comparing travel plans.
         text_zh: |-
-          免注册费。IAIFI 会向录取者发送宿舍预订说明，实际参加暑校后才能报销宿舍费。往返交通费由个人承担。
+          暑校免注册费，录取后会收到宿舍预订说明。往返交通自理，宿舍费需实际参加暑校后才能报销，请为垫付房费预留预算。
 
-          做预算时请预留交通费和可能需要先垫付的宿舍费。官网列明的是暑校宿舍，若想另订住处或多住几晚，建议预订前先向主办方确认能否报销。
+          如果还想参加随后举办的 IAIFI Summer Workshop，可以续订同一间宿舍。周末和研讨会期间续住的费用由本人承担，比较返程日期时记得把额外的住宿费算进去。
         source_url: https://iaifi.org/phd-summer-school
-      - heading: Meals and childcare during the school
-        heading_zh: 餐食与托育安排
-        check: context
         identity: iaifi-summer-school:2027
         starts: '2027-08-02'
         closes: '2027-02-08'
         portal: https://app.smartsheet.com/b/form/01a2424bc24c71c5b55ab1d79fc6fe3c
+      - check: context
+        heading: Which meals are included?
+        heading_zh: 每天提供哪些餐食
         text: |-
-          The school provides lunch each day, refreshments during breaks and at least one dinner. Allow room in your budget for breakfasts and other evening meals.
+          IAIFI provides lunch each day and serves coffee and snacks during breaks. The summer school also includes at least one dinner.
 
-          If childcare affects your ability to attend, the organisers invite you to raise it in the application or contact the school team to discuss coordination.
+          When estimating food expenses for the five days, allow for breakfast and the remaining evening meals. The school has not specified which evenings will include dinner.
         text_zh: |-
-          暑校每天提供午餐，课间有咖啡和点心，另安排至少一次晚餐。计算餐费时，请为早餐和其余几天的晚餐预留预算。
+          暑校每天提供午餐，课间安排咖啡和点心。主办方还会在暑校期间提供至少一次晚餐。
 
-          如需托育才能到场，可在申请表中说明需求，或直接联系暑校团队商量安排。官网表示可以协助协调，具体安排需另行确认。
+          估算这五天的餐费时，记得给早餐和其余几天的晚餐留出预算。官网的费用说明还没有列出具体哪几晚会提供晚餐。
         source_url: https://iaifi.org/phd-summer-school
+        identity: iaifi-summer-school:2027
+        starts: '2027-08-02'
+        closes: '2027-02-08'
+        portal: https://app.smartsheet.com/b/form/01a2424bc24c71c5b55ab1d79fc6fe3c
   - url: https://trendinafrica.org/trend-camina/the-course/
     identity_key: trend-africa-camina:2027
     edition_year: 2027
@@ -11231,3 +11288,721 @@ overrides:
 
           询价时可说明自己将参加暑校。住宿页还提到了另一个项目 I3SE，预订前请酒店确认优惠价格是否适用于 Bio3Ms 2027 学员。
         source_url: https://bio3ms.kedivim.duth.gr/visa-and-accommodation/
+
+  # Reviewed application instructions for one audited edition only.
+  - url: https://ellis.eu/events/ellis-winter-school-at-unit-trento-2027
+    edition_year: 2027
+    reviewed_facts: c21787ab9e9da8e4a418efc95a7902d1c97fc1c284be3345e8eeec407010deb3
+    application_notes:
+    - heading: Using ConfTool for Brunico
+      heading_zh: 在 ConfTool 完成线下报名
+      check: documents
+      text: |-
+        Use Register Here to reach ConfTool. Create an account on your first visit or sign in to your existing one. For a place in Brunico, complete the in-person registration by 4 January 2027.
+
+        Check your participation and payment details in ConfTool. The organisers list a separate route through ELIZA for ELLIS doctoral students. Check that call’s own dates before relying on it for support.
+      text_zh: |-
+        从项目页点击「Register Here」进入 ConfTool。首次使用需创建账号，已有账号可直接登录。要到布鲁尼科现场参加，请在 2027 年 1 月 4 日前完成线下报名。
+
+        登录后可以核对报名和付款信息。官网还为 ELLIS 博士生单列了 ELIZA 申请入口。有意申请资助的同学请先核对该入口自己的开放时间。
+      source_url: https://elias-ai.eu/event/eliasws2027/
+  - url: https://www.ictp-saifr.org/smcmis2027/
+    edition_year: 2027
+    reviewed_facts: ba84c57f9ef628967bb8b0bc5ffadda010053496778ff182c984971de9b4e6ca
+    application_notes:
+    - check: documents
+      heading: Applying through the SIS portal
+      heading_zh: 如何用 SIS 系统报名
+      text: |-
+        From Registration, follow the online application link to SIS. Sign in and submit the form by 12 January 2027. Poster presenters also need to bring a printed banner to the school.
+
+        The portal offers registration by email or Google. Check the application fields after signing in. The banner requirement applies to presenters on site. It must be at most 1 m wide by 1.5 m long. A4 and A3 sheets are not accepted.
+      text_zh: |-
+        从课程页「Registration」进入 SIS 系统，登录后请在 2027 年 1 月 12 日前提交申请。计划展示海报的学员须将印好的展幅带到现场。
+
+        首次使用 SIS 可用邮箱或 Google 账号注册。请登录后核对申请表中的材料要求。现场展示的海报宽度不得超过 1 米，长度不得超过 1.5 米，主办方不接受 A4 或 A3 纸张。
+      source_url: https://www.ictp-saifr.org/smcmis2027/
+    - check: audience
+      heading: Who can attend in São Paulo?
+      heading_zh: 哪些专业和年级可以参加？
+      text: |-
+        The school welcomes final-year undergraduates, graduate students and postdoctoral researchers. The call includes physics, mathematics, computer science, engineering, biology, immunology and related fields.
+
+        The six days include group projects and practical sessions. Plan to attend from 12 to 17 April at IFT-UNESP in Barra Funda, São Paulo. The venue page gives directions by public transport.
+      text_zh: |-
+        本科毕业年级学生、研究生及博士后均在招生范围内。主办方列出的专业包括物理、数学、计算机科学、工程、生物学、免疫学及相关学科。
+
+        六天课程包含小组项目和实践环节。请预留 4 月 12 日至 17 日到圣保罗参加课程。上课地点是 Barra Funda 区的 IFT-UNESP，官网「Venue」一栏提供公共交通指引。
+      source_url: https://www.ictp-saifr.org/smcmis2027/
+    - check: context
+      heading: What to keep for travel reimbursement
+      heading_zh: 领取差旅支持要保留哪些凭证
+      text: |-
+        There is no registration fee. Funds for travel and local costs are limited. If ICTP-SAIFR arranges or reimburses your flight, bring the boarding pass for your journey to São Paulo to registration.
+
+        After your return flight, email the return boarding pass to secretary@ictp-saifr.org. Send a PDF if you checked in online, or a scan or photo of a paper boarding pass.
+      text_zh: |-
+        课程免注册费，差旅及当地开支的补助有限。若由 ICTP-SAIFR 安排机票或报销费用，请在报到时带上飞往圣保罗的登机牌。
+
+        返程后还须把回程登机牌发到 secretary@ictp-saifr.org。在线值机可发送 PDF 文件，纸质登机牌可以扫描或拍照后发送。
+      source_url: https://www.ictp-saifr.org/smcmis2027/
+  - url: https://eera-ecer.de/seasonschools/eera-summer-school-2027/application-/-cost-/-terms-of-registration
+    edition_year: 2027
+    reviewed_facts: 2b337e568de56a189a81f86e7f6f1fc860e6cfe14a2a4979e807d3098621aa9d
+    application_notes:
+    - check: documents
+      heading: English application and abstract limits
+      heading_zh: 英文申请与摘要各栏词数
+      text: |-
+        Submit an English application in ConfTool by 15 January 2027. Include a research abstract, CV and one endorsement letter. Each part of the abstract has its own word limit.
+
+        Allow up to 100 words for objectives and research questions, 300 for the conceptual framework, 100 for methods and instruments, 100 for findings or expected outcomes, 200 for motivation and 400 for the bibliography.
+      text_zh: |-
+        请在 2027 年 1 月 15 日前通过 ConfTool 用英文申请，提交研究摘要、简历及一封支持信。摘要的六个部分分别有词数上限。
+
+        研究目标与问题限 100 词，概念框架限 300 词，方法与工具限 100 词，结论、发现或预期成果限 100 词，参加动机限 200 词，参考文献限 400 词。
+      source_url: https://eera-ecer.de/seasonschools/eera-summer-school-2027/application-/-cost-/-terms-of-registration
+    - check: references
+      heading: Who can endorse your application?
+      heading_zh: 谁可以写支持信？
+      text: |-
+        Ask a current or former supervisor or another senior staff member for one endorsement letter in English. EERA links to its guidance for the writer next to the letter requirement.
+
+        The 400-word References field in the abstract is for the works you cite. The endorsement letter is a separate part of the application. Send your chosen writer the link to EERA’s guidance when you ask.
+      text_zh: |-
+        现任导师、曾指导过你的导师或其他资深教职人员均可撰写支持信。申请须附一封英文支持信，官网在这项要求旁提供了写作指南。
+
+        摘要中限 400 词的「References」一栏用于列出研究引用的文献。支持信是另一项申请材料。邀请老师写信时，可以一并发去 EERA 提供的指南。
+      source_url: https://eera-ecer.de/seasonschools/eera-summer-school-2027/application-/-cost-/-terms-of-registration
+    - check: audience
+      heading: Research stage and subject fit
+      heading_zh: 研究方向和博士阶段要求
+      text: |-
+        Your work must relate to educational research. EERA particularly welcomes doctoral students in their first two years who want to put participants’ voices and actions at the centre of their research.
+
+        The school concentrates on students from or studying in EERA member countries and welcomes applications from outside Europe. PhD holders may attend in some cases and should explain how the school would support their further research.
+      text_zh: |-
+        研究课题须与教育研究相关。EERA 尤其欢迎博士一、二年级学生，课程关注如何在研究中突出参与者自己的表达和行动。
+
+        学校主要面向来自 EERA 成员国或在这些国家就读的学生，也欢迎欧洲以外的申请人。已获博士学位者在个别情况下也可参加，申请时应说明课程会怎样帮助后续研究。
+      source_url: https://eera-ecer.de/seasonschools/eera-summer-school-2027/application-/-cost-/-terms-of-registration
+    - check: context
+      heading: Budget based on where you live
+      heading_zh: 怎样按现居地估算费用
+      text: |-
+        EERA uses your country of residence for the €60 rate. Check the list and its exceptions. The other rate is €155. Both include tuition, lunches, coffee breaks and social activities.
+
+        With five nights in a single room, EERA estimates €295 or €390 including city tax. Book the hotel separately and budget for travel. Decisions are due on 1 March. Register and pay in full from 2 to 31 March to secure your place.
+      text_zh: |-
+        EERA 依据现居地确定能否享受 60 欧元的优惠价。请逐项查看官网名单和例外地区，其余申请人按 155 欧元缴费。两档费用均含课程、午餐、茶歇和集体活动。
+
+        若另订五晚单人间，校方估算两档总价分别为 295 和 390 欧元，含城市税。酒店自行预订，差旅另计。校方计划于 3 月 1 日通知结果，录取者须在 3 月 2 日至 31 日注册并付清费用以确认名额。
+      source_url: https://eera-ecer.de/seasonschools/eera-summer-school-2027/application-/-cost-/-terms-of-registration
+  - url: https://theneurotech.eu/tnu-winter-school-2027-exploring-behavioural-neuroscience
+    edition_year: 2027
+    reviewed_facts: 49cb13e7bdb0ac99af0f61a74d31856d7862c3ff936c28a0455ea34475c65eab
+    application_notes:
+    - heading: Who submits and who decides
+      heading_zh: 先由本校提名，再由主办校决定
+      check: documents
+      text: |-
+        Log in to Campus+ to apply by 15 January 2027. Your university nominates you and Radboud University makes the final decision. The form can close early if applications fill up.
+
+        Check your university’s nomination timetable first. For help with a submission, the Campus+ listing directs applicants to submissions@theneurotech.eu.
+      text_zh: |-
+        请登录 Campus+，在 2027 年 1 月 15 日前提交申请。所在高校负责提名，最终由拉德堡大学决定是否录取。申请量大时可能提前关闭报名。
+
+        请先向本校确认内部提名时间。遇到提交问题，可联系 Campus+ 项目页列出的 submissions@theneurotech.eu。
+      source_url: https://nteucampus.org/extracurricular-activities/tnu-winter-school-2027-exploring-behavioural-neuroscience
+    - heading: Which institutions are eligible?
+      heading_zh: 哪些学校的师生可以报名
+      check: audience
+      text: |-
+        The call is open to students and staff of NeurotechEU member universities, the University of Debrecen and Western University. Check your institution before starting the application.
+
+        The listing includes bachelor’s, master’s, doctoral and medical students. Only the master’s category has the reduced registration price, so use your current status when budgeting.
+      text_zh: |-
+        项目接受 NeurotechEU 成员高校、德布勒森大学和 Western University 的学生及教职员工申请。填表前可先核对自己所在学校是否符合条件。
+
+        报名页列出的层次包括本科、硕士、博士和医学博士。只有硕士生适用较低的注册费，做预算时请按当前身份计算。
+      source_url: https://nteucampus.org/extracurricular-activities/tnu-winter-school-2027-exploring-behavioural-neuroscience
+    - heading: Payment after acceptance
+      heading_zh: 录取后何时付款
+      check: context
+      text: |-
+        The organisers send the payment link after admission. Master’s students pay €50 and all other participants pay €80.
+
+        Both rates include lunches during the winter school and the group boat outing in Nijmegen on 18 March. The registration page does not list accommodation or travel to Nijmegen among these benefits.
+      text_zh: |-
+        主办方会在录取后发送付款链接。硕士生注册费为 50 欧元，其他参加者为 80 欧元。
+
+        两档费用都包括冬校期间的午餐，以及 3 月 18 日在奈梅亨的集体游船活动。报名页没有把住宿和往返奈梅亨的交通列入费用包含项。
+      source_url: https://nteucampus.org/extracurricular-activities/tnu-winter-school-2027-exploring-behavioural-neuroscience
+  - url: https://ps-econ-summerschool.fr/
+    edition_year: 2027
+    reviewed_facts: bcc2f613dd12bce72c1829bd768ce680dc132767f98dcbbd8f37faccf1d6b33e
+    application_notes:
+    - heading: What to have ready for the online form
+      heading_zh: 网申前要准备什么
+      check: documents
+      text: |-
+        Use Apply now to submit a CV, a short motivation statement, proof of your current academic status and evidence of your latest degree. Indicate your housing preference if applicable.
+
+        Applicants should be ready for graduate economics courses in English. Recent graduates with a relevant bachelor’s degree may be considered if their background includes microeconomics and econometrics.
+      text_zh: |-
+        从「Apply now」进入申请表，准备简历、简短的动机陈述、当前学籍或学术身份证明以及最近取得的学位证明。如需学校安排住宿，填明住宿偏好。
+
+        课程以英语讲授，按经济学研究生水平授课。刚完成相关本科学位的申请人也有机会获考虑，须具备微观经济学和计量经济学基础。
+      source_url: https://ps-econ-summerschool.fr/applications/
+    - heading: When your place is confirmed
+      heading_zh: 录取与注册分两步完成
+      check: context
+      text: |-
+        Successful applicants should hear by 31 January 2027. Complete registration by 1 March. If a fee applies, the school must receive it in full to confirm your place.
+
+        Unconfirmed places can go to applicants on the waiting list. Keep proof of student status, such as a current student card or enrolment certificate, for the fee check.
+      text_zh: |-
+        获录取者预计最迟于 2027 年 1 月 31 日收到通知，须在 3 月 1 日前完成注册。需要缴费的参加者要等校方收到全款，名额才算确认。
+
+        未确认的名额可能转给候补申请人。请备好有效学生证或在读证明等材料，供校方核对收费档次。
+      source_url: https://ps-econ-summerschool.fr/applications/
+    - heading: Which price includes a room?
+      heading_zh: 哪一档费用包含住宿
+      check: context
+      text: |-
+        Université Paris-Saclay students pay no participation fee. External participants pay €900 without a room or €2,000 with accommodation from 4 to 11 July.
+
+        Fees include courses, lunches, coffee breaks and social events. The attendance certificate lists courses and hours. Ask your home institution whether those hours can count towards your degree.
+      text_zh: |-
+        巴黎萨克雷大学本校学生免参加费。校外人员不含住宿为 900 欧元，含住宿为 2,000 欧元，住宿安排覆盖 7 月 4 日至 11 日。
+
+        参加费涵盖课程、午餐、茶歇及社交活动。结业证明会列出所修课程和课时，能否折算为学分须向自己的学校确认。
+      source_url: https://ps-econ-summerschool.fr/applications/
+  - url: https://ibro.org/training-opportunity/srilanka2027/
+    edition_year: 2027
+    reviewed_facts: e379e5859dffe771a345aa9e86426a9c740ef487dd336eea16db7c39be840f1d
+    application_notes:
+    - heading: Find the March application form
+      heading_zh: 找到 3 月这一期的报名表
+      check: documents
+      text: |-
+        Open Apply Here in IBRO’s Key Information box during the application window, 15 December 2026 to 15 January 2027. On the SLIBTEC course list, choose the school running 15–19 March.
+
+        Look for the IBRO Foundation Training School 2027 entry with the 15 January deadline. For questions about the application, the organiser lists slibtec.events@gmail.com.
+      text_zh: |-
+        申请窗口为 2026 年 12 月 15 日至 2027 年 1 月 15 日。从 IBRO 页面顶部「Key Information」栏点击申请链接，在 SLIBTEC 的课程列表中找到 3 月 15 日至 19 日的项目。
+
+        请认准题为「IBRO Foundation Training School 2027」、1 月 15 日截止的条目。报名遇到问题，可联系主办方公布的 slibtec.events@gmail.com。
+      source_url: https://ibro.org/training-opportunity/srilanka2027/
+    - heading: Regional eligibility and attendance
+      heading_zh: 申请地区和参加方式
+      check: audience
+      text: |-
+        The call is for the Asia-Pacific region. IBRO lists undergraduate, master’s and doctoral students, postdoctoral fellows and medical doctors among eligible applicants.
+
+        The five days take place in person in Homagama, Sri Lanka. If you are unsure how the regional condition applies to you, check with the organisers before arranging travel.
+      text_zh: |-
+        项目面向亚太地区。IBRO 列出的申请人包括本科生、硕士生、博士生、博士后和医生。
+
+        五天课程均在斯里兰卡霍马加马现场举行。若不确定所在地区或就读地点是否符合要求，建议安排行程前先向主办方核实。
+      source_url: https://ibro.org/training-opportunity/srilanka2027/
+    - heading: Which expenses are covered?
+      heading_zh: 哪些开支列入支持范围
+      check: context
+      text: |-
+        IBRO lists travel, meals and school fees among covered expenses. It specifies that accommodation and local transport are covered for international students.
+
+        The announcement gives no amount for individual journeys. Ask how tickets and local transfers will be arranged before paying for them yourself.
+      text_zh: |-
+        IBRO 将差旅、餐食和课程费用列入支持范围。住宿和当地交通两项单独注明适用于国际学生。
+
+        公告没有列出每个人可获的交通金额。预订机票或安排当地接送之前，建议先确认由谁购票、是否需要自行垫付。
+      source_url: https://ibro.org/training-opportunity/srilanka2027/
+  - url: https://www.embl.org/about/info/course-and-conference-office/events/ftf27-01/
+    edition_year: 2027
+    reviewed_facts: 5dfa3787f8bbfab47e19f676e53819eb8c739c74d5d7314da28c2f079c1d008c
+    application_notes:
+    - heading: Submit the motivation letter by 18 January
+      heading_zh: 1 月 18 日前别漏交动机信
+      check: documents
+      text: |-
+        After registering, follow the link in the confirmation page or email. Enter your motivation letter in the text box by 18 January 2027. The limit is 2,000 characters excluding spaces.
+
+        The 16 places are assessed only among applicants who submit the letter. Explain how your qualifications and experience fit the course, what you would contribute and what you hope to gain.
+      text_zh: |-
+        注册后，从确认页面或邮件中的链接进入文本框，最迟于 2027 年 1 月 18 日提交动机信。上限为 2,000 个字符，空格不计入。
+
+        本期共 16 个名额，缺少动机信的申请不会进入评审。信中要说明你的经历和资历为何适合这门课、可以为同学带来什么，以及希望从课程中获得什么。
+      source_url: https://www.embl.org/about/info/course-and-conference-office/events/ftf27-01/
+    - heading: What the course fee covers
+      heading_zh: 注册费包含哪些项目
+      check: context
+      text: |-
+        Academic participants and PhD students pay €450. The industry rate is €1,000. The fee includes accommodation, meals, course materials and transfers between the ISG Hotel and the venue.
+
+        Wait for acceptance before paying. The organisers currently accept bank transfers only. Allow roughly three weeks after the deadline for the selection email.
+      text_zh: |-
+        学术机构人员和博士生的注册费为 450 欧元，企业人员为 1,000 欧元。费用包含住宿、餐食、课程材料，以及 ISG 酒店与上课地点之间的接送。
+
+        请等录取后再付款。官网目前只接受银行转账。主办方预计在申请截止后约三周通过邮件通知评审结果。
+      source_url: https://www.embl.org/about/info/course-and-conference-office/events/ftf27-01/
+    - heading: Request support with your letter
+      heading_zh: 提交动机信时一并申请补助
+      check: context
+      text: |-
+        Select the type of assistance you need when submitting your motivation letter. Travel, childcare and accessibility grants are limited. Asking for help does not affect course selection.
+
+        Funding decisions follow the admission results by email. Reviewers consider academic merit, where you work or study, your reasons for requesting help and the effect on your career.
+      text_zh: |-
+        提交动机信时，在系统里选择需要的补助类型。差旅、育儿和无障碍支持补助名额有限。申请补助不会影响课程录取。
+
+        主办方会在录取结果公布后另发邮件通知补助结果。评审会考虑学术表现、就读或工作地点、申请补助的原因，以及课程对职业发展的帮助。
+      source_url: https://www.embl.org/about/info/course-and-conference-office/events/ftf27-01/
+  - url: https://lasp.colorado.edu/reu/
+    edition_year: 2027
+    reviewed_facts: d99da3df49881b5312394ff62cfcde4b830fb7c7a04eb48e591cabffb9694003
+    application_notes:
+    - check: audience
+      heading: Autumn enrolment and the submission deadline
+      heading_zh: 秋季学籍与申请截止时间
+      text: |-
+        The 2027 call requires US citizenship, US national status or permanent residence, plus enrolment in a bachelor’s or associate degree programme in autumn 2027.
+
+        Submit by 11:59 pm US Eastern time on 24 January 2027, or 9:59 pm Mountain time that evening. The ten weeks in Boulder start with a school in solar and space physics and end with a research presentation.
+      text_zh: |-
+        按 2027 届招生公告，申请人须为美国公民、美国国民或永久居民，且在 2027 年秋季仍就读于学士或副学士学位课程。
+
+        申请截止时间为 2027 年 1 月 24 日美国东部时间 23:59，同日山地时间 21:59。在博尔德的十周从太阳与空间物理暑校开始，以研究成果汇报结束。
+      source_url: https://lasp.colorado.edu/reu/
+    - check: documents
+      heading: Transcript and three short essays
+      heading_zh: 成绩单和三道短文题
+      text: |-
+        Complete the NSF registration form in ETAP and prepare a transcript and three essays. List relevant upper-level courses, including those you will finish before summer, and describe your coding experience.
+
+        Explain which Boulder projects interest you, how the opportunity would advance your goals beyond what your school offers, and how you persisted and tried a new approach when facing a setback.
+      text_zh: |-
+        在 NSF ETAP 完成注册表，准备成绩单和三篇短文。列出相关高年级课程，包括暑期前将修完的课程，并如实说明编程经历。
+
+        三道题分别请你说明对博尔德哪些研究方向或团队感兴趣，这段经历能提供哪些本校缺少的机会并帮助你实现目标，以及你曾如何在遇到困难时坚持尝试新办法。
+      source_url: https://lasp.colorado.edu/reu/frequently-asked-questions/
+    - check: references
+      heading: How the two referees respond
+      heading_zh: 两位推荐人如何提交
+      text: |-
+        List two referees who know your work. After you apply, the programme emails them individually with a reference survey and its deadline. Follow up with both referees.
+
+        Choose people who can comment on how you work or describe your studies and research. If exceptional circumstances prevent a referee from replying on time, contact the programme team.
+      text_zh: |-
+        请填写两位熟悉你的学习或工作情况的推荐人。提交申请后，项目方会分别发邮件给他们，说明如何填写推荐问卷和提交期限。请跟进两人是否按时回复。
+
+        推荐人最好能具体说明你的工作态度、学业表现或研究能力。如果遇到特殊情况，推荐人无法在邮件规定的期限内提交，请及时联系项目团队。
+      source_url: https://lasp.colorado.edu/reu/frequently-asked-questions/
+    - check: context
+      heading: Working dates, housing and stipend
+      heading_zh: 到岗日期、住宿与津贴
+      text: |-
+        Plan for ten full-time weeks between late May and early August. Exact dates depend on housing availability and come with the offer. The FAQ estimates about US$700 per week, paid every two weeks.
+
+        The estimate may change. The programme provides campus housing or a fixed housing allowance, a travel allowance for getting to and from Boulder and help with initial transport or food expenses.
+      text_zh: |-
+        请在 5 月下旬到 8 月上旬之间预留十周全职时间。具体日期取决于住宿安排，会随录取邮件通知。官网常见问题页预估每周津贴约 700 美元，每两周发放一次。
+
+        津贴标准尚未最终确定。项目提供校内住宿或定额住房补贴，另有往返博尔德的定额交通补贴，以及用于抵达初期当地交通或餐食的安顿补贴。
+      source_url: https://lasp.colorado.edu/reu/frequently-asked-questions/
+  - url: https://springai.ktiml.mff.cuni.cz/
+    edition_year: 2027
+    reviewed_facts: 0e5e3b17a0cb8c2adf151ff69b9d58f0b526ce3ddbb2b71c2253e53e60bc94b9
+    application_notes:
+    - check: documents
+      heading: What to put in your application email
+      heading_zh: 申请邮件要写什么
+      text: |-
+        Email springai@ktiml.mff.cuni.cz by 31 January 2027 with your CV, a short introduction and the topic you would present at a workshop. You can suggest work of your own or a paper you have read.
+
+        In your introduction, explain your background, research interests, reasons for attending and how you found the school. You can suggest several papers if you are unsure. The organisers can help narrow the choice.
+      text_zh: |-
+        请在 2027 年 1 月 31 日前将简历、简短自我介绍和拟在工作坊报告的题目发至 springai@ktiml.mff.cuni.cz。可以讲自己的研究，也可以介绍读过的一篇论文。
+
+        自我介绍要写明个人背景、研究兴趣、参加动机，以及从哪里得知这个项目。还没选定论文时，可在邮件中列出几个备选题目，请主办方协助筛选。
+      source_url: https://springai.ktiml.mff.cuni.cz/
+    - check: audience
+      heading: How students are selected
+      heading_zh: 不同年级如何参与选拔
+      text: |-
+        The school welcomes students from undergraduate to doctoral level at institutions in Prague and elsewhere. Selection depends on your theoretical background and readiness to read recent AI research.
+
+        The organisers plan to send decisions on 15 February. If you need a decision sooner, explain this in your application. They will try to help but cannot provide invitation letters or visa support documents.
+      text_zh: |-
+        从本科生到博士生都可申请，不限于布拉格本地院校的学生。名额有限，主办方会考察理论基础，以及读懂人工智能领域近期研究论文的能力。
+
+        主办方计划于 2 月 15 日通知结果。如需提前获知决定，可在申请邮件中说明，主办方会尽量协调。国际申请人请留意，学校无法提供邀请函或其他签证支持文件。
+      source_url: https://springai.ktiml.mff.cuni.cz/
+    - check: context
+      heading: Preparing a workshop presentation
+      heading_zh: 怎样准备工作坊报告
+      text: |-
+        Each student gives a presentation. The school schedules about three talks a day and reserves 60 minutes per talk. Prepare to present in English and consult the organisers if this poses a difficulty.
+
+        If your chosen paper has not been discussed with a member of the department, check it with the organisers first. A projector and whiteboard are available. You can bring slides on your laptop or USB drive, or email them in advance.
+      text_zh: |-
+        每名学生都要作报告。学校每天安排约三场，每场预留 60 分钟。报告应使用英语，若用英语报告有明显困难，请先与主办方沟通。
+
+        如果所选论文尚未与该系老师讨论过，请先找主办方确认。现场可用投影仪和白板。可以用自己的电脑放映幻灯片、用 U 盘带去文件，或事先发送给主办方。
+      source_url: https://springai.ktiml.mff.cuni.cz/
+    - check: context
+      heading: Confirming a place and reaching the venue
+      heading_zh: 确认名额与往返交通
+      text: |-
+        Accepted students pay a non-refundable registration fee of 500 Kč in advance to confirm their place. The acceptance email contains payment instructions. The school covers meals and accommodation.
+
+        The school takes place at Patejdlova bouda in the Krkonoše mountains from 13 to 18 April. A return bus service from Prague is included. Plan your own journey to Prague and wait for the detailed bus timetable before booking connections.
+      text_zh: |-
+        录取后须按通知邮件中的说明预付 500 捷克克朗注册费，才能确认名额。注册费不可退，住宿和餐食无需另付费。
+
+        课程于 4 月 13 日至 18 日在捷克克尔科诺谢山脉的 Patejdlova bouda 举行。学校提供往返布拉格和会场的巴士，前往布拉格的行程需单独安排，预订接驳车次前请先核对校车时刻。
+      source_url: https://springai.ktiml.mff.cuni.cz/
+  - url: https://sustainera.tlu.ee/applications-open-sustainera-summer-school-2027/
+    edition_year: 2027
+    reviewed_facts: 0c9584ae6025e9722ad4e26d9808ae14392d4969dda99688986144a34590cfe5
+    application_notes:
+    - heading: What the selection committee looks for
+      heading_zh: 申请中要说清哪些问题
+      check: documents
+      text: |-
+        Submit the form under Apply Now by 1 February 2027. Describe how your doctoral research relates to sustainability and social change, and what the school would help you do next.
+
+        The committee looks for doctoral students at universities participating in the Baltic University Programme. It also considers motivation and aims for a mix of disciplines, research topics and countries.
+      text_zh: |-
+        请在 2027 年 2 月 1 日前从「Apply Now」提交表格。说明你的博士研究和可持续发展、社会生态转型有什么联系，以及这次暑校能帮你推进哪部分研究。
+
+        评审会核对申请人是否在波罗的海大学计划（BUP）的参与高校攻读博士，也会考虑申请动机，并兼顾学科、研究主题和国家背景的多样性。
+      source_url: https://sustainera.tlu.ee/applications-open-sustainera-summer-school-2027/
+    - heading: After the application deadline
+      heading_zh: 录取后还要确认名额
+      check: context
+      text: |-
+        Tallinn University plans to send decisions on 15 March. If you receive an offer, confirm your place by 15 April. A compulsory online orientation follows on a date still to be announced.
+
+        Prepare a 20–30 minute presentation in English on your research so far. You will share it in a small group during the first two days. Completing the school earns a certificate and two ECTS credits.
+      text_zh: |-
+        塔林大学计划在 3 月 15 日通知申请结果。收到录取通知后，须在 4 月 15 日前确认参加。开课前还有一次必须参加的线上说明会，日期另行公布。
+
+        请提前准备一场 20 至 30 分钟的英文报告，介绍自己的研究进展。暑校前两天会分小组交流并给出反馈。完成课程后可获得结业证书和 2 个 ECTS 学分。
+      source_url: https://sustainera.tlu.ee/applications-open-sustainera-summer-school-2027/
+    - heading: What the host pays for
+      heading_zh: 去塔林需要准备哪些开销
+      check: context
+      text: |-
+        There is no attendance fee. The host covers lunches and excursions. You will need to arrange and pay for your journey to Tallinn and accommodation during the school.
+
+        The organisers suggest asking your home university about an Erasmus mobility grant. Check the application process and timing there before booking your trip.
+      text_zh: |-
+        暑校免参加费，主办方承担午餐和集体外出活动费用。前往塔林的交通和暑校期间的住宿需要自己安排并支付。
+
+        主办方建议向所在高校申请 Erasmus 交流补助。各校有自己的办理流程和时间安排，订票前可先向本校负责国际交流的部门确认。
+      source_url: https://sustainera.tlu.ee/applications-open-sustainera-summer-school-2027/
+  - url: https://www.ictp-saifr.org/claf-saifr-lasnpa2027/
+    edition_year: 2027
+    reviewed_facts: 0983621ffd76fa8844cb7c95cd6e79c319f81d17e23d21e1a690c6c326475e91
+    application_notes:
+    - check: documents
+      heading: Application and poster requirements
+      heading_zh: 申请入口和海报规格
+      text: |-
+        Use the Registration link to apply through SIS by 2 February 2027. Check that the form is for the 3–14 May neutrino school. SIS accepts an email account or Google sign-in.
+
+        Check the form after signing in for the list of application materials. If you present a poster in São Paulo, bring a printed banner up to 1 m wide and 1.5 m long. The organisers do not accept A4 or A3 sheets.
+      text_zh: |-
+        从官网「Registration」栏进入 SIS，确认所选项目为 5 月 3 日至 14 日的中微子学校。可用邮箱或 Google 账号登录，申请截止日为 2027 年 2 月 2 日。
+
+        请登录后核对表内的材料清单。若要在圣保罗展示海报，须自带印好的展幅，最大宽度为 1 米，最大长度为 1.5 米。主办方不接受 A4 或 A3 纸张。
+      source_url: https://www.ictp-saifr.org/claf-saifr-lasnpa2027/
+    - check: audience
+      heading: Who the school aims to reach
+      heading_zh: 招生对象与地区侧重
+      text: |-
+        The school focuses on final-year undergraduates, graduate students and early-career researchers in Latin America, bringing together particle physics and astrophysics.
+
+        The organisers emphasise the region’s contributions to neutrino research. The public call does not specify a nationality rule. Applicants based elsewhere may want to confirm eligibility before arranging travel.
+      text_zh: |-
+        本届重点面向拉丁美洲的本科毕业年级学生、研究生和青年研究人员，课程横跨粒子物理与天体物理。
+
+        主办方特别介绍了拉美团队在中微子研究中的贡献。公开招生页没有列出具体国籍限制，在其他地区学习或工作的申请人可在安排行程前向主办方核实资格。
+      source_url: https://www.ictp-saifr.org/claf-saifr-lasnpa2027/
+    - check: context
+      heading: From reactor experiments to cosmic sources
+      heading_zh: 两周课程如何衔接
+      text: |-
+        The first week covers particle physics, neutrino theory and experiments. Seminars and practical sessions draw on the CONNIE reactor experiment and the DUNE accelerator experiment.
+
+        In week two, the focus shifts to neutrinos from the Sun and supernovae, ultra-high energies and multi-messenger astronomy. The programme also lists a session on radio detection.
+      text_zh: |-
+        第一周从粒子物理和中微子理论讲到实验研究，研讨与实践环节会涉及 CONNIE 反应堆中微子实验和 DUNE 加速器中微子实验。
+
+        第二周转向天体物理，讨论太阳和超新星产生的中微子，以及超高能中微子与多信使天文学。课程还单列了利用无线电信号探测中微子的专题。
+      source_url: https://www.ictp-saifr.org/claf-saifr-lasnpa2027/
+    - check: context
+      heading: Budgeting for a two-week stay
+      heading_zh: 两周的住宿和差旅怎么安排
+      text: |-
+        The school charges no registration fee. Support for travel and local expenses is limited. The hotel named on the school page is for participants whose rooms ICTP-SAIFR has agreed to provide.
+
+        If ICTP-SAIFR provides or reimburses your flights, bring the outbound boarding pass to registration and email the return pass to secretary@ictp-saifr.org as a PDF, scan or photo.
+      text_zh: |-
+        本届免注册费，差旅和当地开支的补助有限。官网列出的酒店供已获 ICTP-SAIFR 住宿安排的学员入住。做两周的预算前，请先确认自己是否在安排范围内。
+
+        如由 ICTP-SAIFR 提供或报销机票，报到时请带上去程登机牌，返程后将回程登机牌以 PDF、扫描件或照片形式发到 secretary@ictp-saifr.org。
+      source_url: https://www.ictp-saifr.org/claf-saifr-lasnpa2027/
+  - url: https://indico.ictp.it/event/11419
+    edition_year: 2027
+    reviewed_facts: 27ee8aecd872ddba58b17dcce15bc665af3a222e1a560a5527533961a875b2f7
+    application_notes:
+    - check: documents
+      heading: Which deadline applies to you?
+      heading_zh: 先核对自己适用的截止日
+      text: |-
+        Use Apply here for SMR 4345 by 15 February 2027 if you need neither financial nor visa support from ICTP. The deadline for either type of support was 15 December 2026.
+
+        ICTP encourages applicants to submit a poster abstract and provides files under Abstract Templates. The notice treats a poster as optional. Questions about the application can go to smr4345@ictp.it.
+      text_zh: |-
+        如果无需 ICTP 提供经费或签证支持，请在 2027 年 2 月 15 日前从 SMR 4345 页面点击「Apply here」申请。需要其中任一项支持的申请已于 2026 年 12 月 15 日截止。
+
+        校方鼓励申请人提交海报摘要，可从「Abstract Templates」下载模板。公告未将海报列为申请必交项。报名问题可发至 smr4345@ictp.it。
+      source_url: https://indico.ictp.it/event/11419
+    - check: audience
+      heading: Background for the lectures
+      heading_zh: 听课前需要哪些基础
+      text: |-
+        ICTP and Italy’s National Institute for Nuclear Physics organise this spring school for theoretical physicists and mathematicians who already know quantum field theory, general relativity and string theory.
+
+        The programme centres on teaching lectures by researchers in string theory and quantum field theory. ICTP identifies three areas of prior knowledge but does not specify a particular year of study in the call.
+      text_zh: |-
+        ICTP 与意大利国家核物理研究所（INFN）共同举办本届春校，面向已掌握量子场论、广义相对论和弦论基础的理论物理学者及数学研究者。
+
+        课程以弦论和量子场论研究者主讲的教学讲座为主。判断自己能否跟上课程时，可先对照这三方面的知识储备。招生公告没有指定必须处于哪个年级。
+      source_url: https://indico.ictp.it/event/11419
+    - check: context
+      heading: On-site arrangements and costs
+      heading_zh: 线下听课与出行预算
+      text: |-
+        The school runs from 5 to 9 April 2027 in the Budinich Lecture Hall at ICTP, Strada Costiera 11, Trieste. The published lecturer list is provisional.
+
+        There is no registration fee. For the February application round, budget separately for travel, accommodation and meals. ICTP’s limited grant scheme belongs to the earlier application round.
+      text_zh: |-
+        春校于 2027 年 4 月 5 日至 9 日在意大利的里雅斯特举行。上课地点为 ICTP 的 Budinich 报告厅，地址是 Strada Costiera 11。官网列出的讲师名单尚未最终确定。
+
+        本届免收注册费。按 2 月截止日申请的同学，请自行预算往返交通、住宿和餐食。官网提到的少量参会补助适用较早的申请批次。
+      source_url: https://indico.ictp.it/event/11419
+  - url: https://indico.ictp.it/event/11444
+    edition_year: 2027
+    reviewed_facts: fe3d836e614d6facb5ea965a4cdac31a6fad851f911b62079ec15cf4c21fb56d
+    application_notes:
+    - check: documents
+      heading: School application and workshop abstract
+      heading_zh: 暑校申请与研讨会摘要分开提交
+      text: |-
+        Use Apply here on the ICTP page for school SMR 4370 by 5 March 2027. If you want to give a talk or present a poster at the workshop, apply separately to the workshop and upload your abstract there.
+
+        All school participants attend the workshop. The link in the Abstract submission paragraph leads to the separate call for presenters. Direct questions about the school to smr4370@ictp.it.
+      text_zh: |-
+        请在 2027 年 3 月 5 日前从 ICTP 的 SMR 4370 暑校页面点击「Apply here」申请。想在同期研讨会作口头报告或展示海报，还须另交一份研讨会申请，并在那份表格中上传摘要。
+
+        暑校已安排学员参加研讨会。准备展示研究成果的同学，可在暑校页面的「Abstract submission」段落找到研讨会申请入口。暑校报名问题可联系 smr4370@ictp.it。
+      source_url: https://indico.ictp.it/event/11444
+    - check: context
+      heading: How atmospheric waves shape extreme weather
+      heading_zh: 从大气波动到极端天气
+      text: |-
+        How can a disturbance far away influence a local heatwave or drought? The school traces connections between the tropics and higher latitudes through atmospheric waves.
+
+        The lectures cover Rossby wave breaking, blocking and resonance. In practical sessions, participants learn to analyse waves and work in groups on problems such as the links between circulation patterns and extreme weather.
+      text_zh: |-
+        远处的大气扰动如何影响本地的热浪或干旱？暑校从热带和热带以外地区的大气波动讲起，讨论相距很远的地区之间如何发生联系。
+
+        讲座涉及罗斯贝波破碎、大气阻塞和波共振。学员还会练习分析大气波动，再分组研究选定的问题。环流变化与极端天气之间的联系是课程的重点之一。
+      source_url: https://indico.ictp.it/event/11444
+    - check: context
+      heading: Attendance grants and the Trieste venue
+      heading_zh: 参会补助和上课地点
+      text: |-
+        Registration is free. ICTP has a limited number of attendance grants and gives priority to participants from developing countries. The notice does not specify an amount or list which expenses each grant covers.
+
+        Classes run from 12 to 23 July at the Giambiagi and Kastler lecture halls in the Adriatico Guest House in Grignano, Trieste. The venue listing alone does not confirm a room booking.
+      text_zh: |-
+        暑校免注册费。ICTP 的参会补助名额有限，优先考虑来自发展中国家的学员。公告没有列出每人可获金额，也未逐项说明补助覆盖哪些开支。
+
+        7 月 12 日至 23 日在意大利的里雅斯特 Grignano 地区的 Adriatico Guest House 上课，教室为 Giambiagi 和 Kastler 两个报告厅。这里是授课地点，是否安排住宿需另行确认。
+      source_url: https://indico.ictp.it/event/11444
+  - url: https://www.ictp-saifr.org/sarlw2027/
+    edition_year: 2027
+    reviewed_facts: 66f7163b29ec728f8e24768b6b5289f80987781cd8547f4928c21664f19af13e
+    application_notes:
+    - check: documents
+      heading: Choosing the school application
+      heading_zh: 同名课程和研讨会如何区分
+      text: |-
+        For the 14–18 June school, follow Registration to the SIS application and submit by 16 March 2027. The workshop with the same title runs the following week, 21–25 June.
+
+        SIS lets you sign in with an email address or a Google account. Check the school dates on the form. If you present a poster, bring a printed banner no larger than 1 m wide by 1.5 m long. A4 and A3 sheets are not accepted.
+      text_zh: |-
+        申请 6 月 14 日至 18 日的课程，请从「Registration」进入 SIS，于 2027 年 3 月 16 日前提交。6 月 21 日至 25 日是另行举办的同名研讨会。
+
+        可用邮箱或 Google 账号登录 SIS。填表时请核对课程日期。若有海报展示，须自带印好的展幅，宽度不超过 1 米、长度不超过 1.5 米，主办方不接受 A4 或 A3 纸张。
+      source_url: https://www.ictp-saifr.org/sarlw2027/
+    - check: audience
+      heading: Background and lecture topics
+      heading_zh: 听课基础和三组讲座
+      text: |-
+        The organisers encourage graduate students and early-career researchers with a foundation in field theory and general relativity to apply. The lectures compare three ways of modelling gravitational waves.
+
+        Leor Barack covers gravitational self-force, Luc Blanchet the post-Newtonian approach and Rodolfo Russo the post-Minkowskian approach. Each addresses a different way to study the gravitational two-body problem.
+      text_zh: |-
+        主办方鼓励具备场论和广义相对论基础的研究生及青年研究人员申请。课程聚焦引力波建模，比较三种处理引力二体问题的思路。
+
+        Leor Barack 讲授引力自作用力方法，Luc Blanchet 讲授后牛顿近似，Rodolfo Russo 讲授后闵可夫斯基近似。课程着重讨论这三种方法之间的联系。
+      source_url: https://www.ictp-saifr.org/sarlw2027/
+    - check: context
+      heading: Venue and travel expenses
+      heading_zh: 报到地点与差旅费用
+      text: |-
+        Classes take place in the IFT-UNESP Auditorium in São Paulo. Registration is free, with limited help for travel and local expenses. Confirm any room allocation with the institute before booking.
+
+        If ICTP-SAIFR arranges or reimburses your flights, bring your boarding pass to registration. Send the return boarding pass to secretary@ictp-saifr.org after the trip as a PDF, scan or photo.
+      text_zh: |-
+        课程在圣保罗的 IFT-UNESP 报告厅举行。学校免注册费，差旅和当地开支的资助有限。订房前，请先向主办方确认是否已为你安排住宿。
+
+        机票由 ICTP-SAIFR 安排或报销的学员，报到时须出示去程登机牌。行程结束后，请将回程登机牌的 PDF、扫描件或照片发到 secretary@ictp-saifr.org。
+      source_url: https://www.ictp-saifr.org/sarlw2027/
+  - url: https://mcdmsummerschool.agh.edu.pl/
+    edition_year: 2027
+    reviewed_facts: 0c2dfec4261c8e93508bdf5965f628ea6b248300e035f2d79ddb248194d469a2
+    application_notes:
+    - check: documents
+      heading: Five items for the application
+      heading_zh: 申请要准备哪五项材料
+      text: |-
+        Register in the event system and apply by 31 March 2027. Prepare the form, a motivation letter, a CV with a photo, one recommendation from your research supervisor and a poster proposal.
+
+        The poster proposal should connect a question in your discipline with multiple criteria decision analysis or decision making. Look for an email confirming submission. The school plans to send decisions by 9 April, followed by registration instructions for successful applicants.
+      text_zh: |-
+        请在活动系统注册，最迟于 2027 年 3 月 31 日提交申请。准备申请表、动机信、附照片的简历、科研导师的一封推荐信和海报选题说明。
+
+        海报选题要把本学科的问题与多准则决策分析或多准则决策联系起来。提交后请查看确认邮件。校方计划在 4 月 9 日前通知录取结果，随后向录取者发送正式注册指南。
+      source_url: https://mcdmsummerschool.agh.edu.pl/
+    - check: references
+      heading: What your supervisor needs to confirm
+      heading_zh: 申请补助时导师还须确认什么
+      text: |-
+        All applicants need a recommendation from their research supervisor. If you need financial support, say so in your application and ask your supervisor to confirm the need.
+
+        Additional assistance depends on available funds and is for selected applicants with little institutional support. The school gives particular consideration to those from countries with fewer opportunities for international academic mobility.
+      text_zh: |-
+        每位申请人都要提交科研导师的推荐信。若还需要经济补助，请在申请中明确提出，并请导师确认你确有经济需要。
+
+        额外补助视经费情况而定，只提供给部分所在单位资助有限的申请人。主办方会特别考虑来自国际学术交流机会较少国家的申请人。
+      source_url: https://mcdmsummerschool.agh.edu.pl/
+    - check: audience
+      heading: Who the 50 places are for
+      heading_zh: 50 个名额面向哪些人
+      text: |-
+        The school at AGH University of Krakow is primarily for PhD candidates. A small number of outstanding master’s students and early-career researchers may also join. The cohort is capped at 50.
+
+        Lectures and workshops explore how to weigh several criteria in a decision. Practical sessions give participants a chance to use computational tools and discuss how a model can inform a real decision.
+      text_zh: |-
+        克拉科夫 AGH 大学的暑校以博士生为主要招生对象，另可能录取少量优秀硕士生和青年研究人员。本届最多招收 50 人。
+
+        讲座和工作坊围绕如何在一项决策中权衡多项标准展开。学员可以在实践课上使用计算工具，讨论怎样把决策模型应用到现实问题中。
+      source_url: https://mcdmsummerschool.agh.edu.pl/
+    - check: context
+      heading: Registration, lodging and cancellations
+      heading_zh: 录取后的缴费、住宿和退费
+      text: |-
+        Provisional registration dates are 1 May for the €900 rate and 21 May for the €1,200 rate. Cancellations before 15 June qualify for a 50% refund. No refund is due from 15 June.
+
+        The fee covers a shared twin dorm room from check-in on 18 July to check-out on 30 July, breakfasts, lunches, coffee breaks, course materials and social activities. Classes start on 19 July.
+      text_zh: |-
+        录取后的注册日期暂定为早鸟档 5 月 1 日截止，收费 900 欧元，晚期档 5 月 21 日截止，收费 1,200 欧元。6 月 15 日之前取消可退一半，6 月 15 日起不再退款。
+
+        费用包括双人宿舍、早餐、午餐、茶歇、课程材料和集体活动。课程 7 月 19 日开始，宿舍可提前一天于 7 月 18 日入住，7 月 30 日退房。
+      source_url: https://mcdmsummerschool.agh.edu.pl/
+  - url: https://www.embl.org/about/info/course-and-conference-office/events/lef27-01/
+    edition_year: 2027
+    reviewed_facts: fd1ac6d98aab17d296c1b22e4bf7e0db6790f90785bf0c7f9ab668f0609cdcfd
+    application_notes:
+    - heading: Submit the motivation letter by 5 April
+      heading_zh: 4 月 5 日前别漏交动机信
+      check: documents
+      text: |-
+        After registering, follow the link in the confirmation page or email. Enter your motivation letter in the text box by 5 April 2027. The limit is 2,000 characters excluding spaces.
+
+        The 20 places are assessed only among applicants who submit the letter. Explain how your qualifications and experience fit the course, what you would contribute and what you hope to gain.
+      text_zh: |-
+        注册后，从确认页面或邮件中的链接进入文本框，最迟于 2027 年 4 月 5 日提交动机信。上限为 2,000 个字符，空格不计入。
+
+        本期共 20 个名额，缺少动机信的申请不会进入评审。信中要说明你的经历和资历为何适合这门课、可以为同学带来什么，以及希望从课程中获得什么。
+      source_url: https://www.embl.org/about/info/course-and-conference-office/events/lef27-01/
+    - heading: Book your own accommodation
+      heading_zh: 住宿与往返交通自理
+      check: context
+      text: |-
+        Academic participants and PhD students pay €550. The industry rate is €1,050. The fee covers meals, breaks and materials. Book and pay for travel and accommodation yourself.
+
+        Wait for the acceptance email before paying. The organisers aim to send decisions about three weeks after the motivation letter deadline. A visa support letter is included in registration.
+      text_zh: |-
+        学术机构人员和博士生的注册费为 550 欧元，企业人员为 1,050 欧元。费用包含餐食、茶歇和课程材料。住宿和差旅需自己预订并支付。
+
+        请收到录取邮件后再付款。主办方计划在动机信截止约三周后发送评审结果，完成注册的学员还可以获得签证申请支持信。
+      source_url: https://www.embl.org/about/info/course-and-conference-office/events/lef27-01/
+    - heading: Request support with your letter
+      heading_zh: 提交动机信时一并申请补助
+      check: context
+      text: |-
+        Select the type of assistance you need when submitting your motivation letter. Registration fee waivers, travel grants and childcare grants are limited. Asking for help does not affect course selection.
+
+        The organisers announce awards separately after selection. Even with a waiver, you must first pay to confirm your place. The waiver covers the registration amount already paid.
+      text_zh: |-
+        提交动机信时，在系统里选择需要的补助类型。注册费减免、差旅和育儿补助名额有限。申请补助不会影响课程录取。
+
+        录取结果公布后，主办方会另发邮件通知资助结果。即使获批注册费减免，也须先缴费确认名额，再由减免款抵补已支付的注册费。
+      source_url: https://www.embl.org/about/info/course-and-conference-office/events/lef27-01/
+  - url: https://www.embl.org/about/info/course-and-conference-office/events/iso27-01/
+    edition_year: 2027
+    reviewed_facts: 255257193b07256d885f6f24d82850291746ae1b192a528543ee62c969464291
+    application_notes:
+    - heading: Submit the motivation letter by 23 May
+      heading_zh: 5 月 23 日前别漏交动机信
+      check: documents
+      text: |-
+        After registering, follow the link in the confirmation page or email. Enter your motivation letter in the text box by 23 May 2027. The limit is 1,500 characters excluding spaces.
+
+        The 16 places are assessed only among applicants who submit the letter. Explain how your qualifications and experience fit the course, what you would contribute and what you hope to gain.
+      text_zh: |-
+        注册后，从确认页面或邮件中的链接进入文本框，最迟于 2027 年 5 月 23 日提交动机信。上限为 1,500 个字符，空格不计入。
+
+        本期共 16 个名额，缺少动机信的申请不会进入评审。信中要说明你的经历和资历为何适合这门课、可以为同学带来什么，以及希望从课程中获得什么。
+      source_url: https://www.embl.org/about/info/course-and-conference-office/events/iso27-01/
+    - heading: What the course fee covers
+      heading_zh: 注册费包含哪些项目
+      check: context
+      text: |-
+        Academic participants and PhD students pay €550. The industry rate is €1,000. The fee includes accommodation, meals, course materials and transfers between the ISG Hotel and the venue.
+
+        Wait for the acceptance email before paying. The organisers aim to send decisions about three weeks after the motivation letter deadline. A visa support letter is included in registration.
+      text_zh: |-
+        学术机构人员和博士生的注册费为 550 欧元，企业人员为 1,000 欧元。费用包含住宿、餐食、课程材料，以及 ISG 酒店与上课地点之间的接送。
+
+        请收到录取邮件后再付款。主办方计划在动机信截止约三周后发送评审结果，完成注册的学员还可以获得签证申请支持信。
+      source_url: https://www.embl.org/about/info/course-and-conference-office/events/iso27-01/
+    - heading: Request support with your letter
+      heading_zh: 提交动机信时一并申请补助
+      check: context
+      text: |-
+        Select the type of assistance you need when submitting your motivation letter. Travel, childcare and accessibility grants are limited. Asking for help does not affect course selection.
+
+        Funding decisions follow the admission results by email. Reviewers consider academic merit, where you work or study, your reasons for requesting help and the effect on your career.
+      text_zh: |-
+        提交动机信时，在系统里选择需要的补助类型。差旅、育儿和无障碍支持补助名额有限。申请补助不会影响课程录取。
+
+        主办方会在录取结果公布后另发邮件通知补助结果。评审会考虑学术表现、就读或工作地点、申请补助的原因，以及课程对职业发展的帮助。
+      source_url: https://www.embl.org/about/info/course-and-conference-office/events/iso27-01/

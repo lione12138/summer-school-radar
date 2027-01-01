@@ -12,6 +12,7 @@ from .application_requirements import requirements
 from .application_support import ExpenseNote, current_award, labelled_support, matching_support
 from .application_travel import travel_note
 from .detail_content import reviewed_notes
+from .nomination_instructions import nomination_instructions
 from .financial_normalization import financial_terms, stipend_and_travel_cap
 from .funding_edition import funding_evidence_problem
 from .models import Candidate
@@ -108,6 +109,8 @@ def application_checklist(
         add("aid", (en, zh), source)
     rows.extend(requirements(candidate, evidence, eligibility))
     notes = reviewed_notes(candidate)
+    if nomination := nomination_instructions(candidate):
+        notes["documents"] = nomination
     for key in ("documents", "references"):
         if key in notes and not any(row["key"] == key for row in rows):
             en, zh, source = notes[key]

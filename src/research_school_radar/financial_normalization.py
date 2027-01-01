@@ -422,6 +422,91 @@ def academic_tariffs(terms: FinancialTerms, quote: str) -> tuple[str, str] | Non
     return None
 
 
+def course_tariff(terms: FinancialTerms, quote: str) -> tuple[str, str] | None:
+    """Read the complete tariff once for both the checklist and the summary."""
+    fee, options = terms.participation_fee, terms.fee_options
+    # A normalized single price may be just one row of the actual fee table.
+    # Accept only a complete tariff or a fully understood continuation.
+    if match := re.fullmatch(r"Academia €([1-9]\d{0,5}) PhD Student €([1-9]\d{0,5}) Industry €([1-9]\d{0,5})", quote, re.I):
+        if (terms.fee_eur == int(match[1]) and
+                (fee == f"€{match[1]}" or fee == quote and len(options) == 3
+                 and all(o.currency == "EUR" and o.amount == int(n) for o, n in zip(options, match.groups())))):
+            return (f"Academia €{match[1]} · PhD students €{match[2]} · Industry €{match[3]}",
+                    f"学术人员 €{match[1]} · 博士生 €{match[2]} · 企业人员 €{match[3]}")
+        return None
+    # The named exemption is for participation. It does not include free housing.
+    if len(options) == 3 and options[2].amount == 0 and (table := re.fullmatch(
+        r"Participant Participation fee (Students of (?:the )?([\w'’ -]{3,85})) Free "
+        r"(External participants [—–-] without accommodation) (€[\d,]+) "
+        r"(External participants [—–-] with accommodation)\* (€[\d,]+) "
+        r"\*The accommodation package additionally includes housing, from [A-Za-z]+ \d{1,2} to [A-Za-z]+ \d{1,2}, "
+        r"20\d\d ?\. Fee eligibility is subject to proof of status, such as a certificate of enrolment or valid student card\.",
+        quote,
+    )):
+        standard, bundled, _ = options
+        if (fee == f"{table[3]} {table[4]} / {table[5]} {table[6]} / {table[1]} Free"
+                and 0 < standard.amount == terms.fee_eur < bundled.amount
+                and re.search(r"\b(?:universit\w*|institute|college|school)\b", table[2], re.I)
+                and not re.search(r"\b(?:or|except|only|if|unless)\b", table[2], re.I)):
+            return (f"External participants {table[4]} without housing or {table[6]} with housing · "
+                    f"{table[1]} pay no participation fee with proof of status",
+                    f"校外人员不含住宿 {table[4]}，含住宿 {table[6]} · {table[2]} 学生凭在读证明免参与费")
+    if len(options) == 2 and (rates := re.fullmatch(
+        r"Registration Fees Master’s students: €([1-9]\d{0,5}) All other participants: €([1-9]\d{0,5})", quote,
+    )):
+        if (fee == f"EUR {rates[1]} for Master’s students / EUR {rates[2]} for all other participants"
+                and int(rates[1]) < int(rates[2]) == terms.fee_eur):
+            return (f"Master’s students €{rates[1]} · All other participants €{rates[2]}",
+                    f"硕士生 €{rates[1]} · 其他参加者 €{rates[2]}")
+    return None
+
+
+def _course_summary(c: Candidate) -> tuple[str, str] | None:
+    if (not c.fee_evidence.startswith(("Academia €", "Participant Participation fee ", "Registration Fees Master"))
+            or c.sessions or c.source_conflicts or not c.start_date or not c.end_date or not c.deadline
+            or not c.deadline < c.start_date <= c.end_date):
+        return None
+    terms = financial_terms(c)
+    rates = course_tariff(terms, c.fee_evidence)
+    if not rates:
+        return None
+    if c.source_layer == "discovery":
+        if (not c.discovery_verified or c.funding_available is not None or c.funding_scope or c.funding_type
+                or c.funding_evidence or c.evidence_excerpts.get("fee") != c.fee_evidence
+                or c.evidence_sources.get("fee") not in (c.source_url, c.application_link)
+                or any(c.evidence_sources.get(k) != c.evidence_sources["fee"] for k in ("fee_eur", "fee_evidence"))):
+            return None
+        return rates
+
+    if (c.source_layer != "1" or c.funding_available is not True or terms.support_status != "conditional"
+            or not c.fee_evidence.startswith("Academia €")
+            or not re.fullmatch(r"https://www\.embl\.org/about/info/course-and-conference-office/events/[a-z0-9-]+/", c.source_url)
+            or c.evidence_excerpts.get("fee", c.fee_evidence) != c.fee_evidence
+            or c.evidence_excerpts.get("funding", c.funding_evidence) != c.funding_evidence
+            or any(c.evidence_sources.get(k, c.source_url) != c.source_url for k in (
+                "fee", "fee_eur", "fee_evidence", "funding", "funding_available", "funding_evidence", "funding_type", "funding_scope",
+            ))):
+        return None
+    en, zh = rates
+    prefix = ("Limited financial assistance is provided by the EMBL Advanced Training Centre Corporate "
+              "Partnership Programme and EMBO in the form of ")
+    if (c.registry_id == "https://www.embl.org/events/" and c.application_link == c.source_url
+            and c.fee == c.fee_evidence and not c.funding_scope
+            and set(c.funding_type) == {"travel grant", "fee waiver", "financial support"}
+            and c.funding_evidence == prefix + (
+                "travel grants, childcare grants , and accessibility grants. Your place in the meeting is only "
+                "confirmed by paying the registration fee, which is mandatory even when receiving a fee waiver.")):
+        return (en + " · Limited travel, childcare and accessibility grants · Payment required even with a waiver",
+                zh + " · 差旅、托育和无障碍补助名额有限 · 即使获减免也须先缴费确认席位")
+    if (c.registry_id == c.source_url and c.funding_scope == c.funding_evidence
+            and all(c.evidence_sources.get(k) == c.source_url for k in ("fee", "funding_evidence"))
+            and set(c.funding_type) == {"fee waiver", "travel grant", "childcare grant"}
+            and c.funding_evidence == prefix + "registration fee waivers , travel grants and childcare grants ."):
+        return (en + " · Limited registration waivers, travel and childcare grants",
+                zh + " · 注册费减免、差旅和托育补助名额有限")
+    return None
+
+
 def _registered_grant_prices(c: Candidate) -> tuple[str, str] | None:
     if (c.funding_available is not True or c.funding_scope or c.source_conflicts or c.sessions
             or c.source_layer != "1" or not c.source_url or c.registry_id != c.source_url
@@ -451,6 +536,8 @@ def _registered_grant_prices(c: Candidate) -> tuple[str, str] | None:
 
 def student_prices(candidate: Candidate, *, fee_only: bool = False) -> tuple[str, str] | None:
     """Keep the general tariff when a discount or exemption only applies to specific students."""
+    if not fee_only and (summary := _course_summary(candidate)):
+        return summary
     if prices := registered_prices(candidate, fee_only=fee_only):
         return prices
     if not fee_only and (prices := _registered_grant_prices(candidate)):

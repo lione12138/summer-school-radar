@@ -189,7 +189,11 @@ def _matches_call(c: Candidate, section: dict[str, str]) -> bool:
 def edition_sections(c: Candidate) -> list[dict[str, str]]:
     """Drop stale annotations from both the long-form page and the short list."""
     sections = normalize_detail_sections(c.detail_sections)
-    return [s for s in sections if 'check' not in s or _matches_call(c, s)]
+    current = [s for s in sections if 'check' not in s or _matches_call(c, s)]
+    if c.reviewed_call:
+        from .call_notes import current_call_notes
+        current.extend(current_call_notes(c))
+    return current
 
 
 def reviewed_notes(c: Candidate) -> dict[str, tuple[str, str, str]]:

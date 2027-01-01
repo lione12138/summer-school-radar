@@ -129,15 +129,26 @@ def load_overrides(path: Path) -> list[dict[str, Any]]:
 
 
 def apply_overrides(candidates: list[Candidate], overrides: list[dict[str, Any]]) -> list[Candidate]:
-    if not overrides:
-        return candidates
+    from .call_notes import bind_call_notes
+
+    # Read-only application instructions cannot also update a record or suppress it.
+    notes: dict[str, list[dict]] = {}
+    edits = []
+    for rule in overrides:
+        if "application_notes" in rule or "reviewed_facts" in rule:
+            if set(rule) != {"url", "edition_year", "reviewed_facts", "application_notes"}:
+                raise ValueError("An application note requires an exact URL, edition year and reviewed facts only")
+            notes.setdefault(str(rule.get("url", "")), []).append(rule)
+        else:
+            edits.append(rule)
     kept: list[Candidate] = []
     for candidate in candidates:
-        matching = [override for override in overrides if _matches(candidate, override)]
+        matching = [override for override in edits if _matches(candidate, override)]
         if any(str(override.get("status", "")).lower() == "exclude" for override in matching):
             continue
         for override in matching:
             _apply_override(candidate, override)
+        bind_call_notes(candidate, notes.get(candidate.source_url, []))
         kept.append(candidate)
     return kept
 

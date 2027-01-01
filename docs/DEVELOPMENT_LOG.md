@@ -2483,3 +2483,21 @@ cutoff, without changing how duration is calculated. In the pricing
 summary, Tours separates a competitive registration grant from included
 board, while KTU retains both eligibility groups after the early rate
 ends. None of these changes alters a scanned amount or publication tier.
+
+## 2027-01-01 — Application routes on the remaining 32 open calls
+
+The same 230 open editions now have a short, cited instruction about
+submitting an application or obtaining a nomination. This measures the
+presence of instructions, not complete access to every application form.
+Eleven SLMath schools share one departmental procedure. The director
+ranks nominees, so these instructions do not count as recommendation
+letters. Three more calls have separate references, bringing the count
+to 120. Five pricing summaries now keep all verified payment tiers.
+
+Seventeen of the updates use a read-only application note bound to the
+existing reviewed facts. Initial rendering lost four notes because the
+directory folds topic aliases and fills primary topics. The input still
+has to match the entire reviewed record. After that match, both sides
+of the render check use the same topic projection. Regression tests
+cover changes to prices, dates, sources, discovery verification, repeated
+reviews and attempts to restore notes from a snapshot.

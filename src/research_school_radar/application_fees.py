@@ -6,7 +6,9 @@ from datetime import date
 
 from .affiliate_fees import WEEKLY_BOARD
 from .fee_extraction import _fee_currency, _parse_amount, country_tier_fee, registration_tier_fee
-from .financial_normalization import FinancialTerms, academic_tariffs, paid_room_and_board, student_exemption, student_prices
+from .financial_normalization import (
+    FinancialTerms, academic_tariffs, course_tariff, paid_room_and_board, student_exemption, student_prices,
+)
 from .localization import _tiered_fee_zh
 from .models import Candidate
 from .date_extraction import _MONTH_NAME, _safe_parse_date
@@ -74,23 +76,6 @@ def _tiers(candidate: Candidate, terms: FinancialTerms, quote: str) -> tuple[str
     fee = terms.participation_fee
     if rates := academic_tariffs(terms, quote):
         return rates
-    # The named exemption is for participation. It does not include free housing.
-    if len(options) == 3 and options[2].amount == 0 and (table := re.fullmatch(
-        r"Participant Participation fee (Students of (?:the )?([\w'’ -]{3,85})) Free "
-        r"(External participants [—–-] without accommodation) (€[\d,]+) "
-        r"(External participants [—–-] with accommodation)\* (€[\d,]+) "
-        r"\*The accommodation package additionally includes housing, from [A-Za-z]+ \d{1,2} to [A-Za-z]+ \d{1,2}, "
-        r"20\d\d ?\. Fee eligibility is subject to proof of status, such as a certificate of enrolment or valid student card\.",
-        quote,
-    )):
-        standard, bundled, _ = options
-        if (fee == f"{table[3]} {table[4]} / {table[5]} {table[6]} / {table[1]} Free"
-                and 0 < standard.amount == terms.fee_eur < bundled.amount
-                and re.search(r"\b(?:universit\w*|institute|college|school)\b", table[2], re.I)
-                and not re.search(r"\b(?:or|except|only|if|unless)\b", table[2], re.I)):
-            return (f"External participants {table[4]} without housing or {table[6]} with housing · "
-                    f"{table[1]} pay no participation fee with proof of status",
-                    f"校外人员不含住宿 {table[4]}，含住宿 {table[6]} · {table[2]} 学生凭在读证明免参与费")
     if len(options) == 2:
         sessions = ("per participant for one session", "per participant for both sessions")
         if (tuple(t.conditions for t in options) == sessions
@@ -127,13 +112,6 @@ def _money(token: str) -> tuple[str | None, float | None]:
 
 
 def _single(candidate: Candidate, terms: FinancialTerms, fee: str, quote: str) -> tuple[str, str] | None:
-    # A normalized single price may be just one row of the actual fee table.
-    # Accept only a complete tariff or a fully understood continuation.
-    if match := re.fullmatch(r"Academia €([1-9]\d{0,5}) PhD Student €([1-9]\d{0,5}) Industry €([1-9]\d{0,5})", quote, re.I):
-        if fee == f"€{match[1]}" and terms.fee_eur == int(match[1]):
-            return (f"Academia €{match[1]} · PhD students €{match[2]} · Industry €{match[3]}",
-                    f"学术人员 €{match[1]} · 博士生 €{match[2]} · 企业人员 €{match[3]}")
-        return None
     text = quote.replace("Tuition f ees", "Tuition fees")
     if match := re.fullmatch(r"Tuition fees: ([1-9]\d{0,5})€ Other costs: ([1-9]\d{0,5})€ for didactic materials", text, re.I):
         total = sum(map(int, match.groups()))
@@ -187,6 +165,8 @@ def fee_note(candidate: Candidate, terms: FinancialTerms, quote: str) -> tuple[s
         name = "注册费" if kind == "registration" else "参与费"
         return f"Free {kind} for {group} students · Other rates not stated", f"{group} 学生免{name} · 其他费率未说明"
     if rates := student_prices(candidate, fee_only=True):
+        return rates
+    if rates := course_tariff(terms, quote):
         return rates
     if len(terms.fee_options) > 1:
         return _tiers(candidate, terms, quote)

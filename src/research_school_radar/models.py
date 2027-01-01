@@ -144,6 +144,7 @@ class Candidate:
     detail_sections: list[dict[str, str]] = field(default_factory=list)
     # Set by the current editorial overrides only, never by a snapshot or a model.
     reviewed_form: tuple[str, str] | None = field(default=None, repr=False)
+    reviewed_call: tuple[str, list[dict[str, str]]] | None = field(default=None, repr=False)
     # Attribution is independent of a linked page URL or the identity of an edition.
     registry_id: str = ""
     # Additional literal evidence for fields with a second, distinct citation.
