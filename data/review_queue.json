@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-30",
+  "generated": "2027-01-01",
   "review_queue": [
     {
       "title": "The University of Osaka International Summer Program in Science",
@@ -55,7 +55,7 @@
         "chemistry": "ls Department of Mathematics Department of Physics Department of Chemistry Department of Biological Sciences Graduate Schools Department of Mathematics Department of Physics"
       },
       "evidence": {
-        "deadline": "Application period: 1 pm on November 30, 2026, to 5 pm on January 8, 2027",
+        "deadline": "Application period: 1 pm on November 30, 2026, to 5 pm on January 8, 2027 (JST)",
         "duration": "July 13-August 24, 2027",
         "fee": "Tuition Fee 57,600 JPY",
         "funding": "A limited number of scholarships are available.",
@@ -665,6 +665,160 @@
       },
       "ai_advisory": {
         "available": false
+      }
+    },
+    {
+      "title": "Summer School 2027 – Vienna Global Forum",
+      "url": "https://viennaglobalforum.org/summer-school/",
+      "organizer": "Vienna Global Forum",
+      "source_layer": "1",
+      "location": "C3 – Centre for International Development",
+      "dates": {
+        "start": "2027-07-05",
+        "end": "2027-07-09",
+        "duration_days": 5
+      },
+      "deadline": "2027-03-31",
+      "deadline_status": "open",
+      "financial_access_status": "low-fee",
+      "fee": "participation is free",
+      "fee_eur": 0.0,
+      "topics": [
+        "climate",
+        "climate change",
+        "law",
+        "design",
+        "philosophy of science",
+        "economics",
+        "sociology",
+        "history",
+        "philosophy"
+      ],
+      "needs_review": [
+        "conditional support needs coverage and eligibility review"
+      ],
+      "confidence": 1.0,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 1.0,
+      "financial_terms": {
+        "participation_fee": "participation is free",
+        "fee_eur": 0.0,
+        "fee_status": "stated",
+        "support_status": "conditional",
+        "support_scope": "",
+        "accommodation": "conditional",
+        "meals": "unknown",
+        "travel_support": "conditional",
+        "cost_status": "free",
+        "fee_options": []
+      },
+      "benefit_facts": [
+        {
+          "benefit": "accommodation",
+          "status": "conditional",
+          "evidence": "travel & accommodation grants are available for a limited number of participants in need of financial assistance, with a preference given to students residing in low-income and lower-middle-income countries.",
+          "source_url": "https://viennaglobalforum.org/summer-school/"
+        },
+        {
+          "benefit": "travel",
+          "status": "conditional",
+          "evidence": "travel & accommodation grants are available for a limited number of participants in need of financial assistance, with a preference given to students residing in low-income and lower-middle-income countries.",
+          "source_url": "https://viennaglobalforum.org/summer-school/"
+        }
+      ],
+      "topic_evidence": {
+        "climate": "e? What kind of institutional changes would we need to deal with climate change and ecological deterioration? It is a short journey from understanding history and explainin",
+        "climate change": "e? What kind of institutional changes would we need to deal with climate change and ecological deterioration? It is a short journey from understanding history and explaining the p",
+        "law": "nternational relations, sociology, economics, political economy, law, and related fields); early-career civil society activists, NGO professionals and trade unionists a",
+        "design": "al Development , Vienna/Austria Global Futures and Institutional Design I. Outline and Contents The Summer School’s main idea is to integrate three approaches often consid",
+        "philosophy of science": "Roberto Poli Roberto Poli (PhD Utrecht) is Professor Emeritus of Philosophy of Science at the University of Trento (Italy), and awarded the UNESCO Chair on Anticipatory Systems in 2014;",
+        "economics": "e social sciences (politics, international relations, sociology, economics, political economy, law, and related fields); early-career civil society activists, NGO professiona",
+        "sociology": "chers in the social sciences (politics, international relations, sociology, economics, political economy, law, and related fields); early-career civil society activists, NGO",
+        "history": "ological deterioration? It is a short journey from understanding history and explaining the present to futures studies. When we sufficiently understand how essential causal",
+        "philosophy": "Roberto Poli Roberto Poli (PhD Utrecht) is Professor Emeritus of Philosophy of Science at the University of Trento (Italy), and awarded the UNESCO Chair on Anticipatory System"
+      },
+      "evidence": {
+        "deadline": "Application Deadline: 31 March 2027",
+        "duration": "5 – 9 July, 2027",
+        "fee": "participation is free",
+        "funding": "travel & accommodation grants are available for a limited number of participants in need of financial assistance, with a preference given to students residing in low-income and lower-middle-income countries.",
+        "mode": "Venue: C3 – Centre for International Development , Vien"
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
+      "title": "The Barcelona Past Networks Summer School",
+      "url": "https://www.pastnetworks.net/application/",
+      "organizer": "The Barcelona Past Networks Summer School",
+      "source_layer": "1",
+      "location": "Barcelona (Spain)",
+      "dates": {
+        "start": "2027-06-29",
+        "end": "2027-07-02",
+        "duration_days": 4
+      },
+      "deadline": "2027-01-25",
+      "deadline_status": "open",
+      "financial_access_status": "low-fee",
+      "fee": "85 EUR",
+      "fee_eur": 85.0,
+      "topics": [
+        "history"
+      ],
+      "needs_review": [
+        "conditional support needs coverage and eligibility review"
+      ],
+      "confidence": 1.0,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 1.0,
+      "financial_terms": {
+        "participation_fee": "85 EUR",
+        "fee_eur": 85.0,
+        "fee_status": "stated",
+        "support_status": "conditional",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "paid",
+        "fee_options": [
+          {
+            "amount": 85.0,
+            "currency": "EUR",
+            "conditions": ""
+          }
+        ]
+      },
+      "benefit_facts": [],
+      "topic_evidence": {
+        "history": "support from the Luxembourg Centre for Contemporary and Digital History (C²DH) of the University of Luxembourg. The 2024-2026 editions were made possible thanks to support"
+      },
+      "evidence": {
+        "deadline": "Application deadline: 25 January 2027",
+        "duration": "29 June to 2 July 2027",
+        "fee": "no registration fee. Registration includes: All coffee and tea breaks One dinner All academic content and materials The school includes four lunches for which a 85 EUR lunch fee needs to be paid at the registration phase.",
+        "funding": "Participants need to make their own arrangements for: Accommodation during the summer school (a list of participants will be created to support searching for accommodation together) Travel to and from the summer school Dinners (excluding one social dinner) Personal expenses at socials and during summer school Bursaries The summer school is able to offer a small number of bursaries between 85 EUR and 300 EUR that can only be used to support expenses directly related to attending the Barcelona Past Networks Summer School.",
+        "mode": "The Barcelona Past Networks Summer School will take place in the city of Barcelona (Spain) from 29 June to 2 July 2027."
+      },
+      "ai_advisory": {
+        "available": true,
+        "validated_confidence": "low",
+        "validation_warnings": [
+          "missing_evidence_id:other_deadlines",
+          "The exact application deadline is not stated in the evidence; only a January 2027 bursary deadline is mentioned.",
+          "The 85 EUR amount is a lunch fee, not a registration fee."
+        ],
+        "chinese_summary": "巴塞罗那 Past Networks 暑期学校于2027年6月29日至7月2日举行。活动免费且无注册费，但四顿午餐需在注册阶段支付85欧元午餐费。学校提供少量85至300欧元的助学金，仅可用于与参加暑期学校直接相关的费用，包括午餐费、住宿和往返交通；助学金需随暑期学校申请一并申请，并在2027年1月的截止日期前提交。",
+        "extracted_deadline": "",
+        "extracted_fee": "The event is free and there is no registration fee. Registration includes all coffee and tea breaks, one dinner, and all academic content and materials. The school includes four lunches for which an 85 EUR lunch fee must be paid at the registration phase; the lunch fee can only be paid after an offer of a place and only by bank transfer.",
+        "extracted_funding": "A small number of bursaries between 85 EUR and 300 EUR are available and can only be used to support expenses directly related to attending the summer school. Eligible expenses include the BPNSS lunch fee, accommodation during the summer school, and travel to and from the summer school. Applicants must apply for a bursary alongside the summer school application before the January 2027 deadline, answer “Yes” to the bursary question in the application form, and provide a motivation statement of no",
+        "evidence_fields": {
+          "deadline": "",
+          "fee": "Price This is a free event and there is no registration fee. | Registration includes: All coffee and tea breaks One dinner All academic content and materials The school includes four lunches for which a 85 EUR lunch fee needs to be paid at the registration phase. | The lunch fee can only be paid once you have been offered a place in the summer school. Only bank transfers will be accepted (no cash or cheques).",
+          "funding": "You have to apply for a bursary alongside your application for the summer school, before the deadline in January 2027. | Participants need to make their own arrangements for: Accommodation during the summer school (a list of participants will be created to support searching for accommodation together) Travel to and from the summer school Dinners (excluding one social dinner) Personal expenses at socials and during summer school Bursaries The summer school is able to offer a small number of bursa"
+        }
       }
     },
     {
@@ -1962,7 +2116,7 @@
         "mathematics": "freshman at Rutgers University, majoring in Computer Science and Mathematics. After graduation, I plan to pursue a master's degree and continue developing my research experienc"
       },
       "evidence": {
-        "deadline": "Application deadline February 15, 2027",
+        "deadline": "Application deadline February 15, 2027 4:00pm ET.",
         "duration": "May 30, 2027 to August 1, 2027",
         "fee": "",
         "funding": "Permanent Residents; 18 years of age or older Current Princeton students are not eligible Cannot graduate with a bachelors degree before the end of REU in August 2027 Must be attending a two-year or four-year accredited state or community college/university in New Jersey Completed at least 60 college credits Open to all eligible students regardless of identity such as race, ethnicity, sex or other protected characteristics Participants will receive a $750 weekly stipend; a housing and meal plan are included How to apply The application for summer 2027 is now open! Apply here.",
@@ -2872,68 +3026,6 @@
       }
     },
     {
-      "title": "Marine Genomics Advanced School 2027",
-      "url": "https://www.lmpb.ufscar.br/ESCA/",
-      "organizer": "Federal University of São Carlos Marine Genomics Advanced School",
-      "source_layer": "1",
-      "location": "Ubatuba, North Coast of São Paulo, Brazil",
-      "dates": {
-        "start": "2027-05-11",
-        "end": "2027-05-20",
-        "duration_days": 10
-      },
-      "deadline": "2027-01-10",
-      "deadline_status": "open",
-      "financial_access_status": "unresolved",
-      "fee": "",
-      "fee_eur": null,
-      "topics": [
-        "bioinformatics",
-        "dynamical systems"
-      ],
-      "needs_review": [
-        "conditional support needs coverage and eligibility review",
-        "funding is not explicit and fee is uncertain"
-      ],
-      "confidence": 1.0,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 1.0,
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "conditional",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "conditional",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "benefit_facts": [
-        {
-          "benefit": "travel",
-          "status": "conditional",
-          "evidence": "No costs for selected students: FAPESP covers travel",
-          "source_url": "https://www.lmpb.ufscar.br/ESCA/"
-        }
-      ],
-      "topic_evidence": {
-        "bioinformatics": "n working on dynamical systems, ergodic theory, systems biology, bioinformatics and mathematical modelling applied to genomics, bringing quantitative approaches to complex systems",
-        "dynamical systems": "and Center for Genome Regulation Chile Mathematician working on dynamical systems, ergodic theory, systems biology, bioinformatics and mathematical modelling applied to genomics, br"
-      },
-      "evidence": {
-        "deadline": "Application deadline: 10 January 2027",
-        "duration": "11–20 May 2027",
-        "fee": "",
-        "funding": "No costs for selected students: FAPESP covers travel, accommodation and meals for all selected participants.",
-        "mode": "When 11–20 May 2027 Where Ubatuba, North Coast of São Paulo, Brazil How to apply"
-      },
-      "ai_advisory": {
-        "available": false
-      }
-    },
-    {
       "title": "Rutgers Summer Doctoral Institute in Philosophy",
       "url": "https://philosophy.sas.rutgers.edu/philosophyevents/summer-institute",
       "organizer": "Rutgers University :: Department of Philosophy",
@@ -3588,7 +3680,7 @@
         "literature": "on the PDE ansatz introduced by Caracciolo et al. in the physics literature. I will explain how this ansatz can be rigorously justified using the recently developed variationa"
       },
       "evidence": {
-        "deadline": "deadline for registration is on the 30-06-2027",
+        "deadline": "deadline for registration is on 30-06-2027",
         "duration": "19–23 July 2027",
         "fee": "",
         "funding": "Funding to cover accommodation will be available, with particular attention to underrepresented groups and gender equality.",
@@ -4758,6 +4850,72 @@
       }
     },
     {
+      "title": "SustainERA Summer School 2027 – an international opportunity for PhD students in Tallinn",
+      "url": "https://pb.edu.pl/sjo/en/2026/12/15/sustainera-summer-school-2027-an-international-opportunity-for-phd-students-in-tallinn/",
+      "organizer": "Tallinn University",
+      "source_layer": "discovery",
+      "location": "Tallinn, Estonia Participation: free of charge Travel and accommodation costs: covered by participan",
+      "dates": {
+        "start": "2027-06-07",
+        "end": "2027-06-11",
+        "duration_days": 5
+      },
+      "deadline": "2027-02-01",
+      "deadline_status": "open",
+      "financial_access_status": "low-fee",
+      "fee": "free of charge",
+      "fee_eur": 0.0,
+      "topics": [
+        "sustainability"
+      ],
+      "needs_review": [
+        "conflicting benefit coverage statements",
+        "financial coverage evidence is contradictory"
+      ],
+      "confidence": 1.0,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 1.0,
+      "financial_terms": {
+        "participation_fee": "free of charge",
+        "fee_eur": 0.0,
+        "fee_status": "stated",
+        "support_status": "conflicting",
+        "support_scope": "",
+        "accommodation": "not_covered",
+        "meals": "unknown",
+        "travel_support": "not_covered",
+        "cost_status": "free",
+        "fee_options": []
+      },
+      "benefit_facts": [
+        {
+          "benefit": "accommodation",
+          "status": "not_covered",
+          "evidence": "Key information: Dates: 7–11 June 2027 Location: Tallinn, Estonia Participation: free of charge Travel and accommodation costs: covered by participants (the organisers encourage participants to apply for an Erasmus+ mobility grant) Lunches and excursions: covered by the host institution Certificate of completion and 2 ECTS credits upon successful completion of the summer school Application deadline: 1 February 2027.",
+          "source_url": "https://pb.edu.pl/sjo/en/2026/12/15/sustainera-summer-school-2027-an-international-opportunity-for-phd-students-in-tallinn/"
+        },
+        {
+          "benefit": "travel",
+          "status": "not_covered",
+          "evidence": "Key information: Dates: 7–11 June 2027 Location: Tallinn, Estonia Participation: free of charge Travel and accommodation costs: covered by participants (the organisers encourage participants to apply for an Erasmus+ mobility grant) Lunches and excursions: covered by the host institution Certificate of completion and 2 ECTS credits upon successful completion of the summer school Application deadline: 1 February 2027.",
+          "source_url": "https://pb.edu.pl/sjo/en/2026/12/15/sustainera-summer-school-2027-an-international-opportunity-for-phd-students-in-tallinn/"
+        }
+      ],
+      "topic_evidence": {
+        "sustainability": "n to PhD students from all disciplines whose research relates to sustainability and the ecosocial transition. The interdisciplinary programme will explore the theoretical, methodo"
+      },
+      "evidence": {
+        "deadline": "Application deadline: 1 February 2027",
+        "duration": "7–11 June 2027",
+        "fee": "free of charge",
+        "funding": "Key information: Dates: 7–11 June 2027 Location: Tallinn, Estonia Participation: free of charge Travel and accommodation costs: covered by participants (the organisers encourage participants to apply for an Erasmus+ mobility grant) Lunches and excursions: covered by the host institution Certificate of completion and 2 ECTS credits upon successful completion of the summer school Application deadline: 1 February 2027.",
+        "mode": ""
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
       "title": "Karthaus summerschool",
       "url": "https://www.projects.science.uu.nl/iceclimate/karthaus/index.php",
       "organizer": "Karthaus Summer School",
@@ -4832,68 +4990,55 @@
       }
     },
     {
-      "title": "Call for Applications: LERU Doctoral Summer School 2027",
-      "url": "https://ghum.kuleuven.be/phd/webpage-doctoral-school-hss/calls/call-for-applications-leru-doctoral-summer-school-2027",
+      "title": "International Summer School",
+      "url": "https://www.kh-mz.de/international/internationales-profil/internationale-projekte/khgoesint/international-summer-school",
       "organizer": "",
       "source_layer": "discovery",
-      "location": "Lund University, Sweden",
+      "location": "",
       "dates": {
-        "start": "2027-06-13",
-        "end": "2027-06-18",
-        "duration_days": 6
+        "start": "2027-06-28",
+        "end": "2027-07-09",
+        "duration_days": 12
       },
-      "deadline": "2027-01-04",
+      "deadline": "2027-04-01",
       "deadline_status": "open",
-      "financial_access_status": "unresolved",
-      "fee": "",
-      "fee_eur": null,
+      "financial_access_status": "low-fee",
+      "fee": "No participation fee",
+      "fee_eur": 0.0,
       "topics": [
-        "climate",
-        "climate change",
-        "sustainability"
+        "sustainability",
+        "design",
+        "psychology"
       ],
       "needs_review": [
-        "funding is not explicit and fee is uncertain"
+        "in-person status is uncertain"
       ],
-      "confidence": 1.0,
+      "confidence": 0.75,
       "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 1.0,
+      "field_completeness": 0.75,
       "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "conditional",
-        "support_scope": "When selected by the University of Lund, the tuition fee is paid by your doctoral school. Additional costs, such as travel and some social activities or meals that are not included in the official programme, are at your own expense.",
+        "participation_fee": "No participation fee",
+        "fee_eur": 0.0,
+        "fee_status": "stated",
+        "support_status": "unknown",
+        "support_scope": "",
         "accommodation": "unknown",
-        "meals": "not_covered",
-        "travel_support": "not_covered",
-        "cost_status": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "free",
         "fee_options": []
       },
-      "benefit_facts": [
-        {
-          "benefit": "meals",
-          "status": "not_covered",
-          "evidence": "Additional costs, such as travel and some social activities or meals that are not included in the official programme, are at your own expense.",
-          "source_url": "https://ghum.kuleuven.be/phd/webpage-doctoral-school-hss/calls/call-for-applications-leru-doctoral-summer-school-2027"
-        },
-        {
-          "benefit": "travel",
-          "status": "not_covered",
-          "evidence": "Additional costs, such as travel and some social activities or meals that are not included in the official programme, are at your own expense.",
-          "source_url": "https://ghum.kuleuven.be/phd/webpage-doctoral-school-hss/calls/call-for-applications-leru-doctoral-summer-school-2027"
-        }
-      ],
+      "benefit_facts": [],
       "topic_evidence": {
-        "climate": "ctoral Summer School explores how different disciplines approach climate change and sustainability transitions, with particular attention to urban governance, sustainable c",
-        "climate change": "ctoral Summer School explores how different disciplines approach climate change and sustainability transitions, with particular attention to urban governance, sustainable consumpt",
-        "sustainability": "l explores how different disciplines approach climate change and sustainability transitions, with particular attention to urban governance, sustainable consumption, degrowth, ener"
+        "sustainability": "ange with professionals, reflection* Friday City tour of Mainz & sustainability group work. Planet Health* Closing event. Keynote, pitches, discussion, awards, networking * Option",
+        "design": "eks in Mainz. Work in international, interdisciplinary teams and design real solutions for an ageing society. Quick Facts When: 28 June – 09 July 2027 with online preparat",
+        "psychology": "munication, images of ageing, conflict management; guest talk on psychology Testing & optimisation. User testing, feedback, iteration, presentation preparation Thursday Excurs"
       },
       "evidence": {
-        "deadline": "Deadline: 4 January 2027",
-        "duration": "13-18 June 2027",
-        "fee": "",
-        "funding": "When selected by the University of Lund, the tuition fee is paid by your doctoral school. Additional costs, such as travel and some social activities or meals that are not included in the official programme, are at your own expense.",
+        "deadline": "Application Deadline: 1 April 2027",
+        "duration": "28 June – 09 July 2027",
+        "fee": "No participation fee",
+        "funding": "",
         "mode": ""
       },
       "ai_advisory": {
@@ -5245,54 +5390,72 @@
       }
     },
     {
-      "title": "Oxford Spring School 2027 – applications now open",
-      "url": "https://www.politics.ox.ac.uk/news/oxford-spring-school-2027-applications-now-open",
+      "title": "EurOMA Summer School 2027: applications are now open",
+      "url": "https://euroma.org/euroma-summer-school-2027-applications-are-now-open/",
       "organizer": "",
       "source_layer": "discovery",
-      "location": "Oxford",
+      "location": "University of Udine, Italy",
       "dates": {
-        "start": "2027-04-05",
-        "end": "2027-04-09",
-        "duration_days": 5
+        "start": "2027-07-04",
+        "end": "2027-07-09",
+        "duration_days": 6
       },
-      "deadline": "2027-03-03",
+      "deadline": "2027-02-15",
       "deadline_status": "open",
-      "financial_access_status": "unresolved",
-      "fee": "",
-      "fee_eur": null,
+      "financial_access_status": "self-funded",
+      "fee": "EUR 550 for EurOMA members / EUR 650 for non-members",
+      "fee_eur": 650.0,
       "topics": [
-        "social science methods"
+        "AI",
+        "operations management",
+        "supply chain management",
+        "action research",
+        "circular economy"
       ],
       "needs_review": [
-        "conditional support needs coverage and eligibility review",
         "official source contains conflicting programme facts",
-        "funding is not explicit and fee is uncertain"
+        "fee exceeds EUR 400 without explicit funding"
       ],
       "confidence": 1.0,
       "confidence_kind": "heuristic_not_calibrated_probability",
       "field_completeness": 1.0,
       "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "conditional",
+        "participation_fee": "EUR 550 for EurOMA members / EUR 650 for non-members",
+        "fee_eur": 650.0,
+        "fee_status": "stated",
+        "support_status": "unknown",
         "support_scope": "",
         "accommodation": "unknown",
         "meals": "unknown",
         "travel_support": "unknown",
-        "cost_status": "unknown",
-        "fee_options": []
+        "cost_status": "paid",
+        "fee_options": [
+          {
+            "amount": 550.0,
+            "currency": "EUR",
+            "conditions": "for EurOMA members"
+          },
+          {
+            "amount": 650.0,
+            "currency": "EUR",
+            "conditions": "for non-members"
+          }
+        ]
       },
       "benefit_facts": [],
       "topic_evidence": {
-        "social science methods": "intensive training in cutting-edge quantitative and qualitative social research methods, taught by expert tutors."
+        "AI": "PhD students Methods sessions, including generative and agentic AI in research and action research for the circular economy Group activities and discussion of partici",
+        "operations management": "and Societal Expectations” . The week helps doctoral students in operations and supply chain management reflect on their research and on the kind of researcher they want to become. The programme includes",
+        "supply chain management": "pectations” . The week helps doctoral students in operations and supply chain management reflect on their research and on the kind of researcher they want to become. The programme includes",
+        "action research": "ds sessions, including generative and agentic AI in research and action research for the circular economy Group activities and discussion of participants’ own projects A day in Tri",
+        "circular economy": "enerative and agentic AI in research and action research for the circular economy Group activities and discussion of participants’ own projects A day in Trieste and a day in Venice"
       },
       "evidence": {
-        "deadline": "application deadline is 23:59 GMT on Wednesday 3 March 2027 (other dates listed: 2027-01-15)",
-        "duration": "5 to Friday 9 April 2027",
-        "fee": "",
-        "funding": "Bursaries for Oxford Spring School 2027 are available only to DPIR DPhil students , who have a separate bursary scheme and application process.",
-        "mode": "in person in Oxford and online"
+        "deadline": "Deadline 15 February 2027",
+        "duration": "4 to 9 July 2027",
+        "fee": "Fee: €550 for EurOMA members and €650 for non-members, payable by 15 April 2027.",
+        "funding": "",
+        "mode": "The Summer School will take place at the University of Udine, Italy, from 4 to 9 July 2027 ."
       },
       "ai_advisory": {
         "available": false
@@ -5738,6 +5901,78 @@
       }
     },
     {
+      "title": "Imaging-based spatial-omics",
+      "url": "https://www.embl.org/about/info/course-and-conference-office/events/iso27-01/",
+      "organizer": "EMBL Practical Courses",
+      "source_layer": "1",
+      "location": "EMBL Heidelberg",
+      "dates": {
+        "start": "2027-08-29",
+        "end": "2027-09-03",
+        "duration_days": 6
+      },
+      "deadline": "2027-05-23",
+      "deadline_status": "open",
+      "financial_access_status": "self-funded",
+      "fee": "Academia €550 PhD Student €550 Industry €1000",
+      "fee_eur": 550.0,
+      "topics": [],
+      "needs_review": [
+        "conditional support needs coverage and eligibility review",
+        "fee exceeds EUR 400 without explicit funding"
+      ],
+      "confidence": 1.0,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 1.0,
+      "financial_terms": {
+        "participation_fee": "Academia €550 PhD Student €550 Industry €1000",
+        "fee_eur": 550.0,
+        "fee_status": "stated",
+        "support_status": "conditional",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "conditional",
+        "cost_status": "paid",
+        "fee_options": [
+          {
+            "amount": 550.0,
+            "currency": "EUR",
+            "conditions": "academia"
+          },
+          {
+            "amount": 550.0,
+            "currency": "EUR",
+            "conditions": "phd student"
+          },
+          {
+            "amount": 1000.0,
+            "currency": "EUR",
+            "conditions": "industry"
+          }
+        ]
+      },
+      "benefit_facts": [
+        {
+          "benefit": "travel",
+          "status": "conditional",
+          "evidence": "Limited financial assistance is provided by the EMBL Advanced Training Centre Corporate Partnership Programme and EMBO in the form of travel grants, childcare grants , and accessibility grants.",
+          "source_url": "https://www.embl.org/about/info/course-and-conference-office/events/iso27-01/"
+        }
+      ],
+      "topic_evidence": {},
+      "evidence": {
+        "deadline": "Deadline(s): Application: 23 May 2027",
+        "duration": "29 Aug - 3 Sep 2027",
+        "fee": "Academia €550 PhD Student €550 Industry €1000",
+        "funding": "Limited financial assistance is provided by the EMBL Advanced Training Centre Corporate Partnership Programme and EMBO in the form of travel grants, childcare grants , and accessibility grants. Your place in the meeting is only confirmed by paying the registration fee, which is mandatory even when receiving a fee waiver.",
+        "mode": "Location: EMBL Heidelberg Venue: EMBL Advanced Training Centre"
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
       "title": "Participez à la 6ᵉ édition de l’École d’été MuSkLE",
       "url": "https://lyon-est.univ-lyon1.fr/participez-a-la-6%E1%B5%89-edition-de-lecole-dete-muskle-musculo-skeletal-system-locomotion-exercise?RF=LYONEST",
       "organizer": "Faculté de médecine Lyon Est",
@@ -5788,6 +6023,78 @@
         "fee": "",
         "funding": "Number of participants: Limited to 18 students Registration: Free but mandatory Selection criteria: Based on a CV and motivation letter Support: Travel and housing costs will be covered through a travel grant Further information is available on our website: https://muskleschool.",
         "mode": "will take place in Lyon, France, from May 30 to June 4, 2027. The MuS"
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
+      "title": "Inside the flow core: scientific excellence, facility operations, interpersonal dynamics",
+      "url": "https://www.embl.org/about/info/course-and-conference-office/events/ftf27-01/",
+      "organizer": "EMBL Practical Courses",
+      "source_layer": "1",
+      "location": "EMBL Heidelberg",
+      "dates": {
+        "start": "2027-04-12",
+        "end": "2027-04-16",
+        "duration_days": 5
+      },
+      "deadline": "2027-01-18",
+      "deadline_status": "open",
+      "financial_access_status": "self-funded",
+      "fee": "Academia €450 PhD Student €450 Industry €1000",
+      "fee_eur": 450.0,
+      "topics": [],
+      "needs_review": [
+        "conditional support needs coverage and eligibility review",
+        "fee exceeds EUR 400 without explicit funding"
+      ],
+      "confidence": 1.0,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 1.0,
+      "financial_terms": {
+        "participation_fee": "Academia €450 PhD Student €450 Industry €1000",
+        "fee_eur": 450.0,
+        "fee_status": "stated",
+        "support_status": "conditional",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "conditional",
+        "cost_status": "paid",
+        "fee_options": [
+          {
+            "amount": 450.0,
+            "currency": "EUR",
+            "conditions": "academia"
+          },
+          {
+            "amount": 450.0,
+            "currency": "EUR",
+            "conditions": "phd student"
+          },
+          {
+            "amount": 1000.0,
+            "currency": "EUR",
+            "conditions": "industry"
+          }
+        ]
+      },
+      "benefit_facts": [
+        {
+          "benefit": "travel",
+          "status": "conditional",
+          "evidence": "Limited financial assistance is provided by the EMBL Advanced Training Centre Corporate Partnership Programme and EMBO in the form of travel grants, childcare grants , and accessibility grants.",
+          "source_url": "https://www.embl.org/about/info/course-and-conference-office/events/ftf27-01/"
+        }
+      ],
+      "topic_evidence": {},
+      "evidence": {
+        "deadline": "Deadline(s): Application: 18 Jan 2027",
+        "duration": "12 - 16 Apr 2027",
+        "fee": "Academia €450 PhD Student €450 Industry €1000",
+        "funding": "Limited financial assistance is provided by the EMBL Advanced Training Centre Corporate Partnership Programme and EMBO in the form of travel grants, childcare grants , and accessibility grants. Your place in the meeting is only confirmed by paying the registration fee, which is mandatory even when receiving a fee waiver.",
+        "mode": "Location: EMBL Heidelberg Venue: EMBL Advanced Training Centre"
       },
       "ai_advisory": {
         "available": false
@@ -5909,47 +6216,55 @@
       }
     },
     {
-      "title": "Application Spring School 2027 \"Experimental Research on Moral Judgement and (Un)Ethical Behavior\"",
-      "url": "https://abfrage.ethicalcloud.de/index.php/835627?lang=en",
-      "organizer": "",
+      "title": "SustainERA Summer School 2027 – Tallinn University, Estonia, 7–11 June 2027",
+      "url": "https://sdpb.pb.edu.pl/en/sustainera-summer-school-2027-tallinn-university-estonia-7-11-june-2027/",
+      "organizer": "Tallinn University",
       "source_layer": "discovery",
       "location": "",
       "dates": {
-        "start": "2027-02-14",
-        "end": "2027-02-18",
+        "start": "2027-06-07",
+        "end": "2027-06-11",
         "duration_days": 5
       },
-      "deadline": "2027-02-05",
+      "deadline": "2027-02-01",
       "deadline_status": "open",
       "financial_access_status": "low-fee",
-      "fee": "for the Spring School is €175.00 (net)",
-      "fee_eur": 175.0,
+      "fee": "Participation is free",
+      "fee_eur": 0.0,
       "topics": [],
       "needs_review": [
+        "conditional support needs coverage and eligibility review",
         "in-person status is uncertain"
       ],
       "confidence": 0.75,
       "confidence_kind": "heuristic_not_calibrated_probability",
       "field_completeness": 0.75,
       "financial_terms": {
-        "participation_fee": "for the Spring School is €175.00 (net)",
-        "fee_eur": 175.0,
+        "participation_fee": "Participation is free",
+        "fee_eur": 0.0,
         "fee_status": "stated",
-        "support_status": "unknown",
+        "support_status": "conditional",
         "support_scope": "",
         "accommodation": "unknown",
         "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "paid",
+        "travel_support": "conditional",
+        "cost_status": "free",
         "fee_options": []
       },
-      "benefit_facts": [],
+      "benefit_facts": [
+        {
+          "benefit": "travel",
+          "status": "conditional",
+          "evidence": "Number of available places: 5 Scholarship amount: EUR 704 (including EUR 309 in travel support) The programme includes interdisciplinary workshops, scientific discussions and presentations of participants’ own research within an international community of early-career researchers.",
+          "source_url": "https://sdpb.pb.edu.pl/en/sustainera-summer-school-2027-tallinn-university-estonia-7-11-june-2027/"
+        }
+      ],
       "topic_evidence": {},
       "evidence": {
-        "deadline": "Application deadline: February 5th, 2027",
-        "duration": "February 14th - 18th, 2027",
-        "fee": "for the Spring School is €175.00 (net)",
-        "funding": "",
+        "deadline": "Application deadline: 1 February 2027",
+        "duration": "7–11 June 2027",
+        "fee": "Participation is free",
+        "funding": "Number of available places: 5 Scholarship amount: EUR 704 (including EUR 309 in travel support) The programme includes interdisciplinary workshops, scientific discussions and presentations of participants’ own research within an international community of early-career researchers.",
         "mode": ""
       },
       "ai_advisory": {
@@ -6222,7 +6537,7 @@
         "oncology": "than 3,000 characters, including spaces, and should address your interest in oncology and the program or experience you are applying to. Your research preference summary should be 250 w"
       },
       "evidence": {
-        "deadline": "application will close on January 29, 2027",
+        "deadline": "All applications and the Letter of Good Standing submission must be complete and received by the application deadline, which is January 29, 2027 at 11:59 p.m. EST",
         "duration": "June 14, 2027 until August 6, 2027",
         "fee": "",
         "funding": "",
@@ -6339,7 +6654,7 @@
         "engineering": "dergraduate Summer Research - REU Program | Texas A&M University Engineering Spend your summer doing research at Texas A&M University June 1-August 5, 2027 Are you a talented u"
       },
       "evidence": {
-        "deadline": "Application Deadline: January 3, 2027",
+        "deadline": "Application Deadline: January 3, 2027 at 5:00pm CST",
         "duration": "June 1-August 5, 2027",
         "fee": "",
         "funding": "",
@@ -6735,7 +7050,7 @@
         "history": "nal: a sample syllabus or exhibition plan of a Holocaust, Jewish History, or Jewish Civilization course/exhibition that you have previously taught, planned, or designed. Gr"
       },
       "evidence": {
-        "deadline": "Application Deadline: Sunday, February 14, 2027",
+        "deadline": "Application Deadline: Sunday, February 14, 2027 (11:59 PM, U.S. Pacific Standard Time).",
         "duration": "June 20 - July 2, 2027",
         "fee": "",
         "funding": "",
@@ -6852,7 +7167,7 @@
       "topic_evidence": {
         "physics": "participants up to date with the latest developments in neutrino physics, from theoretical issues to experimental results, including astrophysical and cosmological aspects.",
         "astrophysics": "rino experiments, and applications of neutrinos in cosmology and astrophysics. Lectures Neutrino Theory & Phenomenology Joachim Kopp Johannes Gutenberg University Mainz Neutrino",
-        "astronomy": "sica Corpuscular, University of Valencia Neutrino Astrophysics & Astronomy Kohta Murase Pennsylvania State University Local Organizer Markus Ahlers General instructions To pa",
+        "astronomy": "sica Corpuscular, University of Valencia Neutrino Astrophysics & Astronomy Kohta Murase Pennsylvania State University General instructions To participate: Register as a parti",
         "cosmology": "f-the-art neutrino experiments, and applications of neutrinos in cosmology and astrophysics. Lectures Neutrino Theory & Phenomenology Joachim Kopp Johannes Gutenberg Universi"
       },
       "evidence": {
@@ -7060,6 +7375,62 @@
       }
     },
     {
+      "title": "Human Gut Microbiome Metagenomics",
+      "url": "https://coursesandconferences.wellcomeconnectingscience.org/event/human-gut-microbiome-metagenomics-africa-20270425/",
+      "organizer": "Wellcome Sanger Institute Scientific Training and Events",
+      "source_layer": "1",
+      "location": "Africa",
+      "dates": {
+        "start": "2027-04-25",
+        "end": "2027-04-30",
+        "duration_days": 6
+      },
+      "deadline": "2027-01-25",
+      "deadline_status": "open",
+      "financial_access_status": "unresolved",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [
+        "data analysis",
+        "bioinformatics",
+        "design"
+      ],
+      "needs_review": [
+        "funding is not explicit and fee is uncertain"
+      ],
+      "confidence": 0.75,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.75,
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {
+        "data analysis": "ge skills in microbiome study design, sequencing, bioinformatics data analysis, and data interpretation. The course uses a blended learning model over three months, including pre",
+        "bioinformatics": "rogramme, Kilifi, Kenya Build skills in microbiome metagenomics, bioinformatics, and data interpretation to advance maternal and child health research Overview Overview The microb",
+        "design": "hers and scientists with cutting-edge skills in microbiome study design, sequencing, bioinformatics data analysis, and data interpretation. The course uses a blended learn"
+      },
+      "evidence": {
+        "deadline": "Applications close 25 January 2027",
+        "duration": "25–30 April 2027",
+        "fee": "",
+        "funding": "",
+        "mode": "in-person course programme includes lectures, hands-on trai"
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
       "title": "Call for Proposals",
       "url": "https://gsameetings.secure-platform.com/connects27/",
       "organizer": "GSA",
@@ -7217,6 +7588,67 @@
       "evidence": {
         "deadline": "Apply by February 7, 2027",
         "duration": "May 31 – Aug. 6, 2027",
+        "fee": "",
+        "funding": "",
+        "mode": ""
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
+      "title": "Summer Undergraduate Research Program",
+      "url": "https://med.nyu.edu/research/vilcek-institute-graduate-biomedical-sciences/summer-undergraduate-research-program",
+      "organizer": "NYU Langone Health",
+      "source_layer": "1",
+      "location": "North America",
+      "dates": {
+        "start": "2027-06-01",
+        "end": "2027-07-30",
+        "duration_days": 60
+      },
+      "deadline": "2027-02-02",
+      "deadline_status": "open",
+      "financial_access_status": "unresolved",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [
+        "biomedical research",
+        "oncology",
+        "epidemiology",
+        "biostatistics",
+        "neuroscience"
+      ],
+      "needs_review": [
+        "in-person status is uncertain",
+        "funding is not explicit and fee is uncertain"
+      ],
+      "confidence": 0.5,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.5,
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {
+        "biomedical research": "h Program We offer college students a chance to conduct hands-on biomedical research in collaboration with our faculty. Share: Twitter Facebook Email Share: Twitter Facebook Email At N",
+        "oncology": "gy immunology and inflammation microbiology molecular biophysics molecular oncology and tumor immunology molecular pharmacology neuroscience and physiology population health stem cell",
+        "epidemiology": "cs cell biology computational biomedicine developmental genetics epidemiology immunology and inflammation microbiology molecular biophysics molecular oncology and tumor immunolo",
+        "biostatistics": "ur biomedical training areas : biomedical imaging and technology biostatistics cell biology computational biomedicine developmental genetics epidemiology immunology and inflammat",
+        "neuroscience": "s molecular oncology and tumor immunology molecular pharmacology neuroscience and physiology population health stem cell biology Criteria for Admission The Summer Undergraduate"
+      },
+      "evidence": {
+        "deadline": "application deadline is February 2, 2027",
+        "duration": "June 1, 2027, through July 30, 2027",
         "fee": "",
         "funding": "",
         "mode": ""
@@ -7473,68 +7905,6 @@
       }
     },
     {
-      "title": "Call for Applications: Polar Winter School 2027",
-      "url": "https://www.uarctic.org/news/2026/12/call-for-applications-polar-winter-school-2027/",
-      "organizer": "",
-      "source_layer": "discovery",
-      "location": "Abisko, northern Sweden on 8–14 March 2027",
-      "dates": {
-        "start": "2027-03-08",
-        "end": "2027-03-14",
-        "duration_days": 7
-      },
-      "deadline": "2027-01-17",
-      "deadline_status": "open",
-      "financial_access_status": "unresolved",
-      "fee": "",
-      "fee_eur": null,
-      "topics": [
-        "hydrology",
-        "climate",
-        "remote sensing",
-        "data analysis",
-        "water resources",
-        "geoscience"
-      ],
-      "needs_review": [
-        "funding is not explicit and fee is uncertain"
-      ],
-      "confidence": 0.75,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.75,
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "unknown",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "benefit_facts": [],
-      "topic_evidence": {
-        "hydrology": "oup work, covering topics such as snow physical properties, snow hydrology, air pollution, and remote sensing. The course is open to BSc, MSc and PhD students in Earth and En",
-        "climate": "tories” The UArctic Thematic Network on Local-scale Planning for Climate Resilience, in collaboration with the Northern Student’s Association at the University of Al... Wed",
-        "remote sensing": "as snow physical properties, snow hydrology, air pollution, and remote sensing. The course is open to BSc, MSc and PhD students in Earth and Environmental Sciences. A total of 16",
-        "data analysis": "nvironment. The programme combines lectures, field measurements, data analysis and group work, covering topics such as snow physical properties, snow hydrology, air pollution, an",
-        "water resources": "oup work, covering topics such as snow physical properties, snow hydrology, air pollution, and remote sensing. The course is open to BSc, MSc and PhD students in Earth and En",
-        "geoscience": "oup work, covering topics such as snow physical properties, snow hydrology, air pollution, and remote sensing. The course is open to BSc, MSc and PhD students in Earth and En"
-      },
-      "evidence": {
-        "deadline": "Application deadline: 17 January 2027",
-        "duration": "8–14 March 2027",
-        "fee": "",
-        "funding": "",
-        "mode": "will take place in Abisko, northern Sweden on 8–14 March 2027. Follow"
-      },
-      "ai_advisory": {
-        "available": false
-      }
-    },
-    {
       "title": "2027 Hurst Summer Institute",
       "url": "https://law.wisc.edu/hurst-institute/apply.html",
       "organizer": "Hurst Summer Institute in Legal History",
@@ -7645,136 +8015,29 @@
       }
     },
     {
-      "title": "2027 IEEE RAS Summer School on Multi-Robot Systems in Prague",
-      "url": "https://www.ieee-ras.org/2027-ieee-ras-summer-school-on-multi-robot-systems-in-prague/",
+      "title": "FYORD Summer School 2027",
+      "url": "https://www.uni-kiel.de/en/fyord/news-und-termine/inhaltsseiten-fyord/20270606-fyord-summer-school-2027-announcement",
       "organizer": "",
       "source_layer": "discovery",
       "location": "",
       "dates": {
-        "start": "2027-08-04",
-        "end": "2027-08-10",
-        "duration_days": 7
+        "start": "2027-06-06",
+        "end": "2027-06-11",
+        "duration_days": 6
       },
-      "deadline": "2026-12-31",
+      "deadline": "2027-02-15",
       "deadline_status": "open",
       "financial_access_status": "unresolved",
-      "fee": "Open-Source Bimanual Mobile Manipulator for Embodied AI 23 December 2026 Scaling Vision-Language-Act",
+      "fee": "",
       "fee_eur": null,
       "topics": [
+        "environmental science",
+        "oceanography",
+        "sustainability",
         "AI",
         "artificial intelligence",
-        "robotics"
-      ],
-      "needs_review": [
-        "funding is not explicit and fee equivalence is uncertain"
-      ],
-      "confidence": 0.75,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.75,
-      "financial_terms": {
-        "participation_fee": "Open-Source Bimanual Mobile Manipulator for Embodied AI 23 December 2026 Scaling Vision-Language-Act",
-        "fee_eur": null,
-        "fee_status": "stated",
-        "support_status": "unknown",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "benefit_facts": [],
-      "topic_evidence": {
-        "AI": "A Low-Cost Open-Source Bimanual Mobile Manipulator for Embodied AI 23 December 2026 Scaling Vision-Language-Action models for embodied manipulation demands large volu",
-        "artificial intelligence": "ing the human form, they will rapidly be able Agility-robotics , artificial intelligence , autonomous , humanoid , Humanoids , Jpl , robot , robotics The Top 5 Robotics Stories of 2026 23",
-        "robotics": "promote the newest achievements in multi-robot systems and swarm robotics to students, academic researchers, and industrial practitioners to enable putting systems of cooper"
-      },
-      "evidence": {
-        "deadline": "DEADLINE: December 31, 2026",
-        "duration": "August 4 – 10, 2027",
-        "fee": "Open-Source Bimanual Mobile Manipulator for Embodied AI 23 December 2026 Scaling Vision-Language-Act",
-        "funding": "",
-        "mode": "in-person participation since the networking of students is"
-      },
-      "ai_advisory": {
-        "available": false
-      }
-    },
-    {
-      "title": "Field Experiments",
-      "url": "https://tinbergen.nl/field-experiments",
-      "organizer": "",
-      "source_layer": "discovery",
-      "location": "Tinbergen Institute Amsterdam, Roeterseiland Campus, Building E, Roetersstraat 11, 1018 WB Amsterdam, The Netherlands",
-      "dates": {
-        "start": "2027-07-05",
-        "end": "2027-07-09",
-        "duration_days": 5
-      },
-      "deadline": "2027-06-21",
-      "deadline_status": "open",
-      "financial_access_status": "unresolved",
-      "fee": "",
-      "fee_eur": null,
-      "topics": [
-        "economics"
-      ],
-      "needs_review": [
-        "funding is not explicit and fee is uncertain"
-      ],
-      "confidence": 0.75,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.75,
-      "financial_terms": {
-        "participation_fee": "",
-        "fee_eur": null,
-        "fee_status": "unknown",
-        "support_status": "unknown",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "unknown",
-        "fee_options": []
-      },
-      "benefit_facts": [],
-      "topic_evidence": {
-        "economics": "Field experiments are ubiquitous in academic economics, public policy, and the corporate world. They are highly effective tools for researchers, policymak"
-      },
-      "evidence": {
-        "deadline": "Application deadline June 21, 2027",
-        "duration": "July 05– 09, 2027",
-        "fee": "",
-        "funding": "",
-        "mode": "Venue Tinbergen Institute Amsterdam, Roeterseiland Camp"
-      },
-      "ai_advisory": {
-        "available": false
-      }
-    },
-    {
-      "title": "[Japan] Kyoto University – Summer Research Program Supported by the Amgen Foundation.",
-      "url": "https://oia.ugm.ac.id/2026/11/06/japan-kyoto-university-summer-research-program-supported-by-the-amgen-foundation/",
-      "organizer": "",
-      "source_layer": "discovery",
-      "location": "",
-      "dates": {
-        "start": "2027-06-04",
-        "end": "2027-08-05",
-        "duration_days": 63
-      },
-      "deadline": "2027-02-01",
-      "deadline_status": "open",
-      "financial_access_status": "unresolved",
-      "fee": "",
-      "fee_eur": null,
-      "topics": [
-        "bioinformatics",
-        "statistics",
-        "chemistry",
-        "engineering",
-        "neuroscience",
-        "psychology"
+        "data analysis",
+        "engineering"
       ],
       "needs_review": [
         "in-person status is uncertain",
@@ -7797,75 +8060,18 @@
       },
       "benefit_facts": [],
       "topic_evidence": {
-        "bioinformatics": "search. These areas may include: Biochemistry / Bioengineering / Bioinformatics / Cheminformatics / Biopsychology / Biotechnology / Chemical and Biomolecular Engineering / Chemist",
-        "statistics": "/ Pathology / Physiological Psychology / Physiological Science / Statistics / Toxicology Placements will be made based on student interests and available spaces. While each Am",
-        "chemistry": "hology / Biotechnology / Chemical and Biomolecular Engineering / Chemistry / Drug Discovery / Immunology / Medical Pharmacology / Microbiology / Molecular, Cell and Developme",
-        "engineering": "tics / Biopsychology / Biotechnology / Chemical and Biomolecular Engineering / Chemistry / Drug Discovery / Immunology / Medical Pharmacology / Microbiology / Molecular, Cell a",
-        "neuroscience": "s / Molecular Medicine / Molecular Pharmacology / Neurobiology / Neuroscience / Pathology / Physiological Psychology / Physiological Science / Statistics / Toxicology Placements",
-        "psychology": "cology / Neurobiology / Neuroscience / Pathology / Physiological Psychology / Physiological Science / Statistics / Toxicology Placements will be made based on student interest"
+        "environmental science": "students from all disciplines and countries — whether you’re in environmental science, oceanography, engineering, social sciences, policy, or beyond. Stay tuned! The final program will",
+        "oceanography": "iplines and countries — whether you’re in environmental science, oceanography, engineering, social sciences, policy, or beyond. Stay tuned! The final program will be available e",
+        "sustainability": "at the intersection of marine science, environmental change, and sustainability! For all those seeking bold, interdisciplinary insights and hands-on experiences in one of Europe’s",
+        "AI": "theme : Artificial Intelligence in Marine Science – Discover how AI is revolutionizing data analysis, modeling, and monitoring in ocean research. The Highlight: A Rese",
+        "artificial intelligence": "stian Wagner-Ahlfs (Kiel University) And a cross-cutting theme : Artificial Intelligence in Marine Science – Discover how AI is revolutionizing data analysis, modeling, and monitoring in o",
+        "data analysis": "elligence in Marine Science – Discover how AI is revolutionizing data analysis, modeling, and monitoring in ocean research. The Highlight: A Research Cruise on RV Littorina Exper",
+        "engineering": "ustainable futures. What You’ll Explore Coastal morphodynamics & engineering – Christian Winter (Kiel University); tbc Atmosphere and aerosols – Hermann Bange (GEOMAR) Ocean ci"
       },
       "evidence": {
-        "deadline": "Application Closes: February 1, 2027",
-        "duration": "June 4, 2027 – August 5, 2027",
+        "deadline": "Registration Deadline: 15 February 2027",
+        "duration": "June 6–11, 2027",
         "fee": "",
-        "funding": "",
-        "mode": ""
-      },
-      "ai_advisory": {
-        "available": false
-      }
-    },
-    {
-      "title": "[Exchange Opportunity] International Summer School 2027 at University of Liverpool",
-      "url": "https://global.unair.ac.id/2026/12/10/exchange-opportunity-international-summer-school-2027-at-university-of-liverpool/",
-      "organizer": "",
-      "source_layer": "discovery",
-      "location": "",
-      "dates": {
-        "start": null,
-        "end": null,
-        "duration_days": null
-      },
-      "deadline": "2027-05-01",
-      "deadline_status": "open",
-      "financial_access_status": "self-funded",
-      "fee": "3-week: £2,710 6-week: £5,420 Eligibility: A current student at undergraduate or postgraduate level",
-      "fee_eur": 6504.0,
-      "topics": [
-        "law",
-        "economics",
-        "psychology"
-      ],
-      "needs_review": [
-        "duration is uncertain",
-        "in-person status is uncertain",
-        "fee exceeds EUR 400 without explicit funding"
-      ],
-      "confidence": 0.5,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.5,
-      "financial_terms": {
-        "participation_fee": "3-week: £2,710 6-week: £5,420 Eligibility: A current student at undergraduate or postgraduate level",
-        "fee_eur": 6504.0,
-        "fee_status": "stated",
-        "support_status": "unknown",
-        "support_scope": "",
-        "accommodation": "unknown",
-        "meals": "unknown",
-        "travel_support": "unknown",
-        "cost_status": "paid",
-        "fee_options": []
-      },
-      "benefit_facts": [],
-      "topic_evidence": {
-        "law": "Economics and Business (4) Faculty of Humanities (1) Faculty of Law (1) Faculty of Psychology (4) Faculty of Pubic Health (2) Faculty of Science and Technology (1) Fac",
-        "economics": "aculty of Advanced Technology and Multidiscipline (1) Faculty of Economics and Business (4) Faculty of Humanities (1) Faculty of Law (1) Faculty of Psychology (4) Faculty of",
-        "psychology": "ness (4) Faculty of Humanities (1) Faculty of Law (1) Faculty of Psychology (4) Faculty of Pubic Health (2) Faculty of Science and Technology (1) Faculty of Social and Politic"
-      },
-      "evidence": {
-        "deadline": "Registration deadline is on 1st May, 2027",
-        "duration": "",
-        "fee": "3-week: £2,710 6-week: £5,420 Eligibility: A current student at undergraduate or postgraduate level",
         "funding": "",
         "mode": ""
       },
@@ -8508,7 +8714,7 @@
         "duration": "June 1 through July 27, 2027",
         "fee": "",
         "funding": "For questions about conference participation or available travel support, please review the student travel policies and procedures .",
-        "mode": "in-person operations are suspended on Dec. 30, 2026. Remote"
+        "mode": "in-person operations and all in-person Wintermester classes"
       },
       "ai_advisory": {
         "available": true,
@@ -8516,12 +8722,13 @@
         "validation_warnings": [
           "llm_chunk_truncated:9",
           "llm_request_truncated:max_total_chars_per_llm_request",
-          "missing_evidence_id:other_deadlines"
+          "missing_evidence_id:other_deadlines",
+          "Evidence includes unrelated admissions and tuition pages; those facts were not used for this opportunity."
         ],
-        "chinese_summary": "该页面介绍医学生研究机会，申请窗口为2月1日至5月1日；资助有限，根据可用资源发放，资助处理与付款从5月20日后开始并持续至6月至7月。",
+        "chinese_summary": "该页面提供医学生研究机会的申请时间窗口及有限资助信息，但未明确具体项目类型、地点、费用或申请截止日期。",
         "extracted_deadline": "",
         "extracted_fee": "",
-        "extracted_funding": "Funding is limited and awarded based on available resources; award processing and payment begins after May 20 and continues through June–July.",
+        "extracted_funding": "Funding is limited and awarded based on available resources.",
         "evidence_fields": {
           "deadline": "",
           "fee": "",
@@ -9006,83 +9213,6 @@
         "fee": "No registration fee",
         "funding": "Please indicate in your mail if you want to apply for a bursary.",
         "mode": "venue, Hotel La Palma Princess . Staying outside the ho"
-      },
-      "ai_advisory": {
-        "available": false
-      }
-    },
-    {
-      "title": "2027 Shanghai Summer School (BEST Workshop)",
-      "url": "https://intlstu.sufe.edu.cn/2b/a8/c12461a273320/page.htm",
-      "organizer": "",
-      "source_layer": "discovery",
-      "location": "",
-      "dates": {
-        "start": "2027-06-27",
-        "end": "2027-07-17",
-        "duration_days": 21
-      },
-      "deadline": null,
-      "deadline_status": "uncertain",
-      "financial_access_status": "funded",
-      "fee": "CNY 415",
-      "fee_eur": 53.95,
-      "topics": [
-        "AI",
-        "artificial intelligence",
-        "data analytics",
-        "economics"
-      ],
-      "needs_review": [
-        "application deadline is uncertain"
-      ],
-      "confidence": 0.75,
-      "confidence_kind": "heuristic_not_calibrated_probability",
-      "field_completeness": 0.75,
-      "financial_terms": {
-        "participation_fee": "CNY 415",
-        "fee_eur": 53.95,
-        "fee_status": "stated",
-        "support_status": "offered",
-        "support_scope": "",
-        "accommodation": "covered",
-        "meals": "covered",
-        "travel_support": "unknown",
-        "cost_status": "paid",
-        "fee_options": [
-          {
-            "amount": 415.0,
-            "currency": "CNY",
-            "conditions": ""
-          }
-        ]
-      },
-      "benefit_facts": [
-        {
-          "benefit": "accommodation",
-          "status": "covered",
-          "evidence": "accommodation, group transportation & group meals — all covered.",
-          "source_url": "https://intlstu.sufe.edu.cn/2b/a8/c12461a273320/page.htm"
-        },
-        {
-          "benefit": "meals",
-          "status": "covered",
-          "evidence": "accommodation, group transportation & group meals — all covered.",
-          "source_url": "https://intlstu.sufe.edu.cn/2b/a8/c12461a273320/page.htm"
-        }
-      ],
-      "topic_evidence": {
-        "AI": "What you will experience M1 Thematic Lectures — Digital Economy, AI, Innovation & Entrepreneurship 9 frontier lectures delivered over three weeks in three themed serie",
-        "artificial intelligence": "vered over three weeks in three themed series — Digital Economy, Artificial Intelligence, and Innovation & Entrepreneurship — giving you a ground-level view of China's industrial landscape",
-        "data analytics": "UFE Holds Its New Year Gala 2026-12-11 Graduate Course 'Business Data Analytics in the AI Environment' Launched on Global AI Education Service Platform Links Chinese Scholarship C",
-        "economics": "ost dynamic business region Shanghai is an international hub for economics, finance, trade and shipping — and is on its way to becoming a globally influential center for tech"
-      },
-      "evidence": {
-        "deadline": "",
-        "duration": "Jun 27 – Jul 17, 2027",
-        "fee": "CNY 415",
-        "funding": "06 FEES & PAYMENT Program fees and remittance FULL SCHOLARSHIP FULLY FUNDED Tuition, accommodation, group transportation & group meals — all covered.",
-        "mode": "on-site insights into industrial achievements under the C"
       },
       "ai_advisory": {
         "available": false
@@ -10717,7 +10847,7 @@
       }
     },
     {
-      "title": "Summer School Teacher Interview: ‘The future will be shaped by AI and ML in ways we can only begin to imagine’",
+      "title": "‘AI should work with you, not for you.’ New perspectives on artificial intelligence at Aalto University Summer School",
       "url": "https://www.aalto.fi/en/aalto-university-summer-school/ai-machine-learning-and-large-language-models",
       "organizer": "Aalto University AI, Machine Learning and Large Language Models Summer Course",
       "source_layer": "1",
@@ -10805,7 +10935,6 @@
       "fee_eur": null,
       "topics": [
         "climate",
-        "AI",
         "artificial intelligence",
         "machine learning",
         "physics",
@@ -10838,7 +10967,6 @@
       "benefit_facts": [],
       "topic_evidence": {
         "climate": "damental interactions and the theory of neutrino oscillations to climate modeling. More recently, cross disciplinary research is paving the way for advances in quantum tech",
-        "AI": ", Technology and Innovation Workshop on Scientific Computing and AI | (smr 4433) workshop 03 Apr 2027 05 Apr 2027 31 Dec 2026 Event Condensed Matter and Statistical Ph",
         "artificial intelligence": "earch is paving the way for advances in quantum technologies and artificial intelligence. High Energy, Cosmology and Astroparticle Physics Condensed Matter and Statistical Physics Mathemat",
         "machine learning": "novation Joint IAEA-ICTP Workshop on Artificial Intelligence and Machine Learning in… workshop 21 Jun 2027 25 Jun 2027 28 Feb 2027 Opportunity High Energy, Cosmology and Astropartic",
         "physics": "uth Ongoing events seminars 08 Dec 2026 02 Mar 2027 Earth System Physics ESP Seminar - Tuesdays 11:00 CET Hybrid seminars 04 Dec 2026 26 Feb 2027 Earth System Physics Curre",
@@ -10847,7 +10975,7 @@
         "statistical physics": "Energy, Cosmology and Astroparticle Physics Condensed Matter and Statistical Physics Mathematics Earth System Physics Quantitative Life Sciences Science, Technology and Innovation Othe",
         "quantum computing": "Life Sciences Science, Technology and Innovation Other ICTP-IBM Quantum Computing Prize Call for nominations; deadline 31 January 2027 High Energy, Cosmology and Astroparticle Physi",
         "mathematics": "d Astroparticle Physics Condensed Matter and Statistical Physics Mathematics Earth System Physics Quantitative Life Sciences Science, Technology and Innovation Other ICTP-IBM Q",
-        "design": "15 Jan 2027 Event Joint IAEA–ICTP Advanced School on Integrated Design, Materials and Fuel… school 12 Apr 2027 16 Apr 2027 15 Jan 2027 Event Joint ICTP-IAEA International"
+        "design": "15 Jan 2027 Event Joint IAEA–ICTP Advanced School on Integrated Design, Materials and Fuel… school 12 Apr 2027 16 Apr 2027 15 Jan 2027 Event Condensed Matter and Statisti"
       },
       "evidence": {
         "deadline": "deadline 31 January 2027",
@@ -12004,6 +12132,59 @@
       }
     },
     {
+      "title": "CHET–FKNE Summer School 2027 – Becoming a Research Leader: Building and Leading a Successful Neuroscience Lab – FKNE",
+      "url": "https://fenskavlinetwork.org/chet-fkne-summer-school-2027-becoming-a-research-leader-building-and-leading-a-successful-neuroscience-lab/",
+      "organizer": "",
+      "source_layer": "discovery",
+      "location": "",
+      "dates": {
+        "start": null,
+        "end": null,
+        "duration_days": null
+      },
+      "deadline": "2027-01-30",
+      "deadline_status": "open",
+      "financial_access_status": "unresolved",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [
+        "neuroscience"
+      ],
+      "needs_review": [
+        "duration is uncertain",
+        "funding is not explicit and fee is uncertain"
+      ],
+      "confidence": 0.5,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.5,
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {
+        "neuroscience": "– Becoming a Research Leader: Building and Leading a Successful Neuroscience Lab Read more FKNEws Starting a neuroscience lab means learning to manage a team, mentor researcher"
+      },
+      "evidence": {
+        "deadline": "Application deadline: 30 January 2027",
+        "duration": "",
+        "fee": "",
+        "funding": "",
+        "mode": "in-person training on these challenges. Through interactive"
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
       "title": "Swiss Climate Summer School 2027 – Center for Climate Systems Modeling - C2SM",
       "url": "https://c2sm.ethz.ch/education/summer-school-2027.html",
       "organizer": "Center for Climate Systems Modeling - C2SM",
@@ -12427,6 +12608,225 @@
         "fee": "21,600 $",
         "funding": "",
         "mode": "residential life, please visit the Student Housing and Reside"
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
+      "title": "Microbial metagenomics: a 360º approach",
+      "url": "https://www.embl.org/about/info/course-and-conference-office/events/met27-01/",
+      "organizer": "EMBL Practical Courses",
+      "source_layer": "1",
+      "location": "EMBL Heidelberg",
+      "dates": {
+        "start": "2027-04-05",
+        "end": "2027-04-12",
+        "duration_days": 8
+      },
+      "deadline": null,
+      "deadline_status": "uncertain",
+      "financial_access_status": "self-funded",
+      "fee": "Academia €550 PhD Student €550 Industry €1000",
+      "fee_eur": 550.0,
+      "topics": [],
+      "needs_review": [
+        "conditional support needs coverage and eligibility review",
+        "application deadline is uncertain",
+        "fee exceeds EUR 400 without explicit funding"
+      ],
+      "confidence": 0.75,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.75,
+      "financial_terms": {
+        "participation_fee": "Academia €550 PhD Student €550 Industry €1000",
+        "fee_eur": 550.0,
+        "fee_status": "stated",
+        "support_status": "conditional",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "conditional",
+        "cost_status": "paid",
+        "fee_options": [
+          {
+            "amount": 550.0,
+            "currency": "EUR",
+            "conditions": "academia"
+          },
+          {
+            "amount": 550.0,
+            "currency": "EUR",
+            "conditions": "phd student"
+          },
+          {
+            "amount": 1000.0,
+            "currency": "EUR",
+            "conditions": "industry"
+          }
+        ]
+      },
+      "benefit_facts": [
+        {
+          "benefit": "travel",
+          "status": "conditional",
+          "evidence": "Limited financial assistance is provided by the EMBL Advanced Training Centre Corporate Partnership Programme and EMBO in the form of travel grants, childcare grants , and accessibility grants.",
+          "source_url": "https://www.embl.org/about/info/course-and-conference-office/events/met27-01/"
+        }
+      ],
+      "topic_evidence": {},
+      "evidence": {
+        "deadline": "",
+        "duration": "5 - 12 Apr 2027",
+        "fee": "Academia €550 PhD Student €550 Industry €1000",
+        "funding": "Limited financial assistance is provided by the EMBL Advanced Training Centre Corporate Partnership Programme and EMBO in the form of travel grants, childcare grants , and accessibility grants. Your place in the meeting is only confirmed by paying the registration fee, which is mandatory even when receiving a fee waiver.",
+        "mode": "Location: EMBL Heidelberg Venue: EMBL Advanced Training Centre"
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
+      "title": "Extracellular vesicles: from biology to biomedical applications",
+      "url": "https://www.embl.org/about/info/course-and-conference-office/events/exo27-01/",
+      "organizer": "EMBL Practical Courses",
+      "source_layer": "1",
+      "location": "EMBL Heidelberg",
+      "dates": {
+        "start": "2027-02-21",
+        "end": "2027-02-26",
+        "duration_days": 6
+      },
+      "deadline": null,
+      "deadline_status": "uncertain",
+      "financial_access_status": "self-funded",
+      "fee": "Academia €525 PhD Student €525 Industry €1000",
+      "fee_eur": 525.0,
+      "topics": [],
+      "needs_review": [
+        "conditional support needs coverage and eligibility review",
+        "application deadline is uncertain",
+        "fee exceeds EUR 400 without explicit funding"
+      ],
+      "confidence": 0.75,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.75,
+      "financial_terms": {
+        "participation_fee": "Academia €525 PhD Student €525 Industry €1000",
+        "fee_eur": 525.0,
+        "fee_status": "stated",
+        "support_status": "conditional",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "conditional",
+        "cost_status": "paid",
+        "fee_options": [
+          {
+            "amount": 525.0,
+            "currency": "EUR",
+            "conditions": "academia"
+          },
+          {
+            "amount": 525.0,
+            "currency": "EUR",
+            "conditions": "phd student"
+          },
+          {
+            "amount": 1000.0,
+            "currency": "EUR",
+            "conditions": "industry"
+          }
+        ]
+      },
+      "benefit_facts": [
+        {
+          "benefit": "travel",
+          "status": "conditional",
+          "evidence": "Limited financial assistance is provided by the EMBL Advanced Training Centre Corporate Partnership Programme and EMBO in the form of travel grants, childcare grants , and accessibility grants.",
+          "source_url": "https://www.embl.org/about/info/course-and-conference-office/events/exo27-01/"
+        }
+      ],
+      "topic_evidence": {},
+      "evidence": {
+        "deadline": "",
+        "duration": "21 - 26 Feb 2027",
+        "fee": "Academia €525 PhD Student €525 Industry €1000",
+        "funding": "Limited financial assistance is provided by the EMBL Advanced Training Centre Corporate Partnership Programme and EMBO in the form of travel grants, childcare grants , and accessibility grants. Your place in the meeting is only confirmed by paying the registration fee, which is mandatory even when receiving a fee waiver.",
+        "mode": "Location: EMBL Heidelberg Venue: EMBL Advanced Training Centre"
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
+      "title": "In situ CLEM at room temperature and in cryo",
+      "url": "https://www.embl.org/about/info/course-and-conference-office/events/lem27-01/",
+      "organizer": "EMBL Practical Courses",
+      "source_layer": "1",
+      "location": "EMBL Heidelberg",
+      "dates": {
+        "start": "2027-01-31",
+        "end": "2027-02-05",
+        "duration_days": 6
+      },
+      "deadline": null,
+      "deadline_status": "uncertain",
+      "financial_access_status": "self-funded",
+      "fee": "Academia €500 PhD Student €500 Industry €1000",
+      "fee_eur": 500.0,
+      "topics": [],
+      "needs_review": [
+        "conditional support needs coverage and eligibility review",
+        "application deadline is uncertain",
+        "fee exceeds EUR 400 without explicit funding"
+      ],
+      "confidence": 0.75,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.75,
+      "financial_terms": {
+        "participation_fee": "Academia €500 PhD Student €500 Industry €1000",
+        "fee_eur": 500.0,
+        "fee_status": "stated",
+        "support_status": "conditional",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "conditional",
+        "cost_status": "paid",
+        "fee_options": [
+          {
+            "amount": 500.0,
+            "currency": "EUR",
+            "conditions": "academia"
+          },
+          {
+            "amount": 500.0,
+            "currency": "EUR",
+            "conditions": "phd student"
+          },
+          {
+            "amount": 1000.0,
+            "currency": "EUR",
+            "conditions": "industry"
+          }
+        ]
+      },
+      "benefit_facts": [
+        {
+          "benefit": "travel",
+          "status": "conditional",
+          "evidence": "Limited financial assistance is provided by the EMBL Advanced Training Centre Corporate Partnership Programme and EMBO in the form of travel grants, childcare grants , and accessibility grants.",
+          "source_url": "https://www.embl.org/about/info/course-and-conference-office/events/lem27-01/"
+        }
+      ],
+      "topic_evidence": {},
+      "evidence": {
+        "deadline": "",
+        "duration": "31 Jan - 5 Feb 2027",
+        "fee": "Academia €500 PhD Student €500 Industry €1000",
+        "funding": "Limited financial assistance is provided by the EMBL Advanced Training Centre Corporate Partnership Programme and EMBO in the form of travel grants, childcare grants , and accessibility grants. Your place in the meeting is only confirmed by paying the registration fee, which is mandatory even when receiving a fee waiver.",
+        "mode": "Location: EMBL Heidelberg Venue: EMBL Advanced Training Centre"
       },
       "ai_advisory": {
         "available": false
@@ -15662,6 +16062,66 @@
       }
     },
     {
+      "title": "Les Huston Geoscience Field Camp | Oklahoma State University",
+      "url": "https://cas.okstate.edu/geology/field_camp",
+      "organizer": "cas.okstate.edu",
+      "source_layer": "1",
+      "location": "North America",
+      "dates": {
+        "start": "2027-05-17",
+        "end": "2027-06-18",
+        "duration_days": 33
+      },
+      "deadline": null,
+      "deadline_status": "uncertain",
+      "financial_access_status": "unresolved",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [
+        "geoscience",
+        "geology",
+        "geophysics",
+        "history"
+      ],
+      "needs_review": [
+        "application deadline is uncertain",
+        "in-person status is uncertain",
+        "funding is not explicit and fee is uncertain"
+      ],
+      "confidence": 0.25,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.25,
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {
+        "geoscience": "Les Huston Geoscience Field Camp | Oklahoma State University Les Huston Geology Field Camp 78 Years of Geoscience Field E",
+        "geology": "ton Geoscience Field Camp | Oklahoma State University Les Huston Geology Field Camp 78 Years of Geoscience Field Education May 17 - June 18, 2027 Oklahoma State University",
+        "geophysics": "to environmental geosciences Geoscience Field Camp With Options! Geophysics Petroleum/Economic Geology Paleontology Environmental Geoscience Students at OSU's Les Huston Geolo",
+        "history": "g outcrop relationships, and interpreting geologic processes and history based on their observations. Students also gain experience in geophysical data acquisition and inte"
+      },
+      "evidence": {
+        "deadline": "",
+        "duration": "May 17 - June 18, 2027",
+        "fee": "",
+        "funding": "",
+        "mode": ""
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
       "title": "Summer school in Cargèse: Assembling Life",
       "url": "https://ocean.cnrs.fr/annonce/summer-school-in-cargese-assembling-life/",
       "organizer": "GDR OMER Océan et MERs",
@@ -16084,6 +16544,118 @@
       }
     },
     {
+      "title": "CCP5 Summer School 2027",
+      "url": "https://summer2027.ccp5.ac.uk/",
+      "organizer": "",
+      "source_layer": "discovery",
+      "location": "",
+      "dates": {
+        "start": "2027-07-18",
+        "end": "2027-07-29",
+        "duration_days": 12
+      },
+      "deadline": null,
+      "deadline_status": "uncertain",
+      "financial_access_status": "unresolved",
+      "fee": "payments 15th of May 2027 Organising Committee ¶ 👤 Dr Colin Freeman University of Sheffield 👤 Prof N",
+      "fee_eur": null,
+      "topics": [
+        "machine learning",
+        "mechanics"
+      ],
+      "needs_review": [
+        "application deadline is uncertain",
+        "funding is not explicit and fee equivalence is uncertain"
+      ],
+      "confidence": 0.5,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.5,
+      "financial_terms": {
+        "participation_fee": "payments 15th of May 2027 Organising Committee ¶ 👤 Dr Colin Freeman University of Sheffield 👤 Prof N",
+        "fee_eur": null,
+        "fee_status": "stated",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {
+        "machine learning": "d to more advanced courses with options in mesoscale, ab initio, machine learning for interatomic potentials and biomolecular simulation. Course notes will be provided in electronic",
+        "mechanics": "fic computing. ⚛️ Core Simulation Five days covering statistical mechanics, Monte Carlo methods, molecular dynamics, free energy, force fields, and hands-on computer cluster"
+      },
+      "evidence": {
+        "deadline": "",
+        "duration": "18-29 July 2027",
+        "fee": "payments 15th of May 2027 Organising Committee ¶ 👤 Dr Colin Freeman University of Sheffield 👤 Prof N",
+        "funding": "",
+        "mode": "Venue: University of Cardiff | Dates: 18-29 July 2027 O"
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
+      "title": "The Photovoltaics Summer School",
+      "url": "https://ilc.enhanceuniversity.eu/opportunities/147",
+      "organizer": "",
+      "source_layer": "discovery",
+      "location": "All Summer School classes and hands-on laboratory sessions will be held at the",
+      "dates": {
+        "start": null,
+        "end": null,
+        "duration_days": null
+      },
+      "deadline": null,
+      "deadline_status": "uncertain",
+      "financial_access_status": "low-fee",
+      "fee": "free of charge",
+      "fee_eur": 0.0,
+      "topics": [
+        "artificial intelligence",
+        "physics",
+        "engineering"
+      ],
+      "needs_review": [
+        "application deadline is uncertain",
+        "duration is uncertain"
+      ],
+      "confidence": 0.5,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.5,
+      "financial_terms": {
+        "participation_fee": "free of charge",
+        "fee_eur": 0.0,
+        "fee_status": "stated",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "free",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {
+        "artificial intelligence": "CATEGORY Summer & Winter Schools SUBJECT AREA Digitalisation and Artificial Intelligence OFFERED TO BSc Students MSc Students PhD Candidates/Researchers Description The International Photo",
+        "physics": "candidates. 2. Academic background: Applicants must be studying physics, optics, optoelectronics, electronics, electrical engineering, mechatronics, or related scientific/",
+        "engineering": "rogram enables participants to acquire specialized knowledge and engineering skills highly relevant to the global energy, environmental, and digital transformations. During the"
+      },
+      "evidence": {
+        "deadline": "",
+        "duration": "",
+        "fee": "free of charge",
+        "funding": "",
+        "mode": "on-site course comprising 30 hours of lectures and hands-"
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
       "title": "Vienna Summer School on Drug Design 2027 - The website is live and registration is now OPEN!",
       "url": "https://pharmaceutical-sciences.univie.ac.at/vienna-summer-school-on-drug-design-2027",
       "organizer": "Department of Pharmaceutical Sciences",
@@ -16273,7 +16845,7 @@
       },
       "evidence": {
         "deadline": "",
-        "duration": "April 26, 2027 - April 29, 2027",
+        "duration": "26-30 April 2027",
         "fee": "",
         "funding": "",
         "mode": ""
@@ -16929,66 +17501,52 @@
       }
     },
     {
-      "title": "Short Course",
-      "url": "https://ucanr.edu/site/groundwater/short-course",
-      "organizer": "",
+      "title": "SustainERA Summer School 2027",
+      "url": "https://sd.ug.edu.pl/en/aktualnosc/summer_school",
+      "organizer": "Tallinn University",
       "source_layer": "discovery",
       "location": "",
       "dates": {
-        "start": null,
-        "end": null,
-        "duration_days": null
+        "start": "2027-06-07",
+        "end": "2027-06-11",
+        "duration_days": 5
       },
       "deadline": null,
       "deadline_status": "uncertain",
-      "financial_access_status": "low-fee",
-      "fee": "($70) are available to members of California Groundwater Sustainability Agencies (board, staff, advi",
-      "fee_eur": 66.5,
+      "financial_access_status": "unresolved",
+      "fee": "",
+      "fee_eur": null,
       "topics": [
-        "hydrology",
-        "groundwater",
-        "water resources",
-        "water quality",
-        "water management",
-        "sustainability",
-        "law",
-        "geoscience"
+        "sustainability"
       ],
       "needs_review": [
         "application deadline is uncertain",
-        "duration is uncertain",
-        "in-person status is uncertain"
+        "in-person status is uncertain",
+        "funding is not explicit and fee is uncertain"
       ],
       "confidence": 0.25,
       "confidence_kind": "heuristic_not_calibrated_probability",
       "field_completeness": 0.25,
       "financial_terms": {
-        "participation_fee": "($70) are available to members of California Groundwater Sustainability Agencies (board, staff, advi",
-        "fee_eur": 66.5,
-        "fee_status": "stated",
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
         "support_status": "unknown",
         "support_scope": "",
         "accommodation": "unknown",
         "meals": "unknown",
         "travel_support": "unknown",
-        "cost_status": "paid",
+        "cost_status": "unknown",
         "fee_options": []
       },
       "benefit_facts": [],
       "topic_evidence": {
-        "hydrology": "l review the fundamental principles of groundwater and watershed hydrology, water budgets, water quality, and water law and regulation in an intuitive, highly accessible fash",
-        "groundwater": "027 - Dates TBD (April - May 2027 timeframe) Image Understanding groundwater and watersheds and how we monitor, assess, and sustainably manage these resources remains critical",
-        "water resources": "for measuring, monitoring, and assessing groundwater and surface water resources. We then review the key steps and elements of assessing groundwater sustainability and implementing",
-        "water quality": "rinciples of groundwater and watershed hydrology, water budgets, water quality, and water law and regulation in an intuitive, highly accessible fashion. Through real world exampl",
-        "water management": "a Groundwater Sustainability Plan (GSP) implementation and other water management programs. Private citizens, professionals, decision makers, executives, agency employees, and stake",
-        "sustainability": "esources remains critical and integral to California Groundwater Sustainability Plan (GSP) implementation and other water management programs. Private citizens, professionals, dec",
-        "law": "and watershed hydrology, water budgets, water quality, and water law and regulation in an intuitive, highly accessible fashion. Through real world examples, participant",
-        "geoscience": "l review the fundamental principles of groundwater and watershed hydrology, water budgets, water quality, and water law and regulation in an intuitive, highly accessible fash"
+        "sustainability": "ith BUP participating universities and whose research relates to sustainability and the ecosocial transition are invited to apply. Detailed information can be found here: https://"
       },
       "evidence": {
         "deadline": "",
-        "duration": "",
-        "fee": "($70) are available to members of California Groundwater Sustainability Agencies (board, staff, advi",
+        "duration": "7–11 June 2027",
+        "fee": "",
         "funding": "",
         "mode": ""
       },
@@ -17599,6 +18157,56 @@
       "evidence": {
         "deadline": "",
         "duration": "acontecerá de 15 a 19 de fevereiro de 2027",
+        "fee": "",
+        "funding": "",
+        "mode": ""
+      },
+      "ai_advisory": {
+        "available": false
+      }
+    },
+    {
+      "title": "Microscopy Winter School 2027 Practical Course in Advanced Microscopy – European Microscopy Society (EMS)",
+      "url": "https://www.eurmicsoc.org/microscopy-winter-school-2027-practical-course-in-advanced-microscopy/",
+      "organizer": "Center for Microscopy and Image Analysis",
+      "source_layer": "discovery",
+      "location": "",
+      "dates": {
+        "start": "2027-01-18",
+        "end": "2027-01-22",
+        "duration_days": 5
+      },
+      "deadline": null,
+      "deadline_status": "uncertain",
+      "financial_access_status": "unresolved",
+      "fee": "",
+      "fee_eur": null,
+      "topics": [],
+      "needs_review": [
+        "application deadline is uncertain",
+        "in-person status is uncertain",
+        "funding is not explicit and fee is uncertain"
+      ],
+      "confidence": 0.25,
+      "confidence_kind": "heuristic_not_calibrated_probability",
+      "field_completeness": 0.25,
+      "financial_terms": {
+        "participation_fee": "",
+        "fee_eur": null,
+        "fee_status": "unknown",
+        "support_status": "unknown",
+        "support_scope": "",
+        "accommodation": "unknown",
+        "meals": "unknown",
+        "travel_support": "unknown",
+        "cost_status": "unknown",
+        "fee_options": []
+      },
+      "benefit_facts": [],
+      "topic_evidence": {},
+      "evidence": {
+        "deadline": "",
+        "duration": "18 – 22 January 2027",
         "fee": "",
         "funding": "",
         "mode": ""
