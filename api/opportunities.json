@@ -13849,7 +13849,8 @@
       "application_status": "open",
       "access_flags": [],
       "application_checks": [
-        "study"
+        "study",
+        "documents"
       ],
       "application_brief": [
         {
@@ -13859,6 +13860,14 @@
           "url": "https://iaifi.org/phd-summer-school",
           "label": "Age and enrolment",
           "label_zh": "年龄与学籍"
+        },
+        {
+          "key": "documents",
+          "en": "Use the Smartsheet link under Apply by 8 February 2027. The form at the end of the FAQ is for questions. If you need childcare to attend, you can flag that on your application.",
+          "zh": "请在 2027 年 2 月 8 日前，从官网「Apply」栏进入 Smartsheet 申请表。页面末尾的另一张表供提问使用。如需托育才能到场，可在申请表中注明。",
+          "url": "https://iaifi.org/phd-summer-school",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
         },
         {
           "key": "fee",
@@ -14968,7 +14977,8 @@
       "application_status": "open",
       "access_flags": [],
       "application_checks": [
-        "aid"
+        "aid",
+        "documents"
       ],
       "application_brief": [
         {
@@ -14978,6 +14988,14 @@
           "url": "https://indico.ictp.it/event/11444",
           "label": "Funding eligibility",
           "label_zh": "资助资格"
+        },
+        {
+          "key": "documents",
+          "en": "Use Apply here on the ICTP page for school SMR 4370 by 5 March 2027. If you want to give a talk or present a poster at the workshop, apply separately to the workshop and upload your abstract there.",
+          "zh": "请在 2027 年 3 月 5 日前从 ICTP 的 SMR 4370 暑校页面点击「Apply here」申请。想在同期研讨会作口头报告或展示海报，还须另交一份研讨会申请，并在那份表格中上传摘要。",
+          "url": "https://indico.ictp.it/event/11444",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
         },
         {
           "key": "fee",
@@ -15651,7 +15669,8 @@
       "application_status": "open",
       "access_flags": [],
       "application_checks": [
-        "english"
+        "english",
+        "documents"
       ],
       "application_brief": [
         {
@@ -15661,6 +15680,14 @@
           "url": "https://www.viasm.edu.vn/en/hdkh/VIASM-IAMP-PMP-27",
           "label": "English",
           "label_zh": "英语说明"
+        },
+        {
+          "key": "documents",
+          "en": "Enter your name, email, academic status, current affiliation and phone number. Include the country code unless you use a Vietnamese mobile number. Indicate whether you need an official invitation letter.",
+          "zh": "请填写姓名、邮箱、学术身份、所在单位和电话。除越南本地手机号外，电话号码须加国际区号。表内还要选择是否需要正式邀请函。",
+          "url": "https://forms.gle/crrFyDhCAWMpKNKm7",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
         },
         {
           "key": "fee",
@@ -16413,8 +16440,18 @@
       "application_deadline": "2027-02-15",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "documents"
+      ],
       "application_brief": [
+        {
+          "key": "documents",
+          "en": "Use Apply here for SMR 4345 by 15 February 2027 if you need neither financial nor visa support from ICTP. The deadline for either type of support was 15 December 2026.",
+          "zh": "如果无需 ICTP 提供经费或签证支持，请在 2027 年 2 月 15 日前从 SMR 4345 页面点击「Apply here」申请。需要其中任一项支持的申请已于 2026 年 12 月 15 日截止。",
+          "url": "https://indico.ictp.it/event/11419",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
+        },
         {
           "key": "fee",
           "en": "Free registration",
@@ -17135,7 +17172,8 @@
       "application_status": "open",
       "access_flags": [],
       "application_checks": [
-        "study"
+        "study",
+        "documents"
       ],
       "application_brief": [
         {
@@ -17145,6 +17183,14 @@
           "url": "https://www.ictp-saifr.org/smcmis2027/",
           "label": "Age and enrolment",
           "label_zh": "年龄与学籍"
+        },
+        {
+          "key": "documents",
+          "en": "From Registration, follow the online application link to SIS. Sign in and submit the form by 12 January 2027. Poster presenters also need to bring a printed banner to the school.",
+          "zh": "从课程页「Registration」进入 SIS 系统，登录后请在 2027 年 1 月 12 日前提交申请。计划展示海报的学员须将印好的展幅带到现场。",
+          "url": "https://www.ictp-saifr.org/smcmis2027/",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
         },
         {
           "key": "fee",
@@ -17546,7 +17592,9 @@
       "access_flags": [
         "nomination"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "documents"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -17555,6 +17603,14 @@
           "url": "https://slmath-production-assets.sfo3.digitaloceanspaces.com/ckeditor_assets/attachments/3315/SLMath_Flyer_-_Summer_Graduate_Schools_2027_-_Nov_30_Update.pdf#page=1",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "documents",
+          "en": "Give your department your name, email and chosen summer school early. The director submits a ranked list online by 1 February 2027. Places fill in order of receipt. Full schools may waitlist nominees.",
+          "zh": "请尽早把姓名、联系邮箱和拟参加的暑校名称交给院系。研究生培养负责人在线提交排序后的提名名单，截止日为 2027 年 2 月 1 日。各暑校按收到提名的先后顺序录取，满额后可候补。",
+          "url": "https://www.slmath.org/summer-schools",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
         }
       ],
       "directory_tier": "competitive-funding",
@@ -17944,8 +18000,18 @@
       "application_deadline": "2027-02-02",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "documents"
+      ],
       "application_brief": [
+        {
+          "key": "documents",
+          "en": "Use the Registration link to apply through SIS by 2 February 2027. Check that the form is for the 3–14 May neutrino school. SIS accepts an email account or Google sign-in.",
+          "zh": "从官网「Registration」栏进入 SIS，确认所选项目为 5 月 3 日至 14 日的中微子学校。可用邮箱或 Google 账号登录，申请截止日为 2027 年 2 月 2 日。",
+          "url": "https://www.ictp-saifr.org/claf-saifr-lasnpa2027/",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
+        },
         {
           "key": "fee",
           "en": "Free registration",
@@ -18596,13 +18662,22 @@
       "application_status": "open",
       "access_flags": [],
       "application_checks": [
+        "documents",
         "references"
       ],
       "application_brief": [
         {
+          "key": "documents",
+          "en": "Explain in up to 550 words why you want to join. Enter one referee’s name, title and email. The application system emails the reference request to that person.",
+          "zh": "申请陈述限 550 个英文单词，说明为什么想参加这门课。表格还要求填写推荐人的称谓、姓名和邮箱，系统会自动向对方发出推荐请求。",
+          "url": "https://apply.bsa.ac.uk/s/applications/page/the-archaeology-and-topography-of-greece-summer-school",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
+        },
+        {
           "key": "references",
-          "en": "Ask one referee to endorse your application and notify them before submitting. The application deadline is 15 March 2027.",
-          "zh": "申请须有一名推荐人支持。请在提交申请前联系推荐人。暑校申请于 2027 年 3 月 15 日截止。",
+          "en": "One referee must endorse your application. Contact them before submitting. If you also apply for Crete, the Land of Minos, indicate which course you prefer. The summer school deadline is 15 March 2027.",
+          "zh": "申请须有一名推荐人支持，请在提交前联系对方。若同时申请克里特岛课程 Crete, the Land of Minos，可注明首选课程。本暑校的申请截止日为 2027 年 3 月 15 日。",
           "url": "https://www.bsa.ac.uk/courses/undergraduate-course/",
           "label": "References",
           "label_zh": "推荐要求"
@@ -21900,7 +21975,9 @@
         "us_status"
       ],
       "application_checks": [
-        "study"
+        "study",
+        "documents",
+        "references"
       ],
       "application_brief": [
         {
@@ -21918,6 +21995,22 @@
           "url": "https://lasp.colorado.edu/reu/",
           "label": "Age and enrolment",
           "label_zh": "年龄与学籍"
+        },
+        {
+          "key": "documents",
+          "en": "Complete the NSF registration form in ETAP and prepare a transcript and three essays. List relevant upper-level courses, including those you will finish before summer, and describe your coding experience.",
+          "zh": "在 NSF ETAP 完成注册表，准备成绩单和三篇短文。列出相关高年级课程，包括暑期前将修完的课程，并如实说明编程经历。",
+          "url": "https://lasp.colorado.edu/reu/frequently-asked-questions/",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
+        },
+        {
+          "key": "references",
+          "en": "List two referees who know your work. After you apply, the programme emails them individually with a reference survey and its deadline. Follow up with both referees.",
+          "zh": "请填写两位熟悉你的学习或工作情况的推荐人。提交申请后，项目方会分别发邮件给他们，说明如何填写推荐问卷和提交期限。请跟进两人是否按时回复。",
+          "url": "https://lasp.colorado.edu/reu/frequently-asked-questions/",
+          "label": "References",
+          "label_zh": "推荐要求"
         }
       ],
       "directory_tier": "official-listing",
@@ -22011,8 +22104,18 @@
       "application_deadline": "2027-03-16",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "documents"
+      ],
       "application_brief": [
+        {
+          "key": "documents",
+          "en": "For the 14–18 June school, follow Registration to the SIS application and submit by 16 March 2027. The workshop with the same title runs the following week, 21–25 June.",
+          "zh": "申请 6 月 14 日至 18 日的课程，请从「Registration」进入 SIS，于 2027 年 3 月 16 日前提交。6 月 21 日至 25 日是另行举办的同名研讨会。",
+          "url": "https://www.ictp-saifr.org/sarlw2027/",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
+        },
         {
           "key": "fee",
           "en": "Free registration",
@@ -24605,7 +24708,9 @@
       "access_flags": [
         "nomination"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "documents"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -24614,6 +24719,14 @@
           "url": "https://slmath-production-assets.sfo3.digitaloceanspaces.com/ckeditor_assets/attachments/3315/SLMath_Flyer_-_Summer_Graduate_Schools_2027_-_Nov_30_Update.pdf#page=1",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "documents",
+          "en": "Give your department your name, email and chosen summer school early. The director submits a ranked list online by 1 February 2027. Places fill in order of receipt. Full schools may waitlist nominees.",
+          "zh": "请尽早把姓名、联系邮箱和拟参加的暑校名称交给院系。研究生培养负责人在线提交排序后的提名名单，截止日为 2027 年 2 月 1 日。各暑校按收到提名的先后顺序录取，满额后可候补。",
+          "url": "https://www.slmath.org/summer-schools",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
         }
       ],
       "directory_tier": "competitive-funding",
@@ -24706,7 +24819,9 @@
       "access_flags": [
         "nomination"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "documents"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -24715,6 +24830,14 @@
           "url": "https://slmath-production-assets.sfo3.digitaloceanspaces.com/ckeditor_assets/attachments/3315/SLMath_Flyer_-_Summer_Graduate_Schools_2027_-_Nov_30_Update.pdf#page=1",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "documents",
+          "en": "Give your department your name, email and chosen summer school early. The director submits a ranked list online by 1 February 2027. Places fill in order of receipt. Full schools may waitlist nominees.",
+          "zh": "请尽早把姓名、联系邮箱和拟参加的暑校名称交给院系。研究生培养负责人在线提交排序后的提名名单，截止日为 2027 年 2 月 1 日。各暑校按收到提名的先后顺序录取，满额后可候补。",
+          "url": "https://www.slmath.org/summer-schools",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
         }
       ],
       "directory_tier": "competitive-funding",
@@ -24807,7 +24930,9 @@
       "access_flags": [
         "nomination"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "documents"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -24816,6 +24941,14 @@
           "url": "https://slmath-production-assets.sfo3.digitaloceanspaces.com/ckeditor_assets/attachments/3315/SLMath_Flyer_-_Summer_Graduate_Schools_2027_-_Nov_30_Update.pdf#page=1",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "documents",
+          "en": "Give your department your name, email and chosen summer school early. The director submits a ranked list online by 1 February 2027. Places fill in order of receipt. Full schools may waitlist nominees.",
+          "zh": "请尽早把姓名、联系邮箱和拟参加的暑校名称交给院系。研究生培养负责人在线提交排序后的提名名单，截止日为 2027 年 2 月 1 日。各暑校按收到提名的先后顺序录取，满额后可候补。",
+          "url": "https://www.slmath.org/summer-schools",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
         }
       ],
       "directory_tier": "competitive-funding",
@@ -24910,7 +25043,9 @@
       "access_flags": [
         "nomination"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "documents"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -24919,6 +25054,14 @@
           "url": "https://slmath-production-assets.sfo3.digitaloceanspaces.com/ckeditor_assets/attachments/3315/SLMath_Flyer_-_Summer_Graduate_Schools_2027_-_Nov_30_Update.pdf#page=1",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "documents",
+          "en": "Give your department your name, email and chosen summer school early. The director submits a ranked list online by 1 February 2027. Places fill in order of receipt. Full schools may waitlist nominees.",
+          "zh": "请尽早把姓名、联系邮箱和拟参加的暑校名称交给院系。研究生培养负责人在线提交排序后的提名名单，截止日为 2027 年 2 月 1 日。各暑校按收到提名的先后顺序录取，满额后可候补。",
+          "url": "https://www.slmath.org/summer-schools",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
         }
       ],
       "directory_tier": "competitive-funding",
@@ -25018,7 +25161,9 @@
       "access_flags": [
         "nomination"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "documents"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -25027,6 +25172,14 @@
           "url": "https://slmath-production-assets.sfo3.digitaloceanspaces.com/ckeditor_assets/attachments/3315/SLMath_Flyer_-_Summer_Graduate_Schools_2027_-_Nov_30_Update.pdf#page=1",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "documents",
+          "en": "Give your department your name, email and chosen summer school early. The director submits a ranked list online by 1 February 2027. Places fill in order of receipt. Full schools may waitlist nominees.",
+          "zh": "请尽早把姓名、联系邮箱和拟参加的暑校名称交给院系。研究生培养负责人在线提交排序后的提名名单，截止日为 2027 年 2 月 1 日。各暑校按收到提名的先后顺序录取，满额后可候补。",
+          "url": "https://www.slmath.org/summer-schools",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
         }
       ],
       "directory_tier": "competitive-funding",
@@ -25121,7 +25274,9 @@
       "access_flags": [
         "nomination"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "documents"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -25130,6 +25285,14 @@
           "url": "https://slmath-production-assets.sfo3.digitaloceanspaces.com/ckeditor_assets/attachments/3315/SLMath_Flyer_-_Summer_Graduate_Schools_2027_-_Nov_30_Update.pdf#page=1",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "documents",
+          "en": "Give your department your name, email and chosen summer school early. The director submits a ranked list online by 1 February 2027. Places fill in order of receipt. Full schools may waitlist nominees.",
+          "zh": "请尽早把姓名、联系邮箱和拟参加的暑校名称交给院系。研究生培养负责人在线提交排序后的提名名单，截止日为 2027 年 2 月 1 日。各暑校按收到提名的先后顺序录取，满额后可候补。",
+          "url": "https://www.slmath.org/summer-schools",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
         }
       ],
       "directory_tier": "competitive-funding",
@@ -25224,7 +25387,9 @@
       "access_flags": [
         "nomination"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "documents"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -25233,6 +25398,14 @@
           "url": "https://slmath-production-assets.sfo3.digitaloceanspaces.com/ckeditor_assets/attachments/3315/SLMath_Flyer_-_Summer_Graduate_Schools_2027_-_Nov_30_Update.pdf#page=1",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "documents",
+          "en": "Give your department your name, email and chosen summer school early. The director submits a ranked list online by 1 February 2027. Places fill in order of receipt. Full schools may waitlist nominees.",
+          "zh": "请尽早把姓名、联系邮箱和拟参加的暑校名称交给院系。研究生培养负责人在线提交排序后的提名名单，截止日为 2027 年 2 月 1 日。各暑校按收到提名的先后顺序录取，满额后可候补。",
+          "url": "https://www.slmath.org/summer-schools",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
         }
       ],
       "directory_tier": "competitive-funding",
@@ -25332,7 +25505,9 @@
       "access_flags": [
         "nomination"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "documents"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -25341,6 +25516,14 @@
           "url": "https://slmath-production-assets.sfo3.digitaloceanspaces.com/ckeditor_assets/attachments/3315/SLMath_Flyer_-_Summer_Graduate_Schools_2027_-_Nov_30_Update.pdf#page=1",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "documents",
+          "en": "Give your department your name, email and chosen summer school early. The director submits a ranked list online by 1 February 2027. Places fill in order of receipt. Full schools may waitlist nominees.",
+          "zh": "请尽早把姓名、联系邮箱和拟参加的暑校名称交给院系。研究生培养负责人在线提交排序后的提名名单，截止日为 2027 年 2 月 1 日。各暑校按收到提名的先后顺序录取，满额后可候补。",
+          "url": "https://www.slmath.org/summer-schools",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
         }
       ],
       "directory_tier": "competitive-funding",
@@ -25433,7 +25616,9 @@
       "access_flags": [
         "nomination"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "documents"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -25442,6 +25627,14 @@
           "url": "https://slmath-production-assets.sfo3.digitaloceanspaces.com/ckeditor_assets/attachments/3315/SLMath_Flyer_-_Summer_Graduate_Schools_2027_-_Nov_30_Update.pdf#page=1",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "documents",
+          "en": "Give your department your name, email and chosen summer school early. The director submits a ranked list online by 1 February 2027. Places fill in order of receipt. Full schools may waitlist nominees.",
+          "zh": "请尽早把姓名、联系邮箱和拟参加的暑校名称交给院系。研究生培养负责人在线提交排序后的提名名单，截止日为 2027 年 2 月 1 日。各暑校按收到提名的先后顺序录取，满额后可候补。",
+          "url": "https://www.slmath.org/summer-schools",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
         }
       ],
       "directory_tier": "competitive-funding",
@@ -25534,8 +25727,18 @@
       "application_deadline": "2027-01-04",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "documents"
+      ],
       "application_brief": [
+        {
+          "key": "documents",
+          "en": "Use Register Here to reach ConfTool. Create an account on your first visit or sign in to your existing one. For a place in Brunico, complete the in-person registration by 4 January 2027.",
+          "zh": "从项目页点击「Register Here」进入 ConfTool。首次使用需创建账号，已有账号可直接登录。要到布鲁尼科现场参加，请在 2027 年 1 月 4 日前完成线下报名。",
+          "url": "https://elias-ai.eu/event/eliasws2027/",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
+        },
         {
           "key": "fee",
           "en": "Late in-person registration costs €650 through January 4, 2027.",
@@ -26422,7 +26625,9 @@
       "access_flags": [
         "nomination"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "documents"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -26431,6 +26636,14 @@
           "url": "https://slmath-production-assets.sfo3.digitaloceanspaces.com/ckeditor_assets/attachments/3315/SLMath_Flyer_-_Summer_Graduate_Schools_2027_-_Nov_30_Update.pdf#page=1",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "documents",
+          "en": "Give your department your name, email and chosen summer school early. The director submits a ranked list online by 1 February 2027. Places fill in order of receipt. Full schools may waitlist nominees.",
+          "zh": "请尽早把姓名、联系邮箱和拟参加的暑校名称交给院系。研究生培养负责人在线提交排序后的提名名单，截止日为 2027 年 2 月 1 日。各暑校按收到提名的先后顺序录取，满额后可候补。",
+          "url": "https://www.slmath.org/summer-schools",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
         }
       ],
       "directory_tier": "competitive-funding",
@@ -26527,7 +26740,9 @@
       "access_flags": [
         "international_no_visa_docs"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "documents"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -26536,6 +26751,14 @@
           "url": "https://springai.ktiml.mff.cuni.cz/",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "documents",
+          "en": "Email springai@ktiml.mff.cuni.cz by 31 January 2027 with your CV, a short introduction and the topic you would present at a workshop. You can suggest work of your own or a paper you have read.",
+          "zh": "请在 2027 年 1 月 31 日前将简历、简短自我介绍和拟在工作坊报告的题目发至 springai@ktiml.mff.cuni.cz。可以讲自己的研究，也可以介绍读过的一篇论文。",
+          "url": "https://springai.ktiml.mff.cuni.cz/",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
         },
         {
           "key": "fee",
@@ -26991,7 +27214,10 @@
       "access_flags": [
         "outside_europe_invited"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "documents",
+        "references"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -27000,6 +27226,22 @@
           "url": "https://eera-ecer.de/seasonschools/eera-summer-school-2027/application-/-cost-/-terms-of-registration",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "documents",
+          "en": "Submit an English application in ConfTool by 15 January 2027. Include a research abstract, CV and one endorsement letter. Each part of the abstract has its own word limit.",
+          "zh": "请在 2027 年 1 月 15 日前通过 ConfTool 用英文申请，提交研究摘要、简历及一封支持信。摘要的六个部分分别有词数上限。",
+          "url": "https://eera-ecer.de/seasonschools/eera-summer-school-2027/application-/-cost-/-terms-of-registration",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
+        },
+        {
+          "key": "references",
+          "en": "Ask a current or former supervisor or another senior staff member for one endorsement letter in English. EERA links to its guidance for the writer next to the letter requirement.",
+          "zh": "现任导师、曾指导过你的导师或其他资深教职人员均可撰写支持信。申请须附一封英文支持信，官网在这项要求旁提供了写作指南。",
+          "url": "https://eera-ecer.de/seasonschools/eera-summer-school-2027/application-/-cost-/-terms-of-registration",
+          "label": "References",
+          "label_zh": "推荐要求"
         },
         {
           "key": "fee",
@@ -27113,8 +27355,18 @@
       "application_deadline": "2027-02-01",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "documents"
+      ],
       "application_brief": [
+        {
+          "key": "documents",
+          "en": "Submit the form under Apply Now by 1 February 2027. Describe how your doctoral research relates to sustainability and social change, and what the school would help you do next.",
+          "zh": "请在 2027 年 2 月 1 日前从「Apply Now」提交表格。说明你的博士研究和可持续发展、社会生态转型有什么联系，以及这次暑校能帮你推进哪部分研究。",
+          "url": "https://sustainera.tlu.ee/applications-open-sustainera-summer-school-2027/",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
+        },
         {
           "key": "fee",
           "en": "No participation fee",
@@ -28610,12 +28862,22 @@
       "application_deadline": "2027-05-23",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "documents"
+      ],
       "application_brief": [
         {
+          "key": "documents",
+          "en": "After registering, follow the link in the confirmation page or email. Enter your motivation letter in the text box by 23 May 2027. The limit is 1,500 characters excluding spaces.",
+          "zh": "注册后，从确认页面或邮件中的链接进入文本框，最迟于 2027 年 5 月 23 日提交动机信。上限为 1,500 个字符，空格不计入。",
+          "url": "https://www.embl.org/about/info/course-and-conference-office/events/iso27-01/",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
+        },
+        {
           "key": "fee",
-          "en": "Multiple rates, check which applies",
-          "zh": "有多档收费，需核对适用档位",
+          "en": "Academia €550 · PhD students €550 · Industry €1000",
+          "zh": "学术人员 €550 · 博士生 €550 · 企业人员 €1000",
           "url": "https://www.embl.org/about/info/course-and-conference-office/events/iso27-01/",
           "label": "Listed fee",
           "label_zh": "项目收费"
@@ -28631,8 +28893,8 @@
       ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
-      "financial_summary": "Academia €550 PhD Student €550 Industry €1000 · travel grant, fee waiver, financial support (conditional; not guaranteed)",
-      "financial_summary_zh": "费用：Academia €550 PhD 学生 €550 Industry €1000 · 差旅资助、费用减免、经济资助（有条件申请，不保证获得）",
+      "financial_summary": "Academia €550 · PhD students €550 · Industry €1000 · Limited travel, childcare and accessibility grants · Payment required even with a waiver",
+      "financial_summary_zh": "学术人员 €550 · 博士生 €550 · 企业人员 €1000 · 差旅、托育和无障碍补助名额有限 · 即使获减免也须先缴费确认席位",
       "fee": "Academia €550 PhD Student €550 Industry €1000",
       "fee_eur": 550.0,
       "funding_available": true,
@@ -29135,12 +29397,22 @@
       "application_deadline": "2027-01-18",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "documents"
+      ],
       "application_brief": [
         {
+          "key": "documents",
+          "en": "After registering, follow the link in the confirmation page or email. Enter your motivation letter in the text box by 18 January 2027. The limit is 2,000 characters excluding spaces.",
+          "zh": "注册后，从确认页面或邮件中的链接进入文本框，最迟于 2027 年 1 月 18 日提交动机信。上限为 2,000 个字符，空格不计入。",
+          "url": "https://www.embl.org/about/info/course-and-conference-office/events/ftf27-01/",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
+        },
+        {
           "key": "fee",
-          "en": "Multiple rates, check which applies",
-          "zh": "有多档收费，需核对适用档位",
+          "en": "Academia €450 · PhD students €450 · Industry €1000",
+          "zh": "学术人员 €450 · 博士生 €450 · 企业人员 €1000",
           "url": "https://www.embl.org/about/info/course-and-conference-office/events/ftf27-01/",
           "label": "Listed fee",
           "label_zh": "项目收费"
@@ -29156,8 +29428,8 @@
       ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
-      "financial_summary": "Academia €450 PhD Student €450 Industry €1000 · travel grant, fee waiver, financial support (conditional; not guaranteed)",
-      "financial_summary_zh": "费用：Academia €450 PhD 学生 €450 Industry €1000 · 差旅资助、费用减免、经济资助（有条件申请，不保证获得）",
+      "financial_summary": "Academia €450 · PhD students €450 · Industry €1000 · Limited travel, childcare and accessibility grants · Payment required even with a waiver",
+      "financial_summary_zh": "学术人员 €450 · 博士生 €450 · 企业人员 €1000 · 差旅、托育和无障碍补助名额有限 · 即使获减免也须先缴费确认席位",
       "fee": "Academia €450 PhD Student €450 Industry €1000",
       "fee_eur": 450.0,
       "funding_available": true,
@@ -30014,8 +30286,18 @@
       "application_deadline": "2027-04-05",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "documents"
+      ],
       "application_brief": [
+        {
+          "key": "documents",
+          "en": "After registering, follow the link in the confirmation page or email. Enter your motivation letter in the text box by 5 April 2027. The limit is 2,000 characters excluding spaces.",
+          "zh": "注册后，从确认页面或邮件中的链接进入文本框，最迟于 2027 年 4 月 5 日提交动机信。上限为 2,000 个字符，空格不计入。",
+          "url": "https://www.embl.org/about/info/course-and-conference-office/events/lef27-01/",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
+        },
         {
           "key": "fee",
           "en": "Academia €550 · PhD students €550 · Industry €1050",
@@ -30035,8 +30317,8 @@
       ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
-      "financial_summary": "€550 · Limited financial assistance is provided by the EMBL Advanced Training Centre Corporate Partnership Programme and EMBO in the form of registration fee waivers , travel grants and childcare grants .",
-      "financial_summary_zh": "费用：€550 · 费用减免、差旅资助、儿童看护补助（有条件申请，不保证获得）",
+      "financial_summary": "Academia €550 · PhD students €550 · Industry €1050 · Limited registration waivers, travel and childcare grants",
+      "financial_summary_zh": "学术人员 €550 · 博士生 €550 · 企业人员 €1050 · 注册费减免、差旅和托育补助名额有限",
       "fee": "€550",
       "fee_eur": 550.0,
       "funding_available": true,
@@ -30917,12 +31199,22 @@
       "application_deadline": "2027-01-15",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "documents"
+      ],
       "application_brief": [
         {
+          "key": "documents",
+          "en": "Log in to Campus+ to apply by 15 January 2027. Your university nominates you and Radboud University makes the final decision. The form can close early if applications fill up.",
+          "zh": "请登录 Campus+，在 2027 年 1 月 15 日前提交申请。所在高校负责提名，最终由拉德堡大学决定是否录取。申请量大时可能提前关闭报名。",
+          "url": "https://nteucampus.org/extracurricular-activities/tnu-winter-school-2027-exploring-behavioural-neuroscience",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
+        },
+        {
           "key": "fee",
-          "en": "Multiple rates, check which applies",
-          "zh": "有多档收费，需核对适用档位",
+          "en": "Master’s students €50 · All other participants €80",
+          "zh": "硕士生 €50 · 其他参加者 €80",
           "url": "https://theneurotech.eu/tnu-winter-school-2027-exploring-behavioural-neuroscience",
           "label": "Listed fee",
           "label_zh": "项目收费"
@@ -30930,8 +31222,8 @@
       ],
       "directory_tier": "funded-or-low-fee",
       "funding_tier": "low-fee",
-      "financial_summary": "EUR 50 for Master’s students / EUR 80 for all other participants",
-      "financial_summary_zh": "费用：硕士生 EUR 50，其他参与者 EUR 80",
+      "financial_summary": "Master’s students €50 · All other participants €80",
+      "financial_summary_zh": "硕士生 €50 · 其他参加者 €80",
       "fee": "EUR 50 for Master’s students / EUR 80 for all other participants",
       "fee_eur": 80.0,
       "funding_available": null,
@@ -31435,7 +31727,9 @@
       "access_flags": [
         "asia_pacific_audience"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "documents"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -31444,6 +31738,14 @@
           "url": "https://ibro.org/training-opportunity/srilanka2027/",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "documents",
+          "en": "Open Apply Here in IBRO’s Key Information box during the application window, 15 December 2026 to 15 January 2027. On the SLIBTEC course list, choose the school running 15–19 March.",
+          "zh": "申请窗口为 2026 年 12 月 15 日至 2027 年 1 月 15 日。从 IBRO 页面顶部「Key Information」栏点击申请链接，在 SLIBTEC 的课程列表中找到 3 月 15 日至 19 日的项目。",
+          "url": "https://ibro.org/training-opportunity/srilanka2027/",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
         }
       ],
       "directory_tier": "competitive-funding",
@@ -31892,8 +32194,27 @@
       "application_deadline": "2027-03-31",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "documents",
+        "references"
+      ],
       "application_brief": [
+        {
+          "key": "documents",
+          "en": "Register in the event system and apply by 31 March 2027. Prepare the form, a motivation letter, a CV with a photo, one recommendation from your research supervisor and a poster proposal.",
+          "zh": "请在活动系统注册，最迟于 2027 年 3 月 31 日提交申请。准备申请表、动机信、附照片的简历、科研导师的一封推荐信和海报选题说明。",
+          "url": "https://mcdmsummerschool.agh.edu.pl/",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
+        },
+        {
+          "key": "references",
+          "en": "All applicants need a recommendation from their research supervisor. If you need financial support, say so in your application and ask your supervisor to confirm the need.",
+          "zh": "每位申请人都要提交科研导师的推荐信。若还需要经济补助，请在申请中明确提出，并请导师确认你确有经济需要。",
+          "url": "https://mcdmsummerschool.agh.edu.pl/",
+          "label": "References",
+          "label_zh": "推荐要求"
+        },
         {
           "key": "fee",
           "en": "EUR 900 early registration / EUR 1200 late registration",
@@ -32757,8 +33078,18 @@
       "application_deadline": "2027-01-15",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "documents"
+      ],
       "application_brief": [
+        {
+          "key": "documents",
+          "en": "Use Apply now to submit a CV, a short motivation statement, proof of your current academic status and evidence of your latest degree. Indicate your housing preference if applicable.",
+          "zh": "从「Apply now」进入申请表，准备简历、简短的动机陈述、当前学籍或学术身份证明以及最近取得的学位证明。如需学校安排住宿，填明住宿偏好。",
+          "url": "https://ps-econ-summerschool.fr/applications/",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
+        },
         {
           "key": "fee",
           "en": "External participants €900 without housing or €2,000 with housing · Students of the Université Paris-Saclay pay no participation fee with proof of status",
@@ -32770,8 +33101,8 @@
       ],
       "directory_tier": "verified-self-funded",
       "funding_tier": "self-funded",
-      "financial_summary": "External participants — without accommodation €900 / External participants — with accommodation €2,000 / Students of the Université Paris-Saclay Free",
-      "financial_summary_zh": "费用：External participants — without accommodation €900 / External participants — with accommodation €2,000 / 学生 of the Université Paris-Saclay Free",
+      "financial_summary": "External participants €900 without housing or €2,000 with housing · Students of the Université Paris-Saclay pay no participation fee with proof of status",
+      "financial_summary_zh": "校外人员不含住宿 €900，含住宿 €2,000 · Université Paris-Saclay 学生凭在读证明免参与费",
       "fee": "External participants — without accommodation €900 / External participants — with accommodation €2,000 / Students of the Université Paris-Saclay Free",
       "fee_eur": 900.0,
       "funding_available": null,
@@ -33694,8 +34025,18 @@
       "application_deadline": "2027-02-15",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "documents"
+      ],
       "application_brief": [
+        {
+          "key": "documents",
+          "en": "Apply through Register Now on the AIT event page or scan the poster QR code by 15 February 2027. The course has 25 places and runs on campus from 15 to 26 March.",
+          "zh": "请在 2027 年 2 月 15 日前点击 AIT 活动页上的「Register Now」，或扫描海报二维码报名。课程限 25 人，3 月 15 日至 26 日在校内举行。",
+          "url": "https://ait.ac.th/event/3rd-international-training-on-climate-resilient-digital-agriculture-with-emerging-technologies/",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
+        },
         {
           "key": "fee",
           "en": "USD 1,350",
