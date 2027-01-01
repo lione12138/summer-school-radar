@@ -2531,7 +2531,7 @@
       },
       "official_url": "https://web.uri.edu/bbb-reu/",
       "title": "Biomaterials, Biomedical Engineering, and Biology REU",
-      "title_zh": "生物材料、生物医学工程与生物学 REU",
+      "title_zh": "罗得岛大学 2027 年生物材料、生物医学工程与生物学本科生暑研项目（BBB）",
       "type": "summer_research_programme",
       "organizer": "University of Rhode Island",
       "organizer_zh": "University of Rhode Island",
@@ -2548,7 +2548,9 @@
         "us_status"
       ],
       "application_checks": [
-        "study"
+        "study",
+        "documents",
+        "references"
       ],
       "application_brief": [
         {
@@ -2566,6 +2568,22 @@
           "url": "https://web.uri.edu/bbb-reu/eligibility-dates/",
           "label": "Age and enrolment",
           "label_zh": "年龄与学籍"
+        },
+        {
+          "key": "documents",
+          "en": "Rank three projects. Upload a goals statement of up to 35 words, a CV, a one-page personal statement of up to 500 words and a single file of transcripts. Each PDF has a 10 MB limit.",
+          "zh": "按顺序填报三个课题志愿。另交四份 PDF，分别是最多 35 词的升学与职业目标、简历、一页且不超过 500 词的个人陈述，以及合并后的成绩单。每份文件上限为 10 MB。",
+          "url": "https://web.uri.edu/bbb-reu/how-to-apply/",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
+        },
+        {
+          "key": "references",
+          "en": "Your form is due on 5 February 2027. List two referees who agree to support you. URI emails them a short form with a letter upload after you apply. Responses are due on 12 February.",
+          "zh": "学生申请于 2027 年 2 月 5 日截止。请先征得两位推荐人的同意。交表后学校会向他们发送含推荐信上传入口的简短表格，推荐材料须在 2 月 12 日前交齐。",
+          "url": "https://web.uri.edu/bbb-reu/how-to-apply/",
+          "label": "References",
+          "label_zh": "推荐要求"
         },
         {
           "key": "pay",
@@ -3443,7 +3461,7 @@
       },
       "official_url": "https://bsos.umd.edu/diversity/summer-research-initiative",
       "title": "Summer Research Initiative",
-      "title_zh": "暑期研究计划",
+      "title_zh": "马里兰大学 2027 年行为与社会科学暑期研究项目（SRI）",
       "type": "summer_research_programme",
       "organizer": "University of Maryland",
       "organizer_zh": "University of Maryland",
@@ -3460,7 +3478,10 @@
         "us_enrolment",
         "us_status"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "documents",
+        "references"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -3469,6 +3490,22 @@
           "url": "https://bsos.umd.edu/diversity/summer-research-initiative",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "documents",
+          "en": "Submit the BTAA SROP form and transcript by 10 February 2027. Select the University of Maryland so its team can see your file. The separate BSOS SRI supplement is due the same day.",
+          "zh": "请在 2027 年 2 月 10 日前提交 BTAA SROP 申请表和成绩单，记得勾选马里兰大学，否则校方看不到你的申请。同一天还要交 BSOS SRI 补充申请。",
+          "url": "https://bsos.umd.edu/diversity/summer-research-initiative",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
+        },
+        {
+          "key": "references",
+          "en": "Two letters are required through BTAA SROP. UMD recommends asking for both by 10 February. The portal allows referees to submit through 1 March 2027.",
+          "zh": "两封推荐信均通过 BTAA SROP 系统提交。校方建议请老师在 2 月 10 日前交信，推荐人最晚可在 2027 年 3 月 1 日提交。",
+          "url": "https://bsos.umd.edu/diversity/summer-research-initiative",
+          "label": "References",
+          "label_zh": "推荐要求"
         },
         {
           "key": "pay",
@@ -4586,7 +4623,7 @@
       },
       "official_url": "https://etap.nsf.gov/award/8418/opportunity/11807",
       "title": "Research Experience for Undergraduates – Artificial Intelligence in Modern Physics Research",
-      "title_zh": "本科生科研体验项目——现代物理研究中的AI",
+      "title_zh": "圣路易斯华盛顿大学 2027 年人工智能与现代物理本科生暑研项目",
       "type": "summer_research_programme",
       "organizer": "Department of Physics at Washington University in St. Louis",
       "organizer_zh": "Department of Physics at Washington University in St. Louis",
@@ -4602,7 +4639,10 @@
       "access_flags": [
         "us_status"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "documents",
+        "references"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -4611,6 +4651,22 @@
           "url": "https://physics.washu.edu/reu",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "documents",
+          "en": "Use Apply here in the How to Apply section to reach NSF ETAP. Submit the application form, an unofficial academic transcript and a personal statement by 15 February 2027.",
+          "zh": "点击物理系页面 How to Apply 栏下的 Apply here 进入 NSF ETAP，申请截止日为 2027 年 2 月 15 日。请填写申请表，并准备非正式成绩单和个人陈述。",
+          "url": "https://physics.washu.edu/reu",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
+        },
+        {
+          "key": "references",
+          "en": "Arrange for one reference letter. The physics department lists it among the required items for the 15 February application and gives no separate date for referees.",
+          "zh": "需要一封推荐信。物理系把它列入 2 月 15 日截止的申请材料，页面没有单独列出推荐人可以延后交信的日期。",
+          "url": "https://physics.washu.edu/reu",
+          "label": "References",
+          "label_zh": "推荐要求"
         },
         {
           "key": "pay",
@@ -4717,7 +4773,7 @@
       },
       "official_url": "https://etap.nsf.gov/award/8290/opportunity/12422",
       "title": "REU Site: Engineering research in a liberal arts and entrepreneurship context",
-      "title_zh": "REU Site：博雅教育与创业背景下的工程研究",
+      "title_zh": "联合学院（Union College）2027 年工程研究与创业本科生暑研项目",
       "type": "summer_research_programme",
       "organizer": "Union College",
       "organizer_zh": "Union College",
@@ -4734,7 +4790,9 @@
         "us_status"
       ],
       "application_checks": [
-        "study"
+        "study",
+        "documents",
+        "references"
       ],
       "application_brief": [
         {
@@ -4752,6 +4810,22 @@
           "url": "https://www.union.edu/me/engineering-reu-site",
           "label": "Age and enrolment",
           "label_zh": "年龄与学籍"
+        },
+        {
+          "key": "documents",
+          "en": "Apply in NSF ETAP with a résumé listing your cumulative GPA, a current transcript and a personal statement of up to two pages. An unofficial transcript is acceptable.",
+          "zh": "通过 NSF ETAP 提交简历、最新成绩单和最多两页的个人陈述。简历请写明累计 GPA，成绩单可用非正式版本。",
+          "url": "https://www.union.edu/me/engineering-reu-site",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
+        },
+        {
+          "key": "references",
+          "en": "Ask one referee to describe your preparation for undergraduate research and your future career plans. Share your project choices and goals with them before they write.",
+          "zh": "需要一封推荐信，内容应包括你为本科科研做了哪些准备，以及未来的职业规划。可在老师动笔前把课题志愿和职业目标发给对方。",
+          "url": "https://www.union.edu/me/engineering-reu-site",
+          "label": "References",
+          "label_zh": "推荐要求"
         },
         {
           "key": "accommodation",
@@ -5387,7 +5461,7 @@
       },
       "official_url": "https://etap.nsf.gov/award/8354/opportunity/12411",
       "title": "Research Experiences for Undergraduates | Center for KINETIC Plasma Physics",
-      "title_zh": "本科生研究体验项目 | Center for KINETIC Plasma Physics",
+      "title_zh": "西弗吉尼亚大学 2027 年 KINETIC 等离子体物理本科生暑研项目",
       "type": "summer_research_programme",
       "organizer": "West Virginia University",
       "organizer_zh": "West Virginia University",
@@ -5403,7 +5477,10 @@
       "access_flags": [
         "us_accreditation"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "documents",
+        "references"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -5412,6 +5489,22 @@
           "url": "https://kineticplasma.wvu.edu/events/reu",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "documents",
+          "en": "Submit the ETAP form, a personal statement and undergraduate transcripts by 15 February 2027 for full consideration. Prepare details of your college, major, year and coursework.",
+          "zh": "请在 2027 年 2 月 15 日前提交 ETAP 申请表、个人陈述和本科成绩单，以便获得充分审议。填表时要提供就读院校、专业、年级和课程记录。",
+          "url": "https://kineticplasma.wvu.edu/events/reu",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
+        },
+        {
+          "key": "references",
+          "en": "Choose a STEM faculty member who can discuss your abilities and motivation. The WVU call lists a faculty reference or letter in the application requirements.",
+          "zh": "请找一位了解你能力和学习动机的理工科教师。学校在申请清单中单独列出了教师推荐材料，选人时可优先考虑熟悉你课程表现的老师。",
+          "url": "https://kineticplasma.wvu.edu/events/reu",
+          "label": "References",
+          "label_zh": "推荐要求"
         },
         {
           "key": "pay",
@@ -5666,7 +5759,7 @@
       },
       "official_url": "https://atmos.utah.edu/get_involved/reu/how-to-apply.php",
       "title": "Research Experiences for Undergraduates (REU) – Department of Atmospheric Sciences",
-      "title_zh": "本科生科研体验（REU）——大气科学系",
+      "title_zh": "犹他大学 2027 年大气科学本科生暑研项目（REALM）",
       "type": "summer_research_programme",
       "organizer": "The University of Utah",
       "organizer_zh": "The University of Utah",
@@ -5682,7 +5775,10 @@
       "access_flags": [
         "us_status"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "documents",
+        "references"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -5691,6 +5787,22 @@
           "url": "https://atmos.utah.edu/get_involved/reu/how-to-apply.php",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "documents",
+          "en": "Complete the REALM form, upload official transcripts and enter one referee. Utah lists the deadline as 13 February 2027, using the wording midnight Mountain time.",
+          "zh": "请填完 REALM 申请表，上传正式成绩单并填写一位推荐人的信息。校方列出的截止时间是 2027 年 2 月 13 日美国山地时间午夜。",
+          "url": "https://atmos.utah.edu/get_involved/reu/how-to-apply.php",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
+        },
+        {
+          "key": "references",
+          "en": "Utah requires one letter. Submitting the student application triggers an automatic email to your referee. The letter is due on 20 February 2027.",
+          "zh": "需一封推荐信。只有学生提交申请后，系统才会自动向推荐人发送邮件。推荐信的截止日为 2027 年 2 月 20 日。",
+          "url": "https://atmos.utah.edu/get_involved/reu/how-to-apply.php",
+          "label": "References",
+          "label_zh": "推荐要求"
         },
         {
           "key": "pay",
@@ -6437,7 +6549,7 @@
       },
       "official_url": "https://steppcenter.northwestern.edu/education-training/research-training-institute-on-cluster-randomized-trials.html",
       "title": "Research Training Institute on Cluster-Randomized Trials",
-      "title_zh": "整群随机试验研究培训学院",
+      "title_zh": "美国西北大学 2027 年整群随机试验研究方法研修班",
       "type": "summer institute",
       "organizer": "Northwestern",
       "organizer_zh": "Northwestern",
@@ -6454,7 +6566,8 @@
         "us_status"
       ],
       "application_checks": [
-        "aid"
+        "aid",
+        "documents"
       ],
       "application_brief": [
         {
@@ -6472,6 +6585,14 @@
           "url": "https://steppcenter.northwestern.edu/education-training/research-training-institute-on-cluster-randomized-trials.html",
           "label": "Funding eligibility",
           "label_zh": "资助资格"
+        },
+        {
+          "key": "documents",
+          "en": "Complete the online form and submit a current CV by 23 April. Give your position and institution, academic or professional degrees, and US citizenship or permanent residence status.",
+          "zh": "请在 4 月 23 日前填写在线申请表并提交最新简历。注明现职、工作单位、学术或专业学位，以及美国公民或永久居民身份。",
+          "url": "https://steppcenter.northwestern.edu/education-training/research-training-institute-on-cluster-randomized-trials.html",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
         },
         {
           "key": "accommodation",
@@ -6585,8 +6706,18 @@
       "application_deadline": "2027-01-31",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "documents"
+      ],
       "application_brief": [
+        {
+          "key": "documents",
+          "en": "Choose Apply under the 2027 course description to open the Google Form. Applications close at 23:59 GMT on 31 January 2027, which is 07:59 on 1 February in Beijing.",
+          "zh": "在官网 2027 届介绍下方点击「Apply」进入 Google 表单。截止时间是格林尼治时间 2027 年 1 月 31 日 23:59，换算为北京时间是 2 月 1 日早上 7:59。",
+          "url": "https://trendinafrica.org/trend-camina/the-course/",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
+        },
         {
           "key": "accommodation",
           "en": "Housing covered for all participants",
@@ -6842,7 +6973,7 @@
       },
       "official_url": "https://easreu.eas.gatech.edu/",
       "title": "Georgia Tech EAS REU Program - Summer 2027",
-      "title_zh": "Georgia Tech EAS REU Program - 2027年夏季",
+      "title_zh": "佐治亚理工学院 2027 年地球与大气科学本科生暑研项目（EAS）",
       "type": "summer_research_programme",
       "organizer": "Georgia Tech School of Earth and Atmospheric Sciences",
       "organizer_zh": "Georgia Tech School of Earth and Atmospheric Sciences",
@@ -6858,7 +6989,10 @@
       "access_flags": [
         "us_status"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "documents",
+        "references"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -6867,6 +7001,22 @@
           "url": "https://easreu.eas.gatech.edu/",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "documents",
+          "en": "Apply through NSF ETAP with a transcript and a personal statement. An unofficial transcript is fine. The deadline is 15 February 2027.",
+          "zh": "通过 NSF ETAP 申请，准备一份成绩单和一篇个人陈述。学校接受非正式成绩单，申请截止日为 2027 年 2 月 15 日。",
+          "url": "https://easreu.eas.gatech.edu/",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
+        },
+        {
+          "key": "references",
+          "en": "Identify two referees to write recommendation letters. The EAS announcement lists the 15 February deadline but does not give a separate extension for letters.",
+          "zh": "请安排两位推荐人撰写推荐信。学院的公告只列出 2 月 15 日申请截止日，没有另外说明推荐信可以延交。",
+          "url": "https://easreu.eas.gatech.edu/",
+          "label": "References",
+          "label_zh": "推荐要求"
         },
         {
           "key": "pay",
@@ -6975,7 +7125,7 @@
       },
       "official_url": "https://etap.nsf.gov/award/7610/opportunity/12113",
       "title": "Research Experience for Undergraduates – Cyberinfrastructure Research for Societal Advancement",
-      "title_zh": "本科生研究体验——面向社会进步的赛博基础设施研究",
+      "title_zh": "得克萨斯先进计算中心 2027 年科研计算基础设施本科生暑研项目",
       "type": "summer_research_programme",
       "organizer": "Texas Advanced Computing Center",
       "organizer_zh": "Texas Advanced Computing Center",
@@ -6992,7 +7142,9 @@
         "us_exception"
       ],
       "application_checks": [
-        "study"
+        "study",
+        "documents",
+        "references"
       ],
       "application_brief": [
         {
@@ -7010,6 +7162,22 @@
           "url": "https://tacc.utexas.edu/education/undergraduates-graduates/reu/",
           "label": "Age and enrolment",
           "label_zh": "年龄与学籍"
+        },
+        {
+          "key": "documents",
+          "en": "Use Research.gov to create an NSF ETAP account. Search for “Cyberinfrastructure (CI) Research for Societal Advancement” and prepare a personal statement explaining your academic and career goals.",
+          "zh": "通过 Research.gov 创建 NSF ETAP 账户，搜索“Cyberinfrastructure (CI) Research for Societal Advancement”。个人陈述须写明学业和职业目标。",
+          "url": "https://tacc.utexas.edu/education/undergraduates-graduates/reu/",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
+        },
+        {
+          "key": "references",
+          "en": "The application requires two reference letters. TACC asks for at least one to come from a college or university faculty member.",
+          "zh": "申请须附两封推荐信。得克萨斯先进计算中心希望两位推荐人中至少一位是高校教师。",
+          "url": "https://tacc.utexas.edu/education/undergraduates-graduates/reu/",
+          "label": "References",
+          "label_zh": "推荐要求"
         },
         {
           "key": "pay",
@@ -8231,7 +8399,7 @@
       },
       "official_url": "https://mrsec.northwestern.edu/education/undergraduate-opportunities.html",
       "title": "Summer Research Experience for Undergraduates (REU)",
-      "title_zh": "本科生暑期科研体验项目（REU）",
+      "title_zh": "美国西北大学 2027 年材料研究科学与工程中心本科生暑研项目（MRSEC）",
       "type": "summer_research_programme",
       "organizer": "Northwestern University Materials Research Science and Engineering Center REU",
       "organizer_zh": "Northwestern University Materials Research Science and Engineering Center REU",
@@ -8247,7 +8415,9 @@
       "access_flags": [
         "us_status"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "documents"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -8256,6 +8426,14 @@
           "url": "https://mrsec.northwestern.edu/education/undergraduate-opportunities.html",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "documents",
+          "en": "Use the Summer 2027 REU Program Application on the MRSEC undergraduate opportunities page. The nine-week summer call closes on 12 February 2027.",
+          "zh": "申请这项为期九周的暑研，请在 MRSEC 本科生项目页选择「Summer 2027 REU Program Application」。申请截止日为 2027 年 2 月 12 日。",
+          "url": "https://mrsec.northwestern.edu/education/undergraduate-opportunities.html",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
         },
         {
           "key": "pay",
@@ -8355,7 +8533,7 @@
       },
       "official_url": "https://digitalag.illinois.edu/education/reu-program/",
       "title": "Center for DIGITAL AGRICULTURE RESEARCH EXPERIENCE FOR UNDERGRADUATES (CDA REU)",
-      "title_zh": "Center for DIGITAL AGRICULTURE RESEARCH EXPERIENCE FOR UNDERGRADUATES（CDA REU）",
+      "title_zh": "伊利诺伊大学厄巴纳－香槟分校 2027 年数字农业中心本科生暑研项目（CDA REU）",
       "type": "summer_research_programme",
       "organizer": "Center for Digital Agriculture",
       "organizer_zh": "Center for Digital Agriculture",
@@ -8371,7 +8549,9 @@
       "access_flags": [
         "us_status"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "documents"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -8380,6 +8560,14 @@
           "url": "https://digitalag.illinois.edu/education/reu-program/",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "documents",
+          "en": "Use the CDA page’s Apply link to reach NSF ETAP by 11:59 pm US Eastern Time on 14 February 2027. If finishing community college before the start, show that you are transferring to a four-year degree.",
+          "zh": "从数字农业中心官网点击 Apply 进入 NSF ETAP，截止时间为 2027 年 2 月 14 日美国东部时间 23:59。若在开课前结束社区学院学业，须证明即将转入四年制学士学位课程。",
+          "url": "https://digitalag.illinois.edu/education/reu-program/",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
         }
       ],
       "directory_tier": "funded-or-low-fee",
@@ -8819,7 +9007,7 @@
       },
       "official_url": "https://ece.montana.edu/research/ece_reu/",
       "title": "Research Experiences for Undergraduates (REU)",
-      "title_zh": "本科生研究体验项目（REU）",
+      "title_zh": "蒙大拿州立大学 2027 年电气与计算机工程本科生研究项目",
       "type": "summer_research_programme",
       "organizer": "Montana State University Electrical and Computer Engineering REU",
       "organizer_zh": "Montana State University Electrical and Computer Engineering REU",
@@ -8836,7 +9024,8 @@
         "us_status"
       ],
       "application_checks": [
-        "study"
+        "study",
+        "documents"
       ],
       "application_brief": [
         {
@@ -8854,6 +9043,14 @@
           "url": "https://ece.montana.edu/research/ece_reu/",
           "label": "Age and enrolment",
           "label_zh": "年龄与学籍"
+        },
+        {
+          "key": "documents",
+          "en": "Search NSF ETAP for “Our sustainable future” and check that the listing names Montana State ECE. Rank the projects in the application. The selectors consider your top three choices.",
+          "zh": "在 NSF ETAP 搜索“Our sustainable future”，核对条目中是否写有 Montana State ECE。申请时须排列课题志愿，评审会考虑前三项。",
+          "url": "https://ece.montana.edu/research/ece_reu/",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
         },
         {
           "key": "pay",
@@ -9366,7 +9563,7 @@
       },
       "official_url": "https://hsc.wvu.edu/research-and-graduate-education/research/health-sciences-undergraduate-research/undergraduate-research-opportunities/wvu-cancer-institute-summer-undergraduate-research-program/",
       "title": "WVU Cancer Institute Summer Undergraduate Research Program",
-      "title_zh": "WVU Cancer Institute 暑期本科生研究项目",
+      "title_zh": "西弗吉尼亚大学肿瘤研究所 2027 年本科生暑期研究项目",
       "type": "summer_research_programme",
       "organizer": "West Virginia University Cancer Institute",
       "organizer_zh": "West Virginia University Cancer Institute",
@@ -9383,7 +9580,9 @@
         "us_enrolment"
       ],
       "application_checks": [
-        "study"
+        "study",
+        "documents",
+        "references"
       ],
       "application_brief": [
         {
@@ -9401,6 +9600,22 @@
           "url": "https://hsc.wvu.edu/research-and-graduate-education/research/health-sciences-undergraduate-research/undergraduate-research-opportunities/wvu-cancer-institute-summer-undergraduate-research-program/",
           "label": "Age and enrolment",
           "label_zh": "年龄与学籍"
+        },
+        {
+          "key": "documents",
+          "en": "Submit a statement of intent of no more than one page, a résumé and a recent transcript by 1 March 2027. Explain your interest in the programme and your professional goals.",
+          "zh": "2027 年 3 月 1 日前提交一份最多一页的申请陈述、简历和近期成绩单。陈述需要解释为什么对项目感兴趣，以及未来的职业目标。",
+          "url": "https://wvuresearchgradedu.wufoo.com/forms/z12tdba11k1p2yg/",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
+        },
+        {
+          "key": "references",
+          "en": "Arrange two recommendation letters. Ask the writers to email them directly to Tina Lankford at tlankford@hsc.wvu.edu.",
+          "zh": "请安排两封推荐信，由推荐人直接发邮件给 Tina Lankford，收信地址为 tlankford@hsc.wvu.edu。",
+          "url": "https://wvuresearchgradedu.wufoo.com/forms/z12tdba11k1p2yg/",
+          "label": "References",
+          "label_zh": "推荐要求"
         },
         {
           "key": "pay",
@@ -9482,7 +9697,7 @@
       },
       "official_url": "https://www.cancer.northwestern.edu/research/education-training/summer-research/lyric.html",
       "title": "Lurie Cancer Center Undergraduate Summer Research Internships",
-      "title_zh": "Lurie Cancer Center本科生暑期研究实习项目",
+      "title_zh": "美国西北大学 Lurie 肿瘤中心 2027 年本科生暑期研究项目（LYRIC）",
       "type": "summer_research_programme",
       "organizer": "Northwestern University Lurie Cancer Center",
       "organizer_zh": "Northwestern University Lurie Cancer Center",
@@ -9498,7 +9713,10 @@
       "access_flags": [
         "us_status"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "documents",
+        "references"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -9507,6 +9725,22 @@
           "url": "https://www.cancer.northwestern.edu/research/education-training/summer-research/lyric.html",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "documents",
+          "en": "Enter your cumulative GPA and upload a complete college transcript showing your name and institution. Unofficial copies count. First-year students are encouraged to include high school records too.",
+          "zh": "填报累计 GPA，并提交完整大学成绩单，姓名和校名须清晰可见。可用非正式成绩单。项目方建议大一学生同时提供高中成绩单。",
+          "url": "https://www.cancer.northwestern.edu/research/education-training/summer-research/lyric.html",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
+        },
+        {
+          "key": "references",
+          "en": "Two letters are due online by 14 February 2027, including at least one from a STEM teacher. The system sends invitations only after you submit. Check both email addresses and apply early.",
+          "zh": "推荐信共两封，其中至少一封须由理工科教师撰写。学生申请和推荐信都在 2027 年 2 月 14 日截止。交表后系统才发邀请，请提前核对邮箱并尽早提交。",
+          "url": "https://www.cancer.northwestern.edu/research/education-training/summer-research/lyric.html",
+          "label": "References",
+          "label_zh": "推荐要求"
         },
         {
           "key": "pay",
@@ -10643,7 +10877,7 @@
       },
       "official_url": "https://pge.utexas.edu/research/internship/",
       "title": "Summer Undergraduate Research Internships",
-      "title_zh": "暑期本科生研究实习",
+      "title_zh": "得克萨斯大学奥斯汀分校 2027 年石油与地球系统工程本科生暑研（SURI）",
       "type": "summer_research_programme",
       "organizer": "Hildebrand Department of Petroleum and Geosystems Engineering",
       "organizer_zh": "Hildebrand Department of Petroleum and Geosystems Engineering",
@@ -10659,7 +10893,9 @@
       "access_flags": [
         "us_status"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "documents"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -10668,6 +10904,14 @@
           "url": "https://pge.utexas.edu/research/internship/",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "documents",
+          "en": "Use Apply Now under Internship Requirements on the UT PGE page to open the SURI application. Submit it by 5 pm US Central Standard Time on Monday, 22 February 2027.",
+          "zh": "请在 UT PGE 项目页的 Internship Requirements 栏下点击 Apply Now，打开 SURI 申请表。截止时间为 2027 年 2 月 22 日星期一美国中部标准时间 17:00。",
+          "url": "https://pge.utexas.edu/research/internship/",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
         },
         {
           "key": "pay",
@@ -11094,7 +11338,7 @@
       },
       "official_url": "https://agsci.colostate.edu/agbio/ipm/reeu-information/",
       "title": "Colorado State University Applied Research and IPM for Dryland Systems REEU",
-      "title_zh": "Colorado State University 旱地系统应用研究与 IPM REEU",
+      "title_zh": "科罗拉多州立大学 2027 年旱地农业本科生暑研项目（ARIDS REEU）",
       "type": "summer_research_programme",
       "organizer": "Colorado State University",
       "organizer_zh": "Colorado State University",
@@ -11110,7 +11354,10 @@
       "access_flags": [
         "us_enrolment"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "documents",
+        "references"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -11119,6 +11366,22 @@
           "url": "https://agsci.colostate.edu/agbio/ipm/reeu-information/",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "documents",
+          "en": "Download the application document in the How to apply section. Complete the form, write brief statements about your experience and interests, and include current transcripts. Unofficial copies are accepted.",
+          "zh": "从项目页 How to apply 栏下载申请文件，按要求填表并用短文说明研究经历和兴趣。附上最新成绩单，非正式版本也可。",
+          "url": "https://agsci.colostate.edu/agbio/ipm/reeu-information/",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
+        },
+        {
+          "key": "references",
+          "en": "The application checklist includes two recommendation letters in the combined PDF. Ask both referees to send their letters in time for you to assemble the submission.",
+          "zh": "两封推荐信都要放进申请人发送的同一份 PDF。请事先与两位老师约好交信时间，并为合并和检查文件留出时间。",
+          "url": "https://agsci.colostate.edu/agbio/ipm/reeu-information/",
+          "label": "References",
+          "label_zh": "推荐要求"
         },
         {
           "key": "pay",
@@ -11492,7 +11755,7 @@
       },
       "official_url": "https://etap.nsf.gov/award/8268/opportunity/12343",
       "title": "Purdue Undergraduate Research Experiences for Plant Biology and Data Science (PURE-PD)",
-      "title_zh": "Purdue Undergraduate Research Experiences for Plant Biology and Data Science（PURE-PD）",
+      "title_zh": "普渡大学 2027 年植物生物学与数据科学本科生暑研（PURE-PD）",
       "type": "summer_research_programme",
       "organizer": "Purdue University",
       "organizer_zh": "Purdue University",
@@ -11510,7 +11773,9 @@
         "us_status"
       ],
       "application_checks": [
-        "study"
+        "study",
+        "documents",
+        "references"
       ],
       "application_brief": [
         {
@@ -11528,6 +11793,22 @@
           "url": "https://ag.purdue.edu/cpb/intern-applications.html",
           "label": "Age and enrolment",
           "label_zh": "年龄与学籍"
+        },
+        {
+          "key": "documents",
+          "en": "Complete the NSF registration form to use ETAP. Attach an electronic transcript from your current institution and a statement of interest of up to 500 words. A self-calculated STEM GPA is optional.",
+          "zh": "先完成 NSF 注册，才能使用 ETAP。申请时附现就读院校的电子成绩单和一份不超过 500 词的兴趣陈述。自行计算的理工科 GPA 可选填。",
+          "url": "https://ag.purdue.edu/cpb/intern-applications.html",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
+        },
+        {
+          "key": "references",
+          "en": "Purdue requires two recommendation letters. Include both referees’ contact details when you submit your application through ETAP.",
+          "zh": "普渡大学要求两封推荐信。提交 ETAP 申请时，需要在申请表中同时提供两位推荐人的联系方式。",
+          "url": "https://ag.purdue.edu/cpb/intern-applications.html",
+          "label": "References",
+          "label_zh": "推荐要求"
         },
         {
           "key": "pay",
@@ -11804,7 +12085,7 @@
       },
       "official_url": "https://undergradresearch.washu.edu/stars-summer-scholars",
       "title": "Washington University in St. Louis STARS Summer Scholars",
-      "title_zh": "Washington University in St. Louis STARS Summer Scholars",
+      "title_zh": "圣路易斯华盛顿大学 2027 年 STARS 暑期学者项目",
       "type": "summer_research_programme",
       "organizer": "WashU",
       "organizer_zh": "WashU",
@@ -11821,7 +12102,9 @@
         "institution_audience"
       ],
       "application_checks": [
-        "study"
+        "study",
+        "documents",
+        "references"
       ],
       "application_brief": [
         {
@@ -11839,6 +12122,22 @@
           "url": "https://undergradresearch.washu.edu/stars-summer-scholars",
           "label": "Age and enrolment",
           "label_zh": "年龄与学籍"
+        },
+        {
+          "key": "documents",
+          "en": "Upload a PDF of your unofficial transcript and a statement of purpose of up to 1,000 words. Answer the questions on past research, building community and summer logistics.",
+          "zh": "上传 PDF 版非正式成绩单，另交一篇不超过 1,000 词的目的陈述。简答题涉及过往研究经历、如何参与社群建设和暑期安排。",
+          "url": "https://undergradresearch.washu.edu/stars-summer-scholars",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
+        },
+        {
+          "key": "references",
+          "en": "Ask one person at WashU who knows you and your interests for a recommendation. It is due on 1 March 2027, the same day as the student application.",
+          "zh": "需要一位了解你本人和兴趣的本校推荐人。推荐材料与学生申请同日截止，均须在 2027 年 3 月 1 日前交齐。",
+          "url": "https://undergradresearch.washu.edu/stars-summer-scholars",
+          "label": "References",
+          "label_zh": "推荐要求"
         },
         {
           "key": "pay",
@@ -11933,7 +12232,7 @@
       },
       "official_url": "https://reuapply.rice.edu/",
       "title": "Rice University Engineering and Medicine Summer Research Program",
-      "title_zh": "Rice University 工程与医学暑期研究项目",
+      "title_zh": "莱斯大学 2027 年工程与医学暑期研究项目（ENGMED）",
       "type": "summer_research_programme",
       "organizer": "Rice University",
       "organizer_zh": "Rice University",
@@ -11947,8 +12246,18 @@
       "application_deadline": "2027-03-01",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "documents"
+      ],
       "application_brief": [
+        {
+          "key": "documents",
+          "en": "Use Apply Now on the ENGMED page to enter Rice’s REU application system. The school gives 1 March 2027 as the deadline for this ten-week programme.",
+          "zh": "从 ENGMED 页面点击 Apply Now，进入莱斯大学 REU 申请系统。校方列出的本届申请截止日为 2027 年 3 月 1 日。",
+          "url": "https://reu.rice.edu/engmed",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
+        },
         {
           "key": "pay",
           "en": "$7,000 stipend",
@@ -12041,7 +12350,7 @@
       },
       "official_url": "https://mote.smapply.org/prog/mote_ure_applicants/",
       "title": "Mote Undergraduate Research Experiences",
-      "title_zh": "Mote Undergraduate Research Experiences",
+      "title_zh": "Mote 海洋实验室 2027 年本科生暑期研究项目（URE）",
       "type": "summer_research_programme",
       "organizer": "Mote Marine Laboratory & Aquarium",
       "organizer_zh": "Mote Marine Laboratory & Aquarium",
@@ -12057,7 +12366,10 @@
       "access_flags": [
         "us_status"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "documents",
+        "references"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -12066,6 +12378,22 @@
           "url": "https://mote.org/internships/research-experiences/mote/",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "documents",
+          "en": "Submit a one- or two-page statement of interest and a CV as PDFs, along with your latest transcript. The Mote portal closes at 11:59 pm US Eastern Standard Time on 15 February 2027.",
+          "zh": "请将一至两页的兴趣陈述和简历分别存为 PDF，并附最新成绩单。Mote 申请系统于 2027 年 2 月 15 日美国东部标准时间 23:59 关闭。",
+          "url": "https://mote.smapply.org/prog/mote_ure_applicants/",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
+        },
+        {
+          "key": "references",
+          "en": "Enter your referee’s email in the form to request one letter. The writer must upload it directly. Mote sends you a confirmation email after the upload.",
+          "zh": "在申请表中输入推荐人邮箱，发出一封推荐信的邀请。信件必须由推荐人本人直接上传。上传完成后，你会收到系统确认邮件。",
+          "url": "https://mote.smapply.org/prog/mote_ure_applicants/",
+          "label": "References",
+          "label_zh": "推荐要求"
         },
         {
           "key": "pay",
@@ -13210,7 +13538,8 @@
         "worldwide"
       ],
       "application_checks": [
-        "study"
+        "study",
+        "documents"
       ],
       "application_brief": [
         {
@@ -13228,6 +13557,14 @@
           "url": "https://training.vbc.ac.at/how-to-apply/",
           "label": "Age and enrolment",
           "label_zh": "年龄与学籍"
+        },
+        {
+          "key": "documents",
+          "en": "Create a u:account, then choose “Open Program Link” on the application page. Sign in with the same account to edit the form until the deadline.",
+          "zh": "先注册 u:account，再在申请页选择「Open Program Link」填写表格。截止前可用同一账号登录修改。",
+          "url": "https://training.vbc.ac.at/how-to-apply/",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
         },
         {
           "key": "pay",
@@ -13359,7 +13696,8 @@
         "enrolment_list"
       ],
       "application_checks": [
-        "study"
+        "study",
+        "documents"
       ],
       "application_brief": [
         {
@@ -13377,6 +13715,14 @@
           "url": "https://training.vbc.ac.at/how-to-apply/",
           "label": "Age and enrolment",
           "label_zh": "年龄与学籍"
+        },
+        {
+          "key": "documents",
+          "en": "Create a u:account, then choose “Talents for Future Link” on the application page. Sign in with the same account to edit the form until the deadline.",
+          "zh": "先注册 u:account，再在申请页选择「Talents for Future Link」填写表格。截止前可用同一账号登录修改。",
+          "url": "https://training.vbc.ac.at/how-to-apply/",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
         },
         {
           "key": "pay",
@@ -13624,7 +13970,7 @@
       },
       "official_url": "https://centerforthehumanpast.se/index.php/education/glad2026-27/glad-summer-school-2027/",
       "title": "GLAD Summer School – Interdisciplinary Research Design",
-      "title_zh": "GLAD Summer School – 跨学科研究设计",
+      "title_zh": "乌普萨拉大学 2027 年 GLAD 跨学科研究设计暑校",
       "type": "summer school",
       "organizer": "Uppsala University Center for the Human Past GLAD Summer School",
       "organizer_zh": "Uppsala University Center for the Human Past GLAD Summer School",
@@ -13638,8 +13984,18 @@
       "application_deadline": "2027-03-01",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "documents"
+      ],
       "application_brief": [
+        {
+          "key": "documents",
+          "en": "Use the registration form on the GLAD page by 1 March. In up to 500 words, explain why you want to attend, how the school fits your current studies and what you hope to gain.",
+          "zh": "请在 3 月 1 日前通过 GLAD 官网的报名表提交动机信。全文不超过 500 词，说明为什么想来、课程与当前学业有什么联系，以及你期待获得什么。",
+          "url": "https://centerforthehumanpast.se/index.php/education/glad2026-27/glad-summer-school-2027/",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
+        },
         {
           "key": "fee",
           "en": "No participation fee",
@@ -14133,7 +14489,7 @@
       },
       "official_url": "https://www.unipi.it/en/education/courses/summer-schools/designing-human-centered-ai-in-evolving-society/",
       "title": "Designing Human-Centered AI in an Evolving Society",
-      "title_zh": "在不断演变的社会中设计以人为本的人工智能",
+      "title_zh": "比萨大学 2027 年社会变迁与以人为本的人工智能设计暑校",
       "type": "summer school",
       "organizer": "UNIPI",
       "organizer_zh": "UNIPI",
@@ -14149,7 +14505,9 @@
       "access_flags": [
         "alliance_priority"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "documents"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -14158,6 +14516,14 @@
           "url": "https://www.unipi.it/en/education/courses/summer-schools/designing-human-centered-ai-in-evolving-society/",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "documents",
+          "en": "Apply through Alice by 26 June. Prepare your identity document, Enrolment Form, CV and motivation letter as PDFs. International students should use a passport for identification.",
+          "zh": "6 月 26 日前通过 Alice 系统申请。请将身份证件、报名表（Enrolment Form）、简历和动机信分别备成 PDF。外国学生须以护照作为身份证件。",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/designing-human-centered-ai-in-evolving-society/",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
         }
       ],
       "directory_tier": "funded-or-low-fee",
@@ -14986,7 +15352,7 @@
       },
       "official_url": "https://orlog.simor.ntua.gr/index.php/phd-school-2027",
       "title": "EURO PhD School on Sustainable Supply Chains 2027",
-      "title_zh": "EURO 可持续供应链博士学校 2027",
+      "title_zh": "雅典国立技术大学 2027 年 EURO 可持续供应链博士生研修班",
       "type": "summer school",
       "organizer": "EURO Working Group on Sustainable Supply Chains (EWG-SSC) in cooperation with the Laboratory of Operational Research and Logistics (ORLOG) of the School of Mechanical Engineering, National Technical University of Athens",
       "organizer_zh": "EURO Working Group on Sustainable Supply Chains (EWG-SSC) in cooperation with the Laboratory of Operational Research and Logistics (ORLOG) of the School of Mechanical Engineering, National Technical University of Athens",
@@ -15003,7 +15369,9 @@
         "member_country_audience"
       ],
       "application_checks": [
-        "english"
+        "english",
+        "documents",
+        "references"
       ],
       "application_brief": [
         {
@@ -15021,6 +15389,22 @@
           "url": "https://orlog.simor.ntua.gr/index.php/phd-school-2027",
           "label": "English",
           "label_zh": "英语说明"
+        },
+        {
+          "key": "documents",
+          "en": "By 22 February, email your application letter, CV, supervisor’s recommendation and English evidence to phdssc2027@mail.ntua.gr. Use the subject “PhD School application SustSC2027”.",
+          "zh": "2 月 22 日前将申请信、简历、导师推荐信和英语证明发至 phdssc2027@mail.ntua.gr，主题写“PhD School application SustSC2027”。",
+          "url": "https://orlog.simor.ntua.gr/index.php/phd-school-2027",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
+        },
+        {
+          "key": "references",
+          "en": "Include one recommendation from your PhD supervisor. For English at C1 or above, the school accepts an internationally recognised certificate or an undergraduate degree taught in English.",
+          "zh": "须提交一封博士导师推荐信。英语要求至少达到 C1 级别，可以用国际认可的语言证书或本科全英文授课的学位证明。",
+          "url": "https://orlog.simor.ntua.gr/index.php/phd-school-2027",
+          "label": "References",
+          "label_zh": "推荐要求"
         },
         {
           "key": "fee",
@@ -16994,7 +17378,7 @@
       },
       "official_url": "https://forms.cloud.microsoft/e/j0Nsc3NRyi",
       "title": "Marine Masters Summer Course",
-      "title_zh": "Marine Masters 暑期课程",
+      "title_zh": "荷兰皇家海洋研究所（NIOZ）2027 年海洋科学硕士暑期课程",
       "type": "research training",
       "organizer": "NIOZ - Royal Netherlands Institute for Sea Research",
       "organizer_zh": "NIOZ - Royal Netherlands Institute for Sea Research",
@@ -17011,7 +17395,8 @@
         "nationality_or_residence"
       ],
       "application_checks": [
-        "english"
+        "english",
+        "documents"
       ],
       "application_brief": [
         {
@@ -17029,6 +17414,14 @@
           "url": "https://www.nioz.nl/en/about-nioz/education/marine-masters-summer-course",
           "label": "English",
           "label_zh": "英语说明"
+        },
+        {
+          "key": "documents",
+          "en": "Complete the form in the Course enrolment section by 31 March. All applicants must explain their motivation in the form. The selectors consider this alongside the entry requirements.",
+          "zh": "3 月 31 日前从官网 Course enrolment 栏打开表格，每位申请人都要填写参加动机。评审时会结合动机和入学条件做决定。",
+          "url": "https://www.nioz.nl/en/about-nioz/education/marine-masters-summer-course",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
         },
         {
           "key": "fee",
@@ -17236,7 +17629,7 @@
       },
       "official_url": "https://applications.cimpa.info/",
       "title": "Modern Techniques in Analysis and Differential Geometry",
-      "title_zh": "分析与微分几何现代技术",
+      "title_zh": "CIMPA 2027 年分析与微分几何现代方法研修班（萨尔瓦多）",
       "type": "research training",
       "organizer": "CIMPA · External organizer Luis J. ALÍAS LINARES (Universidad de Murcia) · Local organizer Dimas TEJADA TEJADA (Universidad de El Salvador)",
       "organizer_zh": "CIMPA · External organizer Luis J. ALÍAS LINARES (Universidad de Murcia) · Local organizer Dimas TEJADA TEJADA (Universidad de El Salvador)",
@@ -17253,7 +17646,9 @@
         "developing_country_priority"
       ],
       "application_checks": [
-        "aid"
+        "aid",
+        "documents",
+        "references"
       ],
       "application_brief": [
         {
@@ -17271,6 +17666,22 @@
           "url": "https://cimpa.info/en/node/63",
           "label": "Funding eligibility",
           "label_zh": "资助资格"
+        },
+        {
+          "key": "documents",
+          "en": "Submit a current CV and cover letter through CIMPA’s application site. Describe what you studied in relevant master’s courses and link to any thesis or publications you mention.",
+          "zh": "通过 CIMPA 申请平台提交最新简历和动机信。简历中展开说明相关硕士课程的内容，列出学位论文或发表成果时附上可查阅的链接。",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
+        },
+        {
+          "key": "references",
+          "en": "The type of support you request determines whether CIMPA asks for references. Ask potential referees in advance. CIMPA contacts them directly for up to two letters.",
+          "zh": "推荐信要求随申请的资助类型而定，最多两封。请先征得推荐人同意，CIMPA 会直接联系他们索取推荐信。",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "References",
+          "label_zh": "推荐要求"
         },
         {
           "key": "fee",
@@ -17364,7 +17775,7 @@
       },
       "official_url": "https://applications.cimpa.info/",
       "title": "Statistical Analysis of Functional Data: modeling and applications to environment and health",
-      "title_zh": "函数数据的统计分析：建模及其在环境与健康领域的应用",
+      "title_zh": "CIMPA 2027 年函数型数据统计分析与环境健康应用研修班（突尼斯）",
       "type": "research training",
       "organizer": "CIMPA · External organizer Jean-François DUPUY (INSA Rennes) · Local organizer Abderrazek KAROUI (Faculté des Sciences de Bizerte)",
       "organizer_zh": "CIMPA · External organizer Jean-François DUPUY (INSA Rennes) · Local organizer Abderrazek KAROUI (Faculté des Sciences de Bizerte)",
@@ -17381,7 +17792,9 @@
         "developing_country_priority"
       ],
       "application_checks": [
-        "aid"
+        "aid",
+        "documents",
+        "references"
       ],
       "application_brief": [
         {
@@ -17399,6 +17812,22 @@
           "url": "https://cimpa.info/en/node/63",
           "label": "Funding eligibility",
           "label_zh": "资助资格"
+        },
+        {
+          "key": "documents",
+          "en": "Submit a current CV and cover letter through CIMPA’s application site. Describe what you studied in relevant master’s courses and link to any thesis or publications you mention.",
+          "zh": "通过 CIMPA 申请平台提交最新简历和动机信。简历中展开说明相关硕士课程的内容，列出学位论文或发表成果时附上可查阅的链接。",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
+        },
+        {
+          "key": "references",
+          "en": "The type of support you request determines whether CIMPA asks for references. Ask potential referees in advance. CIMPA contacts them directly for up to two letters.",
+          "zh": "推荐信要求随申请的资助类型而定，最多两封。请先征得推荐人同意，CIMPA 会直接联系他们索取推荐信。",
+          "url": "https://cimpa.info/en/node/63",
+          "label": "References",
+          "label_zh": "推荐要求"
         },
         {
           "key": "fee",
@@ -17875,7 +18304,7 @@
       },
       "official_url": "https://www.unis.no/courses/ag-218-international-bachelor-permafrost-summer-field-school/",
       "title": "AG-218 International Bachelor Permafrost Summer Field School (10 ECTS)",
-      "title_zh": "AG-218 国际学士冻土暑期野外学校（10 ECTS）",
+      "title_zh": "斯瓦尔巴大学中心 2027 年 AG-218 永久冻土本科生暑期野外学校",
       "type": "field school",
       "organizer": "UNIS",
       "organizer_zh": "UNIS",
@@ -17890,7 +18319,8 @@
       "application_status": "open",
       "access_flags": [],
       "application_checks": [
-        "study"
+        "study",
+        "documents"
       ],
       "application_brief": [
         {
@@ -17900,6 +18330,14 @@
           "url": "https://www.unis.no/courses/ag-218-international-bachelor-permafrost-summer-field-school/",
           "label": "Age and enrolment",
           "label_zh": "年龄与学籍"
+        },
+        {
+          "key": "documents",
+          "en": "Apply from the UNIS studies page. Prepare university transcripts with grading scales, any completed degrees with grading scales, proof of enrolment covering the stay, current courses and passport pages.",
+          "zh": "从 UNIS 的 Studies 栏进入网申。备齐各阶段大学成绩单、已取得的学位证书及相应评分标准，另需覆盖访学期间的在读证明、本学期课程清单和护照相关页。",
+          "url": "https://www.unis.no/studies/how-to-apply/",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
         }
       ],
       "directory_tier": "official-listing",
@@ -17990,7 +18428,7 @@
       },
       "official_url": "https://cbs.riken.jp/en/summer/apply.html",
       "title": "RIKEN CBS Summer Program 2027",
-      "title_zh": "RIKEN CBS 2027年暑期项目",
+      "title_zh": "RIKEN 脑科学中心 2027 年暑期项目",
       "type": "summer_research_programme",
       "organizer": "RIKEN Center for Brain Science (RIKEN CBS)",
       "organizer_zh": "RIKEN Center for Brain Science (RIKEN CBS)",
@@ -18011,7 +18449,10 @@
       "access_flags": [
         "institutional_affiliation"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "documents",
+        "references"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -18020,6 +18461,22 @@
           "url": "https://cbs.riken.jp/en/summer/",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "documents",
+          "en": "Prepare an English CV and a motivation letter of about 500 words. Plan A also needs a project description. To apply for both courses, choose “Both” on one form. You cannot save a draft.",
+          "zh": "用英文准备简历和约 500 词的动机信。申请实习课（Plan A）还须交项目说明。两门都报时，在同一张表里选「Both」。系统不能保存草稿。",
+          "url": "https://cbs.riken.jp/en/summer/apply.html",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
+        },
+        {
+          "key": "references",
+          "en": "Both courses require one letter from your academic supervisor. Your submission triggers the upload email. The letter must be in by 9 am Japan time on 8 January 2027.",
+          "zh": "两个课程都要求一封学术导师推荐信。你提交申请后，系统才会向导师发送上传链接。推荐信也必须在日本时间 2027 年 1 月 8 日上午 9 点前提交。",
+          "url": "https://cbs.riken.jp/en/summer/apply.html",
+          "label": "References",
+          "label_zh": "推荐要求"
         },
         {
           "key": "accommodation",
@@ -20319,8 +20776,18 @@
       "application_deadline": "2027-01-31",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "documents"
+      ],
       "application_brief": [
+        {
+          "key": "documents",
+          "en": "Apply from 1 to 31 January 2027. Under Participation on the OIST course page, choose Application Form to open Microsoft Forms.",
+          "zh": "申请时间为 2027 年 1 月 1 日至 31 日。在 OIST 课程页找到「Participation」，点击「Application Form」打开微软在线报名表。",
+          "url": "https://www.oist.jp/conference/OCNC-2027",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
+        },
         {
           "key": "accommodation",
           "en": "Included in the fee",
@@ -20430,7 +20897,7 @@
       },
       "official_url": "https://www.chr.up.ac.za/courses-presented/business-and-human-rights",
       "title": "Advanced Human Rights Course: Business and Human Rights in Africa",
-      "title_zh": "高级人权课程：非洲商业与人权",
+      "title_zh": "2027 年非洲商业与人权高级课程（乌干达坎帕拉）",
       "type": "short course",
       "organizer": "University of Pretoria and Makerere University Business and Human Rights in Africa Short Course",
       "organizer_zh": "University of Pretoria and Makerere University Business and Human Rights in Africa Short Course",
@@ -20445,7 +20912,9 @@
       "application_status": "open",
       "access_flags": [],
       "application_checks": [
-        "english"
+        "english",
+        "documents",
+        "references"
       ],
       "application_brief": [
         {
@@ -20455,6 +20924,22 @@
           "url": "https://www.chr.up.ac.za/courses-presented/business-and-human-rights",
           "label": "English",
           "label_zh": "英语说明"
+        },
+        {
+          "key": "documents",
+          "en": "Apply online with a Gmail account by 9 April. Prepare a CV of no more than three pages and one recommendation letter. Students must also combine their academic records in one file.",
+          "zh": "4 月 9 日前用 Gmail 账号在线申请。准备最多三页的简历和一封推荐信。学生还须将学业记录合并成一份文件。",
+          "url": "https://www.chr.up.ac.za/courses-presented/business-and-human-rights",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
+        },
+        {
+          "key": "references",
+          "en": "Prepare one recommendation as a Word document or PDF of up to 10 MB. The course page lists it among the files to submit with the online application.",
+          "zh": "推荐信需要一封，存成 Word 或 PDF 文件，不超过 10 MB。课程官网将其列在网申须提交的文件中。",
+          "url": "https://www.chr.up.ac.za/courses-presented/business-and-human-rights",
+          "label": "References",
+          "label_zh": "推荐要求"
         }
       ],
       "directory_tier": "competitive-funding",
@@ -21223,7 +21708,7 @@
       },
       "official_url": "https://summerschool.iehca.univ-tours.fr/english/2027-edition",
       "title": "22st Summer school dedicated to Food & Drink Studies",
-      "title_zh": "第22届饮食研究暑期学校",
+      "title_zh": "图尔大学与 IEHCA 2027 年第 22 届饮食研究暑校",
       "type": "summer school",
       "organizer": "Universite d ete",
       "organizer_zh": "Universite d ete",
@@ -21240,7 +21725,9 @@
       "application_checks": [
         "study",
         "aid",
-        "english"
+        "english",
+        "documents",
+        "references"
       ],
       "application_brief": [
         {
@@ -21268,9 +21755,25 @@
           "label_zh": "英语说明"
         },
         {
+          "key": "documents",
+          "en": "Apply by 12 March. Prepare a photo, a CV named NAME_CV.pdf and a two- to three-page research summary named NAME_research.pdf. Explain your motivation and expectations in the form.",
+          "zh": "3 月 12 日前提交申请。准备照片、简历 NAME_CV.pdf 和两至三页研究摘要 NAME_research.pdf，并在表中填写参加动机和期待。",
+          "url": "https://summerschool.iehca.univ-tours.fr/francais/edition-2027/formulaire-dinscription-en-ligne",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
+        },
+        {
+          "key": "references",
+          "en": "The form lists one recommendation from an academic referee. Use the filename NAME_reference.pdf for the upload. A letter may also reach the organisers separately at olivier.rollin@iehca.eu.",
+          "zh": "表格列出一封学术推荐信。上传时命名为 NAME_reference.pdf，也可由老师单独发送至 olivier.rollin@iehca.eu。",
+          "url": "https://summerschool.iehca.univ-tours.fr/francais/edition-2027/formulaire-dinscription-en-ligne",
+          "label": "References",
+          "label_zh": "推荐要求"
+        },
+        {
           "key": "fee",
-          "en": "Registration 550 €",
-          "zh": "注册费 550 €",
+          "en": "Registration €550 including lodging and meals · Travel at your expense",
+          "zh": "注册费 €550，含食宿，差旅自理",
           "url": "https://summerschool.iehca.univ-tours.fr/english/2027-edition",
           "label": "Listed fee",
           "label_zh": "项目收费"
@@ -21302,8 +21805,8 @@
       ],
       "directory_tier": "competitive-funding",
       "funding_tier": "competitive",
-      "financial_summary": "Registration fee : 550 € The fee covers accommodation and meals during the week, the lectures, the seminars and the cultural activities. Travel costs are the participants' responsibility. · This year again, IEHCA will offer several grants covering all or part of the registration fee. They will be awarded on the basis of scientific quality and the potential of the applications.",
-      "financial_summary_zh": "费用：Registration fee : 550 € The fee covers accommodation and meals during the week, the lectures, the seminars and the cultural activities. Travel costs are the participants' responsibility. · 注册费补助（有条件申请，不保证获得）",
+      "financial_summary": "Registration €550 including lodging and meals · Travel at your expense · Competitive grants cover all or part of registration",
+      "financial_summary_zh": "注册费 €550，含食宿，差旅自理 · 可竞争申请全额或部分注册费补助",
       "fee": "Registration fee : 550 € The fee covers accommodation and meals during the week, the lectures, the seminars and the cultural activities. Travel costs are the participants' responsibility.",
       "fee_eur": 550.0,
       "funding_available": true,
@@ -21727,7 +22230,9 @@
       "access_flags": [
         "university_exclusion"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "documents"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -21736,6 +22241,14 @@
           "url": "https://www.cs.princeton.edu/diversity-and-outreach/princeton-research-experience-undergraduate-students",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "documents",
+          "en": "Use the application link under Important Dates. The form closes at 4 pm US Eastern time on 15 February 2027. The department plans to send decisions during the week of 8 March.",
+          "zh": "从官网 Important Dates 栏进入申请表，截止时间为美国东部时间 2027 年 2 月 15 日 16 时。计算机科学系计划在 3 月 8 日当周发出结果通知。",
+          "url": "https://www.cs.princeton.edu/diversity-and-outreach/princeton-research-experience-undergraduate-students",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
         }
       ],
       "directory_tier": "competitive-funding",
@@ -22151,7 +22664,7 @@
       },
       "official_url": "https://summerschool.ktu.edu/",
       "title": "11th International PhD Summer School",
-      "title_zh": "11th International PhD Summer School",
+      "title_zh": "考纳斯理工大学 2027 年第 11 届国际博士生暑校",
       "type": "summer school",
       "organizer": "PhD Summer School",
       "organizer_zh": "PhD Summer School",
@@ -22165,12 +22678,22 @@
       "application_deadline": "2027-05-21",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "documents"
+      ],
       "application_brief": [
         {
+          "key": "documents",
+          "en": "Register by 21 May. Upload proof of doctoral enrolment from your home university, signed and stamped by a university official. KTU doctoral students are exempt from this upload.",
+          "zh": "5 月 21 日前完成报名，并上传所在大学出具的博士在读证明，须有校方经办人签字及盖章。考纳斯理工大学本校博士生免交这份证明。",
+          "url": "https://summerschool.ktu.edu/",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
+        },
+        {
           "key": "fee",
-          "en": "Multiple rates, check which applies",
-          "zh": "有多档收费，需核对适用档位",
+          "en": "€400 through 15 March · From 16 March, €450 standard or €420 for KTU, ECIU, Nordtek or SGroup doctoral students",
+          "zh": "3 月 15 日及以前 €400 · 3 月 16 日起常规 €450，KTU 及 ECIU、Nordtek、SGroup 成员院校博士生 €420",
           "url": "https://summerschool.ktu.edu/",
           "label": "Listed fee",
           "label_zh": "项目收费"
@@ -22178,8 +22701,8 @@
       ],
       "directory_tier": "verified-self-funded",
       "funding_tier": "self-funded",
-      "financial_summary": "Fee about EUR 450",
-      "financial_summary_zh": "费用约 EUR 450",
+      "financial_summary": "€400 through 15 March · From 16 March, €450 standard or €420 for KTU, ECIU, Nordtek or SGroup doctoral students",
+      "financial_summary_zh": "3 月 15 日及以前 €400 · 3 月 16 日起常规 €450，KTU 及 ECIU、Nordtek、SGroup 成员院校博士生 €420",
       "fee": "Early bird until 15 March – 400 Eur Standard fee from 16 March – 450 Eur Tuition fee for KTU, ECIU , Nordtek or SGroup doctoral students: Early bird until 15 March – 400 Eur Standard fee from 16 March – 420 Eur",
       "fee_eur": 450.0,
       "funding_available": false,
@@ -22269,7 +22792,7 @@
       },
       "official_url": "https://www.unilu.ch/en/faculties/faculty-of-law/institutes-academies-research-centres/institute-for-interdisciplinary-legal-studies-lucernaiuris/critical-times/2027-law-and-the-popular/",
       "title": "2027: Law and the Popular",
-      "title_zh": "2027：法律与大众",
+      "title_zh": "卢塞恩大学 2027 年 Critical Times 暑校「法律与大众文化」",
       "type": "summer school",
       "organizer": "University of Lucerne",
       "organizer_zh": "University of Lucerne",
@@ -22283,8 +22806,18 @@
       "application_deadline": "2027-03-19",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "documents"
+      ],
       "application_brief": [
+        {
+          "key": "documents",
+          "en": "Email one PDF containing the completed form and an academic CV of up to two pages to lucernaiuris@unilu.ch by 19 March. The motivation statement and presentation abstract each have a 200-word limit.",
+          "zh": "3 月 19 日前将填好的申请表与最多两页的学术简历合为一份 PDF，发至 lucernaiuris@unilu.ch。动机陈述和报告摘要分别限 200 词。",
+          "url": "https://www.unilu.ch/fileadmin/fakultaeten/rf/institute/lucernaiuris/dok/CT_2027_Application_Form.pdf",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
+        },
         {
           "key": "fee",
           "en": "Registration CHF 450",
@@ -22717,7 +23250,7 @@
       },
       "official_url": "https://deptsec.ku.edu/~engr/forms/form/204",
       "title": "FROST REU: Fostering Research Opportunities in Sustainable Technologies",
-      "title_zh": "FROST REU：促进可持续技术领域的研究机会",
+      "title_zh": "EARTH 2027 年可持续技术本科生暑研项目（FROST REU）",
       "type": "summer_research_programme",
       "organizer": "NSF Engineering Research Center EARTH",
       "organizer_zh": "NSF Engineering Research Center EARTH",
@@ -22733,7 +23266,10 @@
       "access_flags": [
         "us_status"
       ],
-      "application_checks": [],
+      "application_checks": [
+        "documents",
+        "references"
+      ],
       "application_brief": [
         {
           "key": "access",
@@ -22742,6 +23278,22 @@
           "url": "https://erc-earth.ku.edu/frost-reu-fostering-research-opportunities-sustainable-technologies",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "documents",
+          "en": "Select two areas of interest. Upload a one- or two-page PDF résumé and an unofficial transcript. The personal statement is limited to 500 words. Submit by 15 March 2027.",
+          "zh": "填报两个感兴趣的方向，上传一至两页的 PDF 简历和非正式成绩单。个人陈述上限为 500 词，截止日期为 2027 年 3 月 15 日。",
+          "url": "https://deptsec.ku.edu/~engr/forms/form/204",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
+        },
+        {
+          "key": "references",
+          "en": "Arrange one recommendation letter from a faculty member at your current institution who knows your coursework and practical work. A second letter is optional.",
+          "zh": "须请目前就读院校中熟悉你课程表现和实践经历的一位教师撰写推荐信。第二封推荐信可选交。",
+          "url": "https://deptsec.ku.edu/~engr/forms/form/204",
+          "label": "References",
+          "label_zh": "推荐要求"
         },
         {
           "key": "accommodation",
@@ -25505,7 +26057,7 @@
       },
       "official_url": "https://www.unipi.it/en/education/courses/summer-schools/text-analysis-large-language-models-for-management-research/",
       "title": "Text Analysis and Large Language Models for Management Research",
-      "title_zh": "面向管理研究的文本分析与大语言模型",
+      "title_zh": "比萨大学 2027 年管理学研究中的文本分析与大语言模型暑校",
       "type": "summer school",
       "organizer": "UNIPI",
       "organizer_zh": "UNIPI",
@@ -25519,8 +26071,18 @@
       "application_deadline": "2027-07-02",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "documents"
+      ],
       "application_brief": [
+        {
+          "key": "documents",
+          "en": "The checklist names both an Enrolment Form and a separate Registration Form linked through Google Forms. Use the links on the course page to complete both steps.",
+          "zh": "官网材料清单列出了两份不同的表格，分别是 Enrolment Form 和通过 Google 表单填写的 Registration Form。请逐一打开课程页上的对应链接填写。",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/text-analysis-large-language-models-for-management-research/",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
+        },
         {
           "key": "fee",
           "en": "Tuition 500€",
@@ -25610,9 +26172,18 @@
       "application_status": "open",
       "access_flags": [],
       "application_checks": [
+        "documents",
         "references"
       ],
       "application_brief": [
+        {
+          "key": "documents",
+          "en": "Download Summer-School-Supervisors-Form-2027.docx at the end of the call. When you have the signed scan, use the Google Form linked in the same notice by 31 January 2027.",
+          "zh": "在招生公告末尾下载 Summer-School-Supervisors-Form-2027.docx。拿到签字扫描件后，请在 2027 年 1 月 31 日前用同一公告里的 Google 表单提交申请。",
+          "url": "https://www.eansnursing.eu/news/13556218",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
+        },
         {
           "key": "references",
           "en": "Ask your doctoral supervisor to complete the 2027 reference form in block capitals, print it and sign by hand. Upload the signed scan with your application by 31 January.",
@@ -25689,7 +26260,7 @@
       },
       "official_url": "https://meetings.embo.org/event/27-lsm",
       "title": "EMBO Practical Course: Light sheet microscopy",
-      "title_zh": "EMBO实践课程：光片显微镜",
+      "title_zh": "EMBO 2027 年光片显微镜实践课程",
       "type": "practical course",
       "organizer": "EMBO",
       "organizer_zh": "EMBO",
@@ -25704,7 +26275,8 @@
       "application_status": "open",
       "access_flags": [],
       "application_checks": [
-        "aid"
+        "aid",
+        "documents"
       ],
       "application_brief": [
         {
@@ -25714,6 +26286,14 @@
           "url": "https://meetings.embo.org/event/27-lsm",
           "label": "Funding eligibility",
           "label_zh": "资助资格"
+        },
+        {
+          "key": "documents",
+          "en": "Submit a one-page motivation letter, CV, publication list and summary of open-access activities. Registration and the English abstract of up to 250 words are both due by 31 March 2027.",
+          "zh": "准备一页动机信、简历、发表成果清单及开放获取活动简介。报名和英文摘要均在 2027 年 3 月 31 日截止，摘要上限为 250 词。",
+          "url": "https://meetings.embo.org/event/27-lsm",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
         },
         {
           "key": "fee",
@@ -26640,7 +27220,7 @@
       },
       "official_url": "https://meetings.embo.org/event/27-spinal-cord",
       "title": "EMBO Practical Course: Spinal cord injury models",
-      "title_zh": "EMBO实践课程：脊髓损伤模型",
+      "title_zh": "EMBO 2027 年脊髓损伤模型实践课程",
       "type": "practical course",
       "organizer": "EMBO",
       "organizer_zh": "EMBO",
@@ -26655,7 +27235,9 @@
       "application_status": "open",
       "access_flags": [],
       "application_checks": [
-        "aid"
+        "aid",
+        "documents",
+        "references"
       ],
       "application_brief": [
         {
@@ -26665,6 +27247,22 @@
           "url": "https://meetings.embo.org/event/27-spinal-cord",
           "label": "Funding eligibility",
           "label_zh": "资助资格"
+        },
+        {
+          "key": "documents",
+          "en": "Applicants need a valid animal licence, CV and motivation letter. Rank all session options in order of preference. Registration and the English abstract of up to 300 words are due by 1 April 2027.",
+          "zh": "申请须提供有效的动物实验许可、简历和动机信，并将所有可选环节按个人意愿排序。报名和英文摘要均在 2027 年 4 月 1 日截止，摘要不超过 300 词。",
+          "url": "https://meetings.embo.org/event/27-spinal-cord",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
+        },
+        {
+          "key": "references",
+          "en": "The course asks for letters from supervisors or mentors, typically one or two. Ask someone who knows your work and can explain why you are a good fit for the course.",
+          "zh": "项目要求提交导师或指导老师撰写的推荐信，通常为一至两封。建议联系熟悉你实际工作的人，请其说明你适合参加这门课程的理由。",
+          "url": "https://meetings.embo.org/event/27-spinal-cord",
+          "label": "References",
+          "label_zh": "推荐要求"
         },
         {
           "key": "fee",
@@ -26772,7 +27370,7 @@
       },
       "official_url": "https://bio3ms.kedivim.duth.gr/registration/",
       "title": "Bio3Ms 2027 Summer School on Bio-inspired Molecules and Materials for Medicinal Applications and Sustainability",
-      "title_zh": "Bio3Ms 2027 暑期学校：面向医药应用与可持续发展的仿生分子和材料",
+      "title_zh": "Bio3Ms 2027 年暑期学校（医药与可持续发展中的仿生分子和材料）",
       "type": "summer school",
       "organizer": "Democritus University of Thrace",
       "organizer_zh": "Democritus University of Thrace",
@@ -26786,8 +27384,18 @@
       "application_deadline": "2027-06-04",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "documents"
+      ],
       "application_brief": [
+        {
+          "key": "documents",
+          "en": "Upload your CV as a PDF no larger than 2 MB. Choose student or professional status, enter your university or company, and indicate whether you need an invoice.",
+          "zh": "报名表要求上传不超过 2 MB 的 PDF 简历。请选择学生或在职身份，填写所在学校或单位，并注明是否需要开具发票。",
+          "url": "https://bio3ms.kedivim.duth.gr/registration/",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
+        },
         {
           "key": "fee",
           "en": "Standard €600 · SU students €500 · DUTH students €450 · Includes €200 advance and lunches · Excursion at your expense · Confirm balance deadline",
@@ -29993,7 +30601,7 @@
       },
       "official_url": "https://www.unipi.it/en/education/courses/summer-schools/flow-cytometry-fundamentals-cell-viability-assays/",
       "title": "Flow Cytometry: From Fundamentals to Cell Viability Assays",
-      "title_zh": "流式细胞术：从基础到细胞活力检测",
+      "title_zh": "比萨大学流式细胞术暑期学校",
       "type": "summer school",
       "organizer": "UNIPI",
       "organizer_zh": "UNIPI",
@@ -30007,8 +30615,18 @@
       "application_deadline": "2027-05-14",
       "application_status": "open",
       "access_flags": [],
-      "application_checks": [],
+      "application_checks": [
+        "documents"
+      ],
       "application_brief": [
+        {
+          "key": "documents",
+          "en": "Apply through the University of Pisa’s Alice portal by 14 May 2027. Prepare an identity document, enrolment form and CV as PDFs. International students must use a passport for identification.",
+          "zh": "请在 2027 年 5 月 14 日前通过比萨大学 Alice 系统提交身份证件、报名表和简历，三份文件均须为 PDF。国际学生须用护照作为身份证件。",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/flow-cytometry-fundamentals-cell-viability-assays/",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
+        },
         {
           "key": "fee",
           "en": "Tuition €500 + materials €100",
@@ -30901,7 +31519,7 @@
       },
       "official_url": "https://www.tfaforms.com/5204695",
       "title": "BGU Summer Archaeology Excavation Program",
-      "title_zh": "BGU夏季考古发掘项目",
+      "title_zh": "本古里安大学暑期考古发掘项目",
       "type": "research training",
       "organizer": "Ben-Gurion University of the Negev",
       "organizer_zh": "Ben-Gurion University of the Negev",
@@ -30918,7 +31536,8 @@
         "international_invited"
       ],
       "application_checks": [
-        "english"
+        "english",
+        "documents"
       ],
       "application_brief": [
         {
@@ -30936,6 +31555,14 @@
           "url": "https://www.bgu.ac.il/en/study/short-term-programs/summer-programs/dig",
           "label": "English",
           "label_zh": "英语说明"
+        },
+        {
+          "key": "documents",
+          "en": "Use the programme page’s Apply Here link by 15 May 2027. You can attend one 13-day session or both. The first runs 17–29 July and the second runs 31 July–12 August.",
+          "zh": "请在 2027 年 5 月 15 日前从官网的「Apply Here」进入申请表。每期 13 天，可报一期或两期。第一期为 7 月 17 日至 29 日，第二期为 7 月 31 日至 8 月 12 日。",
+          "url": "https://www.bgu.ac.il/en/study/short-term-programs/summer-programs/dig",
+          "label": "Forms and documents",
+          "label_zh": "申请材料与表格"
         },
         {
           "key": "fee",

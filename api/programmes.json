@@ -6,7 +6,7 @@
       "id": "ktu-doctoral-summer-school",
       "slug": "11th-international-phd-summer-school-3ac56642",
       "title": "11th International PhD Summer School",
-      "title_zh": "11th International PhD Summer School",
+      "title_zh": "考纳斯理工大学 国际博士生暑校",
       "organizer": "PhD Summer School",
       "organizer_zh": "PhD Summer School",
       "summary": "PhD Summer School provides the opportunity for intellectually curious doctoral students to explore new knowledge, to expand cultural awareness and to exchange experience. We invite you to be part of this transformative experience! KTU PhD Summer School focuses on development of key competences required for achieving best results in successful defence of the doctoral dissertation and identifying further research directions.",
@@ -18,7 +18,7 @@
         {
           "id": "ktu-doctoral-summer-school:2027",
           "title": "11th International PhD Summer School",
-          "title_zh": "11th International PhD Summer School",
+          "title_zh": "考纳斯理工大学 2027 年第 11 届国际博士生暑校",
           "detail_path": "opportunities/ktu-doctoral-summer-school-2027-7b7b0240.html",
           "official_url": "https://summerschool.ktu.edu/",
           "source_url": "https://summerschool.ktu.edu/",
@@ -31,8 +31,8 @@
           "deadline_status": "open",
           "duration_days": 5,
           "mode": "in-person",
-          "financial_summary": "Fee about EUR 450",
-          "financial_summary_zh": "费用约 EUR 450",
+          "financial_summary": "€400 through 15 March · From 16 March, €450 standard or €420 for KTU, ECIU, Nordtek or SGroup doctoral students",
+          "financial_summary_zh": "3 月 15 日及以前 €400 · 3 月 16 日起常规 €450，KTU 及 ECIU、Nordtek、SGroup 成员院校博士生 €420",
           "funding_available": false,
           "fee_eur": 450.0,
           "topics": [
@@ -51,7 +51,7 @@
       "latest_edition": {
         "id": "ktu-doctoral-summer-school:2027",
         "title": "11th International PhD Summer School",
-        "title_zh": "11th International PhD Summer School",
+        "title_zh": "考纳斯理工大学 2027 年第 11 届国际博士生暑校",
         "detail_path": "opportunities/ktu-doctoral-summer-school-2027-7b7b0240.html",
         "official_url": "https://summerschool.ktu.edu/",
         "source_url": "https://summerschool.ktu.edu/",
@@ -64,8 +64,8 @@
         "deadline_status": "open",
         "duration_days": 5,
         "mode": "in-person",
-        "financial_summary": "Fee about EUR 450",
-        "financial_summary_zh": "费用约 EUR 450",
+        "financial_summary": "€400 through 15 March · From 16 March, €450 standard or €420 for KTU, ECIU, Nordtek or SGroup doctoral students",
+        "financial_summary_zh": "3 月 15 日及以前 €400 · 3 月 16 日起常规 €450，KTU 及 ECIU、Nordtek、SGroup 成员院校博士生 €420",
         "funding_available": false,
         "fee_eur": 450.0,
         "topics": [
@@ -96,9 +96,6 @@
         "urban studies",
         "architecture",
         "design"
-      ],
-      "primary_topics": [
-        "urban studies"
       ],
       "editions": [
         {
@@ -174,7 +171,10 @@
         "summary": "In January 2027, the University of Florence will host five days of advanced training for young researchers in urban studies, spatial planning, and the social sciences. The 13th Research Methodology Winter School (18-22 January 2027) is an intensive week of lectures, methods sessions and hands-on workshops for PhD students and early-career researchers in urban and regional planning, urban studies and related fields. It offers a structured path through the main stages of a research project: from research design and theory building to methods, academic writing, publishing, peer review and the academic career. The School is promoted by the… Participants who also attend the closing lecture on the 22nd January, receive 1 additional Credit.",
         "summary_zh": "2027年1月，University of Florence 将为城市研究、空间规划和社会科学领域的青年研究人员举办为期五天的高级培训。第13届研究方法冬季学校（2027年1月18日至22日）是为城市与区域规划、城市研究及相关领域的博士生和早期职业研究人员开设的为期一周的强化课程，包括讲座、方法课程和实践工作坊。课程按研究项目的主要阶段提供系统路径：从研究设计与理论构建，到研究方法、学术写作、发表、同行评审和学术职业发展。该学校由……主办。同时参加1月22日闭幕讲座的参与者可获得1个额外学分。",
         "sessions": []
-      }
+      },
+      "primary_topics": [
+        "urban studies"
+      ]
     },
     {
       "id": "ecadoc-career-guidance",
@@ -249,7 +249,7 @@
       "id": "tours-iehca-food-studies",
       "slug": "22st-summer-school-dedicated-to-food-drink-studies-6d4c914f",
       "title": "22st Summer school dedicated to Food & Drink Studies",
-      "title_zh": "饮食研究暑期学校",
+      "title_zh": "图尔大学与 IEHCA 饮食研究暑校",
       "organizer": "Universite d ete",
       "organizer_zh": "Universite d ete",
       "summary": "True to its tradition, this 22nd edition will take a deliberately broad view of Food & Drink Studies from a multidisciplinary perspective. New themes are emerging and renewing Food Studies. How do they connect across the humanities and social sciences, from anthropology and history to geography and literary studies? How can early-career researchers find their place in a field with such wide-ranging possibilities? Leading specialists from various disciplines will address these questions in light of their own work.",
@@ -265,7 +265,7 @@
         {
           "id": "tours-iehca-food-studies:2027",
           "title": "22st Summer school dedicated to Food & Drink Studies",
-          "title_zh": "第22届饮食研究暑期学校",
+          "title_zh": "图尔大学与 IEHCA 2027 年第 22 届饮食研究暑校",
           "detail_path": "opportunities/tours-iehca-food-studies-2027-abae4b48.html",
           "official_url": "https://summerschool.iehca.univ-tours.fr/english/2027-edition",
           "source_url": "https://summerschool.iehca.univ-tours.fr/english/2027-edition",
@@ -278,8 +278,8 @@
           "deadline_status": "open",
           "duration_days": 6,
           "mode": "in-person",
-          "financial_summary": "Registration fee : 550 € The fee covers accommodation and meals during the week, the lectures, the seminars and the cultural activities. Travel costs are the participants' responsibility. · This year again, IEHCA will offer several grants covering all or part of the registration fee. They will be awarded on the basis of scientific quality and the potential of the applications.",
-          "financial_summary_zh": "费用：Registration fee : 550 € The fee covers accommodation and meals during the week, the lectures, the seminars and the cultural activities. Travel costs are the participants' responsibility. · 注册费补助（有条件申请，不保证获得）",
+          "financial_summary": "Registration €550 including lodging and meals · Travel at your expense · Competitive grants cover all or part of registration",
+          "financial_summary_zh": "注册费 €550，含食宿，差旅自理 · 可竞争申请全额或部分注册费补助",
           "funding_available": true,
           "fee_eur": 550.0,
           "topics": [
@@ -306,7 +306,7 @@
       "latest_edition": {
         "id": "tours-iehca-food-studies:2027",
         "title": "22st Summer school dedicated to Food & Drink Studies",
-        "title_zh": "第22届饮食研究暑期学校",
+        "title_zh": "图尔大学与 IEHCA 2027 年第 22 届饮食研究暑校",
         "detail_path": "opportunities/tours-iehca-food-studies-2027-abae4b48.html",
         "official_url": "https://summerschool.iehca.univ-tours.fr/english/2027-edition",
         "source_url": "https://summerschool.iehca.univ-tours.fr/english/2027-edition",
@@ -319,8 +319,8 @@
         "deadline_status": "open",
         "duration_days": 6,
         "mode": "in-person",
-        "financial_summary": "Registration fee : 550 € The fee covers accommodation and meals during the week, the lectures, the seminars and the cultural activities. Travel costs are the participants' responsibility. · This year again, IEHCA will offer several grants covering all or part of the registration fee. They will be awarded on the basis of scientific quality and the potential of the applications.",
-        "financial_summary_zh": "费用：Registration fee : 550 € The fee covers accommodation and meals during the week, the lectures, the seminars and the cultural activities. Travel costs are the participants' responsibility. · 注册费补助（有条件申请，不保证获得）",
+        "financial_summary": "Registration €550 including lodging and meals · Travel at your expense · Competitive grants cover all or part of registration",
+        "financial_summary_zh": "注册费 €550，含食宿，差旅自理 · 可竞争申请全额或部分注册费补助",
         "funding_available": true,
         "fee_eur": 550.0,
         "topics": [
@@ -616,7 +616,7 @@
       "id": "pretoria-makerere-business-rights",
       "slug": "advanced-human-rights-course-business-and-human-rights-in--c60a54f4",
       "title": "Advanced Human Rights Course: Business and Human Rights in Africa",
-      "title_zh": "高级人权课程：非洲商业与人权",
+      "title_zh": "非洲商业与人权高级课程（乌干达坎帕拉）",
       "organizer": "University of Pretoria and Makerere University Business and Human Rights in Africa Short Course",
       "organizer_zh": "University of Pretoria and Makerere University Business and Human Rights in Africa Short Course",
       "summary": "The Centre for Human Rights, University of Pretoria, in collaboration with the Norwegian Centre for Human Rights and the faculty of Law, Makerere University, will host a 6-day intensive short course on Business and Human Rights from 3 to 7 May 2027 at the Makerere University, Kampala, Uganda. Course date: 3 - 7 May 2027 Venue: Hybrid Online (Zoom) In-person (kampala, Uganda)",
@@ -632,7 +632,7 @@
         {
           "id": "pretoria-makerere-business-rights:2027",
           "title": "Advanced Human Rights Course: Business and Human Rights in Africa",
-          "title_zh": "高级人权课程：非洲商业与人权",
+          "title_zh": "2027 年非洲商业与人权高级课程（乌干达坎帕拉）",
           "detail_path": "opportunities/pretoria-makerere-business-rights-2027-fc0ac27e.html",
           "official_url": "https://www.chr.up.ac.za/courses-presented/business-and-human-rights",
           "source_url": "https://www.chr.up.ac.za/courses-presented/business-and-human-rights",
@@ -673,7 +673,7 @@
       "latest_edition": {
         "id": "pretoria-makerere-business-rights:2027",
         "title": "Advanced Human Rights Course: Business and Human Rights in Africa",
-        "title_zh": "高级人权课程：非洲商业与人权",
+        "title_zh": "2027 年非洲商业与人权高级课程（乌干达坎帕拉）",
         "detail_path": "opportunities/pretoria-makerere-business-rights-2027-fc0ac27e.html",
         "official_url": "https://www.chr.up.ac.za/courses-presented/business-and-human-rights",
         "source_url": "https://www.chr.up.ac.za/courses-presented/business-and-human-rights",
@@ -721,7 +721,7 @@
       "id": "unis-ag218-permafrost",
       "slug": "ag-218-international-bachelor-permafrost-summer-field-scho-25c8d855",
       "title": "AG-218 International Bachelor Permafrost Summer Field School (10 ECTS)",
-      "title_zh": "AG-218 国际学士冻土暑期野外学校（10 ECTS）",
+      "title_zh": "斯瓦尔巴大学中心 AG-218 永久冻土本科生暑期野外学校",
       "organizer": "UNIS",
       "organizer_zh": "UNIS",
       "summary": "60 ECTS within general natural science, of which 30 ECTS within the field of geology/geosciences, and enrolment in a relevant bachelor programme. The applicant must be enrolled in a programme at bachelor level, or document that the course is approved into the applicant’s current study programme. Permafrost underlies nearly all ice-free areas of Svalbard. It is a key component of the cryosphere, shaping Arctic landscapes and influencing their response to climate change. This multidisciplinary course introduces the fundamental principles of permafrost science, drawing examples from Svalbard’s landscape and scientific literature. The course…",
@@ -740,7 +740,7 @@
         {
           "id": "unis-ag218-permafrost:2027",
           "title": "AG-218 International Bachelor Permafrost Summer Field School (10 ECTS)",
-          "title_zh": "AG-218 国际学士冻土暑期野外学校（10 ECTS）",
+          "title_zh": "斯瓦尔巴大学中心 2027 年 AG-218 永久冻土本科生暑期野外学校",
           "detail_path": "opportunities/unis-ag218-permafrost-2027-805ae396.html",
           "official_url": "https://www.unis.no/courses/ag-218-international-bachelor-permafrost-summer-field-school/",
           "source_url": "https://www.unis.no/courses/ag-218-international-bachelor-permafrost-summer-field-school/",
@@ -788,7 +788,7 @@
       "latest_edition": {
         "id": "unis-ag218-permafrost:2027",
         "title": "AG-218 International Bachelor Permafrost Summer Field School (10 ECTS)",
-        "title_zh": "AG-218 国际学士冻土暑期野外学校（10 ECTS）",
+        "title_zh": "斯瓦尔巴大学中心 2027 年 AG-218 永久冻土本科生暑期野外学校",
         "detail_path": "opportunities/unis-ag218-permafrost-2027-805ae396.html",
         "official_url": "https://www.unis.no/courses/ag-218-international-bachelor-permafrost-summer-field-school/",
         "source_url": "https://www.unis.no/courses/ag-218-international-bachelor-permafrost-summer-field-school/",
@@ -1876,10 +1876,6 @@
         "astronomy",
         "physics"
       ],
-      "primary_topics": [
-        "data analysis",
-        "astronomy"
-      ],
       "editions": [
         {
           "id": "tbae-astroda:2027",
@@ -1954,7 +1950,11 @@
         "summary": "The TÜBİTAK Research Institute of Fundamental Sciences (TBAE) will organize the Astronomy Data Analysis (TBAE AstroDA’27) Winter School, to be held on 18 – 22 January 2027. The school aims to provide participants with the scientific knowledge, observational techniques, statistical methods, and computational tools required to analyse and scientiﬁcally interpret modern astronomical data. It is designed for students aspiring to pursue research in astronomy, as well as early-career and established researchers seeking to develop and strengthen their data analysis skills. The programme will combine introductory lectures with hands-on sessions…",
         "summary_zh": "TÜBİTAK Research Institute of Fundamental Sciences（TBAE）将举办天文数据分析冬季学校（TBAE AstroDA’27），时间为2027年1月18日至22日。该学校旨在为参与者提供分析和科学解读现代天文数据所需的科学知识、观测技术、统计方法和计算工具。课程面向有志于从事天文学研究的学生，以及希望培养和加强数据分析能力的早期职业研究人员和资深研究人员。项目将结合入门讲座与实践环节……",
         "sessions": []
-      }
+      },
+      "primary_topics": [
+        "data analysis",
+        "astronomy"
+      ]
     },
     {
       "id": "programme:d53d555bf3b23de0",
@@ -2244,7 +2244,7 @@
       "id": "bgu-summer-archaeology",
       "slug": "bgu-summer-archaeology-excavation-program-14c37e33",
       "title": "BGU Summer Archaeology Excavation Program",
-      "title_zh": "BGU夏季考古发掘项目",
+      "title_zh": "本古里安大学暑期考古发掘项目",
       "organizer": "Ben-Gurion University of the Negev",
       "organizer_zh": "Ben-Gurion University of the Negev",
       "summary": "The Field Techniques in Archaeology course offers hands-on training in the methods and practices of modern field archaeology, with a focus on prehistoric, Near Eastern, and classical archaeology. Utilizing real-world case studies from excavation sites managed by the Department of Archaeology at Ben-Gurion University of the Negev, students gain invaluable, practical experience in archaeological fieldwork.",
@@ -2257,7 +2257,7 @@
         {
           "id": "bgu-summer-archaeology:2027",
           "title": "BGU Summer Archaeology Excavation Program",
-          "title_zh": "BGU夏季考古发掘项目",
+          "title_zh": "本古里安大学暑期考古发掘项目",
           "detail_path": "opportunities/bgu-summer-archaeology-2027-e140c44e.html",
           "official_url": "https://www.tfaforms.com/5204695",
           "source_url": "https://www.bgu.ac.il/en/study/short-term-programs/summer-programs/dig",
@@ -2306,7 +2306,7 @@
       "latest_edition": {
         "id": "bgu-summer-archaeology:2027",
         "title": "BGU Summer Archaeology Excavation Program",
-        "title_zh": "BGU夏季考古发掘项目",
+        "title_zh": "本古里安大学暑期考古发掘项目",
         "detail_path": "opportunities/bgu-summer-archaeology-2027-e140c44e.html",
         "official_url": "https://www.tfaforms.com/5204695",
         "source_url": "https://www.bgu.ac.il/en/study/short-term-programs/summer-programs/dig",
@@ -2358,7 +2358,7 @@
       "id": "thrace-bio3ms",
       "slug": "bio3ms-summer-school-on-bio-inspired-molecules-and-materia-d45b5281",
       "title": "Bio3Ms Summer School on Bio-inspired Molecules and Materials for Medicinal Applications and Sustainability",
-      "title_zh": "Bio3Ms 暑期学校：面向医药应用与可持续发展的仿生分子和材料",
+      "title_zh": "Bio3Ms 暑期学校（医药与可持续发展中的仿生分子和材料）",
       "organizer": "Democritus University of Thrace",
       "organizer_zh": "Democritus University of Thrace",
       "summary": "This program brings together students and researchers to explore innovative approaches inspired by nature for applications in medicine, materials science, and sustainability.",
@@ -2373,7 +2373,7 @@
         {
           "id": "thrace-bio3ms:2027",
           "title": "Bio3Ms 2027 Summer School on Bio-inspired Molecules and Materials for Medicinal Applications and Sustainability",
-          "title_zh": "Bio3Ms 2027 暑期学校：面向医药应用与可持续发展的仿生分子和材料",
+          "title_zh": "Bio3Ms 2027 年暑期学校（医药与可持续发展中的仿生分子和材料）",
           "detail_path": "opportunities/thrace-bio3ms-2027-1c5f1cdb.html",
           "official_url": "https://bio3ms.kedivim.duth.gr/registration/",
           "source_url": "https://bio3ms.kedivim.duth.gr/",
@@ -2412,7 +2412,7 @@
       "latest_edition": {
         "id": "thrace-bio3ms:2027",
         "title": "Bio3Ms 2027 Summer School on Bio-inspired Molecules and Materials for Medicinal Applications and Sustainability",
-        "title_zh": "Bio3Ms 2027 暑期学校：面向医药应用与可持续发展的仿生分子和材料",
+        "title_zh": "Bio3Ms 2027 年暑期学校（医药与可持续发展中的仿生分子和材料）",
         "detail_path": "opportunities/thrace-bio3ms-2027-1c5f1cdb.html",
         "official_url": "https://bio3ms.kedivim.duth.gr/registration/",
         "source_url": "https://bio3ms.kedivim.duth.gr/",
@@ -2457,7 +2457,7 @@
       "id": "uri-biomaterials-reu",
       "slug": "biomaterials-biomedical-engineering-and-biology-reu-e73bdfe7",
       "title": "Biomaterials, Biomedical Engineering, and Biology REU",
-      "title_zh": "生物材料、生物医学工程与生物学 REU",
+      "title_zh": "罗得岛大学 生物材料、生物医学工程与生物学本科生暑研项目（BBB）",
       "organizer": "University of Rhode Island",
       "organizer_zh": "University of Rhode Island",
       "summary": "Summer Research in Biomaterials, Biomedical Engineering, and Biology at the University of Rhode Island (BBB@URI) A paid 10-week summer research experience at the University of Rhode Island for undergraduates ready to discover what research can be.",
@@ -2469,7 +2469,7 @@
         {
           "id": "uri-biomaterials-reu:2027",
           "title": "Biomaterials, Biomedical Engineering, and Biology REU",
-          "title_zh": "生物材料、生物医学工程与生物学 REU",
+          "title_zh": "罗得岛大学 2027 年生物材料、生物医学工程与生物学本科生暑研项目（BBB）",
           "detail_path": "opportunities/uri-biomaterials-reu-2027-3c617384.html",
           "official_url": "https://web.uri.edu/bbb-reu/",
           "source_url": "https://web.uri.edu/bbb-reu/",
@@ -2502,7 +2502,7 @@
       "latest_edition": {
         "id": "uri-biomaterials-reu:2027",
         "title": "Biomaterials, Biomedical Engineering, and Biology REU",
-        "title_zh": "生物材料、生物医学工程与生物学 REU",
+        "title_zh": "罗得岛大学 2027 年生物材料、生物医学工程与生物学本科生暑研项目（BBB）",
         "detail_path": "opportunities/uri-biomaterials-reu-2027-3c617384.html",
         "official_url": "https://web.uri.edu/bbb-reu/",
         "source_url": "https://web.uri.edu/bbb-reu/",
@@ -3106,7 +3106,7 @@
       "id": "illinois-digital-agriculture-reu",
       "slug": "center-for-digital-agriculture-research-experience-for-und-ab798522",
       "title": "Center for DIGITAL AGRICULTURE RESEARCH EXPERIENCE FOR UNDERGRADUATES (CDA REU)",
-      "title_zh": "Center for DIGITAL AGRICULTURE RESEARCH EXPERIENCE FOR UNDERGRADUATES（CDA REU）",
+      "title_zh": "伊利诺伊大学厄巴纳－香槟分校 数字农业中心本科生暑研项目（CDA REU）",
       "organizer": "Center for Digital Agriculture",
       "organizer_zh": "Center for Digital Agriculture",
       "summary": "The 2027 CDA REU program runs from May 24, 2027, to July 30, 2027. Submit your application by February 14, 2027, at 11:59 PM ET . The CDA REU program is a 10-week (spans May 26 – Aug 1, 2026 ) paid on-site opportunity hosted by the Center for Digital Agriculture at the University of Illinois Urbana-Champaign . It brings together students with backgrounds in computation, agriculture, and biosystems and provides valuable hands-on training to work in academia, industry, and beyond.",
@@ -3128,7 +3128,7 @@
         {
           "id": "illinois-digital-agriculture-reu:2027",
           "title": "Center for DIGITAL AGRICULTURE RESEARCH EXPERIENCE FOR UNDERGRADUATES (CDA REU)",
-          "title_zh": "Center for DIGITAL AGRICULTURE RESEARCH EXPERIENCE FOR UNDERGRADUATES（CDA REU）",
+          "title_zh": "伊利诺伊大学厄巴纳－香槟分校 2027 年数字农业中心本科生暑研项目（CDA REU）",
           "detail_path": "opportunities/illinois-digital-agriculture-reu-2027-d37471b7.html",
           "official_url": "https://digitalag.illinois.edu/education/reu-program/",
           "source_url": "https://digitalag.illinois.edu/education/reu-program/",
@@ -3182,7 +3182,7 @@
       "latest_edition": {
         "id": "illinois-digital-agriculture-reu:2027",
         "title": "Center for DIGITAL AGRICULTURE RESEARCH EXPERIENCE FOR UNDERGRADUATES (CDA REU)",
-        "title_zh": "Center for DIGITAL AGRICULTURE RESEARCH EXPERIENCE FOR UNDERGRADUATES（CDA REU）",
+        "title_zh": "伊利诺伊大学厄巴纳－香槟分校 2027 年数字农业中心本科生暑研项目（CDA REU）",
         "detail_path": "opportunities/illinois-digital-agriculture-reu-2027-d37471b7.html",
         "official_url": "https://digitalag.illinois.edu/education/reu-program/",
         "source_url": "https://digitalag.illinois.edu/education/reu-program/",
@@ -3245,9 +3245,6 @@
       "summary": "From 11 to 21 May 2027, the Fitch Laboratory will hold a hands-on training course providing an introduction to ceramic petrology, building upon the Laboratory’s expertise in ceramic petrology applications and its extensive reference collections of geological and ceramic thin sections.",
       "summary_zh": "2027年5月11日至21日，Fitch Laboratory 将举办实践培训课程，介绍陶瓷岩相学，依托该实验室在陶瓷岩相学应用方面的专业能力及其丰富的地质与陶瓷薄片参考馆藏。",
       "topics": [
-        "geology"
-      ],
-      "primary_topics": [
         "geology"
       ],
       "editions": [
@@ -3314,7 +3311,10 @@
         "summary": "From 11 to 21 May 2027, the Fitch Laboratory will hold a hands-on training course providing an introduction to ceramic petrology, building upon the Laboratory’s expertise in ceramic petrology applications and its extensive reference collections of geological and ceramic thin sections.",
         "summary_zh": "2027年5月11日至21日，Fitch Laboratory 将举办实践培训课程，介绍陶瓷岩相学，依托该实验室在陶瓷岩相学应用方面的专业能力及其丰富的地质与陶瓷薄片参考馆藏。",
         "sessions": []
-      }
+      },
+      "primary_topics": [
+        "geology"
+      ]
     },
     {
       "id": "cesm-tutorial",
@@ -3762,7 +3762,7 @@
       "id": "csu-arids-reeu",
       "slug": "colorado-state-university-applied-research-and-ipm-for-dry-edf42eab",
       "title": "Colorado State University Applied Research and IPM for Dryland Systems REEU",
-      "title_zh": "Colorado State University 旱地系统应用研究与 IPM REEU",
+      "title_zh": "科罗拉多州立大学 旱地农业本科生暑研项目（ARIDS REEU）",
       "organizer": "Colorado State University",
       "organizer_zh": "Colorado State University",
       "summary": "After being accepted into the program, you will be matched with a faculty mentor whose research best aligns with your interests. Over the course of the summer, you will contribute to an applied research and/or Extension project while building skills in scientific inquiry, communication, and problem-solving. At the end of the program, you will present your work and share what you learned with fellow participants, mentors, and members of the CSU community.",
@@ -3777,7 +3777,7 @@
         {
           "id": "csu-arids-reeu:2027",
           "title": "Colorado State University Applied Research and IPM for Dryland Systems REEU",
-          "title_zh": "Colorado State University 旱地系统应用研究与 IPM REEU",
+          "title_zh": "科罗拉多州立大学 2027 年旱地农业本科生暑研项目（ARIDS REEU）",
           "detail_path": "opportunities/csu-arids-reeu-2027-31cfb49a.html",
           "official_url": "https://agsci.colostate.edu/agbio/ipm/reeu-information/",
           "source_url": "https://agsci.colostate.edu/agbio/ipm/reeu-information/",
@@ -3816,7 +3816,7 @@
       "latest_edition": {
         "id": "csu-arids-reeu:2027",
         "title": "Colorado State University Applied Research and IPM for Dryland Systems REEU",
-        "title_zh": "Colorado State University 旱地系统应用研究与 IPM REEU",
+        "title_zh": "科罗拉多州立大学 2027 年旱地农业本科生暑研项目（ARIDS REEU）",
         "detail_path": "opportunities/csu-arids-reeu-2027-31cfb49a.html",
         "official_url": "https://agsci.colostate.edu/agbio/ipm/reeu-information/",
         "source_url": "https://agsci.colostate.edu/agbio/ipm/reeu-information/",
@@ -4071,7 +4071,7 @@
       "id": "pisa-human-centered-ai",
       "slug": "designing-human-centered-ai-in-an-evolving-society-876d8031",
       "title": "Designing Human-Centered AI in an Evolving Society",
-      "title_zh": "在不断演变的社会中设计以人为本的人工智能",
+      "title_zh": "比萨大学 社会变迁与以人为本的人工智能设计暑校",
       "organizer": "UNIPI",
       "organizer_zh": "UNIPI",
       "summary": "This interdisciplinary Summer School examines how Artificial Intelligence can be designed, developed, and implemented to prioritize human values, foster inclusion, and promote equity across diverse social contexts. It brings together a broad range of participants and speakers from the member universities of the Circle U. Alliance, creating a dynamic and collaborative learning environment.",
@@ -4085,7 +4085,7 @@
         {
           "id": "pisa-human-centered-ai:2027",
           "title": "Designing Human-Centered AI in an Evolving Society",
-          "title_zh": "在不断演变的社会中设计以人为本的人工智能",
+          "title_zh": "比萨大学 2027 年社会变迁与以人为本的人工智能设计暑校",
           "detail_path": "opportunities/pisa-human-centered-ai-2027-89d7e54d.html",
           "official_url": "https://www.unipi.it/en/education/courses/summer-schools/designing-human-centered-ai-in-evolving-society/",
           "source_url": "https://www.unipi.it/en/education/courses/summer-schools/designing-human-centered-ai-in-evolving-society/",
@@ -4123,7 +4123,7 @@
       "latest_edition": {
         "id": "pisa-human-centered-ai:2027",
         "title": "Designing Human-Centered AI in an Evolving Society",
-        "title_zh": "在不断演变的社会中设计以人为本的人工智能",
+        "title_zh": "比萨大学 2027 年社会变迁与以人为本的人工智能设计暑校",
         "detail_path": "opportunities/pisa-human-centered-ai-2027-89d7e54d.html",
         "official_url": "https://www.unipi.it/en/education/courses/summer-schools/designing-human-centered-ai-in-evolving-society/",
         "source_url": "https://www.unipi.it/en/education/courses/summer-schools/designing-human-centered-ai-in-evolving-society/",
@@ -4973,7 +4973,7 @@
       "id": "embo-light-sheet-microscopy",
       "slug": "embo-practical-course-light-sheet-microscopy-e7f3ec17",
       "title": "EMBO Practical Course: Light sheet microscopy",
-      "title_zh": "EMBO实践课程：光片显微镜",
+      "title_zh": "EMBO 光片显微镜实践课程",
       "organizer": "EMBO",
       "organizer_zh": "EMBO",
       "summary": "Light-sheet microscopy enables gentle and near-isotropic imaging of large biological specimens with minimal phototoxicity, exceptional speed and spatial coverage, making it an indispensable tool for studying complex biological processes across scales. Recent advances have dramatically expanded the accessible imaging landscape beyond long-term time-lapse imaging: tissue clearing techniques allow volumetric imaging of whole organs and organisms at cellular resolution; expansion microscopy physically magnifies specimens to reveal nanoscale structures on light-sheet and complementary fluorescence platforms; and high-throughput light-sheet…",
@@ -4986,7 +4986,7 @@
         {
           "id": "embo-light-sheet-microscopy:2027",
           "title": "EMBO Practical Course: Light sheet microscopy",
-          "title_zh": "EMBO实践课程：光片显微镜",
+          "title_zh": "EMBO 2027 年光片显微镜实践课程",
           "detail_path": "opportunities/embo-light-sheet-microscopy-2027-d8d0079f.html",
           "official_url": "https://meetings.embo.org/event/27-lsm",
           "source_url": "https://meetings.embo.org/event/27-lsm",
@@ -5021,7 +5021,7 @@
       "latest_edition": {
         "id": "embo-light-sheet-microscopy:2027",
         "title": "EMBO Practical Course: Light sheet microscopy",
-        "title_zh": "EMBO实践课程：光片显微镜",
+        "title_zh": "EMBO 2027 年光片显微镜实践课程",
         "detail_path": "opportunities/embo-light-sheet-microscopy-2027-d8d0079f.html",
         "official_url": "https://meetings.embo.org/event/27-lsm",
         "source_url": "https://meetings.embo.org/event/27-lsm",
@@ -5355,7 +5355,7 @@
       "id": "embo-spinal-cord-injury",
       "slug": "embo-practical-course-spinal-cord-injury-models-8242c588",
       "title": "EMBO Practical Course: Spinal cord injury models",
-      "title_zh": "EMBO实践课程：脊髓损伤模型",
+      "title_zh": "EMBO 脊髓损伤模型实践课程",
       "organizer": "EMBO",
       "organizer_zh": "EMBO",
       "summary": "Spinal cord injury (SCI) remains a devastating condition with limited therapeutic options. Recent years have seen substantial progress in understanding the pathophysiology of SCI, mainly due to advances in experimental models, ranging from zebrafish to organoids. All of which have provided powerful tools to dissect molecular mechanisms and test therapeutic strategies. With the recent emerging platforms, such as spinal cord organoids to spinal stimulation and CRISPR-based genetic tools in rodents, new avenues for translational research have opened. Despite these advances, many young scientists lack access to standardized, hands-on training in…",
@@ -5367,7 +5367,7 @@
         {
           "id": "embo-spinal-cord-injury:2027",
           "title": "EMBO Practical Course: Spinal cord injury models",
-          "title_zh": "EMBO实践课程：脊髓损伤模型",
+          "title_zh": "EMBO 2027 年脊髓损伤模型实践课程",
           "detail_path": "opportunities/embo-spinal-cord-injury-2027-586a07a3.html",
           "official_url": "https://meetings.embo.org/event/27-spinal-cord",
           "source_url": "https://meetings.embo.org/event/27-spinal-cord",
@@ -5400,7 +5400,7 @@
       "latest_edition": {
         "id": "embo-spinal-cord-injury:2027",
         "title": "EMBO Practical Course: Spinal cord injury models",
-        "title_zh": "EMBO实践课程：脊髓损伤模型",
+        "title_zh": "EMBO 2027 年脊髓损伤模型实践课程",
         "detail_path": "opportunities/embo-spinal-cord-injury-2027-586a07a3.html",
         "official_url": "https://meetings.embo.org/event/27-spinal-cord",
         "source_url": "https://meetings.embo.org/event/27-spinal-cord",
@@ -5992,7 +5992,7 @@
       "id": "ntua-euro-sustainable-supply-chains",
       "slug": "euro-phd-school-on-sustainable-supply-chains-575634ac",
       "title": "EURO PhD School on Sustainable Supply Chains",
-      "title_zh": "EURO 可持续供应链博士学校",
+      "title_zh": "雅典国立技术大学 EURO 可持续供应链博士生研修班",
       "organizer": "EURO Working Group on Sustainable Supply Chains (EWG-SSC) in cooperation with the Laboratory of Operational Research and Logistics (ORLOG) of the School of Mechanical Engineering, National Technical University of Athens",
       "organizer_zh": "EURO Working Group on Sustainable Supply Chains (EWG-SSC) in cooperation with the Laboratory of Operational Research and Logistics (ORLOG) of the School of Mechanical Engineering, National Technical University of Athens",
       "summary": "In-class lectures by internationally renowned academics, tutorials, and supervised training on selected topics at the interface of Operational Research and Sustainable Supply Chains; opportunity to discuss own PhD research with peers and expert lecturers from the field; supervised work on case studies. Dates: 14–17 June 2027 (lectures & tutorials), 18–19 June 2027 (optional participation in the 6th Conference on Sustainable Supply Chains).",
@@ -6006,7 +6006,7 @@
         {
           "id": "ntua-euro-sustainable-supply-chains:2027",
           "title": "EURO PhD School on Sustainable Supply Chains 2027",
-          "title_zh": "EURO 可持续供应链博士学校 2027",
+          "title_zh": "雅典国立技术大学 2027 年 EURO 可持续供应链博士生研修班",
           "detail_path": "opportunities/ntua-euro-sustainable-supply-chains-2027-beceb691.html",
           "official_url": "https://orlog.simor.ntua.gr/index.php/phd-school-2027",
           "source_url": "https://orlog.simor.ntua.gr/index.php/phd-school-2027",
@@ -6043,7 +6043,7 @@
       "latest_edition": {
         "id": "ntua-euro-sustainable-supply-chains:2027",
         "title": "EURO PhD School on Sustainable Supply Chains 2027",
-        "title_zh": "EURO 可持续供应链博士学校 2027",
+        "title_zh": "雅典国立技术大学 2027 年 EURO 可持续供应链博士生研修班",
         "detail_path": "opportunities/ntua-euro-sustainable-supply-chains-2027-beceb691.html",
         "official_url": "https://orlog.simor.ntua.gr/index.php/phd-school-2027",
         "source_url": "https://orlog.simor.ntua.gr/index.php/phd-school-2027",
@@ -6560,7 +6560,7 @@
       "id": "pisa-flow-cytometry",
       "slug": "flow-cytometry-from-fundamentals-to-cell-viability-assays-add4d412",
       "title": "Flow Cytometry: From Fundamentals to Cell Viability Assays",
-      "title_zh": "流式细胞术：从基础到细胞活力检测",
+      "title_zh": "比萨大学流式细胞术暑期学校",
       "organizer": "UNIPI",
       "organizer_zh": "UNIPI",
       "summary": "This international summer school offers an immersive journey in the world of flow cytometry, combining a solid theoretical foundations with hands-on laboratory training. The theoretical lectures will introduce participants to the main fundamentals of flow cytometry, covering key concepts such as the laser interrogation point, the acquisition of morphological parameters, and multicolor flow cytometry. Specific topics will include doublet discrimination, fluorescence compensation, and the fundamentals of assays of cell viability, proliferation, and cell death.",
@@ -6572,7 +6572,7 @@
         {
           "id": "pisa-flow-cytometry:2027",
           "title": "Flow Cytometry: From Fundamentals to Cell Viability Assays",
-          "title_zh": "流式细胞术：从基础到细胞活力检测",
+          "title_zh": "比萨大学流式细胞术暑期学校",
           "detail_path": "opportunities/pisa-flow-cytometry-2027-849ee9ec.html",
           "official_url": "https://www.unipi.it/en/education/courses/summer-schools/flow-cytometry-fundamentals-cell-viability-assays/",
           "source_url": "https://www.unipi.it/en/education/courses/summer-schools/flow-cytometry-fundamentals-cell-viability-assays/",
@@ -6618,7 +6618,7 @@
       "latest_edition": {
         "id": "pisa-flow-cytometry:2027",
         "title": "Flow Cytometry: From Fundamentals to Cell Viability Assays",
-        "title_zh": "流式细胞术：从基础到细胞活力检测",
+        "title_zh": "比萨大学流式细胞术暑期学校",
         "detail_path": "opportunities/pisa-flow-cytometry-2027-849ee9ec.html",
         "official_url": "https://www.unipi.it/en/education/courses/summer-schools/flow-cytometry-fundamentals-cell-viability-assays/",
         "source_url": "https://www.unipi.it/en/education/courses/summer-schools/flow-cytometry-fundamentals-cell-viability-assays/",
@@ -6979,7 +6979,7 @@
       "id": "ku-frost-reu",
       "slug": "frost-reu-fostering-research-opportunities-in-sustainable--f776f0f7",
       "title": "FROST REU: Fostering Research Opportunities in Sustainable Technologies",
-      "title_zh": "FROST REU：促进可持续技术领域的研究机会",
+      "title_zh": "EARTH 可持续技术本科生暑研项目（FROST REU）",
       "organizer": "NSF Engineering Research Center EARTH",
       "organizer_zh": "NSF Engineering Research Center EARTH",
       "summary": "FROST brings together undergraduate students to explore scientific, engineering, and technical challenges related to sustainable technologies, energy efficiency, and the refrigerant lifecycle. Through hands-on research and faculty mentorship, students expand their knowledge, develop research skills, and explore opportunities for continued education and graduate study.",
@@ -6993,7 +6993,7 @@
         {
           "id": "ku-frost-reu:2027",
           "title": "FROST REU: Fostering Research Opportunities in Sustainable Technologies",
-          "title_zh": "FROST REU：促进可持续技术领域的研究机会",
+          "title_zh": "EARTH 2027 年可持续技术本科生暑研项目（FROST REU）",
           "detail_path": "opportunities/ku-frost-reu-2027-657b85e5.html",
           "official_url": "https://deptsec.ku.edu/~engr/forms/form/204",
           "source_url": "https://erc-earth.ku.edu/frost-reu-fostering-research-opportunities-sustainable-technologies",
@@ -7030,7 +7030,7 @@
       "latest_edition": {
         "id": "ku-frost-reu:2027",
         "title": "FROST REU: Fostering Research Opportunities in Sustainable Technologies",
-        "title_zh": "FROST REU：促进可持续技术领域的研究机会",
+        "title_zh": "EARTH 2027 年可持续技术本科生暑研项目（FROST REU）",
         "detail_path": "opportunities/ku-frost-reu-2027-657b85e5.html",
         "official_url": "https://deptsec.ku.edu/~engr/forms/form/204",
         "source_url": "https://erc-earth.ku.edu/frost-reu-fostering-research-opportunities-sustainable-technologies",
@@ -7438,7 +7438,7 @@
       "id": "gatech-eas-reu",
       "slug": "georgia-tech-eas-reu-program-6029f7e5",
       "title": "Georgia Tech EAS REU Program",
-      "title_zh": "Georgia Tech EAS REU Program - 夏季",
+      "title_zh": "佐治亚理工学院 地球与大气科学本科生暑研项目（EAS）",
       "organizer": "Georgia Tech School of Earth and Atmospheric Sciences",
       "organizer_zh": "Georgia Tech School of Earth and Atmospheric Sciences",
       "summary": "Undergraduates are invited to apply for a ten-week research program hosted by the Georgia Tech School of Earth and Atmospheric Sciences (EAS) during Summer 2027. Working under the supervision of a faculty member or research scientist, participants will focus on a single research project but also gain a broad perspective on research in the earth and atmospheric sciences by participating in a dynamic research environment. This interdisciplinary REU program has projects spanning topics related to the geosciences, planetary science, atmospheric sciences, oceanography, and climate science. In addition to full time research, undergraduate…",
@@ -7452,7 +7452,7 @@
         {
           "id": "gatech-eas-reu:2027",
           "title": "Georgia Tech EAS REU Program - Summer 2027",
-          "title_zh": "Georgia Tech EAS REU Program - 2027年夏季",
+          "title_zh": "佐治亚理工学院 2027 年地球与大气科学本科生暑研项目（EAS）",
           "detail_path": "opportunities/gatech-eas-reu-2027-1f6f2e03.html",
           "official_url": "https://easreu.eas.gatech.edu/",
           "source_url": "https://easreu.eas.gatech.edu/",
@@ -7489,7 +7489,7 @@
       "latest_edition": {
         "id": "gatech-eas-reu:2027",
         "title": "Georgia Tech EAS REU Program - Summer 2027",
-        "title_zh": "Georgia Tech EAS REU Program - 2027年夏季",
+        "title_zh": "佐治亚理工学院 2027 年地球与大气科学本科生暑研项目（EAS）",
         "detail_path": "opportunities/gatech-eas-reu-2027-1f6f2e03.html",
         "official_url": "https://easreu.eas.gatech.edu/",
         "source_url": "https://easreu.eas.gatech.edu/",
@@ -7531,7 +7531,7 @@
       "id": "uppsala-glad-research-design",
       "slug": "glad-summer-school-interdisciplinary-research-design-f2e77257",
       "title": "GLAD Summer School – Interdisciplinary Research Design",
-      "title_zh": "GLAD Summer School – 跨学科研究设计",
+      "title_zh": "乌普萨拉大学 GLAD 跨学科研究设计暑校",
       "organizer": "Uppsala University Center for the Human Past GLAD Summer School",
       "organizer_zh": "Uppsala University Center for the Human Past GLAD Summer School",
       "summary": "All Master’s and PhD students in archaeology, genetics, linguistics or related fields are eligible. The summer school is free of charge for all students. A limited number of students from Ghent and Tartu are eligible for travel and accommodation funding. Uppsala University students are particularly encouraged to apply. Complete the registration form, which includes a letter of motivation (max 500 words) explaining why you want to participate, how the summer school relates to your current studies, and how you would benefit from participating.",
@@ -7545,7 +7545,7 @@
         {
           "id": "uppsala-glad-research-design:2027",
           "title": "GLAD Summer School – Interdisciplinary Research Design",
-          "title_zh": "GLAD Summer School – 跨学科研究设计",
+          "title_zh": "乌普萨拉大学 2027 年 GLAD 跨学科研究设计暑校",
           "detail_path": "opportunities/uppsala-glad-research-design-2027-fb88193d.html",
           "official_url": "https://centerforthehumanpast.se/index.php/education/glad2026-27/glad-summer-school-2027/",
           "source_url": "https://centerforthehumanpast.se/index.php/education/glad2026-27/glad-summer-school-2027/",
@@ -7583,7 +7583,7 @@
       "latest_edition": {
         "id": "uppsala-glad-research-design:2027",
         "title": "GLAD Summer School – Interdisciplinary Research Design",
-        "title_zh": "GLAD Summer School – 跨学科研究设计",
+        "title_zh": "乌普萨拉大学 2027 年 GLAD 跨学科研究设计暑校",
         "detail_path": "opportunities/uppsala-glad-research-design-2027-fb88193d.html",
         "official_url": "https://centerforthehumanpast.se/index.php/education/glad2026-27/glad-summer-school-2027/",
         "source_url": "https://centerforthehumanpast.se/index.php/education/glad2026-27/glad-summer-school-2027/",
@@ -7727,11 +7727,6 @@
         "design",
         "psychology"
       ],
-      "primary_topics": [
-        "human-computer interaction",
-        "design",
-        "psychology"
-      ],
       "editions": [
         {
           "id": "cmu-hcii:2027",
@@ -7804,7 +7799,12 @@
         "summary": "This Research Experience for Undergraduates in Human-Computer Interaction program is an opportunity for undergraduate students to spend a summer with us at Carnegie Mellon University in Pittsburgh.",
         "summary_zh": "该本科生研究体验项目聚焦人机交互，为本科生提供在匹兹堡的Carnegie Mellon University度过一个暑期的机会。",
         "sessions": []
-      }
+      },
+      "primary_topics": [
+        "human-computer interaction",
+        "design",
+        "psychology"
+      ]
     },
     {
       "id": "northwestern-hef-summer-institute",
@@ -7901,11 +7901,6 @@
         "bioinformatics",
         "design"
       ],
-      "primary_topics": [
-        "data analysis",
-        "bioinformatics",
-        "design"
-      ],
       "editions": [
         {
           "id": "wellcome-gut-microbiome-africa:2027",
@@ -7978,7 +7973,12 @@
         "summary": "The microbiome plays a critical role in shaping early-life health, influencing immunity, nutrition, and resistance to infection. Advances in metagenomic sequencing have revealed new insights into maternal and infant microbial communities, yet capacity to generate, analyse, and interpret such data remains limited in many low- and middle-income countries (LMICs).",
         "summary_zh": "微生物组在塑造生命早期健康方面发挥关键作用，影响免疫、营养和抗感染能力。宏基因组测序技术的进步为母婴微生物群落带来了新的认识，但许多中低收入国家（LMICs）在生成、分析和解读此类数据方面的能力仍然有限。",
         "sessions": []
-      }
+      },
+      "primary_topics": [
+        "data analysis",
+        "bioinformatics",
+        "design"
+      ]
     },
     {
       "id": "hzdr-summer-student",
@@ -8530,7 +8530,6 @@
       "summary": "Imaging-based spatial-omics – Course and Conference Office European Molecular Biology Laboratory Home Directory Search Edit EMBO Practical Course Imaging-based spatial-omics Overview Speakers Preliminary programme Practical information Sponsors Media kit Overview Course overview",
       "summary_zh": "基于成像的空间组学——课程与会议办公室 European Molecular Biology Laboratory 主页 目录 搜索 编辑 EMBO Practical Course 基于成像的空间组学 概览 讲者 初步日程 实用信息 赞助商 媒体资料包 概览 课程概览",
       "topics": [],
-      "primary_topics": [],
       "editions": [
         {
           "id": "edition:71783f1c83838f35",
@@ -8587,7 +8586,8 @@
         "summary": "Imaging-based spatial-omics – Course and Conference Office European Molecular Biology Laboratory Home Directory Search Edit EMBO Practical Course Imaging-based spatial-omics Overview Speakers Preliminary programme Practical information Sponsors Media kit Overview Course overview",
         "summary_zh": "基于成像的空间组学——课程与会议办公室 European Molecular Biology Laboratory 主页 目录 搜索 编辑 EMBO Practical Course 基于成像的空间组学 概览 讲者 初步日程 实用信息 赞助商 媒体资料包 概览 课程概览",
         "sessions": []
-      }
+      },
+      "primary_topics": []
     },
     {
       "id": "programme:355d9be4bbee90c9",
@@ -8599,7 +8599,6 @@
       "summary": "Inside the flow core: scientific excellence, facility operations, interpersonal dynamics – Course and Conference Office European Molecular Biology Laboratory Home Directory Search Edit EMBO Practical Course Inside the flow core: scientific excellence, facility operations, interpe",
       "summary_zh": "走进流式核心：科学卓越、设施运营与人际互动——课程与会议办公室 European Molecular Biology Laboratory 主页 目录 搜索 编辑 EMBO Practical Course 走进流式核心：科学卓越、设施运营、人际",
       "topics": [],
-      "primary_topics": [],
       "editions": [
         {
           "id": "edition:3c212b086d1684fd",
@@ -8656,7 +8655,8 @@
         "summary": "Inside the flow core: scientific excellence, facility operations, interpersonal dynamics – Course and Conference Office European Molecular Biology Laboratory Home Directory Search Edit EMBO Practical Course Inside the flow core: scientific excellence, facility operations, interpe",
         "summary_zh": "走进流式核心：科学卓越、设施运营与人际互动——课程与会议办公室 European Molecular Biology Laboratory 主页 目录 搜索 编辑 EMBO Practical Course 走进流式核心：科学卓越、设施运营、人际",
         "sessions": []
-      }
+      },
+      "primary_topics": []
     },
     {
       "id": "pasteur-amgen-scholars",
@@ -8793,9 +8793,6 @@
       "topics": [
         "astronomy"
       ],
-      "primary_topics": [
-        "astronomy"
-      ],
       "editions": [
         {
           "id": "cambridge-ioa:2027",
@@ -8860,7 +8857,10 @@
         "summary": "The Institute of Astronomy’s Summer Internship Programme aims to provide undergraduate interns with research experience over the summer by working on projects supervised by a member of the Institute.",
         "summary_zh": "Institute of Astronomy暑期实习项目旨在为本科实习生提供暑期研究经历，实习生将在Institute成员指导下参与项目。",
         "sessions": []
-      }
+      },
+      "primary_topics": [
+        "astronomy"
+      ]
     },
     {
       "id": "berlin-critical-theory-summer-school",
@@ -9440,7 +9440,7 @@
       "id": "lucerne-law-and-the-popular",
       "slug": "law-and-the-popular-9f50e3cb",
       "title": "Law and the Popular",
-      "title_zh": "：法律与大众",
+      "title_zh": "卢塞恩大学 Critical Times 暑校「法律与大众文化」",
       "organizer": "University of Lucerne",
       "organizer_zh": "University of Lucerne",
       "summary": "The popular is a site of the political – a space of struggle over meaning, power and identity. As a cultural field, it organizes the “lived-ness of life” (Grossberg 2010), articulating the material, representational and relational practices through which subjectivities are formed and social worlds made meaningful. What characterizes the popular is, in Stuart Hall’s phrase, the “state of play” (1998) of cultural relations at any given moment. The popular is never settled but continually shaped and reshaped through the shifting interplay of politics, media, cultures and publics. It has no essential content nor any “fixed subject” (Hall 1981) –…",
@@ -9452,7 +9452,7 @@
         {
           "id": "lucerne-law-and-the-popular:2027",
           "title": "2027: Law and the Popular",
-          "title_zh": "2027：法律与大众",
+          "title_zh": "卢塞恩大学 2027 年 Critical Times 暑校「法律与大众文化」",
           "detail_path": "opportunities/lucerne-law-and-the-popular-2027-1be485cb.html",
           "official_url": "https://www.unilu.ch/en/faculties/faculty-of-law/institutes-academies-research-centres/institute-for-interdisciplinary-legal-studies-lucernaiuris/critical-times/2027-law-and-the-popular/",
           "source_url": "https://www.unilu.ch/en/faculties/faculty-of-law/institutes-academies-research-centres/institute-for-interdisciplinary-legal-studies-lucernaiuris/critical-times/2027-law-and-the-popular/",
@@ -9485,7 +9485,7 @@
       "latest_edition": {
         "id": "lucerne-law-and-the-popular:2027",
         "title": "2027: Law and the Popular",
-        "title_zh": "2027：法律与大众",
+        "title_zh": "卢塞恩大学 2027 年 Critical Times 暑校「法律与大众文化」",
         "detail_path": "opportunities/lucerne-law-and-the-popular-2027-1be485cb.html",
         "official_url": "https://www.unilu.ch/en/faculties/faculty-of-law/institutes-academies-research-centres/institute-for-interdisciplinary-legal-studies-lucernaiuris/critical-times/2027-law-and-the-popular/",
         "source_url": "https://www.unilu.ch/en/faculties/faculty-of-law/institutes-academies-research-centres/institute-for-interdisciplinary-legal-studies-lucernaiuris/critical-times/2027-law-and-the-popular/",
@@ -9644,7 +9644,7 @@
       "id": "lurie-cancer-summer-research",
       "slug": "lurie-cancer-center-undergraduate-summer-research-internsh-2cef660c",
       "title": "Lurie Cancer Center Undergraduate Summer Research Internships",
-      "title_zh": "Lurie Cancer Center本科生暑期研究实习项目",
+      "title_zh": "美国西北大学 Lurie 肿瘤中心 本科生暑期研究项目（LYRIC）",
       "organizer": "Northwestern University Lurie Cancer Center",
       "organizer_zh": "Northwestern University Lurie Cancer Center",
       "summary": "We invite undergraduate students interested in biomedical and health sciences to participate in leading-edge cancer research and career exploration at the Robert H. Lurie Comprehensive Cancer Center of Northwestern University. Participants will spend 8 weeks working full-time (35-40 hours/week) under the mentorship of top cancer researchers in state-of-the-art laboratories and help advance novel research projects in cell and molecular biology, cancer immunology, metabolism, clinical investigation, developmental therapeutics, genomics, population science, health disparities, bioinformatics and other focus areas. Students will learn key…",
@@ -9656,7 +9656,7 @@
         {
           "id": "lurie-cancer-summer-research:2027",
           "title": "Lurie Cancer Center Undergraduate Summer Research Internships",
-          "title_zh": "Lurie Cancer Center本科生暑期研究实习项目",
+          "title_zh": "美国西北大学 Lurie 肿瘤中心 2027 年本科生暑期研究项目（LYRIC）",
           "detail_path": "opportunities/lurie-cancer-summer-research-2027-910c0da0.html",
           "official_url": "https://www.cancer.northwestern.edu/research/education-training/summer-research/lyric.html",
           "source_url": "https://www.cancer.northwestern.edu/research/education-training/summer-research/lyric.html",
@@ -9689,7 +9689,7 @@
       "latest_edition": {
         "id": "lurie-cancer-summer-research:2027",
         "title": "Lurie Cancer Center Undergraduate Summer Research Internships",
-        "title_zh": "Lurie Cancer Center本科生暑期研究实习项目",
+        "title_zh": "美国西北大学 Lurie 肿瘤中心 2027 年本科生暑期研究项目（LYRIC）",
         "detail_path": "opportunities/lurie-cancer-summer-research-2027-910c0da0.html",
         "official_url": "https://www.cancer.northwestern.edu/research/education-training/summer-research/lyric.html",
         "source_url": "https://www.cancer.northwestern.edu/research/education-training/summer-research/lyric.html",
@@ -9725,7 +9725,7 @@
       "id": "nioz-marine-masters",
       "slug": "marine-masters-summer-course-f6fa71d0",
       "title": "Marine Masters Summer Course",
-      "title_zh": "Marine Masters 暑期课程",
+      "title_zh": "荷兰皇家海洋研究所（NIOZ）海洋科学硕士暑期课程",
       "organizer": "NIOZ - Royal Netherlands Institute for Sea Research",
       "organizer_zh": "NIOZ - Royal Netherlands Institute for Sea Research",
       "summary": "The course includes a pre-course reading assignment, classroom lectures, field- and lab work, data analysis and an oral presentation. On the first day, a series of introductory lectures on physical oceanography, marine chemistry, marine geology and marine ecology will be given. In the three days thereafter, various equipment and methods of sampling and data collection in the field and in the NIOZ labs will be demonstrated. Students will also collect data in the western Wadden Sea on the research vessel Wim Wolff and/or on the tidal flats.",
@@ -9742,7 +9742,7 @@
         {
           "id": "nioz-marine-masters:2027",
           "title": "Marine Masters Summer Course",
-          "title_zh": "Marine Masters 暑期课程",
+          "title_zh": "荷兰皇家海洋研究所（NIOZ）2027 年海洋科学硕士暑期课程",
           "detail_path": "opportunities/nioz-marine-masters-2027-86b5701d.html",
           "official_url": "https://forms.cloud.microsoft/e/j0Nsc3NRyi",
           "source_url": "https://www.nioz.nl/en/about-nioz/education/marine-masters-summer-course",
@@ -9786,7 +9786,7 @@
       "latest_edition": {
         "id": "nioz-marine-masters:2027",
         "title": "Marine Masters Summer Course",
-        "title_zh": "Marine Masters 暑期课程",
+        "title_zh": "荷兰皇家海洋研究所（NIOZ）2027 年海洋科学硕士暑期课程",
         "detail_path": "opportunities/nioz-marine-masters-2027-86b5701d.html",
         "official_url": "https://forms.cloud.microsoft/e/j0Nsc3NRyi",
         "source_url": "https://www.nioz.nl/en/about-nioz/education/marine-masters-summer-course",
@@ -10260,7 +10260,7 @@
       "id": "programme:15d6287ff428d465",
       "slug": "modern-techniques-in-analysis-and-differential-geometry-2bd60b27",
       "title": "Modern Techniques in Analysis and Differential Geometry",
-      "title_zh": "分析与微分几何现代技术",
+      "title_zh": "CIMPA 分析与微分几何现代方法研修班（萨尔瓦多）",
       "organizer": "CIMPA · External organizer Luis J. ALÍAS LINARES (Universidad de Murcia) · Local organizer Dimas TEJADA TEJADA (Universidad de El Salvador)",
       "organizer_zh": "CIMPA · External organizer Luis J. ALÍAS LINARES (Universidad de Murcia) · Local organizer Dimas TEJADA TEJADA (Universidad de El Salvador)",
       "summary": "El programa Modern Techniques in Analysis and Differential Geometry integra dos áreas centrales de las matemáticas modernas: el análisis matemático y la geometría diferencial, con una progresión académica que va desde nivel avanzado de licenciatura hasta posgrado. Incluye seis cursos organizados en tres niveles.",
@@ -10272,7 +10272,7 @@
         {
           "id": "https://cimpa.info/en/ecoles/modern-techniques-analysis-and-differential-geometry#2027-07-11",
           "title": "Modern Techniques in Analysis and Differential Geometry",
-          "title_zh": "分析与微分几何现代技术",
+          "title_zh": "CIMPA 2027 年分析与微分几何现代方法研修班（萨尔瓦多）",
           "detail_path": "opportunities/https-cimpa-info-en-ecoles-modern-techniques-analysis-and-differential-d4c0afc2.html",
           "official_url": "https://applications.cimpa.info/",
           "source_url": "https://cimpa.info/en/ecoles/modern-techniques-analysis-and-differential-geometry",
@@ -10308,7 +10308,7 @@
       "latest_edition": {
         "id": "https://cimpa.info/en/ecoles/modern-techniques-analysis-and-differential-geometry#2027-07-11",
         "title": "Modern Techniques in Analysis and Differential Geometry",
-        "title_zh": "分析与微分几何现代技术",
+        "title_zh": "CIMPA 2027 年分析与微分几何现代方法研修班（萨尔瓦多）",
         "detail_path": "opportunities/https-cimpa-info-en-ecoles-modern-techniques-analysis-and-differential-d4c0afc2.html",
         "official_url": "https://applications.cimpa.info/",
         "source_url": "https://cimpa.info/en/ecoles/modern-techniques-analysis-and-differential-geometry",
@@ -10614,7 +10614,7 @@
       "id": "mote-marine-ure",
       "slug": "mote-undergraduate-research-experiences-fd9bdf2d",
       "title": "Mote Undergraduate Research Experiences",
-      "title_zh": "Mote Undergraduate Research Experiences",
+      "title_zh": "Mote 海洋实验室 本科生暑期研究项目（URE）",
       "organizer": "Mote Marine Laboratory & Aquarium",
       "organizer_zh": "Mote Marine Laboratory & Aquarium",
       "summary": "This program offers a residential research experience for undergraduates and is designed to provide hands-on opportunities to participate in scientific research under the mentorship of Mote scientists.",
@@ -10624,7 +10624,7 @@
         {
           "id": "mote-marine-ure:2027",
           "title": "Mote Undergraduate Research Experiences",
-          "title_zh": "Mote Undergraduate Research Experiences",
+          "title_zh": "Mote 海洋实验室 2027 年本科生暑期研究项目（URE）",
           "detail_path": "opportunities/mote-marine-ure-2027-9dbeae74.html",
           "official_url": "https://mote.smapply.org/prog/mote_ure_applicants/",
           "source_url": "https://mote.org/internships/research-experiences/mote/",
@@ -10653,7 +10653,7 @@
       "latest_edition": {
         "id": "mote-marine-ure:2027",
         "title": "Mote Undergraduate Research Experiences",
-        "title_zh": "Mote Undergraduate Research Experiences",
+        "title_zh": "Mote 海洋实验室 2027 年本科生暑期研究项目（URE）",
         "detail_path": "opportunities/mote-marine-ure-2027-9dbeae74.html",
         "official_url": "https://mote.smapply.org/prog/mote_ure_applicants/",
         "source_url": "https://mote.org/internships/research-experiences/mote/",
@@ -10974,9 +10974,6 @@
         "law",
         "history"
       ],
-      "primary_topics": [
-        "astronomy"
-      ],
       "editions": [
         {
           "id": "nau-astro:2027",
@@ -11083,7 +11080,10 @@
         "summary": "Our student application can now be completed online, utilizing the new NSF Education and Training Application, which allows our student applicants to submit their application through a new, streamlined process. Northern Arizona University (NAU) in Flagstaff, Arizona, has been a Research Experiences for Undergraduates site sponsored by the National Science Foundation since 1991. Undergraduates (typically, upper level) are paid a stipend to work on a research project during the summer months. Our REU pays well and is a great opportunity to, get an idea of what doing research is like, gain knowledge, enhance your skill-sets, research outside of…",
         "summary_zh": "我们的学生申请现已可在线完成，使用新的NSF Education and Training Application，使学生申请人能够通过新的简化流程提交申请。位于亚利桑那州Flagstaff的Northern Arizona University (NAU)自1991年以来一直是National Science Foundation资助的本科生研究体验（REU）站点。本科生（通常为高年级）在夏季月份获得津贴，参与研究项目。我们的REU报酬优厚，是了解研究工作、获取知识、提升技能、在……之外开展研究的绝佳机会。",
         "sessions": []
-      }
+      },
+      "primary_topics": [
+        "astronomy"
+      ]
     },
     {
       "id": "uri-plastics-reu",
@@ -11204,11 +11204,6 @@
         "biostatistics",
         "history"
       ],
-      "primary_topics": [
-        "engineering",
-        "biostatistics",
-        "history"
-      ],
       "editions": [
         {
           "id": "bmcc-plant-chemical-biology-reu:2027",
@@ -11281,7 +11276,12 @@
         "summary": "Programs Offered Biotechnology Science Engineering Science Science Science for Forensics Science for Health Research area: Bioactivity of natural products at different biological levels of organization Decision notification letters will be sent to applicants in April 2027 The National Science Foundation (NSF) Research Experiences for Undergraduates (REU) program at BMCC* offers paid summer internships for qualified undergraduate students to conduct biology research projects with BMCC scientists.",
         "summary_zh": "开设项目：生物技术、科学、工程、科学、科学、法医学科学、健康科学。研究领域：天然产物在不同生物组织层次上的生物活性。录取通知信将于2027年4月发送给申请人。National Science Foundation（NSF）本科生研究体验（REU）项目在BMCC*为符合条件的本科生提供带薪暑期实习，与BMCC科学家一起开展生物学研究项目。",
         "sessions": []
-      }
+      },
+      "primary_topics": [
+        "engineering",
+        "biostatistics",
+        "history"
+      ]
     },
     {
       "id": "oist-ocnc",
@@ -12027,7 +12027,7 @@
       "id": "purdue-pure-pd",
       "slug": "purdue-undergraduate-research-experiences-for-plant-biolog-873b8a65",
       "title": "Purdue Undergraduate Research Experiences for Plant Biology and Data Science (PURE-PD)",
-      "title_zh": "Purdue Undergraduate Research Experiences for Plant Biology and Data Science（PURE-PD）",
+      "title_zh": "普渡大学 植物生物学与数据科学本科生暑研（PURE-PD）",
       "organizer": "Purdue University",
       "organizer_zh": "Purdue University",
       "summary": "The Purdue Undergraduate Research Experiences for Plant Biology and Data Science (PURE-PD) is a 10-week immersive research program that connects undergraduate researchers with state-of-the-art authentic research in plant biology and big-data-driven science practices. The PURE-PD program is sponsored by the National Science Foundation.",
@@ -12041,7 +12041,7 @@
         {
           "id": "purdue-pure-pd:2027",
           "title": "Purdue Undergraduate Research Experiences for Plant Biology and Data Science (PURE-PD)",
-          "title_zh": "Purdue Undergraduate Research Experiences for Plant Biology and Data Science（PURE-PD）",
+          "title_zh": "普渡大学 2027 年植物生物学与数据科学本科生暑研（PURE-PD）",
           "detail_path": "opportunities/purdue-pure-pd-2027-ece5b794.html",
           "official_url": "https://etap.nsf.gov/award/8268/opportunity/12343",
           "source_url": "https://ag.purdue.edu/cpb/intern-applications.html",
@@ -12079,7 +12079,7 @@
       "latest_edition": {
         "id": "purdue-pure-pd:2027",
         "title": "Purdue Undergraduate Research Experiences for Plant Biology and Data Science (PURE-PD)",
-        "title_zh": "Purdue Undergraduate Research Experiences for Plant Biology and Data Science（PURE-PD）",
+        "title_zh": "普渡大学 2027 年植物生物学与数据科学本科生暑研（PURE-PD）",
         "detail_path": "opportunities/purdue-pure-pd-2027-ece5b794.html",
         "official_url": "https://etap.nsf.gov/award/8268/opportunity/12343",
         "source_url": "https://ag.purdue.edu/cpb/intern-applications.html",
@@ -12238,10 +12238,6 @@
         "psychology",
         "literature"
       ],
-      "primary_topics": [
-        "mathematics",
-        "engineering"
-      ],
       "editions": [
         {
           "id": "mtsu-raider:2027",
@@ -12352,7 +12348,11 @@
         "summary": "Are you interested in making discoveries about how students learn Science, Technology, Engineering, and/or Mathematics (STEM) by joining an interdisciplinary community of STEM education researchers? If so, MTSU is hosting a fully-funded 8-week summer REU from June 6, 2027 – July 31, 2027 during which undergraduates will learn important research skills and conduct studies about STEM education. The summer 2027 session will offer 8 project choices (see project descriptions below). After completing the REU in July, undergraduate researchers will return to MTSU in January to present their research at the Southeastern STEM Education Research…",
         "summary_zh": "你是否希望加入跨学科的STEM教育研究者群体，探索学生如何学习科学、技术、工程和/或数学（STEM）？如果是，MTSU将于2027年6月6日至2027年7月31日举办全额资助的为期8周的暑期REU，本科生将在期间学习重要的研究技能并开展STEM教育研究。2027年暑期项目将提供8个项目选择（见下方项目说明）。在7月完成REU后，本科生研究者将于1月返回MTSU，在Southeastern STEM Education Research…上展示其研究成果。",
         "sessions": []
-      }
+      },
+      "primary_topics": [
+        "mathematics",
+        "engineering"
+      ]
     },
     {
       "id": "uah-cspar-reu",
@@ -12538,7 +12538,7 @@
       "id": "washu-physics-reu",
       "slug": "research-experience-for-undergraduates-artificial-intellig-5b130155",
       "title": "Research Experience for Undergraduates – Artificial Intelligence in Modern Physics Research",
-      "title_zh": "本科生科研体验项目——现代物理研究中的AI",
+      "title_zh": "圣路易斯华盛顿大学 人工智能与现代物理本科生暑研项目",
       "organizer": "Department of Physics at Washington University in St. Louis",
       "organizer_zh": "Department of Physics at Washington University in St. Louis",
       "summary": "The Department of Physics at Washington University in St. Louis is excited to host a NSF-funded Research Experience for Undergraduates (REU) program, entitled: Artificial Intelligence in Modern Physics Research, led by Professors Alex Chen and Li Yang with support from various other faculty members and department personnel.",
@@ -12555,7 +12555,7 @@
         {
           "id": "washu-physics-reu:2027",
           "title": "Research Experience for Undergraduates – Artificial Intelligence in Modern Physics Research",
-          "title_zh": "本科生科研体验项目——现代物理研究中的AI",
+          "title_zh": "圣路易斯华盛顿大学 2027 年人工智能与现代物理本科生暑研项目",
           "detail_path": "opportunities/washu-physics-reu-2027-c04c28bc.html",
           "official_url": "https://etap.nsf.gov/award/8418/opportunity/11807",
           "source_url": "https://physics.washu.edu/reu",
@@ -12599,7 +12599,7 @@
       "latest_edition": {
         "id": "washu-physics-reu:2027",
         "title": "Research Experience for Undergraduates – Artificial Intelligence in Modern Physics Research",
-        "title_zh": "本科生科研体验项目——现代物理研究中的AI",
+        "title_zh": "圣路易斯华盛顿大学 2027 年人工智能与现代物理本科生暑研项目",
         "detail_path": "opportunities/washu-physics-reu-2027-c04c28bc.html",
         "official_url": "https://etap.nsf.gov/award/8418/opportunity/11807",
         "source_url": "https://physics.washu.edu/reu",
@@ -12647,7 +12647,7 @@
       "id": "tacc-cyberinfrastructure-reu",
       "slug": "research-experience-for-undergraduates-cyberinfrastructure-4ebc7b32",
       "title": "Research Experience for Undergraduates – Cyberinfrastructure Research for Societal Advancement",
-      "title_zh": "本科生研究体验——面向社会进步的赛博基础设施研究",
+      "title_zh": "得克萨斯先进计算中心 科研计算基础设施本科生暑研项目",
       "organizer": "Texas Advanced Computing Center",
       "organizer_zh": "Texas Advanced Computing Center",
       "summary": "The National Science Foundation Research Experience for Undergraduates (REU) Site: Cyberinfrastructure (CI) Research for Societal Advancement engages 10 undergraduate students majoring in science and engineering disciplines each summer for a nine-week advanced computing research experience at The University of Texas at Austin.",
@@ -12660,7 +12660,7 @@
         {
           "id": "tacc-cyberinfrastructure-reu:2027",
           "title": "Research Experience for Undergraduates – Cyberinfrastructure Research for Societal Advancement",
-          "title_zh": "本科生研究体验——面向社会进步的赛博基础设施研究",
+          "title_zh": "得克萨斯先进计算中心 2027 年科研计算基础设施本科生暑研项目",
           "detail_path": "opportunities/tacc-cyberinfrastructure-reu-2027-a4eb8869.html",
           "official_url": "https://etap.nsf.gov/award/7610/opportunity/12113",
           "source_url": "https://tacc.utexas.edu/education/undergraduates-graduates/reu/",
@@ -12695,7 +12695,7 @@
       "latest_edition": {
         "id": "tacc-cyberinfrastructure-reu:2027",
         "title": "Research Experience for Undergraduates – Cyberinfrastructure Research for Societal Advancement",
-        "title_zh": "本科生研究体验——面向社会进步的赛博基础设施研究",
+        "title_zh": "得克萨斯先进计算中心 2027 年科研计算基础设施本科生暑研项目",
         "detail_path": "opportunities/tacc-cyberinfrastructure-reu-2027-a4eb8869.html",
         "official_url": "https://etap.nsf.gov/award/7610/opportunity/12113",
         "source_url": "https://tacc.utexas.edu/education/undergraduates-graduates/reu/",
@@ -12950,7 +12950,7 @@
       "id": "montana-state-ece-reu",
       "slug": "research-experiences-for-undergraduates-reu-130dd5c5",
       "title": "Research Experiences for Undergraduates (REU)",
-      "title_zh": "本科生研究体验项目（REU）",
+      "title_zh": "蒙大拿州立大学 电气与计算机工程本科生研究项目",
       "organizer": "Montana State University Electrical and Computer Engineering REU",
       "organizer_zh": "Montana State University Electrical and Computer Engineering REU",
       "summary": "The active research groups of the Montana State University Electrical and Computer Engineering Department will offer approximately 6–10 REU positions for Summer 2027. The REU program will run from May 31–August 6, 2027. Significance: Haptic feedback devices utilize the sensation of touch to convey information to the user. Haptic devices are often controlled by wearable sensing and typically use cutaneous cues by producing vibration on the skin. Haptic feedback can assist users across a broad range of tasks including navigation, human-robot collaboration, teleoperation, rehabilitation, and skill training. To perform this range of tasks,… Override note: The travel and lodging paragraph names Bozeman. The department directions in the footer are not a venue.",
@@ -12974,7 +12974,7 @@
         {
           "id": "montana-state-ece-reu:2027",
           "title": "Research Experiences for Undergraduates (REU)",
-          "title_zh": "本科生研究体验项目（REU）",
+          "title_zh": "蒙大拿州立大学 2027 年电气与计算机工程本科生研究项目",
           "detail_path": "opportunities/montana-state-ece-reu-2027-d11b372d.html",
           "official_url": "https://ece.montana.edu/research/ece_reu/",
           "source_url": "https://ece.montana.edu/research/ece_reu/",
@@ -13032,7 +13032,7 @@
       "latest_edition": {
         "id": "montana-state-ece-reu:2027",
         "title": "Research Experiences for Undergraduates (REU)",
-        "title_zh": "本科生研究体验项目（REU）",
+        "title_zh": "蒙大拿州立大学 2027 年电气与计算机工程本科生研究项目",
         "detail_path": "opportunities/montana-state-ece-reu-2027-d11b372d.html",
         "official_url": "https://ece.montana.edu/research/ece_reu/",
         "source_url": "https://ece.montana.edu/research/ece_reu/",
@@ -13174,7 +13174,7 @@
       "id": "utah-realm-reu",
       "slug": "research-experiences-for-undergraduates-reu-department-of--66e371af",
       "title": "Research Experiences for Undergraduates (REU) – Department of Atmospheric Sciences",
-      "title_zh": "本科生科研体验（REU）——大气科学系",
+      "title_zh": "犹他大学 大气科学本科生暑研项目（REALM）",
       "organizer": "The University of Utah",
       "organizer_zh": "The University of Utah",
       "summary": "One of the main purposes of participating in an REU is to experience what a career in research is like. It is essentially a full-time job and is mentally demanding. You will be learning new research skills and gaining substantial knowledge about your specific research topic.",
@@ -13184,7 +13184,7 @@
         {
           "id": "utah-realm-reu:2027",
           "title": "Research Experiences for Undergraduates (REU) – Department of Atmospheric Sciences",
-          "title_zh": "本科生科研体验（REU）——大气科学系",
+          "title_zh": "犹他大学 2027 年大气科学本科生暑研项目（REALM）",
           "detail_path": "opportunities/utah-realm-reu-2027-4e8d2bb0.html",
           "official_url": "https://atmos.utah.edu/get_involved/reu/how-to-apply.php",
           "source_url": "https://atmos.utah.edu/get_involved/reu/how-to-apply.php",
@@ -13213,7 +13213,7 @@
       "latest_edition": {
         "id": "utah-realm-reu:2027",
         "title": "Research Experiences for Undergraduates (REU) – Department of Atmospheric Sciences",
-        "title_zh": "本科生科研体验（REU）——大气科学系",
+        "title_zh": "犹他大学 2027 年大气科学本科生暑研项目（REALM）",
         "detail_path": "opportunities/utah-realm-reu-2027-4e8d2bb0.html",
         "official_url": "https://atmos.utah.edu/get_involved/reu/how-to-apply.php",
         "source_url": "https://atmos.utah.edu/get_involved/reu/how-to-apply.php",
@@ -13243,7 +13243,7 @@
       "id": "wvu-kinetic-plasma-reu",
       "slug": "research-experiences-for-undergraduates-center-for-kinetic-451f4983",
       "title": "Research Experiences for Undergraduates | Center for KINETIC Plasma Physics",
-      "title_zh": "本科生研究体验项目 | Center for KINETIC Plasma Physics",
+      "title_zh": "西弗吉尼亚大学 KINETIC 等离子体物理本科生暑研项目",
       "organizer": "West Virginia University",
       "organizer_zh": "West Virginia University",
       "summary": "In this REU, students will work with in-house cutting-edge laboratory experiments, observations from NASA satellites, and simulation data from some of the nation’s most powerful supercomputers. Students will be associated with a specific research project, where they will work closely with their faculty research mentor and other researchers. For full consideration, please submit your application by February 15, 2027.",
@@ -13255,7 +13255,7 @@
         {
           "id": "wvu-kinetic-plasma-reu:2027",
           "title": "Research Experiences for Undergraduates | Center for KINETIC Plasma Physics",
-          "title_zh": "本科生研究体验项目 | Center for KINETIC Plasma Physics",
+          "title_zh": "西弗吉尼亚大学 2027 年 KINETIC 等离子体物理本科生暑研项目",
           "detail_path": "opportunities/wvu-kinetic-plasma-reu-2027-351603ec.html",
           "official_url": "https://etap.nsf.gov/award/8354/opportunity/12411",
           "source_url": "https://kineticplasma.wvu.edu/events/reu",
@@ -13288,7 +13288,7 @@
       "latest_edition": {
         "id": "wvu-kinetic-plasma-reu:2027",
         "title": "Research Experiences for Undergraduates | Center for KINETIC Plasma Physics",
-        "title_zh": "本科生研究体验项目 | Center for KINETIC Plasma Physics",
+        "title_zh": "西弗吉尼亚大学 2027 年 KINETIC 等离子体物理本科生暑研项目",
         "detail_path": "opportunities/wvu-kinetic-plasma-reu-2027-351603ec.html",
         "official_url": "https://etap.nsf.gov/award/8354/opportunity/12411",
         "source_url": "https://kineticplasma.wvu.edu/events/reu",
@@ -13324,7 +13324,7 @@
       "id": "northwestern-stepp-crt",
       "slug": "research-training-institute-on-cluster-randomized-trials-35a0c1bb",
       "title": "Research Training Institute on Cluster-Randomized Trials",
-      "title_zh": "整群随机试验研究培训学院",
+      "title_zh": "美国西北大学 整群随机试验研究方法研修班",
       "organizer": "Northwestern",
       "organizer_zh": "Northwestern",
       "summary": "The National Center for Education Research (NCER) in the Institute of Education Sciences (IES) of the U.S. Department of Education announces its fourteenth Summer Research Training Institute on cluster-randomized trials (CRTs) in education sciences. The purpose of this training is to prepare current education researchers to plan, design, conduct, and interpret cluster-randomized trials.",
@@ -13338,7 +13338,7 @@
         {
           "id": "northwestern-stepp-crt:2027",
           "title": "Research Training Institute on Cluster-Randomized Trials",
-          "title_zh": "整群随机试验研究培训学院",
+          "title_zh": "美国西北大学 2027 年整群随机试验研究方法研修班",
           "detail_path": "opportunities/northwestern-stepp-crt-2027-b8171a9e.html",
           "official_url": "https://steppcenter.northwestern.edu/education-training/research-training-institute-on-cluster-randomized-trials.html",
           "source_url": "https://steppcenter.northwestern.edu/education-training/research-training-institute-on-cluster-randomized-trials.html",
@@ -13375,7 +13375,7 @@
       "latest_edition": {
         "id": "northwestern-stepp-crt:2027",
         "title": "Research Training Institute on Cluster-Randomized Trials",
-        "title_zh": "整群随机试验研究培训学院",
+        "title_zh": "美国西北大学 2027 年整群随机试验研究方法研修班",
         "detail_path": "opportunities/northwestern-stepp-crt-2027-b8171a9e.html",
         "official_url": "https://steppcenter.northwestern.edu/education-training/research-training-institute-on-cluster-randomized-trials.html",
         "source_url": "https://steppcenter.northwestern.edu/education-training/research-training-institute-on-cluster-randomized-trials.html",
@@ -13498,7 +13498,7 @@
       "id": "union-college-engineering-reu",
       "slug": "reu-site-engineering-research-in-a-liberal-arts-and-entrep-6b0ac326",
       "title": "REU Site: Engineering research in a liberal arts and entrepreneurship context",
-      "title_zh": "REU Site：博雅教育与创业背景下的工程研究",
+      "title_zh": "联合学院（Union College）工程研究与创业本科生暑研项目",
       "organizer": "Union College",
       "organizer_zh": "Union College",
       "summary": "Students will be mentored directly by Union College professors and participate in additional programming aimed at placing lab research within a liberal arts context while immersing participants in entrepreneurship training. Students will work on one of the projects above supervised directly by a Union College faculty member. Applications after the deadline will also be considered until all spots are filled.",
@@ -13510,7 +13510,7 @@
         {
           "id": "union-college-engineering-reu:2027",
           "title": "REU Site: Engineering research in a liberal arts and entrepreneurship context",
-          "title_zh": "REU Site：博雅教育与创业背景下的工程研究",
+          "title_zh": "联合学院（Union College）2027 年工程研究与创业本科生暑研项目",
           "detail_path": "opportunities/union-college-engineering-reu-2027-54e73c75.html",
           "official_url": "https://etap.nsf.gov/award/8290/opportunity/12422",
           "source_url": "https://www.union.edu/me/engineering-reu-site",
@@ -13543,7 +13543,7 @@
       "latest_edition": {
         "id": "union-college-engineering-reu:2027",
         "title": "REU Site: Engineering research in a liberal arts and entrepreneurship context",
-        "title_zh": "REU Site：博雅教育与创业背景下的工程研究",
+        "title_zh": "联合学院（Union College）2027 年工程研究与创业本科生暑研项目",
         "detail_path": "opportunities/union-college-engineering-reu-2027-54e73c75.html",
         "official_url": "https://etap.nsf.gov/award/8290/opportunity/12422",
         "source_url": "https://www.union.edu/me/engineering-reu-site",
@@ -14039,7 +14039,7 @@
       "id": "rice-engmed",
       "slug": "rice-university-engineering-and-medicine-summer-research-p-cf9fb87e",
       "title": "Rice University Engineering and Medicine Summer Research Program",
-      "title_zh": "Rice University 工程与医学暑期研究项目",
+      "title_zh": "莱斯大学 工程与医学暑期研究项目（ENGMED）",
       "organizer": "Rice University",
       "organizer_zh": "Rice University",
       "summary": "The program matches participants with faculty mentors from across the Rice University School of Engineering (SOE) who are engaged in active research collaborations with groups from Texas Medical Center (TMC) in emerging areas of interdisciplinary research, including: i) cellular and molecular engineering; ii) biomaterials and tissue engineering; iii) robotics and therapeutic devices, and; iv) machine learning and bioinformatics. Participants will be trained to conduct team-based research through participation in collaborative projects between Rice and TMC partners.",
@@ -14054,7 +14054,7 @@
         {
           "id": "rice-engmed:2027",
           "title": "Rice University Engineering and Medicine Summer Research Program",
-          "title_zh": "Rice University 工程与医学暑期研究项目",
+          "title_zh": "莱斯大学 2027 年工程与医学暑期研究项目（ENGMED）",
           "detail_path": "opportunities/rice-engmed-2027-b170d4ec.html",
           "official_url": "https://reuapply.rice.edu/",
           "source_url": "https://reu.rice.edu/engmed",
@@ -14094,7 +14094,7 @@
       "latest_edition": {
         "id": "rice-engmed:2027",
         "title": "Rice University Engineering and Medicine Summer Research Program",
-        "title_zh": "Rice University 工程与医学暑期研究项目",
+        "title_zh": "莱斯大学 2027 年工程与医学暑期研究项目（ENGMED）",
         "detail_path": "opportunities/rice-engmed-2027-b170d4ec.html",
         "official_url": "https://reuapply.rice.edu/",
         "source_url": "https://reu.rice.edu/engmed",
@@ -14137,7 +14137,7 @@
       "id": "riken-cbs-summer",
       "slug": "riken-cbs-summer-program-6d7a09f9",
       "title": "RIKEN CBS Summer Program",
-      "title_zh": "RIKEN CBS 暑期项目",
+      "title_zh": "RIKEN 脑科学中心 暑期项目",
       "organizer": "RIKEN Center for Brain Science (RIKEN CBS)",
       "organizer_zh": "RIKEN Center for Brain Science (RIKEN CBS)",
       "summary": "Applicants may apply for either or both of the following options: a two-month laboratory internship (Plan A) in a RIKEN CBS laboratory and an intensive five-day lecture course (Plan B).",
@@ -14150,7 +14150,7 @@
         {
           "id": "riken-cbs-summer:2027",
           "title": "RIKEN CBS Summer Program 2027",
-          "title_zh": "RIKEN CBS 2027年暑期项目",
+          "title_zh": "RIKEN 脑科学中心 2027 年暑期项目",
           "detail_path": "opportunities/riken-cbs-summer-2027-9aee3384.html",
           "official_url": "https://cbs.riken.jp/en/summer/apply.html",
           "source_url": "https://cbs.riken.jp/en/summer/",
@@ -14198,7 +14198,7 @@
       "latest_edition": {
         "id": "riken-cbs-summer:2027",
         "title": "RIKEN CBS Summer Program 2027",
-        "title_zh": "RIKEN CBS 2027年暑期项目",
+        "title_zh": "RIKEN 脑科学中心 2027 年暑期项目",
         "detail_path": "opportunities/riken-cbs-summer-2027-9aee3384.html",
         "official_url": "https://cbs.riken.jp/en/summer/apply.html",
         "source_url": "https://cbs.riken.jp/en/summer/",
@@ -14366,12 +14366,6 @@
         "astrophysics",
         "astronomy"
       ],
-      "primary_topics": [
-        "data analysis",
-        "physics",
-        "astrophysics",
-        "astronomy"
-      ],
       "editions": [
         {
           "id": "sao-nsf-solar:2027",
@@ -14448,7 +14442,13 @@
         "summary": "For 10 weeks these students will participate in research about the Sun and the heliosphere, and learn the skills necessary for a successful scientific career. Projects range from data analysis to computer modeling to instrument building.",
         "summary_zh": "在为期10周的项目中，这些学生将参与有关太阳和日球层的研究，并学习成功开展科学事业所需的技能。项目范围从数据分析到计算机建模，再到仪器制作。",
         "sessions": []
-      }
+      },
+      "primary_topics": [
+        "data analysis",
+        "physics",
+        "astrophysics",
+        "astronomy"
+      ]
     },
     {
       "id": "dayton-semiconductor-reu",
@@ -15165,9 +15165,6 @@
         "action research",
         "public health"
       ],
-      "primary_topics": [
-        "action research"
-      ],
       "editions": [
         {
           "id": "bayreuth-planetary-health:2027",
@@ -15238,7 +15235,10 @@
         "summary": "Join us for a five-day intensive spring school at the University of Bayreuth at the intersection of Planetary Health and Action Research. Planetary Health is an interdisciplinary field examining the relationships between global environmental change and human health, spanning scientific, political, social, and educational dimensions. This program brings together early-career researchers to engage deeply with this field and to develop their own concrete research projects within it.",
         "summary_zh": "欢迎参加在University of Bayreuth举办的为期五天的春季学校，聚焦行星健康与行动研究的交叉领域。行星健康是一个跨学科领域，研究全球环境变化与人类健康之间的关系，涵盖科学、政治、社会和教育等维度。本项目汇集早期职业研究人员，深入探讨该领域，并在其中开展自己的具体研究项目。",
         "sessions": []
-      }
+      },
+      "primary_topics": [
+        "action research"
+      ]
     },
     {
       "id": "stanford-ssrp-amgen",
@@ -15412,7 +15412,7 @@
       "id": "programme:801e1c8c93756092",
       "slug": "statistical-analysis-of-functional-data-modeling-and-appli-c2af181e",
       "title": "Statistical Analysis of Functional Data: modeling and applications to environment and health",
-      "title_zh": "函数数据的统计分析：建模及其在环境与健康领域的应用",
+      "title_zh": "CIMPA 函数型数据统计分析与环境健康应用研修班（突尼斯）",
       "organizer": "CIMPA · External organizer Jean-François DUPUY (INSA Rennes) · Local organizer Abderrazek KAROUI (Faculté des Sciences de Bizerte)",
       "organizer_zh": "CIMPA · External organizer Jean-François DUPUY (INSA Rennes) · Local organizer Abderrazek KAROUI (Faculté des Sciences de Bizerte)",
       "summary": "Functional Data Analysis (FDA) has become an important field in statistics, facilitating the study of data in the shape of functions, curves, and surfaces. With applications spanning biomedicine, neuroscience, climate science, and engineering, FDA offers robust methods for modeling high dimensional, spatial-temporal, and intricately structured data.",
@@ -15428,7 +15428,7 @@
         {
           "id": "https://cimpa.info/en/ecoles/statistical-analysis-functional-data-modeling-and-applications-environment-and-health#2027-11-08",
           "title": "Statistical Analysis of Functional Data: modeling and applications to environment and health",
-          "title_zh": "函数数据的统计分析：建模及其在环境与健康领域的应用",
+          "title_zh": "CIMPA 2027 年函数型数据统计分析与环境健康应用研修班（突尼斯）",
           "detail_path": "opportunities/https-cimpa-info-en-ecoles-statistical-analysis-functional-data-modeli-81ea2b2d.html",
           "official_url": "https://applications.cimpa.info/",
           "source_url": "https://cimpa.info/en/ecoles/statistical-analysis-functional-data-modeling-and-applications-environment-and-health",
@@ -15472,7 +15472,7 @@
       "latest_edition": {
         "id": "https://cimpa.info/en/ecoles/statistical-analysis-functional-data-modeling-and-applications-environment-and-health#2027-11-08",
         "title": "Statistical Analysis of Functional Data: modeling and applications to environment and health",
-        "title_zh": "函数数据的统计分析：建模及其在环境与健康领域的应用",
+        "title_zh": "CIMPA 2027 年函数型数据统计分析与环境健康应用研修班（突尼斯）",
         "detail_path": "opportunities/https-cimpa-info-en-ecoles-statistical-analysis-functional-data-modeli-81ea2b2d.html",
         "official_url": "https://applications.cimpa.info/",
         "source_url": "https://cimpa.info/en/ecoles/statistical-analysis-functional-data-modeling-and-applications-environment-and-health",
@@ -15623,7 +15623,6 @@
       "summary": "UTSIP Kashiwa provides hands-on research internship opportunities in the fields of natural sciences and social sciences. offers lectures from world-leading researchers at GSFS. is a seven-week summer program for academically motivated undergraduate students. provides a scholarship and accommodations. All participants will be assigned to a laboratory in which he/she is interested to work and will conduct a research project under the guidance of a faculty member or senior graduate students.",
       "summary_zh": "UTSIP Kashiwa提供自然科学和社会科学领域的实践研究实习机会。项目包含GSFS世界领先研究人员的讲座。这是一个面向学业积极的本科生的为期七周的暑期项目。项目提供奖学金和住宿。所有参与者将被分配到其感兴趣工作的实验室，并在教师或高年级研究生的指导下开展研究项目。",
       "topics": [],
-      "primary_topics": [],
       "editions": [
         {
           "id": "utsip-kashiwa:2027",
@@ -15680,7 +15679,8 @@
         "summary": "UTSIP Kashiwa provides hands-on research internship opportunities in the fields of natural sciences and social sciences. offers lectures from world-leading researchers at GSFS. is a seven-week summer program for academically motivated undergraduate students. provides a scholarship and accommodations. All participants will be assigned to a laboratory in which he/she is interested to work and will conduct a research project under the guidance of a faculty member or senior graduate students.",
         "summary_zh": "UTSIP Kashiwa提供自然科学和社会科学领域的实践研究实习机会。项目包含GSFS世界领先研究人员的讲座。这是一个面向学业积极的本科生的为期七周的暑期项目。项目提供奖学金和住宿。所有参与者将被分配到其感兴趣工作的实验室，并在教师或高年级研究生的指导下开展研究项目。",
         "sessions": []
-      }
+      },
+      "primary_topics": []
     },
     {
       "id": "nig-intern",
@@ -15824,7 +15824,7 @@
       "id": "northwestern-mrsec-reu",
       "slug": "summer-research-experience-for-undergraduates-reu-640ab18f",
       "title": "Summer Research Experience for Undergraduates (REU)",
-      "title_zh": "本科生暑期科研体验项目（REU）",
+      "title_zh": "美国西北大学 材料研究科学与工程中心本科生暑研项目（MRSEC）",
       "organizer": "Northwestern University Materials Research Science and Engineering Center REU",
       "organizer_zh": "Northwestern University Materials Research Science and Engineering Center REU",
       "summary": "June 14 - August 13, 2027 Application deadline: Friday, February 12, 2027 The Northwestern University Materials Research Science & Engineering Center (NSF NU-MRSEC) offers a Research Experience for Undergraduates (REU) program over a 9-week period each summer. The NSF NU-MRSEC is an interdisciplinary center focused on multi-functional nanoscale material structures. Over 30 faculty from 7 different departments are involved. REU students will have the opportunity to contribute to a research project led by a center faculty member and will participate in interdisciplinary research group meetings, expanding their science and engineering…",
@@ -15837,7 +15837,7 @@
         {
           "id": "northwestern-mrsec-reu:2027",
           "title": "Summer Research Experience for Undergraduates (REU)",
-          "title_zh": "本科生暑期科研体验项目（REU）",
+          "title_zh": "美国西北大学 2027 年材料研究科学与工程中心本科生暑研项目（MRSEC）",
           "detail_path": "opportunities/northwestern-mrsec-reu-2027-aa63ed64.html",
           "official_url": "https://mrsec.northwestern.edu/education/undergraduate-opportunities.html",
           "source_url": "https://mrsec.northwestern.edu/education/undergraduate-opportunities.html",
@@ -15872,7 +15872,7 @@
       "latest_edition": {
         "id": "northwestern-mrsec-reu:2027",
         "title": "Summer Research Experience for Undergraduates (REU)",
-        "title_zh": "本科生暑期科研体验项目（REU）",
+        "title_zh": "美国西北大学 2027 年材料研究科学与工程中心本科生暑研项目（MRSEC）",
         "detail_path": "opportunities/northwestern-mrsec-reu-2027-aa63ed64.html",
         "official_url": "https://mrsec.northwestern.edu/education/undergraduate-opportunities.html",
         "source_url": "https://mrsec.northwestern.edu/education/undergraduate-opportunities.html",
@@ -16095,7 +16095,7 @@
       "id": "umd-bsos-sri",
       "slug": "summer-research-initiative-356f93a1",
       "title": "Summer Research Initiative",
-      "title_zh": "暑期研究计划",
+      "title_zh": "马里兰大学 行为与社会科学暑期研究项目（SRI）",
       "organizer": "University of Maryland",
       "organizer_zh": "University of Maryland",
       "summary": "The Summer 2027 Behavioral and Social Sciences (BSOS) SRI is an eight week, on-campus experience at the University of Maryland, College Park. … Participants are required to reside in the university housing provided by the program and to participate in all SRI activities throughout the summer including research projects, assignments and scheduled meetings with research and program mentors. … However, all participants are required to arrive to our College Park campus on Saturday, May 29th for the required 2-day, pre-program orientation. … Your application will be considered complete only after you have submitted both the Big Ten Academic Alliance (BTAA) Summer Research Opportunities Program (SROP) application and the BSOS Summer Research Initiative (SRI) supplemental application",
@@ -16109,20 +16109,11 @@
         "anthropology",
         "psychology"
       ],
-      "primary_topics": [
-        "statistics",
-        "cognitive science",
-        "neuroscience",
-        "economics",
-        "sociology",
-        "anthropology",
-        "psychology"
-      ],
       "editions": [
         {
           "id": "umd-bsos-sri:2027",
           "title": "Summer Research Initiative",
-          "title_zh": "暑期研究计划",
+          "title_zh": "马里兰大学 2027 年行为与社会科学暑期研究项目（SRI）",
           "detail_path": "opportunities/umd-bsos-sri-2027-ffb59c25.html",
           "official_url": "https://bsos.umd.edu/diversity/summer-research-initiative",
           "source_url": "https://bsos.umd.edu/diversity/summer-research-initiative",
@@ -16167,7 +16158,7 @@
       "latest_edition": {
         "id": "umd-bsos-sri:2027",
         "title": "Summer Research Initiative",
-        "title_zh": "暑期研究计划",
+        "title_zh": "马里兰大学 2027 年行为与社会科学暑期研究项目（SRI）",
         "detail_path": "opportunities/umd-bsos-sri-2027-ffb59c25.html",
         "official_url": "https://bsos.umd.edu/diversity/summer-research-initiative",
         "source_url": "https://bsos.umd.edu/diversity/summer-research-initiative",
@@ -16206,7 +16197,16 @@
         "summary": "The Summer 2027 Behavioral and Social Sciences (BSOS) SRI is an eight week, on-campus experience at the University of Maryland, College Park. … Participants are required to reside in the university housing provided by the program and to participate in all SRI activities throughout the summer including research projects, assignments and scheduled meetings with research and program mentors. … However, all participants are required to arrive to our College Park campus on Saturday, May 29th for the required 2-day, pre-program orientation. … Your application will be considered complete only after you have submitted both the Big Ten Academic Alliance (BTAA) Summer Research Opportunities Program (SROP) application and the BSOS Summer Research Initiative (SRI) supplemental application",
         "summary_zh": "2027年暑期行为与社会科学（BSOS）SRI是在University of Maryland, College Park举办的为期八周、在校进行的项目。……参与者必须入住项目提供的大学宿舍，并在整个暑期参加所有SRI活动，包括研究项目、任务以及与研究和项目导师安排的会议。……但所有参与者都必须于5月29日星期六抵达我们的College Park校区，参加为期两天、必须出席的项目前迎新活动。……只有同时提交Big Ten Academic Alliance（BTAA）Summer Research Opportunities Program（SROP）申请和BSOS Summer Research Initiative（SRI）补充申请后，你的申请才会被视为完整。",
         "sessions": []
-      }
+      },
+      "primary_topics": [
+        "statistics",
+        "cognitive science",
+        "neuroscience",
+        "economics",
+        "sociology",
+        "anthropology",
+        "psychology"
+      ]
     },
     {
       "id": "mind-life-summer-research",
@@ -16807,17 +16807,6 @@
         "history",
         "philosophy"
       ],
-      "primary_topics": [
-        "climate",
-        "climate change",
-        "law",
-        "design",
-        "philosophy of science",
-        "economics",
-        "sociology",
-        "history",
-        "philosophy"
-      ],
       "editions": [
         {
           "id": "vienna-global-futures:2027",
@@ -16914,7 +16903,18 @@
         "summary": "July 5ᵗʰ–9ᵗʰ 2027 | C3 – Centre for International Development , Vienna/Austria The Summer School’s main idea is to integrate three approaches often considered separate: historical analysis of the global political economy; systematic exploration of possible futures; and concrete global institutional design. The Summer School will first consider how global institutions generate specific development paths and how institutions can be reorganised or created. The issue will be approached historically. The key concept is the “Worldmaking Project” (WMP). How have earlier WMPs from liberal internationalism to socialism, developmentalism, neoliberal…",
         "summary_zh": "2027年7月5日至9日 | C3 – Centre for International Development，奥地利维也纳。暑期学校的核心理念是整合三种通常被视为彼此分离的路径：对全球政治经济的历史分析；对可能未来的系统探索；以及具体的全球制度设计。暑期学校将首先考察全球制度如何产生特定的发展路径，以及制度如何被重组或创建。该问题将从历史角度加以探讨。关键概念是“Worldmaking Project”（WMP）。从自由主义国际主义到社会主义、发展主义、新自由主义……此前的WMP是如何……",
         "sessions": []
-      }
+      },
+      "primary_topics": [
+        "climate",
+        "climate change",
+        "law",
+        "design",
+        "philosophy of science",
+        "economics",
+        "sociology",
+        "history",
+        "philosophy"
+      ]
     },
     {
       "id": "viadrina-european-human-rights",
@@ -17460,7 +17460,7 @@
       "id": "utexas-pge-suri",
       "slug": "summer-undergraduate-research-internships-26a83715",
       "title": "Summer Undergraduate Research Internships",
-      "title_zh": "暑期本科生研究实习",
+      "title_zh": "得克萨斯大学奥斯汀分校 石油与地球系统工程本科生暑研（SURI）",
       "organizer": "Hildebrand Department of Petroleum and Geosystems Engineering",
       "organizer_zh": "Hildebrand Department of Petroleum and Geosystems Engineering",
       "summary": "The University of Texas at Austin Hildebrand Department of Petroleum and Geosystems Engineering (UT PGE) 2027 Summer Undergraduate Research Internship (SURI) program runs from June 2 – August 6, 2027. SURI brings together 10 innovative undergraduate minds from prestigious universities across the country to UT PGE to research hot energy topics with world-class faculty members. Interns receive an insider look at graduate level work conducted at UT PGE, home to one of the top petroleum engineering graduate and undergraduate programs in the country according to the 2027 U.S. News & World Report rankings. In addition to participating in the…",
@@ -17474,7 +17474,7 @@
         {
           "id": "utexas-pge-suri:2027",
           "title": "Summer Undergraduate Research Internships",
-          "title_zh": "暑期本科生研究实习",
+          "title_zh": "得克萨斯大学奥斯汀分校 2027 年石油与地球系统工程本科生暑研（SURI）",
           "detail_path": "opportunities/utexas-pge-suri-2027-5fc9a9f8.html",
           "official_url": "https://pge.utexas.edu/research/internship/",
           "source_url": "https://pge.utexas.edu/research/internship/",
@@ -17511,7 +17511,7 @@
       "latest_edition": {
         "id": "utexas-pge-suri:2027",
         "title": "Summer Undergraduate Research Internships",
-        "title_zh": "暑期本科生研究实习",
+        "title_zh": "得克萨斯大学奥斯汀分校 2027 年石油与地球系统工程本科生暑研（SURI）",
         "detail_path": "opportunities/utexas-pge-suri-2027-5fc9a9f8.html",
         "official_url": "https://pge.utexas.edu/research/internship/",
         "source_url": "https://pge.utexas.edu/research/internship/",
@@ -18331,7 +18331,7 @@
       "id": "pisa-text-analysis-management",
       "slug": "text-analysis-and-large-language-models-for-management-res-aaabb742",
       "title": "Text Analysis and Large Language Models for Management Research",
-      "title_zh": "面向管理研究的文本分析与大语言模型",
+      "title_zh": "比萨大学 管理学研究中的文本分析与大语言模型暑校",
       "organizer": "UNIPI",
       "organizer_zh": "UNIPI",
       "summary": "The Summer School “Text Analysis and Large Language Models for Management Research” offers an intensive four-day learning experience at the intersection of Natural Language Processing (NLP), Large Language Models (LLMs) and Management. The program is designed for PhD students, researchers, and scholars in Management, Business, Innovation, and Strategy Management, who wish to explore how text analysis can transform the way we analyse and interpret textual data from documents such as patents, scientific publications, and product reviews.",
@@ -18343,7 +18343,7 @@
         {
           "id": "pisa-text-analysis-management:2027",
           "title": "Text Analysis and Large Language Models for Management Research",
-          "title_zh": "面向管理研究的文本分析与大语言模型",
+          "title_zh": "比萨大学 2027 年管理学研究中的文本分析与大语言模型暑校",
           "detail_path": "opportunities/pisa-text-analysis-management-2027-255ac166.html",
           "official_url": "https://www.unipi.it/en/education/courses/summer-schools/text-analysis-large-language-models-for-management-research/",
           "source_url": "https://www.unipi.it/en/education/courses/summer-schools/text-analysis-large-language-models-for-management-research/",
@@ -18376,7 +18376,7 @@
       "latest_edition": {
         "id": "pisa-text-analysis-management:2027",
         "title": "Text Analysis and Large Language Models for Management Research",
-        "title_zh": "面向管理研究的文本分析与大语言模型",
+        "title_zh": "比萨大学 2027 年管理学研究中的文本分析与大语言模型暑校",
         "detail_path": "opportunities/pisa-text-analysis-management-2027-255ac166.html",
         "official_url": "https://www.unipi.it/en/education/courses/summer-schools/text-analysis-large-language-models-for-management-research/",
         "source_url": "https://www.unipi.it/en/education/courses/summer-schools/text-analysis-large-language-models-for-management-research/",
@@ -18501,9 +18501,6 @@
       "topics": [
         "history"
       ],
-      "primary_topics": [
-        "history"
-      ],
       "editions": [
         {
           "id": "past-networks-barcelona:2027",
@@ -18568,7 +18565,10 @@
         "summary": "The Barcelona Past Networks Summer School will take place in the city of Barcelona (Spain) from 29 June to 2 July 2027. Apply for a place through this online form . Places are limited and will be allocated following a review of all applications after the application deadline in January 2027. If you are offered a place, your participation will be confirmed upon payment of the €85 lunch fee. Important Dates Application deadline: 25 January 2027 Conditional offer of place in summer school: 12 February 2027 Registration fee payment deadline: 5 March 2027 Summer school dates: 29 June to 2 July 2027 Application process The application form…",
         "summary_zh": "The Barcelona Past Networks Summer School将于2027年6月29日至7月2日在西班牙Barcelona举行。请通过此在线表格申请名额。名额有限，将在2027年1月申请截止后审核所有申请并分配名额。如获录取，需支付€85午餐费后确认参加。重要日期：申请截止日期：2027年1月25日；暑期学校有条件录取通知：2027年2月12日；注册费支付截止日期：2027年3月5日；暑期学校日期：2027年6月29日至7月2日。申请流程：申请表……",
         "sessions": []
-      }
+      },
+      "primary_topics": [
+        "history"
+      ]
     },
     {
       "id": "stonybrook-cfns-eic",
@@ -19228,9 +19228,6 @@
         "mechanics",
         "design"
       ],
-      "primary_topics": [
-        "quantum information"
-      ],
       "editions": [
         {
           "id": "waterloo-useqip:2027",
@@ -19329,7 +19326,10 @@
         "summary": "Explore quantum information science hands-on at a world-class institute. The Undergraduate School on Experimental Quantum Information Processing (USEQIP) is a two-week program on the theoretical and experimental study of quantum information aimed primarily at students one year away from completing their undergraduate studies.",
         "summary_zh": "在世界一流的研究机构中亲身体验量子信息科学。实验量子信息处理本科生学校（USEQIP）是一个为期两周的项目，围绕量子信息的理论与实验研究，主要面向距离完成本科学业还有一年的学生。",
         "sessions": []
-      }
+      },
+      "primary_topics": [
+        "quantum information"
+      ]
     },
     {
       "id": "cambridge-amgen-scholars",
@@ -20001,9 +20001,6 @@
         "sustainability",
         "deep learning"
       ],
-      "primary_topics": [
-        "design"
-      ],
       "editions": [
         {
           "id": "uw-ipd:2027",
@@ -20078,7 +20075,10 @@
         "summary": "Located in Seattle, this paid research program offers a unique opportunity for students from around the world to gain skills in computational and experimental protein design. All participants will conduct research in an IPD Member Lab.",
         "summary_zh": "该项目位于西雅图，是一项带薪研究项目，为来自世界各地的学生提供独特机会，培养计算与实验蛋白质设计方面的技能。所有参与者都将在 IPD Member Lab 开展研究。",
         "sessions": []
-      }
+      },
+      "primary_topics": [
+        "design"
+      ]
     },
     {
       "id": "utokyo-amgen-scholars",
@@ -20786,7 +20786,7 @@
       "id": "washu-stars-summer",
       "slug": "washington-university-in-st-louis-stars-summer-scholars-b7bcde24",
       "title": "Washington University in St. Louis STARS Summer Scholars",
-      "title_zh": "Washington University in St. Louis STARS Summer Scholars",
+      "title_zh": "圣路易斯华盛顿大学 STARS 暑期学者项目",
       "organizer": "WashU",
       "organizer_zh": "WashU",
       "summary": "The Students Transforming Academic Research in Science (STARS) Summer Scholars program, previously called the U-STAR Program, is an eight-week, residential summer research program for WashU undergraduate students interested in scientific research.",
@@ -20798,7 +20798,7 @@
         {
           "id": "washu-stars-summer:2027",
           "title": "Washington University in St. Louis STARS Summer Scholars",
-          "title_zh": "Washington University in St. Louis STARS Summer Scholars",
+          "title_zh": "圣路易斯华盛顿大学 2027 年 STARS 暑期学者项目",
           "detail_path": "opportunities/washu-stars-summer-2027-8ad5e095.html",
           "official_url": "https://undergradresearch.washu.edu/stars-summer-scholars",
           "source_url": "https://undergradresearch.washu.edu/stars-summer-scholars",
@@ -20831,7 +20831,7 @@
       "latest_edition": {
         "id": "washu-stars-summer:2027",
         "title": "Washington University in St. Louis STARS Summer Scholars",
-        "title_zh": "Washington University in St. Louis STARS Summer Scholars",
+        "title_zh": "圣路易斯华盛顿大学 2027 年 STARS 暑期学者项目",
         "detail_path": "opportunities/washu-stars-summer-2027-8ad5e095.html",
         "official_url": "https://undergradresearch.washu.edu/stars-summer-scholars",
         "source_url": "https://undergradresearch.washu.edu/stars-summer-scholars",
@@ -21122,9 +21122,6 @@
         "sustainability",
         "economics"
       ],
-      "primary_topics": [
-        "design"
-      ],
       "editions": [
         {
           "id": "eth-wfsc:2027",
@@ -21199,13 +21196,16 @@
         "summary": "The upcoming Summer School \"Design Ideas for Sustainable Food Systems\" will take place from 21 June - 2 July 2027 at ETH Zurich. Applications are now open until 21 January 2027. The Center’s summer school is open to students from ETH Domaine and offers a limited number of spots for students from other Swiss higher education institutions and international applicants. This two-week intensive program, held in Zurich, will bring together 40-50 students from diverse disciplines, selected through a competitive admissions process.",
         "summary_zh": "即将举办的暑期学校“可持续粮食系统的设计思路”将于2027年6月21日至7月2日在ETH Zurich举行。申请现已开放，截止日期为2027年1月21日。该中心的暑期学校面向ETH Domaine的学生开放，并为其他瑞士高等教育机构的学生及国际申请者提供有限名额。这一为期两周的强化项目将在苏黎世举办，汇集来自不同学科的40-50名学生，通过竞争性录取程序选拔。",
         "sessions": []
-      }
+      },
+      "primary_topics": [
+        "design"
+      ]
     },
     {
       "id": "wvu-cancer-surp",
       "slug": "wvu-cancer-institute-summer-undergraduate-research-program-a6f9ef17",
       "title": "WVU Cancer Institute Summer Undergraduate Research Program",
-      "title_zh": "WVU Cancer Institute 暑期本科生研究项目",
+      "title_zh": "西弗吉尼亚大学肿瘤研究所 本科生暑期研究项目",
       "organizer": "West Virginia University Cancer Institute",
       "organizer_zh": "West Virginia University Cancer Institute",
       "summary": "The WVU Cancer Institute invites ambitious undergraduates to immerse themselves in full-time hands-on biomedical research this summer. Work side-by-side with leading oncology scientists on real-world projects at an R1 research university. You won't just observe science; you will contribute to ongoing oncology projects. Join one of our research teams focusing on breast, lung, pancreatic, brain, and head & neck cancers. Gain mastery in advanced cellular, molecular, and biochemical techniques, and have the opportunity to work with state-of-the-art, multi-million-dollar scientific instrumentation used in modern biomedical research. Expand your…",
@@ -21218,7 +21218,7 @@
         {
           "id": "wvu-cancer-surp:2027",
           "title": "WVU Cancer Institute Summer Undergraduate Research Program",
-          "title_zh": "WVU Cancer Institute 暑期本科生研究项目",
+          "title_zh": "西弗吉尼亚大学肿瘤研究所 2027 年本科生暑期研究项目",
           "detail_path": "opportunities/wvu-cancer-surp-2027-e593d1e3.html",
           "official_url": "https://hsc.wvu.edu/research-and-graduate-education/research/health-sciences-undergraduate-research/undergraduate-research-opportunities/wvu-cancer-institute-summer-undergraduate-research-program/",
           "source_url": "https://hsc.wvu.edu/research-and-graduate-education/research/health-sciences-undergraduate-research/undergraduate-research-opportunities/wvu-cancer-institute-summer-undergraduate-research-program/",
@@ -21253,7 +21253,7 @@
       "latest_edition": {
         "id": "wvu-cancer-surp:2027",
         "title": "WVU Cancer Institute Summer Undergraduate Research Program",
-        "title_zh": "WVU Cancer Institute 暑期本科生研究项目",
+        "title_zh": "西弗吉尼亚大学肿瘤研究所 2027 年本科生暑期研究项目",
         "detail_path": "opportunities/wvu-cancer-surp-2027-e593d1e3.html",
         "official_url": "https://hsc.wvu.edu/research-and-graduate-education/research/health-sciences-undergraduate-research/undergraduate-research-opportunities/wvu-cancer-institute-summer-undergraduate-research-program/",
         "source_url": "https://hsc.wvu.edu/research-and-graduate-education/research/health-sciences-undergraduate-research/undergraduate-research-opportunities/wvu-cancer-institute-summer-undergraduate-research-program/",
