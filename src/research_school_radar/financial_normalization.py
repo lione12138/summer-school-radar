@@ -9,7 +9,7 @@ from dataclasses import asdict, dataclass
 import re
 from typing import TYPE_CHECKING
 
-from .affiliate_fees import PARTNER_EXEMPTION, STUDENT_BURSARY, affiliate_prices
+from .affiliate_fees import PARTNER_EXEMPTION, STUDENT_BURSARY, affiliate_prices, registered_prices
 from .detail_content import edition_sections
 from .residential_costs import shared_airfare
 from .fee_extraction import MANDATORY_SERVICE, STUDENT_WAIVER, _fee_currency, _labelled_prices, _parse_amount, _restricted_charge
@@ -451,6 +451,8 @@ def _registered_grant_prices(c: Candidate) -> tuple[str, str] | None:
 
 def student_prices(candidate: Candidate, *, fee_only: bool = False) -> tuple[str, str] | None:
     """Keep the general tariff when a discount or exemption only applies to specific students."""
+    if prices := registered_prices(candidate, fee_only=fee_only):
+        return prices
     if not fee_only and (prices := _registered_grant_prices(candidate)):
         return prices
     if waiver := _waiver_note(candidate):

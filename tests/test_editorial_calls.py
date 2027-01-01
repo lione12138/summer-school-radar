@@ -9,8 +9,9 @@ import pytest
 from research_school_radar.ai_home import merge_ai_for_homepage
 from research_school_radar.application_brief import application_brief
 from research_school_radar.candidate_io import candidate_from_mapping, candidate_to_dict
-from research_school_radar.detail_content import edition_sections
+from research_school_radar.detail_content import edition_sections, session_schedule
 from research_school_radar.extract import sample_candidate
+from research_school_radar.models import ProgrammeSession
 from research_school_radar.review import apply_overrides, load_overrides
 from research_school_radar.run_date import evaluation_date
 
@@ -50,6 +51,55 @@ def call():
 def _instructions(candidate):
     return {r["key"]: r["url"] for r in application_brief(candidate, {})
             if r["key"] in {"documents", "references"}}
+
+
+@pytest.mark.parametrize("identity,blocks,days", [
+    ("riken-cbs-summer:2027", [
+        ("Plan A: Internship Course", (6, 8), (8, 5)),
+        ("Plan B: Lecture Course", (7, 5), (7, 9)),
+    ], 59),
+    ("pisa-flow-cytometry:2027", [
+        ("Session 1", (7, 12), (7, 15)), ("Session 2", (7, 19), (7, 22)),
+    ], 4),
+    ("bgu-summer-archaeology:2027", [
+        ("First session", (7, 17), (7, 29)), ("Second session", (7, 31), (8, 12)),
+    ], 13),
+])
+def test_session_notes_require_the_full_verified_timetable(rules, call, identity, blocks, days):
+    rule = rules[identity]
+    c = call(rule)
+    explicit = identity.startswith("riken")
+    origin = c.application_link if explicit else c.source_url
+    c.sessions = [ProgrammeSession(name, date(2027, *start), date(2027, *end), c.deadline if explicit else None)
+                  for name, start, end in blocks]
+    c.end_date = max(s.end_date for s in c.sessions)
+    c.duration_days = days
+    c.evidence_sources = dict.fromkeys(("start_date", "end_date", "sessions", "duration_days"), c.source_url)
+    c.evidence_sources.update(deadline=origin, application_link=origin)
+    c, = apply_overrides([c], [rule])
+    c = candidate_from_mapping(candidate_to_dict(c))
+    assert len(edition_sections(c)) == len(rule["fields"]["detail_sections"])
+    assert _instructions(c) == ({"documents": origin, "references": origin} if explicit else {"documents": origin})
+    first, last = c.sessions
+    for change in (
+        {"sessions": []}, {"sessions": [first]}, {"sessions": [first, last, last]},
+        {"sessions": [first, replace(last, name="Other")]},
+        {"sessions": [first, replace(last, start_date=last.start_date + timedelta(days=1))]},
+        {"source_layer": "discovery"}, {"registry_id": ""}, {"identity_key": ""},
+        {"application_link": origin + "/changed/"}, {"deadline": c.deadline - timedelta(days=1)},
+        {"duration_days": days + 1}, {"end_date": c.end_date + timedelta(days=1)},
+        {"evidence_sources": {**c.evidence_sources, "sessions": "https://other.edu/"}},
+        {"source_conflicts": ["deadline"]},
+    ):
+        changed = replace(c, **change)
+        assert not edition_sections(changed), change
+        assert not _instructions(changed), change
+    for value in (None, "", 0):
+        assert not edition_sections(replace(c, detail_sections=[{**c.detail_sections[0], "session_schedule": value}]))
+    # Even a matching annotation cannot turn distinct cutoffs into a single call.
+    mixed = replace(c, sessions=[first, replace(last, application_deadline=c.deadline - timedelta(days=1))])
+    mixed.detail_sections = [{**s, "session_schedule": session_schedule(mixed)} for s in c.detail_sections]
+    assert not edition_sections(mixed)
 
 
 def test_ihes_independent_form_requires_the_current_review(rules, call):

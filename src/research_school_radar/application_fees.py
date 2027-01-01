@@ -4,6 +4,7 @@ from __future__ import annotations
 import re
 from datetime import date
 
+from .affiliate_fees import WEEKLY_BOARD
 from .fee_extraction import _fee_currency, _parse_amount, country_tier_fee, registration_tier_fee
 from .financial_normalization import FinancialTerms, academic_tariffs, paid_room_and_board, student_exemption, student_prices
 from .localization import _tiered_fee_zh
@@ -147,8 +148,7 @@ def _single(candidate: Candidate, terms: FinancialTerms, fee: str, quote: str) -
         return None
     if fee == quote:
         text = text.removesuffix(" Pay fees by Debit/Credit Card or PayPal online using the dedicated Payment Form")
-        text = text.removesuffix(" The fee covers accommodation and meals during the week, the lectures, the seminars"
-                                 " and the cultural activities. Travel costs are the participants' responsibility.")
+        text = text.removesuffix(WEEKLY_BOARD)
         price, _, heading = text.partition(" (Includes morning coffee breaks, a social dinner and a guided tour) ")
         if heading and candidate.title.startswith(heading):
             text = price

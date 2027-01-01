@@ -2,12 +2,28 @@
 from __future__ import annotations
 
 import re
+from datetime import timedelta
 
+from .date_extraction import _MONTH_NAME, _safe_parse_date
 from .models import Candidate
 
 
 _AMOUNT = r"[1-9]\d{0,4}"
 STUDENT_BURSARY = "No cost to students and travel bursaries available"
+WEEKLY_BOARD = (" The fee covers accommodation and meals during the week, the lectures, the seminars"
+                " and the cultural activities. Travel costs are the participants' responsibility.")
+_REGISTRATION = re.compile(rf"Registration fee\s*: ?({_AMOUNT}) €{re.escape(WEEKLY_BOARD)}")
+_GRANT = re.compile(
+    r"This year again, [A-Z]{2,12} will offer several grants covering all or part of the registration fee\. "
+    r"They will be awarded on the basis of scientific quality and the potential of the applications\."
+)
+_TWO_WINDOWS = re.compile(
+    rf"Early bird until (?P<until>\d{{1,2}} {_MONTH_NAME}) [–-] (?P<early>{_AMOUNT}) Eur "
+    rf"Standard fee from (?P<start>\d{{1,2}} {_MONTH_NAME}) [–-] (?P<normal>{_AMOUNT}) Eur "
+    r"Tuition fee for KTU, ECIU ?, Nordtek or SGroup doctoral students: "
+    r"Early bird until (?P=until) [–-] (?P=early) Eur "
+    rf"Standard fee from (?P=start) [–-] (?P<partner>{_AMOUNT}) Eur"
+)
 _SCHOOL = r"[\w ’'-]{2,70} \([A-Za-z -]{2,40}\)"
 PARTNER_EXEMPTION = re.compile(
     r"Registration is free for students from the following participating universities: "
@@ -28,6 +44,45 @@ _FEES = re.compile(
     r"Fees include: Welcome cocktail Course attendance Coffee break Lunches at "
     r"(?P<host>[A-Z]{2,10}) [–-] (?P<city>[A-Z][\w -]{1,55}) Campus\b"
 )
+
+
+def registered_prices(c: Candidate, *, fee_only: bool) -> tuple[str, str] | None:
+    """Keep the full price visible even when a grant or early rate is possible."""
+    if (not c.fee or not c.fee.startswith(("Registration fee", "Early bird until"))
+            or c.fee != c.fee_evidence or c.evidence_excerpts.get("fee", c.fee) != c.fee
+            or c.source_layer != "1" or not c.source_url or c.registry_id != c.source_url
+            or c.source_conflicts or c.sessions or not c.deadline or not c.start_date or not c.end_date
+            or not c.deadline < c.start_date <= c.end_date
+            or any(c.evidence_sources.get(k) != c.source_url for k in
+                   ("fee", "fee_eur", "fee_evidence", "start_date", "end_date", "deadline"))):
+        return None
+    if price := _REGISTRATION.fullmatch(c.fee):
+        if (int(price[1]) != c.fee_eur or c.funding_available is not True
+                or c.funding_type != ["registration grant"] or c.funding_scope != c.funding_evidence
+                or not _GRANT.fullmatch(c.funding_evidence)
+                or c.evidence_excerpts.get("funding", c.funding_evidence) != c.funding_evidence
+                or c.evidence_sources.get("funding", c.source_url) != c.source_url
+                or any(c.evidence_sources.get(k) != c.source_url for k in
+                       ("funding_type", "funding_scope", "funding_available", "funding_evidence"))):
+            return None
+        en = f"Registration €{price[1]} including lodging and meals · Travel at your expense"
+        zh = f"注册费 €{price[1]}，含食宿，差旅自理"
+        if fee_only:
+            return en, zh
+        return (en + " · Competitive grants cover all or part of registration",
+                zh + " · 可竞争申请全额或部分注册费补助")
+    rates = _TWO_WINDOWS.fullmatch(c.fee)
+    if (not rates or c.funding_available is not False or c.funding_scope or c.funding_type
+            or not int(rates["early"]) < int(rates["partner"]) < int(rates["normal"]) == c.fee_eur):
+        return None
+    until = _safe_parse_date(f"{rates['until']} {c.start_date.year}")
+    start = _safe_parse_date(f"{rates['start']} {c.start_date.year}")
+    if not until or not start or start - until != timedelta(days=1) or start > c.deadline:
+        return None
+    return (f"€{rates['early']} through {rates['until']} · From {rates['start']}, €{rates['normal']} standard "
+            f"or €{rates['partner']} for KTU, ECIU, Nordtek or SGroup doctoral students",
+            f"{until.month} 月 {until.day} 日及以前 €{rates['early']} · {start.month} 月 {start.day} 日起常规 €{rates['normal']}，"
+            f"KTU 及 ECIU、Nordtek、SGroup 成员院校博士生 €{rates['partner']}")
 
 
 def verified_tariff(quote: str) -> re.Match | None:

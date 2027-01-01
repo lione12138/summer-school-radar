@@ -938,6 +938,14 @@ When a registered university links to a SlideRoom application, the full
 `#/permalink/program/<number>` route must match the reviewed portal.
 Only the university page supplies the instructions.
 
+For registered calls with several sessions, a shared note requires a
+matching list of session names, dates and individual deadlines. All
+sessions must share the call deadline or omit individual deadlines.
+The longest session determines duration. A changed schedule, missing
+evidence or conflicting dates suppresses the note. On verified discovery
+tracks, account instructions require the named route and its matching
+link in the same audited quotation. This cannot establish eligibility.
+
 For `project_costs`, the detail text and the short fee summary also require
 the reviewed end date and both official cost statements from the same
 registered page. A truncated excerpt must still include the full personal

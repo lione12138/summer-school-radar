@@ -45,6 +45,11 @@ def normalize_detail_sections(value: object) -> list[dict[str, str]]:
         if len(item['text'].strip().split('\n\n')) != len(item['text_zh'].strip().split('\n\n')):
             continue
         section = {**{key: item[key].strip() for key in fields}, 'source_url': source}
+        if 'session_schedule' in item:
+            schedule = item['session_schedule']
+            if 'check' not in item or not isinstance(schedule, str) or not schedule.strip():
+                continue
+            section['session_schedule'] = schedule.strip()
         if 'check' in item:
             if (not all(isinstance(item.get(k), str) and item[k].strip()
                         for k in ('check', 'starts', 'closes', 'portal'))
@@ -111,8 +116,33 @@ def matches_undated_notes(c: Candidate, rule: dict) -> bool:
                 and all(s.get("check") and _matches_call(c, s) for s in items))
 
 
+def session_schedule(c: Candidate) -> str:
+    """Keep each selectable block, including the absence of a per-block deadline."""
+    return "\n".join(f"{s.name} | {s.start_date} | {s.end_date} | {s.application_deadline or '-'}"
+                     for s in c.sessions)
+
+
+def _matches_sessions(c: Candidate, section: dict[str, str]) -> bool:
+    # A shared checklist is safe only when all blocks use the same call.
+    if (c.source_layer != "1" or c.registry_id != c.source_url or not c.identity_key
+            or section["identity"] != c.identity_key or len(c.sessions) < 2
+            or section["check"] not in {"audience", "context", "documents", "references"}
+            or section.get("session_schedule") != session_schedule(c)
+            or section["source_url"] not in (c.source_url, c.application_link)):
+        return False
+    origins = c.evidence_sources
+    return (all(origins.get(k) == c.source_url for k in ("start_date", "end_date", "sessions", "duration_days"))
+            and all(origins.get(k) in (c.source_url, c.application_link) and
+                    _host(origins[k]) == _host(c.source_url) for k in ("deadline", "application_link"))
+            and {s.application_deadline for s in c.sessions} in ({None}, {c.deadline})
+            and all(s.duration_days > 0 for s in c.sessions)
+            and min(s.start_date for s in c.sessions) == c.start_date
+            and max(s.end_date for s in c.sessions) == c.end_date
+            and max(s.duration_days for s in c.sessions) == c.duration_days)
+
+
 def _matches_call(c: Candidate, section: dict[str, str]) -> bool:
-    if (c.source_layer not in {'1', '1.5', '2'} or c.source_conflicts or c.sessions
+    if (c.source_layer not in {'1', '1.5', '2'} or c.source_conflicts
             or not c.deadline or c.deadline.isoformat() != section['closes']
             or c.application_link != section['portal']):
         return False
@@ -132,6 +162,8 @@ def _matches_call(c: Candidate, section: dict[str, str]) -> bool:
         return False
     if section['identity'] and section['identity'] != c.identity_key:
         return False
+    if c.sessions or "session_schedule" in section:
+        return source == origin and _matches_sessions(c, section)
     if section['check'] == 'project_costs':
         return bool(section['identity']) and matches_project_costs(c, section)
     if section['check'] in NARRATIVE_CHECKS:

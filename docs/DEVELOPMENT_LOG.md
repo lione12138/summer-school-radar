@@ -2466,3 +2466,20 @@ lost a Vienna BioCenter admission route. Resolve fragments through the
 registered evidence keys and check the citations on both language trees.
 Regression cases remove the citation or change the linked FAQ to confirm
 that an unsupported guide entry still blocks deployment.
+
+## 2027-01-01 — Application steps across sessions and tracks
+
+On the same 230 open calls, the number with a form or document note
+rose from 153 to 198 and the number with reference guidance from 95 to
+117. A form note can explain how to submit without claiming to list
+attachments hidden behind a login. The 39 newly annotated calls have
+141 bilingual sections. Five existing pages also received updates,
+including the separate in-person and virtual registration windows at
+Brunico. Both Vienna BioCenter routes now identify their own form.
+
+RIKEN offers overlapping courses. Pisa and BGU offer separate sessions.
+The shared instructions depend on the complete schedule and a common
+cutoff, without changing how duration is calculated. In the pricing
+summary, Tours separates a competitive registration grant from included
+board, while KTU retains both eligibility groups after the early rate
+ends. None of these changes alters a scanned amount or publication tier.

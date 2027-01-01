@@ -9,6 +9,7 @@ from .application_material_notes import material_notes
 from .detail_content import NARRATIVE_CHECKS, edition_sections, has_navigation
 from .evidence import document_key, evidence_url
 from .models import Candidate
+from .track_scope import account_application_track
 from .urls import safe_external_url
 
 
@@ -242,6 +243,11 @@ def requirements(candidate: Candidate, evidence: dict, eligibility_url: str) -> 
             # An empty result vetoes partial parsing of dated or conditional instructions.
             if not linked or url != safe_external_url(candidate.source_url):
                 continue
+        elif field == "application_instructions" and (name := account_application_track(candidate, text, url)):
+            linked = [("documents",
+                       f"Create a u:account, then choose “{name} Link” on the application page. "
+                       "Sign in with the same account to edit the form until the deadline.",
+                       f"先注册 u:account，再在申请页选择「{name} Link」填写表格。截止前可用同一账号登录修改。")]
         elif field == "deadline" and url == safe_external_url(evidence_url(candidate, "deadline")):
             linked = _deadline_notes(candidate, text) or document_notes(text)
         else:

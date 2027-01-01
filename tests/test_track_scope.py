@@ -4,6 +4,7 @@ from dataclasses import replace
 import pytest
 
 from research_school_radar.application_conditions import application_conditions
+from research_school_radar.application_requirements import requirements
 from research_school_radar.discovery_input import verified_discovery_claims
 from research_school_radar.evidence import document_key, required_page_quotes
 from research_school_radar.linked_tracks import split_tracks, track_windows
@@ -22,6 +23,34 @@ PARA = f"<p>{QUOTE}</p>"
 SIBLING = B.replace("<p>Coastal", f"<h4>{QUESTION}</h4><p>Coastal").replace(
     "<p>Students", f"<p>Peru · Kenya · Thailand</p>{PARA}<h4>What year of study?</h4><p>Students")
 FORM_WITH_SCOPE = FORM.replace(B, SIBLING)
+
+
+def test_named_account_link_stays_on_the_verified_route():
+    a, b = split_tracks(landing(), page(FORM), {})
+    for row in (a, b):
+        name = row.title.split(" – ")[-1]
+        link = f"Link to the {name} application click here >>> {name} Link"
+        text = (f"{name} Application Link First you need to create a u:account to access the portal and submit "
+                "your application. You will be able to access and edit your application until the submission "
+                "deadline, using your u:account credentials. Please follow the instructions on how to create a "
+                "u:account here: How to Apply for a position After your u:account has been created you can start "
+                f"your application at the link below. {link}")
+        quotes = {**row.evidence_excerpts, "application_instructions": text, "application_link": link}
+        candidate = replace(row, discovery_verified=True, evidence_excerpts=quotes)
+        evidence = {"application_instructions": {"text": text, "url": URL}}
+        item, = requirements(candidate, evidence, "")
+        assert item["key"] == "documents" and item["url"] == URL
+        assert all(f"{name} Link" in item[k] for k in ("en", "zh"))
+        assert not validated_track_scope(candidate)
+        for change in (
+            {"identity_key": ""}, {"discovery_verified": False}, {"programme_key": ""},
+            {"evidence_excerpts": {**quotes, "application_link": "Other Link"}},
+            {"evidence_sources": {**row.evidence_sources, "application_link": HOME}},
+        ):
+            assert not requirements(replace(candidate, **change), evidence, "")
+        for invalid in (text + " Except returning students.", text.replace(name, "Other")):
+            wrong = replace(candidate, evidence_excerpts={**quotes, "application_instructions": invalid})
+            assert not requirements(wrong, {"application_instructions": {"url": URL, "text": invalid}}, "")
 
 
 @pytest.fixture(autouse=True)

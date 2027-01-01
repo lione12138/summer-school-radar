@@ -23,6 +23,50 @@ def note(school, fee, eur, evidence=None):
     return fee_note(candidate, financial_terms(candidate), quote)
 
 
+@pytest.fixture
+def registered(school):
+    url = "https://university.example.edu/course/"
+    return replace(
+        school, source_layer="1", registry_id=url, source_url=url, deadline=date(2027, 5, 21),
+        start_date=date(2027, 5, 31), end_date=date(2027, 6, 4), evidence_excerpts={},
+        evidence_sources=dict.fromkeys(("fee", "fee_evidence", "fee_eur", "deadline", "start_date", "end_date",
+                                        "funding_available", "funding_evidence", "funding_scope", "funding_type"), url),
+    )
+
+
+def test_partner_prices_need_identical_early_windows_and_amounts(registered):
+    fee = ("Early bird until 15 March – 400 Eur Standard fee from 16 March – 450 Eur "
+           "Tuition fee for KTU, ECIU , Nordtek or SGroup doctoral students: "
+           "Early bird until 15 March – 400 Eur Standard fee from 16 March – 420 Eur")
+    row = replace(registered, fee=fee, fee_evidence=fee, fee_eur=450, funding_available=False)
+    en, zh = fee_note(row, financial_terms(row), fee)
+    assert row.financial_summary == en and financial_summary_zh(row) == zh
+    assert "€400 through 15 March" in en and "€450 standard" in en and "€420 for KTU" in en
+    assert "3 月 16 日起常规 €450" in zh and "博士生 €420" in zh
+    for invalid in (fee.replace("400", "300", 1), fee.replace("15 March", "14 March", 1),
+                    fee.replace("16 March", "17 March"), fee.replace("420", "480"), fee + " plus VAT"):
+        assert not student_prices(replace(row, fee=invalid, fee_evidence=invalid))
+    for change in ({"fee_eur": 400}, {"deadline": date(2027, 3, 2)}, {"source_layer": "discovery"},
+                   {"evidence_excerpts": {"fee": "€400"}}, {"source_conflicts": ["fee"]}):
+        assert not student_prices(replace(row, **change))
+
+
+def test_registration_grants_are_separate_from_included_costs(registered):
+    fee = ("Registration fee : 550 € The fee covers accommodation and meals during the week, the lectures, "
+           "the seminars and the cultural activities. Travel costs are the participants' responsibility.")
+    grant = ("This year again, IEHCA will offer several grants covering all or part of the registration fee. "
+             "They will be awarded on the basis of scientific quality and the potential of the applications.")
+    row = replace(registered, fee=fee, fee_evidence=fee, fee_eur=550, funding_available=True,
+                  funding_type=["registration grant"], funding_scope=grant, funding_evidence=grant)
+    assert "Competitive grants" in row.financial_summary
+    assert financial_summary_zh(row) == "注册费 €550，含食宿，差旅自理 · 可竞争申请全额或部分注册费补助"
+    assert fee_note(row, financial_terms(row), fee)[1] == "注册费 €550，含食宿，差旅自理"
+    for change in ({"fee_eur": 0}, {"funding_evidence": grant + " In 2025."}, {"fee_evidence": "€550"},
+                   {"funding_type": ["travel grant"]}, {"funding_scope": ""},
+                   {"evidence_sources": {**row.evidence_sources, "fee": "https://other.example.edu/"}}):
+        assert not student_prices(replace(row, **change))
+
+
 @pytest.mark.parametrize("fee,eur,evidence,expected", [
     ("Registration fee €450", 450, None, ("Registration €450", "注册费 €450")),
     ("The total fee for the programme is €590", 590, None, ("Programme fee €590", "项目费 €590")),
