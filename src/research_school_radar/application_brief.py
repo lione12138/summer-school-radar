@@ -24,7 +24,7 @@ _LABELS = {
     "study": ("Age and enrolment", "年龄与学籍"),
     "aid": ("Funding eligibility", "资助资格"),
     "english": ("English", "英语说明"),
-    "documents": ("Documents", "申请材料"),
+    "documents": ("Forms and documents", "申请材料与表格"),
     "references": ("References", "推荐要求"),
     "fee": ("Listed fee", "项目收费"),
     "pay": ("Stipend or pay", "津贴与报酬"),

@@ -10,6 +10,15 @@ class BenefitFact:
     evidence: str
 
 
+ABSTRACT_AWARD = re.compile(
+    r"Travel grants and registration fee waivers are available for participants\. "
+    r"Selection of awardees is handled directly by the organizers\. ([A-Z]{2,12}) travel grants and "
+    r"registration fee waivers are allocated on the basis of the quality of the submitted abstract\. "
+    r"Applicants do not need to apply separately for these but should indicate on the registration form "
+    r"if they wish to be considered\."
+)
+
+
 # A later participant obligation or a narrower set of payees defeats a
 # guaranteed package, even when it is not part of the original offer sentence.
 _EXPENSE = r"(?:wages?|salary|stipends?|financial support|funding|travel|housing|accommodation|meals?)"

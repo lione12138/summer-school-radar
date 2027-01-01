@@ -934,6 +934,16 @@ portal drops the annotation from both places. Conflicting annotations
 do not create a filter. This mechanism cannot create an award, grant
 worldwide access or apply to discovery candidates.
 
+When a registered university links to a SlideRoom application, the full
+`#/permalink/program/<number>` route must match the reviewed portal.
+Only the university page supplies the instructions.
+
+For `project_costs`, the detail text and the short fee summary also require
+the reviewed end date and both official cost statements from the same
+registered page. A truncated excerpt must still include the full personal
+expense terms and match the reviewed text up to the cut. This changes
+neither the recorded price nor the funding tier.
+
 Open editions share an optional `application_brief` list across the public API,
 detail pages and saved comparisons. Each entry contains a stable key, a label
 and text in both languages, and the official URL for that specific fact.
@@ -980,6 +990,9 @@ existing snapshot without fetching pages or approving new evidence.
 `nomination_evidence.py` checks SLMath's listing, menu, PDF, edition identity
 and nomination dates before citing a separately hosted notice for eligibility.
 The previous snapshot can cite only its specific verified 2027 attachment.
+The checklist names both eligible groups and the nominating director only
+when the verified notice states both routes in full. Nomination alone
+does not establish a reference letter requirement or an award.
 
 `funding_edition.py` blocks a conflicting award year. A fresh scan may replace
 the old quote only when the current schedule and support section match on the

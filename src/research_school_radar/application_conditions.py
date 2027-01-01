@@ -187,7 +187,8 @@ def application_conditions(candidate: Candidate, evidence: dict | None = None) -
     url = eligibility_source_url(candidate)
     origin = candidate.evidence_sources.get("eligibility") or candidate.source_url
     same_host = same_host_source(candidate, url)
-    if (not (same_host or verified_nomination_source(candidate, url))
+    verified_nomination = not same_host and verified_nomination_source(candidate, url)
+    if (not (same_host or verified_nomination)
             or document_key(origin) != document_key(url)):
         return ApplicationConditions(aid=aid)
     access = tuple(access_flags(candidate.eligibility))
@@ -222,6 +223,16 @@ def application_conditions(candidate: Candidate, evidence: dict | None = None) -
     extra = scope_origin(candidate) if not access else ""
     study_url = url
     access_detail = None
+    if (verified_nomination and not candidate.sessions and not candidate.source_conflicts
+            and candidate.eligibility == (
+                "Graduate students from SLMath Academic Sponsoring Institutions or from the Department "
+                "of Mathematics of any U.S. institution are eligible to be nominated. " + candidate.deadline_evidence
+            )):
+        access_detail = (
+            "Graduate students at SLMath academic sponsors or in a US mathematics department "
+            "need a nomination from their Director of Graduate Studies",
+            "SLMath 学术赞助机构的研究生，或美国院校数学系的研究生，须由所在院系的研究生培养负责人提名",
+        )
     if access == ("medical_school_invitation",) and (match := MEDICAL_INVITATION.fullmatch(candidate.eligibility)):
         access_detail = (f"The {match[1]} School of Medicine encourages its own students to apply",
                          f"项目鼓励 {match[1]} 医学院的在读学生申请")

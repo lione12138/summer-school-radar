@@ -2444,3 +2444,25 @@ contradictory dinner date provides no basis for claiming full board.
 Keep seven other calls deferred for unresolved deadlines, seat availability,
 eligibility, on-site attendance or separate flyer terms. No snapshot or
 manual opportunity was changed.
+
+## 2027-01-01 — Checking application guidance against one scan
+
+Rebuilt snapshot `64b05146` with the previous presentation and the new
+one. Both builds listed the same 230 open editions with identical fees,
+funding and directory tiers, deadlines and application links. The number
+with a form or document note rose from 89 to 153. Reference guidance rose
+from 55 to 95. These counts include instructions about optional letters
+and referee contact details. They measure how much guidance is available.
+
+Of 68 edition-specific updates, 66 matched the scan and supplied 229
+bilingual sections. NYU SURP and UFSCar had failed fetches and remained
+out of the open directory. The eleven SLMath schools share a verified
+nomination notice. The form checklist keeps those nominations separate
+from reference letters.
+
+The same scan exposed a release failure. The worldwide guide validator
+read the HTML fragment `evidence-track-scope` as an unknown field and
+lost a Vienna BioCenter admission route. Resolve fragments through the
+registered evidence keys and check the citations on both language trees.
+Regression cases remove the citation or change the linked FAQ to confirm
+that an unsupported guide entry still blocks deployment.

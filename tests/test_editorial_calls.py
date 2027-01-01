@@ -100,6 +100,27 @@ def test_ihes_review_does_not_cover_another_form_or_another_call(rules, call):
     assert not _instructions(replace(candidate, identity_key="another:2027"))
 
 
+def test_slideroom_keeps_the_exact_program_route_and_the_school_as_source(rules, call):
+    rule = deepcopy(rules[WARSAW])
+    portal = "https://school-iqc.slideroom.com/#/permalink/program/91021"
+    for item in rule["fields"]["detail_sections"]:
+        item["portal"] = portal
+    row, = apply_overrides([call(rule)], [rule])
+    assert _instructions(row) == {"documents": rule["url"]}
+    assert not edition_sections(replace(row, application_link=portal + "2"))
+    assert not edition_sections(replace(row, evidence_sources={"application_link": portal}))
+    assert not edition_sections(replace(row, registry_id="other"))
+    assert not edition_sections(replace(row, source_layer="discovery", discovery_verified=True))
+    assert not edition_sections(replace(row, detail_sections=[
+        {**s, "source_url": portal} for s in row.detail_sections
+    ]))
+    for invalid in (portal + "?next=other", portal + "/edit", portal.replace("91021", "abc"),
+                    portal.replace(".com/", ".com.example.org/"), portal.replace("https:", "http:"),
+                    portal.replace("/#", "/?id=2#"), portal.replace("/#", "/path#")):
+        notes = [{**s, "portal": invalid} for s in row.detail_sections]
+        assert not edition_sections(replace(row, application_link=invalid, detail_sections=notes))
+
+
 def test_warsaw_accepts_only_the_reviewed_form_query(rules, call):
     rule = rules[WARSAW]
     candidate, = apply_overrides([call(rule)], [rule])

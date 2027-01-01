@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING
 from urllib.parse import unquote, urlsplit
 
 from .edition_links import _usable
+from .residential_costs import matches_project_costs
 from .urls import safe_external_url
 
 if TYPE_CHECKING:
@@ -15,7 +16,7 @@ if TYPE_CHECKING:
 # Reviewed restrictions and instructions can refine an existing edition.
 # No section can grant funding or worldwide access.
 SCOPE_CHECKS = frozenset({"us_study_or_work", "university_exclusion"})
-NARRATIVE_CHECKS = frozenset({"overview", "audience", "context"})
+NARRATIVE_CHECKS = frozenset({"overview", "audience", "context", "project_costs"})
 _SECTION_CHECKS = SCOPE_CHECKS | NARRATIVE_CHECKS | {"references", "documents", "meal_credit"}
 
 
@@ -53,6 +54,11 @@ def normalize_detail_sections(value: object) -> list[dict[str, str]]:
                 continue
             section.update({k: item[k].strip() for k in ('check', 'starts', 'closes', 'portal')})
             section['identity'] = item.get('identity') if isinstance(item.get('identity'), str) else ''
+            if item['check'] == 'project_costs':
+                anchors = ('ends', 'fee_quote', 'costs_quote')
+                if not all(isinstance(item.get(k), str) and item[k].strip() for k in anchors):
+                    continue
+                section.update({k: item[k].strip() for k in anchors})
         result.append(section)
     return result
 
@@ -61,7 +67,7 @@ def _host(url: str) -> str:
     return (urlsplit(url).hostname or '') if _usable(url) else ''
 
 
-def _call_host(c: Candidate, url: str) -> str:
+def _call_host(c: Candidate, url: str, *, portal: bool = False) -> str:
     """Keep exact audited form IDs and language selectors, never a redirect URL."""
     if host := _host(url):
         return host
@@ -70,6 +76,12 @@ def _call_host(c: Candidate, url: str) -> str:
             or c.evidence_sources.get("application_link") not in (c.source_url, c.application_link)):
         return ""
     parts = urlsplit(url)
+    # SlideRoom routes by fragment. Keep the full program ID for the exact
+    # portal comparison, and never treat this route as a source of evidence.
+    if (portal and c.source_url != url and c.evidence_sources.get("application_link") == c.source_url
+            and re.fullmatch(r"https://[a-z0-9]+(?:-[a-z0-9]+)*\.slideroom\.com/"
+                             r"#/permalink/program/[1-9][0-9]*", url)):
+        return parts.hostname or ""
     if (parts.fragment or not re.fullmatch(
             r"(?:pNid=\d+|id=[A-Za-z0-9_-]+(?:&route=shorturl)?|lang=[a-z]{2}|RF=[A-Z]+)", parts.query)):
         return ""
@@ -113,12 +125,15 @@ def _matches_call(c: Candidate, section: dict[str, str]) -> bool:
           or section['starts'] != duration_binding(c)
           or section['check'] not in NARRATIVE_CHECKS | {"documents", "references"}):
         return False
-    origin, portal = _call_host(c, c.source_url), _call_host(c, c.application_link)
+    origin = _call_host(c, c.source_url)
+    portal = _call_host(c, c.application_link, portal=True)
     source = _call_host(c, section['source_url'])
     if not (source and origin and portal):
         return False
     if section['identity'] and section['identity'] != c.identity_key:
         return False
+    if section['check'] == 'project_costs':
+        return bool(section['identity']) and matches_project_costs(c, section)
     if section['check'] in NARRATIVE_CHECKS:
         return bool(section['identity']) and source == origin
     if source == origin:

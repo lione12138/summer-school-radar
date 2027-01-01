@@ -1,4 +1,4 @@
-"""Read the two adjoining cost tables kept by the residential intake collector."""
+"""Display verified splits between programme costs and personal expenses."""
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -9,6 +9,34 @@ from .urls import safe_external_url
 
 if TYPE_CHECKING:
     from .models import Candidate
+
+
+def matches_project_costs(c: Candidate, section: dict[str, str]) -> bool:
+    """Require the same registered edition and both reviewed expense statements."""
+    if (c.source_layer != "1" or c.mode != "in-person" or c.application_opens
+            or not c.start_date or not c.end_date or section["ends"] != c.end_date.isoformat()
+            or not c.programme_key or c.identity_key != f"{c.programme_key}:{c.start_date.year}"
+            or c.duration_days != (c.end_date - c.start_date).days + 1 or c.financial_access_status != "unresolved"
+            or c.fee_eur is not None or c.funding_available is not False
+            or c.funding_scope or c.funding_type or c.financial_note_zh):
+        return False
+    url = section["source_url"]
+    if (not c.registry_id == c.source_url == c.application_link == url
+            or any(c.evidence_sources.get(k) != url for k in ("fee", "fee_evidence", "funding_evidence"))
+            or c.evidence_sources.get("funding", url) != url
+            or c.evidence_excerpts.get("fee", c.fee_evidence) != c.fee_evidence
+            or c.evidence_excerpts.get("funding", c.funding_evidence) != c.funding_evidence):
+        return False
+    # A collector may truncate the following logistics sentence. Both cost
+    # statements must be complete, and any continuation must still match.
+    return bool(c.fee == c.fee_evidence == section["fee_quote"]
+                and re.fullmatch(r"(?:and practical information )?The course fee is fully covered by the "
+                                 r"[A-Za-z0-9-]+ and [A-Za-z0-9-]+ projects\.?", c.fee)
+                and section["costs_quote"].startswith(c.funding_evidence)
+                and c.funding_evidence.startswith(
+                    "participants are responsible for their own: Travel and transportation costs Accommodation "
+                    "Other dinners and personal expenses Visa application fees, where applicable. "
+                    "No scholarships are available to cover these additional costs."))
 
 
 @dataclass(frozen=True, slots=True)

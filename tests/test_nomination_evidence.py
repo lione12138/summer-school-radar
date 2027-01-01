@@ -68,6 +68,29 @@ def test_menu_links_only_the_edition_in_the_pdf_and_keeps_audit_input_stable(mon
     )
 
 
+def test_sponsor_and_department_routes_require_the_complete_dated_notice(monkeypatch):
+    _, row = _collect(monkeypatch)
+    row.eligibility = (
+        "Graduate students from SLMath Academic Sponsoring Institutions or from the Department "
+        "of Mathematics of any U.S. institution are eligible to be nominated. " + row.deadline_evidence
+    )
+
+    def access(candidate):
+        with evaluation_date(date(2028, 1, 1)):
+            return next((note for note in application_brief(candidate) if note["key"] == "access"), {})
+
+    note = access(row)
+    assert note["url"] == NOTICE
+    assert "or in a US mathematics department" in note["en"]
+    assert "Director of Graduate Studies" in note["en"]
+    assert "或美国院校数学系" in note["zh"] and "负责人提名" in note["zh"]
+    other = replace(row, eligibility=row.eligibility.replace("any U.S.", "a partner"))
+    assert access(other)["en"] == "Nomination required"
+    for changed in (_without_chain(row), replace(row, deadline=date(2028, 2, 2)),
+                    replace(row, source_conflicts=["conflicting eligibility"])):
+        assert "SLMath" not in access(changed).get("en", "")
+
+
 def test_legacy_record_accepts_only_reviewed_notice_and_complete_provenance(monkeypatch):
     _, row = _collect(monkeypatch, _LEGACY_NOTICE.removesuffix("#page=1"), year=2027)
     plain = _without_chain(row)

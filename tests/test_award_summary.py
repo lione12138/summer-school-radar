@@ -5,10 +5,13 @@ import pytest
 
 from research_school_radar.award_summary import award_summary
 from research_school_radar.extract import sample_candidate
-from research_school_radar.financial_normalization import financial_terms
+from research_school_radar.financial_normalization import financial_terms, residential_summary
 from research_school_radar.localization import financial_summary_zh
+from research_school_radar.record_audit import reviewed_facts
+from research_school_radar.detail_content import edition_sections
 from research_school_radar.run_date import evaluation_date
 from research_school_radar.site_components import financial_summary_short
+from research_school_radar.site_detail import render_opportunity_detail
 from research_school_radar.site_public_api import public_api_payload
 
 
@@ -37,6 +40,70 @@ def test_unspecified_stipend_with_explicit_housing_and_travel(school):
     )
     assert record["financial_summary_zh"] == financial_summary_zh(school) == "津贴金额未说明 · 项目承担住宿及差旅费"
     assert financial_terms(school) == before and school.fee_eur is None
+
+
+@pytest.fixture
+def land_use(school):
+    url = "https://act4cap27.eu/iiasa-summer-school-2027/"
+    fee = "and practical information The course fee is fully covered by the ACT4CAP27 and BrightSpace projects"
+    costs = ("participants are responsible for their own: Travel and transportation costs Accommodation "
+             "Other dinners and personal expenses Visa application fees, where applicable. "
+             "No scholarships are available to cover these additional costs. The training team will provide sugges")
+    return replace(
+        school, title="Applications open: IIASA ACT4CAP27-BrightSpace Summer School", type="summer school",
+        identity_key="iiasa-act4cap-brightspace:2027", programme_key="iiasa-act4cap-brightspace",
+        source_url=url, application_link=url, registry_id=url,
+        deadline=date(2027, 1, 31), deadline_evidence="Applications are open until 31 January 2027",
+        start_date=date(2027, 6, 7), end_date=date(2027, 6, 11), duration_days=5,
+        fee=fee, fee_evidence=fee, funding_available=False, funding_type=[], funding_evidence=costs,
+        funding_scope="", financial_access_status="unresolved",
+        failed_recommendation_conditions=["funding is not explicit and fee equivalence is uncertain"],
+        detail_sections=[dict(
+            check="project_costs", heading="Personal expenses", heading_zh="个人开支",
+            text="Course fee covered.\n\nPay for travel and accommodation.",
+            text_zh="项目承担课程费。\n\n交通和住宿自理。", identity="iiasa-act4cap-brightspace:2027",
+            source_url=url, portal=url, starts="2027-06-07", ends="2027-06-11", closes="2027-01-31",
+            fee_quote=fee, costs_quote=costs + "tions and practical information to help participants organise their stay.",
+        )],
+        evidence_sources={"fee": url, "fee_evidence": url, "funding_evidence": url},
+    )
+
+
+def test_project_covers_only_the_course_fee_in_the_display_summary(land_use):
+    stamp, terms = reviewed_facts(land_use), financial_terms(land_use)
+    with evaluation_date(land_use.deadline):
+        record, = public_api_payload([land_use])["opportunities"]
+        detail = render_opportunity_detail(land_use)
+    assert record["financial_summary"] == "Course fee covered by the projects · Travel and accommodation at your expense"
+    assert record["financial_summary_zh"] == "项目承担课程费 · 差旅和住宿自理"
+    assert record["financial_summary"] in detail and record["financial_summary_zh"] in detail
+    assert record["directory_tier"] == "official-listing" and record["funding_tier"] == "unresolved"
+    assert land_use.fee_eur is None and land_use.funding_available is False
+    assert reviewed_facts(land_use) == stamp and financial_terms(land_use) == terms
+
+
+def test_project_coverage_requires_both_complete_statements_from_the_current_call(land_use):
+    row = land_use
+    for changes in (
+        dict(detail_sections=[]), dict(end_date=date(2027, 6, 12)),
+        dict(identity_key="different:2027"), dict(programme_key="different"), dict(registry_id=""),
+        dict(application_link=row.source_url + "apply"), dict(source_conflicts=["fee"]),
+        dict(deadline=date(2027, 2, 1)), dict(start_date=date(2027, 6, 8)), dict(deadline_status="closed"),
+        dict(fee_evidence=row.fee[:-1]), dict(fee_eur=250), dict(funding_available=True),
+        dict(funding_evidence=row.funding_evidence.split(" No scholarships")[0]),
+        dict(funding_evidence=row.funding_evidence.replace("Accommodation ", "")),
+        dict(funding_evidence=row.funding_evidence + " other terms"),
+        dict(evidence_excerpts={"fee": "Coverage is conditional."}),
+        *(dict(evidence_sources={**row.evidence_sources, key: row.source_url + "other/"})
+          for key in ("fee", "fee_evidence", "funding", "funding_evidence")),
+    ):
+        assert residential_summary(replace(row, **changes)) is None
+    for key in ("fee_quote", "costs_quote", "source_url", "identity", "ends"):
+        changed = replace(row, detail_sections=[{**row.detail_sections[0], key: "changed"}])
+        assert not edition_sections(changed)
+        assert residential_summary(changed) is None
+    with evaluation_date(date(2027, 2, 1)):
+        assert residential_summary(row) is None
 
 
 def test_admitted_cohort_aid_has_no_promised_amount_or_full_reimbursement(school):

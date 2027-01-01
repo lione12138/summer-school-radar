@@ -87,7 +87,7 @@ ACCESS_LABELS = {
 CONDITION_LABELS = {
     "study": ("Age or enrolment", "年龄或学籍条件"),
     "aid": ("Funding eligibility", "资助资格条件"),
-    "documents": ("Application materials", "申请材料"),
+    "documents": ("Forms and documents", "申请材料与表格"),
     "references": ("Referee details or letters", "推荐人或推荐信"),
     "english": ("English language information", "英语说明"),
 }

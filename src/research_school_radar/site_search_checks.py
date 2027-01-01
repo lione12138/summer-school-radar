@@ -7,10 +7,16 @@ from urllib.parse import unquote
 
 from bs4 import BeautifulSoup
 
-from .guide_selection import GUIDES, select_guides
+from .guide_selection import GUIDES, WORLDWIDE, select_guides
 from .site_cutoff import shared_session_clock
+from .site_evidence import EVIDENCE_FIELDS
 from .site_funding_guide import TIERS
 from .site_seo import SITE_URL
+
+
+# detail.html converts field names to URL fragments, e.g. track_scope
+# becomes evidence-track-scope. Only canonical evidence IDs can support a guide.
+_EVIDENCE_KEYS = {"evidence-" + key.replace("_", "-"): key for key, _, _ in EVIDENCE_FIELDS}
 
 
 class GuideChecks:
@@ -30,8 +36,8 @@ class GuideChecks:
             self.related[relative] = Counter(a["href"] for a in doc.select(".related-guides a[href]"))
             evidence = {}
             for quote in doc.select(".evidence-item[id] blockquote[cite]"):
-                key = quote.parent["id"].removeprefix("evidence-")
-                evidence[key] = {"text": quote.get_text(strip=True), "url": quote["cite"]}
+                if key := _EVIDENCE_KEYS.get(quote.parent["id"]):
+                    evidence[key] = {"text": quote.get_text(strip=True), "url": quote["cite"]}
             eligibility = doc.find(id="eligibility")
             if eligibility:
                 source = eligibility.select_one("a.eligibility-source[href]")
@@ -86,6 +92,15 @@ class GuideChecks:
                             if "eligibility_link" not in evidence:
                                 errors.append(f"missing guide eligibility: {url}")
                             proof = evidence.get("eligibility_link") or item["source_url"]
+                            if guide == WORLDWIDE:
+                                # A separate country FAQ can be the only source
+                                # for worldwide access. Compare its visible quote
+                                # with both the applicant checklist and guide.
+                                if "applicant_scope" in evidence:
+                                    proof = evidence["applicant_scope"]["url"]
+                                access = [n["url"] for n in item.get("application_brief", []) if n["key"] == "access"]
+                                if access != [proof]:
+                                    errors.append(f"worldwide access source mismatch: {url}")
                         else:
                             proof = evidence[guide.anchor.removeprefix("evidence-")]["url"]
                         funded = item["funding_tier"] in {"funded", "competitive"}

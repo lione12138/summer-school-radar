@@ -8,7 +8,7 @@ from urllib.parse import urlsplit
 from .applicant_evidence import funding_terms_origin
 from .application_support import NEED_BASED_TRAVEL, current_award
 from .evidence import document_key, evidence_url, supplement_sources
-from .financial_evidence import PARTNER_WAIVER
+from .financial_evidence import ABSTRACT_AWARD, PARTNER_WAIVER
 from .financial_normalization import financial_terms
 from .funding_edition import funding_evidence_problem
 from .models import Candidate
@@ -63,13 +63,7 @@ def _award_selection(c: Candidate, quote: str) -> tuple[str, str] | None:
             ))
             or not current_award(c, quote, financial_terms(c))):
         return None
-    if m := re.fullmatch(
-        r"Travel grants and registration fee waivers are available for participants\. "
-        r"Selection of awardees is handled directly by the organizers\. ([A-Z]{2,12}) travel grants and "
-        r"registration fee waivers are allocated on the basis of the quality of the submitted abstract\. "
-        r"Applicants do not need to apply separately for these but should indicate on the registration form "
-        r"if they wish to be considered\.", quote,
-    ):
+    if m := ABSTRACT_AWARD.fullmatch(quote):
         return (f"{m[1]} travel grants and registration fee waivers depend on abstract quality · "
                 "Request consideration when registering, no separate application",
                 f"{m[1]} 差旅补助和注册费减免均按摘要质量评选，需在注册表中注明意向，无需另行申请")

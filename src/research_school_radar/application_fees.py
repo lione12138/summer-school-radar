@@ -5,7 +5,7 @@ import re
 from datetime import date
 
 from .fee_extraction import _fee_currency, _parse_amount, country_tier_fee, registration_tier_fee
-from .financial_normalization import FinancialTerms, paid_room_and_board, student_exemption, student_prices
+from .financial_normalization import FinancialTerms, academic_tariffs, paid_room_and_board, student_exemption, student_prices
 from .localization import _tiered_fee_zh
 from .models import Candidate
 from .date_extraction import _MONTH_NAME, _safe_parse_date
@@ -71,14 +71,8 @@ def _tiers(candidate: Candidate, terms: FinancialTerms, quote: str) -> tuple[str
     """Keep the neutral prompt if evidence does not verify every price and its audience."""
     options = terms.fee_options
     fee = terms.participation_fee
-    if match := re.fullmatch(
-        r"students/postdocs EUR (\d{1,6}),? academic EUR (\d{1,6}),? industry EUR (\d{1,6})", quote, re.I,
-    ):
-        if (tuple(t.conditions.strip("()") for t in options) == ("students/postdocs", "academic", "industry")
-                and all(t.currency == "EUR" and t.amount == int(n) > 0 for t, n in zip(options, match.groups()))
-                and terms.fee_eur in {t.amount for t in options}):
-            return (f"Students and postdocs €{match[1]} · Academic €{match[2]} · Industry €{match[3]}",
-                    f"学生及博士后 €{match[1]} · 其他学术人员 €{match[2]} · 企业人员 €{match[3]}")
+    if rates := academic_tariffs(terms, quote):
+        return rates
     # The named exemption is for participation. It does not include free housing.
     if len(options) == 3 and options[2].amount == 0 and (table := re.fullmatch(
         r"Participant Participation fee (Students of (?:the )?([\w'’ -]{3,85})) Free "

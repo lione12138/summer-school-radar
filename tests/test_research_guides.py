@@ -8,10 +8,16 @@ import pytest
 from research_school_radar.extract import sample_candidate
 from research_school_radar.filter import apply_hard_filters
 from research_school_radar.guide_selection import ASIA, EUROPE, GERMANY, MATH, WORLDWIDE, select_guides
+from research_school_radar.linked_tracks import split_tracks
 from research_school_radar.run_date import evaluation_date
 from research_school_radar.site import write_site
 from research_school_radar.site_integrity import validate_site
+from research_school_radar.site_paths import candidate_detail_href
 from research_school_radar.site_seo import SITE_URL
+from test_applicant_faq import ANSWER, QUESTION
+from test_application_tracks import URL, page
+from test_linked_tracks import DAY, landing
+from test_track_scope import FORM_WITH_SCOPE
 
 
 @pytest.fixture(autouse=True)
@@ -177,6 +183,44 @@ def test_independent_country_subject_and_eligibility_gates():
 def test_uncorroborated_discovery_summary_stays_out_of_worldwide_guide():
     assert WORLDWIDE not in select_guides(entry(access_flags=[]), {}, "2027-01-02")
     assert WORLDWIDE in select_guides(entry(access_flags=["worldwide"]), {}, "2027-01-02")
+
+
+def test_worldwide_guide_round_trips_named_track_and_separate_faq(tmp_path):
+    with evaluation_date(DAY):
+        target, sibling = [replace(c, discovery_verified=True)
+                           for c in split_tracks(landing(), page(FORM_WITH_SCOPE), {})]
+        faq_url = "https://example.edu/applicant-questions"
+        faq = school(
+            3, eligibility="Undergraduates with physics coursework.", source_layer="1",
+            registry_id="https://example.edu/event-3", deadline=target.deadline,
+            start_date=target.start_date, end_date=target.end_date, duration_days=target.duration_days,
+            evidence_sources={"applicant_scope": faq_url},
+            evidence_excerpts={"applicant_scope": QUESTION + " " + ANSWER},
+        )
+        write_site([target, sibling, faq], [], tmp_path)
+    for lang in ("en", "zh"):
+        cards = read(tmp_path, f"{lang}/{WORLDWIDE.path}").select("article[data-edition]")
+        assert {card["data-edition"]: card.select_one("a.guide-source")["href"] for card in cards} == {
+            target.identity_key: URL, faq.identity_key: faq_url,
+        }
+        for candidate, anchor in ((target, "track-scope"), (faq, "applicant-scope")):
+            detail = read(tmp_path, f"{lang}/{candidate_detail_href(candidate)}")
+            assert detail.select_one(f"#evidence-{anchor} blockquote[cite]")
+            assert detail.select_one(f'.related-guides a[href="../{WORLDWIDE.path}"]')
+    assert not validate_site(tmp_path, require_publish_clean=False)
+
+    # A worldwide flag alone must not replace an absent or mislabelled citation.
+    detail = tmp_path / "zh" / candidate_detail_href(target)
+    detail.write_text(detail.read_text(encoding="utf8").replace(
+        'id="evidence-track-scope"', 'id="evidence-track_scope"'
+    ), encoding="utf8")
+    detail = tmp_path / "en" / candidate_detail_href(faq)
+    detail.write_text(detail.read_text(encoding="utf8").replace(
+        f'cite="{faq_url}"', f'cite="{faq.source_url}"'
+    ), encoding="utf8")
+    errors = validate_site(tmp_path, require_publish_clean=False)
+    assert f"guide editions mismatch: zh/{WORLDWIDE.path}" in errors
+    assert f"worldwide access source mismatch: {SITE_URL}en/{candidate_detail_href(faq)}" in errors
 
 
 def test_distinct_guides_share_an_edition_and_link_to_the_right_evidence(tmp_path):

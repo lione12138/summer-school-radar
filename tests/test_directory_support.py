@@ -47,7 +47,9 @@ def test_meal_allowance_and_references_match_in_api_card_counts_and_search(schoo
     for key in ("condition", "benefit"):
         assert card["data-" + key] == fields[key]
     assert "2 封推荐信" in card["data-search"] and "letters" in card["data-search"]
-    assert "申请材料" in card["data-search"] and "cv" in card["data-search"]
+    forms = next(item for item in record["application_brief"] if item["key"] == "documents")
+    assert (forms["label"], forms["label_zh"]) == ("Forms and documents", "申请材料与表格")
+    assert forms["label_zh"] in card["data-search"] and "cv" in card["data-search"]
     assert "$175" in str(card.select_one('template[data-support="meals"]'))
     assert "提交研究论文" in str(card.select_one('template[data-support="salary"]'))
     assert "$930" in str(card.select_one('template[data-support="travel"]'))

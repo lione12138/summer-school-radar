@@ -5,7 +5,8 @@ import pytest
 
 from research_school_radar.application_fees import fee_note
 from research_school_radar.extract import sample_candidate
-from research_school_radar.financial_normalization import financial_terms
+from research_school_radar.financial_normalization import financial_terms, student_prices
+from research_school_radar.localization import financial_summary_zh
 from research_school_radar.run_date import evaluation_date
 
 
@@ -57,6 +58,36 @@ def test_free_for_a_specific_group_is_not_free_for_everyone(school):
     assert note(school, all_students, 0)[1] == "所有参与者免学费和申请费"
     assert note(school, all_students.replace("all", "some"), 0) is None
     assert note(school, "There is no cost to apply or to attend the tutorial.", 0)[1] == "免申请费和参与费"
+
+
+def test_competitive_grant_does_not_hide_the_three_published_prices(school):
+    url = "https://school.example.org/2027"
+    rates = "STUDENTS/POSTDOCS EUR 200 ACADEMIC EUR 300 INDUSTRY EUR 1500"
+    quote = ("Travel grants and registration fee waivers are available for participants. "
+             "Selection of awardees is handled directly by the organizers. EMBO travel grants and "
+             "registration fee waivers are allocated on the basis of the quality of the submitted abstract. "
+             "Applicants do not need to apply separately for these but should indicate on the registration form "
+             "if they wish to be considered.")
+    row = replace(school, fee=rates, fee_eur=200, fee_evidence=rates, source_url=url, registry_id=url,
+                  source_layer="1", funding_evidence=quote, funding_available=True,
+                  funding_type=["travel grant", "fee waiver"], deadline=date(2027, 1, 15),
+                  start_date=date(2027, 4, 12), end_date=date(2027, 4, 16),
+                  evidence_sources=dict.fromkeys(("fee", "funding_evidence", "start_date", "end_date", "deadline",
+                                                  "funding_available", "funding_type"), url))
+    en, zh = fee_note(row, financial_terms(row), rates)
+    assert row.financial_summary == en + " · Travel grants and fee waivers depend on abstract quality"
+    assert financial_summary_zh(row) == zh + " · 差旅补助与注册费减免按摘要质量评选"
+    for patch in (dict(fee_evidence=rates.replace("300", "500")), dict(funding_evidence=quote + " Closed."),
+                  dict(source_conflicts=["funding"]), dict(evidence_sources={}), dict(funding_scope="Members only")):
+        assert student_prices(replace(row, **patch)) is None
+    limited = replace(row, fee="participation is free", fee_evidence="participation is free", fee_eur=0,
+                      funding_type=["travel grant"], funding_evidence=(
+                          "travel & accommodation grants are available for a limited number of participants in need of "
+                          "financial assistance, with a preference given to students residing in low-income and "
+                          "lower-middle-income countries."))
+    assert "Limited need-based grants" in limited.financial_summary
+    assert "名额有限" in financial_summary_zh(limited)
+    assert student_prices(replace(limited, funding_evidence=limited.funding_evidence + " Until 2026.")) is None
 
 
 def test_all_academic_tariffs_must_match_the_quote(school):

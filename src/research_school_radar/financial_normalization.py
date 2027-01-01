@@ -10,10 +10,12 @@ import re
 from typing import TYPE_CHECKING
 
 from .affiliate_fees import PARTNER_EXEMPTION, STUDENT_BURSARY, affiliate_prices
+from .detail_content import edition_sections
 from .residential_costs import shared_airfare
 from .fee_extraction import MANDATORY_SERVICE, STUDENT_WAIVER, _fee_currency, _labelled_prices, _parse_amount, _restricted_charge
 from .stipend_terms import STATION_HOUSING, stipend_terms
 from .financial_evidence import (
+    ABSTRACT_AWARD,
     AWARD_RESTRICTION, FREE_PARTICIPATION, FREE_WITH_OWN_COSTS, MIXED_BOARD_OFFER, PARTICIPANT_PRICE,
     PARTICIPANT_FARE, RESIDENTIAL_PRICE, SELF_PAID_TRAVEL,
     COHORT_STIPEND, COHORT_TRAVEL, PARTNER_WAIVER, RESEARCH_STAY_AWARD, SCHOLAR_HOUSING, SCHOLAR_TRAVEL, STUDENT_EXEMPTION,
@@ -344,6 +346,11 @@ def residential_summary(candidate: Candidate) -> tuple[str, str] | None:
     """Keep personal costs alongside any housing and travel support."""
     if split := shared_airfare(candidate):
         return split.summary
+    if (candidate.fee and candidate.fee_eur is None and candidate.deadline_status == "open"
+            and not candidate.is_past and candidate.detail_sections
+            and any(s.get("check") == "project_costs" for s in edition_sections(candidate))):
+        return ("Course fee covered by the projects · Travel and accommodation at your expense",
+                "项目承担课程费 · 差旅和住宿自理")
     if candidate.fee or candidate.fee_eur is not None or candidate.funding_available is not True:
         return None
     quote, scope = candidate.funding_evidence, candidate.funding_scope
@@ -401,8 +408,51 @@ def _waiver_note(candidate: Candidate) -> tuple[str, str] | None:
             f"符合条件的{students}免课费 · {paying} {candidate.fee}")
 
 
+def academic_tariffs(terms: FinancialTerms, quote: str) -> tuple[str, str] | None:
+    """Keep all three audiences and their verified prices in summaries and checklists."""
+    options = terms.fee_options
+    match = re.fullmatch(
+        r"students/postdocs EUR (\d{1,6}),? academic EUR (\d{1,6}),? industry EUR (\d{1,6})", quote, re.I,
+    )
+    if (match and tuple(t.conditions.strip("()") for t in options) == ("students/postdocs", "academic", "industry")
+            and all(t.currency == "EUR" and t.amount == int(n) > 0 for t, n in zip(options, match.groups()))
+            and terms.fee_eur in {t.amount for t in options}):
+        return (f"Students and postdocs €{match[1]} · Academic €{match[2]} · Industry €{match[3]}",
+                f"学生及博士后 €{match[1]} · 其他学术人员 €{match[2]} · 企业人员 €{match[3]}")
+    return None
+
+
+def _registered_grant_prices(c: Candidate) -> tuple[str, str] | None:
+    if (c.funding_available is not True or c.funding_scope or c.source_conflicts or c.sessions
+            or c.source_layer != "1" or not c.source_url or c.registry_id != c.source_url
+            or not c.start_date or not c.end_date or not c.deadline or not c.deadline < c.start_date <= c.end_date
+            or any(c.evidence_sources.get(k) != c.source_url for k in (
+                "fee", "funding_evidence", "start_date", "end_date", "deadline", "funding_available", "funding_type",
+            ))
+            or c.evidence_sources.get("funding", c.source_url) != c.source_url
+            or c.fee != c.fee_evidence or c.evidence_excerpts.get("fee", c.fee) != c.fee
+            or c.evidence_excerpts.get("funding", c.funding_evidence) != c.funding_evidence):
+        return None
+    if (c.fee == "participation is free" and c.fee_eur == 0 and c.funding_type == ["travel grant"]
+            and c.funding_evidence == (
+                "travel & accommodation grants are available for a limited number of participants in need of "
+                "financial assistance, with a preference given to students residing in low-income and "
+                "lower-middle-income countries.")):
+        return ("Limited need-based grants for travel and accommodation · Check eligibility",
+                "差旅和住宿补助名额有限，按经济需要评选，申请前请核对条件")
+    if (c.fee.startswith("STUDENTS/POSTDOCS EUR ") and set(c.funding_type) == {"travel grant", "fee waiver"}
+            and ABSTRACT_AWARD.fullmatch(c.funding_evidence)):
+        terms = financial_terms(c)
+        if terms.support_status == "conditional" and (rates := academic_tariffs(terms, c.fee_evidence)):
+            return (rates[0] + " · Travel grants and fee waivers depend on abstract quality",
+                    rates[1] + " · 差旅补助与注册费减免按摘要质量评选")
+    return None
+
+
 def student_prices(candidate: Candidate, *, fee_only: bool = False) -> tuple[str, str] | None:
     """Keep the general tariff when a discount or exemption only applies to specific students."""
+    if not fee_only and (prices := _registered_grant_prices(candidate)):
+        return prices
     if waiver := _waiver_note(candidate):
         if fee_only:
             return waiver
