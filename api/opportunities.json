@@ -3,9 +3,9 @@
   "_license_url": "https://creativecommons.org/licenses/by/4.0/",
   "_attribution": "Summa",
   "_canonical": "https://summamap.com/",
-  "generated": "2027-01-02",
+  "generated": "2027-01-03",
   "source_scan_date": "2027-01-01",
-  "deadline_refresh_date": "2027-01-02",
+  "deadline_refresh_date": "2027-01-03",
   "_citation": {
     "detail": {
       "en": "language_urls.en",
@@ -13192,7 +13192,7 @@
       ],
       "secondary_topics": [],
       "summary": "Hi-Intelligent Minds is an annual, two-week summer school run jointly by ISMLL and SSE , funded by the DAAD programme “Academic Horizons – Attracting Global Minds” with support from the Federal Ministry of Research, Technology and Space. After a foundations week you work in a small team on a real machine-learning project, mentored by ISMLL and SSE researchers, and present it at a closing mini-symposium.",
-      "summary_zh": "Hi-Intelligent Minds is an annual, two-week summer school run jointly by ISMLL and SSE , funded by the DAAD programme “Academic Horizons – Attracting Global Minds” with support from the Federal Ministry of Research, Technology and Space. After a foundations week you work in a small team on a real machine-learning project, mentored by ISMLL and SSE researchers, and present it at a closing mini-symposium.",
+      "summary_zh": "Hi-Intelligent Minds 是 ISMLL 和 SSE 联合举办的两周暑校，由 DAAD 的 Academic Horizons 项目资助。第一周打基础，随后在两家机构研究人员的指导下，组队完成一个实际的机器学习项目，并在结业研讨会上展示成果。",
       "eligibility": "Advanced Bachelor's students in computer science, statistics, mathematics, physics and related fields, with solid Python and maths. Taught in English; open to applicants worldwide. No prior research required — we select for potential and motivation.",
       "eligibility_zh": "面向计算机科学、统计学、数学、物理学及相关领域的高年级本科生，需具备扎实的 Python 和数学基础。授课语言为英语；面向全球申请者开放。不要求有研究经历——我们根据潜力和动机进行选拔。",
       "sessions": []
@@ -15327,7 +15327,7 @@
       ],
       "secondary_topics": [],
       "summary": "Interdisciplinary Summer School of the Leibniz Science Campus RECOMENT to be held at Trier University (Germany), June 15-18, 2027 The societal recognition of climate change reshapes how societies perceive and negotiate resiliencies and vulnerabilities, as well as the interplay between them. These perceptions and negotiations influence practices of ecological, economic, and social sustainability and, at least potentially, transform institutional, political, and material arrangements of contemporary and past societies. This summer school explores how sustainability transitions connected with recognized resiliencies and vulnerabilities are…",
-      "summary_zh": "Interdisciplinary Summer School of the Leibniz Science Campus RECOMENT to be held at Trier University (Germany), June 15-18, 2027 The societal recognition of climate change reshapes how societies perceive and negotiate resiliencies and vulnerabilities, as well as the interplay between them. These perceptions and negotiations influence practices of ecological, economic, and social sustainability and, at least potentially, transform institutional, political, and material arrangements of contemporary and past societies. This summer school explores how sustainability transitions connected with recognized resiliencies and vulnerabilities are…",
+      "summary_zh": "莱布尼茨科学园区 RECOMENT 将于 2027 年 6 月 15 日至 18 日在德国特里尔大学举办跨学科暑校。课程讨论社会如何认识气候变化、判断自身应对冲击的能力与脆弱之处，以及这些认识如何影响生态、经济和社会可持续发展。",
       "eligibility": "The summer school addresses doctoral researchers and postdoctoral scholars. Parts will be opened for advanced master’s students in social sciences, humanities, and related fields with research projects and interests connected to the thematic focus.",
       "eligibility_zh": "暑期学校面向博士研究人员和博士后学者。部分内容将向社会科学、人文学科及相关领域的高级硕士生开放，要求其研究项目与兴趣同主题重点相关。",
       "sessions": []
@@ -16073,7 +16073,8 @@
       "application_status": "open",
       "access_flags": [],
       "application_checks": [
-        "documents"
+        "documents",
+        "references"
       ],
       "application_brief": [
         {
@@ -16083,6 +16084,14 @@
           "url": "https://tbae.tubitak.gov.tr/astronomy-data-analysis-school/",
           "label": "Forms and documents",
           "label_zh": "申请材料与表格"
+        },
+        {
+          "key": "references",
+          "en": "A recommendation letter is optional. Applicants who provide one get priority for an in-person place. Submit it with your application or ask your referee to email tbae.iletisim@tubitak.gov.tr.",
+          "zh": "推荐信为选交材料，附信者在现场录取时有优先权。可以随申请提交，也可由推荐人直接发至 tbae.iletisim@tubitak.gov.tr。",
+          "url": "https://tbae.tubitak.gov.tr/astronomy-data-analysis-school/",
+          "label": "References",
+          "label_zh": "推荐要求"
         },
         {
           "key": "accommodation",
@@ -17378,7 +17387,7 @@
       ],
       "secondary_topics": [],
       "summary": "UC Irvine’s Summer Undergraduate Research Fellowship (SURF) (opens in a new tab) program offers undergraduate and master’s students an intensive research experience with UCI faculty mentors, graduate school preparation workshops, and valuable professional development training. SURF is designed for students who plan to pursue a Ph.D. or M.F.A. degree at UC Irvine and enter academic careers. The SURF program is open to virtually all academic fields at UC Irvine.",
-      "summary_zh": "UC Irvine的暑期本科生研究奖学金（SURF）（在新标签页中打开）项目为本科生和硕士生提供与UCI教师导师一起的密集研究体验、研究生院准备研讨会以及宝贵的职业发展培训。SURF面向计划在UC Irvine攻读Ph.D.或M.F.A.学位并进入学术职业的学生。SURF项目几乎面向UC Irvine的所有学术领域开放。",
+      "summary_zh": "加州大学欧文分校（UC Irvine）的 SURF 项目面向本科生和硕士生，涵盖校内几乎所有学科。学员在教师指导下开展研究，参加研究生申请准备和职业发展工作坊。项目面向计划在该校攻读博士或艺术硕士学位（MFA）、有意从事学术工作的学生。",
       "eligibility": "Must be 18 years or older U.S. citizens, permanent residents, AB540 eligible Juniors, seniors, or master’s students interested in pursuing a Ph.D. or M.F.A.",
       "eligibility_zh": "必须年满18岁的美国公民、永久居民、符合AB540资格的大三学生、大四学生或硕士生，且有意攻读Ph.D.或M.F.A.",
       "sessions": []
@@ -34366,7 +34375,7 @@
       "id": "opportunities/qualia-structure-summer-school-2027-bcc73d1b",
       "edition_id": "edition:029f090aea9d2551",
       "programme_id": "oist-qualia-structure-summer-school",
-      "source_url": "https://qstr2027.qstr.workers.dev/",
+      "source_url": "https://en.qualia-structure.jp/news/detail/8747",
       "application_url": "https://docs.google.com/forms/d/e/1FAIpQLSckuDWH5LyZsktEWcuJMXUom059Fe4i25y0sdjYjaGfMunm9Q/viewform",
       "countries": [
         "Japan"
@@ -34428,7 +34437,7 @@
           "key": "study",
           "en": "All disciplines and career stages, from high school students to senior faculty",
           "zh": "各学科、各学习和职业阶段均可申请，从高中生到资深教师均可",
-          "url": "https://qstr2027.qstr.workers.dev/",
+          "url": "https://en.qualia-structure.jp/news/detail/8747",
           "label": "Age and enrolment",
           "label_zh": "年龄与学籍"
         },
@@ -34436,7 +34445,7 @@
           "key": "documents",
           "en": "Statement (up to 300 words) · CV (up to 2 pages) · Tutorial preferences · 3–5 minute video",
           "zh": "陈述（不超过 300 词） · 简历（不超过 2 页） · 辅导课志愿 · 3–5 分钟视频",
-          "url": "https://qstr2027.qstr.workers.dev/",
+          "url": "https://docs.google.com/forms/d/e/1FAIpQLSckuDWH5LyZsktEWcuJMXUom059Fe4i25y0sdjYjaGfMunm9Q/viewform",
           "label": "Forms and documents",
           "label_zh": "申请材料与表格"
         }
