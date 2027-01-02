@@ -340,6 +340,14 @@
           "label_zh": "英语说明"
         },
         {
+          "key": "selection",
+          "en": "ESO gives priority by nationality to applicants from its member states, Chile and Australia. Reviewers weigh motivation for the chosen project and research potential.",
+          "zh": "ESO 优先考虑成员国、智利和澳大利亚的公民，按国籍判断。评审重视申请具体课题的动机和研究潜力。",
+          "url": "https://www.eso.org/sci/meetings/2027/SummerResearch2027/eligibilitydates.html",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "documents",
           "en": "Apply to one project through the ESO Recruitment Portal. Prepare a one-page motivation letter, a CV and a research plan of up to half a page. You can mention a second choice in the letter.",
           "zh": "在 ESO 招聘系统只投一个项目。准备一页以内的动机信、简历和最多半页的研究经历说明。第二志愿写进动机信即可。",
@@ -370,6 +378,14 @@
           "url": "https://www.eso.org/sci/meetings/2027/SummerResearch2027.html",
           "label": "Travel",
           "label_zh": "差旅"
+        },
+        {
+          "key": "cost",
+          "en": "ESO arranges shared housing. Rent comes out of the stipend, so the amount left for living costs varies with the room assigned. Heating, power and internet are included.",
+          "zh": "ESO 安排合租，房租从津贴中支付。分到的房间不同，可用于生活的余额也不同。房租已含暖气、电费和网络。",
+          "url": "https://www.eso.org/sci/meetings/2027/SummerResearch2027.html",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "funded-or-low-fee",
@@ -502,6 +518,22 @@
           "label_zh": "英语说明"
         },
         {
+          "key": "places",
+          "en": "Fribourg plans to host up to 12 undergraduates in total in summer 2027, including students from Switzerland and abroad.",
+          "zh": "弗里堡大学 2027 年暑期最多接收 12 名本科生，瑞士本地与海外学生合计。",
+          "url": "https://www.bioinspired-materials.ch/en/education/summerschool/",
+          "label": "Places and quotas",
+          "label_zh": "本届名额"
+        },
+        {
+          "key": "selection",
+          "en": "Reviewers consider grades, research interests, experience, motivation and a reference. Check all three project dates against your availability and explain each choice.",
+          "zh": "评审参考成绩、研究兴趣、实验室经历、动机和推荐信。先核对三个课题的可参加时段，再逐一说明选题理由。",
+          "url": "https://www.bioinspired-materials.ch/en/education/summerschool/uri-application-process/",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "documents",
           "en": "Apply online by 20 January 2027. Check project dates before choosing three options. Explain each in one or two sentences and keep your career motivation within 1,000 characters.",
           "zh": "请在 2027 年 1 月 20 日前完成网申，不接受邮件申请。按自己能到岗的时间选三个课题，每个用一两句话说明理由，另用不超过 1,000 个字符说明实习与职业规划的关系。",
@@ -540,6 +572,14 @@
           "url": "https://www.bioinspired-materials.ch/en/education/summerschool/",
           "label": "Travel",
           "label_zh": "差旅"
+        },
+        {
+          "key": "cost",
+          "en": "Allow about CHF 35 a day for three cafeteria meals and CHF 49–65 a month for local transit. You also pay for health and accident insurance.",
+          "zh": "按学校估价，食堂三餐每天约 35 瑞士法郎，市内交通月票 49 至 65 瑞士法郎。医疗险和意外险也要自理。",
+          "url": "https://www.bioinspired-materials.ch/en/education/summerschool/",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "funded-or-low-fee",
@@ -1113,6 +1153,22 @@
       ],
       "application_brief": [
         {
+          "key": "places",
+          "en": "UTSIP Kashiwa lists about 14 places in total for 2027. Only the June–August session (Program B) runs this year.",
+          "zh": "UTSIP 柏校区 2027 年计划共招约 14 人，本届只开设 6 至 8 月的 B 期。",
+          "url": "https://www.k.u-tokyo.ac.jp/en/education/for_undergraduate/utsip/",
+          "label": "Places and quotas",
+          "label_zh": "本届名额"
+        },
+        {
+          "key": "selection",
+          "en": "UTSIP reviews the full file and expects to email results on 5–8 February. Reply within five days of dispatch or you lose both the place and the scholarship.",
+          "zh": "项目综合审核全部材料，预计 2 月 5 至 8 日发邮件通知结果。须在邮件发出后五天内回复，否则名额和奖学金一并失效。",
+          "url": "https://www.k.u-tokyo.ac.jp/en/education/for_undergraduate/how_to_apply/",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "documents",
           "en": "Choose up to three labs and write a separate 500–800 word letter for each. Explain your choice, what you hope to gain and how your experience prepares you. Name each file after the lab or professor.",
           "zh": "最多申请三个研究室，每个研究室各写一封 500 至 800 词的申请信。写明选择理由、预期收获和相关经验，再用研究室或教授的名字命名文件。",
@@ -1135,6 +1191,14 @@
           "url": "https://www.k.u-tokyo.ac.jp/en/education/for_undergraduate/utsip/",
           "label": "Accommodation",
           "label_zh": "住宿"
+        },
+        {
+          "key": "cost",
+          "en": "The JPY 70,000 fee is non-refundable. If you receive the JPY 130,000 UTSIP award, it exceeds the fee by JPY 60,000 before travel and daily costs.",
+          "zh": "参加费 70,000 日元，缴费后不退。若获得 130,000 日元的 UTSIP 奖学金，抵去参加费还剩 60,000 日元，尚未扣除交通和日常开销。",
+          "url": "https://www.k.u-tokyo.ac.jp/en/education/for_undergraduate/utsip/",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "funded-or-low-fee",
@@ -1382,6 +1446,14 @@
           "label_zh": "申请范围"
         },
         {
+          "key": "selection",
+          "en": "Stanford expects a 3.0 GPA but may consider marked grade improvement or exceptional circumstances explained in your statement. Interviews are not standard.",
+          "zh": "斯坦福通常要求 GPA 达到 3.0。成绩明显上升，或能在个人陈述中说明特殊情况的申请人，仍可能获考虑。常规流程不设面试。",
+          "url": "https://engineering.stanford.edu/SURF",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "documents",
           "en": "Submit via SlideRoom by 11.59 pm Pacific time on 1 February 2027. An unofficial transcript is fine. Allow 1–2 single-spaced pages each for the CV and statement of purpose.",
           "zh": "通过 SlideRoom 提交申请，截止到 2027 年 2 月 1 日美国太平洋时间 23 时 59 分。成绩单可用非正式版，简历和申请目的陈述各写一至两页，均为单倍行距。",
@@ -1428,6 +1500,14 @@
           "url": "https://engineering.stanford.edu/SURF",
           "label": "Travel",
           "label_zh": "差旅"
+        },
+        {
+          "key": "cost",
+          "en": "Stanford covers travel, housing, meals and summer registration. The $6,000 stipend is payable on successful completion, so plan for personal expenses before then.",
+          "zh": "斯坦福承担交通、住宿、餐食和暑期注册费。6,000 美元津贴须顺利结业后才能领取，期间的个人开支要预留。",
+          "url": "https://engineering.stanford.edu/SURF",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "funded-or-low-fee",
@@ -1561,6 +1641,22 @@
           "label_zh": "推荐要求"
         },
         {
+          "key": "places",
+          "en": "Kent State plans to recruit nine students across three maths projects in summer 2027.",
+          "zh": "肯特州立大学 2027 年暑期三个数学课题合计计划招收 9 人。",
+          "url": "https://www.kent.edu/math/research-experiences-undergraduates",
+          "label": "Places and quotas",
+          "label_zh": "本届名额"
+        },
+        {
+          "key": "selection",
+          "en": "Reviewers consider past grades, spring course plans, a faculty reference and your statement. They expect calculus, linear algebra and an advanced maths course.",
+          "zh": "评审参考已有成绩、春季选课计划、教师推荐意见和个人陈述。预期基础为微积分系列课程、线性代数及至少一门高阶数学课。",
+          "url": "https://www.kent.edu/math/research-experiences-undergraduates",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "pay",
           "en": "$5,600 for stipend and expenses combined",
           "zh": "津贴及开支合计 $5,600",
@@ -1583,6 +1679,14 @@
           "url": "https://www.kent.edu/math/research-experiences-undergraduates",
           "label": "Travel",
           "label_zh": "差旅"
+        },
+        {
+          "key": "cost",
+          "en": "The $5,600 covers the stipend and expenses together. Campus housing is free. Allow for any travel costs above the $400 cap.",
+          "zh": "5,600 美元是津贴和相关开支的合计金额。校内住宿免费，差旅补助上限 400 美元，超出部分请自留预算。",
+          "url": "https://www.kent.edu/math/research-experiences-undergraduates",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "funded-or-low-fee",
@@ -1704,6 +1808,22 @@
           "label_zh": "年龄与学籍"
         },
         {
+          "key": "places",
+          "en": "The University of Tokyo expects to admit about 10 Amgen Scholars in 2027.",
+          "zh": "东京大学安进学者项目 2027 年预计录取约 10 人。",
+          "url": "https://www.u-tokyo.ac.jp/en/prospective-students/amgen_program.html",
+          "label": "Places and quotas",
+          "label_zh": "本届名额"
+        },
+        {
+          "key": "selection",
+          "en": "You can choose only one project. The university will consider your application for that choice alone.",
+          "zh": "申请时只能选择一个课题，学校只会按这一项志愿审理申请。",
+          "url": "https://www.u-tokyo.ac.jp/en/prospective-students/amgen_program.html",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "documents",
           "en": "Use TAO with your name as it appears in your travel document. Complete the purpose statement and questionnaire. Upload unlocked PDFs of your transcript, enrolment proof, one-page CV and any English evidence.",
           "zh": "用旅行证件上的拼音或拉丁字母姓名注册 TAO。填写申请目的陈述和问卷，上传未加密的 PDF 版成绩单、在读证明、一页简历及适用的英语证明。",
@@ -1742,6 +1862,14 @@
           "url": "https://www.u-tokyo.ac.jp/en/prospective-students/amgen_program.html",
           "label": "Travel",
           "label_zh": "差旅"
+        },
+        {
+          "key": "cost",
+          "en": "The JPY 280,000 stipend also covers local travel, including airport transfers at both ends. Arrange your own health and travel insurance.",
+          "zh": "280,000 日元津贴还要用于当地交通，包括出发地和东京两端的机场接驳。医疗险和旅行险须自行安排。",
+          "url": "https://www.u-tokyo.ac.jp/en/prospective-students/amgen_program.html",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "funded-or-low-fee",
@@ -1860,6 +1988,22 @@
           "label_zh": "年龄与学籍"
         },
         {
+          "key": "selection",
+          "en": "You must already be in the penultimate year when you apply. Moving into that year by the summer is too late. PhD students are ineligible.",
+          "zh": "提交申请时须已进入毕业前一学年。等暑期实习开始才升入该年级就来不及了。博士生不符合条件。",
+          "url": "https://www.nig.ac.jp/en/students/nig-intern/",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
+          "key": "history",
+          "en": "In 2026, NIG selected 6 students from over 300 applications. The number selected varies each year, and the 2027 intake may differ.",
+          "zh": "2026 年 NIG 收到超过 300 份申请，最终录取 6 人。每年录取人数会变化，2027 年名额可能不同。",
+          "url": "https://www.nig.ac.jp/en/students/nig-intern/",
+          "label": "Past cohorts",
+          "label_zh": "往届情况"
+        },
+        {
           "key": "documents",
           "en": "Write up to 500 words in English on your motivation. Upload an English CV and a scan of your latest university transcript.",
           "zh": "用英文写一份不超过 500 词的动机陈述，并上传英文简历和最新的本科或研究生成绩单扫描件。",
@@ -1890,6 +2034,14 @@
           "url": "https://www.nig.ac.jp/en/students/nig-intern/",
           "label": "Travel",
           "label_zh": "差旅"
+        },
+        {
+          "key": "cost",
+          "en": "Budget about JPY 70,000 for 39 nights at the guest house, plus domestic travel and living costs. You pay any round-trip airfare above JPY 200,000.",
+          "zh": "招待所 39 晚住宿约 70,000 日元，另需承担日本境内交通和生活费。往返机票超过 200,000 日元的部分自理。",
+          "url": "https://www.nig.ac.jp/en/students/nig-intern/",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "funded-or-low-fee",
@@ -2014,12 +2166,28 @@
           "label_zh": "推荐要求"
         },
         {
+          "key": "selection",
+          "en": "You need two years of related undergraduate study by the start. Include a provisional acceptance form only if your proposed supervisor is missing from the official list.",
+          "zh": "开始时须已完成相关专业至少两年本科学习。拟申请的导师未列入官网名单时，才需要附上预接收表。",
+          "url": "https://fusep.ustc.edu.cn/fusep/",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "accommodation",
           "en": "Campus housing fee waived",
           "zh": "免校内住宿费",
           "url": "https://fusep.ustc.edu.cn/fusep/",
           "label": "Accommodation",
           "label_zh": "住宿"
+        },
+        {
+          "key": "cost",
+          "en": "USTC waives tuition, registration and campus housing. Travel and meals depend on a separate merit fellowship. Keep both in your budget until the award is confirmed.",
+          "zh": "中科大免学费、注册费及校内住宿费。差旅和用餐支持取决于是否获得优秀学生奖学金，获批前请保留这两项预算。",
+          "url": "https://fusep.ustc.edu.cn/fusep/",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "funded-or-low-fee",
@@ -2894,6 +3062,14 @@
           "label_zh": "推荐要求"
         },
         {
+          "key": "selection",
+          "en": "WHOI weighs how well your interests fit a potential adviser, alongside your background and research potential. Contacting an adviser in advance is encouraged but optional.",
+          "zh": "WHOI 除了考察学术背景和研究潜力，还重视个人兴趣与导师是否匹配。鼓励提前联系导师，但未联系也可申请。",
+          "url": "https://www.whoi.edu/what-we-do/educate/undergraduate-programs/summer-student-fellowship/ssf-program-overview/",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "pay",
           "en": "$743 per week · 14% withheld for international students",
           "zh": "每周 $743 · 国际学生预扣 14% 美国联邦所得税",
@@ -2916,6 +3092,14 @@
           "url": "https://www.whoi.edu/what-we-do/educate/undergraduate-programs/summer-student-fellowship/ssf-faqs/",
           "label": "Travel",
           "label_zh": "差旅"
+        },
+        {
+          "key": "cost",
+          "en": "WHOI reports a 14% payroll deduction for international students on the stipend, travel allowance and market value of housing. Budget using the take-home amount.",
+          "zh": "据 WHOI 说明，国际学生的津贴、交通补助及住宿市值都计入预扣税的计算范围，税率为 14%。税款从津贴中扣除，请按实际到手金额安排预算。",
+          "url": "https://www.whoi.edu/what-we-do/educate/undergraduate-programs/summer-student-fellowship/ssf-program-overview/",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "funded-or-low-fee",
@@ -3182,6 +3366,14 @@
         "references"
       ],
       "application_brief": [
+        {
+          "key": "selection",
+          "en": "HCII welcomes first-time researchers. A lecturer who knows your work can recommend you. Choose your project carefully because the stipend is tied to that project.",
+          "zh": "HCII 欢迎没有研究经验的学生。熟悉你课堂表现的任课教师也适合写推荐信。津贴绑定录取课题，入选后不能随意换题。",
+          "url": "https://hcii.cmu.edu/summer-research-program/faqs",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
         {
           "key": "documents",
           "en": "Sign in to NSF ETAP with a Research.gov account and find “2027 - HCI REU”. Upload a résumé, transcript and one- to two-page personal statement by 11:59 pm US Eastern time on 20 January 2027.",
@@ -3795,6 +3987,22 @@
           "label_zh": "年龄与学籍"
         },
         {
+          "key": "places",
+          "en": "Tokyo Engineering lists 20 places for ESEP-G 2027. Only students enrolled at a university on its partner list can apply.",
+          "zh": "东京大学工学院 ESEP-G 2027 年共招 20 人，仅接受合作院校名单内高校的在读学生申请。",
+          "url": "https://dia.t.u-tokyo.ac.jp/esep-g/",
+          "label": "Places and quotas",
+          "label_zh": "本届名额"
+        },
+        {
+          "key": "selection",
+          "en": "Some labs interview online in February after file review. Results are expected on 19 March. Accept by 3 pm Japan time on 25 March or lose the place.",
+          "zh": "先审材料，部分实验室会在 2 月线上面试。预计 3 月 19 日公布结果，须在日本时间 3 月 25 日下午 3 点前确认，逾期失去名额。",
+          "url": "https://dia.t.u-tokyo.ac.jp/esep-g/",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "documents",
           "en": "Choose a lab, register with a photo and retain your receipt number. Upload PDFs under My Page and click Confirm by 3 pm Japan time on 15 January 2027. Use the ESEP-G statement template.",
           "zh": "选定实验室后备好照片并注册，保存受理编号。用 ESEP-G 指定模板填写个人陈述，在 My Page 上传 PDF，最迟于 2027 年 1 月 15 日日本时间 15 时点击 Confirm。",
@@ -3825,6 +4033,14 @@
           "url": "https://dia.t.u-tokyo.ac.jp/esep-g/",
           "label": "Accommodation",
           "label_zh": "住宿"
+        },
+        {
+          "key": "cost",
+          "en": "Bring about JPY 5,000 for liability insurance on day one. You also pay for travel insurance, flights, local transport, living expenses and any visa fee.",
+          "zh": "首日须缴约 5,000 日元责任险。旅行险、机票、当地交通、生活费及可能产生的签证费也需自理。",
+          "url": "https://dia.t.u-tokyo.ac.jp/esep-g/",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "funded-or-low-fee",
@@ -3941,6 +4157,22 @@
           "label_zh": "年龄与学籍"
         },
         {
+          "key": "places",
+          "en": "Kyoto University expects about 10 Amgen Scholars in its 2027 cohort.",
+          "zh": "京都大学安进学者项目 2027 年预计招收约 10 人。",
+          "url": "https://www.kugd.k.kyoto-u.ac.jp/en/amgenscholars",
+          "label": "Places and quotas",
+          "label_zh": "本届名额"
+        },
+        {
+          "key": "selection",
+          "en": "Kyoto plans to notify shortlisted applicants by mid-February. They must submit a short video about their strengths, motivation and career plans.",
+          "zh": "京都大学预计在 2 月中旬前通知通过初审的申请人。入围者还须提交短视频，介绍自身优势、申请动机和职业规划。",
+          "url": "https://www.kugd.k.kyoto-u.ac.jp/en/amgenscholars",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "documents",
           "en": "Each of the two statement fields allows 3,000 characters including spaces. Explain your lab choice, learning goals and proposed project. Upload an official transcript and English proficiency evidence as PDFs.",
           "zh": "申请陈述分为两栏，每栏最多 3,000 个字符，空格也计入。说明选择实验室的理由、学习目标和拟研究的课题。正式成绩单和英语证明须以 PDF 提交。",
@@ -3963,6 +4195,14 @@
           "url": "https://www.kugd.k.kyoto-u.ac.jp/en/amgenscholars",
           "label": "Stipend or pay",
           "label_zh": "津贴与报酬"
+        },
+        {
+          "key": "cost",
+          "en": "If personal plans prevent arrival on Kyoto’s specified dates, you lose travel support. Arrange private health insurance and join the university liability plan on arrival.",
+          "zh": "因个人安排无法按学校指定日期抵达日本，将失去差旅支持。须自行安排私人医疗险，抵达后还要加入学校的责任险计划。",
+          "url": "https://www.kugd.k.kyoto-u.ac.jp/en/amgenscholars",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "funded-or-low-fee",
@@ -4092,6 +4332,14 @@
           "label_zh": "年龄与学籍"
         },
         {
+          "key": "selection",
+          "en": "You must stay enrolled in the same degree at the same university outside Japan through 24 August. Graduating or moving between degrees during the programme rules you out.",
+          "zh": "截至 8 月 24 日须一直在日本境外的原学校、原学位项目就读。期间毕业或转换学位阶段均不符合条件。",
+          "url": "https://www.sci.osaka-u.ac.jp/en/international-summer-program-isp/",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "documents",
           "en": "Upload the 2027 motivation and nomination/declaration forms, one recommendation, the previous academic year’s transcript and proof of English. Add Japanese proficiency evidence if applicable.",
           "zh": "上传 2027 年动机信表格、提名与声明表、一封推荐信、上一学年的成绩单和英语能力证明。如适用，还需提供日语能力证明。",
@@ -4114,6 +4362,14 @@
           "url": "https://www.sci.osaka-u.ac.jp/en/international-summer-program-isp/",
           "label": "Listed fee",
           "label_zh": "项目收费"
+        },
+        {
+          "key": "cost",
+          "en": "Dorms cost JPY 20,000–100,000 per month. Add JPY 5,000–10,000 total for commuting, about JPY 3,000 plus bank fees for insurance and about JPY 5,000 for the excursion.",
+          "zh": "宿舍每月 20,000 至 100,000 日元。另计全程通勤 5,000 至 10,000 日元、保险约 3,000 日元及转账费、参访约 5,000 日元。",
+          "url": "https://www.sci.osaka-u.ac.jp/en/international-summer-program-isp/",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "competitive-funding",
@@ -4653,6 +4909,14 @@
           "label_zh": "申请范围"
         },
         {
+          "key": "selection",
+          "en": "WashU accepts all STEM majors without prior machine learning experience. It especially encourages applicants with little access to research at their own college.",
+          "zh": "不限物理专业，各理工科专业均可申请，无需机器学习经验。校方尤其鼓励本校科研机会有限的学生申请。",
+          "url": "https://physics.washu.edu/reu",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "documents",
           "en": "Use Apply here in the How to Apply section to reach NSF ETAP. Submit the application form, an unofficial academic transcript and a personal statement by 15 February 2027.",
           "zh": "点击物理系页面 How to Apply 栏下的 Apply here 进入 NSF ETAP，申请截止日为 2027 年 2 月 15 日。请填写申请表，并准备非正式成绩单和个人陈述。",
@@ -4683,6 +4947,14 @@
           "url": "https://physics.washu.edu/reu",
           "label": "Travel",
           "label_zh": "差旅"
+        },
+        {
+          "key": "cost",
+          "en": "The stipend is $700 per week for ten weeks, or $7,000 in total. WashU covers travel separately and lists rooms near campus with free laundry.",
+          "zh": "十周津贴按每周 700 美元计算，合计 7,000 美元。学校另行承担差旅费，列出的近校住宿带免费洗衣设施。",
+          "url": "https://physics.washu.edu/reu",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "funded-or-low-fee",
@@ -4810,6 +5082,22 @@
           "url": "https://www.union.edu/me/engineering-reu-site",
           "label": "Age and enrolment",
           "label_zh": "年龄与学籍"
+        },
+        {
+          "key": "places",
+          "en": "Union College plans a cohort of ten undergraduates across all engineering projects, drawn from both two-year and four-year colleges.",
+          "zh": "所有工程课题合计招收 10 名本科生，面向两年制和四年制院校。",
+          "url": "https://www.union.edu/me/engineering-reu-site",
+          "label": "Places and quotas",
+          "label_zh": "本届名额"
+        },
+        {
+          "key": "selection",
+          "en": "Name your four preferred projects in a statement of up to two pages. Explain your preparation and why the programme’s entrepreneurship activities interest you.",
+          "zh": "在两页以内的个人陈述中列出最感兴趣的四个课题，说明已有准备和参加创业活动的动机。",
+          "url": "https://www.union.edu/me/engineering-reu-site",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
         },
         {
           "key": "documents",
@@ -4982,6 +5270,14 @@
           "label_zh": "推荐要求"
         },
         {
+          "key": "selection",
+          "en": "The project lead and faculty review applications together. Project matching considers both your preferences and the mentors’ choices. Offers require a reply by 30 March.",
+          "zh": "项目负责人和导师共同评审，分配课题时兼顾双方意愿。收到录取通知后须在 3 月 30 日或之前答复。",
+          "url": "https://www.uaa.alaska.edu/academics/college-of-engineering/departments/mechanical-engineering/reu.cshtml",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "pay",
           "en": "$650 per week · Final payment after submission of the research paper",
           "zh": "每周 $650，提交研究论文后发放最后一笔款项",
@@ -5012,6 +5308,14 @@
           "url": "https://www.uaa.alaska.edu/academics/college-of-engineering/departments/mechanical-engineering/reu.cshtml",
           "label": "Travel",
           "label_zh": "差旅"
+        },
+        {
+          "key": "cost",
+          "en": "Budget for travel above $930. The separate $350 research allowance goes directly to suppliers, and your last stipend payment follows submission of the final paper.",
+          "zh": "差旅超过 930 美元的部分需自行安排。另列的 350 美元研究经费直接付给供应商，最后一笔津贴在提交结项论文后发放。",
+          "url": "https://www.uaa.alaska.edu/academics/college-of-engineering/departments/mechanical-engineering/reu.cshtml",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "funded-or-low-fee",
@@ -5320,6 +5624,14 @@
           "label_zh": "申请范围"
         },
         {
+          "key": "selection",
+          "en": "Fields matches students with supervisors in groups of up to four. Check the prerequisites of your preferred project before applying.",
+          "zh": "每组最多 4 名学生，由项目方匹配指导老师。各课题对基础的要求不同，申请前要查阅目标课题的先修要求。",
+          "url": "https://www.fields.utoronto.ca/activities/26-27/FUSRP",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "documents",
           "en": "Submit the student form by 1 pm EST on 4 January 2027. Choose four projects and prepare a CV, a cover letter addressing all four choices and an official or unofficial transcript.",
           "zh": "学生申请表须在 2027 年 1 月 4 日北美东部标准时间 13 时前提交。选出四项课题，准备简历、逐项说明兴趣的申请信，以及正式或非正式成绩单。",
@@ -5342,6 +5654,14 @@
           "url": "https://www.fields.utoronto.ca/activities/26-27/FUSRP",
           "label": "Travel",
           "label_zh": "差旅"
+        },
+        {
+          "key": "cost",
+          "en": "Fields covers most travel and on-site expenses. Confirm your project’s location in Toronto or London, Ontario, and the uncovered balance before booking.",
+          "zh": "Fields 承担大部分差旅和在地费用。订票前确认课题在多伦多还是安大略省伦敦市，并问清还需自付哪些开支。",
+          "url": "https://www.fields.utoronto.ca/activities/26-27/FUSRP",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "funded-or-low-fee",
@@ -5789,6 +6109,14 @@
           "label_zh": "申请范围"
         },
         {
+          "key": "selection",
+          "en": "Utah says most admitted students have a GPA of at least 2.75. An associate degree graduate may join if enrolled for autumn 2027 towards a bachelor’s degree.",
+          "zh": "犹他大学称多数入选者的 GPA 至少为 2.75。取得副学士学位后，如已注册在 2027 年秋季继续攻读学士学位，仍可参加。",
+          "url": "https://atmos.utah.edu/get_involved/reu/how-to-apply.php",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "documents",
           "en": "Complete the REALM form, upload official transcripts and enter one referee. Utah lists the deadline as 13 February 2027, using the wording midnight Mountain time.",
           "zh": "请填完 REALM 申请表，上传正式成绩单并填写一位推荐人的信息。校方列出的截止时间是 2027 年 2 月 13 日美国山地时间午夜。",
@@ -5827,6 +6155,14 @@
           "url": "https://atmos.utah.edu/get_involved/reu/how-to-apply.php",
           "label": "Travel",
           "label_zh": "差旅"
+        },
+        {
+          "key": "cost",
+          "en": "The $6,000 stipend comes in three payments. Budget for round-trip travel above $1,000 and any extra housing costs for family members.",
+          "zh": "6,000 美元津贴分三次发放。往返交通超过 1,000 美元的部分，以及随行家属可能产生的额外住宿费，需要另留预算。",
+          "url": "https://atmos.utah.edu/get_involved/reu/how-to-apply.php",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "funded-or-low-fee",
@@ -5939,6 +6275,14 @@
           "label_zh": "申请范围"
         },
         {
+          "key": "selection",
+          "en": "Reviewers look for research, teamwork and technical skills. Shortlisted applicants have a roughly ten-minute online interview between mid-January and early February.",
+          "zh": "评审看重研究经历、团队合作和相关技术能力。入围者会在 1 月中旬至 2 月上旬参加约 10 分钟的线上面试。",
+          "url": "https://www.cuahsi.org/summer-institute/student-fellow-applications",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "documents",
           "en": "By 12 January 2027, complete the written questions and submit your unofficial transcript, advisor endorsement and one- or two-page CV detailing your education, experience and research focus.",
           "zh": "请于 2027 年 1 月 12 日前填写申请表中的开放题，提交非正式成绩单、导师支持信和一至两页简历。简历应说明教育背景、个人经历与当前研究方向。",
@@ -5961,6 +6305,14 @@
           "url": "https://www.cuahsi.org/summer-institute/student-fellow-applications",
           "label": "Travel",
           "label_zh": "差旅"
+        },
+        {
+          "key": "cost",
+          "en": "Visiting fellows receive a private bedroom in a shared suite and reimbursement for approved round-trip travel. You must arrange your own health insurance.",
+          "zh": "赴当地参加项目的学员可住合套宿舍的独立卧室，获批的往返交通费可报销。医疗保险须自行安排。",
+          "url": "https://www.cuahsi.org/summer-institute/student-fellow-applications",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "funded-or-low-fee",
@@ -6418,6 +6770,30 @@
       ],
       "application_brief": [
         {
+          "key": "places",
+          "en": "NAU expects about ten interns for summer 2027.",
+          "zh": "NAU 预计 2027 年暑期招收约 10 人。",
+          "url": "https://in.nau.edu/astro-reu/",
+          "label": "Places and quotas",
+          "label_zh": "本届名额"
+        },
+        {
+          "key": "selection",
+          "en": "Each mentor ranks potential students. NAU reconciles those lists before making offers. Previous research experience is optional.",
+          "zh": "各导师分别给愿意接收的申请人排序，项目方汇总排名后发出录取通知。没有科研经历也可申请。",
+          "url": "https://in.nau.edu/astro-reu/",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
+          "key": "history",
+          "en": "NAU's 2026 roster lists eight participants.",
+          "zh": "NAU 公布的 2026 年学员名单列出 8 人。",
+          "url": "https://in.nau.edu/astro-reu/",
+          "label": "Past cohorts",
+          "label_zh": "往届情况"
+        },
+        {
           "key": "documents",
           "en": "Upload your CV and undergraduate transcript as PDFs in NSF ETAP. An unofficial transcript is acceptable. In your statement, explain your research interests and why you chose NAU.",
           "zh": "简历和本科成绩单都须转为 PDF，通过 NSF ETAP 提交，成绩单可用非正式版本。个人陈述要写明研究兴趣和选择北亚利桑那大学的理由。",
@@ -6448,6 +6824,14 @@
           "url": "https://in.nau.edu/astro-reu/",
           "label": "Travel",
           "label_zh": "差旅"
+        },
+        {
+          "key": "cost",
+          "en": "NAU provides a $7,000 stipend and housing, covers tuition and fees for one credit, and reimburses up to $1,000 for travel. Budget for any excess fare.",
+          "zh": "NAU 提供 7,000 美元津贴和住宿，承担 1 个学分的学杂费。差旅报销上限为 1,000 美元，超出部分请另留预算。",
+          "url": "https://in.nau.edu/astro-reu/",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "funded-or-low-fee",
@@ -6870,6 +7254,22 @@
           "label_zh": "推荐要求"
         },
         {
+          "key": "places",
+          "en": "Perimeter expects about 30 students for its two-week school in 2027. Only a subset will also hold paid PSI Start internships.",
+          "zh": "Perimeter Institute 2027 年两周暑校预计招收约 30 人，其中只有部分学员还会获得带薪 PSI Start 实习机会。",
+          "url": "https://perimeterinstitute.ca/undergraduate-summer-programs",
+          "label": "Places and quotas",
+          "label_zh": "本届名额"
+        },
+        {
+          "key": "selection",
+          "en": "Applying for the research internship as well does not affect summer school selection. Perimeter assesses the materials you submit.",
+          "zh": "同时申请研究实习不会影响暑校录取。Perimeter Institute 根据提交的申请材料进行评选。",
+          "url": "https://perimeterinstitute.ca/training/undergraduate-summer-programs/frequently-asked-questions",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "accommodation",
           "en": "Housing provided for successful applicants",
           "zh": "录取者可获住宿",
@@ -6892,6 +7292,14 @@
           "url": "https://perimeterinstitute.ca/undergraduate-summer-programs",
           "label": "Travel",
           "label_zh": "差旅"
+        },
+        {
+          "key": "cost",
+          "en": "School participants who are not interns receive accommodation and travel support. The meal credit works at Black Hole Bistro and excludes weekends and holidays.",
+          "zh": "只参加暑校的学员可获住宿和差旅支持。餐补在 Black Hole Bistro 使用，不覆盖周末及节假日，需另留餐费。",
+          "url": "https://perimeterinstitute.ca/training/undergraduate-summer-programs/frequently-asked-questions",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "funded-or-low-fee",
@@ -7840,6 +8248,22 @@
       ],
       "application_brief": [
         {
+          "key": "places",
+          "en": "UAH and NASA’s Marshall Space Flight Center plan to invite nine undergraduates to Huntsville for the ten-week 2027 programme.",
+          "zh": "2027 年，阿拉巴马大学亨茨维尔分校与 NASA 马歇尔航天飞行中心计划合计邀请 9 名本科生参加十周项目。",
+          "url": "https://www.uah.edu/cspar/reu",
+          "label": "Places and quotas",
+          "label_zh": "本届名额"
+        },
+        {
+          "key": "selection",
+          "en": "You must be at least 18 when the programme begins. UAH looks for full-time STEM undergraduates with a GPA of 2.75 or higher.",
+          "zh": "开始时须年满 18 岁。学校面向全日制理工科本科生，列出的 GPA 要求为 2.75 或以上。",
+          "url": "https://www.uah.edu/cspar/reu",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "documents",
           "en": "Complete the NSF ETAP profile and registration form, then answer the programme’s essay questions. Upload a résumé of up to two pages and your academic records as PDFs.",
           "zh": "请先在 NSF ETAP 建立个人档案并填写注册表，再回答项目的几道短文题。简历最多两页，简历和学业记录都要以 PDF 格式上传。",
@@ -7854,6 +8278,14 @@
           "url": "https://www.uah.edu/cspar/reu",
           "label": "References",
           "label_zh": "推荐要求"
+        },
+        {
+          "key": "cost",
+          "en": "Food and daily expenses come out of the $7,000 stipend. Shared campus housing and a travel allowance are separate. Bring your own sheets and towels.",
+          "zh": "7,000 美元津贴包含餐费和日常生活费。另提供校内合住宿舍和交通补助，床单及毛巾须自备。",
+          "url": "https://www.uah.edu/cspar/reu",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "funded-or-low-fee",
@@ -7987,6 +8419,14 @@
           "label_zh": "年龄与学籍"
         },
         {
+          "key": "selection",
+          "en": "Use the two to three paragraphs on a past project to explain your role, the problem you tackled and the result. Reviewers look for initiative and responsibility.",
+          "zh": "用两到三段介绍一个做过的项目，交代自己的职责、解决的问题和最终结果。评审尤其关注主动性和责任感。",
+          "url": "https://engineering.oregonstate.edu/research/CoRIS/reu-robots-real-world",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "documents",
           "en": "Apply through NSF ETAP by 11.59 pm Eastern time on 10 February 2027. Upload your CV or résumé and transcript. List every college attended, rate each project on the three-point scale and assess your skills.",
           "zh": "美国东部时间 2027 年 2 月 10 日 23 时 59 分前通过 NSF ETAP 申请。上传简历和成绩单，列出所有就读过的高校，按三级量表标明对各组课题的兴趣，并自评相关技能。",
@@ -8033,6 +8473,14 @@
           "url": "https://engineering.oregonstate.edu/research/CoRIS/reu-robots-real-world",
           "label": "Travel",
           "label_zh": "差旅"
+        },
+        {
+          "key": "cost",
+          "en": "Travel support is $600 for the round trip. Students whose permanent address is within 30 miles of campus may be ineligible for campus housing.",
+          "zh": "往返交通补助合计 600 美元。家庭常住地址距校区 30 英里以内的学生，可能无法获得校内住宿。",
+          "url": "https://engineering.oregonstate.edu/research/CoRIS/reu-robots-real-world",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "funded-or-low-fee",
@@ -8152,6 +8600,14 @@
           "label_zh": "资助资格"
         },
         {
+          "key": "selection",
+          "en": "FSU requires at least a B in each prerequisite course. Check your grades across the full calculus sequence, linear algebra and ordinary differential equations.",
+          "zh": "微积分系列课程、线性代数和常微分方程均须达到 B 或以上。核对成绩单时要逐门查看。",
+          "url": "https://artsandsciences.fsu.edu/event/reu-2027-applied-mathematics-real-world-applications",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "documents",
           "en": "Submit a CV, a cover letter and unofficial transcripts through MathPrograms by 31 January 2027. Combine records from every institution where you took undergraduate courses into one PDF.",
           "zh": "2027 年 1 月 31 日截止前通过 MathPrograms 提交简历、申请信和非正式成绩单。把所有曾修读本科课程的学校出具的成绩单合并为一个 PDF。",
@@ -8174,6 +8630,14 @@
           "url": "https://artsandsciences.fsu.edu/event/reu-2027-applied-mathematics-real-world-applications",
           "label": "Stipend or pay",
           "label_zh": "津贴与报酬"
+        },
+        {
+          "key": "cost",
+          "en": "Shared campus housing is free. The $500 meal credit averages $62.50 a week over eight weeks. Travel reimbursement has a separate $500 round-trip cap.",
+          "zh": "校内合住公寓免费。校内餐费补助共 500 美元，按八周平均每周 62.50 美元。往返交通费另行报销，上限为 500 美元。",
+          "url": "https://artsandsciences.fsu.edu/event/reu-2027-applied-mathematics-real-world-applications",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "funded-or-low-fee",
@@ -8714,6 +9178,22 @@
           "label_zh": "推荐要求"
         },
         {
+          "key": "selection",
+          "en": "The department usually gives the reference the most weight. Ask someone who has seen how you learn, work independently and respond to feedback.",
+          "zh": "院系通常最看重推荐信。优先邀请熟悉你学习过程、独立工作能力和采纳反馈情况的老师撰写。",
+          "url": "https://www.astro.wisc.edu/reu-application-information/",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
+          "key": "history",
+          "en": "The 2026 results page lists eight students. This count describes last summer’s published work. The 2027 cohort may differ.",
+          "zh": "2026 年成果页列出了 8 名学生。这是往届公开记录，2027 年的实际人数可能不同。",
+          "url": "https://www.astro.wisc.edu/undergraduate-program/uw-madison-reu-program/2026-reu-results/",
+          "label": "Past cohorts",
+          "label_zh": "往届情况"
+        },
+        {
           "key": "pay",
           "en": "Stipend and food allowance combined $7,800",
           "zh": "津贴与餐补合计 $7,800",
@@ -9045,6 +9525,22 @@
           "label_zh": "年龄与学籍"
         },
         {
+          "key": "places",
+          "en": "Montana State’s electrical and computer engineering groups expect to offer about six to ten summer research positions in 2027.",
+          "zh": "蒙大拿州立大学电气与计算机工程系各课题组预计在 2027 年暑期合计提供约 6 至 10 个研究名额。",
+          "url": "https://ece.montana.edu/research/ece_reu/",
+          "label": "Places and quotas",
+          "label_zh": "本届名额"
+        },
+        {
+          "key": "selection",
+          "en": "You must have at least one academic term left after the programme. Explain how a first research experience would help you prepare for graduate study or research work.",
+          "zh": "参加完项目后须至少还剩一个学期。申请时说明这段入门研究经历如何帮助你准备读研或从事研究工作。",
+          "url": "https://ece.montana.edu/research/ece_reu/",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "documents",
           "en": "Search NSF ETAP for “Our sustainable future” and check that the listing names Montana State ECE. Rank the projects in the application. The selectors consider your top three choices.",
           "zh": "在 NSF ETAP 搜索“Our sustainable future”，核对条目中是否写有 Montana State ECE。申请时须排列课题志愿，评审会考虑前三项。",
@@ -9059,6 +9555,14 @@
           "url": "https://ece.montana.edu/research/ece_reu/",
           "label": "Stipend or pay",
           "label_zh": "津贴与报酬"
+        },
+        {
+          "key": "cost",
+          "en": "The $7,000 stipend comes with a separate $1,000 for meals, residence hall accommodation and travel to and from Bozeman.",
+          "zh": "除 7,000 美元津贴外，项目另提供 1,000 美元餐补、学生宿舍，并承担往返博兹曼的交通费用。",
+          "url": "https://ece.montana.edu/research/ece_reu/",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "funded-or-low-fee",
@@ -9310,6 +9814,14 @@
           "label_zh": "申请范围"
         },
         {
+          "key": "selection",
+          "en": "SFI generally prioritises students entering their third or fourth year. Prior research is optional. Finalists attend a short individual Zoom interview.",
+          "zh": "通常优先考虑即将升入四年制本科大三或大四的学生。无需已有科研经历，入围者参加简短的一对一 Zoom 面试。",
+          "url": "https://santafe.edu/engage/learn/programs/undergraduate-complexity-research/applying",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "documents",
           "en": "Submit a current CV, responses to both research questions including a short project proposal, and one unofficial transcript from each college or university you have attended.",
           "zh": "准备最新简历，回答两道研究问题，其中一项是简短的课题计划。每所曾就读的高校都要提供一份成绩单，可用非正式版本。",
@@ -9348,6 +9860,14 @@
           "url": "https://santafe.edu/engage/learn/programs/undergraduate-complexity-research",
           "label": "Meals",
           "label_zh": "餐食"
+        },
+        {
+          "key": "cost",
+          "en": "SFI does not reimburse visa costs or travel to visa appointments. Make sure your health insurance covers the entire US stay.",
+          "zh": "签证相关费用及前往办理签证的交通费均不报销。请确认医疗保险覆盖在美国停留的整个期间。",
+          "url": "https://santafe.edu/engage/learn/programs/undergraduate-complexity-research/faq",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "funded-or-low-fee",
@@ -12964,6 +13484,14 @@
           "label_zh": "资助资格"
         },
         {
+          "key": "selection",
+          "en": "The academy seeks early-stage researchers, usually doctoral students. Working English is required. German is optional. Allow time for a project summary of about ten pages.",
+          "zh": "面向研究初期的学生，通常为博士生。须能使用英语开展学术交流，不要求德语。需预留时间撰写约 10 页的项目概要。",
+          "url": "https://www.lhlt.mpg.de/4831986/summer-academy-2027",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "documents",
           "en": "Email your CV, a motivation letter and a project summary of about ten pages to summeracademy@lhlt.mpg.de by 5 February 2027.",
           "zh": "请在 2027 年 2 月 5 日前将简历、动机信和约十页的研究项目概要发送至 summeracademy@lhlt.mpg.de。",
@@ -12986,6 +13514,14 @@
           "url": "https://www.lhlt.mpg.de/4831986/summer-academy-2027",
           "label": "Travel",
           "label_zh": "差旅"
+        },
+        {
+          "key": "cost",
+          "en": "The academy waives participation fees and provides accommodation. Plan to pay for travel unless awarded one of the limited hardship scholarships.",
+          "zh": "免参加费并提供住宿。仅有少量面向经济困难者的差旅奖学金，获批前请按往返交通自费安排。",
+          "url": "https://www.lhlt.mpg.de/4831986/summer-academy-2027",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "competitive-funding",
@@ -13124,6 +13660,22 @@
           "label_zh": "申请材料与表格"
         },
         {
+          "key": "places",
+          "en": "About 20–25 students at partner universities can get DAAD travel and lodging support. Admission alone does not secure this funding.",
+          "zh": "DAAD 预计为约 20 至 25 名合作院校学生提供差旅和住宿资助。就读于合作院校的学生也可能收到无资助的录取通知。",
+          "url": "https://hi-cs.eu/summer/",
+          "label": "Places and quotas",
+          "label_zh": "本届名额"
+        },
+        {
+          "key": "selection",
+          "en": "Partner university students have priority even for unfunded places. Reviewers look for motivation and potential. No previous research is required.",
+          "zh": "即使是无资助名额，合作院校学生也有优先权。评审看重申请动机与发展潜力，不要求已有研究经历。",
+          "url": "https://hi-cs.eu/summer/",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "fee",
           "en": "Tuition covered for all participants · No application fee",
           "zh": "所有参与者免学费和申请费",
@@ -13154,6 +13706,14 @@
           "url": "https://hi-cs.eu/summer/",
           "label": "Travel",
           "label_zh": "差旅"
+        },
+        {
+          "key": "cost",
+          "en": "Everyone attends tuition-free. Budget for meals even with DAAD funding. Without the award you also pay for travel and accommodation.",
+          "zh": "所有学员免学费。获 DAAD 资助者仍需自付餐费，未获资助者还要承担差旅和住宿。",
+          "url": "https://hi-cs.eu/summer/",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "competitive-funding",
@@ -13272,6 +13832,22 @@
           "label_zh": "年龄与学籍"
         },
         {
+          "key": "selection",
+          "en": "Name up to three groups in your chosen research area and explain each choice. Placement depends on your background, interests and supervisor availability.",
+          "zh": "可在所选研究方向内列出至多三个意向课题组，并逐一解释原因。分组还取决于你的背景、兴趣和导师能否接收。",
+          "url": "https://www.mcqst.de/support/summer-bachelor-program/index.html",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
+          "key": "history",
+          "en": "MCQST selected 16 students from nearly 300 applications in 2023.",
+          "zh": "2023 年，MCQST 从近 300 份申请中选出 16 名学员。",
+          "url": "https://www.mcqst.de/news-and-events/news/a-quantum-summer-in-munich.html",
+          "label": "Past cohorts",
+          "label_zh": "往届情况"
+        },
+        {
           "key": "documents",
           "en": "Upload a CV, a motivation letter of one page or less, your university transcript and your secondary school diploma or equivalent. For documents outside English or German, combine each original and translation.",
           "zh": "上传简历、不超过一页的动机信、大学成绩单及高中毕业证或同等证明。原件若不是英语或德语，须将原件与英文译件合为一个文件上传。",
@@ -13294,6 +13870,14 @@
           "url": "https://www.mcqst.de/support/summer-bachelor-program/index.html",
           "label": "Listed fee",
           "label_zh": "项目收费"
+        },
+        {
+          "key": "cost",
+          "en": "The €220 fee is non-refundable. Eligible travel is reimbursed after completion, up to €400 for students enrolled in the European Higher Education Area and €1,400 elsewhere.",
+          "zh": "项目费 220 欧元，不退费。完成项目后按实际合规差旅费报销，在欧洲高等教育区内高校就读的上限为 400 欧元，区外为 1,400 欧元。",
+          "url": "https://www.mcqst.de/support/summer-bachelor-program/index.html",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "funded-or-low-fee",
@@ -13998,6 +14582,14 @@
       ],
       "application_brief": [
         {
+          "key": "selection",
+          "en": "In up to 500 words, connect the school to your current studies and explain what you aim to gain. Uppsala students are especially encouraged to apply.",
+          "zh": "用不超过 500 词说明参课动机、课程与当前学业的联系和预期收获。主办方尤其鼓励乌普萨拉大学学生申请。",
+          "url": "https://centerforthehumanpast.se/index.php/education/glad2026-27/glad-summer-school-2027/",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "documents",
           "en": "Use the registration form on the GLAD page by 1 March. In up to 500 words, explain why you want to attend, how the school fits your current studies and what you hope to gain.",
           "zh": "请在 3 月 1 日前通过 GLAD 官网的报名表提交动机信。全文不超过 500 词，说明为什么想来、课程与当前学业有什么联系，以及你期待获得什么。",
@@ -14012,6 +14604,14 @@
           "url": "https://centerforthehumanpast.se/index.php/education/glad2026-27/glad-summer-school-2027/",
           "label": "Listed fee",
           "label_zh": "项目收费"
+        },
+        {
+          "key": "cost",
+          "en": "There is no course fee. The school lists travel and accommodation grants for only a limited number of students from Ghent and Tartu.",
+          "zh": "所有学生均免课程费。官网列出的差旅和住宿资助仅面向少数来自根特和塔尔图的学生。",
+          "url": "https://centerforthehumanpast.se/index.php/education/glad2026-27/glad-summer-school-2027/",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "funded-or-low-fee",
@@ -14129,6 +14729,14 @@
           "label_zh": "申请范围"
         },
         {
+          "key": "selection",
+          "en": "You need citizenship of an ESA member state, an associate member or Canada and little or no relevant work experience. ESA considers first-time participants where possible.",
+          "zh": "申请人须为欧洲航天局成员国、准成员国或加拿大国民，且相关工作经验很少或尚无经验。评审会尽量给首次参加者机会。",
+          "url": "https://education.esa.int/apply-for-the-first-edition-of-the-climate-action-training-course/",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "documents",
           "en": "Submit through ESA Learn by 23:55 CET on 24 January 2027. Prepare a one-page motivation letter and a Europass CV of up to two pages, both in English PDF format without images.",
           "zh": "申请于 2027 年 1 月 24 日中欧时间 23:55 截止。在 ESA Learn 提交英文动机信和 Europass 格式的英文简历。动机信最多一页，简历最多两页，均须为无图片的 PDF。",
@@ -14167,6 +14775,14 @@
           "url": "https://education.esa.int/apply-for-the-first-edition-of-the-climate-action-training-course/",
           "label": "Travel",
           "label_zh": "差旅"
+        },
+        {
+          "key": "cost",
+          "en": "ESA covers meals and lodging for the full course and up to €350 for travel to Belgium. Allow for any fare above the cap.",
+          "zh": "全程参加者的住宿和餐食由欧洲航天局承担。前往比利时的交通资助上限为 350 欧元，较高票价的差额要另作预算。",
+          "url": "https://education.esa.int/apply-for-the-first-edition-of-the-climate-action-training-course/",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "funded-or-low-fee",
@@ -14744,6 +15360,22 @@
       ],
       "application_brief": [
         {
+          "key": "places",
+          "en": "The school admits 30 participants. Three travel grants of up to €1,000 each are available to participants from low- and middle-income countries.",
+          "zh": "共招收 30 人。另有 3 份差旅补助，每份最高 1,000 欧元，面向来自低收入和中等收入国家的学员。",
+          "url": "https://www.pph.uni-bayreuth.de/de/Veranstaltungen/Spring-School-2027/index.html",
+          "label": "Places and quotas",
+          "label_zh": "本届名额"
+        },
+        {
+          "key": "selection",
+          "en": "Master’s and PhD students in any discipline can apply worldwide. Request a travel grant with the main application if eligible.",
+          "zh": "全球各学科的硕士生和博士生均可申请。符合条件的申请人可在报名时一并申请差旅补助。",
+          "url": "https://www.pph.uni-bayreuth.de/de/Veranstaltungen/Spring-School-2027/index.html",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "documents",
           "en": "Apply through the administration site linked under Applications by 15 January 2027. Participants from low- and middle-income countries can request a travel stipend alongside the application.",
           "zh": "从官网 Applications 栏进入报名平台，截止日为 2027 年 1 月 15 日。来自低收入和中等收入国家的参与者，可在报名时一并申请差旅补助。",
@@ -14774,6 +15406,14 @@
           "url": "https://www.pph.uni-bayreuth.de/de/Veranstaltungen/Spring-School-2027/index.html",
           "label": "Travel",
           "label_zh": "差旅"
+        },
+        {
+          "key": "cost",
+          "en": "The €100 fee covers lunch, snacks, coffee and one dinner. Accommodation costs extra even if you arrange shared housing with other participants.",
+          "zh": "100 欧元参加费含午餐、点心、咖啡及一次晚餐。住宿需另付费，与其他学员合住也要单独预算。",
+          "url": "https://www.pph.uni-bayreuth.de/de/Veranstaltungen/Spring-School-2027/index.html",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "competitive-funding",
@@ -15122,6 +15762,14 @@
           "label_zh": "申请材料与表格"
         },
         {
+          "key": "selection",
+          "en": "PhD students at ECSR member institutions have priority. Include a paper abstract of up to 500 words, a research summary of up to three pages and a one-page CV.",
+          "zh": "ECSR 成员机构的博士生优先。申请需提交不超过 500 词的论文摘要、至多三页的研究简介和一页简历。",
+          "url": "https://www.nasp.eu/training/other-training-activities/spring-summer-schools/2027-ecsr-cca-nasp-spring-school-cfa.html",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "fee",
           "en": "No participation fee",
           "zh": "免参与费",
@@ -15152,6 +15800,14 @@
           "url": "https://www.nasp.eu/training/other-training-activities/spring-summer-schools/2027-ecsr-cca-nasp-spring-school-cfa.html",
           "label": "Travel",
           "label_zh": "差旅"
+        },
+        {
+          "key": "cost",
+          "en": "The school covers hotel accommodation, all lunches and one group dinner. You pay for travel to and from Turin and the remaining dinners.",
+          "zh": "免参加费，含酒店住宿、全部午餐和一次集体晚餐。往返都灵的交通及其余晚餐需自付。",
+          "url": "https://www.nasp.eu/training/other-training-activities/spring-summer-schools/2027-ecsr-cca-nasp-spring-school-cfa.html",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "funded-or-low-fee",
@@ -15409,6 +16065,22 @@
           "label_zh": "英语说明"
         },
         {
+          "key": "places",
+          "en": "The scientific committee selects 20 participants. Early-career researchers can receive places left open after PhD students are considered.",
+          "zh": "科学委员会选拔 20 名学员。优先录取博士生，名额有余时才考虑职业早期研究人员。",
+          "url": "https://orlog.simor.ntua.gr/index.php/phd-school-2027",
+          "label": "Places and quotas",
+          "label_zh": "本届名额"
+        },
+        {
+          "key": "selection",
+          "en": "You should come from or study in a EURO member society country. Applicants in PhD years one or two and those without previous EURO PhD school support have priority.",
+          "zh": "申请人应来自 EURO 成员学会所在国或在当地就读。博士一、二年级学生及此前未获 EURO 博士学校资助者优先。",
+          "url": "https://orlog.simor.ntua.gr/index.php/phd-school-2027",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "documents",
           "en": "By 22 February, email your application letter, CV, supervisor’s recommendation and English evidence to phdssc2027@mail.ntua.gr. Use the subject “PhD School application SustSC2027”.",
           "zh": "2 月 22 日前将申请信、简历、导师推荐信和英语证明发至 phdssc2027@mail.ntua.gr，主题写“PhD School application SustSC2027”。",
@@ -15455,6 +16127,14 @@
           "url": "https://orlog.simor.ntua.gr/index.php/phd-school-2027",
           "label": "Travel",
           "label_zh": "差旅"
+        },
+        {
+          "key": "cost",
+          "en": "The €75 fee covers lodging, meals during the school and local transport for activities. Budget separately for travel to Greece, airport transfers and insurance.",
+          "zh": "75 欧元含住宿、上课期间的餐食及校方活动交通。赴希腊的交通费、机场接送及保险需另作预算。",
+          "url": "https://orlog.simor.ntua.gr/index.php/phd-school-2027",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "funded-or-low-fee",
@@ -16086,6 +16766,22 @@
           "label_zh": "申请材料与表格"
         },
         {
+          "key": "places",
+          "en": "Up to 50 people can attend in person. The limit applies to the on-site group only.",
+          "zh": "现场班最多 50 人。这个名额上限仅适用于线下参加者。",
+          "url": "https://tbae.tubitak.gov.tr/astronomy-data-analysis-school/",
+          "label": "Places and quotas",
+          "label_zh": "本届名额"
+        },
+        {
+          "key": "selection",
+          "en": "Related-field master’s students, PhD students and postdocs have priority for on-site places. An optional reference letter also gives applicants priority.",
+          "zh": "相关领域的硕士生、博士生和博士后申请线下名额时优先。推荐信虽非必交，提交者也会优先考虑。",
+          "url": "https://tbae.tubitak.gov.tr/astronomy-data-analysis-school/",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "references",
           "en": "A recommendation letter is optional. Applicants who provide one get priority for an in-person place. Submit it with your application or ask your referee to email tbae.iletisim@tubitak.gov.tr.",
           "zh": "推荐信为选交材料，附信者在现场录取时有优先权。可以随申请提交，也可由推荐人直接发至 tbae.iletisim@tubitak.gov.tr。",
@@ -16108,6 +16804,14 @@
           "url": "https://tbae.tubitak.gov.tr/astronomy-data-analysis-school/",
           "label": "Travel",
           "label_zh": "差旅"
+        },
+        {
+          "key": "cost",
+          "en": "International students admitted to the on-site school receive free lodging and pay their own travel. Domestic transport support is limited to buses and trains in Türkiye.",
+          "zh": "国际学员录取到现场班后享受免费住宿，交通自理。官网提到的境内交通补助仅涵盖土耳其境内的巴士和火车票。",
+          "url": "https://tbae.tubitak.gov.tr/astronomy-data-analysis-school/",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "funded-or-low-fee",
@@ -16685,6 +17389,30 @@
       ],
       "application_brief": [
         {
+          "key": "places",
+          "en": "Waterloo offers 30 places for the 2027 undergraduate school.",
+          "zh": "滑铁卢大学 2027 年本科暑校设 30 个名额。",
+          "url": "https://uwaterloo.ca/institute-for-quantum-computing/outreach/useqip",
+          "label": "Places and quotas",
+          "label_zh": "本届名额"
+        },
+        {
+          "key": "selection",
+          "en": "The main audience is undergraduates about a year from graduation. Apply by 3 January 2027. Referees have until 6 January, but late applications are rejected.",
+          "zh": "主要面向距本科毕业约一年的学生。申请须在 2027 年 1 月 3 日或之前提交，推荐材料可交至 1 月 6 日。申请本身逾期不受理。",
+          "url": "https://uwaterloo.ca/institute-for-quantum-computing/outreach/useqip",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
+          "key": "history",
+          "en": "Waterloo reports that 27 students attended the 2025 school.",
+          "zh": "滑铁卢大学的回顾显示，2025 届实际有 27 名学生参加。",
+          "url": "https://uwaterloo.ca/institute-for-quantum-computing/outreach/useqip",
+          "label": "Past cohorts",
+          "label_zh": "往届情况"
+        },
+        {
           "key": "documents",
           "en": "Prepare a CV, a cover letter addressed to the USEQIP Committee and your latest unofficial transcript. Use one application and one letter if you also want a URA. Explain both choices in the letter.",
           "zh": "准备简历、写给 USEQIP 委员会的申请信和最新的非正式成绩单。同时申请 URA 时只交一份表格，在同一封信中分别解释为什么想参加暑校和暑研。",
@@ -16715,6 +17443,14 @@
           "url": "https://uwaterloo.ca/institute-for-quantum-computing/outreach/useqip",
           "label": "Travel",
           "label_zh": "差旅"
+        },
+        {
+          "key": "cost",
+          "en": "Bursaries up to CAD 1,500 cover travel within Canada only. International travel support depends on a MITACS research internship award.",
+          "zh": "最高 1,500 加元的差旅助学金只覆盖加拿大境内行程。国际差旅支持与 MITACS 研究实习资助挂钩。",
+          "url": "https://uwaterloo.ca/institute-for-quantum-computing/outreach/useqip/faq",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "competitive-funding",
@@ -16931,6 +17667,14 @@
       ],
       "application_brief": [
         {
+          "key": "selection",
+          "en": "To seek financial support, include a statement of need with your application. Students living in low-income or lower-middle-income countries have priority for grants.",
+          "zh": "申请资助须随报名材料提交经济需求说明。评选资助时，居住在低收入或中低收入国家的学生优先。",
+          "url": "https://viennaglobalforum.org/summer-school/",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "documents",
           "en": "Email your CV and motivation letter to info@viennaglobalforum.org by 31 March 2027. To request travel or accommodation support, include a statement explaining your financial circumstances and need.",
           "zh": "请在 2027 年 3 月 31 日截止前，将简历和动机信发至 info@viennaglobalforum.org。申请交通或住宿补助时，请在同一封邮件中附上经济情况说明，写清需要资助的原因。",
@@ -16961,6 +17705,14 @@
           "url": "https://viennaglobalforum.org/summer-school/",
           "label": "Travel",
           "label_zh": "差旅"
+        },
+        {
+          "key": "cost",
+          "en": "Students pay no tuition. Budget for travel and lodging. A limited number of grants cover up to €500 toward these expenses.",
+          "zh": "学生免学费，差旅和住宿原则上自理。针对这两项开支的补助名额有限，每份最高 500 欧元。",
+          "url": "https://viennaglobalforum.org/summer-school/",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "competitive-funding",
@@ -17067,6 +17819,22 @@
       ],
       "application_brief": [
         {
+          "key": "selection",
+          "en": "The committee reviews the 400-word motivation statement and draws up a waiting list. To request a bursary, explain your need in up to 200 words on the same form.",
+          "zh": "委员会审阅 400 词的动机陈述并安排候补名单。若需助学金，请在同一张报名表中另用不超过 200 词说明具体原因。",
+          "url": "https://www.pastnetworks.net/application/",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
+          "key": "history",
+          "en": "The 2027 call reports an acceptance rate of about 30% over the three previous editions. This historical figure cannot predict an individual outcome.",
+          "zh": "2027 年招生公告显示，此前三届的录取率约为 30%。这是往届统计，不能据此推算个人录取概率。",
+          "url": "https://www.pastnetworks.net/application/",
+          "label": "Past cohorts",
+          "label_zh": "往届情况"
+        },
+        {
           "key": "documents",
           "en": "Apply online by 25 January 2027. In 400 words, explain why you want to study networks in the human past at this school and what you hope to gain. The organisers do not request a CV or supporting files.",
           "zh": "2027 年 1 月 25 日截止前在线填表，用 400 词说明为何想参加这所历史网络分析暑校，以及你希望从中获得什么。无需提交简历或其他证明材料。",
@@ -17081,6 +17849,14 @@
           "url": "https://www.pastnetworks.net/application/",
           "label": "Listed fee",
           "label_zh": "项目收费"
+        },
+        {
+          "key": "cost",
+          "en": "After an offer, pay €85 by bank transfer for four lunches to confirm your place. Budget for travel and lodging while awaiting any €85–€300 bursary.",
+          "zh": "获录取后须银行转账支付四顿午餐共 85 欧元，才能确认名额。85 至 300 欧元的助学金尚未获批时，仍需按自付差旅和住宿安排预算。",
+          "url": "https://www.pastnetworks.net/application/",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "competitive-funding",
@@ -17471,6 +18247,22 @@
           "label_zh": "英语说明"
         },
         {
+          "key": "places",
+          "en": "NIOZ caps enrolment at 36. If oversubscribed, the course gives priority to first- and second-year master’s students.",
+          "zh": "最多招收 36 人。申请人数超过名额时，硕士一、二年级学生优先。",
+          "url": "https://www.nioz.nl/en/about-nioz/education/marine-masters-summer-course",
+          "label": "Places and quotas",
+          "label_zh": "本届名额"
+        },
+        {
+          "key": "selection",
+          "en": "You need EU, EEA or Swiss citizenship, or a Dutch residence permit for study at a Dutch university during the course. The committee also reviews your motivation.",
+          "zh": "须具备欧盟、欧洲经济区国家或瑞士国籍，或在课程期间持有在荷兰大学学习的荷兰居留许可。评审还会考虑申请动机。",
+          "url": "https://www.nioz.nl/en/about-nioz/education/marine-masters-summer-course",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "documents",
           "en": "Complete the form in the Course enrolment section by 31 March. All applicants must explain their motivation in the form. The selectors consider this alongside the entry requirements.",
           "zh": "3 月 31 日前从官网 Course enrolment 栏打开表格，每位申请人都要填写参加动机。评审时会结合动机和入学条件做决定。",
@@ -17501,6 +18293,14 @@
           "url": "https://www.nioz.nl/en/about-nioz/education/marine-masters-summer-course",
           "label": "Meals",
           "label_zh": "餐食"
+        },
+        {
+          "key": "cost",
+          "en": "The €530 charge covers shared accommodation and meals on Texel. Students clean their own quarters. Only vegetarian and vegan meals are served.",
+          "zh": "530 欧元含特塞尔岛的多人间住宿及餐费，学员自行打扫住处。餐食只提供素食和纯素食。",
+          "url": "https://www.nioz.nl/en/about-nioz/education/marine-masters-summer-course",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "verified-self-funded",
@@ -17612,6 +18412,22 @@
           "url": "https://slmath-production-assets.sfo3.digitaloceanspaces.com/ckeditor_assets/attachments/3315/SLMath_Flyer_-_Summer_Graduate_Schools_2027_-_Nov_30_Update.pdf#page=1",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "places",
+          "en": "SLMath expects to fund at most one student per institution for this school. This limit concerns funding, not total attendance.",
+          "zh": "SLMath 预计本课程每所院校最多可资助 1 人。这一限制只针对资助名额。",
+          "url": "https://www.slmath.org/summer-schools/1181",
+          "label": "Places and quotas",
+          "label_zh": "本届名额"
+        },
+        {
+          "key": "selection",
+          "en": "A course in measure-theoretic probability is expected. For quantum field theory, aim for the level of a first graduate probability course.",
+          "zh": "需系统学过以测度论为基础的概率论。量子场论部分要求达到研究生第一门概率论课程的水平。",
+          "url": "https://www.slmath.org/summer-schools/1181",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
         },
         {
           "key": "documents",
@@ -18036,6 +18852,14 @@
           "url": "https://www.ictp-saifr.org/claf-saifr-lasnpa2027/",
           "label": "Travel",
           "label_zh": "差旅"
+        },
+        {
+          "key": "cost",
+          "en": "No registration fee. Travel and local expense grants are limited. Wait for confirmation of accommodation support before assuming the hotel is covered.",
+          "zh": "免注册费。差旅及当地开支补助有限，收到住宿支持确认后再从预算中扣除酒店费用。",
+          "url": "https://www.ictp-saifr.org/claf-saifr-lasnpa2027/",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "competitive-funding",
@@ -18142,6 +18966,14 @@
           "label_zh": "申请范围"
         },
         {
+          "key": "selection",
+          "en": "Interviews for shortlisted applicants run on a rolling basis. NUS gives priority to countries underrepresented in its graduate programmes.",
+          "zh": "入围后分批面试。NUS 优先考虑来自其研究生项目中生源较少国家的申请人。",
+          "url": "https://www.comp.nus.edu.sg/programmes/pg/events/res-internship/",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "documents",
           "en": "Use the 2027 SRI application form linked by NUS Computing. Indicate research preferences for faculty matching and submit by 15 January 2027. Shortlisted applicants interview on a rolling basis.",
           "zh": "通过新加坡国立大学计算机学院官网链接进入 2027 年 SRI 申请表，填写研究方向偏好供匹配导师，并在 2027 年 1 月 15 日截止前交表。入围者滚动面试。",
@@ -18156,6 +18988,14 @@
           "url": "https://www.comp.nus.edu.sg/programmes/pg/events/res-internship/",
           "label": "Stipend or pay",
           "label_zh": "津贴与报酬"
+        },
+        {
+          "key": "cost",
+          "en": "Arrange your own accommodation in Singapore. Check minimum stays before budgeting the conditional SGD 500 weekly scholarship over ten weeks.",
+          "zh": "需自行在新加坡安排住宿，先核对最短租期。满足项目要求可获每周 500 新元奖学金，共十周。",
+          "url": "https://www.comp.nus.edu.sg/programmes/pg/events/res-internship/",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "competitive-funding",
@@ -18405,6 +19245,22 @@
           "url": "https://www.unis.no/courses/ag-218-international-bachelor-permafrost-summer-field-school/",
           "label": "Age and enrolment",
           "label_zh": "年龄与学籍"
+        },
+        {
+          "key": "places",
+          "en": "The course lists a minimum of 10 students and a maximum of 20.",
+          "zh": "项目最低开班人数为 10 人，上限 20 人。",
+          "url": "https://www.unis.no/courses/ag-218-international-bachelor-permafrost-summer-field-school/",
+          "label": "Places and quotas",
+          "label_zh": "本届名额"
+        },
+        {
+          "key": "selection",
+          "en": "Check your transcript for 60 ECTS in natural sciences, including 30 in geology or geosciences. Check the bachelor's enrolment or degree approval requirement.",
+          "zh": "核对成绩单是否有 60 个欧洲学分的自然科学课程，其中至少 30 个属于地质或地球科学。另须满足本科在读或课程纳入现有培养计划的要求。",
+          "url": "https://www.unis.no/courses/ag-218-international-bachelor-permafrost-summer-field-school/",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
         },
         {
           "key": "documents",
@@ -18783,6 +19639,14 @@
       ],
       "application_brief": [
         {
+          "key": "places",
+          "en": "ETH expects a group of 40–50. Only a limited share is open to applicants outside the ETH Domain, including other Swiss universities and overseas applicants.",
+          "zh": "预计共招 40–50 人。ETH 体系以外的申请人，包括其他瑞士院校学生和国际申请人，可竞争的名额有限。",
+          "url": "https://worldfoodsystem.ethz.ch/education/summer-schools.html",
+          "label": "Places and quotas",
+          "label_zh": "本届名额"
+        },
+        {
           "key": "documents",
           "en": "Complete the form by 21 January 2027. Upload a PDF CV and a video of up to two minutes to a shared drive. Check that the selection team can open both files.",
           "zh": "在 2027 年 1 月 21 日截止前填完申请表，把 PDF 简历和时长不超过两分钟的视频上传到共享网盘。确认评审人员能打开两个文件。",
@@ -18821,6 +19685,14 @@
           "url": "https://worldfoodsystem.ethz.ch/education/summer-schools.html",
           "label": "Travel",
           "label_zh": "差旅"
+        },
+        {
+          "key": "cost",
+          "en": "Budget for lodging, food and travel to Zurich and the LFW building. The course covers organised local travel. No scholarships are available for your own expenses.",
+          "zh": "住宿、餐费、往返苏黎世及到 LFW 教学楼的交通自理。课程安排的当地出行由主办方承担，没有奖学金补贴个人开销。",
+          "url": "https://worldfoodsystem.ethz.ch/education/summer-schools.html",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "verified-self-funded",
@@ -20760,12 +21632,36 @@
           "label_zh": "英语说明"
         },
         {
+          "key": "places",
+          "en": "Two full tuition waivers are available. Include a 180-word statement on your motivation and financial need with the application.",
+          "zh": "本届有 2 个全额学费减免名额。申请时须一并提交 180 词的说明，写清申请动机和经济需要。",
+          "url": "https://crimealliance.org/events/507",
+          "label": "Places and quotas",
+          "label_zh": "本届名额"
+        },
+        {
+          "key": "selection",
+          "en": "Reviewers assess the relevance of your work, motivation and international, legal or policy interests. They also consider regional and disciplinary diversity.",
+          "zh": "评审看重学业或工作与主题的相关性、动机陈述，以及国际事务、法律或政策方面的兴趣，同时考虑地域和学科多样性。",
+          "url": "https://crimealliance.org/events/507",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "documents",
           "en": "Submit an English CV and a 250-word statement as PDFs through the online form by 10 February 2027. Explain why you want to attend and how you plan to use what you learn.",
           "zh": "请在 2027 年 2 月 10 日前通过在线表格提交英文简历和一篇 250 词的申请陈述，两份文件均须为 PDF。说明参加原因和未来如何运用所学。",
           "url": "https://crimealliance.org/events/507",
           "label": "Forms and documents",
           "label_zh": "申请材料与表格"
+        },
+        {
+          "key": "cost",
+          "en": "The registration fee is still to be confirmed. Travel and accommodation remain your responsibility even with a tuition waiver.",
+          "zh": "注册费金额待定。即使获得学费减免，仍需承担往返交通与住宿。",
+          "url": "https://crimealliance.org/events/507",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "competitive-funding",
@@ -20895,6 +21791,14 @@
           "url": "https://www.oist.jp/conference/OCNC-2027",
           "label": "Travel",
           "label_zh": "差旅"
+        },
+        {
+          "key": "cost",
+          "en": "The ¥160,000 tuition includes accommodation and full board. Travel support is available to students and postdocs from domestic J-PEAKS partner institutions.",
+          "zh": "16 万日元学费含住宿和三餐。差旅支持面向日本国内 J-PEAKS 合作院校的学生和博士后。",
+          "url": "https://www.oist.jp/conference/OCNC-2027",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "competitive-funding",
@@ -21365,12 +22269,36 @@
           "label_zh": "申请材料与表格"
         },
         {
+          "key": "places",
+          "en": "At least 2 students are needed to run the school. Enrolment is capped at 20.",
+          "zh": "至少 2 人开班，最多招收 20 人。",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/from-tissues-to-organelles/",
+          "label": "Places and quotas",
+          "label_zh": "本届名额"
+        },
+        {
+          "key": "selection",
+          "en": "Undergraduates may apply with a background in life sciences, medicine or natural sciences.",
+          "zh": "本科生也可申请，需具备生命科学、医学或自然科学背景。",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/from-tissues-to-organelles/",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "fee",
           "en": "Tuition 750€",
           "zh": "学费 750€",
           "url": "https://www.unipi.it/en/education/courses/summer-schools/from-tissues-to-organelles/",
           "label": "Listed fee",
           "label_zh": "项目收费"
+        },
+        {
+          "key": "cost",
+          "en": "With embassy proof of visa refusal by 11 May, foreign students can reclaim 50% of tuition paid (€375 on €750). No refunds after that date.",
+          "zh": "外籍学生如在 5 月 11 日或之前提交使馆拒签证明，可退已缴学费的一半。缴清 750 欧元可退 375 欧元，之后不退。",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/from-tissues-to-organelles/",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "verified-self-funded",
@@ -21479,12 +22407,36 @@
           "label_zh": "申请材料与表格"
         },
         {
+          "key": "places",
+          "en": "At least 25 students are needed to run the school. Enrolment is capped at 55.",
+          "zh": "至少 25 人开班，最多招收 55 人。",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/back-to-roots-of-ecological-economics/",
+          "label": "Places and quotas",
+          "label_zh": "本届名额"
+        },
+        {
+          "key": "selection",
+          "en": "Designed for PhD students new to ecological economics. Master’s and final-year undergraduate students may apply. Evidence of B2 English is recommended.",
+          "zh": "主要面向刚接触生态经济学的博士生。硕士生和本科毕业年级学生也可申请，建议提供英语 B2 水平证明。",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/back-to-roots-of-ecological-economics/",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "fee",
           "en": "Tuition 500€",
           "zh": "学费 500€",
           "url": "https://www.unipi.it/en/education/courses/summer-schools/back-to-roots-of-ecological-economics/",
           "label": "Listed fee",
           "label_zh": "项目收费"
+        },
+        {
+          "key": "cost",
+          "en": "Withdraw without giving a reason through 31 May. In June only serious documented reasons qualify. Fees become non-refundable on 1 July.",
+          "zh": "5 月 31 日及以前可无理由退出。六月仅受理有证明的重大事由，7 月 1 日起学费不退。",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/back-to-roots-of-ecological-economics/",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "verified-self-funded",
@@ -21708,12 +22660,36 @@
           "label_zh": "推荐要求"
         },
         {
+          "key": "places",
+          "en": "At least 48 students are needed to run the school. Enrolment is capped at 72.",
+          "zh": "至少 48 人开班，最多招收 72 人。",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/modern-wavefunction-based-methods-in-electronic-structure-theory/",
+          "label": "Places and quotas",
+          "label_zh": "本届名额"
+        },
+        {
+          "key": "selection",
+          "en": "Open to doctoral students and postdocs. A recommendation letter is required.",
+          "zh": "面向博士生和博士后，须提交一封推荐信。",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/modern-wavefunction-based-methods-in-electronic-structure-theory/",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "fee",
           "en": "Tuition 750€",
           "zh": "学费 750€",
           "url": "https://www.unipi.it/en/education/courses/summer-schools/modern-wavefunction-based-methods-in-electronic-structure-theory/",
           "label": "Listed fee",
           "label_zh": "项目收费"
+        },
+        {
+          "key": "cost",
+          "en": "A full refund may be granted in exceptional circumstances. Submit the request within two weeks of the payment deadline.",
+          "zh": "特殊情况可申请全额退款，须在缴费截止日的两周内提出。",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/modern-wavefunction-based-methods-in-electronic-structure-theory/",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "verified-self-funded",
@@ -21839,6 +22815,14 @@
           "label_zh": "英语说明"
         },
         {
+          "key": "selection",
+          "en": "The committee reviews your English research summary. In 2–3 pages, specify sources, the time period covered and the disciplines involved.",
+          "zh": "委员会评审英文研究摘要。在 2 至 3 页内交代材料来源、研究时段及涉及的学科。",
+          "url": "https://summerschool.iehca.univ-tours.fr/english/2027-edition",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "documents",
           "en": "Apply by 12 March. Prepare a photo, a CV named NAME_CV.pdf and a two- to three-page research summary named NAME_research.pdf. Explain your motivation and expectations in the form.",
           "zh": "3 月 12 日前提交申请。准备照片、简历 NAME_CV.pdf 和两至三页研究摘要 NAME_research.pdf，并在表中填写参加动机和期待。",
@@ -21885,6 +22869,14 @@
           "url": "https://summerschool.iehca.univ-tours.fr/english/2027-edition",
           "label": "Travel",
           "label_zh": "差旅"
+        },
+        {
+          "key": "cost",
+          "en": "The €550 fee includes lodging, meals and course activities during the week. Allow for your own travel to and from the school.",
+          "zh": "550 欧元含上课期间的住宿、餐食和课程活动，往返交通需自理。",
+          "url": "https://summerschool.iehca.univ-tours.fr/english/2027-edition",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "competitive-funding",
@@ -22140,6 +23132,14 @@
           "url": "https://www.ictp-saifr.org/sarlw2027/",
           "label": "Travel",
           "label_zh": "差旅"
+        },
+        {
+          "key": "cost",
+          "en": "Registration is free. Only limited support is available for travel and local costs. Check the accommodation decision before booking.",
+          "zh": "免注册费，差旅和当地开支补助有限。预订前请确认自己是否获得住宿支持。",
+          "url": "https://www.ictp-saifr.org/sarlw2027/",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "competitive-funding",
@@ -22795,6 +23795,14 @@
       ],
       "application_brief": [
         {
+          "key": "places",
+          "en": "The school accepts up to 40 doctoral students across all disciplines.",
+          "zh": "面向所有学科的博士生，最多 40 人。",
+          "url": "https://summerschool.ktu.edu/",
+          "label": "Places and quotas",
+          "label_zh": "本届名额"
+        },
+        {
           "key": "documents",
           "en": "Register by 21 May. Upload proof of doctoral enrolment from your home university, signed and stamped by a university official. KTU doctoral students are exempt from this upload.",
           "zh": "5 月 21 日前完成报名，并上传所在大学出具的博士在读证明，须有校方经办人签字及盖章。考纳斯理工大学本校博士生免交这份证明。",
@@ -22809,6 +23817,14 @@
           "url": "https://summerschool.ktu.edu/",
           "label": "Listed fee",
           "label_zh": "项目收费"
+        },
+        {
+          "key": "cost",
+          "en": "Email cancellations before 1 May 2027 for a refund. From 1 May the fee is non-refundable. The recipient pays bank charges.",
+          "zh": "如无法转让名额，须在 2027 年 5 月 1 日前发邮件取消才可退款。5 月 1 日起不退，银行手续费由收款人承担。",
+          "url": "https://summerschool.ktu.edu/",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "verified-self-funded",
@@ -22937,6 +23953,14 @@
           "url": "https://www.unilu.ch/en/faculties/faculty-of-law/institutes-academies-research-centres/institute-for-interdisciplinary-legal-studies-lucernaiuris/critical-times/2027-law-and-the-popular/",
           "label": "Listed fee",
           "label_zh": "项目收费"
+        },
+        {
+          "key": "cost",
+          "en": "CHF 450 covers tuition, materials, lunches, breaks and social events. Arrange your own room. The organisers can send a list of accommodation options.",
+          "zh": "450 瑞郎含教学、资料、午餐、茶歇和社交活动。住宿需自行安排，可向主办方索取住宿清单。",
+          "url": "https://www.unilu.ch/en/faculties/faculty-of-law/institutes-academies-research-centres/institute-for-interdisciplinary-legal-studies-lucernaiuris/critical-times/2027-law-and-the-popular/",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "verified-self-funded",
@@ -23538,12 +24562,36 @@
           "label_zh": "申请材料与表格"
         },
         {
+          "key": "places",
+          "en": "At least 12 students are needed to run the school. Enrolment is capped at 32.",
+          "zh": "至少 12 人开班，最多招收 32 人。",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/computer-aided-drug-design/",
+          "label": "Places and quotas",
+          "label_zh": "本届名额"
+        },
+        {
+          "key": "selection",
+          "en": "The course requires a basic background in chemistry, biology or medicinal chemistry. Undergraduates are welcome.",
+          "zh": "要求具备化学、生物学或药物化学基础，本科生也可申请。",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/computer-aided-drug-design/",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "fee",
           "en": "Tuition 500€",
           "zh": "学费 500€",
           "url": "https://www.unipi.it/en/education/courses/summer-schools/computer-aided-drug-design/",
           "label": "Listed fee",
           "label_zh": "项目收费"
+        },
+        {
+          "key": "cost",
+          "en": "The €500 tuition is non-refundable if you withdraw. The organisers refund it in full if they cancel the course.",
+          "zh": "个人退出不退 500 欧元学费，主办方取消课程时全额退还。",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/computer-aided-drug-design/",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "verified-self-funded",
@@ -23638,6 +24686,14 @@
       ],
       "application_brief": [
         {
+          "key": "selection",
+          "en": "Reviewers assess the fit between your research interests and the workshop topics, and your readiness to benefit from the school. Results are due by 1 February 2027.",
+          "zh": "评审考察研究兴趣是否契合课程，以及现有基础能否跟上教学。预计最迟于 2027 年 2 月 1 日通知结果。",
+          "url": "https://www.aalto.fi/en/events/oqs2027",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "documents",
           "en": "Apply by 15 January 2027 with your contact details, CV, proposed title for a three-minute flash talk and a motivation letter of no more than one page.",
           "zh": "在 2027 年 1 月 15 日前提交联系方式、简历、三分钟学术短讲的拟定题目和动机信。动机信最多一页。",
@@ -23652,6 +24708,14 @@
           "url": "https://www.aalto.fi/en/events/oqs2027",
           "label": "Listed fee",
           "label_zh": "项目收费"
+        },
+        {
+          "key": "cost",
+          "en": "Pay €450 after acceptance. Accommodation, meals and the transfer from Turku to Seili are included. Budget separately for travel to Turku.",
+          "zh": "录取后再缴 450 欧元，含住宿、餐食和从图尔库到塞利岛的接送。到图尔库的交通需另做预算。",
+          "url": "https://www.aalto.fi/en/events/oqs2027",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "verified-self-funded",
@@ -23752,12 +24816,36 @@
           "label_zh": "申请材料与表格"
         },
         {
+          "key": "places",
+          "en": "At least 30 students are needed to run the school. Enrolment is capped at 100.",
+          "zh": "至少 30 人开班，最多招收 100 人。",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/cardiovascular-summer-school-clinical-and-experimental/",
+          "label": "Places and quotas",
+          "label_zh": "本届名额"
+        },
+        {
+          "key": "selection",
+          "en": "Open to students in medicine and related fields. The school particularly welcomes cardiology and pulmonology residents.",
+          "zh": "医学及相关专业学生可申请，课程尤其适合心内科和呼吸科住院医师。",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/cardiovascular-summer-school-clinical-and-experimental/",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "fee",
           "en": "Tuition 500€",
           "zh": "学费 500€",
           "url": "https://www.unipi.it/en/education/courses/summer-schools/cardiovascular-summer-school-clinical-and-experimental/",
           "label": "Listed fee",
           "label_zh": "项目收费"
+        },
+        {
+          "key": "cost",
+          "en": "Pay €500 after admission. Once paid, tuition is non-refundable.",
+          "zh": "收到录取通知后再交 500 欧元学费，缴费后不退。",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/cardiovascular-summer-school-clinical-and-experimental/",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "verified-self-funded",
@@ -23860,12 +24948,36 @@
           "label_zh": "申请材料与表格"
         },
         {
+          "key": "places",
+          "en": "At least 5 students are needed to run the school. Enrolment is capped at 15.",
+          "zh": "至少 5 人开班，最多招收 15 人。",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/introduction-to-python-for-geoscience-applications/",
+          "label": "Places and quotas",
+          "label_zh": "本届名额"
+        },
+        {
+          "key": "selection",
+          "en": "Basic maths, physics and computing knowledge is required.",
+          "zh": "需具备数学、物理和计算机基础。",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/introduction-to-python-for-geoscience-applications/",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "fee",
           "en": "Tuition 500€",
           "zh": "学费 500€",
           "url": "https://www.unipi.it/en/education/courses/summer-schools/introduction-to-python-for-geoscience-applications/",
           "label": "Listed fee",
           "label_zh": "项目收费"
+        },
+        {
+          "key": "cost",
+          "en": "The €500 tuition is non-refundable.",
+          "zh": "500 欧元学费缴纳后不退。",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/introduction-to-python-for-geoscience-applications/",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "verified-self-funded",
@@ -24620,12 +25732,36 @@
           "label_zh": "申请材料与表格"
         },
         {
+          "key": "places",
+          "en": "At least 10 students are needed to run the school. Enrolment is capped at 20.",
+          "zh": "至少 10 人开班，最多招收 20 人。",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/diagnosis-in-heritage-science/",
+          "label": "Places and quotas",
+          "label_zh": "本届名额"
+        },
+        {
+          "key": "selection",
+          "en": "A master's degree is required for admission.",
+          "zh": "入学要求为已取得硕士学位。",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/diagnosis-in-heritage-science/",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "fee",
           "en": "Tuition 500€",
           "zh": "学费 500€",
           "url": "https://www.unipi.it/en/education/courses/summer-schools/diagnosis-in-heritage-science/",
           "label": "Listed fee",
           "label_zh": "项目收费"
+        },
+        {
+          "key": "cost",
+          "en": "Personal withdrawals normally receive no refund. Exceptional cases are reviewed individually. The fee is refunded in full if the organisers cancel.",
+          "zh": "个人退出通常不退款，特殊情况由主办方逐案审核。若由主办方取消课程，注册费全退。",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/diagnosis-in-heritage-science/",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "verified-self-funded",
@@ -24728,6 +25864,14 @@
           "url": "https://slmath-production-assets.sfo3.digitaloceanspaces.com/ckeditor_assets/attachments/3315/SLMath_Flyer_-_Summer_Graduate_Schools_2027_-_Nov_30_Update.pdf#page=1",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "selection",
+          "en": "Graduate smooth manifolds and some Riemannian geometry are expected. Prior work on Ricci flow is optional.",
+          "zh": "应学过研究生阶段的光滑流形并接触过黎曼几何，无需预先学过里奇流。",
+          "url": "https://www.slmath.org/summer-schools/1175",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
         },
         {
           "key": "documents",
@@ -24841,6 +25985,22 @@
           "label_zh": "申请范围"
         },
         {
+          "key": "places",
+          "en": "SLMath expects to fund at most one student per institution for this school. This limit concerns funding, not total attendance.",
+          "zh": "SLMath 预计本课程每所院校最多可资助 1 人。这一限制只针对资助名额。",
+          "url": "https://www.slmath.org/summer-schools/1179",
+          "label": "Places and quotas",
+          "label_zh": "本届名额"
+        },
+        {
+          "key": "selection",
+          "en": "The school expects graduate-level mathematics. You can specialise in one area of geometry without having taken courses in every field represented.",
+          "zh": "需要研究生阶段的数学基础。可以专攻一个几何方向，无需提前修完课程涉及的所有学科。",
+          "url": "https://www.slmath.org/summer-schools/1179",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "documents",
           "en": "Give your department your name, email and chosen summer school early. The director submits a ranked list online by 1 February 2027. Places fill in order of receipt. Full schools may waitlist nominees.",
           "zh": "请尽早把姓名、联系邮箱和拟参加的暑校名称交给院系。研究生培养负责人在线提交排序后的提名名单，截止日为 2027 年 2 月 1 日。各暑校按收到提名的先后顺序录取，满额后可候补。",
@@ -24950,6 +26110,14 @@
           "url": "https://slmath-production-assets.sfo3.digitaloceanspaces.com/ckeditor_assets/attachments/3315/SLMath_Flyer_-_Summer_Graduate_Schools_2027_-_Nov_30_Update.pdf#page=1",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "selection",
+          "en": "Prepare in partial differential equations and Riemannian geometry. For PDEs, the reading list points to Evans, chapters 2, 5, 6 and 8.",
+          "zh": "建议复习偏微分方程和黎曼几何。偏微分方程可参考 Evans 教材第 2、5、6、8 章。",
+          "url": "https://www.slmath.org/summer-schools/1163",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
         },
         {
           "key": "documents",
@@ -25063,6 +26231,22 @@
           "url": "https://slmath-production-assets.sfo3.digitaloceanspaces.com/ckeditor_assets/attachments/3315/SLMath_Flyer_-_Summer_Graduate_Schools_2027_-_Nov_30_Update.pdf#page=1",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "places",
+          "en": "SLMath expects to fund at most one student per institution for this school. This limit concerns funding, not total attendance.",
+          "zh": "SLMath 预计本课程每所院校最多可资助 1 人。这一限制只针对资助名额。",
+          "url": "https://www.slmath.org/summer-schools/1196",
+          "label": "Places and quotas",
+          "label_zh": "本届名额"
+        },
+        {
+          "key": "selection",
+          "en": "Expect degree-level maths or quantitative biology, including differential equations, linear algebra and introductory probability.",
+          "zh": "需有数学或定量生物科学本科或同等基础，并学过微分方程、线性代数和概率论入门课程。",
+          "url": "https://www.slmath.org/summer-schools/1196",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
         },
         {
           "key": "documents",
@@ -25183,6 +26367,14 @@
           "label_zh": "申请范围"
         },
         {
+          "key": "selection",
+          "en": "Review graduate algebra, differential and algebraic topology, and complex analysis. Algebraic geometry helps but is optional.",
+          "zh": "建议按研究生入门课水平复习代数、微分拓扑、代数拓扑和复分析。代数几何有帮助，但不作硬性要求。",
+          "url": "https://www.slmath.org/summer-schools/1178",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "documents",
           "en": "Give your department your name, email and chosen summer school early. The director submits a ranked list online by 1 February 2027. Places fill in order of receipt. Full schools may waitlist nominees.",
           "zh": "请尽早把姓名、联系邮箱和拟参加的暑校名称交给院系。研究生培养负责人在线提交排序后的提名名单，截止日为 2027 年 2 月 1 日。各暑校按收到提名的先后顺序录取，满额后可候补。",
@@ -25296,6 +26488,14 @@
           "label_zh": "申请范围"
         },
         {
+          "key": "selection",
+          "en": "You should be comfortable with basic category theory. For representation theory, review the opening four chapters of Fulton and Harris or Steinberg.",
+          "zh": "需能运用基础范畴论。表示论可选 Fulton 与 Harris 或 Steinberg 教材的前四章复习。",
+          "url": "https://www.slmath.org/summer-schools/1155",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "documents",
           "en": "Give your department your name, email and chosen summer school early. The director submits a ranked list online by 1 February 2027. Places fill in order of receipt. Full schools may waitlist nominees.",
           "zh": "请尽早把姓名、联系邮箱和拟参加的暑校名称交给院系。研究生培养负责人在线提交排序后的提名名单，截止日为 2027 年 2 月 1 日。各暑校按收到提名的先后顺序录取，满额后可候补。",
@@ -25407,6 +26607,14 @@
           "url": "https://slmath-production-assets.sfo3.digitaloceanspaces.com/ckeditor_assets/attachments/3315/SLMath_Flyer_-_Summer_Graduate_Schools_2027_-_Nov_30_Update.pdf#page=1",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "selection",
+          "en": "Graduate applicants need basic optimisation, numerical linear algebra and probability. Neural networks and Gaussian processes are covered in class.",
+          "zh": "研究生申请者需具备优化、数值线性代数和概率论基础。神经网络和高斯过程会在课上讲解。",
+          "url": "https://www.slmath.org/summer-schools/1223",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
         },
         {
           "key": "documents",
@@ -25527,6 +26735,14 @@
           "label_zh": "申请范围"
         },
         {
+          "key": "selection",
+          "en": "Review finite groups, rings and modules, categories and homological algebra. Check your familiarity with exact sequences, Ext and Tor.",
+          "zh": "需具备有限群、环与模、范畴论和同调代数基础。可先自查是否熟悉正合列、Ext 和 Tor。",
+          "url": "https://www.slmath.org/summer-schools/1177",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "documents",
           "en": "Give your department your name, email and chosen summer school early. The director submits a ranked list online by 1 February 2027. Places fill in order of receipt. Full schools may waitlist nominees.",
           "zh": "请尽早把姓名、联系邮箱和拟参加的暑校名称交给院系。研究生培养负责人在线提交排序后的提名名单，截止日为 2027 年 2 月 1 日。各暑校按收到提名的先后顺序录取，满额后可候补。",
@@ -25636,6 +26852,22 @@
           "url": "https://slmath-production-assets.sfo3.digitaloceanspaces.com/ckeditor_assets/attachments/3315/SLMath_Flyer_-_Summer_Graduate_Schools_2027_-_Nov_30_Update.pdf#page=1",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "places",
+          "en": "SLMath expects to fund at most one student per institution for this school. This limit concerns funding, not total attendance.",
+          "zh": "SLMath 预计本课程每所院校最多可资助 1 人。这一限制只针对资助名额。",
+          "url": "https://www.slmath.org/summer-schools/1106",
+          "label": "Places and quotas",
+          "label_zh": "本届名额"
+        },
+        {
+          "key": "selection",
+          "en": "Review commutative algebra at the level of Atiyah and Macdonald, affine and projective varieties, morphisms and blow-ups.",
+          "zh": "交换代数按 Atiyah 和 Macdonald 的教材水平准备，还需熟悉仿射簇、射影簇、态射与吹起构造。",
+          "url": "https://www.slmath.org/summer-schools/1106",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
         },
         {
           "key": "documents",
@@ -25864,6 +27096,14 @@
         "references"
       ],
       "application_brief": [
+        {
+          "key": "selection",
+          "en": "Reviewers consider academic preparation, motivation, scientific curiosity and how much you could gain from the programme.",
+          "zh": "评审考察学术准备、参加动机、科研好奇心，以及这段学习能给你带来哪些具体收获。",
+          "url": "https://www.icisequynhon.com/conferences/2027/3S27/index.html",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
         {
           "key": "documents",
           "en": "Complete the form in English. Upload a CV of up to two pages, preferably as a PDF. A transcript is optional. Each file must be 10 MB or smaller.",
@@ -26288,6 +27528,22 @@
       ],
       "application_brief": [
         {
+          "key": "places",
+          "en": "At least 15 students are needed to run the school. Enrolment is capped at 35.",
+          "zh": "至少 15 人开班，最多招收 35 人。",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/text-analysis-large-language-models-for-management-research/",
+          "label": "Places and quotas",
+          "label_zh": "本届名额"
+        },
+        {
+          "key": "selection",
+          "en": "A bachelor's degree or equivalent is required. The first 25 applicants are accepted in order. Later applicants are assessed for fit with NLP and innovation research.",
+          "zh": "须具备学士或同等学历。前 25 名按报名顺序录取，后续由委员会评估背景、兴趣及动机与自然语言处理和创新研究的契合度。",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/text-analysis-large-language-models-for-management-research/",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "documents",
           "en": "The checklist names both an Enrolment Form and a separate Registration Form linked through Google Forms. Use the links on the course page to complete both steps.",
           "zh": "官网材料清单列出了两份不同的表格，分别是 Enrolment Form 和通过 Google 表单填写的 Registration Form。请逐一打开课程页上的对应链接填写。",
@@ -26302,6 +27558,14 @@
           "url": "https://www.unipi.it/en/education/courses/summer-schools/text-analysis-large-language-models-for-management-research/",
           "label": "Listed fee",
           "label_zh": "项目收费"
+        },
+        {
+          "key": "cost",
+          "en": "The €500 tuition covers lunches, coffee breaks and one group dinner. Accepted applicants must pay by 9 July 2027.",
+          "zh": "500 欧元含午餐、茶歇和一次集体晚餐，录取者最迟须在 2027 年 7 月 9 日缴费。",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/text-analysis-large-language-models-for-management-research/",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "verified-self-funded",
@@ -26647,6 +27911,22 @@
           "label_zh": "申请范围"
         },
         {
+          "key": "places",
+          "en": "SLMath expects to fund at most one student per institution for this school. This limit concerns funding, not total attendance.",
+          "zh": "SLMath 预计本课程每所院校最多可资助 1 人。这一限制只针对资助名额。",
+          "url": "https://www.slmath.org/summer-schools/1159",
+          "label": "Places and quotas",
+          "label_zh": "本届名额"
+        },
+        {
+          "key": "selection",
+          "en": "An advanced undergraduate algebra course is strongly recommended. Familiarity with symmetric group representations helps but is optional.",
+          "zh": "强烈建议先修本科高年级代数课程。了解对称群表示会有帮助，但不作硬性要求。",
+          "url": "https://www.slmath.org/summer-schools/1159",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "documents",
           "en": "Give your department your name, email and chosen summer school early. The director submits a ranked list online by 1 February 2027. Places fill in order of receipt. Full schools may waitlist nominees.",
           "zh": "请尽早把姓名、联系邮箱和拟参加的暑校名称交给院系。研究生培养负责人在线提交排序后的提名名单，截止日为 2027 年 2 月 1 日。各暑校按收到提名的先后顺序录取，满额后可候补。",
@@ -26762,6 +28042,14 @@
           "label_zh": "申请范围"
         },
         {
+          "key": "selection",
+          "en": "Selection focuses on theoretical background and readiness to read recent research papers.",
+          "zh": "选拔重点是理论基础，以及能否读懂近期研究论文。",
+          "url": "https://springai.ktiml.mff.cuni.cz/",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "documents",
           "en": "Email springai@ktiml.mff.cuni.cz by 31 January 2027 with your CV, a short introduction and the topic you would present at a workshop. You can suggest work of your own or a paper you have read.",
           "zh": "请在 2027 年 1 月 31 日前将简历、简短自我介绍和拟在工作坊报告的题目发至 springai@ktiml.mff.cuni.cz。可以讲自己的研究，也可以介绍读过的一篇论文。",
@@ -26800,6 +28088,14 @@
           "url": "https://springai.ktiml.mff.cuni.cz/",
           "label": "Travel",
           "label_zh": "差旅"
+        },
+        {
+          "key": "cost",
+          "en": "Pay a non-refundable CZK 500 to secure your place. The school includes accommodation, meals and the return bus from Prague.",
+          "zh": "录取后须预付 500 捷克克朗保留名额，费用不退。住宿、餐食和从布拉格出发的往返巴士已含。",
+          "url": "https://springai.ktiml.mff.cuni.cz/",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "funded-or-low-fee",
@@ -27134,6 +28430,14 @@
           "url": "https://apply.bsa.ac.uk/s/applications/item/1049",
           "label": "Travel",
           "label_zh": "差旅"
+        },
+        {
+          "key": "cost",
+          "en": "Athens travel and health insurance are at your expense. A limited number of partial or full fee waivers are reserved for those who could not otherwise attend.",
+          "zh": "往返雅典的交通和医疗保险自理。仅向没有资助就无法参加的学生提供少量全额或部分学费补助。",
+          "url": "https://apply.bsa.ac.uk/s/applications/item/1049",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "competitive-funding",
@@ -27237,6 +28541,14 @@
           "label_zh": "申请范围"
         },
         {
+          "key": "selection",
+          "en": "EERA prefers first- and second-year doctoral students. Applicants who already hold a PhD should explain why they need this training.",
+          "zh": "优先考虑博士一年级或二年级学生。已获博士学位者须说明参加这项培训的理由。",
+          "url": "https://eera-ecer.de/seasonschools/eera-summer-school-2027/application-/-cost-/-terms-of-registration",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "documents",
           "en": "Submit an English application in ConfTool by 15 January 2027. Include a research abstract, CV and one endorsement letter. Each part of the abstract has its own word limit.",
           "zh": "请在 2027 年 1 月 15 日前通过 ConfTool 用英文申请，提交研究摘要、简历及一封支持信。摘要的六个部分分别有词数上限。",
@@ -27267,6 +28579,14 @@
           "url": "https://eera-ecer.de/seasonschools/eera-summer-school-2027/application-/-cost-/-terms-of-registration",
           "label": "Travel",
           "label_zh": "差旅"
+        },
+        {
+          "key": "cost",
+          "en": "Five nights in a partner hotel with breakfast cost €235 including city tax. With registration, EERA quotes €295 or €390 depending on your fee category. Book directly.",
+          "zh": "合作酒店单人间住 5 晚含早餐和城市税共 235 欧元。按两档注册费计算，合计分别为 295 或 390 欧元，须自己向酒店预订。",
+          "url": "https://eera-ecer.de/seasonschools/eera-summer-school-2027/application-/-cost-/-terms-of-registration",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "funded-or-low-fee",
@@ -27368,6 +28688,14 @@
         "documents"
       ],
       "application_brief": [
+        {
+          "key": "selection",
+          "en": "Reviewers look for BUP doctoral students whose research connects to sustainability and social change. Explain how participating would advance your own project.",
+          "zh": "评审关注 BUP 参与高校的博士生，要求研究与可持续发展及社会生态转型相关。申请时要说明课程将如何推进自己的研究。",
+          "url": "https://sustainera.tlu.ee/applications-open-sustainera-summer-school-2027/",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
         {
           "key": "documents",
           "en": "Submit the form under Apply Now by 1 February 2027. Describe how your doctoral research relates to sustainability and social change, and what the school would help you do next.",
@@ -27983,12 +29311,36 @@
           "label_zh": "申请材料与表格"
         },
         {
+          "key": "places",
+          "en": "The school lists a minimum of 25 students and a cap of 70 across the programme. It does not give a separate on-site quota.",
+          "zh": "学校公布的开班下限为 25 人，总上限为 70 人，未单列线下名额。",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/consciousness-and-cognition/",
+          "label": "Places and quotas",
+          "label_zh": "本届名额"
+        },
+        {
+          "key": "selection",
+          "en": "Applicants can be studying for a bachelor's or master's degree, or already hold one of these degrees or an equivalent qualification.",
+          "zh": "本科或硕士在读、已取得相应学位或具备同等学历者可申请。",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/consciousness-and-cognition/",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "fee",
           "en": "On campus €500 · Online €250",
           "zh": "线下 €500 · 线上 €250",
           "url": "https://www.unipi.it/en/education/courses/summer-schools/consciousness-and-cognition/",
           "label": "Listed fee",
           "label_zh": "项目收费"
+        },
+        {
+          "key": "cost",
+          "en": "The residential venue is 35 km from Pisa. Its accommodation prices are per person per night and include three meals. Avoid counting those meals twice.",
+          "zh": "住宿校区距比萨 35 公里，房价按每人每晚计算，含三餐。使用该住宿报价时无需重复计入餐费。",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/consciousness-and-cognition/",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "verified-self-funded",
@@ -28249,12 +29601,36 @@
           "label_zh": "申请材料与表格"
         },
         {
+          "key": "places",
+          "en": "The school lists a minimum of 8 students and a cap of 40 across the programme. It does not give a separate on-site quota.",
+          "zh": "学校公布的开班下限为 8 人，总上限为 40 人，未单列线下名额。",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/enabling-technologies-for-industrial-internet-of-things/",
+          "label": "Places and quotas",
+          "label_zh": "本届名额"
+        },
+        {
+          "key": "selection",
+          "en": "The school specifies final-year undergraduate, master’s or doctoral study, or a degree in a STEM field.",
+          "zh": "面向本科毕业年级学生、硕士生、博士生或持有理工科相关学位者。",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/enabling-technologies-for-industrial-internet-of-things/",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "fee",
           "en": "Standard €500 · Final-year bachelor’s, master’s and PhD students €250 · PhD waiver subject to department and supervisor requirements",
           "zh": "常规学费 €500 · 本科毕业年级、硕士生和博士生 €250 · 符合院系和导师条件的博士生免学费",
           "url": "https://www.unipi.it/en/education/courses/summer-schools/enabling-technologies-for-industrial-internet-of-things/",
           "label": "Listed fee",
           "label_zh": "项目收费"
+        },
+        {
+          "key": "cost",
+          "en": "Tuition is non-refundable. Confirm your student discount or eligibility for a waiver before paying.",
+          "zh": "学费缴纳后不退。付款前先确认适用的学生折扣或减免资格。",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/enabling-technologies-for-industrial-internet-of-things/",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "verified-self-funded",
@@ -29114,12 +30490,20 @@
           "url": "https://hef.northwestern.edu/institutes/northwestern/application-information.html",
           "label": "References",
           "label_zh": "推荐要求"
+        },
+        {
+          "key": "cost",
+          "en": "If awarded, the fellowship covers tuition, room and meals. Travel and assigned readings are excluded. Most readings are free through Northwestern’s library.",
+          "zh": "获资助者免学费、住宿费和餐费。交通与指定读物自理，西北大学图书馆免费提供大部分阅读材料。",
+          "url": "https://hef.northwestern.edu/institutes/northwestern/application-information.html",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "official-listing",
       "funding_tier": "unresolved",
-      "financial_summary": "Funding or fee not stated",
-      "financial_summary_zh": "资助或费用未说明",
+      "financial_summary": "If awarded, the fellowship covers tuition, room and meals. Travel and assigned readings are excluded. Most readings are free through Northwestern’s library.",
+      "financial_summary_zh": "获资助者免学费、住宿费和餐费。交通与指定读物自理，西北大学图书馆免费提供大部分阅读材料。",
       "fee": "",
       "fee_eur": null,
       "funding_available": null,
@@ -29554,6 +30938,14 @@
           "label_zh": "资助资格"
         },
         {
+          "key": "selection",
+          "en": "Apply for funding or a poster slot by 16 May 2027. The later 30 June deadline is for registration only.",
+          "zh": "申请资助或海报展示须在 2027 年 5 月 16 日前完成（含当天）。6 月 30 日仅为普通注册截止日。",
+          "url": "https://www.uni-muenster.de/MathematicsMuenster/events/2027/su_sc_calculus_variations.shtml",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "documents",
           "en": "Apply for financial support or a poster presentation by 16 May 2027. General registration stays open until 30 June. Use the registration link on the Münster page.",
           "zh": "申请资助或海报展示的截止日是 2027 年 5 月 16 日，普通参会报名截止日为 6 月 30 日。请从明斯特大学的课程页面进入报名系统。",
@@ -29764,12 +31156,36 @@
           "label_zh": "申请材料与表格"
         },
         {
+          "key": "places",
+          "en": "At least 10 students are needed to run the school. Enrolment is capped at 100.",
+          "zh": "至少 10 人开班，最多招收 100 人。",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/field-robotics/",
+          "label": "Places and quotas",
+          "label_zh": "本届名额"
+        },
+        {
+          "key": "selection",
+          "en": "An engineering master’s degree is required.",
+          "zh": "须已取得工程类硕士学位。",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/field-robotics/",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "fee",
           "en": "Tuition 750€",
           "zh": "学费 750€",
           "url": "https://www.unipi.it/en/education/courses/summer-schools/field-robotics/",
           "label": "Listed fee",
           "label_zh": "项目收费"
+        },
+        {
+          "key": "cost",
+          "en": "The €750 tuition cannot be refunded once paid.",
+          "zh": "750 欧元学费缴纳后不退。",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/field-robotics/",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "verified-self-funded",
@@ -29966,6 +31382,14 @@
       ],
       "application_brief": [
         {
+          "key": "places",
+          "en": "The Copenhagen school has at most 50 places for in-person students. This limit applies only to the on-site cohort.",
+          "zh": "哥本哈根会场线下名额最多 50 人，这一上限仅针对现场学员。",
+          "url": "https://indico.nbi.ku.dk/event/2335/",
+          "label": "Places and quotas",
+          "label_zh": "本届名额"
+        },
+        {
           "key": "documents",
           "en": "Apply for an in-person place by 31 March 2027. Registration records your interest. Wait for an admission decision from the organizers before treating your place as confirmed.",
           "zh": "请在 2027 年 3 月 31 日截止前申请线下名额。提交报名表只代表登记意向，收到主办方的录取决定后才能确认席位。",
@@ -29980,12 +31404,20 @@
           "url": "https://indico.nbi.ku.dk/event/2335/",
           "label": "Travel",
           "label_zh": "差旅"
+        },
+        {
+          "key": "cost",
+          "en": "The on-site fee is €130, including lunches, breaks, reception and school dinner. Participants cover travel and local expenses.",
+          "zh": "线下参加费为 130 欧元，含午餐、茶歇、欢迎会和课程晚宴。交通和当地其他开支自理。",
+          "url": "https://indico.nbi.ku.dk/event/2335/",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "official-listing",
       "funding_tier": "unresolved",
-      "financial_summary": "Funding or fee not stated",
-      "financial_summary_zh": "资助或费用未说明",
+      "financial_summary": "The on-site fee is €130, including lunches, breaks, reception and school dinner. Participants cover travel and local expenses.",
+      "financial_summary_zh": "线下参加费为 130 欧元，含午餐、茶歇、欢迎会和课程晚宴。交通和当地其他开支自理。",
       "fee": "",
       "fee_eur": null,
       "funding_available": false,
@@ -30195,12 +31627,36 @@
           "label_zh": "申请材料与表格"
         },
         {
+          "key": "places",
+          "en": "The school lists a minimum of 8 students and a cap of 30 across the programme. It does not give a separate on-site quota.",
+          "zh": "学校公布的开班下限为 8 人，总上限为 30 人，未单列线下名额。",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/fiber-optic-sensing-for-geological-geophysical-environmental-applications/",
+          "label": "Places and quotas",
+          "label_zh": "本届名额"
+        },
+        {
+          "key": "selection",
+          "en": "Basic Python programming is mandatory. Calculus, linear algebra and statistics are recommended.",
+          "zh": "必须具备 Python 编程基础。微积分、线性代数和统计学为建议基础。",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/fiber-optic-sensing-for-geological-geophysical-environmental-applications/",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "fee",
           "en": "Tuition 500€",
           "zh": "学费 500€",
           "url": "https://www.unipi.it/en/education/courses/summer-schools/fiber-optic-sensing-for-geological-geophysical-environmental-applications/",
           "label": "Listed fee",
           "label_zh": "项目收费"
+        },
+        {
+          "key": "cost",
+          "en": "A full tuition refund may be possible through 1 July 2027. No refunds after that date.",
+          "zh": "最迟在 2027 年 7 月 1 日仍有机会全额退费，此后不退。",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/fiber-optic-sensing-for-geological-geophysical-environmental-applications/",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "verified-self-funded",
@@ -30680,6 +32136,14 @@
       ],
       "application_brief": [
         {
+          "key": "selection",
+          "en": "Explain how your project advances research on new words in a one-page letter. Priority goes to applicants who have never had ENEOLI training school costs reimbursed.",
+          "zh": "用一页动机信说明你的项目与新词研究的关联。此前从未报销过 ENEOLI 培训学校费用的申请人优先。",
+          "url": "https://eneoli.eu/event/3rd-eneoli-training-school-on-lexical-innovation/",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "documents",
           "en": "Upload a short CV with your degree dates and a one-page motivation letter by 31 January 2027. Use the application form linked from the call.",
           "zh": "请在 2027 年 1 月 31 日截止前通过公告中的报名表上传简历和一页动机信。简历应写明各个学位的取得日期。",
@@ -30702,6 +32166,14 @@
           "url": "https://eneoli.eu/event/3rd-eneoli-training-school-on-lexical-innovation/",
           "label": "Travel",
           "label_zh": "差旅"
+        },
+        {
+          "key": "cost",
+          "en": "Pay for travel, lodging and meals upfront. Eligible trainees can claim travel and a €160 daily allowance for lodging and subsistence under COST rules after the school.",
+          "zh": "交通、住宿和餐费均需先垫付。符合条件的学员可在结束后按 COST 规则报销差旅，并按每天 160 欧元的标准核算食宿津贴。",
+          "url": "https://eneoli.eu/event/3rd-eneoli-training-school-on-lexical-innovation/",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "competitive-funding",
@@ -34314,6 +35786,30 @@
           "label_zh": "推荐要求"
         },
         {
+          "key": "places",
+          "en": "At least half of fellows must come from US institutions. WHOI generally admits at most one student per institution.",
+          "zh": "至少一半的入选者须来自美国院校。WHOI 通常每所院校最多录取一人。",
+          "url": "https://gfd.whoi.edu/gfd-fellowships/application-materials/",
+          "label": "Places and quotas",
+          "label_zh": "本届名额"
+        },
+        {
+          "key": "selection",
+          "en": "A median review score above 80% gets an applicant through the first stage. Directors then balance methods, disciplines and stages of graduate study.",
+          "zh": "初评得分的中位数高于满分的 80% 才能进入下一轮。随后由项目负责人综合考虑研究方法、学科和研究生培养阶段的多样性。",
+          "url": "https://gfd.whoi.edu/gfd-fellowships/application-materials/",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
+          "key": "history",
+          "en": "WHOI lists 12 fellows in 2025 and 12 in 2026. These rosters give no applicant totals.",
+          "zh": "WHOI 公布的 2025 届和 2026 届学员名单各有 12 人，未列申请总人数。",
+          "url": "https://gfd.whoi.edu/archive/program-fellows/",
+          "label": "Past cohorts",
+          "label_zh": "往届情况"
+        },
+        {
           "key": "pay",
           "en": "USD 9,500 stipend",
           "zh": "津贴 9,500 美元",
@@ -34328,6 +35824,14 @@
           "url": "https://gfd.whoi.edu/wp-content/uploads/sites/18/2026/11/flyer_gfd_27.pdf",
           "label": "Travel",
           "label_zh": "差旅"
+        },
+        {
+          "key": "cost",
+          "en": "Each 2027 fellowship includes a $9,500 stipend and a US domestic travel allowance. Budget separately for international travel.",
+          "zh": "2027 年每份资助含 9,500 美元津贴和美国境内差旅补贴。国际行程需另做预算。",
+          "url": "https://gfd.whoi.edu/wp-content/uploads/sites/18/2026/11/flyer_gfd_27.pdf",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "funded-or-low-fee",

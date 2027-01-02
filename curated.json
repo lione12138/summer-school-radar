@@ -119,6 +119,35 @@
     "organizer": "Woods Hole Oceanographic Institution (WHOI)",
     "organizer_zh": "\u4f0d\u5179\u970d\u5c14\u6d77\u6d0b\u7814\u7a76\u6240\uff08WHOI\uff09",
     "url": "https://gfd.whoi.edu/gfd-fellowships/",
+    "decision_review": {
+      "reviewed_facts": "cdfd5c92e2ad0100cc548a330c44393861bb453dc6d43bc1c7557e70fe19956e",
+      "items": [
+        {
+          "check": "places",
+          "text": "At least half of fellows must come from US institutions. WHOI generally admits at most one student per institution.",
+          "text_zh": "\u81f3\u5c11\u4e00\u534a\u7684\u5165\u9009\u8005\u987b\u6765\u81ea\u7f8e\u56fd\u9662\u6821\u3002WHOI \u901a\u5e38\u6bcf\u6240\u9662\u6821\u6700\u591a\u5f55\u53d6\u4e00\u4eba\u3002",
+          "source_url": "https://gfd.whoi.edu/gfd-fellowships/application-materials/"
+        },
+        {
+          "check": "selection",
+          "text": "A median review score above 80% gets an applicant through the first stage. Directors then balance methods, disciplines and stages of graduate study.",
+          "text_zh": "\u521d\u8bc4\u5f97\u5206\u7684\u4e2d\u4f4d\u6570\u9ad8\u4e8e\u6ee1\u5206\u7684 80% \u624d\u80fd\u8fdb\u5165\u4e0b\u4e00\u8f6e\u3002\u968f\u540e\u7531\u9879\u76ee\u8d1f\u8d23\u4eba\u7efc\u5408\u8003\u8651\u7814\u7a76\u65b9\u6cd5\u3001\u5b66\u79d1\u548c\u7814\u7a76\u751f\u57f9\u517b\u9636\u6bb5\u7684\u591a\u6837\u6027\u3002",
+          "source_url": "https://gfd.whoi.edu/gfd-fellowships/application-materials/"
+        },
+        {
+          "check": "history",
+          "text": "WHOI lists 12 fellows in 2025 and 12 in 2026. These rosters give no applicant totals.",
+          "text_zh": "WHOI \u516c\u5e03\u7684 2025 \u5c4a\u548c 2026 \u5c4a\u5b66\u5458\u540d\u5355\u5404\u6709 12 \u4eba\uff0c\u672a\u5217\u7533\u8bf7\u603b\u4eba\u6570\u3002",
+          "source_url": "https://gfd.whoi.edu/archive/program-fellows/"
+        },
+        {
+          "check": "cost",
+          "text": "Each 2027 fellowship includes a $9,500 stipend and a US domestic travel allowance. Budget separately for international travel.",
+          "text_zh": "2027 \u5e74\u6bcf\u4efd\u8d44\u52a9\u542b 9,500 \u7f8e\u5143\u6d25\u8d34\u548c\u7f8e\u56fd\u5883\u5185\u5dee\u65c5\u8865\u8d34\u3002\u56fd\u9645\u884c\u7a0b\u9700\u53e6\u505a\u9884\u7b97\u3002",
+          "source_url": "https://gfd.whoi.edu/wp-content/uploads/sites/18/2026/11/flyer_gfd_27.pdf"
+        }
+      ]
+    },
     "application_link": "https://apply.whoi.edu/apply/?sr=9d5b8c4c-32e5-4e4c-8fba-f4af832f8edf",
     "application_info_url": "https://gfd.whoi.edu/gfd-fellowships/application-materials/",
     "location": "Woods Hole, Massachusetts, USA",

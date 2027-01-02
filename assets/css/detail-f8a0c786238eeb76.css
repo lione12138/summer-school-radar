@@ -129,7 +129,11 @@
   font-size: .9375rem;
   line-height: 1.55;
 }
-.application-check dt { font-weight: 600; padding-block: 11px; }
+.application-check dt { font-weight: 600; padding-block: 11px; scroll-margin-top: 8rem; }
+.application-check [data-check]:has(dt:target) {
+  background: var(--signal-soft);
+  box-shadow: -4px 0 var(--signal-soft), -7px 0 var(--signal);
+}
 .application-check dd {
   margin: 0;
   display: flex;
@@ -172,6 +176,63 @@ details.detail-panel {
 }
 .detail-panel[open] > summary { margin-bottom: 4px; }
 .detail-panel[open] > p { margin-bottom: 12px; }
+.personal-budget .budget-sheet {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 20px 4px;
+  margin: 0 0 12px;
+  line-height: 1.5;
+}
+.budget-sheet p { font-size: .875rem; color: var(--muted); }
+.budget-sheet > p { margin-bottom: 14px; color: var(--body); }
+.budget-line, .budget-actions, .budget-result > div {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+.budget-line { padding-block: 12px; border-top: 1px solid var(--line); }
+.budget-line label { font-weight: 600; font-size: .9375rem; }
+.budget-line input {
+  width: 9rem;
+  max-width: 100%;
+  flex-shrink: 0;
+  padding: 8px 10px;
+  min-height: 44px;
+  text-align: right;
+  font: 1rem/1.4 var(--sans);
+  font-variant-numeric: tabular-nums;
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius);
+  background: var(--bg);
+}
+.budget-line input[aria-invalid="true"] { background: var(--signal-soft); border-color: var(--signal); }
+.budget-result { padding: 14px 16px; background: var(--accent-soft); border-top: 2px solid var(--accent); }
+.budget-result > div { flex-wrap: wrap; gap: 0 12px; }
+.budget-result strong { margin-left: auto; font-weight: 600; }
+.budget-net { margin-top: 4px; font-size: 1.125rem; font-weight: 600; }
+.budget-net strong { font-size: 1.375rem; }
+.budget-result p { margin-top: 6px; }
+.budget-result #budget-error { color: var(--signal); margin: 0 0 8px; }
+.budget-actions button {
+  background: transparent;
+  border: 0;
+  padding: 6px 0;
+  min-height: 44px;
+  flex-shrink: 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: var(--accent-ink);
+  font-size: .875rem;
+}
+.budget-actions button:hover { color: var(--signal); }
+@media (max-width: 520px) {
+  .personal-budget .budget-sheet { padding: 12px 12px 4px; }
+  .budget-line { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .budget-line input { width: 100%; }
+}
+@media print { .personal-budget { display: none; } }
 .evidence-item { border-top: 1px solid var(--line); margin-top: 12px; }
 .evidence-item, .evidence-item summary { scroll-margin-top: 5rem; }
 .evidence-item[open] > summary { color: var(--ink); }
