@@ -973,6 +973,24 @@ calculator subtract the confirmed support entered by the visitor, with a
 floor of zero. It works in hundredths of a single currency, without saving
 inputs, converting currencies or importing competitive awards.
 
+The application checklist also accepts four optional short notes.
+`places` states the scope of a current limit, such as a school, a funding
+scheme or a nominating institution. `history` identifies the previous
+intake or period. Never infer an acceptance rate from a roster or treat a
+review score as a probability. `selection` describes preparation or review
+criteria. `cost` records an expense, reimbursement rule or payment condition.
+
+Each short item in `application_notes` has only `check`, `text`, `text_zh`
+and `source_url`. Keep English within 175 characters and Chinese within
+90. Use one item per kind per edition. A manually curated row may supply
+these items under `decision_review.items` with its own `reviewed_facts`.
+The constructor binds the review after filtering. A stale or ambiguous
+review cannot supply checklist entries. These notes do not change search
+facets, financial classification, approvals, RSS or the scanner snapshot.
+The public summary may use a verified cost note if the ordinary summary
+has no information. The comparison table links to `#check-<key>` on the
+current edition page. Closed calls do not show live decision notes.
+
 When replacing a retired official URL for a curated edition, keep the
 published title and programme key. Copy the previous eight-digit hexadecimal
 path suffix into `published_identity.detail_digest` and the catalogue edition

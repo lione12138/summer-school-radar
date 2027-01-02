@@ -58,7 +58,7 @@
     // Keep the full summary on cards. In a comparison the linked row already
     // shows an identical fee or payment, but any extra conditions must stay.
     if (comparing && isOpen(item) && item.application_brief?.some(note =>
-        ["fee", "pay"].includes(note.key) && t(note.en, note.zh) === summary)) {
+        ["fee", "pay", "cost"].includes(note.key) && t(note.en, note.zh) === summary)) {
       return names[item.funding_tier] || summary;
     }
     return [names[item.funding_tier], summary].filter(Boolean).join(" · ");
@@ -101,8 +101,9 @@
       [t("Dates", "项目日期"), timing],
       [t("Location", "地点"), item => translated(item, "location")],
       [t("Organiser", "主办方"), item => translated(item, "organizer")],
+      ...checks(["places", "selection", "history"]),
       [t("Fees and funding", "费用与资助"), item => funding(item, true)],
-      ...checks(["fee", "pay", "accommodation", "meals", "travel"]),
+      ...checks(["fee", "pay", "accommodation", "meals", "travel", "cost"]),
       ...checks(["access", "study", "aid", "english", "documents", "references"]),
       [t("Eligibility", "申请资格"), item => translated(item, "eligibility")],
       [t("Topics", "学科"), item => (item.topics || []).map(topic =>
@@ -116,7 +117,7 @@
         const value = field(item);
         if (!key || !value) return node("td", value || unknown());
         const cell = node("td"), link = node("a", t(value.en, value.zh));
-        link.href = url(item) + "#application-check";
+        link.href = url(item) + "#check-" + key;
         cell.append(link);
         return cell;
       }));

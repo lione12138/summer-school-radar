@@ -115,6 +115,10 @@ def deadline_cell(
 
 def financial_summary_short(candidate: Candidate) -> str:
     summary = candidate.financial_summary.replace(" · Apply on official page", "")
+    if summary == "Funding or fee not stated":
+        from .call_notes import reviewed_cost
+
+        return reviewed_cost(candidate) or summary
     if (candidate.has_tiered_fee and candidate.funding_available is False
             and financial_terms(candidate).travel_support == "not_covered"):
         summary += " · Participants pay for travel"

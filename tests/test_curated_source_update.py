@@ -41,6 +41,25 @@ def _row(**changes):
     }
 
 
+def test_curated_decision_requires_the_original_review_and_an_official_source():
+    from research_school_radar.application_brief import application_brief
+    from research_school_radar.record_audit import reviewed_facts
+
+    with evaluation_date(date(2027, 1, 10)):
+        base, = reviewed_candidates([_row()])
+        review = dict(reviewed_facts=reviewed_facts(base), items=[dict(
+            check="places", text="Up to 10 awards.", text_zh="最多十个资助名额。", source_url=NEW,
+        )])
+        row = _row(decision_review=review)
+        c, = reviewed_candidates([row])
+        assert [r["en"] for r in application_brief(c) if r["key"] == "places"] == ["Up to 10 awards."]
+        assert candidate_to_dict(c) == candidate_to_dict(base)
+        changed, = reviewed_candidates([dict(row, organizer="New host")])
+        assert not changed.reviewed_call
+        review["items"][0]["source_url"] = "https://other.example.edu/brochure"
+        assert not reviewed_candidates([row])[0].reviewed_call
+
+
 def test_curated_source_change_keeps_links_and_one_edition_but_replaces_evidence(tmp_path):
     moved = _row(published_identity=PUBLISHED)
     with evaluation_date(date(2027, 1, 10)):

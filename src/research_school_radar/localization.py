@@ -397,7 +397,8 @@ def financial_summary_zh(candidate: Candidate) -> str:
         if "excl. vat" in candidate.fee.lower() or "excluding vat" in candidate.fee.lower():
             return f"费用 EUR {candidate.fee_eur:.0f}（未含增值税）"
         return f"费用约 EUR {candidate.fee_eur:.0f}"
-    return "资助或费用未说明"
+    from .call_notes import reviewed_cost
+    return reviewed_cost(candidate, chinese=True) or "资助或费用未说明"
 
 
 def _support_scope_zh(scope: str) -> str:

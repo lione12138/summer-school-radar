@@ -21,6 +21,10 @@ from .site_evidence import _official_evidence, eligibility_source_url
 
 
 _LABELS = {
+    "places": ("Places and quotas", "本届名额"),
+    "selection": ("Selection criteria", "选拔要求"),
+    "history": ("Past cohorts", "往届情况"),
+    "cost": ("Budget notes", "自付与报销"),
     "access": ("Who can apply", "申请范围"),
     "study": ("Age and enrolment", "年龄与学籍"),
     "aid": ("Funding eligibility", "资助资格"),
@@ -111,7 +115,7 @@ def application_checklist(
     notes = reviewed_notes(candidate)
     if nomination := nomination_instructions(candidate):
         notes["documents"] = nomination
-    for key in ("documents", "references"):
+    for key in ("places", "selection", "history", "documents", "references"):
         if key in notes and not any(row["key"] == key for row in rows):
             en, zh, source = notes[key]
             add(key, (en, zh), source)
@@ -176,6 +180,9 @@ def application_checklist(
                                r"(?:free[- ]of[- ](?:charge|cost)|at no cost))\b", quote, re.I):
                     note = ("Free accommodation provided", "提供免费住宿")
             add(key, note, url)
+    if "cost" in notes:
+        en, zh, source = notes["cost"]
+        add("cost", (en, zh), source)
     for item in rows:
         if (item["key"] == "meals" and "meal_credit" in notes and verified
                 and "meals" in benefits and not isinstance(benefits["meals"], ExpenseNote)

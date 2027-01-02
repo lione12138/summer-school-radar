@@ -47,7 +47,10 @@ _INCIDENTAL = {
     "history": r"personal history statement|employment (?:and education )?history|medical history",
     "literature": r"literature reviews?|literature will be available|physics literature",
     "economics": r"school of economics",
-    "artificial intelligence": r"use of artificial intelligence and accuracy of information",
+    "artificial intelligence": (
+        r"use of artificial intelligence and accuracy of information|"
+        r"AI tools may be used for language editing"
+    ),
     "design": r"help design and supervise",
 }
 
@@ -70,11 +73,17 @@ def _supported(topic: str, candidate: Candidate) -> bool:
     if not pattern or topic_match(topic, candidate.title):
         return True
     excerpt = candidate.topic_evidence.get(topic, "")
+    if topic == "artificial intelligence":
+        if topic_match("AI", candidate.title):
+            return True
+        excerpt = excerpt or candidate.topic_evidence.get("AI", "")
     return not re.search(pattern, excerpt, re.I)
 
 
 def _classify(candidate: Candidate) -> tuple[list[str], list[str]]:
-    tags = canonical_topics([t for t in candidate.topic_keywords if _supported(t, candidate)])
+    # Filter aliases together so another display pass cannot remove a label
+    # and invalidate the edition's reviewed notes.
+    tags = [t for t in canonical_topics(candidate.topic_keywords) if _supported(t, candidate)]
     primary_names = {t.casefold() for t in canonical_topics(primary_topic_keywords(candidate))}
     primary = [t for t in tags if t.casefold() in primary_names]
     # Long flat lists often describe every possible elective project. Use

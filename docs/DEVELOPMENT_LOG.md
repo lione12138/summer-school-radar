@@ -2521,3 +2521,21 @@ The expense worksheet leaves every amount blank. A missing meal price
 must not look like free meals, and an applicant awaiting a travel grant
 still needs to plan for the trip. The worksheet shows a subtotal until
 all five costs are known. Only the visitor can enter approved support.
+
+## 2027-01-03 — Comparing selection requirements, places and costs
+
+The January 1 snapshot contains 230 open editions at this review date.
+We checked 188 bilingual entries across 84 editions, including 75 selection
+or preparation notes, 40 on capacity or funding limits, 7 on prior cohorts
+and 66 on expenses. The comparison table and edition pages use the same
+checklist and link each comparison cell to the corresponding cited row.
+Two missing cost summaries could be filled for display without changing
+the underlying price, award, eligibility or recommendation.
+
+The first build omitted three entries for the Vienna crime and justice
+school. Its application policy mentioned AI-assisted language editing.
+Filtering before merging aliases kept one tag on the first pass, then
+removed it on the next, invalidating the reviewed record. Canonicalising
+before filtering now gives consistent results and keeps genuine AI course
+titles. The final build matched all 376 localised checklist entries and
+retained all 230 editions with the same fee fields and funding tiers.

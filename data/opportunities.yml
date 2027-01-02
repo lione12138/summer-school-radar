@@ -138,6 +138,25 @@ opportunities:
     organizer: Woods Hole Oceanographic Institution (WHOI)
     organizer_zh: 伍兹霍尔海洋研究所（WHOI）
     url: https://gfd.whoi.edu/gfd-fellowships/
+    decision_review:
+      reviewed_facts: cdfd5c92e2ad0100cc548a330c44393861bb453dc6d43bc1c7557e70fe19956e
+      items:
+      - check: places
+        text: At least half of fellows must come from US institutions. WHOI generally admits at most one student per institution.
+        text_zh: 至少一半的入选者须来自美国院校。WHOI 通常每所院校最多录取一人。
+        source_url: https://gfd.whoi.edu/gfd-fellowships/application-materials/
+      - check: selection
+        text: A median review score above 80% gets an applicant through the first stage. Directors then balance methods, disciplines and stages of graduate study.
+        text_zh: 初评得分的中位数高于满分的 80% 才能进入下一轮。随后由项目负责人综合考虑研究方法、学科和研究生培养阶段的多样性。
+        source_url: https://gfd.whoi.edu/gfd-fellowships/application-materials/
+      - check: history
+        text: WHOI lists 12 fellows in 2025 and 12 in 2026. These rosters give no applicant totals.
+        text_zh: WHOI 公布的 2025 届和 2026 届学员名单各有 12 人，未列申请总人数。
+        source_url: https://gfd.whoi.edu/archive/program-fellows/
+      - check: cost
+        text: Each 2027 fellowship includes a $9,500 stipend and a US domestic travel allowance. Budget separately for international travel.
+        text_zh: 2027 年每份资助含 9,500 美元津贴和美国境内差旅补贴。国际行程需另做预算。
+        source_url: https://gfd.whoi.edu/wp-content/uploads/sites/18/2026/11/flyer_gfd_27.pdf
     application_link: https://apply.whoi.edu/apply/?sr=9d5b8c4c-32e5-4e4c-8fba-f4af832f8edf
     application_info_url: https://gfd.whoi.edu/gfd-fellowships/application-materials/
     location: Woods Hole, Massachusetts, USA

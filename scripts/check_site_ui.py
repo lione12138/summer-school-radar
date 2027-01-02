@@ -414,7 +414,7 @@ def check_planner(page, root: str, count: int, output: Path | None, label: str) 
             expect(links).to_have_count(2)
             for idx in range(2):
                 title_link = page.locator("#compare-result thead a").nth(idx)
-                expect(links.nth(idx)).to_have_attribute("href", title_link.get_attribute("href") + "#application-check")
+                expect(links.nth(idx)).to_have_attribute("href", title_link.get_attribute("href") + "#check-access")
                 expect(links.nth(idx)).to_have_text("要求在美国院校就读" if label.endswith("-zh")
                                                   else "Enrolment at a US institution")
         check_width(page)

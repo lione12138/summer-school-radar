@@ -129,7 +129,11 @@
   font-size: .9375rem;
   line-height: 1.55;
 }
-.application-check dt { font-weight: 600; padding-block: 11px; }
+.application-check dt { font-weight: 600; padding-block: 11px; scroll-margin-top: 8rem; }
+.application-check [data-check]:has(dt:target) {
+  background: var(--signal-soft);
+  box-shadow: -4px 0 var(--signal-soft), -7px 0 var(--signal);
+}
 .application-check dd {
   margin: 0;
   display: flex;

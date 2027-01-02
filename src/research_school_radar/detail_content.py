@@ -186,13 +186,13 @@ def _matches_call(c: Candidate, section: dict[str, str]) -> bool:
                  or (_usable(c.application_link) and section['source_url'] == f'https://{portal}/how-to-apply/')))
 
 
-def edition_sections(c: Candidate) -> list[dict[str, str]]:
+def edition_sections(c: Candidate, *, include_short: bool = False) -> list[dict[str, str]]:
     """Drop stale annotations from both the long-form page and the short list."""
     sections = normalize_detail_sections(c.detail_sections)
     current = [s for s in sections if 'check' not in s or _matches_call(c, s)]
     if c.reviewed_call:
         from .call_notes import current_call_notes
-        current.extend(current_call_notes(c))
+        current.extend(current_call_notes(c, include_short=include_short))
     return current
 
 
@@ -200,7 +200,7 @@ def reviewed_notes(c: Candidate) -> dict[str, tuple[str, str, str]]:
     """Use the two opening paragraphs as one bilingual, attributed note."""
     notes = {}
     ambiguous = set()
-    for section in edition_sections(c):
+    for section in edition_sections(c, include_short=True):
         if (key := section.get('check')) and key not in NARRATIVE_CHECKS:
             group = 'access' if key in SCOPE_CHECKS else key
             if group in notes:

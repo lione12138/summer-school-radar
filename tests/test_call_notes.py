@@ -41,6 +41,94 @@ def note(c, **changes):
                 application_notes=[section])
 
 
+def _short(c, key="places", **changes):
+    item = dict(check=key, text="Up to 12 funded places.", text_zh="最多 12 个资助名额。", source_url=c.source_url)
+    return {**item, **changes}
+
+
+def test_application_editing_policy_is_not_a_subject_on_either_display_pass(course):
+    c = replace(course, title="Transnational Crime and Justice",
+                topic_keywords=["AI", "artificial intelligence", "law"],
+                topic_evidence={"AI": "AI tools may be used for language editing.",
+                                "artificial intelligence": "Use of Artificial Intelligence and Accuracy of Information"})
+    rule = dict(note(c), application_notes=[_short(c)])
+    c, = apply_overrides([c], [rule])
+    view = browse_candidate(c)
+    assert view.topic_keywords == ["criminal justice", "law"]
+    assert browse_candidate(view).topic_keywords == view.topic_keywords
+    assert [r for r in application_brief(view) if r["key"] == "places"]
+    assert "artificial intelligence" in browse_candidate(replace(c, title="AI and Law")).topic_keywords
+
+
+def test_decision_rows_share_review_but_do_not_change_facets_or_create_long_sections(course):
+    from research_school_radar.application_brief import application_checklist
+
+    rule = note(course)
+    c, = apply_overrides([deepcopy(course)], [rule])
+    original = application_checklist(c)
+    raw = candidate_to_dict(c)
+    rule["application_notes"].extend([
+        _short(course, "history", text="Eight attended in 2025.", text_zh="2025 届有 8 人参加。"),
+        _short(course), _short(course, "selection", text="Ranked by project fit.", text_zh="按项目契合度排序。"),
+        _short(course, "cost", text="Travel is not covered.", text_zh="交通自理。"),
+    ])
+    result, = apply_overrides([course], [rule])
+    after = application_checklist(result)
+    assert after.checks == original.checks and after.benefits == original.benefits
+    assert edition_sections(result) == edition_sections(c)
+    assert candidate_to_dict(result) == raw
+    rows = {row["key"]: row for row in after.rows}
+    assert rows["places"]["zh"] == "最多 12 个资助名额。"
+    assert rows["history"]["en"] == "Eight attended in 2025."
+    assert rows["selection"]["url"] == course.source_url
+    assert rows["cost"]["zh"] == "交通自理。"
+    assert all(r["key"] != "history" for r in application_brief(replace(result, fee_eur=12345)))
+    assert all(r["key"] != "places" for r in application_brief(candidate_from_mapping(raw)))
+    assert not application_brief(replace(result, deadline_status="closed"))
+
+
+@pytest.mark.parametrize("change", [
+    {"source_url": "https://other.example/2027/"}, {"source_url": "https://school.example.edu/?key=1"},
+    {"text_zh": ""}, {"text_zh": "English"}, {"text": "No\nmultiline"}, {"text": "a" * 176},
+    {"text": "<em>Six</em>"}, {"check": "fee"}, {"check": "access"}, {"extra": "not allowed"},
+])
+def test_short_checklist_notes_fail_closed(course, change):
+    rule = note(course)
+    rule["application_notes"].append(_short(course, **change))
+    assert apply_overrides([course], [rule])[0].reviewed_call is None
+
+
+def test_scoped_decision_cannot_be_reused_for_another_slideroom_or_another_year(course):
+    c = replace(course, identity_key="school:2027", registry_id=course.source_url,
+                application_link="https://campus.slideroom.com/#/permalink/program/87",
+                evidence_sources={"application_link": course.source_url})
+    rule = dict(note(c), application_notes=[_short(c)])
+    c, = apply_overrides([c], [rule])
+    assert not edition_sections(c)
+    assert [r for r in application_brief(c) if r["key"] == "places"]
+    for change in (dict(application_link=c.application_link + "9"), dict(identity_key="school:2028")):
+        assert apply_overrides([replace(c, **change)], [rule])[0].reviewed_call is None
+    for invalid in ([_short(c)] * 2, [_short(c, source_url=c.application_link)]):
+        assert apply_overrides([c], [dict(rule, application_notes=invalid)])[0].reviewed_call is None
+
+
+def test_cost_note_only_fills_an_empty_display_summary(course):
+    from research_school_radar.localization import financial_summary_zh
+    from research_school_radar.site_components import financial_summary_short
+
+    c = replace(course, fee="", fee_eur=None, fee_evidence="", funding_available=None,
+                funding_scope="", funding_evidence="", funding_type=[], financial_note_zh="")
+    item = _short(c, "cost", text="The on-site fee is €130.", text_zh="线下参加费 130 欧元。")
+    rule = dict(note(c), application_notes=[item])
+    c, = apply_overrides([c], [rule])
+    assert financial_summary_short(c) == item["text"]
+    assert financial_summary_zh(c) == item["text_zh"]
+    assert c.fee_eur is None and not c.fee and c.funding_available is None
+    for changed in (replace(c, deadline_status="closed"), replace(c, fee_eur=125), replace(c, location="Elsewhere")):
+        assert financial_summary_short(changed) != item["text"]
+        assert financial_summary_zh(changed) != item["text_zh"]
+
+
 def test_binding_checks_raw_record_then_normalizes_display_labels(course):
     rule = note(course)
     raw = candidate_to_dict(course)

@@ -116,7 +116,15 @@ def reviewed_candidates(records: list[dict[str, Any]], profile: dict | None = No
             },
             detail_sections=sections,
         )
-        result.append(apply_hard_filters(candidate, profile or {}))
+        candidate = apply_hard_filters(candidate, profile or {})
+        if isinstance(review := row.get("decision_review"), dict) and set(review) == {"reviewed_facts", "items"}:
+            from .call_notes import bind_call_notes
+
+            bind_call_notes(candidate, [dict(
+                url=url, edition_year=start.year, reviewed_facts=review["reviewed_facts"],
+                application_notes=review["items"],
+            )], curated=True)
+        result.append(candidate)
     return result
 
 
