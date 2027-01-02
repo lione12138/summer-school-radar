@@ -692,6 +692,14 @@
           "label_zh": "英语说明"
         },
         {
+          "key": "selection",
+          "en": "Prior research experience is not required.",
+          "zh": "不要求已有科研经历。",
+          "url": "https://amgenscholars.bio.cam.ac.uk/cambridge-programme/eligibility",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "documents",
           "en": "Submit by 11.59 pm GMT on 1 February 2027. Prepare a personal statement of up to 500 words, a one-page CV and an official transcript. Include a translation alongside any non-English original.",
           "zh": "学生申请于 2027 年 2 月 1 日格林尼治时间 23 时 59 分截止。准备不超过 500 个英文单词的个人陈述、一页简历和正式成绩单。非英文成绩单须连同译文一起提交。",
@@ -1015,6 +1023,14 @@
           "url": "https://www.pasteur.fr/en/about-us/our-missions/education/training-programs/internships-and-research-immersion/amgen-scholars-program",
           "label": "English",
           "label_zh": "英语说明"
+        },
+        {
+          "key": "selection",
+          "en": "Prior research experience is not required.",
+          "zh": "不要求已有科研经历。",
+          "url": "https://www.pasteur.fr/en/about-us/our-missions/education/training-programs/internships-and-research-immersion/amgen-scholars-program",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
         },
         {
           "key": "documents",
@@ -2287,6 +2303,14 @@
           "url": "https://amgenscholars.com/university/national-university-of-singapore/",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "selection",
+          "en": "Prior research experience is preferred but optional.",
+          "zh": "有科研经历更受欢迎，但并非硬性要求。",
+          "url": "https://amgenscholars.com/university/national-university-of-singapore/",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
         },
         {
           "key": "documents",
@@ -4762,6 +4786,14 @@
           "url": "https://force.asu.edu/high-pressure-summer-school/",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "selection",
+          "en": "Prior research experience is not required.",
+          "zh": "不要求已有科研经历。",
+          "url": "https://force.asu.edu/high-pressure-summer-school/",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
         },
         {
           "key": "documents",
@@ -12900,6 +12932,14 @@
           "label_zh": "申请范围"
         },
         {
+          "key": "selection",
+          "en": "Priority goes to students who have not completed an NSF URE internship.",
+          "zh": "优先考虑未完成过 NSF URE 实习的学生。",
+          "url": "https://mote.org/internships/research-experiences/mote/",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "documents",
           "en": "Submit a one- or two-page statement of interest and a CV as PDFs, along with your latest transcript. The Mote portal closes at 11:59 pm US Eastern Standard Time on 15 February 2027.",
           "zh": "请将一至两页的兴趣陈述和简历分别存为 PDF，并附最新成绩单。Mote 申请系统于 2027 年 2 月 15 日美国东部标准时间 23:59 关闭。",
@@ -13204,6 +13244,14 @@
           "url": "https://www.ipd.uw.edu/undergraduate-research/",
           "label": "Travel",
           "label_zh": "差旅"
+        },
+        {
+          "key": "cost",
+          "en": "Budget for your round trip to the host city. Students pay for this travel themselves.",
+          "zh": "往返项目所在城市的交通费由学生承担，请单独留出这笔费用。",
+          "url": "https://www.ipd.uw.edu/undergraduate-research/",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "funded-or-low-fee",
@@ -14484,6 +14532,14 @@
           "url": "https://iaifi.org/phd-summer-school",
           "label": "Travel",
           "label_zh": "差旅"
+        },
+        {
+          "key": "cost",
+          "en": "Dorm reimbursement depends on attendance. Allow for the initial room payment and your own travel costs.",
+          "zh": "宿舍费须实际出席后才能报销，需预留垫付住宿的钱和自理的交通费。",
+          "url": "https://iaifi.org/phd-summer-school",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "funded-or-low-fee",
@@ -14922,6 +14978,14 @@
           "url": "https://projects.au.dk/ecadoc",
           "label": "Travel",
           "label_zh": "差旅"
+        },
+        {
+          "key": "cost",
+          "en": "Budget for travel and accommodation separately unless you have confirmed funding.",
+          "zh": "在资助落实前，请按自行承担交通和住宿费做预算。",
+          "url": "https://projects.au.dk/ecadoc",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "funded-or-low-fee",
@@ -15528,6 +15592,14 @@
           "url": "https://criticaltheoryinberlin.de/en/summer_school/international-summer-school-in-critical-theory-2027-expropriation-and-socialization/",
           "label": "Listed fee",
           "label_zh": "项目收费"
+        },
+        {
+          "key": "cost",
+          "en": "Arrange your own travel and accommodation. Check the total cost before booking.",
+          "zh": "往返交通和住宿要自行安排，预订前请核算两项总费用。",
+          "url": "https://criticaltheoryinberlin.de/en/summer_school/international-summer-school-in-critical-theory-2027-expropriation-and-socialization/",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "funded-or-low-fee",
@@ -16945,6 +17017,14 @@
           "url": "https://meetings.embo.org/event/27-biomacromolecules",
           "label": "Travel",
           "label_zh": "差旅"
+        },
+        {
+          "key": "cost",
+          "en": "Travel grants and fee waivers depend on abstract quality. Budget for travel and fees until the award is confirmed.",
+          "zh": "差旅补助和注册费减免按摘要质量评选。结果确认前，请按全额差旅费和注册费准备预算。",
+          "url": "https://meetings.embo.org/event/27-biomacromolecules",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "competitive-funding",
@@ -17565,6 +17645,14 @@
           "url": "https://researchmethodologyws.org/",
           "label": "Forms and documents",
           "label_zh": "申请材料与表格"
+        },
+        {
+          "key": "cost",
+          "en": "Allow €6 per person per day for tourist tax and about €30 for the social dinner. Lunches, travel and lodging are also excluded.",
+          "zh": "当地旅游税每人每天 €6，集体晚餐约 €30。午餐、交通和住宿也未包含在内。",
+          "url": "https://researchmethodologyws.org/",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "funded-or-low-fee",
@@ -17992,6 +18080,14 @@
           "url": "https://www.ictp-saifr.org/smcmis2027/",
           "label": "Travel",
           "label_zh": "差旅"
+        },
+        {
+          "key": "cost",
+          "en": "Funds for travel and local expenses are limited. Plan to pay these costs until support is confirmed.",
+          "zh": "差旅和当地开支补助有限，获批前请先按自付做预算。",
+          "url": "https://www.ictp-saifr.org/smcmis2027/",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "competitive-funding",
@@ -18436,6 +18532,14 @@
           "url": "https://www.slmath.org/summer-schools",
           "label": "Forms and documents",
           "label_zh": "申请材料与表格"
+        },
+        {
+          "key": "cost",
+          "en": "For funded students, local expenses are covered and travel is only partly covered. Budget for the difference.",
+          "zh": "获资助的学生可获当地开支补助，差旅费只补助一部分，请为差额留出预算。",
+          "url": "https://slmath-production-assets.sfo3.digitaloceanspaces.com/ckeditor_assets/attachments/3315/SLMath_Flyer_-_Summer_Graduate_Schools_2027_-_Nov_30_Update.pdf#page=1",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "competitive-funding",
@@ -23576,6 +23680,14 @@
           "url": "https://www.anthropology.uga.edu/archaeology-field-school",
           "label": "Forms and documents",
           "label_zh": "申请材料与表格"
+        },
+        {
+          "key": "cost",
+          "en": "Budget separately for lodging and meals during the final 1.5 weeks.",
+          "zh": "项目最后 1.5 周的住宿和餐食需自行承担，请为这段时间单独预留预算。",
+          "url": "https://www.anthropology.uga.edu/archaeology-field-school",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "official-listing",
@@ -24195,6 +24307,14 @@
           "url": "https://act4cap27.eu/iiasa-summer-school-2027/",
           "label": "Travel",
           "label_zh": "差旅"
+        },
+        {
+          "key": "cost",
+          "en": "Allow for travel, lodging, dinners outside the programme, personal expenses and any visa application fee.",
+          "zh": "需另计交通、住宿、未包含的晚餐、个人开支及可能产生的签证申请费。",
+          "url": "https://act4cap27.eu/iiasa-summer-school-2027/",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "official-listing",
@@ -24414,6 +24534,14 @@
           "url": "https://erc-earth.ku.edu/frost-reu-fostering-research-opportunities-sustainable-technologies",
           "label": "Who can apply",
           "label_zh": "申请范围"
+        },
+        {
+          "key": "selection",
+          "en": "Prior research experience is not required.",
+          "zh": "不要求已有科研经历。",
+          "url": "https://erc-earth.ku.edu/frost-reu-fostering-research-opportunities-sustainable-technologies",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
         },
         {
           "key": "documents",
@@ -25880,6 +26008,14 @@
           "url": "https://www.slmath.org/summer-schools",
           "label": "Forms and documents",
           "label_zh": "申请材料与表格"
+        },
+        {
+          "key": "cost",
+          "en": "For funded students, local expenses are covered and travel is only partly covered. Budget for the difference.",
+          "zh": "获资助的学生可获当地开支补助，差旅费只补助一部分，请为差额留出预算。",
+          "url": "https://slmath-production-assets.sfo3.digitaloceanspaces.com/ckeditor_assets/attachments/3315/SLMath_Flyer_-_Summer_Graduate_Schools_2027_-_Nov_30_Update.pdf#page=1",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "competitive-funding",
@@ -26007,6 +26143,14 @@
           "url": "https://www.slmath.org/summer-schools",
           "label": "Forms and documents",
           "label_zh": "申请材料与表格"
+        },
+        {
+          "key": "cost",
+          "en": "For funded students, local expenses are covered and travel is only partly covered. Budget for the difference.",
+          "zh": "获资助的学生可获当地开支补助，差旅费只补助一部分，请为差额留出预算。",
+          "url": "https://slmath-production-assets.sfo3.digitaloceanspaces.com/ckeditor_assets/attachments/3315/SLMath_Flyer_-_Summer_Graduate_Schools_2027_-_Nov_30_Update.pdf#page=1",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "competitive-funding",
@@ -26126,6 +26270,14 @@
           "url": "https://www.slmath.org/summer-schools",
           "label": "Forms and documents",
           "label_zh": "申请材料与表格"
+        },
+        {
+          "key": "cost",
+          "en": "For funded students, local expenses are covered and travel is only partly covered. Budget for the difference.",
+          "zh": "获资助的学生可获当地开支补助，差旅费只补助一部分，请为差额留出预算。",
+          "url": "https://slmath-production-assets.sfo3.digitaloceanspaces.com/ckeditor_assets/attachments/3315/SLMath_Flyer_-_Summer_Graduate_Schools_2027_-_Nov_30_Update.pdf#page=1",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "competitive-funding",
@@ -26255,6 +26407,14 @@
           "url": "https://www.slmath.org/summer-schools",
           "label": "Forms and documents",
           "label_zh": "申请材料与表格"
+        },
+        {
+          "key": "cost",
+          "en": "For funded students, local expenses are covered and travel is only partly covered. Budget for the difference.",
+          "zh": "获资助的学生可获当地开支补助，差旅费只补助一部分，请为差额留出预算。",
+          "url": "https://slmath-production-assets.sfo3.digitaloceanspaces.com/ckeditor_assets/attachments/3315/SLMath_Flyer_-_Summer_Graduate_Schools_2027_-_Nov_30_Update.pdf#page=1",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "competitive-funding",
@@ -26381,6 +26541,14 @@
           "url": "https://www.slmath.org/summer-schools",
           "label": "Forms and documents",
           "label_zh": "申请材料与表格"
+        },
+        {
+          "key": "cost",
+          "en": "For funded students, local expenses are covered and travel is only partly covered. Budget for the difference.",
+          "zh": "获资助的学生可获当地开支补助，差旅费只补助一部分，请为差额留出预算。",
+          "url": "https://slmath-production-assets.sfo3.digitaloceanspaces.com/ckeditor_assets/attachments/3315/SLMath_Flyer_-_Summer_Graduate_Schools_2027_-_Nov_30_Update.pdf#page=1",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "competitive-funding",
@@ -26502,6 +26670,14 @@
           "url": "https://www.slmath.org/summer-schools",
           "label": "Forms and documents",
           "label_zh": "申请材料与表格"
+        },
+        {
+          "key": "cost",
+          "en": "For funded students, local expenses are covered and travel is only partly covered. Budget for the difference.",
+          "zh": "获资助的学生可获当地开支补助，差旅费只补助一部分，请为差额留出预算。",
+          "url": "https://slmath-production-assets.sfo3.digitaloceanspaces.com/ckeditor_assets/attachments/3315/SLMath_Flyer_-_Summer_Graduate_Schools_2027_-_Nov_30_Update.pdf#page=1",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "competitive-funding",
@@ -26623,6 +26799,14 @@
           "url": "https://www.slmath.org/summer-schools",
           "label": "Forms and documents",
           "label_zh": "申请材料与表格"
+        },
+        {
+          "key": "cost",
+          "en": "For funded students, local expenses are covered and travel is only partly covered. Budget for the difference.",
+          "zh": "获资助的学生可获当地开支补助，差旅费只补助一部分，请为差额留出预算。",
+          "url": "https://slmath-production-assets.sfo3.digitaloceanspaces.com/ckeditor_assets/attachments/3315/SLMath_Flyer_-_Summer_Graduate_Schools_2027_-_Nov_30_Update.pdf#page=1",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "competitive-funding",
@@ -26749,6 +26933,14 @@
           "url": "https://www.slmath.org/summer-schools",
           "label": "Forms and documents",
           "label_zh": "申请材料与表格"
+        },
+        {
+          "key": "cost",
+          "en": "For funded students, local expenses are covered and travel is only partly covered. Budget for the difference.",
+          "zh": "获资助的学生可获当地开支补助，差旅费只补助一部分，请为差额留出预算。",
+          "url": "https://slmath-production-assets.sfo3.digitaloceanspaces.com/ckeditor_assets/attachments/3315/SLMath_Flyer_-_Summer_Graduate_Schools_2027_-_Nov_30_Update.pdf#page=1",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "competitive-funding",
@@ -26876,6 +27068,14 @@
           "url": "https://www.slmath.org/summer-schools",
           "label": "Forms and documents",
           "label_zh": "申请材料与表格"
+        },
+        {
+          "key": "cost",
+          "en": "For funded students, local expenses are covered and travel is only partly covered. Budget for the difference.",
+          "zh": "获资助的学生可获当地开支补助，差旅费只补助一部分，请为差额留出预算。",
+          "url": "https://slmath-production-assets.sfo3.digitaloceanspaces.com/ckeditor_assets/attachments/3315/SLMath_Flyer_-_Summer_Graduate_Schools_2027_-_Nov_30_Update.pdf#page=1",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "competitive-funding",
@@ -27239,6 +27439,14 @@
           "url": "https://www.rewi.europa-uni.de/en/studium/summer-school/index.html",
           "label": "Listed fee",
           "label_zh": "项目收费"
+        },
+        {
+          "key": "cost",
+          "en": "Arrange your own accommodation. Check rates and availability before booking.",
+          "zh": "须自行安排住宿，预订前请确认房价和余位。",
+          "url": "https://www.rewi.europa-uni.de/en/studium/summer-school/index.html",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "verified-self-funded",
@@ -27786,6 +27994,14 @@
           "url": "https://meetings.embo.org/event/27-lsm",
           "label": "Travel",
           "label_zh": "差旅"
+        },
+        {
+          "key": "cost",
+          "en": "Travel grants and fee waivers depend on abstract quality. Budget for travel and fees until the award is confirmed.",
+          "zh": "差旅补助和注册费减免按摘要质量评选。结果确认前，请按全额差旅费和注册费准备预算。",
+          "url": "https://meetings.embo.org/event/27-lsm",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "competitive-funding",
@@ -27933,6 +28149,14 @@
           "url": "https://www.slmath.org/summer-schools",
           "label": "Forms and documents",
           "label_zh": "申请材料与表格"
+        },
+        {
+          "key": "cost",
+          "en": "For funded students, local expenses are covered and travel is only partly covered. Budget for the difference.",
+          "zh": "获资助的学生可获当地开支补助，差旅费只补助一部分，请为差额留出预算。",
+          "url": "https://slmath-production-assets.sfo3.digitaloceanspaces.com/ckeditor_assets/attachments/3315/SLMath_Flyer_-_Summer_Graduate_Schools_2027_-_Nov_30_Update.pdf#page=1",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "competitive-funding",
@@ -28735,6 +28959,14 @@
           "url": "https://sustainera.tlu.ee/applications-open-sustainera-summer-school-2027/",
           "label": "Travel",
           "label_zh": "差旅"
+        },
+        {
+          "key": "cost",
+          "en": "Travel and lodging are your responsibility. Ask your university about an Erasmus mobility grant before budgeting.",
+          "zh": "交通与住宿需自行承担。可向本校咨询 Erasmus 流动资助，获批后再从预算中扣除。",
+          "url": "https://sustainera.tlu.ee/applications-open-sustainera-summer-school-2027/",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "funded-or-low-fee",
@@ -28868,6 +29100,14 @@
           "url": "https://meetings.embo.org/event/27-spinal-cord",
           "label": "Travel",
           "label_zh": "差旅"
+        },
+        {
+          "key": "cost",
+          "en": "Travel grants and fee waivers depend on abstract quality. Budget for travel and fees until the award is confirmed.",
+          "zh": "差旅补助和注册费减免按摘要质量评选。结果确认前，请按全额差旅费和注册费准备预算。",
+          "url": "https://meetings.embo.org/event/27-spinal-cord",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "competitive-funding",
@@ -29478,6 +29718,14 @@
           "url": "https://meetings.embo.org/event/27-pop-gen",
           "label": "Travel",
           "label_zh": "差旅"
+        },
+        {
+          "key": "cost",
+          "en": "Travel grants and fee waivers depend on abstract quality. Budget for travel and fees until the award is confirmed.",
+          "zh": "差旅补助和注册费减免按摘要质量评选。结果确认前，请按全额差旅费和注册费准备预算。",
+          "url": "https://meetings.embo.org/event/27-pop-gen",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "competitive-funding",
@@ -29910,6 +30158,14 @@
           "url": "https://meetings.embo.org/event/27-cancer-neuroscience",
           "label": "Travel",
           "label_zh": "差旅"
+        },
+        {
+          "key": "cost",
+          "en": "Travel grants and fee waivers depend on abstract quality. Budget for travel and fees until the award is confirmed.",
+          "zh": "差旅补助和注册费减免按摘要质量评选。结果确认前，请按全额差旅费和注册费准备预算。",
+          "url": "https://meetings.embo.org/event/27-cancer-neuroscience",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "competitive-funding",
@@ -30274,6 +30530,14 @@
           "url": "https://www.embl.org/about/info/course-and-conference-office/events/iso27-01/",
           "label": "Travel",
           "label_zh": "差旅"
+        },
+        {
+          "key": "cost",
+          "en": "You must pay the registration fee even if you receive a waiver. Check how and when it will be settled.",
+          "zh": "即使获批注册费减免，也须先缴费。请提前确认后续结算方式和时间。",
+          "url": "https://www.embl.org/about/info/course-and-conference-office/events/iso27-01/",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "competitive-funding",
@@ -30596,6 +30860,22 @@
           "label_zh": "申请材料与表格"
         },
         {
+          "key": "places",
+          "en": "Up to 18 participants.",
+          "zh": "最多招收 18 人。",
+          "url": "https://lyon-est.univ-lyon1.fr/participez-a-la-6%E1%B5%89-edition-de-lecole-dete-muskle-musculo-skeletal-system-locomotion-exercise?RF=LYONEST",
+          "label": "Places and quotas",
+          "label_zh": "本届名额"
+        },
+        {
+          "key": "selection",
+          "en": "Selection is based on a CV and motivation letter.",
+          "zh": "评审依据为简历和动机信。",
+          "url": "https://lyon-est.univ-lyon1.fr/participez-a-la-6%E1%B5%89-edition-de-lecole-dete-muskle-musculo-skeletal-system-locomotion-exercise?RF=LYONEST",
+          "label": "Selection criteria",
+          "label_zh": "选拔要求"
+        },
+        {
           "key": "travel",
           "en": "Subject to conditions, check eligibility",
           "zh": "有条件支持，需核对资格",
@@ -30817,6 +31097,14 @@
           "url": "https://www.embl.org/about/info/course-and-conference-office/events/ftf27-01/",
           "label": "Travel",
           "label_zh": "差旅"
+        },
+        {
+          "key": "cost",
+          "en": "You must pay the registration fee even if you receive a waiver. Check how and when it will be settled.",
+          "zh": "即使获批注册费减免，也须先缴费。请提前确认后续结算方式和时间。",
+          "url": "https://www.embl.org/about/info/course-and-conference-office/events/ftf27-01/",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "competitive-funding",
@@ -31903,6 +32191,14 @@
           "url": "https://meetings.embo.org/event/27-flow-cytometry",
           "label": "Travel",
           "label_zh": "差旅"
+        },
+        {
+          "key": "cost",
+          "en": "Travel grants and fee waivers depend on abstract quality. Budget for travel and fees until the award is confirmed.",
+          "zh": "差旅补助和注册费减免按摘要质量评选。结果确认前，请按全额差旅费和注册费准备预算。",
+          "url": "https://meetings.embo.org/event/27-flow-cytometry",
+          "label": "Budget notes",
+          "label_zh": "自付与报销"
         }
       ],
       "directory_tier": "competitive-funding",
@@ -32382,6 +32678,14 @@
         "documents"
       ],
       "application_brief": [
+        {
+          "key": "places",
+          "en": "Each session needs at least 6 students and accepts at most 20.",
+          "zh": "每期至少 6 人开班，每期最多 20 人。",
+          "url": "https://www.unipi.it/en/education/courses/summer-schools/flow-cytometry-fundamentals-cell-viability-assays/",
+          "label": "Places and quotas",
+          "label_zh": "本届名额"
+        },
         {
           "key": "documents",
           "en": "Apply through the University of Pisa’s Alice portal by 14 May 2027. Prepare an identity document, enrolment form and CV as PDFs. International students must use a passport for identification.",
