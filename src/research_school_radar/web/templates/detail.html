@@ -139,6 +139,9 @@
           <p>{{ text("Check the full requirements and any unlisted costs with the organiser.", "清单仅列已核实的要点。请向主办方确认完整要求和未列出的费用。") }}</p>
         </section>
         {% endif %}
+        {% if not archived and not unconfirmed %}
+        {% include "components/personal_budget.html" %}
+        {% endif %}
         {% for section in detail_sections %}
         <section class="detail-panel programme-content" id="programme-content-{{ loop.index }}" tabindex="-1">
           <h2><span class="lang-en">{{ section.heading }}</span><span class="lang-zh">{{ section.heading_zh }}</span></h2>
@@ -180,5 +183,6 @@
   {{ footer|safe }}
   <script src="../assets/js/i18n.js"></script>
   <script src="../assets/js/bookmarks.js"></script>
+  {% if not archived and not unconfirmed %}<script src="../assets/js/personal-budget.js"></script>{% endif %}
 </body>
 </html>

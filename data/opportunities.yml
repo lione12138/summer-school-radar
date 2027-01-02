@@ -169,6 +169,51 @@ opportunities:
     status: confirmed
     notes: Up to 12 graduate fellows receive USD 9,500 each plus US domestic travel support. Apply by 11:59 pm Eastern time with a CV, at least three recommendations and two one-page statements.
     notes_zh: 全球研究生可申请，最多录取 12 人。每人获 9,500 美元及美国境内差旅补助。美国东部时间 2 月 5 日 23:59 前提交简历、至少三封推荐信和两份各不超过一页的陈述。
+    detail_sections:
+    - heading: From a settling particle to coastal sediment
+      heading_zh: 从单颗粒沉降到海岸泥沙输运
+      text: |-
+        The opening lectures start with a sphere sinking under gravity. Jim McElwaine and Rama Govindarajan then explore what changes when particles vary in shape, buoyancy and concentration.
+
+        The examples move into turbulent estuaries and coastal waters. Topics include the return of settled material to the water column and the possibility that sediment and microplastics clump together.
+      text_zh: |-
+        开篇从一个球形颗粒在重力作用下沉降讲起。Jim McElwaine 和 Rama Govindarajan 将逐步讨论颗粒的形状、浮力和浓度变化怎样影响运动。
+
+        随后转向河口和近岸水域的湍流环境，分析已经沉降的物质如何重新悬浮，以及泥沙和微塑料是否可能聚集在一起。
+      source_url: https://gfd.whoi.edu/wp-content/uploads/sites/18/2026/11/flyer_gfd_27.pdf
+    - heading: How reviewers build the cohort
+      heading_zh: 评审如何考虑不同研究背景
+      text: |-
+        Graduate students from any discipline can apply if they study or are interested in the nonlinear behaviour of rotating, stratified fluids. International applicants are welcome.
+
+        Reviewers weigh academic preparation, achievement and wider interests. The directors then look for a mix of research stages and methods. You can draw on experience in observation, theory, experiments or simulation.
+      text_zh: |-
+        只要对旋转分层流体的非线性行为感兴趣，各专业研究生都可申请，也接受国际申请人。
+
+        评审先看学术准备、学业表现和更广泛的兴趣。项目负责人再综合考虑研究阶段与方法的多样性。做观测、理论、实验或数值模拟的同学，都可以结合自己的方法说明研究兴趣。
+      source_url: https://gfd.whoi.edu/gfd-fellowships/application-materials/
+    - heading: When you choose a project and what you submit
+      heading_zh: 何时选题，最后要交什么
+      text: |-
+        Staff propose topics during the opening week. By the middle of week two, each fellow has chosen a project. The project may address a wider question in physical oceanography or fluid dynamics.
+
+        Fellows write up the opening lectures, work with a mentor and discuss ideas with visiting researchers. In the final week, they give a talk. Both the lecture notes and project reports go into the programme proceedings.
+      text_zh: |-
+        导师在第一周介绍候选课题。学员到第二周中段完成选题，也可以研究物理海洋学或流体力学中超出本届讲座主题的问题。
+
+        学员还要整理开篇讲座的笔记，之后在导师指导下开展研究，与来访学者交流，最后一周作口头报告。讲座笔记和项目书面报告都会收入本届文集。
+      source_url: https://gfd.whoi.edu/gfd-fellowships/
+    - heading: Funding and the eight-week commitment
+      heading_zh: 资助名额与八周时间安排
+      text: |-
+        WHOI offers up to 12 fellowships and plans to announce awards in March. Each fellow receives a US$9,500 stipend and an allowance for travel within the United States.
+
+        Reserve 40 hours a week from 21 June to 13 August. The award notice gives no amount for domestic travel and makes no commitment to cover international flights, housing or meals separately. Price those items before accepting.
+      text_zh: |-
+        WHOI 本届最多提供 12 个资助名额，计划于 3 月公布结果。每位入选者可获 9,500 美元津贴，另有美国境内差旅补助。
+
+        6 月 21 日至 8 月 13 日要保证每周投入 40 小时。招生简章没有写明境内差旅额度，也未承诺另付国际机票、住宿或餐费。接受录取前可先查好这些开支。
+      source_url: https://gfd.whoi.edu/wp-content/uploads/sites/18/2026/11/flyer_gfd_27.pdf
 
   - title: IAIFI Summer School 2027
     title_zh: IAIFI 人工智能与基础物理暑期学校（2027）
@@ -217,7 +262,9 @@ opportunities:
     type: summer school
     organizer: Embodied Cognitive Science Unit, Okinawa Institute of Science and Technology (OIST)
     organizer_zh: 冲绳科学技术大学院大学（OIST）具身认知科学研究组
-    url: https://qstr2027.qstr.workers.dev/
+    url: https://en.qualia-structure.jp/news/detail/8747
+    published_identity: {detail_digest: bcc73d1b, edition_id: 'edition:029f090aea9d2551'}
+    application_info_url: https://docs.google.com/forms/d/e/1FAIpQLSckuDWH5LyZsktEWcuJMXUom059Fe4i25y0sdjYjaGfMunm9Q/viewform
     announcement_url: https://www.oist.jp/news-center/news/ecsu/2026/12/8/applications-open-2027-qualia-structure-summer-school
     application_link: https://docs.google.com/forms/d/e/1FAIpQLSckuDWH5LyZsktEWcuJMXUom059Fe4i25y0sdjYjaGfMunm9Q/viewform
     location: OIST, Okinawa, Japan
@@ -228,12 +275,12 @@ opportunities:
     start_date: 2027-09-19
     end_date: 2027-10-01
     duration_days: 13
-    duration_evidence: 19 Sep – 1 Oct 2027
+    duration_evidence: from 19 September to 1 October 2027
     application_opens: 2026-12-01
     opening_evidence: Applications open Dec 1, 2026
     application_deadline: 2027-01-14
     deadline_status: open
-    deadline_evidence: the application period has been extended to January 14, 2027.
+    deadline_evidence: 'Deadline: 14 January 2027, 23:59 Honolulu time (HST)'
     funding:
       available: true
       type: [accommodation]
@@ -250,6 +297,51 @@ opportunities:
     status: confirmed
     notes: OIST provides accommodation. Travel support depends on funding. The organiser extended the original 24 December deadline to 14 January, 11:59 pm Honolulu time. Submit a statement of up to 300 words, a 3–5 minute video, a CV of up to two pages and tutorial preferences.
     notes_zh: 提供住宿，差旅资助视经费而定。原 12 月 24 日截止，现延至檀香山时间 1 月 14 日 23:59。需提交不超过 300 词的陈述、3 至 5 分钟视频、两页以内简历和选课意向。
+    detail_sections:
+    - heading: What starts before Okinawa
+      heading_zh: 到冲绳之前要做什么
+      text: |-
+        The organisers plan online tutorials and a journal club between April and August 2027. These sessions introduce ideas that participants can explore through presentations, writing and programming at the school.
+
+        A group could turn a new idea into a public essay or make a short teaching video. The organisers give these as examples of work participants can share, leaving scope to choose the format.
+      text_zh: |-
+        主办方计划在 2027 年 4 月至 8 月安排线上辅导课和论文读书会。先接触相关概念，到暑校后再通过报告、写作和编程与同伴一起研究。
+
+        小组可以把新想法写成公开文章，也可以录制教学视频。主办方将这些列为可分享的成果示例，学员可以据此思考适合自己课题的呈现方式。
+      source_url: https://en.qualia-structure.jp/news/detail/8747
+    - heading: What to prioritise in the application
+      heading_zh: 怎样分配申请准备时间
+      text: |-
+        The application form assigns half the selection score to the video, 30% to the essay and 20% to the CV. Plan enough time to record the video. The form also asks you to review the tutorial areas first.
+
+        You can select several academic backgrounds. If you are between positions, use your most recent one. The form lists the extended deadline as 14 January 2027 at 23:59 in Honolulu, or 15 January at 17:59 in Beijing.
+      text_zh: |-
+        申请表列出的评审权重为视频 50%、陈述 30%、简历 20%。请为录制视频留足时间。填表前还需先阅读各辅导课方向的介绍。
+
+        学科背景可多选。处在两段学习或工作经历之间时，填最近的身份即可。表格标注的延期截止时间为檀香山时间 2027 年 1 月 14 日 23:59，换算为北京时间是 1 月 15 日 17:59。
+      source_url: https://docs.google.com/forms/d/e/1FAIpQLSckuDWH5LyZsktEWcuJMXUom059Fe4i25y0sdjYjaGfMunm9Q/viewform
+    - heading: Where to stay during the two weeks
+      heading_zh: 两周的住宿和交通怎么安排
+      text: |-
+        OIST lists its campus as the first week’s venue. The second week centres on a small group project with faculty guidance. The host’s announcement leaves that venue to be confirmed.
+
+        OIST provides accommodation and says travel aid depends on available funds. Check the covered nights and any travel between venues before booking. Keep the cost of reaching Okinawa in your budget until support is confirmed.
+      text_zh: |-
+        OIST 公告列明第一周在校内进行。第二周由教师指导小组开展研究，公告尚未确定这一周的地点。
+
+        OIST 提供住宿，差旅补助取决于经费情况。预订前请确认住宿涵盖的晚数，以及两周之间是否需要转场。差旅补助获批前，预算里要保留往返冲绳的交通费。
+      source_url: https://www.oist.jp/news-center/news/ecsu/2026/12/8/applications-open-2027-qualia-structure-summer-school
+    - heading: Before sending your links
+      heading_zh: 提交视频和材料链接前
+      text: |-
+        Use public PDF links for the CV (up to two pages) and publication list (up to one page). Record the video at normal speed, without slides or animations. Test your links in a private window before submitting.
+
+        Choose zero to six tutorials and explain your choice in up to 100 words, even if you choose none. The choice does not affect selection. You must complete the online preparation for any tutorials you take.
+      text_zh: |-
+        简历最多两页，发表清单最多一页，两者都用可公开访问的 PDF 链接。视频按原速录制，不用幻灯片或动画。提交前用未登录的隐私窗口确认所有链接都能打开。
+
+        辅导课可选零至六门，即使一门都不选，也要用不超过 100 词说明原因。选课不影响录取。选了课程就要完成对应的线上预习。
+      source_url: https://docs.google.com/forms/d/e/1FAIpQLSckuDWH5LyZsktEWcuJMXUom059Fe4i25y0sdjYjaGfMunm9Q/viewform
 
   - title: OIST Computational Neuroscience Course (OCNC 2027)
     title_zh: OIST 计算神经科学课程（OCNC 2027）

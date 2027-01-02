@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from datetime import date
 from typing import Any
 
@@ -38,6 +39,11 @@ from .urls import safe_external_url
 from .utils import topics_label
 
 
+def _summary_text(value: str) -> str:
+    """Drop inline navigation hints from prose without changing the audited quote."""
+    return re.sub(r"[ \t]*(?:\(opens in a new tab\)|（在新标签页中打开）)", "", value, flags=re.I).strip()
+
+
 def render_opportunity_detail(
     candidate: Candidate,
     site_config: dict[str, Any] | None = None,
@@ -60,7 +66,7 @@ def render_opportunity_detail(
     location_cn = candidate.location_zh.strip() or public_location_zh(candidate.location)
     topics = topics_label(candidate.topic_keywords) or "Research training"
     topics_cn = topics_label_zh(candidate.topic_keywords) or "科研训练"
-    summary = candidate.summary.strip() or candidate.recommendation_reason.strip()
+    summary = _summary_text(candidate.summary) or candidate.recommendation_reason.strip()
     if not summary:
         attribution = f" from {candidate.organizer}" if candidate.organizer else ""
         summary = f"A {candidate.type or 'research training opportunity'}{attribution}."
@@ -133,7 +139,7 @@ def render_opportunity_detail(
         duration=bilingual(duration, duration_cn),
         deadline=bilingual(deadline, deadline_cn),
         mode=bilingual(mode or "Mode uncertain", mode_cn),
-        summary=bilingual(summary, candidate.summary_zh),
+        summary=bilingual(summary, _summary_text(candidate.summary_zh)),
         eligibility_source=eligibility_source_url(candidate),
         brief=application_brief(candidate, evidence) if not archived and not unconfirmed else [],
         related_guides=related_guides,

@@ -1,6 +1,8 @@
 """Project manually verified calls onto the existing publication rules after AI processing."""
 from __future__ import annotations
 
+import re
+from dataclasses import dataclass
 from datetime import date
 from math import isfinite
 from typing import Any
@@ -12,6 +14,28 @@ from .filter import apply_hard_filters
 from .models import Candidate
 from .rank import canonical_url
 from .urls import safe_external_url
+
+
+@dataclass(slots=True, kw_only=True)
+class RepointedCandidate(Candidate):
+    """Keep an existing edition's public identifiers without retaining a retired URL."""
+
+    detail_digest: str
+    edition_id: str
+
+    def __post_init__(self) -> None:
+        if not (isinstance(self.detail_digest, str) and re.fullmatch(r"[0-9a-f]{8}", self.detail_digest)
+                and isinstance(self.edition_id, str) and re.fullmatch(r"edition:[0-9a-f]{16}", self.edition_id)):
+            raise ValueError("Invalid curated published_identity")
+
+
+def _curated_candidate(row: dict[str, Any], **fields: Any) -> Candidate:
+    if "published_identity" not in row:
+        return Candidate(**fields)
+    identity = row["published_identity"]
+    if not isinstance(identity, dict) or identity.keys() != {"detail_digest", "edition_id"}:
+        raise ValueError("Expected both detail_digest and edition_id in curated published_identity")
+    return RepointedCandidate(**fields, **identity)
 
 
 def curated_status(row: dict[str, Any], *, as_of: date | None = None) -> str:
@@ -66,7 +90,8 @@ def reviewed_candidates(records: list[dict[str, Any]], profile: dict | None = No
                 "text": row["notes"], "text_zh": row["notes_zh"],
                 "source_url": safe_external_url(row.get("application_info_url")) or url,
             })
-        candidate = Candidate(
+        candidate = _curated_candidate(
+            row,
             title=row["title"], organizer=row["organizer"], type=row.get("type", "research school"),
             source_layer="1", region_priority=row.get("region", "global"), location=row["location"],
             mode=row["mode"], start_date=start, end_date=end, duration_days=days,

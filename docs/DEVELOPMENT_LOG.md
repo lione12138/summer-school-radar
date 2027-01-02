@@ -2501,3 +2501,23 @@ has to match the entire reviewed record. After that match, both sides
 of the render check use the same topic projection. Regression tests
 cover changes to prices, dates, sources, discovery verification, repeated
 reviews and attempts to restore notes from a snapshot.
+
+## 2027-01-03 — Course preparation and the cost of attending
+
+The 1 January snapshot yielded 230 open editions. We added 136 sections
+across 41 of them. Eleven SLMath schools share nomination instructions
+but have different prerequisites and classes. All 11 now cite the
+corresponding school pages. The two Vienna tracks share an application
+page and have different study dates, experience rules and documents.
+Each track's notes use its own reviewed facts.
+
+In a trial build, editing a navigation aside out of the UC Irvine English
+summary invalidated the approval and removed that edition from the site.
+Cleaning the display text after review restored all 230 editions. The
+Qualia Structure announcement and application form replace a retired
+host while preserving the published paths and catalogue ID.
+
+The expense worksheet leaves every amount blank. A missing meal price
+must not look like free meals, and an applicant awaiting a travel grant
+still needs to plan for the trip. The worksheet shows a subtotal until
+all five costs are known. Only the visitor can enter approved support.

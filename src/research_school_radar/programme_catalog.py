@@ -6,6 +6,7 @@ from copy import deepcopy
 from datetime import date
 from typing import Any
 
+from .curated import RepointedCandidate
 from .run_date import current_date
 from .models import Candidate
 from .programme_sessions import duration_bounds_fields
@@ -221,6 +222,8 @@ def programme_identity(candidate: Candidate) -> str:
 def edition_identity(candidate: Candidate) -> str:
     if candidate.identity_key.strip():
         return candidate.identity_key.strip()
+    if isinstance(candidate, RepointedCandidate):
+        return candidate.edition_id
     stable = "|".join(
         [
             candidate.source_url.strip(),

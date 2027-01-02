@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 from urllib.parse import quote
 
+from .curated import RepointedCandidate
 from .models import Candidate
 
 
@@ -17,7 +18,10 @@ def candidate_detail_filename(candidate: Candidate) -> str:
     stable_value = identity or candidate.source_url or candidate.title
     base = slug(identity) if identity else slug(candidate.title)
     base = base or "opportunity"
-    digest = hashlib.sha1(stable_value.encode("utf-8")).hexdigest()[:8]
+    if not identity and isinstance(candidate, RepointedCandidate):
+        digest = candidate.detail_digest
+    else:
+        digest = hashlib.sha1(stable_value.encode("utf-8")).hexdigest()[:8]
     return f"{base}-{digest}.html"
 
 

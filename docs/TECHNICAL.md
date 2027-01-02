@@ -964,6 +964,22 @@ or fees. A form note may explain departmental nomination or how to access
 an application without listing files behind a login. SLMath's 2027
 instructions require the dated nomination notice and matching menu.
 
+The shared SLMath nomination notice describes the procedure. Each school's
+preparation notes cite its own course page and bind to its own edition,
+dates and portal. On an open edition, `personal-budget.js` shows a local
+calculator alongside the checklist. A blank cost stays unknown. An explicit
+zero counts as an answer. Only after all five costs are present does the
+calculator subtract the confirmed support entered by the visitor, with a
+floor of zero. It works in hundredths of a single currency, without saving
+inputs, converting currencies or importing competitive awards.
+
+When replacing a retired official URL for a curated edition, keep the
+published title and programme key. Copy the previous eight-digit hexadecimal
+path suffix into `published_identity.detail_digest` and the catalogue edition
+ID into `published_identity.edition_id`. The pair preserves existing links
+and history while citations use the new sources. It stays out of scanner
+snapshots. Structured `identity_key` values retain priority.
+
 For `project_costs`, the detail text and the short fee summary also require
 the reviewed end date and both official cost statements from the same
 registered page. A truncated excerpt must still include the full personal

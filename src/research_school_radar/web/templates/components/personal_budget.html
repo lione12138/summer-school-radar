@@ -1,0 +1,50 @@
+<details class="detail-panel personal-budget" data-budget hidden>
+  <summary>{{ text("Estimate my out-of-pocket costs", "估算我的自付费用") }}</summary>
+  <div class="budget-sheet">
+    <p id="budget-guide">{{ text("Use one currency for the whole stay. Enter 0 for costs already included or paid directly by the host. Leave unknown amounts blank.", "按同一币种填写整个行程的总额。已含、无需支付或主办方直接承担的项目填 0，金额未知请留空。") }}</p>
+    {% set expenses = [
+      ("fee", "Fees I must pay", "需缴项目费"),
+      ("travel", "Travel and local transport", "往返及当地交通"),
+      ("accommodation", "Accommodation", "住宿"),
+      ("meals", "Meals", "餐食"),
+      ("other", "Visa, insurance and other costs", "签证、保险及其他"),
+      ("support", "Confirmed support paid to me", "已确认会收到的补助")
+    ] %}
+    {% for key, en, zh in expenses %}
+    <div class="budget-line">
+      <div>
+        <label for="budget-{{ key }}">{{ text(en, zh) }}</label>
+        {% if key == "support" %}
+        <p id="budget-support-note">{{ text("Only count awards or reimbursements already approved. Exclude pending applications and costs deducted above.", "仅填已获批的补助或报销款。待审批的资助和上面已扣除的费用不重复计算。") }}</p>
+        {% elif key == "other" %}
+        <p id="budget-other-note">{{ text("Include any extra nights or weekend expenses you have not counted yet.", "别漏掉尚未计入的额外住宿和周末开销。") }}</p>
+        {% else %}
+        {% for row in brief if row.key == key %}
+        <p id="budget-{{ key }}-note">{{ text(row.en, row.zh) }}</p>
+        {% endfor %}
+        {% endif %}
+      </div>
+      <input id="budget-{{ key }}" data-amount="{{ key }}" inputmode="decimal" autocomplete="off"
+             aria-describedby="budget-guide{% if key in ['support', 'other'] or key in brief|map(attribute='key')|list %} budget-{{ key }}-note{% endif %} budget-error">
+    </div>
+    {% endfor %}
+    <div class="budget-result" role="status" aria-live="polite" aria-atomic="true">
+      <p id="budget-error" hidden>{{ text("Enter a non-negative amount with up to 9 digits and 2 decimal places. Omit currency signs and thousands separators.", "请输入非负金额，整数最多 9 位，最多保留两位小数。请去掉货币符号和千位分隔符。") }}</p>
+      <div>
+        <span data-partial>{{ text("Subtotal so far", "已填费用小计") }}</span>
+        <span data-full hidden>{{ text("Before support", "补助前总支出") }}</span>
+        <strong data-total>—</strong>
+      </div>
+      <div class="budget-net">
+        <span>{{ text("Estimated out of pocket", "预计自付") }}</span>
+        <strong data-net>—</strong>
+      </div>
+      <p data-incomplete>{{ text("Fill in all five costs to estimate your share. Support is optional.", "填完前五项费用后显示预计自付额。补助可不填。") }}</p>
+      <p data-surplus hidden>{{ text("Confirmed support exceeds the costs entered. Check which expenses it covers.", "补助高于已填费用，请核对可报销的范围。") }}</p>
+    </div>
+    <div class="budget-actions">
+      <p>{{ text("Calculated here only. No currency conversion.", "仅在本页计算，不自动换汇。") }}</p>
+      <button type="button" data-clear>{{ text("Clear amounts", "清空金额") }}</button>
+    </div>
+  </div>
+</details>

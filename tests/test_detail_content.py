@@ -12,6 +12,21 @@ from research_school_radar.site_detail import render_opportunity_detail
 from research_school_radar.site_localization import localize_html
 
 
+def test_detail_removes_navigation_asides_without_modifying_audited_summary():
+    from research_school_radar.record_audit import reviewed_facts
+
+    candidate = sample_candidate({})
+    candidate.summary = "SURF (opens in a new tab) includes workshops (optional)."
+    candidate.summary_zh = "SURF（在新标签页中打开）包含研讨会（可选）。"
+    before = reviewed_facts(candidate)
+    overview = BeautifulSoup(render_opportunity_detail(candidate), "html.parser").select_one("#overview")
+    assert "SURF includes workshops (optional)." in overview.get_text()
+    assert "SURF包含研讨会（可选）。" in overview.get_text()
+    assert "opens in a new tab" in candidate.summary
+    assert "在新标签页中打开" in candidate.summary_zh
+    assert reviewed_facts(candidate) == before
+
+
 def test_editorial_sections_survive_snapshot_and_localization_without_html_injection():
     c = sample_candidate({})
     c.detail_sections = [dict(heading='Courses', heading_zh='课程内容',

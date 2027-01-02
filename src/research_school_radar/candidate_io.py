@@ -16,6 +16,9 @@ def candidate_to_dict(candidate: Candidate) -> dict[str, Any]:
     raw = asdict(candidate)
     raw.pop("reviewed_form", None)
     raw.pop("reviewed_call", None)
+    # Published identifiers belong to curated rows only, outside the scanner schema.
+    raw.pop("detail_digest", None)
+    raw.pop("edition_id", None)
     for key in _RICH_TEXT_FIELDS:
         raw[key] = html_to_text(str(raw.get(key, "")))
     for key in ["start_date", "end_date", "deadline", "first_seen", "application_opens"]:
