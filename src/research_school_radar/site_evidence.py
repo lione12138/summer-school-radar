@@ -5,6 +5,7 @@ from urllib.parse import urlsplit
 
 from .application_documents import MATERIALS, REFERENCES, material_origin
 from .applicant_evidence import SCOPE, scope_origin
+from .decision_notes import decision_quotes
 from .evidence import document_key, evidence_url, is_discovery_track, registered_attendance_quote, supplement_sources
 from .models import Candidate
 from .nomination_evidence import verified_nomination_source
@@ -107,4 +108,12 @@ def _official_evidence(candidate: Candidate) -> dict[str, dict[str, str]]:
         else:
             url = safe_external_url(evidence_url(candidate, key))
         items[key] = {"key": key, "label": label, "title": title, "text": text, "url": url}
+    for key, origin, quote in decision_quotes(candidate):
+        title = {
+            "decision_places": "Places and quotas",
+            "decision_selection": "Selection criteria",
+            "decision_cost": "Expenses and reimbursement",
+            "decision_history": "Past cohorts",
+        }[key]
+        items[key] = {"key": key, "label": f"detail.{key}.evidence", "title": title, "text": quote, "url": origin}
     return items

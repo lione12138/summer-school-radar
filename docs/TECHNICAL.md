@@ -1011,6 +1011,25 @@ and text in both languages, and the official URL for that specific fact.
 checks the localized wording and citations against the API. Missing rows mean
 unconfirmed. The comparison table omits rows without evidence in any column.
 
+`decision_notes.py` fills gaps in places, selection, past cohorts and expenses.
+Reviewed notes take precedence. The offline build can reuse attributed facts
+from the approved record. It skips conflicting interpretations and keeps
+session limits separate from whole-school capacity. These notes leave the
+fee, award, recommendation, scanner output and RSS unchanged.
+
+On an audited full scan, `decision_evidence.py` checks already fetched
+single-programme pages for additional paragraphs. It requires a unique
+owner, a fresh registered page, matching schedule and deadline evidence,
+and room in the existing audit packet. The display copy retains each
+literal quote and its URL. The same record audit checks its bilingual
+interpretation and requires field-specific citations for any issue.
+New `decision_*` evidence needs explicit approval of the serialized
+edition. Legacy visibility alone cannot authorize it on refresh.
+
+Run `python scripts/benchmark_decision_notes.py` for the offline excerpt
+regression. It scores the four parsers against required terms and hard
+negatives. Site-wide recall requires a separate sample of complete pages.
+
 `application_access.py` separates enrolment, nationality and admission
 preferences from award conditions. `application_requirements.py` distinguishes
 teaching language, proficiency, supporting documents and referee instructions.

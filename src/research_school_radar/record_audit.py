@@ -16,6 +16,7 @@ from .ai_cache import AICache
 from .atomic_io import write_text_atomic
 from .application_documents import MATERIALS, REFERENCES, material_origin
 from .applicant_evidence import SCOPE, scope_origin
+from .decision_notes import DECISION_FIELDS, decision_quotes, derive
 from .candidate_io import candidate_to_dict
 from .llm_client import BaseLLMClient, DeepSeekOpenAIClient, LLMConnectionInterrupted, LLMUnavailableError
 from .models import Candidate, Page
@@ -35,7 +36,7 @@ from .utils import clean_space, content_hash, load_yaml
 AUDIT_SCHEMA_VERSION = "record-audit-v1"
 PROMPT_VERSION = "record-audit-prompt-v6-discovery-schema"
 
-_APPLICANT_FIELDS = (SCOPE, MATERIALS, REFERENCES)
+_APPLICANT_FIELDS = (SCOPE, MATERIALS, REFERENCES, *DECISION_FIELDS)
 _ALLOWED_FIELDS = {
     "title",
     "organizer",
@@ -141,14 +142,16 @@ def reviewed_facts(candidate: Candidate) -> str:
 def _applicant_quotes(row: Candidate) -> list[tuple[str, str, str]]:
     """Only disclosed, attributable claims belong in the prompt, packet and preflight."""
     claims = []
-    for key in _APPLICANT_FIELDS:
+    for key in (SCOPE, MATERIALS, REFERENCES):
         origin = scope_origin(row) if key == SCOPE else material_origin(row, key)
         if origin:
             claims.append((key, origin, row.evidence_excerpts[key]))
-    return claims
+    return claims + decision_quotes(row)
 
 
 def record_context(candidate: Candidate) -> dict[str, Any]:
+    guidance = {key: derive(candidate, key.removeprefix("decision_"), quote)
+                for key, _, quote in decision_quotes(candidate)}
     linked = linked_date_sources(candidate)
     supplements = supplement_sources(candidate)
     attendance = (candidate.evidence_excerpts.get("mode") if candidate.source_layer == "discovery"
@@ -191,6 +194,7 @@ def record_context(candidate: Candidate) -> dict[str, Any]:
         "financial_terms": financial_terms(candidate).public_dict(),
         "eligibility": candidate.eligibility,
         **{key: quote for key, _, quote in _applicant_quotes(candidate)},
+        **({"decision_guidance": guidance} if guidance else {}),
         "summary": candidate.summary,
         "topics": candidate.topic_keywords,
         "primary_topics": candidate.primary_topics,
@@ -351,6 +355,9 @@ def _registered_quote(row: Candidate) -> bool:
 
 def _missing_applicant_proof(row: Candidate, evidence: list[dict[str, str]]) -> str:
     required = _applicant_quotes(row)
+    for field in DECISION_FIELDS:
+        if field in row.evidence_excerpts and not any(kind == field for kind, _, _ in required):
+            return field
     if _registered_quote(row):
         required.append(("eligibility_extract", evidence_url(row, "eligibility"), row.eligibility))
     for kind, url, quote in required:
@@ -848,6 +855,11 @@ def _validated_model_result(
         if not cited_ids or any(value not in evidence_ids for value in cited_ids):
             warnings.append(f"record_audit_invalid_evidence:{field}")
             continue
+        if field in DECISION_FIELDS and not any(
+            item["id"] in cited_ids and item["kind"] == field for item in evidence
+        ):
+            warnings.append(f"record_audit_invalid_evidence:{field}")
+            continue
         reason = clean_space(str(raw.get("reason", "")))[:600]
         suggested = clean_space(str(raw.get("suggested_value", "")))[:600]
         if not reason:
@@ -1042,6 +1054,13 @@ def _audit_prompt(context: dict[str, Any], evidence: Sequence[dict[str, str]], *
         "For application_link cite a literal official_page excerpt from the application URL itself.\n"
         if context.get("date_sources") or context.get("supplement_sources") else ""
     )
+    if context.get("decision_guidance"):
+        linked_rule += (
+            "Check the English and Chinese decision_guidance against the corresponding decision_* quote. "
+            "Separate cohort size from grant or nomination limits, past outcomes from current admission, "
+            "selection criteria from funding criteria and participant costs from conditional reimbursement. "
+            "Report issues on the specific decision_* field and cite its own excerpt.\n"
+        )
     if context.get(SCOPE):
         linked_rule += (
             "Check applicant_scope alongside eligibility against the same edition. Separate conditions for "

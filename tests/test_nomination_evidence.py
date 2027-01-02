@@ -57,8 +57,14 @@ def test_menu_links_only_the_edition_in_the_pdf_and_keeps_audit_input_stable(mon
     restored = candidate_from_mapping(candidate_to_dict(row))
     assert eligibility_source_url(restored) == NOTICE
     with evaluation_date(date(2028, 1, 1)):
-        assert [(note["key"], note["en"], note["zh"]) for note in application_brief(restored)
-                if note["url"] == NOTICE] == [("access", "Nomination required", "须获得提名")]
+        linked = [note for note in application_brief(restored) if note["url"] == NOTICE]
+        assert [note["key"] for note in linked] == ["access", "cost"]
+        assert (linked[0]["en"], linked[0]["zh"]) == ("Nomination required", "须获得提名")
+        assert "For funded students" in linked[1]["en"] and "only partly covered" in linked[1]["en"]
+        assert "获资助的学生" in linked[1]["zh"] and "只补助一部分" in linked[1]["zh"]
+        for changed in (_without_chain(restored), replace(restored, funding_available=False),
+                        replace(restored, evidence_sources={**restored.evidence_sources, "funding_type": FLYER})):
+            assert not any(note["key"] == "cost" for note in application_brief(changed))
     assert reviewed_facts(restored) == reviewed_facts(row) == reviewed_facts(_collect(monkeypatch)[1])
     plain = _without_chain(row)
     assert eligibility_source_url(plain) == collector.SLMATH_URL

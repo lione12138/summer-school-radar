@@ -9,6 +9,7 @@ from typing import Any
 from .models import Candidate
 from .publication import is_archive_candidate, is_upcoming_candidate, public_tier
 from .rank import dedupe_approved
+from .decision_notes import DECISION_KEYS
 from .run_date import evaluation_date
 from .snapshot_validation import validate_audit_scope
 from .record_audit import (
@@ -94,8 +95,17 @@ def finalize_publication(
             values = proof.get(name)
             return {key for key in values if isinstance(key, str)} if valid and isinstance(values, list) else set()
 
-        approved = keys("approved") | keys("legacy_public")
+        approved = keys("approved")
+        legacy = keys("legacy_public")
         announced = keys("legacy_announcements")
-        eligible = [row for row in eligible if reviewed_facts(row) in approved
-                    or (is_upcoming_candidate(row) and reviewed_facts(row) in announced)]
+        def authorized(row: Candidate) -> bool:
+            facts = reviewed_facts(row)
+            if facts in approved:
+                return True
+            if DECISION_KEYS.intersection(row.evidence_excerpts):
+                return False
+            return facts in legacy or (is_upcoming_candidate(row) and facts in announced)
+        eligible = [row for row in eligible if authorized(row)]
+    else:
+        eligible = [row for row in eligible if not DECISION_KEYS.intersection(row.evidence_excerpts)]
     return PublicationBatch(enriched, retained, dedupe_approved(eligible), proof)

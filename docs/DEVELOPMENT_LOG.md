@@ -2539,3 +2539,24 @@ removed it on the next, invalidating the reviewed record. Canonicalising
 before filtering now gives consistent results and keeps genuine AI course
 titles. The final build matched all 376 localised checklist entries and
 retained all 230 editions with the same fee fields and funding tiers.
+
+## 2027-01-03 · Reusing approved evidence for application decisions
+
+The first pass recovered all required terms for 6 of 18 positive excerpts.
+It rejected all 12 negative excerpts. After tightening scope and extending
+the parsers, the same 30 examples passed. They are now a regression set.
+This result measures performance on those short quotations only.
+
+The January 1 snapshot added 38 checklist entries across 37 open editions
+in an isolated January 3 rebuild. The 188 previous entries stayed intact.
+Coverage of at least one of the four items rose from 84 to 109 of 230 open
+editions. The diff contained 29 budget notes, seven selection notes and two
+capacity notes. Rechecking SLMath's funding limits showed why the budget
+note must identify funded students explicitly. Arranging a room also says
+nothing about a right to reimbursement.
+
+An offline replay of 188 cached pages with the display records found seven
+additional paragraphs under the single-page and packet limits. They remain
+proposals for the next audited scan. No live model calls or snapshot edits
+were needed to evaluate them. The capture code keeps the first available
+context window per document and never evicts required evidence for a tip.

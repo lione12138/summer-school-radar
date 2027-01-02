@@ -141,6 +141,35 @@ def test_registered_document_needs_its_own_complete_proof_before_audit(key, quot
     assert key in allowed and ({MATERIALS, REFERENCES} - {key}).pop() not in allowed
 
 
+def test_decision_claim_must_be_attributable_and_survive_review():
+    name = "decision_places"
+    quote = "Registration is limited to 30 students."
+    base = _candidate()
+    row = replace(base, source_layer="1", programme_key="school", registry_id=base.source_url,
+                  identity_key="school:2099", duration_evidence="10 to 14 August 2099",
+                  deadline_evidence="1 July 2099", evidence_excerpts={name: quote},
+                  evidence_sources={name: base.source_url})
+    source = Source("Lab", row.source_url, "1", "UK", "research_training_provider",
+                    programme_key=row.programme_key, registry_id=row.registry_id)
+    page = Page(row.source_url, row.title, _page().text + " " + quote, "", source, date(2099, 6, 1))
+    config = RecordAuditConfig(max_evidence_snippets=15)
+    packet = build_evidence_packet(row, [page], [], config)
+    cite = next(s["id"] for s in packet if s["kind"] == name)
+    client = StubClient({"verdict": "pass", "issues": []})
+    for pages in ([], [replace(page, stale_if_error=True)], [replace(page, text=_page().text)]):
+        result, = run_record_audit([row], pages, client=client, config=config)
+        assert result["gate_publication"] and client.calls == 0
+    issue = {"field": name, "severity": "high", "reason": "This cap applies to one group only."}
+    client.response = {"verdict": "reject", "issues": [{**issue, "evidence_ids": [cite]}]}
+    result, = run_record_audit([row], [page], client=client, config=config)
+    assert result["gate_publication"] and any(x["field"] == name for x in result["issues"])
+    wrong = next(s["id"] for s in packet if s["kind"] != name)
+    client.response = {"verdict": "reject", "issues": [{**issue, "evidence_ids": [wrong]}]}
+    result, = run_record_audit([row], [page], client=client, config=config)
+    assert "record_audit_invalid_evidence:decision_places" in result["validation_warnings"]
+    assert not any(x["field"] == name for x in result["issues"])
+
+
 def test_unrelated_records_do_not_acquire_document_context_or_prompt():
     row = _candidate()
     client = StubClient({"verdict": "pass", "issues": []})

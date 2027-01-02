@@ -1,0 +1,333 @@
+[
+  {
+    "kind": "places",
+    "text": "Quota Approximately 14 students in total",
+    "match": true,
+    "num": 5,
+    "url": "https://www.k.u-tokyo.ac.jp/en/education/for_undergraduate/utsip/",
+    "expect": [
+      "14"
+    ],
+    "note": "Preserve the estimate.",
+    "captured": "2027-01-01"
+  },
+  {
+    "kind": "places",
+    "text": "A total of 30 participants will be admitted; the program is conducted in English.",
+    "match": true,
+    "num": 99,
+    "url": "https://www.pph.uni-bayreuth.de/de/Veranstaltungen/Spring-School-2027/index.html",
+    "expect": [
+      "30"
+    ],
+    "captured": "2027-01-01"
+  },
+  {
+    "kind": "places",
+    "text": "Course Capacity Min/Max: 10/20 students",
+    "match": true,
+    "num": 127,
+    "url": "https://www.unis.no/courses/ag-218-international-bachelor-permafrost-summer-field-school/",
+    "expect": [
+      "10",
+      "20"
+    ],
+    "note": "Distinguish the minimum from the cap.",
+    "captured": "2027-01-01"
+  },
+  {
+    "kind": "places",
+    "text": "The Summer School will be activated with at least 30 students. The maximum number of participants is set to 100 students.",
+    "match": true,
+    "num": 169,
+    "url": "https://www.unipi.it/en/education/courses/summer-schools/cardiovascular-summer-school-clinical-and-experimental/",
+    "expect": [
+      "30",
+      "100"
+    ],
+    "captured": "2027-01-01"
+  },
+  {
+    "kind": "places",
+    "text": "F2F participation is limited to 50 people Online participation is available via Zoom.",
+    "match": true,
+    "num": 109,
+    "url": "https://tbae.tubitak.gov.tr/astronomy-data-analysis-school/",
+    "expect": [
+      "50"
+    ],
+    "note": "Only on-site participants count.",
+    "captured": "2027-01-01"
+  },
+  {
+    "kind": "places",
+    "text": "For a team of 3–4 students, each will take the lead on one area while collaborating on all of them:",
+    "match": false,
+    "num": 33,
+    "url": "https://www.fields.utoronto.ca/activities/26-27/FUSRP",
+    "expect": [],
+    "note": "Team size within the programme.",
+    "captured": "2027-01-01"
+  },
+  {
+    "kind": "places",
+    "text": "Please note that the first 25 applicants will be automatically accepted on a first come, first served basis.",
+    "match": false,
+    "num": 191,
+    "url": "https://www.unipi.it/en/education/courses/summer-schools/text-analysis-large-language-models-for-management-research/",
+    "expect": [],
+    "note": "The first 25 receive automatic admission. Others are still considered.",
+    "captured": "2027-01-01"
+  },
+  {
+    "kind": "places",
+    "text": "A limited number of bursaries will be available (to cover part or all of the fees)",
+    "match": false,
+    "num": 198,
+    "url": "https://apply.bsa.ac.uk/s/applications/item/1049",
+    "expect": [],
+    "note": "Financial aid with no specific quota.",
+    "captured": "2027-01-01"
+  },
+  {
+    "kind": "selection",
+    "text": "Priority in admission will be given to PhD students from Institutions that belong to the ECSR.",
+    "match": true,
+    "num": 102,
+    "url": "https://www.nasp.eu/training/other-training-activities/spring-summer-schools/2027-ecsr-cca-nasp-spring-school-cfa.html",
+    "expect": [
+      "ECSR"
+    ],
+    "captured": "2027-01-01"
+  },
+  {
+    "kind": "selection",
+    "text": "Applicants will be selected based on their academic preparation, motivation, scientific curiosity, and potential to benefit from the program.",
+    "match": true,
+    "num": 187,
+    "url": "https://www.icisequynhon.com/conferences/2027/3S27/index.html",
+    "expect": [
+      "motivation"
+    ],
+    "captured": "2026-12-26"
+  },
+  {
+    "kind": "selection",
+    "text": "Basic knowledge of calculus, linear algebra and statistics (suggested). Basic knowledge of Python Programming (mandatory).",
+    "match": true,
+    "num": 224,
+    "url": "https://www.unipi.it/en/education/courses/summer-schools/fiber-optic-sensing-for-geological-geophysical-environmental-applications/",
+    "expect": [
+      "Python"
+    ],
+    "note": "Maths is recommended. Python is mandatory.",
+    "captured": "2027-01-01"
+  },
+  {
+    "kind": "selection",
+    "text": "Admission Requirements Master Degree in Engineering.",
+    "match": true,
+    "num": 220,
+    "url": "https://www.unipi.it/en/education/courses/summer-schools/field-robotics/",
+    "expect": [
+      "engineering"
+    ],
+    "captured": "2027-01-01"
+  },
+  {
+    "kind": "selection",
+    "text": "All applicants will be notified of a decision by mid-March.",
+    "match": false,
+    "num": 7,
+    "url": "https://engineering.stanford.edu/SURF",
+    "expect": [],
+    "note": "Notification timing only.",
+    "captured": "2027-01-01"
+  },
+  {
+    "kind": "selection",
+    "text": "The recommender will be notified automatically by email once the application has been submitted.",
+    "match": false,
+    "num": 36,
+    "url": "https://atmos.utah.edu/get_involved/reu/how-to-apply.php",
+    "expect": [],
+    "note": "Email workflow only.",
+    "captured": "2027-01-01"
+  },
+  {
+    "kind": "selection",
+    "text": "The selection committee will review it.",
+    "match": false,
+    "num": 153,
+    "url": "https://summerschool.iehca.univ-tours.fr/english/2027-edition",
+    "expect": [],
+    "note": "No substantive selection criterion identified.",
+    "captured": "2027-01-01"
+  },
+  {
+    "kind": "cost",
+    "text": "Please note that the fee does not include accommodation. Participants are required to make their own arrangements.",
+    "match": true,
+    "num": 162,
+    "url": "https://www.unilu.ch/en/faculties/faculty-of-law/institutes-academies-research-centres/institute-for-interdisciplinary-legal-studies-lucernaiuris/critical-times/2027-law-and-the-popular/",
+    "expect": [],
+    "note": "Room at own cost.",
+    "captured": "2027-01-01"
+  },
+  {
+    "kind": "cost",
+    "text": "There is no registration fee and limited funds are available for travel and local expenses.",
+    "match": true,
+    "num": 124,
+    "url": "https://www.ictp-saifr.org/claf-saifr-lasnpa2027/",
+    "expect": [
+      "travel"
+    ],
+    "note": "Travel support is limited.",
+    "captured": "2027-01-01"
+  },
+  {
+    "kind": "cost",
+    "text": "each student will be eligible to receive up to $1000 in travel expense reimbursement.",
+    "match": true,
+    "num": 40,
+    "url": "https://in.nau.edu/astro-reu/",
+    "expect": [],
+    "note": "Maximum reimbursement, not a flat award.",
+    "captured": "2027-01-01"
+  },
+  {
+    "kind": "cost",
+    "text": "Fellowships cover the cost of room, board, and tuition. Fellowships do not cover travel expenses or assigned readings.",
+    "match": true,
+    "num": 214,
+    "url": "https://hef.northwestern.edu/institutes/northwestern/application-information.html",
+    "expect": [
+      "travel"
+    ],
+    "note": "Fellowship coverage has two exclusions.",
+    "captured": "2027-01-01"
+  },
+  {
+    "kind": "cost",
+    "text": "Students and postdocs from domestic J-PEAKS partner institutions can receive travel support.",
+    "match": true,
+    "num": 145,
+    "url": "https://www.oist.jp/conference/OCNC-2027",
+    "expect": [
+      "J-PEAKS"
+    ],
+    "note": "Restrict to domestic partners and specified statuses.",
+    "captured": "2027-01-01"
+  },
+  {
+    "kind": "cost",
+    "text": "International students without Italian Tax Code: please tick the box ‘Anonymous’ in order to disable the field ‘Italian personal ID/VAT number’.",
+    "match": false,
+    "num": 176,
+    "url": "https://www.unipi.it/en/education/courses/summer-schools/diagnosis-in-heritage-science/",
+    "expect": [],
+    "note": "Billing-form mechanics only.",
+    "captured": "2027-01-01"
+  },
+  {
+    "kind": "cost",
+    "text": "Students will be assigned shared rooms with participants of the same gender.",
+    "match": false,
+    "num": 94,
+    "url": "https://education.esa.int/apply-for-the-first-edition-of-the-climate-action-training-course/",
+    "expect": [],
+    "note": "No indication of who pays.",
+    "captured": "2027-01-01"
+  },
+  {
+    "kind": "history",
+    "text": "Six highly-qualified students out of over 300 applications were selected for 2026.",
+    "match": true,
+    "num": 10,
+    "url": "https://www.nig.ac.jp/en/students/nig-intern/",
+    "expect": [
+      "2026",
+      "300"
+    ],
+    "note": "An applicant lower bound does not yield an exact acceptance rate.",
+    "captured": "2027-01-01"
+  },
+  {
+    "kind": "history",
+    "text": "ESEP-G 2026 welcomed 19 students selected from 259 applicants to participate in the program at the University of Tokyo’s School of Engineering.",
+    "match": true,
+    "num": 23,
+    "url": "https://dia.t.u-tokyo.ac.jp/esep-g/",
+    "expect": [
+      "19",
+      "259"
+    ],
+    "captured": "2027-01-01"
+  },
+  {
+    "kind": "history",
+    "text": "Please note the acceptance rate in the previous three editions has been around 30% due to great interest and limited places.",
+    "match": true,
+    "num": 117,
+    "url": "https://www.pastnetworks.net/application/",
+    "expect": [
+      "30%"
+    ],
+    "note": "Three previous editions combined.",
+    "captured": "2027-01-01"
+  },
+  {
+    "kind": "history",
+    "text": "Friday, June 13, 2025 Early exposure gives undergrads an edge in quantum information science IQC welcomed 27 students to the annual Undergraduate School",
+    "match": true,
+    "num": 114,
+    "url": "https://uwaterloo.ca/institute-for-quantum-computing/outreach/useqip",
+    "expect": [
+      "2025",
+      "27"
+    ],
+    "note": "Dated university recap. Report attendees only.",
+    "captured": "2027-01-01"
+  },
+  {
+    "kind": "history",
+    "text": "From all the evaluations, applicants receiving a median score above 80% will be considered admissible.",
+    "match": false,
+    "num": 262,
+    "url": "https://gfd.whoi.edu/gfd-fellowships/application-materials/",
+    "expect": [],
+    "note": "Review threshold, not a past acceptance rate.",
+    "captured": "2027-01-01"
+  },
+  {
+    "kind": "history",
+    "text": "Master’s and PhD students benefit from a special 50% discount. For them the tuition fees amount to 250€.",
+    "match": false,
+    "num": 207,
+    "url": "https://www.unipi.it/en/education/courses/summer-schools/enabling-technologies-for-industrial-internet-of-things/",
+    "expect": [],
+    "note": "A fee discount.",
+    "captured": "2027-01-01"
+  },
+  {
+    "kind": "history",
+    "text": "Application opens: 10th November 2026 Applications deadline: 15th January 2027 Notification of acceptance: by 1st February 2027",
+    "match": false,
+    "num": 168,
+    "url": "https://www.aalto.fi/en/events/oqs2027",
+    "expect": [],
+    "note": "Applications opening in an earlier year are still for 2027.",
+    "captured": "2027-01-01"
+  },
+  {
+    "kind": "history",
+    "text": "Within the 11 May 2027 the 50% of the tuition fees already paid will be refunded to foreign students",
+    "match": false,
+    "num": 149,
+    "url": "https://www.unipi.it/en/education/courses/summer-schools/from-tissues-to-organelles/",
+    "expect": [],
+    "note": "Refund fraction only.",
+    "captured": "2027-01-01"
+  }
+]

@@ -532,9 +532,12 @@ def run_scan(
     if enable_llm_extraction and not offline_sample:
         from .discovery_eligibility import retain_discovery_eligibility
         from .applicant_faq import retain_registered_faq
+        from .decision_evidence import retain_decision_evidence
+        from .record_audit import load_record_audit_config
         audit_pages = unique_pages([*semantic_pages, *linked.evidence])
         retain_registered_faq(enriched, audit_pages)
         retain_discovery_eligibility(enriched, semantic_pages)
+        retain_decision_evidence(enriched, audit_pages, load_record_audit_config(ai_config_path), ai_items)
         audit_candidates = [row for row in enriched if needs_audit(row)]
         # An application destination must be fetched successfully before an
         # unregistered programme can pass the same final evidence audit.
